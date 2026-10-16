@@ -1,0 +1,114 @@
+family	reader_disposition	path	blob	reader_record	shape_lines	stratum_N
+F01	FP	cross_substrate/validate_fitters.py	953c1af94ba7	-		16
+F01	FP	cross_substrate/validate_fitters.py	a31ff9f4d06a	-		16
+F01	FP	khinchin/render.py	da456906f837	-		16
+F01	FP	universality.py	68caa7dedab1	-		16
+F01	FP	universality.py	fde7af27f480	-		16
+F01	SHAPE	arithmetic_toolkit.py	56594f567e55	REPORTED	507	5
+F01	SHAPE	arithmetic_toolkit.py	cd28b4e3d540	REPORTED	602	5
+F01	SHAPE	cross_substrate/axes.py	09aeba6aad68	REPORTED	150,158	5
+F01	SHAPE	cross_substrate/axes.py	bf93e37d699a	REPORTED	152,160	5
+F01	SHAPE	phase34e/run_berry_robnik.py	a78520ef1974	REPORTED	120,127,143	5
+F02	FP	arsrh/fungal_surrogate_port.py	8cf935a54081	-		54
+F02	FP	arsrh/taskB_falpha.py	1602d121bc36	-		54
+F02	FP	cross_substrate/validate_fitters.py	953c1af94ba7	-		54
+F02	FP	rf_lenses/threadE_universality_diff.py	87704f7c7e09	-		54
+F02	FP	sessionK/maass_analysis.py	e2b31fe9d6fa	-		54
+F02	SHAPE	arsrh/solar_surrogate_port.py	447578d3658a	REPORTED	59,69	76
+F02	SHAPE	cross_substrate/allen_osi_gap.py	f3b27fd3d920	REPORTED	90	76
+F02	SHAPE	cross_substrate/ret1_port.py	46cf6acc1d6f	REPORTED	51	76
+F02	SHAPE	run_controls.py	12ec5d95d442	MISSED	66	76
+F02	SHAPE	run_per_pll_nns.py	da0aa81795d8	MISSED	64	76
+F03	FP	cross_substrate/rf_decoy_battery.py	da1494e43156	-		50
+F03	FP	phase31b/kuramoto_per_window_padic.py	3e1e3ef88dce	-		50
+F03	FP	phase31b/pvc11_all_qmax200.py	5922425cbb4e	-		50
+F03	FP	phase33a/pilot_ars_runs.py	2db5254b9c25	-		50
+F03	FP	run_chirp_prediction.py	c3f927be9cbc	-		50
+F03	SHAPE	arithmetic_toolkit.py	cd28b4e3d540	REPORTED	239,247,252,267,303,308,335,399,401,407,408,439,640,641,716,769,774,781	25
+F03	SHAPE	phase31b/allen_full_12session_padic.py	9c3e066c596b	REPORTED	61,85,116,138	25
+F03	SHAPE	run_padic_v3.py	bf0eccfb3818	REPORTED	79,80,85,86,87,88,89,90,91,92	25
+F03	SHAPE	run_phase21_calibrators.py	0a5f6f46bae3	MISSED	216,217,235,240,246,247,248,249	25
+F03	SHAPE	run_phase21_falsification.py	1fef4797cea8	MISSED	108,152,157,193,227	25
+F04	FP	phase24/loader.py	3657114d22a2	-		15
+F04	FP	phase34a/fast_rf.py	99de1b958802	-		15
+F04	FP	rf_lenses/promoA1_multiplicativity.py	5553064e0fb7	-		15
+F04	FP	rf_lenses/threadB_figure.py	88c2466210f4	-		15
+F04	FP	tests/test_joint_q_profile.py	db933950448d	-		15
+F04	SHAPE	cross_substrate/dual_region_port.py	1c9362599cef	REPORTED	57	21
+F04	SHAPE	cross_substrate/hc3_port.py	423fae7d81df	REPORTED	102	21
+F04	SHAPE	cross_substrate/longrange_audit.py	e649734326c4	REPORTED	29,36,45	21
+F04	SHAPE	run_lmfdb_family.py	e4d3a2ff8caf	MISSED	47,52,53,54,55,56,66,72,73,74,77,185,210	21
+F04	SHAPE	run_lmfdb_family.py	f51015c73e96	MISSED	47,52,53,54,55,56,66,72,73,74,77,185,210	21
+F05	FP	cross_substrate/pillar2_burst_control.py	55a8cf7e4d82	-		151
+F05	FP	fullseq/regime_law.py	d173e300de3d	-		151
+F05	FP	holonomy/predict_p2.py	e4f79d1760ca	-		151
+F05	FP	run_phase18_finding_validation.py	3899cac859fc	-		151
+F05	FP	sessionK/partC_refusal_zoo.py	674c16963bf9	-		151
+F05	SHAPE	arsrh/phase3_sigma2.py	573c50930b45	REPORTED	26,27,28,29,84,95,104	27
+F05	SHAPE	arsrh/phase3b_curvature.py	bdd006df7b93	REPORTED	29,30,31,48	27
+F05	SHAPE	holonomy/transitions.py	e3afd3c256ce	REPORTED	68,69,70,71,72,73,74	27
+F05	SHAPE	phase35a/q3_halt_extraction.py	008d627beefd	REPORTED	68,85,86,87,88,92,117	27
+F05	SHAPE	run_second_order.py	e59b671aedcf	REPORTED	43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,81	27
+F06	FP	cross_substrate/allen_osi_gap.py	f3b27fd3d920	-		20
+F06	FP	cross_substrate/axes.py	bf93e37d699a	-		20
+F06	FP	cross_substrate/validate_fitters.py	953c1af94ba7	-		20
+F06	FP	overnight_2026_07_12/run_overnight.py	d48df48776a5	-		20
+F06	FP	run_phase12_planat.py	5e30c9683308	-		20
+F06	SHAPE	run_earthquake_nns.py	dfab4701cd42	REPORTED	85	41
+F06	SHAPE	run_lmfdb_family.py	e4d3a2ff8caf	REPORTED	102	41
+F06	SHAPE	run_per_pll_nns.py	da0aa81795d8	REPORTED	138	41
+F06	SHAPE	run_phase13_calibrators.py	ea1c2f1db7ff	MISSED	176	41
+F06	SHAPE	universality.py	68caa7dedab1	REPORTED	121	41
+F10	FP	approximability/certify_sparse.py	fdd769c8e671	-		47
+F10	FP	approximability/depth4_lambdas.py	9c6fba974627	-		47
+F10	FP	approximability/depth5_q33215_floquet.py	b46d674875b9	-		47
+F10	FP	demod_ret1/prior_look/demod_labels_and_ret1_toy.py	83623dd7dbe5	-		47
+F10	FP	field_generator.py	22f4a5ba8a58	-		47
+F10	SHAPE	phase31b/loo_influence.py	739514d3a74f	REPORTED	73,74,83,84,117	1
+F11	FP	arsrh/fungal_real_detector.py	7ed2ce51982f	-		11
+F11	FP	diagnose_phase17_sigma_saturation.py	ff8f3e2c3f93	-		11
+F11	FP	llmspec/peaks.py	46e24ddb7a9a	-		11
+F11	FP	specarith/cs4/route_a_zeta.py	580bd9912512	-		11
+F11	FP	specarith/cs4/route_a_zeta.py	b845514d642d	-		11
+F11	SHAPE	llm_cascade.py	02dfee00fa65	REPORTED	178,180,187,189	9
+F11	SHAPE	phase22a/population_events.py	f3a7bda9a5a9	MISSED	126,127,128,130,143,144,145	9
+F11	SHAPE	run_phase13_layer_sweep.py	5fb0e0fce9de	REPORTED	98,100,103,108	9
+F11	SHAPE	surrogates.py	263ac2271515	REPORTED	255,260,296,297,299	9
+F11	SHAPE	surrogates.py	9f5e054bac88	REPORTED	271,276,312,313,315	9
+F12	FP	approximability/thouless_amo_gates.py	6fe8edda0c16	-		39
+F12	FP	phase35a/q3_halt_extraction.py	008d627beefd	-		39
+F12	FP	phase38/reliability_ledger.py	37b784c3e7ad	-		39
+F12	FP	rf_lenses/threadE_figure.py	eb279ee644ef	-		39
+F12	FP	specarith/cs4/route_a_zeta.py	b845514d642d	-		39
+F12	SHAPE	cross_substrate/axes.py	09aeba6aad68	MISSED	408	19
+F12	SHAPE	phase22a/ars_classify.py	02d29cbcdc95	REPORTED	37,47	19
+F12	SHAPE	phase22a/ars_classify.py	82ea8a494521	REPORTED	47,69	19
+F12	SHAPE	phase23/run_phase23_targeted.py	228ee67a3a86	REPORTED	73,78,86	19
+F12	SHAPE	run_phase20_falsification.py	f8a85bef804c	REPORTED	76,79,87	19
+F14	FP	derivflow/modes/ml_diagnosis.py	9907f1834f2e	-		38
+F14	FP	phase24/run_h1.py	ec55180812ab	-		38
+F14	FP	ring/stage3f_traversal2.py	552a2b81cb5c	-		38
+F14	FP	specarith/cs4/check_zeta.py	906fee7370ab	-		38
+F14	FP	tests/test_dfa.py	e50ad2ccbcd9	-		38
+F14	SHAPE	universality.py	68caa7dedab1	MISSED	173,186,187,188	2
+F14	SHAPE	universality.py	fde7af27f480	MISSED	181,194,195,196	2
+F19	FP	approximability/task1_floquet_bank.py	5e93a7b26a07	-		72
+F19	FP	bridge/bank_gue_pcf_anchor.py	54c9c03790b3	-		72
+F19	FP	fix_gue_generator.py	22670983f21d	-		72
+F19	FP	gate_census/calibrate_fitpoor.py	8ab2b75cfb90	-		72
+F19	FP	run_chirp_prediction.py	c3f927be9cbc	-		72
+F19	SHAPE	phase34e/run_berry_robnik.py	a78520ef1974	MISSED	11,67	9
+F19	SHAPE	run_phase18_control.py	1dd226a07dcb	MISSED	83	9
+F19	SHAPE	run_phase9.py	5372d6b7a4a3	MISSED	52,53,55,56,57,58	9
+F19	SHAPE	signal_gen.py	34c336a57b77	MISSED	137,138,142,143	9
+F19	SHAPE	transition_calibrators_blended.py	1c7f260efc8f	MISSED	67	9
+F20	FP	specarith/ph1/gen_twists_e11.py	783ee3e77c2d	-		9
+F20	FP	specarith/ph1/gen_zeros_u.py	2d211fd05577	-		9
+F20	FP	specarith/ph1/pari_probe.py	c9731bbc0858	-		9
+F20	FP	specarith/ph6/chi4_zeros_v2.py	7336097c36ce	-		9
+F20	FP	specarith/ph6/make_seal_json.py	4a72c7ef8091	-		9
+F20	SHAPE	fix_gue_generator.py	22670983f21d	MISSED	198,225	30
+F20	SHAPE	holonomy/run_p1.py	3f5d65ca974f	MISSED	89	30
+F20	SHAPE	run_controls.py	80aa659dd47d	MISSED	137	30
+F20	SHAPE	run_dirichlet_family.py	b035631c04fa	MISSED	125,126	30
+F20	SHAPE	run_phase9.py	5372d6b7a4a3	MISSED	37,38,39,41,42	30
