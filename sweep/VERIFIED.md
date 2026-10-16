@@ -18,9 +18,13 @@ still a reader's disposition, not a verified finding.
 
 Reader claims not yet re-checked but marked for it, in order of consequence for the ledger:
 - `cross_substrate/sturmian_hamiltonian_run.py:66` (degree-12 staircase polyfit on a Cantor spectrum; feeds
-  AM ≡ Fibonacci);
-- `cross_substrate/population_fingerprint.py:109-118` (avalanche-onset hard core; feeds the README
-  population-fingerprint result);
+  AM ≡ Fibonacci). **Checked 2026-10-16, sealed check VOID** (`checks/sturmian_unfold_dependence.py`): the GUE
+  control was also unfold-dependent (Σ² 2.39 at deg 6 vs 0.64–0.88 at deg 9–18). *Descriptive only, not a
+  verdict:* the Fibonacci Hamiltonian (λ = 2, N = 8000) reads Σ²(L) of 4,000–7,400 and spacing CV of 12–19
+  at **every** degree 6–18. The poly-unfolded sequence is nowhere near unit density. A successor test needs
+  its degree range sealed before running.
+- `cross_substrate/population_fingerprint.py:109-118` avalanche onsets: **now TEST grade RED**
+  (`redpath/SITE_RESULTS.md`).
 - `run_calibration.py:261,348-358` and `run_decisive.py:173` (argmin verdicts in the Phase 0–3 calibration
   chain);
 - `cross_substrate/axes.py:508` `V1_lyapunov` (stride decimation then dt from the undecimated series);
