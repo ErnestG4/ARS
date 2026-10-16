@@ -47,7 +47,7 @@ def f01():
         ref.append(C.repulsion_integral_ref(x))
     at_bound = lambda v: sum(1 for a in v if a == 0.0)
     return dict(site="arithmetic_toolkit.pair_correlation_full['repulsion_integral']",
-                input="gamma renewal shape 0.3, n=1e4, 20 seeds", clipped=clipped, reference=ref,
+                input="gamma renewal shape 0.3, n=1e4, 20 seeds", clipped=clipped, reference_values=ref,
                 clipped_at_bound=at_bound(clipped), reference_at_bound=at_bound(ref),
                 **verdict(at_bound(clipped) >= 19, at_bound(ref) < 19))
 
@@ -189,7 +189,7 @@ def f06():
     return dict(site="arithmetic_toolkit._classify", input="perfect clock; jittered clock sigma 0.05",
                 legacy_best={k: v["best"] for k, v in legacy.items()},
                 legacy_fit_rejected={k: v.get("fit_rejected") for k, v in legacy.items()},
-                reference=ref,
+                reference_labels=ref,
                 note="legacy marks fit_rejected but 'best' still names a class; a consumer reading 'best' "
                      "reads the clock as that class",
                 **verdict(any(v["best"] in classes for v in legacy.values()),
