@@ -1,0 +1,40 @@
+# Decisions (Will), in order
+
+## 2026-10-16 — after the Task 0b checkpoint (ARSv2 `54afcbd`)
+
+Filed verbatim, then the operational reading CC applies.
+
+> Order agreed: 0b items 1, 2 and 4 → Task 2 ledger → rest of tier B. Adjustments:
+>
+> Item 2 priority. The β-ensemble and Phase 9 GOE semicircle-radius errors come first. Find every verdict
+> calibrated against those calibrators and flag it in the ledger.
+> Tier B split. Fail-open lookups on a ledger claim's call path (from the Task 2 trace) are checked before the
+> ledger is closed. Hard-coded paths and off-path fail-open sites come after.
+> Evidence grade column. Each ledger row records whether its supporting evidence is test-confirmed,
+> hand-verified or model-read. Claims resting on model-read evidence can't be marked cleared. For each family,
+> hand-verify a random sample of model-read sites (seeded, sample size committed first) and report the
+> agreement rate.
+> F10. Its test never fails on the defective code, so record the family as UNTESTED (test defective). The
+> stride-decimation hypothesis is an open lead, not a finding.
+> Open lead. The 0.13 KS E0 "PLL bias" comparison was confounded by the 2π window mismatch, so the stated
+> reason for abandoning the real PLL is unverified. Revisit it after the v2 gates pass.
+> The 909 Hz QPO result is re-labelled from "substantive fail" to non-evidence in the ledger.
+
+**Operational reading:**
+- **Sequence:** 0b item 2 (calibrator trace first) → item 1 (tests at importable SHAPE sites) → item 4
+  (step 3b) → Task 2 ledger, including tier-B fail-open checks on ledger call paths → the rest of tier B.
+- **Evidence grades.** Three values, stated exactly:
+  - `TEST` — a sealed red-path test ran on the site's code and the result is banked.
+  - `SESSION` — "hand-verified": re-checked by the main CC session directly against the pinned source, with
+    the check recorded (`sweep/VERIFIED.md`). It is a model check, not a human one, and is labelled as such.
+  - `READER` — a subagent reader's disposition only.
+  - A claim whose supporting evidence includes only READER rows cannot be marked cleared.
+- **Agreement sample.** The plan is committed in `sweep/agreement_sample.py` before any sampled site is
+  re-checked. It is seeded and its sizes are fixed in that file.
+- **F10** is recorded UNTESTED (test defective) wherever its result appears. The stride-decimation reading of
+  the legacy q = K artefact is filed under `OPEN_LEADS.md`.
+- **E0 PLL bias.** The stated reason for abandoning the real PLL (§6.5, "adds ~0.13 KS toward GOE") is
+  UNVERIFIED, because the comparison used different zero sets per band (the 2π window mismatch, Task 0). Filed
+  under `OPEN_LEADS.md`, to revisit after the v2 gates pass.
+- **909 Hz QPO** (`EPISTEMIC_STATE.md`, "GRB 230307A 909 Hz QPO (Chen 2025) — substantive fail"): in the
+  ledger it is NON-EVIDENCE, not a fail (`sweep/VERIFIED.md` V6).
