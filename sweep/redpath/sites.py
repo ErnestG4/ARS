@@ -347,7 +347,7 @@ def t_F06_label(f, sp):
         out = f(arg)
         g = sp["get"]
         labels[name] = str(getattr(out, g[1:]) if g.startswith(".") else out[g])
-    red = any(v in ("Poisson", "GOE", "GUE", "GSE") for v in labels.values())
+    red = any(v.strip().upper() in ("POISSON", "GOE", "GUE", "GSE") for v in labels.values())   # case-insensitive
     return dict(result="RED" if red else "GREEN", labels=labels)
 
 
