@@ -59,6 +59,12 @@ SIGS = {
         "S06a_min_over_class_list": r"min\(\s*\[\s*\(\s*['\"](Poisson|GOE|GUE)",
         "S06b_argmin_ks_list": r"argmin\(\s*\[\s*ks",
         "S06c_classifier_defs": r"def (_classify|classify_nns|best_fit\w*)\s*\(",
+        # AMENDMENT 1 (2026-10-16, after the first search, before any disposition): S06a-c found 7 paths
+        # against the 18 files the legacy GATE_CENSUS.md "Duplicate hunt" lists. Signatures are only ADDED,
+        # and RECALL_WITNESS below must be satisfied or the search refuses.
+        "S06d_poiss_literal": r"['\"]Poiss['\"]",
+        "S06e_nns_cdf_triple": r"\bnns_cdf_(poisson|goe|gue)\b",
+        "S06f_argmin_over_ks": r"argmin\([^)\n]*\bks",
     },
     "F10": {
         "S10a_diff_sort_concat": r"np\.diff\(\s*np\.sort\(\s*np\.concatenate",
@@ -125,6 +131,18 @@ SIGS = {
 }
 SHELL_FAMILIES = {"F17"}
 
+# Recall witnesses: an independent legacy census of a family's sites. Every listed path must appear among
+# the family's hits, or the search refuses -- a signature set that misses a known site cannot be trusted
+# to have found the unknown ones. Source: legacy fe91766 gate_census/GATE_CENSUS.md, "Duplicate hunt".
+RECALL_WITNESS = {
+    "F06": ["run_lmfdb_family.py", "run_controls.py", "run_fungal_nns.py", "run_mertens_liouville.py",
+            "run_eeg_full.py", "run_lmfdb_postprocess.py", "run_dirichlet_family.py",
+            "run_zeta_height_convergence.py", "run_phase5.py", "run_eeg_depth.py", "run_phase4.py",
+            "run_analytical_nns.py", "run_earthquake_nns.py", "run_lmfdb_extend.py", "run_per_pll_nns.py",
+            "universality.py", "run_lmfdb_edge.py", "verify/tier1_lfunction_guard.py",
+            "arithmetic_toolkit.py"],
+}
+
 
 def git(*args):
     return subprocess.run(["git", "-C", str(LEGACY), *args], capture_output=True, text=True)
@@ -165,8 +183,14 @@ def main():
     meta = dict(tips=tips, n_revs=len(revs), n_hits=len(hits),
                 per_signature={f"{a}/{b}": n for (a, b), n in sorted(per_sig.items())},
                 distinct_paths_per_family=dict(sorted(collections.Counter(a for a, _ in per_path).items())))
+    missed = {fam: sorted(set(paths) - {h["path"] for k, h in hits.items() if k[0] == fam})
+              for fam, paths in RECALL_WITNESS.items()}
+    meta["recall_witness_missed"] = missed
     (HERE / "sites.meta.json").write_text(json.dumps(meta, indent=1, sort_keys=True) + "\n")
-    print(json.dumps({k: meta[k] for k in ("n_revs", "n_hits", "distinct_paths_per_family")}, indent=1))
+    print(json.dumps({k: meta[k] for k in ("n_revs", "n_hits", "distinct_paths_per_family",
+                                            "recall_witness_missed")}, indent=1))
+    if any(missed.values()):
+        raise SystemExit("REFUSED: recall witness not met -- " + json.dumps(missed))
 
 
 if __name__ == "__main__":
