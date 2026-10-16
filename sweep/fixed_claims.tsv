@@ -1,0 +1,255 @@
+hash	date	family	pattern	fix_scope	status	test_named	test_path
+550daed72ae6	2026-05-07	F02	unit_mean_normalise_destroys_period	module	TEST_PRESENT	run_padic_finance.py acceptance suite (script, not unit test)	run_padic_finance.py
+be685405ad4f	2026-05-07	F03	band_invariant_unit_mean_nns	module	TEST_PRESENT	run_padic_v4.py (Poisson + period-p injection acceptance)	run_padic_v4.py
+ed51de5f1798	2026-05-08	F11	find_peaks_on_autocorrelated_continuous_trace	module	UNVERIFIED		
+f7e58d6c181b	2026-05-11	F04	absolute_vs_relative_time_origin	site_only	UNVERIFIED		
+c8d454a2545c	2026-05-11	F08	rate_matched_poisson_wrong_structural_null	site_only	TEST_PRESENT	phase34a/run_falsify.py (squarefree-restricted null)	phase34a/run_falsify.py
+f7340bf3e481	2026-05-11	F08	rate_matched_poisson_wrong_structural_null	site_only	TEST_PRESENT	phase34b/run_prefalsify.py (cluster-restricted random-walk null)	phase34b/run_prefalsify.py
+82fac631aff0	2026-05-14	F15	single_shot_verdict_near_boundary	guard_added	TEST_PRESENT	phase34d/run_amendments.py (20-seed 80% subsample replicate)	phase34d/run_amendments.py
+591a04d15807	2026-05-15	F19	hecke_eigenvalue_normalisation_convention	site_only	UNVERIFIED		
+cd68cc1ee5a2	2026-05-15	F19	unnormalised_closed_form_pdf_mle	site_only	TEST_PRESENT	phase34f/run_pipeline_validation.py (poisson_rho_near_0 synthetic gate)	phase34f/run_pipeline_validation.py
+76c15d2dfa15	2026-05-15	F09	unpinned_literal_constant	guard_added	TEST_PRESENT	phase34f/bianchi_unfolding.py volume_constants_self_test()	phase34f/bianchi_unfolding.py
+4b979b861547	2026-05-15	F19	synthetic_spectrum_zero_start	site_only	UNVERIFIED		
+393396bac931	2026-05-15	F08	ks_pvalue_at_large_n	site_only	UNVERIFIED		
+851220ca861a	2026-05-15	F08	ks_statistic_without_n_floor	site_only	TEST_PRESENT	phase34f_cohh/run_floor_analysis.py (KS/n-floor vs per-form depth)	phase34f_cohh/run_floor_analysis.py
+2f7f175ba954	2026-05-16	F06	ks_against_point_mass_degenerate	guard_added	TEST_PRESENT	phase35a/regated_instrument.py gate_A_clock / gate_B_poisson / gate C (ok_absorb, ok_plateau)	phase35a/regated_instrument.py
+8d7a86211997	2026-05-17	F19	fibonacci_off_by_one_indexing	guard_added	TEST_PRESENT	assert (FIB[12],FIB[21],FIB[26],FIB[27])==(144,10946,121393,196418) in phase35a/q3_halt_extraction.py	phase35a/q3_halt_extraction.py
+58057c6cc63e	2026-05-17	F05	fixed_reference_unfold_ratio_artifact	module	TEST_PRESENT	phase35a/unfold_rotnum.py §5 gates G1-G5 (clock=arcsine, rational-theta k/q, exact Poisson-after-arcsine, discrimination	phase35a/unfold_rotnum.py
+e26cba556588	2026-05-17	F14	overstrict_gate_criterion	site_only	UNVERIFIED		
+67f49d1381ec	2026-05-18	F15	single_nuisance_slice_reported_as_constant	guard_added	TEST_PRESENT	phase35a/sharpening_sensitivity.py (exact 16-phi period-0.5 alpha-null ensemble)	phase35a/sharpening_sensitivity.py
+a1e9bae277e4	2026-05-20	F18	identity_check_tolerance_below_storage_rounding	site_only	UNVERIFIED		
+e094e6fa0990	2026-05-22	F10	concatenate_then_diff_superposition	site_only	UNVERIFIED		
+4ddc85654fa4	2026-05-23	F14	nearest_grid_readout_not_matched_L	module	UNVERIFIED		
+8127941eaee7	2026-05-23	F14	nearest_grid_readout_not_matched_L	module	UNVERIFIED		
+039f0cbb5c79	2026-05-23	F21	wrong_estimator_for_substrate_type	site_only	UNVERIFIED		
+291e5c21ec74	2026-05-25	F14	estimator_not_scale_converged	site_only	TEST_PRESENT	trace_map_dimension.py shallow-vs-deep q-window convergence gate	cross_substrate/trace_map_dimension.py
+ecb9cd1e3231	2026-05-30	F20	server_side_filter_assumed	site_only	TEST_PRESENT	cross_substrate/soc_synthetic_validate.py (duplicates fake memory that unfold cannot remove)	cross_substrate/soc_synthetic_validate.py
+e0e18702e399	2026-05-30	F17	leading_dash_pattern_parsed_as_flag	site_only	UNVERIFIED		
+7842d42be2cd	2026-05-31	F02	estimator_floor_read_as_signal	guard_added	TEST_PRESENT	cross_substrate/soc_synthetic_validate.py now exercises W=5,7 (no-memory floor)	cross_substrate/soc_synthetic_validate.py
+fb42c15ec819	2026-06-01	F17	wrong_cli_flag_in_launcher	site_only	TEST_MISSING	phase37/VERIFICATION.md Pass-1 bit-exact non-perturbation gate	
+9f5523a8b461	2026-06-01	F02	global_cv_on_concatenated_epochs	module	UNVERIFIED		
+cbeb52726747	2026-06-01	F18	registry_bypass_axis_never_runs	module	UNVERIFIED		
+18d6291c311e	2026-06-04	F08	point_estimate_nuisance_in_null	guard_added	TEST_PRESENT	cross_substrate/instrument_confound.py validate() tests F, G, H	cross_substrate/instrument_confound.py
+9a5e7de20861	2026-06-04	F07	one_sided_threshold	guard_added	TEST_PRESENT	cross_substrate/longrange_audit.py guard: sigma2 > Poisson => UNRELIABLE (mis-unfolded); controls GUE/Poisson/decoy	cross_substrate/longrange_audit.py
+131042fbcd0a	2026-06-04	F05	polynomial_staircase_unfold	module	TEST_PRESENT	cross_substrate/longrange_discriminator.py unfolding_sensitivity() degree sweep (3/6/10/15)	cross_substrate/longrange_discriminator.py
+210b0a8e749c	2026-06-04	F06	nns_marginal_read_as_class	site_only	UNVERIFIED		
+d76ecac85c98	2026-06-04	F02	stimulus_rate_not_removed_by_self_unfold	module	TEST_PRESENT	cross_substrate/trial_psth_unfold.py decoy battery (imposed modulation on synthetic GUE/Poisson/renewal)	cross_substrate/trial_psth_unfold.py
+030833ff35be	2026-06-11	F19	swapped_reference_constants	module	UNVERIFIED		
+58b478f2ce99	2026-07-02	F14	float_boundary_comparison_rational	site_only	UNVERIFIED		
+77694bacfc0c	2026-07-02	F21	wrong_recursion_operator	guard_added	TEST_PRESENT	assert n_imp == p in potential() (catches the float-boundary dead operator); task1_floquet_validate.py edge match vs ref	approximability/task1_floquet_validate.py
+03a6f2d22537	2026-07-02	F21	wrong_convergent_ladder_targets	site_only	TEST_PRESENT	approximability/panel_C_noise.py (cyclic-rotation replicate noise floor)	approximability/panel_C_noise.py
+7de3d52b67e1	2026-07-05	F16	stale_memoization_across_global_state	site_only	TEST_MISSING	layer-zero assert sum Lambda = q^n for q=2,3,5,7 (gate that caught it)	
+9920d048398a	2026-07-06	F19	newton_identity_missing_terms	site_only	TEST_PRESENT	method-invariance battery in ff_curve.py (brute-force F_{p^2}/F_{p^3} counts + RH gate)	approximability/ff_curve.py,criticality_tool/approximability/ff_curve.py
+67ae8c007863	2026-07-07	F05	polynomial_staircase_unfold	guard_added	TEST_PRESENT	approximability/class_robust.py (unfold-degree robustness gate)	approximability/class_robust.py
+b21ebaf3ef26	2026-07-08	F20	incomplete_upstream_dataset	guard_added	TEST_PRESENT	sessionK/maass_analysis.py §3 completeness gate (consecutive idx, max parity-run, Weyl total)	sessionK/maass_analysis.py
+fc4f6d8b5a65	2026-07-08	F19	parity_label_convention_swap	site_only	TEST_PRESENT	sessionK/mayer_run1.py (independent parity convention via det(1 -/+ L_s) zeros)	sessionK/mayer_run1.py
+1453c61f84ca	2026-07-09	F08	ci_vs_point_null_ignores_reference_width	site_only	UNVERIFIED		
+62d8c09f6de8	2026-07-10	F15	orthogonality_from_unreliable_axis	guard_added	TEST_PRESENT	phase32b/reliability_gate.py (split-half reliability admissibility gate)	phase32b/reliability_gate.py
+0f1b4e29c288	2026-07-10	F08	rng_reseeded_inside_loop	guard_added	TEST_PRESENT	phase38/calibrator_gate.py (rate-matched Poisson null must give rho~0; known-rho positive control)	phase38/calibrator_gate.py
+9a1d5f6dc8a5	2026-07-11	F01	railed_bounded_estimator	guard_added	TEST_PRESENT	cross_substrate/validate_fitters.py clustered / clustered_extreme cases (true q < 0, outside reachable range)	cross_substrate/validate_fitters.py
+4b3c12ea8926	2026-07-12	F01	railed_bounded_estimator	guard_added	TEST_PRESENT	cross_substrate/validate_fitters.py gue case (q_true~2, above upper bound) - fails as intended	cross_substrate/validate_fitters.py
+a3c7ff127a6e	2026-07-12	F17	literal_home_path_unexpanded	site_only	UNVERIFIED		
+f68d9162fa7f	2026-07-12	F04	units_tied_to_seconds	site_only	UNVERIFIED		
+4a3c15993b84	2026-07-12	F17	literal_home_path_unexpanded	site_only	UNVERIFIED		
+7a6355fb1f46	2026-07-12	F17	literal_home_path_unexpanded	site_only	UNVERIFIED		
+e3dae3e24b37	2026-07-12	F17	literal_home_path_unexpanded	site_only	UNVERIFIED		
+0857399a513a	2026-07-12	F17	literal_home_path_unexpanded	guard_added	TEST_PRESENT	negative_space_audit/sweep.py (canary-gated resource-resolution audit)	negative_space_audit/sweep.py
+63e42f91d985	2026-07-12	F17	literal_home_path_unexpanded	guard_added	TEST_PRESENT	tools/check_publish_safe.py --strict ([LEAK]/[DEAD] pre-push check)	tools/check_publish_safe.py
+8b98cb7330f1	2026-07-13	F14	ratio_near_zero_denominator	site_only	UNVERIFIED		
+2ac152b67999	2026-07-21	F19	corrupt_reference_constant	guard_added	TEST_PRESENT	thermo/gate_fixtures.py retracted-string regression asserts pinned at divergence digits (98 GKW, 21 dim E2)	thermo/gate_fixtures.py
+5a49fcf59018	2026-07-23	F14	spectral_pollution_largest_modulus_eig	site_only	TEST_MISSING	thermo/FALPHA_PREREG_SEALED.json landmark L1 gate	
+dd9db231d5e1	2026-07-24	F08	null_mismatched_to_construction	site_only	UNVERIFIED		
+29eb04dede7d	2026-07-24	F19	beta_hermite_diag_variance	site_only	TEST_MISSING	dense-GUE reference comparison	
+143a527d2a94	2026-07-25	F18	inert_falsifier_varies_ignored_quantity	guard_added	TEST_PRESENT	arsrh/phase1_density_check.py (matched-density null)	arsrh/phase1_density_check.py
+23052f320c19	2026-07-25	F05	underfit_polynomial_unfold_curvature	guard_added	TEST_PRESENT	arsrh/phase3b_curvature.py curvature-matched decoy battery	arsrh/phase3b_curvature.py
+736308a5bfe2	2026-07-25	F05	underfit_polynomial_unfold_curvature	guard_added	TEST_PRESENT	arsrh/taskB_falpha.py / taskB_diagnostics*.py powered falsifier (artifact on known-class synthetics)	arsrh/taskB_falpha.py
+a522a7d530de	2026-07-25	F13	unweighted_mean_of_unequal_parts	site_only	UNVERIFIED		
+b00c051fe408	2026-07-25	F08	wrong_null_for_gate	guard_added	TEST_PRESENT	positive control injecting a 0.62-level deg-2 trend (arsrh/phase5e_lfunction_row.py)	arsrh/phase5e_lfunction_row.py
+d46714dde922	2026-07-25	F16	silent_unresolved_read_passes	guard_added	TEST_PRESENT	arsrh/verify_brief_v2.py OK/MISMATCH/SUPERSEDED/UNRESOLVED summary with CLEARED verdict	arsrh/verify_brief_v2.py
+7d18f7f88576	2026-07-25	F12	subsampled_below_native_resolution	site_only	UNVERIFIED		
+8c4ce45e2ba8	2026-07-25	F14	point_sample_peak_estimator	site_only	UNVERIFIED		
+cc07a13cef4a	2026-07-25	F02	within_block_rescale_drift_smear	site_only	UNVERIFIED		
+15b791aa5d4d	2026-07-26	F14	unnormalised_large_offset_power_sum	site_only	UNVERIFIED		
+02557eed6fca	2026-07-26	F21	marginal_instead_of_conditional_distribution	site_only	UNVERIFIED		
+222d7f929435	2026-07-26	F21	a_tail_vs_lambda_tail	site_only	UNVERIFIED		
+3c504dee5a12	2026-07-26	F21	unintersected_comparison_domains	site_only	TEST_MISSING	sealed post-merge clause (f == 1.000) halting the run	
+349569a5b3b4	2026-07-26	F01	railed_bounded_estimator	module	UNVERIFIED		
+465566084df4	2026-07-26	F08	z_extrapolated_beyond_null_draws	guard_added	TEST_PRESENT	warn-on-read dict subclass for clipped rep_int fields (arithmetic_toolkit.py)	arithmetic_toolkit.py
+0f28f4b9e569	2026-07-26	F01	railed_bounded_estimator	guard_added	TEST_PRESENT	arsrh/rep_int_migration.py + rep_int_migration_manifest.json (exit non-zero while sites open)	arsrh/rep_int_migration.py
+35374198d90d	2026-07-26	F18	permanently_red_checker	guard_added	TEST_PRESENT	commensurable.py self-test (8/8 replayed failures) + ratchet in arsrh/rep_int_migration.py	arsrh/rep_int_migration.py,commensurable.py
+f9f643acceab	2026-07-26	F18	guard_specificity_untested	guard_added	TEST_PRESENT	commensurable.py 9-case specificity battery + interface tests	commensurable.py
+9e73970a2347	2026-07-26	F01	railed_bounded_estimator	guard_added	TEST_PRESENT	commensurable.py saturation()/require_varying()/check_correlation()	commensurable.py
+d6b7661f7619	2026-07-26	F07	arbitrary_unjustified_threshold	guard_added	TEST_PRESENT	commensurable.py attenuation-calibrated precondition (27/27)	commensurable.py
+99acc9651fe2	2026-07-26	F01	railed_bounded_estimator	module	UNVERIFIED		
+d20d51160736	2026-07-26	F18	checker_counts_own_text	site_only	UNVERIFIED		
+16eb53cff37d	2026-07-27	F01	railed_bounded_estimator	module	TEST_PRESENT	propagation_watch.py (repair-propagation watcher, ratcheted manifest)	propagation_watch.py
+24eb378f813e	2026-07-27	F18	checker_counts_own_text	site_only	UNVERIFIED		
+50d15b623b0b	2026-07-27	F18	orphaned_guard_never_invoked	guard_added	TEST_PRESENT	tests/test_known_defects.py (all watchers + guard self-test + named fixtures e.g. IREP_CLIPPED_SATURATES_TO_ZERO, BRODY_	tests/test_known_defects.py
+5b146e510b25	2026-07-27	F01	repair_not_propagated_to_shared_module	module	TEST_PRESENT	tests/test_known_defects.py named regression fixtures (11 passing)	tests/test_known_defects.py
+8c6b9794065a	2026-07-27	F19	corrupt_reference_constant	site_only	TEST_MISSING	arsrh/seals/GUE_EXPECTATION_REREGISTRATION.json	
+400b95e7e4e7	2026-07-27	F18	guard_checks_wrong_quantity	site_only	UNVERIFIED		
+e8618af0a6c6	2026-07-27	F18	checker_counts_own_text	site_only	UNVERIFIED		
+e2b1aeebaafb	2026-07-27	F18	checker_counts_own_text	site_only	UNVERIFIED		
+a2d27d619b4e	2026-07-28	F10	duplicate_units_inflate_n	module	TEST_PRESENT	tests/test_known_defects.py CYCLIC_STRATUM_POOLS_DUPLICATE_ORBITS	tests/test_known_defects.py
+4cb23b65f3ad	2026-07-28	F14	fit_range_includes_saturated_regime	module	TEST_PRESENT	tests/test_known_defects.py (19/19 fixtures)	tests/test_known_defects.py
+0cbce32ede24	2026-07-28	F08	diagnostic_null_assumed_nominal	site_only	TEST_PRESENT	arsrh/cubic/r077_blockboot_calibration.py (jointly-permuted shuffled null)	arsrh/cubic/r077_blockboot_calibration.py
+29dfef623b4b	2026-07-28	F13	variance_ratio_evaluated_at_different_p	guard_added	TEST_PRESENT	tests/test_known_defects.py fixture for neff_calibrated	tests/test_known_defects.py
+f59e1348ed01	2026-07-28	F10	duplicate_units_inflate_n	site_only	UNVERIFIED		
+c9ce408180f3	2026-07-28	F01	railed_bounded_estimator	site_only	UNVERIFIED		
+854563de81f3	2026-07-28	F01	railed_bounded_estimator	site_only	UNVERIFIED		
+5da0c6ccf3cf	2026-07-28	F01	railed_bounded_estimator	guard_added	TEST_PRESENT	cross_substrate/rail_audit.py + fixtures in tests/test_known_defects.py	cross_substrate/rail_audit.py,tests/test_known_defects.py
+e860d2bc60f0	2026-07-28	F01	railed_bounded_estimator	module	UNVERIFIED		
+da170e1d9c0a	2026-07-29	F01	railed_bounded_estimator	site_only	UNVERIFIED		
+ee8f8e8a4c7b	2026-07-29	F01	railed_bounded_estimator	site_only	UNVERIFIED		
+89d892b2c9ca	2026-07-31	F20	unpinned_glob_input_set_drift	site_only	TEST_PRESENT	cross_substrate/hc3_reproduce_bank.py (derives session list from bank, aborts if cache cannot supply it)	cross_substrate/hc3_reproduce_bank.py
+33e55c86a70b	2026-07-31	F01	railed_bounded_estimator	site_only	UNVERIFIED		
+b59857781c7a	2026-07-31	F01	railed_bounded_estimator	site_only	UNVERIFIED		
+0e77c0ac193c	2026-07-31	F01	railed_bounded_estimator	site_only	UNVERIFIED		
+3a3ca904b13d	2026-08-03	F21	algebraic_grid_offset_exceptional_set	site_only	TEST_PRESENT	khinchin/grid_audit.py (lattice-identical offset control); G0f gate in khinchin/gates.py	khinchin/gates.py,khinchin/grid_audit.py
+c5d70f05e7a2	2026-08-12	F09	stale_constant_ref_after_refactor	site_only	UNVERIFIED		
+85b4c1e4f477	2026-08-12	F14	underresolved_reference_grid	module	TEST_PRESENT	derivflow/readjudicate_v151.py (multi-start re-adjudication)	derivflow/readjudicate_v151.py
+7b6047263448	2026-08-14	F19	thinning_proposal_count_fudge	site_only	TEST_PRESENT	bridge/fix2_replicates.py (committed generator reproducing replicates bit-identically)	bridge/fix2_replicates.py
+8c2d7cebea48	2026-08-14	F21	symmetric_offset_double_count	site_only	TEST_PRESENT	comb/run_kag.py (8-seed null-recovery KAG) + executable hand-table gate in comb/singular_series.py	comb/run_kag.py,comb/singular_series.py
+76546ed54b9b	2026-08-14	F15	incomplete_verdict_lattice	guard_added	TEST_PRESENT	blob-SHA freeze assertion in comb/run_measurement.py; import-time schema self-check in calibrator_panel.py; build_points	calibrator_panel.py,comb/run_measurement.py
+adaa8eb85255	2026-08-14	F14	bin_center_mask_includes_boundary	guard_added	TEST_PRESENT	bridge/test_sigma2_equality.py; bridge/verify_bridge.py; comb/verify_comb.py (blob-SHA tamper checks); run-once guards o	bridge/test_sigma2_equality.py,bridge/verify_bridge.py,comb/verify_comb.py
+24a68aee69bf	2026-08-15	F08	null_variance_missing_term	module	TEST_PRESENT	survey/mask_kag.py (mask KAG green + forbidden uniform-box red path fires at |z|=130)	survey/mask_kag.py
+33f9a1b4c018	2026-08-16	F14	underresolved_prediction_quadrature	site_only	TEST_PRESENT	holonomy/verify_holonomy.py extended; C4 KAG red fires at z=-41.7	holonomy/verify_holonomy.py
+be1088ce9e56	2026-08-16	F07	one_sided_threshold	module	TEST_PRESENT	lcap/verify_lcap.py	lcap/verify_lcap.py
+712cb8391976	2026-08-16	F15	first_failure_scan_estimator_bias	guard_added	TEST_PRESENT	lcap/verify_lcap.py pins bias confirmation, withdrawal and misclassification measurement	lcap/verify_lcap.py
+76355435ce5a	2026-08-16	F13	ensemble_mean_estimand_for_per_realization_gate	module	TEST_PRESENT	cross_substrate/validate_fitters.py per-realization arm + UNCERTIFIABLE_RAILED rail guard	cross_substrate/validate_fitters.py
+9ee13cfe3aaa	2026-08-16	F15	lenient_verdict_criteria	guard_added	TEST_PRESENT	fullseq/verify_fullseq.py checks run2_B_sd > 1.0 and the UNFOLD-after-POOL risk factor	fullseq/verify_fullseq.py
+7dee8e146851	2026-08-17	F18	checker_does_not_pin_owned_headline	guard_added	TEST_PRESENT	rigidgate/verify_rigidgate.py cross-pin, red-path confirmed	rigidgate/verify_rigidgate.py
+0696743fa30d	2026-08-17	F18	presence_check_not_value_check	guard_added	TEST_PRESENT	bridge/verify_bridge.py, comb/verify_comb.py value pins, red-path confirmed	bridge/verify_bridge.py,comb/verify_comb.py
+63b29a84c499	2026-08-17	F13	ensemble_mean_estimand_for_per_realization_gate	site_only	TEST_PRESENT	per-realization fraction-exceeding-tolerance arm in arsrh/taskB_falpha.py	arsrh/taskB_falpha.py
+8273ec5e2447	2026-08-17	F13	ensemble_mean_estimand_for_per_realization_gate	site_only	TEST_PRESENT	per-train survival-rate arm in cross_substrate/rf_decoy_battery.py	cross_substrate/rf_decoy_battery.py
+a0df41289f9c	2026-08-17	F17	hardcoded_absolute_paths	module	TEST_PRESENT	verify_all.py board runner	verify_all.py
+7ba78381aaa5	2026-08-19	F17	wait_on_artifact_not_pid	module	UNVERIFIED		
+85dc26977161	2026-08-19	F17	gitignore_pattern_anchoring	site_only	UNVERIFIED		
+ee73c18aeb81	2026-08-19	F15	single_representative_per_class	guard_added	TEST_PRESENT	cross_substrate/verify_brocot.py (pin 2 fires if the retracted class-level claim returns)	cross_substrate/verify_brocot.py
+4b85d43d645f	2026-08-19	F15	argmax_without_location_error_bar	guard_added	TEST_PRESENT	resolution gate (>=2 sem over runner-up) in holonomy/p1_straddle_law.py; verdict UNDERPOWERED_FOR_LOCATION	holonomy/p1_straddle_law.py
+b3a084eafbbc	2026-08-19	F05	ill_conditioned_raw_polyfit	module	TEST_PRESENT	holonomy/condfit.py assert_deg5_unchanged (repair is a no-op at the sealed degree, moved 1.8e-12)	holonomy/condfit.py
+d8df0f1cbc2b	2026-08-19	F15	inert_arm_scored_as_verdict	site_only	UNVERIFIED		
+2d0d98de3ad2	2026-08-19	F15	nonevidence_scored_as_verdict	module	TEST_PRESENT	holonomy/invariance_demo.py records sensitivity 1/1 AND specificity 1/1	holonomy/invariance_demo.py
+1506df3cbc34	2026-08-19	F07	one_sided_threshold	guard_added	TEST_PRESENT	detector_spec.py (red-pathed 4 ways: empty negative set, missing nearest_confusable, untested negative, complete spec ce	detector_spec.py
+098a7bd7a2d1	2026-08-19	F06	argmin_classifier_no_null_option	module	TEST_PRESENT	gate_census/gate1_specificity.py (7 non-member distributions through the gate)	gate_census/gate1_specificity.py
+5cdbc1ef3367	2026-08-19	F06	argmin_classifier_no_null_option	module	TEST_PRESENT	gate_census/sweep_rejected_fits.py	gate_census/sweep_rejected_fits.py
+cd76c9977e1f	2026-08-19	F01	railed_bounded_estimator	guard_added	TEST_PRESENT	detector_spec.ClassSpace (refuses endpoints with no declared beyond-representation) + rail_check; gate_census/rail_censu	gate_census/rail_census.py
+5f4e77e0c7d7	2026-08-19	F16	substring_key_match_conflates_fields	site_only	UNVERIFIED		
+d5f5ab04428d	2026-08-19	F07	one_sided_threshold	module	TEST_PRESENT	gate_census/calibrate_fitpoor.py (DetectorSpec sensitivity 5/5, specificity 2/2)	gate_census/calibrate_fitpoor.py
+814d60d92fa5	2026-08-19	F01	railed_bounded_estimator	guard_added	TEST_PRESENT	railed.py (Bounded.__float__ raises on railed values)	railed.py
+0198f05165d4	2026-08-19	F17	partial_run_rewrites_full_output	guard_added	TEST_MISSING	refusal (SystemExit) in recompute_pvc11 unless allow_partial_write=True; red-path: --limit 3 exits without writing	
+521a4eac69d9	2026-08-19	F01	railed_bounded_estimator	site_only	TEST_PRESENT	c2_acceptance/run_c2_pvc11.py with acceptance verifier sealed before the write (baseline pinned by hash)	c2_acceptance/run_c2_pvc11.py
+b7191a4cef89	2026-08-19	F01	rail_detected_by_proximity_not_pileup	site_only	TEST_PRESENT	bounded_census/measure_rails.py (distinct-ratio criterion)	bounded_census/measure_rails.py
+a82bf89ddbc0	2026-08-19	F07	one_sided_boundary_reporting	site_only	UNVERIFIED		
+0112b5de321c	2026-08-20	F15	inert_arm_scored_as_verdict	guard_added	TEST_PRESENT	bounded_census/discriminator_redpath.py (red-path against every classified site); verify_frozen_blobs.py with ASSERT_MIN	bounded_census/discriminator_redpath.py,verify_frozen_blobs.py
+459c6080a018	2026-08-20	F17	pipe_masks_exit_status	module	TEST_PRESENT	checkrun.sh (demonstrated on passing, failing, and piped cases)	checkrun.sh
+a27252acd212	2026-08-20	F15	incomplete_verdict_lattice	site_only	UNVERIFIED		
+36e96effa3fd	2026-08-22	F18	vacuous_redpath_zero_cases	guard_added	TEST_PRESENT	redpath.py redpath(what, expect_min)/assert_exit + .githooks/commit-msg CHECKRUN consistency hook	redpath.py
+00b2af61f22f	2026-08-22	F17	use_before_definition	site_only	UNVERIFIED		
+f53e5345b067	2026-08-22	F16	case_sensitive_label_matcher	site_only	TEST_MISSING	redpath non-vacuity floor requiring the route to locate all four sites (claimed; not visible in this commit's stat)	
+da41ab8955d6	2026-08-22	F18	audit_detector_syntax_blind_spot	module	UNVERIFIED		
+b559d87404f1	2026-08-22	F18	audit_detector_syntax_blind_spot	module	UNVERIFIED		
+a9d2b1dd7ea2	2026-08-22	F18	audit_detector_syntax_blind_spot	module	UNVERIFIED		
+cad2be54e192	2026-08-22	F18	closure_builder_incomplete	site_only	UNVERIFIED		
+7938dbe2c21c	2026-08-22	F18	get_source_segment_drops_decorators	site_only	TEST_MISSING	mutation/discrimination test at capture time caught it (pre-existing)	
+16682b1622dc	2026-08-22	F16	case_sensitive_label_matcher	site_only	UNVERIFIED		
+3f1076bb4d3e	2026-08-22	F18	checker_samples_single_record	site_only	TEST_PRESENT	overnight_2026_08_23/verify_overnight.py	overnight_2026_08_23/verify_overnight.py
+b2021046959d	2026-08-22	F18	audit_detector_syntax_blind_spot	site_only	UNVERIFIED		
+ac486b95945e	2026-08-22	F18	noop_mutation_reported_applied	guard_added	TEST_MISSING	assertion that the mutant differs from the original; verdicts record the edit made	
+996ff5c9d8a6	2026-08-23	F16	silent_key_miss_drops_stratum	module	TEST_PRESENT	overnight_2026_08_23/serialiser_sensitivity.py (generator for the counterfactual); verify_overnight.py rows	overnight_2026_08_23/serialiser_sensitivity.py,overnight_2026_08_23/verify_overnight.py
+80a8ed1998c2	2026-08-23	F18	checker_prints_failure_text_on_pass	guard_added	TEST_PRESENT	bounded_census/verify_bounded_census.py; overnight_2026_08_22/verify_overnight_b.py (red-pathed on 3 arms)	bounded_census/verify_bounded_census.py,overnight_2026_08_22/verify_overnight_b.py
+17b1b936f3ed	2026-08-23	F15	median_for_existence_question	site_only	TEST_MISSING	redpath non-vacuity floor caught it (pre-existing)	
+b1318aded9bd	2026-08-24	F15	median_for_existence_question	site_only	UNVERIFIED		
+c2424e7074a8	2026-08-24	F15	median_for_existence_question	guard_added	TEST_PRESENT	existence.py red path replaying refl_other (median 0.0 vs 10/127 non-zero)	existence.py
+2743e4bf2797	2026-08-24	F15	median_for_existence_question	site_only	TEST_PRESENT	verify_existence_statistic.py caught it (not in this commit's stat)	verify_existence_statistic.py
+e1fba784f3b2	2026-08-24	F04	grid_dependent_threshold	site_only	UNVERIFIED		
+74a2c0a9dfb8	2026-08-24	F15	relative_statistic_for_absolute_claim	guard_added	TEST_PRESENT	P2b absolute-audibility criterion in brocot_marker_erb_gate.py	cross_substrate/brocot_marker_erb_gate.py
+a54502c98a4d	2026-08-24	F21	universal_family_counted_as_ratio_dependent	site_only	UNVERIFIED		
+758d4756c0f9	2026-08-24	F21	universal_family_counted_as_ratio_dependent	guard_added	TEST_PRESENT	ratiopinned.py red path (pinned count must be 0 at irrational alpha); existence.py TREND red path	existence.py,ratiopinned.py
+6d15afed12d7	2026-08-24	F16	truthiness_skips_zero	site_only	TEST_MISSING	sealed definitional check H1 (gap 0 below horizon) caught it	
+d6738ed0af12	2026-08-24	F15	verdict_head_from_wrong_arms	guard_added	TEST_PRESENT	verify_verdict_lattice.py; verify_reachable_bar.py (eight mutations)	verify_reachable_bar.py,verify_verdict_lattice.py
+21f8ce142b14	2026-08-25	F13	count_scope_mismatch	site_only	UNVERIFIED		
+90cce7d22f13	2026-08-25	F21	index_blind_coincidence_criterion	module	TEST_MISSING	verdictlattice self-test demonstrating claim clause on the C1/C2 pair	
+06c4163333d6	2026-08-25	F18	inert_witness_arm	site_only	UNVERIFIED		
+6ed143ee6d47	2026-08-25	F18	one_sided_redpath	guard_added	TEST_PRESENT	verify_verdict_lattice.py red path 0 (EXISTENCE miss must negate); two-sided inertness check in reachable.py	reachable.py,verify_verdict_lattice.py
+9946462306eb	2026-08-25	F13	count_scope_mismatch	site_only	UNVERIFIED		
+7afb30824281	2026-08-25	F18	independent_check_reuses_same_code	guard_added	TEST_PRESENT	verify_redpath.py (redpath self-test); brute-force recomputation in brocot_beat_target.py	cross_substrate/brocot_beat_target.py,verify_redpath.py
+006f1315120e	2026-08-26	F07	degenerate_positive_control	module	UNVERIFIED		
+f5bac6b75b38	2026-08-27	F04	grid_dependent_threshold	site_only	UNVERIFIED		
+8c7f97c34ed3	2026-08-27	F21	cross_partial_attributed_to_both_operators	site_only	UNVERIFIED		
+92eea0bc0393	2026-08-28	F15	share_read_as_absence	site_only	UNVERIFIED		
+4f376b2119cf	2026-08-28	F15	share_read_as_absence	guard_added	TEST_PRESENT	existence.py PRESENCE red path on the real cue-fraction numbers; framing_dead flag on threadledger	existence.py
+e0536f354759	2026-08-28	F15	selected_max_with_winner_bootstrap	site_only	UNVERIFIED		
+a8403b0471e7	2026-08-28	F15	selected_max_with_winner_bootstrap	guard_added	TEST_MISSING	red paths in modelparams.swept and reachable.Bar rival rule on the real S1 numbers	
+22f6bb647395	2026-09-02	F16	reads_superseded_field	module	TEST_PRESENT	verify_threadledger.py resolver self-test on a both-keys artifact	verify_threadledger.py
+9d94a84d0522	2026-09-02	F16	division_by_zero_falls_through_to_pass	guard_added	TEST_PRESENT	cross_substrate/verify_detune_impossibility.py pin 7 (division-by-zero permanent test)	cross_substrate/verify_detune_impossibility.py
+67e3a80cf1b4	2026-09-02	F17	git_history_simplification	module	TEST_MISSING	red path: removing --full-history makes the Session G pair report SEALED	
+70a5508354af	2026-09-05	F18	refusal_path_untested	module	TEST_PRESENT	cross_substrate/verify_decorrelation_battery.py pin 6 (compose bug permanent test)	cross_substrate/verify_decorrelation_battery.py
+50d9ac9a3729	2026-09-05	F18	syntactic_detector_for_semantic_defect	site_only	TEST_PRESENT	aggregate_dispersion_triage.py prints FALSE POSITIVE on its own top rows	aggregate_dispersion_triage.py
+a3ca61cb6afa	2026-09-05	F18	validation_left_in_uncommitted_driver	guard_added	TEST_MISSING	negative control g2_Nv([0,0,0,1,0,1],13) raises; positive control 212 curves still pass	
+089a5593b6c2	2026-09-05	F15	discriminating_flag_conflates_causes	module	TEST_PRESENT	verify_detune_impossibility.py pins 4/4b (ruler-dependence, retraction token)	cross_substrate/verify_detune_impossibility.py
+7f493be9de61	2026-09-05	F13	aggregate_banked_without_spread	guard_added	TEST_PRESENT	verify_aggregate.py (four refusals, four acceptances)	verify_aggregate.py
+74cb9bc320e1	2026-09-06	F18	self_contamination_grep_counts_instrument	site_only	UNVERIFIED		
+c8be6235e86c	2026-09-06	F16	bare_substring_match_on_short_stem	site_only	UNVERIFIED		
+b4f6666b75a9	2026-09-08	F18	hardcoded_outcome_string	site_only	TEST_PRESENT	derivflow/verify_zbeta_correlated_error.py	derivflow/verify_zbeta_correlated_error.py
+6859c5373c11	2026-09-08	F15	fit_exponent_theorem_fixes	guard_added	TEST_PRESENT	approximability/verify_F_window_exponent.py (red-pathed on 5 injections)	approximability/verify_F_window_exponent.py
+a4c91f311fd3	2026-09-08	F15	shape_parameter_as_level_proxy	guard_added	TEST_PRESENT	derivflow/verify_tau_vs_kstar_census.py (4 injections)	derivflow/verify_tau_vs_kstar_census.py
+987ae6c95740	2026-09-08	F18	guard_module_without_call_sites	guard_added	TEST_PRESENT	verify_guard_usage.py (a guard dropping to zero consumers fails; red-pathed on 3 injections)	verify_guard_usage.py
+20224ebeee9e	2026-09-09	F18	hardcoded_outcome_string	site_only	TEST_PRESENT	derivflow/verify_seed_roster.py	derivflow/verify_seed_roster.py
+b77ecf663fb6	2026-09-09	F17	pipe_masks_exit_status	site_only	UNVERIFIED		
+2c5adbf180b9	2026-09-09	F17	pipe_masks_exit_status	guard_added	TEST_MISSING	.githooks/commit-msg provenance check (fabricated CHECKRUN refused)	
+5aa3b0d7fa52	2026-09-09	F21	float_inversion_to_recover_integer	site_only	TEST_PRESENT	cross_substrate/verify_coherence_ranking_census.py (4 injections)	cross_substrate/verify_coherence_ranking_census.py
+74c804fb049e	2026-09-09	F01	railed_bounded_estimator	guard_added	TEST_PRESENT	bridge/verify_dpp_boundary.py (asserts the railed refusal fires)	bridge/verify_dpp_boundary.py
+1d7be3c533e1	2026-09-10	F07	ordered_known_answer_gate_blind	guard_added	TEST_PRESENT	verify_knownanswer.py (Gate D red-path 17%/50% fire, 1%/2% not)	verify_knownanswer.py
+0add84fb6c45	2026-09-10	F14	numerical_cdf_inversion_interpolation_floor	site_only	UNVERIFIED		
+93587fe3fcbe	2026-09-10	F09	typed_literal_not_read_from_artifact	site_only	UNVERIFIED		
+f645ae5955e1	2026-09-11	F09	typed_literal_not_read_from_artifact	guard_added	TEST_PRESENT	derivflow/verify_recert.py (prints typed-reference defect; 5 red-paths)	derivflow/verify_recert.py
+df851aa3c411	2026-09-13	F18	invariant_transform_vacuous_null	guard_added	TEST_PRESENT	verify_knownanswer.py (damping map + rescaling control); derivflow/verify_recert.py (full 80/180-cell surface)	derivflow/verify_recert.py,verify_knownanswer.py
+548d00d07e19	2026-09-14	F13	fit_covariance_ignores_shared_replicate_correlation	site_only	UNVERIFIED		
+0ace8dff94f0	2026-09-14	F09	copy_drift_reimplemented_estimator	module	TEST_PRESENT	verify_knownanswer.py (gate vs instrument bit-identity; forced non-monotone input must raise)	verify_knownanswer.py
+3adcd5afd9b6	2026-09-14	F02	untagged_estimator_provenance_conflation	guard_added	TEST_PRESENT	verify_spacings.py	verify_spacings.py
+e6cbb625a26c	2026-09-14	F09	undeclared_instrument_constant	guard_added	TEST_PRESENT	derivflow/verify_declared_params.py (ratchet census)	derivflow/verify_declared_params.py
+eb8f68ebbfcf	2026-09-14	F13	fit_covariance_ignores_shared_replicate_correlation	site_only	UNVERIFIED		
+2c7e97b36e26	2026-09-14	F17	provenance_hook_ignores_newer_run	module	TEST_PRESENT	.githooks/commit-msg supersession check; verify_guard_usage.py discovery	verify_guard_usage.py
+9d2bfd29f5d4	2026-09-15	F13	absolute_sigma_true_under_misspecification	guard_added	TEST_PRESENT	derivflow/paper/verify_paper_numbers.py (derives cov/boot ratios, recomputes degeneracy)	derivflow/paper/verify_paper_numbers.py
+5e15d18d452c	2026-09-15	F13	error_model_picked_by_inspection	guard_added	TEST_PRESENT	verify_errormodel.py; derivflow/verify_lineage_coverage.py	derivflow/verify_lineage_coverage.py,verify_errormodel.py
+b7256d3c1c2b	2026-09-15	F13	degenerate_fit_parameterization	guard_added	TEST_PRESENT	sealgen.sh pre-commit undeclared-dependency check; derivflow/verify_declared_params.py (Param value= form)	derivflow/verify_declared_params.py,sealgen.sh
+8e0b5b21f79c	2026-09-16	F09	undeclared_instrument_constant	guard_added	TEST_PRESENT	ring/verify_ring.py R4b (delta=0.05 ratio must stay < 0.8), R4 >=3 witnesses	ring/verify_ring.py
+0bcbe1783712	2026-09-17	F14	sup_over_grid_excludes_endpoint	site_only	TEST_PRESENT	rails rail_ok / zero_mode_rail in ring/stage2_nonnormal.py	ring/stage2_nonnormal.py
+92c781163878	2026-09-17	F14	unconverged_fixed_point_linearisation	site_only	UNVERIFIED		
+86b89a941b12	2026-09-17	F16	fallback_emits_value_instead_of_unreadable	guard_added	TEST_PRESENT	ring/verify_ring.py R12 (fallback counts pinned, never read)	ring/verify_ring.py
+497a61f84fd1	2026-09-20	F17	tree_walker_descends_nested_worktrees	module	UNVERIFIED		
+09a76ea69c2d	2026-09-20	F18	printed_verdict_unpinned	guard_added	TEST_PRESENT	ring/verify_ring.py (17 pins, red-pathed by in-memory mutation)	ring/verify_ring.py
+9e1a922bb6f9	2026-09-20	F07	one_sided_parameter_sweep	guard_added	TEST_PRESENT	ring/verify_ring_redpath.py (33 cases); verify_seal_order.py	ring/verify_ring_redpath.py,verify_seal_order.py
+3b60a329af62	2026-09-25	F17	memory_exhaustion_unbounded_resident	module	TEST_PRESENT	llmspec/verify_fp32_equivalence.py (bit-identity + redpath)	llmspec/verify_fp32_equivalence.py
+1f99120313c3	2026-09-25	F02	local_kde_unfold_absorbs_long_range	module	TEST_PRESENT	llmspec/verify_s3stats.py (Poisson red-path)	llmspec/verify_s3stats.py
+64d2d16377c7	2026-09-25	F17	memory_exhaustion_unbounded_resident	site_only	UNVERIFIED		
+cb4cb9f56f53	2026-09-25	F21	fixed_point_scale_iteration_collapse	module	TEST_PRESENT	llmspec/verify_stage3_estimators.py (t2.5 reproduces collapse)	llmspec/verify_stage3_estimators.py
+d66488a6b7f8	2026-09-25	F21	fixed_point_scale_iteration_collapse	module	UNVERIFIED		
+de569e1057e4	2026-09-26	F18	invariant_transform_vacuous_null	site_only	UNVERIFIED		
+af20378430c5	2026-09-26	F21	default_config_leakage	module	UNVERIFIED		
+37fd663db8be	2026-09-26	F17	retry_misses_error_class	module	UNVERIFIED		
+a2a5d0bebb72	2026-09-27	F21	default_config_leakage	site_only	UNVERIFIED		
+437184fe208b	2026-09-27	F21	fp16_grad_underflow_loss_scale	site_only	TEST_PRESENT	llmspec/armb/grad_underflow_test.py	llmspec/armb/grad_underflow_test.py
+a6aeb59d4a8b	2026-09-28	F17	jsonl_blank_line_parse_crash	site_only	UNVERIFIED		
+c9b96740aa5b	2026-09-28	F16	gate_not_fail_closed	guard_added	TEST_PRESENT	llmspec/armb/test_queue_failclosed.py (12 cases)	llmspec/armb/test_queue_failclosed.py
+2a4262cd940c	2026-10-01	F20	wrong_checkpoint_lineage_assumed	guard_added	TEST_PRESENT	llmspec/olmo_main_provenance.py	llmspec/olmo_main_provenance.py
+3a7cc46e54aa	2026-10-02	F07	calibrator_bias_equals_finding	site_only	TEST_PRESENT	llmspec/armb/verify_pdyn_c9.py	llmspec/armb/verify_pdyn_c9.py
+ddd8e235dfe5	2026-10-03	F17	entry_point_branch_ignores_mode	site_only	UNVERIFIED		
+6fb220ce17ef	2026-10-03	F17	pgrep_self_match	module	UNVERIFIED		
+6a4b1fc95e15	2026-10-03	F08	null_refits_baseline_per_permutation	site_only	TEST_PRESENT	llmspec/divisor/verify_divisor_strat.py	llmspec/divisor/verify_divisor_strat.py
+3992fd24abf1	2026-10-07	F16	fail_open_dict_get_default	module	TEST_PRESENT	specarith/ph6/rulings.py (Layer B rulings as code) + dry run (RP14/RP16 INAPPLICABLE via fail-closed Reach)	specarith/ph6/rulings.py
+1fc35528aa7a	2026-10-07	F14	signed_value_in_error_bound	module	TEST_MISSING	assert eps > 0; class-tail underflow assertion; ruling unit tests	
+2932ce734c3f	2026-10-07	F20	inputs_not_verified_against_seal	guard_added	TEST_MISSING	gates.check_inputs (REFUSED on non-sealed pre-read dir/data); make_seal_json --dry refuses mismatches	
+6b535ad6036e	2026-10-07	F15	dead_arm_scored_as_verdict	site_only	UNVERIFIED		
+02329af9068e	2026-10-07	F09	copy_drift_reference_constant	module	UNVERIFIED		
+1e3b09273121	2026-10-09	F18	verifier_expectation_wrong_no_positive_control	guard_added	TEST_PRESENT	dryrun_r2.py planted_mu1 surrogate per bin (must PASS); make_seal_json requires it	specarith/ph2r2/dryrun_r2.py
+aede7b9a5216	2026-10-09	F19	sign_error_normal_cdf_via_erfc	site_only	UNVERIFIED		
+56c8bff9f2d3	2026-10-09	F18	witness_cannot_fire	guard_added	TEST_PRESENT	dryrun_r2.py witness fire/control points; make_seal_json requires FIRED and CONTROL_OK	specarith/ph2r2/dryrun_r2.py
+41e26e42d102	2026-10-10	F14	euler_maclaurin_cutoff_too_small	site_only	TEST_MISSING	zeta_em.check() vs mpmath (6e-12/2e-10/4e-10)	
+3a6f30afce21	2026-10-10	F18	reference_shares_flaw	guard_added	TEST_PRESENT	specarith/cs4/sparse_check_ref.py (50-digit mpmath cs4ref reference)	specarith/cs4/sparse_check_ref.py
+91f74031073e	2026-10-11	F13	inverse_variance_pooling_estimated_weights	site_only	TEST_MISSING	s2read refuses non-pinned weights; make_seal_json checks	
+ee4b9be39c19	2026-10-11	F19	transcribed_published_formula_sign_error	module	TEST_PRESENT	specarith/cs4/check_ratios_j.py (rebuilds every J* from the definition; '-' red path) + coincidence-limit rho4 check; ch	specarith/cs4/check_ratios_j.py,specarith/cs4/check_s13_stage2.py
+421b5ce39687	2026-10-12	F14	batched_broadcast_bug_scalar_selftest_blind	site_only	TEST_MISSING	batched == single-point evaluation check (max diff 0.0); U(N) T5 gate	
+fd1432316ca6	2026-10-13	F14	newton_accept_on_step_only	guard_added	TEST_PRESENT	cbe.py self-test V4 (no doubled roots on 1e4 matrices; red path gate=False doubles 108) + certify(); self-tests now exit	specarith/cs4/cbe.py
+ef7119f4b992	2026-10-13	F14	newton_accept_on_step_only	guard_added	TEST_PRESENT	cbe.py self-test V1-V4 (V4 red path)	specarith/cs4/cbe.py
