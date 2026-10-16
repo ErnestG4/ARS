@@ -105,7 +105,7 @@ SPEC = {
     "run_fungal_nns:classify": dict(kind="F06_label", arg="spacings", get="best"),
     "verify.tier1_lfunction_guard:classify": dict(kind="F06_label", arg="spacings", get="best"),
     "sessionK.nns_stats:classify_nns": dict(kind="F06_label", arg="positions", get="verdict"),
-    "universality:compute_nns": dict(kind="F06_label", arg="positions", get=".best"),
+    "universality:compute_nns": dict(kind="F06_label", arg="positions", get=".best_fit"),
     # F10
     "phase31b.loo_influence:loo_aggregate_influence": dict(kind="UNTESTED", why="F10 test defective (witness pair "
                                                                                 "did not split)"),
