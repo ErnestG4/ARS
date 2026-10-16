@@ -5,7 +5,12 @@ SELECTION RULE (committed before this script is first run; it decides which comm
 1. Universe: every commit reachable from any non-tag ref of the legacy repo (`git log --all` minus tags:
    local heads, origin remotes, refs/original, refs/pre-migration, refs/archive, worktree HEADs). The
    repo carries rewritten copies of the same commit (the 2026-06-03 scrub and the 2026-09-21 email
-   normalisation), so commits are DEDUPED by (author date, ISO strict) + (full message). Each deduped
+   normalisation), so commits are DEDUPED by (author date, ISO strict) + (message with trailer lines
+   removed: `Co-Authored-By:`, `Claude-Session:` and the Claude Code "Generated with" line). AMENDED 2026-10-16 before any
+   sweep result existed: the first run keyed on the full message and left 2,876 rows against 1,849
+   (date, subject) groups; the duplicates differed only by trailers the rewrite stripped (Co-Authored-By in
+   1,023 groups, Claude-Session in 335 more). With both stripped: 1,852 deduped commits.
+   Each deduped
    row keeps one canonical hash, preferring in order: reachable from refs/remotes/origin/*, then
    refs/heads/*, then anything else. All other hashes are kept as aliases.
 2. Keyword screen on the FULL message (subject + body), case-insensitive, whole-word, regex KEYWORDS
@@ -39,6 +44,9 @@ KEYWORDS = re.compile(
 )
 
 
+TRAILER = re.compile(r"^(Co-Authored-By:.*|Claude-Session:.*|.*Generated with \[Claude Code\].*)$\n?", re.IGNORECASE | re.MULTILINE)
+
+
 def git(*args):
     return subprocess.run(["git", "-C", str(LEGACY), *args], check=True,
                           capture_output=True, text=True).stdout
@@ -61,7 +69,7 @@ def main():
         if not rec:
             continue
         h, date, msg = rec.split("\x1f", 2)
-        msg = msg.strip()
+        msg = TRAILER.sub("", msg).strip()
         groups.setdefault((date, msg), []).append(h)
 
     def rank(h):
