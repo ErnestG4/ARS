@@ -9,10 +9,11 @@ ARSv2 never writes to it and never imports from a live checkout of it.
 |---|---|
 | legacy repo | `/home/combust/fmexplorer/criticality_tool` |
 | read-only worktree | `/home/combust/fmexplorer/ARS_legacy_main` |
-| pinned commit | `79a79208c6a97573a673084b8113a74a385781e9` (legacy `main`, 2026-10-07, release 2026.10.07) |
+| pinned commit | `fe9176617e13f422d28e849532be0a61dc8a918b` (`origin/main`, 2026-10-12, "Merge pull request #3 from ErnestG4/specarith") — the public `main` the independent review read |
 | HEAD | detached; files `chmod a-w` |
 
-Created 2026-10-16 with
+Created 2026-10-16 at `79a79208` (the local `main` ref, which is STALE: 190 commits behind `origin/main`), then
+re-pinned the same day to `fe91766` when the review named it. Created with
 `git -C criticality_tool worktree add --detach ../ARS_legacy_main 79a79208…`.
 
 A path is not a pin. Any ARSv2 code or document that cites legacy content cites **this commit hash**, and

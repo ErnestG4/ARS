@@ -212,9 +212,9 @@ legacy code; maths checked):
 
 Further points from the same discussion, carried as amendments:
 
-- **A1 — Inputs.** `ARS_INDEPENDENT_REVIEW_2026-10-14.md` was not found on this machine at filing time
-  (`CC_RECS_REVIEW_RESPONSE.md` is in Will's Downloads; `REVIEW_RESPONSE_2026-10.md` is in the legacy
-  `specarith` branch, `e77e2b06`). Until it is supplied, it is UNVERIFIED as an input.
+- **A1 — Inputs.** All three are filed verbatim under `inputs/`, pinned by sha256 in `inputs/MANIFEST.md`.
+  (`ARS_INDEPENDENT_REVIEW_2026-10-14.md` arrived 2026-10-16, after the founding commit.) The review's three
+  test scripts are not on this machine; numbers attributed to them are UNVERIFIED until re-derived.
 - **A2 — History.** There is no development history before ~2026-05-05 (Will). The legacy git history starts
   2026-05-07. Task 0's sources are therefore: the legacy history itself, the pre-scrub bundle
   (`criticality_tool/internaldocs/ARS-prescrub-20260603-010118.bundle`), `pll_bank.py`, `RESULTS.md`
@@ -233,7 +233,7 @@ Further points from the same discussion, carried as amendments:
   The seal names those stimulus tables (timings only, no spikes) as allowed pre-gate reads.
 - **A6 — Where things live (Will's call, 2026-10-16).** Engine v2 and the claim ledger live in this repo,
   `ARSv2` (greenfield). The legacy repo is read through a clean, read-only worktree pinned to legacy `main`
-  (see `LEGACY.md`). A Forgejo remote is Will's to create and push.
+  (see `LEGACY.md`; pinned to `origin/main` `fe91766`, not the stale local `main` `79a79208`). A Forgejo remote is Will's to create and push.
 - **A7 — Compute guards.** Memory cap per worker (`systemd-run --user -p MemoryMax=` or RLIMIT_AS), worker
   count set from `MemAvailable`, chunked checkpoints with byte-identical resume. Char (4-core i5) gets the
   long, light gate batteries; heavy work stays on the workstation.
