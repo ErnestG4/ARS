@@ -470,9 +470,20 @@ def worker(tree, entries):
                 res = t_F20_file(sp)
             else:
                 mod, fn = e["callable"].split(":")
-                with contextlib.redirect_stdout(io.StringIO()):
-                    m = importlib.import_module(mod)
-                f = getattr(m, fn)
+                via = "import"
+                try:
+                    with contextlib.redirect_stdout(io.StringIO()):
+                        m = importlib.import_module(mod)
+                    f = getattr(m, fn)
+                except ModuleNotFoundError:
+                    # PATTERNS.md A5: the module's import chain needs a package that is not in the tree; extract
+                    # the one self-contained definition verbatim from the archived file and run it alone.
+                    import ast
+                    src = (root / (mod.replace(".", "/") + ".py")).read_text()
+                    node = [n for n in ast.parse(src).body if isinstance(n, ast.FunctionDef) and n.name == fn][0]
+                    ns = {"np": np}
+                    exec(compile(ast.get_source_segment(src, node), f"{mod}:{fn}", "exec"), ns)
+                    f, via = ns[fn], "A5_verbatim_def"
                 if sp["kind"] == "F02F04_scalar":
                     res = dict(F02=t_F02_scalar(f, sp), F04=t_F04_g1(f, sp))
                     res["result"] = "RED" if "RED" in (res["F02"]["result"], res["F04"]["result"]) else "GREEN"
@@ -486,7 +497,7 @@ def worker(tree, entries):
         except Exception as ex:
             res = dict(result="ERROR", error=f"{type(ex).__name__}: {str(ex)[:300]}",
                        trace=traceback.format_exc()[-1500:])
-        res.update(id=e["id"], callable=e["callable"], tree=tree, rev=want, kind=sp["kind"],
+        res.update(via=locals().get("via", "n/a"), id=e["id"], callable=e["callable"], tree=tree, rev=want, kind=sp["kind"],
                    sites=e["sites"], seconds=round(time.time() - t0, 1))
         out.write_text(json.dumps(res, indent=1, default=float) + "\n")
         print(e["id"], res["result"], f"{res['seconds']}s", flush=True)
