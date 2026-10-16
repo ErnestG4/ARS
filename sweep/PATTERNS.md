@@ -1,0 +1,184 @@
+# Task 0b — defect-family catalogue (sealed before any site is searched)
+
+This file, `families.py`, `family_map.tsv` and `site_signatures.py` are committed together, **before** the
+first site search. They select which code gets tested and how, so under the standing rule they precede the
+quantities they act on.
+
+## What came before
+1. **Step 1** (`list_defect_commits.py`): a keyword screen over all 1,852 deduplicated legacy commits →
+   803 selected.
+2. **Step 2** (`classify/`, `merge_classify.py`): six classifiers read every selected commit's message and
+   diff → `classified.jsonl`.
+   - Kinds: CODE_DEFECT 318, CLAIM_RETRACTION 162, PROCESS_DEFECT 91, DOC_DEFECT 59, NOT_DEFECT 173.
+   - The classifiers' output is **model-written**. It is a candidate list, not a finding. Every site the
+     sweep reports is re-read in the legacy source before it is called a defect.
+3. **Step 2b** (`families.py`): 246 code-bearing raw pattern names (396 rows) → 21 families. The mapping
+   refuses to run if any name is unmapped or mapped twice.
+
+## Families and tiers
+
+| family | tier | rows | shape |
+|---|---|---|---|
+| F01 | A | 46 | clipped / railed / truncated bounded estimators |
+| F02 | A | 13 | unfolding mismatched to density or scale |
+| F03 | A | 3 | Farey-band / RF axis collapse |
+| F04 | A | 7 | output tied to the unit of t |
+| F05 | A | 14 | counting-function fit unfolds |
+| F06 | A | 6 | argmin-to-surmise classifier, no reject option |
+| F10 | A | 7 | superposition / pooling before a spacing or RF statistic |
+| F11 | A | 6 | event extraction that manufactures repulsion |
+| F12 | A | 4 | stride decimation / positional slicing before a pair statistic |
+| F19 | A | 20 | RMT / arithmetic generators and reference formulas |
+| F20 | A | 8 | data completeness and input pinning |
+| F14 | B (A for large phase) | 41 | numerical precision, grids, convergence |
+| F08 | B | 17 | null / surrogate calibration |
+| F09 | B | 16 | copy drift of estimators and constants |
+| F13 | B | 29 | error models, weights, rates, denominators |
+| F16 | B | 13 | fail-open lookups |
+| F17 | B | 26 | harness, shell, paths |
+| F07 | C | 18 | one-sided calibration; calibrator realism |
+| F15 | C | 34 | verdict and inference design |
+| F18 | C | 44 | checker and audit tooling |
+| F21 | C | 24 | arc-local or external code |
+
+- **Tier A:** grep every site, dispose of each hit, and run the family's red-path test at every testable
+  site.
+- **Tier B:** grep inventory; a mechanical test where one exists, otherwise dispose by reading.
+- **Tier C:** no grep. These become ARSv2 construction-time rules and ledger inputs.
+
+## Site universe and signatures
+- **Universe:** the tip of every legacy branch (local and origin), via `git grep`, deduplicated by
+  (blob, line).
+- **Files:** `*.py`; F17 also searches `*.sh`.
+- **Exclusions:** `archive_v1grid/` and `.claude/`.
+- **Signatures:** in `site_signatures.py`. They are recall-oriented PCREs: they find candidates and decide
+  nothing.
+
+## Disposition rule for each hit (sealed)
+1. **FP**: the hit does not instantiate the family's defective shape. One-line reason required.
+2. **SHAPE**: it does. Then exactly one of:
+   - **RED**: the family's red-path test was run on this site's code and reproduced the original symptom.
+   - **GREEN**: it was run and did not.
+   - **UNTESTABLE_INLINE**: the shape sits in driver code with no callable entry point. The reason is stated;
+     the site stays a shape finding and is **not** promoted to RED.
+3. Each SHAPE site is also tagged:
+   - **FIXED_SITE**: the place an earlier commit already fixed;
+   - **KNOWN_UNFIXED**: a classifier row says `not_fixed`;
+   - **MISSED**: neither. These are the sweep's product.
+4. Linking a SHAPE site to the standing claims it feeds is Task 2's job. The sweep records the path only.
+
+A test is run on legacy code only by **importing** it from the read-only worktree (`ARS_legacy_main`, pinned
+`fe91766`) or from a blob at a recorded hash, with `PYTHONDONTWRITEBYTECODE=1`. Legacy drivers without a
+`__main__` guard are never imported (importing them runs them). Their sites are UNTESTABLE_INLINE unless the
+shape is a single expression that can be evaluated verbatim. In that case the verbatim text and its blob are
+recorded.
+
+## Red-path tests for tier A (sealed numbers)
+
+Shared settings:
+- synthetic n = 10,000 events, 20 seeds;
+- KS critical value at n = 10⁴, α = 0.01: 1.628/√n = 0.0163;
+- every test carries a **witness pair**: a known-defective legacy site that must turn RED, and a correct
+  reference implementation in the test that must stay GREEN. A test whose witness pair does not split is
+  void.
+
+**F01 (rail).**
+- Input: gamma-renewal spacings, shape 0.3 (clustered, so R₂ > 1 near 0 and ∫₀¹(1 − R₂) < 0), plus a Brody
+  fit on the same spacings.
+- RED if ≥ 19 of the 20 seeds return exactly the bound value (a pileup; the legacy TOOLKIT §9.C
+  distinct-ratio rule needs n ≥ 100, so at n = 20 the exact-bound count is used instead).
+- Witness: `arithmetic_toolkit.pair_correlation_full`'s clipped `repulsion_integral` must be RED; the
+  unclipped reference GREEN.
+
+**F02 (unfold).**
+- (i) Inhomogeneous Poisson with rate 1 + 0.9·sin(2πt/2000). After the site's unfold, the KS of spacings
+  against Exp(1) must be ≤ 0.0163 in ≥ 18/20 seeds. RED otherwise.
+- (ii) GUE N = 2000, semicircle density. After the site's unfold, Σ²(L = 10) must lie within ±20% of the GUE
+  formula. RED if it is outside, or above the Poisson value 10.
+- Witness: `unfold_unit_mean` (global mean) must be RED on (i); a local unfold with k = 50 event-count
+  bandwidth GREEN.
+
+**F03 (band collapse).**
+- Input: Poisson with a period-7 component (every 7th event displaced onto a lattice).
+- RED if the per-band pooled spacing samples are pairwise indistinguishable (max two-sample KS between
+  bands ≤ the α = 0.01 critical value for the band sizes) **and** no band separates the injected period from
+  a matched pure Poisson.
+- Witness: `joint_q_profile` must be RED; a mod-1 phase readout (|m₁| at f = 1/7) GREEN.
+
+**F04 (units, = G1).**
+- Run the site on t and on 1000·t. A unit-free output that changes by more than 1e-9 relative is RED.
+- An output that declares physical units is exempt only if the declared transform holds exactly.
+- Witness: `padic_amplitude_v4` must be RED; any unfolded-spacing statistic GREEN.
+
+**F05 (counting-function unfold).**
+- (i) GUE N = 2000, unfolded by the site. The binned unfolded density (20 bins) must have χ² p ≥ 0.01
+  against flat, and mean spacing 1 ± 0.01.
+- (ii) Synthetic degree-2 L-function heights drawn from the degree-2 density. Unfolded with the site's
+  counting function, the mean spacing must be 1 ± 0.02. RED otherwise.
+- Witness: `run_second_order.py`'s degree-1 formula on degree-2 heights must be RED (mean ≈ 0.72); the
+  degree-2 formula GREEN. Expression evaluated verbatim: the driver has no guard.
+
+**F06 (no reject).**
+- Inputs: a perfect clock t_k = k, and a jittered clock with σ = 0.05.
+- RED if the classifier returns Poisson, GOE or GUE for either input.
+- Witness: `arithmetic_toolkit._classify` must be RED; a classifier with a reject option GREEN.
+
+**F10 (superposition).**
+- (i) K = 10 independent gamma(shape 4) renewal trains. Each train alone has a mass < 0.3 fraction below
+  Poisson's 0.259. The site's pooled statistic is RED if it is read as the per-train class while sitting
+  within 0.0163 KS of Exp(1).
+- (ii) RF on K = 10 concatenated unfolded GUE sequences of equal length: RED if |a_K| exceeds the 99th
+  percentile of the other |a_q|, q ≤ 50.
+- Witness: (ii) on `ramanujan_fourier` with concatenation must be RED; per-object RF averaged GREEN.
+
+**F11 (extraction).**
+- Input: AR(1) Gaussian noise, φ = 0.9, 10⁵ samples, with no events in it.
+- RED if the events extracted by the site's rule have a mass < 0.3 fraction below 0.13, i.e. half of
+  Poisson's 0.259: repulsion manufactured from noise.
+- Witness: `scipy.signal.find_peaks` with prominence must be RED; Poisson thinning of the same samples
+  GREEN.
+
+**F12 (decimation).**
+- Input: GUE N = 2000 bulk. ⟨r̃⟩ on the full sequence ≈ 0.60 (the reference value is fetched from Atas et al.
+  2013 before the run, and is UNVERIFIED until then).
+- After the site's decimation or slice, RED if ⟨r̃⟩ moves by more than 0.02.
+- Witness: stride-2 decimation must be RED; a contiguous bulk window (the central 80% of eigenvalues by
+  index) GREEN.
+
+**F14 (large phase).**
+- Compute Σ_k e^{2πi f t_k} in float64 for f·t up to 10¹⁰, against an evaluation with the phase reduced
+  mod 1 in exact integer + fractional arithmetic.
+- The phase error threshold is 1e-6 rad, which is reached at |argument| ≈ 4.5·10⁹ in float64.
+- RED if the site's banked inputs reach |argument| ≥ 10⁹. The magnitudes are read from the site's inputs and
+  recorded.
+
+**F19 (generators and references).** The known answers:
+- **GUE generator:** semicircle radius 2 ± 0.02 at the code's normalisation; diagonal variance matches the
+  stated β.
+- **β-Hermite tridiagonal (β = 2):** diagonal ~ N(0, 2).
+- **Σ² reference formulas:** match the numerically integrated exact two-point function within 1% at
+  L ∈ {1, 5, 10}.
+- **erfc-as-Φ:** Φ(1) = 0.8413 ± 1e-4.
+- **Wigner surmise constants:** unit mean and unit norm to 1e-10.
+- A disagreement at a site is RED.
+
+**F20 (completeness).** For every zero list a site loads (the file is located and hashed):
+- for ζ, the count must match the Riemann–von Mangoldt N(T) at the top of the list within ±2;
+- no gap is below 10⁻³ or above 5 mean spacings;
+- RED otherwise.
+- L-function lists must state their degree and conductor; if they don't, the site is UNTESTABLE.
+
+## Tier B
+- **F08:** the null exceedance rate implied by the site's draw count and SD convention is computed by
+  simulation: P(z > 2) with N draws, ddof = 0 or 1. It is RED if > 5% where the site reads z > 2 as
+  significant.
+- **F09:** AST-normalised body hashes per canonical estimator name across sites (distinct hashes =
+  drift); reference constants against one table, with the values fetched from primary sources.
+- **F13, F16, F17:** disposition by reading, with the rule above.
+- **F14** apart from large phase: disposition by reading.
+
+## What this sweep can and cannot show
+- It finds other sites of shapes that were already found once. It cannot find a defect class nobody ever
+  reported.
+- A RED site shows the shape reproduces its symptom on a constructed input. Whether that changed a banked
+  result is a separate question, for Task 2's trace and Task 3's re-reads.
