@@ -182,3 +182,36 @@ Shared settings:
   reported.
 - A RED site shows the shape reproduces its symptom on a constructed input. Whether that changed a banked
   result is a separate question, for Task 2's trace and Task 3's re-reads.
+
+## Amendments (before any red-path test was written or run)
+
+- **A1 — recall (signatures).** The first search recalled 7 F06 paths against the 19 in the legacy
+  `gate_census/GATE_CENSUS.md` duplicate hunt. Three signatures were added and none removed, and that census
+  is now a recall witness the search must satisfy (`site_signatures.py`). Recall witnesses for other
+  families are added wherever an independent legacy census exists.
+- **A2 — F03 "matched pure Poisson".**
+  - As written, the injected train and a fresh Poisson train differ in their spacing **marginal** (moving
+    every 7th event changes spacings). Every band would then separate them for a non-arithmetic reason, and
+    the test could not tell axis collapse from a marginal shift.
+  - "Matched" is therefore the **spacing-shuffle of the injected train**: the same multiset of spacings,
+    with the phase alignment destroyed.
+  - `q_max = 30`, the deployed Phase 22a value (`phase22a/ars_classify.py:30`).
+  - The per-band samples are captured by wrapping `arithmetic_toolkit._classify` during the call, so the
+    test reads the site's own data path rather than a re-implementation.
+- **A3 — F20 criterion replaced.** The sealed rule (top-of-list count within ±2, gaps in [10⁻³, 5]) cannot
+  detect a single missing zero: the count moves by 1 and the gap is about 2 mean spacings. Its witness pair
+  could never split.
+  - Replacement (Turing-style). With N(T) = θ(T)/π + 1 + S(T), and at T = γ_k⁺, N = k, the quantity
+    k − N_smooth(γ_k) equals S(γ_k⁺), whose mean is +½.
+  - A missing zero shifts every later value by −1; a duplicate shifts them by +1.
+  - Rule: in every window of 50 consecutive zeros, the mean of k − N_smooth(γ_k) must lie in [0, 1].
+    The band is the midpoint between complete (½), missing (−½) and duplicate (1½), so it is derived,
+    not tuned. The window of 50 is a noise control.
+  - Here N_smooth(T) = (T/2π)·log(T/2π) − T/2π + 7/8, valid for ζ.
+  - Witness: the first 200 ζ zeros from mpmath (GREEN), and the same list with zero #100 removed (RED).
+- **A4 — F04 input size.** One-unit bins on t in milliseconds need about 10⁷ bins at n = 10⁴. F04 uses
+  n = 2,000 with mean spacing 0.05 s (T ≈ 100 s → 10⁵ bins in ms).
+- **A5 — legacy code without a `__main__` guard.** A function definition is extracted verbatim from the
+  pinned blob with `ast` and executed on its own, with numpy in its namespace, only when it is
+  self-contained. The blob hash is recorded. This is how F05's witness (`run_second_order.py`
+  `unfolded_spacings_lfunction`) is reached.
