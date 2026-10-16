@@ -1,0 +1,18 @@
+{
+ "site": "beta-Hermite tridiagonal, off-diagonal chi_{beta k} unscaled",
+ "invariant": "Var(diag) / (E[b_k^2]/k) = 2/beta for Dumitriu-Edelman, either scaling",
+ "red_ratio": 0.4989428534671803,
+ "green_ratio": 1.00537332586796,
+ "target": 1.0,
+ "defective_site": "RED",
+ "reference": "GREEN",
+ "split": true,
+ "family": "F19",
+ "seconds": 0.0,
+ "env": {
+  "python": "3.12.3",
+  "numpy": "2.4.4",
+  "scipy": "1.17.1",
+  "legacy_pin": "fe9176617e13f422d28e849532be0a61dc8a918b"
+ }
+}

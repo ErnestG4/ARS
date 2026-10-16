@@ -1,0 +1,19 @@
+{
+ "site": "ramanujan_fourier(normalize=True) on K concatenated unfolded objects",
+ "input": "K=10 GUE(1000) bulks, semicircle-unfolded, merged; 20 seeds averaged",
+ "pooled_aK": 0.004280165187445966,
+ "pooled_p99_others": 0.007341295441398865,
+ "per_object_aK": 0.005722824016789413,
+ "per_object_p99_others": 0.01315423581079906,
+ "defective_site": "GREEN",
+ "reference": "GREEN",
+ "split": false,
+ "family": "F10",
+ "seconds": 28.5,
+ "env": {
+  "python": "3.12.3",
+  "numpy": "2.4.4",
+  "scipy": "1.17.1",
+  "legacy_pin": "fe9176617e13f422d28e849532be0a61dc8a918b"
+ }
+}

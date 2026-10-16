@@ -1,0 +1,17 @@
+{
+ "site": "run_second_order.py:unfolded_spacings_lfunction (verbatim def, blob sha256 fe69374cc78d5df6)",
+ "input": "synthetic degree-2 heights, conductor 11, T in [10, 500]",
+ "red_mean_spacing": 0.6239775602548028,
+ "green_mean_spacing": 0.9928792801917765,
+ "defective_site": "RED",
+ "reference": "GREEN",
+ "split": true,
+ "family": "F05",
+ "seconds": 0.1,
+ "env": {
+  "python": "3.12.3",
+  "numpy": "2.4.4",
+  "scipy": "1.17.1",
+  "legacy_pin": "fe9176617e13f422d28e849532be0a61dc8a918b"
+ }
+}

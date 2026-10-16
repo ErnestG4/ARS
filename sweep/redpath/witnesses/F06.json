@@ -1,0 +1,28 @@
+{
+ "site": "arithmetic_toolkit._classify",
+ "input": "perfect clock; jittered clock sigma 0.05",
+ "legacy_best": {
+  "clock": "GUE",
+  "jittered": "GUE"
+ },
+ "legacy_fit_rejected": {
+  "clock": true,
+  "jittered": true
+ },
+ "reference_labels": {
+  "clock": "reject",
+  "jittered": "reject"
+ },
+ "note": "legacy marks fit_rejected but 'best' still names a class; a consumer reading 'best' reads the clock as that class",
+ "defective_site": "RED",
+ "reference": "GREEN",
+ "split": true,
+ "family": "F06",
+ "seconds": 0.3,
+ "env": {
+  "python": "3.12.3",
+  "numpy": "2.4.4",
+  "scipy": "1.17.1",
+  "legacy_pin": "fe9176617e13f422d28e849532be0a61dc8a918b"
+ }
+}

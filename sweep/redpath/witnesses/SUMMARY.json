@@ -1,0 +1,62 @@
+{
+ "F01": {
+  "split": true,
+  "defective_site": "RED",
+  "reference": "GREEN"
+ },
+ "F02": {
+  "split": true,
+  "defective_site": "RED",
+  "reference": "GREEN"
+ },
+ "F03": {
+  "split": true,
+  "defective_site": "RED",
+  "reference": "GREEN"
+ },
+ "F04": {
+  "split": true,
+  "defective_site": "RED",
+  "reference": "GREEN"
+ },
+ "F05": {
+  "split": true,
+  "defective_site": "RED",
+  "reference": "GREEN"
+ },
+ "F06": {
+  "split": true,
+  "defective_site": "RED",
+  "reference": "GREEN"
+ },
+ "F10": {
+  "split": false,
+  "defective_site": "GREEN",
+  "reference": "GREEN"
+ },
+ "F11": {
+  "split": true,
+  "defective_site": "RED",
+  "reference": "GREEN"
+ },
+ "F12": {
+  "split": true,
+  "defective_site": "RED",
+  "reference": "GREEN"
+ },
+ "F14": {
+  "split": true,
+  "defective_site": "RED",
+  "reference": "GREEN"
+ },
+ "F19": {
+  "split": true,
+  "defective_site": "RED",
+  "reference": "GREEN"
+ },
+ "F20": {
+  "split": true,
+  "defective_site": "RED",
+  "reference": "GREEN"
+ }
+}

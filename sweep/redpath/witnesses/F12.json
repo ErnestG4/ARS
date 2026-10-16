@@ -1,0 +1,18 @@
+{
+ "site": "stride-2 decimation of GUE bulk spacings",
+ "input": "GUE N=2000 bulk, 20 seeds",
+ "rtilde_full": 0.5962934986825299,
+ "rtilde_decimated": 0.6260970431289616,
+ "rtilde_contiguous_window": 0.5969354328435518,
+ "defective_site": "RED",
+ "reference": "GREEN",
+ "split": true,
+ "family": "F12",
+ "seconds": 11.9,
+ "env": {
+  "python": "3.12.3",
+  "numpy": "2.4.4",
+  "scipy": "1.17.1",
+  "legacy_pin": "fe9176617e13f422d28e849532be0a61dc8a918b"
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "site": "arithmetic_toolkit.joint_q_profile (q_max=30), bands captured via _classify",
+ "input": "Poisson n=1e4, every 7th event moved to the 7-lattice; matched = spacing shuffle",
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "rows": [
+  {
+   "seed": 0,
+   "bands": 30,
+   "max_across_band_ks_over_crit": 0.10045530550275152,
+   "max_inj_vs_matched_ks_over_crit": 0.1218907402902483,
+   "z_mod1_inj": 167.55583188844187,
+   "z_mod1_matched": 0.21652898414846403
+  },
+  {
+   "seed": 1,
+   "bands": 30,
+   "max_across_band_ks_over_crit": 0.06448273312682312,
+   "max_inj_vs_matched_ks_over_crit": 0.12122292121738565,
+   "z_mod1_inj": 213.96752539900996,
+   "z_mod1_matched": 0.687700568067877
+  },
+  {
+   "seed": 2,
+   "bands": 30,
+   "max_across_band_ks_over_crit": 0.10051000177844899,
+   "max_inj_vs_matched_ks_over_crit": 0.11540326268840644,
+   "z_mod1_inj": 209.56922512560885,
+   "z_mod1_matched": 0.5247617171273041
+  },
+  {
+   "seed": 3,
+   "bands": 30,
+   "max_across_band_ks_over_crit": 0.03235151821537521,
+   "max_inj_vs_matched_ks_over_crit": 0.09516881333284263,
+   "z_mod1_inj": 232.4032257137726,
+   "z_mod1_matched": 0.8257500502674788
+  },
+  {
+   "seed": 4,
+   "bands": 30,
+   "max_across_band_ks_over_crit": 0.026121796975759646,
+   "max_inj_vs_matched_ks_over_crit": 0.166783433811854,
+   "z_mod1_inj": 237.39515528612552,
+   "z_mod1_matched": 0.6257576790379076
+  }
+ ],
+ "defective_site": "RED",
+ "reference": "GREEN",
+ "split": true,
+ "family": "F03",
+ "seconds": 140.5,
+ "env": {
+  "python": "3.12.3",
+  "numpy": "2.4.4",
+  "scipy": "1.17.1",
+  "legacy_pin": "fe9176617e13f422d28e849532be0a61dc8a918b"
+ }
+}

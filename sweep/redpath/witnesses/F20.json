@@ -1,0 +1,25 @@
+{
+ "site": "Turing-style completeness check on the first 200 zeta zeros",
+ "windows_complete": [
+  0.5043195174918859,
+  0.4956287180917194,
+  0.5025930999348285,
+  0.4986237088220844
+ ],
+ "windows_zero100_removed": [
+  0.5043195174918859,
+  0.48123317342451927,
+  -0.5037588007316356
+ ],
+ "defective_site": "RED",
+ "reference": "GREEN",
+ "split": true,
+ "family": "F20",
+ "seconds": 18.5,
+ "env": {
+  "python": "3.12.3",
+  "numpy": "2.4.4",
+  "scipy": "1.17.1",
+  "legacy_pin": "fe9176617e13f422d28e849532be0a61dc8a918b"
+ }
+}

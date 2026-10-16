@@ -1,0 +1,45 @@
+{
+ "site": "arithmetic_toolkit.padic_amplitude_v4",
+ "input": "Poisson n=2000, mean spacing 0.05 s vs ms",
+ "changed_outputs": 27,
+ "compared_outputs": 29,
+ "examples": {
+  "per_prime.2.amplitude": [
+   1.8415841584158414,
+   0.0012548059066223637
+  ],
+  "per_prime.2.normalised": [
+   0.060633330309706454,
+   0.09717281272735234
+  ],
+  "per_prime.2.normalised_per_q": [
+   1.7237189616504176,
+   2.7624842051769485
+  ],
+  "per_prime.2.mean_amplitude": [
+   0.26308345120226306,
+   0.00017925798666033766
+  ],
+  "per_prime.3.amplitude": [
+   1.2871287128712872,
+   0.0003814609956131985
+  ],
+  "per_prime.3.normalised": [
+   0.04237813408742925,
+   0.02954053506911511
+  ]
+ },
+ "reference_ks_s": 0.011926190645711932,
+ "reference_ks_ms": 0.011926190645700163,
+ "defective_site": "RED",
+ "reference": "GREEN",
+ "split": true,
+ "family": "F04",
+ "seconds": 0.5,
+ "env": {
+  "python": "3.12.3",
+  "numpy": "2.4.4",
+  "scipy": "1.17.1",
+  "legacy_pin": "fe9176617e13f422d28e849532be0a61dc8a918b"
+ }
+}

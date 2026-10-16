@@ -1,0 +1,28 @@
+F14 split RED GREEN 0.0s
+F19 split RED GREEN 0.0s
+Traceback (most recent call last):
+  File "/home/combust/fmexplorer/ARSv2/sweep/redpath/witnesses.py", line 316, in <module>
+    main()
+  File "/home/combust/fmexplorer/ARSv2/sweep/redpath/witnesses.py", line 303, in main
+    res = FAMS[fam]()
+          ^^^^^^^^^^^
+  File "/home/combust/fmexplorer/ARSv2/sweep/redpath/witnesses.py", line 189, in f06
+    return dict(site="arithmetic_toolkit._classify", input="perfect clock; jittered clock sigma 0.05",
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: dict() got multiple values for keyword argument 'reference'
+F14 checkpointed, skipped
+F19 checkpointed, skipped
+F06 split RED GREEN 0.3s
+F04 split RED GREEN 0.5s
+F05 split RED GREEN 0.1s
+F11 split RED GREEN 0.4s
+F12 split RED GREEN 11.9s
+/home/combust/fmexplorer/ARSv2/sweep/redpath/witnesses.py:46: DeprecationWarning: repulsion_integral clips the INTEGRAND (np.maximum(0, 1-R2)), so it saturates to exactly 0.000 for ANY clustered process and rectifies noise upward on Poisson-like input. Use repulsion_integral_signed. See R-093/R-094.
+  clipped.append(float(at.pair_correlation_full(x, r_max=1.0, n_bins=20)["repulsion_integral"]))
+F01 split RED GREEN 0.4s
+F02 split RED GREEN 0.3s
+F10 NOT SPLIT GREEN GREEN 28.5s
+F20 split RED GREEN 18.5s
+/home/combust/fmexplorer/lib/python3.12/site-packages/scipy/stats/_ksstats.py:163: RuntimeWarning: overflow encountered in matmul
+  Hpwr = np.matmul(Hpwr, H)
+F03 split RED GREEN 140.5s
