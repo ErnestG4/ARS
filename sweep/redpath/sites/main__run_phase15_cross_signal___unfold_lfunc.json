@@ -1,0 +1,13 @@
+{
+ "result": "RED",
+ "mean_spacing": 0.6239775602548028,
+ "id": "main__run_phase15_cross_signal___unfold_lfunc",
+ "callable": "run_phase15_cross_signal:_unfold_lfunc",
+ "tree": "main",
+ "rev": "fe9176617e13f422d28e849532be0a61dc8a918b",
+ "kind": "F05_deg2",
+ "sites": [
+  "F05:run_phase15_cross_signal.py:641560d68459"
+ ],
+ "seconds": 0.0
+}

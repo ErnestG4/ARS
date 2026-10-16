@@ -1,0 +1,13 @@
+{
+ "result": "RED",
+ "mass03": 0.0,
+ "id": "main__llm_extractors__extract_residual_norm_peaks",
+ "callable": "llm_extractors:extract_residual_norm_peaks",
+ "tree": "main",
+ "rev": "fe9176617e13f422d28e849532be0a61dc8a918b",
+ "kind": "F11_events",
+ "sites": [
+  "F11:llm_extractors.py:4f024aca4ac2"
+ ],
+ "seconds": 0.5
+}

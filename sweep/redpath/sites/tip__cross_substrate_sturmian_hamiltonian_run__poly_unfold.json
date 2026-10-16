@@ -1,0 +1,15 @@
+{
+ "result": "GREEN",
+ "seeds_pass": 20,
+ "p_median": 0.9999999999999999,
+ "mean_spacing": 1.0001229927971678,
+ "id": "tip__cross_substrate_sturmian_hamiltonian_run__poly_unfold",
+ "callable": "cross_substrate.sturmian_hamiltonian_run:poly_unfold",
+ "tree": "tip",
+ "rev": "0d17e0dc6f61e2ed0368ad7e812dc0512203db31",
+ "kind": "F05_flat",
+ "sites": [
+  "F05:cross_substrate/sturmian_hamiltonian_run.py:32a8bb718bfd"
+ ],
+ "seconds": 0.0
+}

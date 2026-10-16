@@ -1,0 +1,40 @@
+{
+ "F02": {
+  "result": "RED",
+  "keys_compared": 1,
+  "moved": {
+   "": {
+    "inhom": 0.9995538690491802,
+    "oracle": 0.5396757309922472,
+    "se": 0.014878215406136529
+   }
+  }
+ },
+ "F04": {
+  "result": "RED",
+  "compared": 1,
+  "changed": {
+   "": [
+    [
+     0.17808904452226113,
+     1.0098396081574168
+    ],
+    [
+     0.0,
+     1.0098396081574181
+    ]
+   ]
+  }
+ },
+ "result": "RED",
+ "id": "main__cross_substrate_allen_v1_burst___burst",
+ "callable": "cross_substrate.allen_v1_burst:_burst",
+ "tree": "main",
+ "rev": "fe9176617e13f422d28e849532be0a61dc8a918b",
+ "kind": "F02F04_scalar",
+ "sites": [
+  "F02:cross_substrate/allen_v1_burst.py:30bea828bda8",
+  "F04:cross_substrate/allen_v1_burst.py:30bea828bda8"
+ ],
+ "seconds": 0.0
+}

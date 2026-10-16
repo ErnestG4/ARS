@@ -1,0 +1,50 @@
+{
+ "result": "RED",
+ "keys_compared": 9,
+ "moved": {
+  "cv": {
+   "inhom": 1.8701182433509866,
+   "oracle": 0.9860298011540788,
+   "se": 0.029751015022081908
+  },
+  "ks_gue_med": {
+   "inhom": 0.31004353152619546,
+   "oracle": 0.21432417584916572,
+   "se": 0.0018339187376370278
+  },
+  "ks_poisson": {
+   "inhom": 0.09969155310772355,
+   "oracle": 0.015912350872415208,
+   "se": 0.0020568785983478377
+  },
+  "mass_lt_0p3": {
+   "inhom": 0.3313406703351675,
+   "oracle": 0.2543021510755378,
+   "se": 0.0017068799097933551
+  },
+  "rep_med": {
+   "inhom": 0.6686593296648323,
+   "oracle": 0.7456978489244622,
+   "se": 0.001706879909793357
+  },
+  "spacing_max": {
+   "inhom": 35.146962369030994,
+   "oracle": 7.653811078983454,
+   "se": 2.3350566437324676
+  },
+  "spacing_median": {
+   "inhom": 0.5231452684885419,
+   "oracle": 0.7010849274557353,
+   "se": 0.003037139713310383
+  }
+ },
+ "id": "tip__phase33a_pilot_direct_stats__stats_for",
+ "callable": "phase33a.pilot_direct_stats:stats_for",
+ "tree": "tip",
+ "rev": "0d17e0dc6f61e2ed0368ad7e812dc0512203db31",
+ "kind": "F02_scalar",
+ "sites": [
+  "F02:phase33a/pilot_direct_stats.py:4f402c18a73b"
+ ],
+ "seconds": 0.0
+}

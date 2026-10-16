@@ -1,0 +1,43 @@
+{
+ "F02": {
+  "result": "RED",
+  "keys_compared": 3,
+  "moved": {
+   "burst_frac": {
+    "inhom": 0.1289894947473737,
+    "oracle": 0.09332166083041522,
+    "se": 0.0008442074343614896
+   },
+   "cv_isi": {
+    "inhom": 1.8701182433509866,
+    "oracle": 0.986029801154079,
+    "se": 0.029751015022081887
+   }
+  }
+ },
+ "F04": {
+  "result": "RED",
+  "compared": 3,
+  "changed": {
+   "burst_frac": [
+    [
+     0.17808904452226113
+    ],
+    [
+     0.0
+    ]
+   ]
+  }
+ },
+ "result": "RED",
+ "id": "tip__cross_substrate_ret1_port___burst_stats",
+ "callable": "cross_substrate.ret1_port:_burst_stats",
+ "tree": "tip",
+ "rev": "0d17e0dc6f61e2ed0368ad7e812dc0512203db31",
+ "kind": "F02F04_scalar",
+ "sites": [
+  "F02:cross_substrate/ret1_port.py:badfca5b4a04",
+  "F04:cross_substrate/ret1_port.py:badfca5b4a04"
+ ],
+ "seconds": 0.0
+}

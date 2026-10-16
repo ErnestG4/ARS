@@ -1,0 +1,14 @@
+{
+ "result": "RED",
+ "max_phase_rad": 21362855587.68255,
+ "max_abs_dK_vs_exact": 3.406392937055358e-06,
+ "id": "main__universality__spectral_form_factor",
+ "callable": "universality:spectral_form_factor",
+ "tree": "main",
+ "rev": "fe9176617e13f422d28e849532be0a61dc8a918b",
+ "kind": "F14_phase",
+ "sites": [
+  "F14:universality.py:fde7af27f480"
+ ],
+ "seconds": 0.0
+}

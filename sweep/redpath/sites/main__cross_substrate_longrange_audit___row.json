@@ -1,0 +1,11 @@
+{
+ "id": "main__cross_substrate_longrange_audit___row",
+ "callable": "cross_substrate.longrange_audit:_row",
+ "tree": "main",
+ "kind": "UNTESTABLE",
+ "result": "UNTESTABLE",
+ "why": "input is already unfolded; the recorded defect is a fixed L across substrates, not a unit dependence",
+ "sites": [
+  "F04:cross_substrate/longrange_audit.py:e649734326c4"
+ ]
+}

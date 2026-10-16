@@ -1,0 +1,13 @@
+{
+ "result": "GREEN",
+ "mass03": 0.35927652254805564,
+ "id": "main__llm_cascade__get_event_times",
+ "callable": "llm_cascade:get_event_times",
+ "tree": "main",
+ "rev": "fe9176617e13f422d28e849532be0a61dc8a918b",
+ "kind": "F11_events",
+ "sites": [
+  "F11:llm_cascade.py:02dfee00fa65"
+ ],
+ "seconds": 0.5
+}

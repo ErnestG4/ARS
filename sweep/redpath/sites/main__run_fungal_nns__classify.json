@@ -1,0 +1,16 @@
+{
+ "result": "RED",
+ "labels": {
+  "clock": "GUE",
+  "jittered": "GUE"
+ },
+ "id": "main__run_fungal_nns__classify",
+ "callable": "run_fungal_nns:classify",
+ "tree": "main",
+ "rev": "fe9176617e13f422d28e849532be0a61dc8a918b",
+ "kind": "F06_label",
+ "sites": [
+  "F06:run_fungal_nns.py:991bee0db194"
+ ],
+ "seconds": 0.2
+}

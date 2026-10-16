@@ -1,0 +1,44 @@
+{
+ "result": "RED",
+ "rows": [
+  {
+   "seed": 0,
+   "bands": 30,
+   "across": 0.10045530550275152,
+   "separate": 0.1218907402902483
+  },
+  {
+   "seed": 1,
+   "bands": 30,
+   "across": 0.06448273312682312,
+   "separate": 0.12122292121738565
+  },
+  {
+   "seed": 2,
+   "bands": 30,
+   "across": 0.10051000177844899,
+   "separate": 0.11540326268840644
+  },
+  {
+   "seed": 3,
+   "bands": 30,
+   "across": 0.03235151821537521,
+   "separate": 0.09516881333284263
+  },
+  {
+   "seed": 4,
+   "bands": 30,
+   "across": 0.026121796975759646,
+   "separate": 0.166783433811854
+  }
+ ],
+ "id": "main__arithmetic_toolkit__joint_q_profile",
+ "callable": "arithmetic_toolkit:joint_q_profile",
+ "tree": "main",
+ "rev": "fe9176617e13f422d28e849532be0a61dc8a918b",
+ "kind": "F03_bands",
+ "sites": [
+  "F03:arithmetic_toolkit.py:cd28b4e3d540"
+ ],
+ "seconds": 146.1
+}

@@ -1,0 +1,153 @@
+[
+ {
+  "id": "tip__arithmetic_toolkit___classify",
+  "callable": "arithmetic_toolkit:_classify",
+  "sites": [
+   "F06:arithmetic_toolkit.py:56594f567e55"
+  ]
+ },
+ {
+  "id": "tip__arithmetic_toolkit___direct_nns",
+  "callable": "arithmetic_toolkit:_direct_nns",
+  "sites": [
+   "F02:arithmetic_toolkit.py:56594f567e55"
+  ]
+ },
+ {
+  "id": "tip__arithmetic_toolkit__joint_q_profile",
+  "callable": "arithmetic_toolkit:joint_q_profile",
+  "sites": [
+   "F03:arithmetic_toolkit.py:56594f567e55"
+  ]
+ },
+ {
+  "id": "tip__arithmetic_toolkit__pair_correlation_full",
+  "callable": "arithmetic_toolkit:pair_correlation_full",
+  "sites": [
+   "F01:arithmetic_toolkit.py:56594f567e55"
+  ]
+ },
+ {
+  "id": "tip__arithmetic_toolkit__ramanujan_fourier",
+  "callable": "arithmetic_toolkit:ramanujan_fourier",
+  "sites": [
+   "F04:arithmetic_toolkit.py:56594f567e55"
+  ]
+ },
+ {
+  "id": "tip__cross_substrate_allen_hpf___burst_stats",
+  "callable": "cross_substrate.allen_hpf:_burst_stats",
+  "sites": [
+   "F02:cross_substrate/allen_hpf.py:0d4d18ed3fba",
+   "F04:cross_substrate/allen_hpf.py:0d4d18ed3fba"
+  ]
+ },
+ {
+  "id": "tip__cross_substrate_hc3_port___burst_stats",
+  "callable": "cross_substrate.hc3_port:_burst_stats",
+  "sites": [
+   "F02:cross_substrate/hc3_port.py:423fae7d81df",
+   "F04:cross_substrate/hc3_port.py:423fae7d81df"
+  ]
+ },
+ {
+  "id": "tip__cross_substrate_longrange_discriminator__unfold_empirical",
+  "callable": "cross_substrate.longrange_discriminator:unfold_empirical",
+  "sites": [
+   "F05:cross_substrate/longrange_discriminator.py:1c9aa862e977"
+  ]
+ },
+ {
+  "id": "tip__cross_substrate_quadrant_marginal_test__assess",
+  "callable": "cross_substrate.quadrant_marginal_test:assess",
+  "sites": [
+   "F03:cross_substrate/quadrant_marginal_test.py:51eb2c5063e7"
+  ]
+ },
+ {
+  "id": "tip__cross_substrate_ret1_port___burst_stats",
+  "callable": "cross_substrate.ret1_port:_burst_stats",
+  "sites": [
+   "F02:cross_substrate/ret1_port.py:badfca5b4a04",
+   "F04:cross_substrate/ret1_port.py:badfca5b4a04"
+  ]
+ },
+ {
+  "id": "tip__cross_substrate_sturmian_hamiltonian_run__poly_unfold",
+  "callable": "cross_substrate.sturmian_hamiltonian_run:poly_unfold",
+  "sites": [
+   "F05:cross_substrate/sturmian_hamiltonian_run.py:32a8bb718bfd"
+  ]
+ },
+ {
+  "id": "tip__phase22a_ars_classify__unfold_unit_mean",
+  "callable": "phase22a.ars_classify:unfold_unit_mean",
+  "sites": [
+   "F02:phase22a/ars_classify.py:02d29cbcdc95",
+   "F12:phase22a/ars_classify.py:02d29cbcdc95"
+  ]
+ },
+ {
+  "id": "tip__phase33a_pilot_direct_stats__stats_for",
+  "callable": "phase33a.pilot_direct_stats:stats_for",
+  "sites": [
+   "F02:phase33a/pilot_direct_stats.py:4f402c18a73b"
+  ]
+ },
+ {
+  "id": "tip__phase33b_pilot_mass_spectrum__stats_for",
+  "callable": "phase33b.pilot_mass_spectrum:stats_for",
+  "sites": [
+   "F02:phase33b/pilot_mass_spectrum.py:1c1f7330b628"
+  ]
+ },
+ {
+  "id": "tip__phase35a_unfold_rotnum__spacings",
+  "callable": "phase35a.unfold_rotnum:spacings",
+  "sites": [
+   "F12:phase35a/unfold_rotnum.py:3f3bc905d70a"
+  ]
+ },
+ {
+  "id": "tip__surrogates__phase_randomized_events",
+  "callable": "surrogates:phase_randomized_events",
+  "sites": [
+   "F11:surrogates.py:263ac2271515"
+  ]
+ },
+ {
+  "id": "tip__universality__compute_nns",
+  "callable": "universality:compute_nns",
+  "sites": [
+   "F06:universality.py:68caa7dedab1"
+  ]
+ },
+ {
+  "id": "tip__universality__number_variance",
+  "callable": "universality:number_variance",
+  "sites": [
+   "F19:universality.py:68caa7dedab1"
+  ]
+ },
+ {
+  "id": "tip__universality__spectral_form_factor",
+  "callable": "universality:spectral_form_factor",
+  "sites": [
+   "F14:universality.py:68caa7dedab1"
+  ]
+ },
+ {
+  "id": "tip__verify_tier1_lfunction_guard__classify",
+  "callable": "verify.tier1_lfunction_guard:classify",
+  "sites": [
+   "F06:verify/tier1_lfunction_guard.py:2dfcf8af2ad6"
+  ]
+ },
+ {
+  "id": "tip__verify_tier3_chirp_and_cap__unfold_unit_mean",
+  "callable": "verify.tier3_chirp_and_cap:unfold_unit_mean",
+  "sites": [
+   "F02:verify/tier3_chirp_and_cap.py:0b5f7597af28"
+  ]
+ }
+]

@@ -1,0 +1,14 @@
+{
+ "result": "RED",
+ "rtilde_full": 0.5998143465524074,
+ "rtilde_after": 0.9304261683348191,
+ "id": "main__run_phase17_real_signal_recovery___subsample",
+ "callable": "run_phase17_real_signal_recovery:_subsample",
+ "tree": "main",
+ "rev": "fe9176617e13f422d28e849532be0a61dc8a918b",
+ "kind": "F12_rtilde",
+ "sites": [
+  "F12:run_phase17_real_signal_recovery.py:4e9308d5b417"
+ ],
+ "seconds": 22.3
+}

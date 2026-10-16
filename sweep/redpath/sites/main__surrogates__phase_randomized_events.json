@@ -1,0 +1,13 @@
+{
+ "result": "RED",
+ "mass03": 0.0,
+ "id": "main__surrogates__phase_randomized_events",
+ "callable": "surrogates:phase_randomized_events",
+ "tree": "main",
+ "rev": "fe9176617e13f422d28e849532be0a61dc8a918b",
+ "kind": "F11_events",
+ "sites": [
+  "F11:surrogates.py:9f5e054bac88"
+ ],
+ "seconds": 278.7
+}

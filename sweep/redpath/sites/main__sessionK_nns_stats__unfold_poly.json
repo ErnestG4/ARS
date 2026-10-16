@@ -1,0 +1,15 @@
+{
+ "result": "GREEN",
+ "seeds_pass": 20,
+ "p_median": 0.9999999999999999,
+ "mean_spacing": 1.000238067219803,
+ "id": "main__sessionK_nns_stats__unfold_poly",
+ "callable": "sessionK.nns_stats:unfold_poly",
+ "tree": "main",
+ "rev": "fe9176617e13f422d28e849532be0a61dc8a918b",
+ "kind": "F05_flat",
+ "sites": [
+  "F05:sessionK/nns_stats.py:8ed6d91e1202"
+ ],
+ "seconds": 0.0
+}

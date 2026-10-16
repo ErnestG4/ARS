@@ -1,0 +1,11 @@
+{
+ "id": "main__cross_substrate_axes__V1_lyapunov",
+ "callable": "cross_substrate.axes:V1_lyapunov",
+ "tree": "main",
+ "kind": "UNTESTABLE",
+ "result": "UNTESTABLE",
+ "why": "output is a Lyapunov exponent, not a spacing sequence the adjacency test reads",
+ "sites": [
+  "F12:cross_substrate/axes.py:bf93e37d699a"
+ ]
+}

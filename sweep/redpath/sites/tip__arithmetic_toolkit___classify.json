@@ -1,0 +1,16 @@
+{
+ "result": "RED",
+ "labels": {
+  "clock": "GUE",
+  "jittered": "GUE"
+ },
+ "id": "tip__arithmetic_toolkit___classify",
+ "callable": "arithmetic_toolkit:_classify",
+ "tree": "tip",
+ "rev": "0d17e0dc6f61e2ed0368ad7e812dc0512203db31",
+ "kind": "F06_label",
+ "sites": [
+  "F06:arithmetic_toolkit.py:56594f567e55"
+ ],
+ "seconds": 0.4
+}

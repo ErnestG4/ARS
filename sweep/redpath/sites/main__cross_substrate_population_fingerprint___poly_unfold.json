@@ -1,0 +1,15 @@
+{
+ "result": "GREEN",
+ "seeds_pass": 20,
+ "p_median": 0.9999999999999999,
+ "mean_spacing": 1.0000908096315526,
+ "id": "main__cross_substrate_population_fingerprint___poly_unfold",
+ "callable": "cross_substrate.population_fingerprint:_poly_unfold",
+ "tree": "main",
+ "rev": "fe9176617e13f422d28e849532be0a61dc8a918b",
+ "kind": "F05_flat",
+ "sites": [
+  "F05:cross_substrate/population_fingerprint.py:accf94aaaaf9"
+ ],
+ "seconds": 0.0
+}

@@ -1,0 +1,11 @@
+{
+ "id": "main__holonomy_p1_residual_scaling__predict",
+ "callable": "holonomy.p1_residual_scaling:predict",
+ "tree": "main",
+ "kind": "UNTESTABLE",
+ "result": "UNTESTABLE",
+ "why": "continuum prediction on a built-in trend map; no event input",
+ "sites": [
+  "F05:holonomy/p1_residual_scaling.py:d0fee2d926f2"
+ ]
+}

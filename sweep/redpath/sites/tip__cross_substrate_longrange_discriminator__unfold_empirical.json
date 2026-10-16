@@ -1,0 +1,15 @@
+{
+ "result": "GREEN",
+ "seeds_pass": 20,
+ "p_median": 0.9999999999999999,
+ "mean_spacing": 1.0004849531855071,
+ "id": "tip__cross_substrate_longrange_discriminator__unfold_empirical",
+ "callable": "cross_substrate.longrange_discriminator:unfold_empirical",
+ "tree": "tip",
+ "rev": "0d17e0dc6f61e2ed0368ad7e812dc0512203db31",
+ "kind": "F05_flat",
+ "sites": [
+  "F05:cross_substrate/longrange_discriminator.py:1c9aa862e977"
+ ],
+ "seconds": 14.3
+}

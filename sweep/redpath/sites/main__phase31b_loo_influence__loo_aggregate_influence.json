@@ -1,0 +1,11 @@
+{
+ "id": "main__phase31b_loo_influence__loo_aggregate_influence",
+ "callable": "phase31b.loo_influence:loo_aggregate_influence",
+ "tree": "main",
+ "kind": "UNTESTED",
+ "result": "UNTESTED",
+ "why": "F10 test defective (witness pair did not split)",
+ "sites": [
+  "F10:phase31b/loo_influence.py:739514d3a74f"
+ ]
+}

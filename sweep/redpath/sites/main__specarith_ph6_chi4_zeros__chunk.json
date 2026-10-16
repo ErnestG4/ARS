@@ -1,0 +1,11 @@
+{
+ "id": "main__specarith_ph6_chi4_zeros__chunk",
+ "callable": "specarith.ph6.chi4_zeros:chunk",
+ "tree": "main",
+ "kind": "UNTESTABLE",
+ "result": "UNTESTABLE",
+ "why": "no known-answer list for the chi_4 zeros at hand; REPORTED and fixed in cbf2b16c",
+ "sites": [
+  "F20:specarith/ph6/chi4_zeros.py:e5766a249d9a"
+ ]
+}

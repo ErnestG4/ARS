@@ -1,0 +1,16 @@
+{
+ "result": "RED",
+ "labels": {
+  "clock": "GSE",
+  "jittered": "GSE"
+ },
+ "id": "main__sessionK_nns_stats__classify_nns",
+ "callable": "sessionK.nns_stats:classify_nns",
+ "tree": "main",
+ "rev": "fe9176617e13f422d28e849532be0a61dc8a918b",
+ "kind": "F06_label",
+ "sites": [
+  "F06:sessionK/nns_stats.py:8ed6d91e1202"
+ ],
+ "seconds": 0.0
+}

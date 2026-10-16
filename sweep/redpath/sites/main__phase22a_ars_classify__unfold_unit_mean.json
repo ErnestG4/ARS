@@ -1,0 +1,24 @@
+{
+ "F02": {
+  "result": "RED",
+  "seeds_pass": 0.0,
+  "ks_mean": 0.10493811705934619,
+  "n_spacings": 1667
+ },
+ "F12": {
+  "result": "RED",
+  "rtilde_full": 0.5998143465524074,
+  "rtilde_after": 0.6348913842675985
+ },
+ "result": "RED",
+ "id": "main__phase22a_ars_classify__unfold_unit_mean",
+ "callable": "phase22a.ars_classify:unfold_unit_mean",
+ "tree": "main",
+ "rev": "fe9176617e13f422d28e849532be0a61dc8a918b",
+ "kind": "F02_or_F12_unfold",
+ "sites": [
+  "F02:phase22a/ars_classify.py:82ea8a494521",
+  "F12:phase22a/ars_classify.py:82ea8a494521"
+ ],
+ "seconds": 22.8
+}

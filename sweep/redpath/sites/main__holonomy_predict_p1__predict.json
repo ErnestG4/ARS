@@ -1,0 +1,11 @@
+{
+ "id": "main__holonomy_predict_p1__predict",
+ "callable": "holonomy.predict_p1:predict",
+ "tree": "main",
+ "kind": "UNTESTABLE",
+ "result": "UNTESTABLE",
+ "why": "continuum prediction on a built-in trend map; no event input",
+ "sites": [
+  "F05:holonomy/predict_p1.py:6737f4fb922d"
+ ]
+}

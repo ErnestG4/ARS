@@ -1,0 +1,15 @@
+{
+ "result": "RED",
+ "seeds_pass": 0.0,
+ "ks_mean": 0.15749700353252866,
+ "n_spacings": 1999,
+ "id": "main__arsrh_solar_surrogate_port__normspacing_pool",
+ "callable": "arsrh.solar_surrogate_port:normspacing_pool",
+ "tree": "main",
+ "rev": "fe9176617e13f422d28e849532be0a61dc8a918b",
+ "kind": "F02_positions",
+ "sites": [
+  "F02:arsrh/solar_surrogate_port.py:447578d3658a"
+ ],
+ "seconds": 0.1
+}

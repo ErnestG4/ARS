@@ -1,0 +1,536 @@
+{
+ "main__arithmetic_toolkit___classify": {
+  "callable": "arithmetic_toolkit:_classify",
+  "tree": "main",
+  "result": "RED",
+  "n_sites": 1
+ },
+ "main__arithmetic_toolkit___direct_nns": {
+  "callable": "arithmetic_toolkit:_direct_nns",
+  "tree": "main",
+  "result": "RED",
+  "n_sites": 1
+ },
+ "main__arithmetic_toolkit__joint_q_profile": {
+  "callable": "arithmetic_toolkit:joint_q_profile",
+  "tree": "main",
+  "result": "RED",
+  "n_sites": 1
+ },
+ "main__arithmetic_toolkit__pair_correlation_full": {
+  "callable": "arithmetic_toolkit:pair_correlation_full",
+  "tree": "main",
+  "result": "RED",
+  "n_sites": 1
+ },
+ "main__arithmetic_toolkit__ramanujan_fourier": {
+  "callable": "arithmetic_toolkit:ramanujan_fourier",
+  "tree": "main",
+  "result": "RED",
+  "n_sites": 1
+ },
+ "main__arsrh_solar_surrogate_port__normspacing_pool": {
+  "callable": "arsrh.solar_surrogate_port:normspacing_pool",
+  "tree": "main",
+  "result": "RED",
+  "n_sites": 1
+ },
+ "main__cross_substrate_allen_depth___task": {
+  "callable": "cross_substrate.allen_depth:_task",
+  "tree": "main",
+  "result": "UNTESTABLE",
+  "n_sites": 1
+ },
+ "main__cross_substrate_allen_depth_fam2___task_f2": {
+  "callable": "cross_substrate.allen_depth_fam2:_task_f2",
+  "tree": "main",
+  "result": "UNTESTABLE",
+  "n_sites": 1
+ },
+ "main__cross_substrate_allen_hpf___burst_stats": {
+  "callable": "cross_substrate.allen_hpf:_burst_stats",
+  "tree": "main",
+  "result": "RED",
+  "n_sites": 2
+ },
+ "main__cross_substrate_allen_v1_burst___burst": {
+  "callable": "cross_substrate.allen_v1_burst:_burst",
+  "tree": "main",
+  "result": "RED",
+  "n_sites": 2
+ },
+ "main__cross_substrate_axes__V1_lyapunov": {
+  "callable": "cross_substrate.axes:V1_lyapunov",
+  "tree": "main",
+  "result": "UNTESTABLE",
+  "n_sites": 1
+ },
+ "main__cross_substrate_calibration_anchors___fingerprint": {
+  "callable": "cross_substrate.calibration_anchors:_fingerprint",
+  "tree": "main",
+  "result": "RED",
+  "n_sites": 1
+ },
+ "main__cross_substrate_dual_region_port___burst_stats": {
+  "callable": "cross_substrate.dual_region_port:_burst_stats",
+  "tree": "main",
+  "result": "RED",
+  "n_sites": 2
+ },
+ "main__cross_substrate_hc3_port___burst_stats": {
+  "callable": "cross_substrate.hc3_port:_burst_stats",
+  "tree": "main",
+  "result": "RED",
+  "n_sites": 2
+ },
+ "main__cross_substrate_instrument_confound__grb_ledger_pass": {
+  "callable": "cross_substrate.instrument_confound:grb_ledger_pass",
+  "tree": "main",
+  "result": "UNTESTABLE",
+  "n_sites": 1
+ },
+ "main__cross_substrate_longrange_audit___row": {
+  "callable": "cross_substrate.longrange_audit:_row",
+  "tree": "main",
+  "result": "UNTESTABLE",
+  "n_sites": 1
+ },
+ "main__cross_substrate_longrange_discriminator__unfold_empirical": {
+  "callable": "cross_substrate.longrange_discriminator:unfold_empirical",
+  "tree": "main",
+  "result": "GREEN",
+  "n_sites": 1
+ },
+ "main__cross_substrate_population_fingerprint___avalanche_onsets": {
+  "callable": "cross_substrate.population_fingerprint:_avalanche_onsets",
+  "tree": "main",
+  "result": "RED",
+  "n_sites": 1
+ },
+ "main__cross_substrate_population_fingerprint___poly_unfold": {
+  "callable": "cross_substrate.population_fingerprint:_poly_unfold",
+  "tree": "main",
+  "result": "GREEN",
+  "n_sites": 1
+ },
+ "main__cross_substrate_quadrant_marginal_test__assess": {
+  "callable": "cross_substrate.quadrant_marginal_test:assess",
+  "tree": "main",
+  "result": "RED",
+  "n_sites": 1
+ },
+ "main__cross_substrate_ret1_port___burst_stats": {
+  "callable": "cross_substrate.ret1_port:_burst_stats",
+  "tree": "main",
+  "result": "RED",
+  "n_sites": 2
+ },
+ "main__cross_substrate_sturmian_hamiltonian_run__poly_unfold": {
+  "callable": "cross_substrate.sturmian_hamiltonian_run:poly_unfold",
+  "tree": "main",
+  "result": "GREEN",
+  "n_sites": 1
+ },
+ "main__extractors__extract_modular_bin_events": {
+  "callable": "extractors:extract_modular_bin_events",
+  "tree": "main",
+  "result": "RED",
+  "n_sites": 1
+ },
+ "main__extractors__extract_pll_passage": {
+  "callable": "extractors:extract_pll_passage",
+  "tree": "main",
+  "result": "RED",
+  "n_sites": 1
+ },
+ "main__fullseq_transitions_1d__t2_unfold": {
+  "callable": "fullseq.transitions_1d:t2_unfold",
+  "tree": "main",
+  "result": "GREEN",
+  "n_sites": 1
+ },
+ "main__holonomy_p1_residual_scaling__predict": {
+  "callable": "holonomy.p1_residual_scaling:predict",
+  "tree": "main",
+  "result": "UNTESTABLE",
+  "n_sites": 1
+ },
+ "main__holonomy_predict_p1__predict": {
+  "callable": "holonomy.predict_p1:predict",
+  "tree": "main",
+  "result": "UNTESTABLE",
+  "n_sites": 1
+ },
+ "main__holonomy_transitions__unfold_poly": {
+  "callable": "holonomy.transitions:unfold_poly",
+  "tree": "main",
+  "result": "GREEN",
+  "n_sites": 1
+ },
+ "main__lcap_validity__main": {
+  "callable": "lcap.validity:main",
+  "tree": "main",
+  "result": "GREEN",
+  "n_sites": 1
+ },
+ "main__llm_cascade__get_event_times": {
+  "callable": "llm_cascade:get_event_times",
+  "tree": "main",
+  "result": "GREEN",
+  "n_sites": 1
+ },
+ "main__llm_extractors__extract_residual_norm_peaks": {
+  "callable": "llm_extractors:extract_residual_norm_peaks",
+  "tree": "main",
+  "result": "RED",
+  "n_sites": 1
+ },
+ "main__overnight_2026_07_12_run_drport__irep": {
+  "callable": "overnight_2026_07_12.run_drport:irep",
+  "tree": "main",
+  "result": "RED",
+  "n_sites": 1
+ },
+ "main__overnight_2026_07_12_run_overnight__axes_of": {
+  "callable": "overnight_2026_07_12.run_overnight:axes_of",
+  "tree": "main",
+  "result": "RED",
+  "n_sites": 2
+ },
+ "main__phase22a_ars_classify__unfold_unit_mean": {
+  "callable": "phase22a.ars_classify:unfold_unit_mean",
+  "tree": "main",
+  "result": "RED",
+  "n_sites": 2
+ },
+ "main__phase22a_population_events__extract_events_envelope": {
+  "callable": "phase22a.population_events:extract_events_envelope",
+  "tree": "main",
+  "result": "GREEN",
+  "n_sites": 1
+ },
+ "main__phase31b_loo_influence__loo_aggregate_influence": {
+  "callable": "phase31b.loo_influence:loo_aggregate_influence",
+  "tree": "main",
+  "result": "UNTESTED",
+  "n_sites": 1
+ },
+ "main__phase31b_sensitivity__rf_per_q_sensitivity": {
+  "callable": "phase31b.sensitivity:rf_per_q_sensitivity",
+  "tree": "main",
+  "result": "RED",
+  "n_sites": 1
+ },
+ "main__phase34c_survey_engine__cap_events": {
+  "callable": "phase34c.survey_engine:cap_events",
+  "tree": "main",
+  "result": "RED",
+  "n_sites": 1
+ },
+ "main__phase35a_q3_halt_extraction__unfold_ids_ref": {
+  "callable": "phase35a.q3_halt_extraction:unfold_ids_ref",
+  "tree": "main",
+  "result": "GREEN",
+  "n_sites": 1
+ },
+ "main__phase35a_regated_instrument__unfold_ids_ref": {
+  "callable": "phase35a.regated_instrument:unfold_ids_ref",
+  "tree": "main",
+  "result": "GREEN",
+  "n_sites": 1
+ },
+ "main__phase35a_unfold_rotnum__spacings": {
+  "callable": "phase35a.unfold_rotnum:spacings",
+  "tree": "main",
+  "result": "GREEN",
+  "n_sites": 1
+ },
+ "main__phase35a_unfolding_invariance_campaign__unfold_ids_ref": {
+  "callable": "phase35a.unfolding_invariance_campaign:unfold_ids_ref",
+  "tree": "main",
+  "result": "GREEN",
+  "n_sites": 1
+ },
+ "main__run_fungal_nns__analytical_nns": {
+  "callable": "run_fungal_nns:analytical_nns",
+  "tree": "main",
+  "result": "UNTESTABLE",
+  "n_sites": 1
+ },
+ "main__run_fungal_nns__classify": {
+  "callable": "run_fungal_nns:classify",
+  "tree": "main",
+  "result": "RED",
+  "n_sites": 1
+ },
+ "main__run_fungal_nns__detect_spikes": {
+  "callable": "run_fungal_nns:detect_spikes",
+  "tree": "main",
+  "result": "UNTESTABLE",
+  "n_sites": 1
+ },
+ "main__run_fungal_nns__direct_nns": {
+  "callable": "run_fungal_nns:direct_nns",
+  "tree": "main",
+  "result": "RED",
+  "n_sites": 1
+ },
+ "main__run_phase15_cross_signal___unfold_lfunc": {
+  "callable": "run_phase15_cross_signal:_unfold_lfunc",
+  "tree": "main",
+  "result": "RED",
+  "n_sites": 1
+ },
+ "main__run_phase16_invariance___primes": {
+  "callable": "run_phase16_invariance:_primes",
+  "tree": "main",
+  "result": "UNTESTABLE",
+  "n_sites": 1
+ },
+ "main__run_phase17_real_signal_recovery___subsample": {
+  "callable": "run_phase17_real_signal_recovery:_subsample",
+  "tree": "main",
+  "result": "RED",
+  "n_sites": 1
+ },
+ "main__run_phase20_calibrators__unfold_unit_mean": {
+  "callable": "run_phase20_calibrators:unfold_unit_mean",
+  "tree": "main",
+  "result": "RED",
+  "n_sites": 1
+ },
+ "main__run_phase20_classification__unfold_unit_mean": {
+  "callable": "run_phase20_classification:unfold_unit_mean",
+  "tree": "main",
+  "result": "RED",
+  "n_sites": 1
+ },
+ "main__run_phase20_falsification__unfold_unit_mean": {
+  "callable": "run_phase20_falsification:unfold_unit_mean",
+  "tree": "main",
+  "result": "RED",
+  "n_sites": 2
+ },
+ "main__run_phase21_calibrators__unfold_unit_mean": {
+  "callable": "run_phase21_calibrators:unfold_unit_mean",
+  "tree": "main",
+  "result": "RED",
+  "n_sites": 2
+ },
+ "main__sessionK_calibrator_zoo__run": {
+  "callable": "sessionK.calibrator_zoo:run",
+  "tree": "main",
+  "result": "GREEN",
+  "n_sites": 1
+ },
+ "main__sessionK_nns_stats__classify_nns": {
+  "callable": "sessionK.nns_stats:classify_nns",
+  "tree": "main",
+  "result": "RED",
+  "n_sites": 1
+ },
+ "main__sessionK_nns_stats__unfold_poly": {
+  "callable": "sessionK.nns_stats:unfold_poly",
+  "tree": "main",
+  "result": "GREEN",
+  "n_sites": 1
+ },
+ "main__specarith_ph6_chi4_zeros__chunk": {
+  "callable": "specarith.ph6.chi4_zeros:chunk",
+  "tree": "main",
+  "result": "UNTESTABLE",
+  "n_sites": 1
+ },
+ "main__surrogates__phase_randomized_events": {
+  "callable": "surrogates:phase_randomized_events",
+  "tree": "main",
+  "result": "RED",
+  "n_sites": 1
+ },
+ "main__transition_calibrators_dynamical__mackey_glass_extract_local_maxima": {
+  "callable": "transition_calibrators_dynamical:mackey_glass_extract_local_maxima",
+  "tree": "main",
+  "result": "RED",
+  "n_sites": 1
+ },
+ "main__universality__compute_nns": {
+  "callable": "universality:compute_nns",
+  "tree": "main",
+  "result": "RED",
+  "n_sites": 1
+ },
+ "main__universality__number_variance": {
+  "callable": "universality:number_variance",
+  "tree": "main",
+  "result": "RED",
+  "n_sites": 1
+ },
+ "main__universality__spectral_form_factor": {
+  "callable": "universality:spectral_form_factor",
+  "tree": "main",
+  "result": "RED",
+  "n_sites": 1
+ },
+ "main__verify_tier1_lfunction_guard__analytical_nns": {
+  "callable": "verify.tier1_lfunction_guard:analytical_nns",
+  "tree": "main",
+  "result": "UNTESTABLE",
+  "n_sites": 2
+ },
+ "main__verify_tier1_lfunction_guard__classify": {
+  "callable": "verify.tier1_lfunction_guard:classify",
+  "tree": "main",
+  "result": "RED",
+  "n_sites": 1
+ },
+ "main__verify_tier3_chirp_and_cap__unfold_unit_mean": {
+  "callable": "verify.tier3_chirp_and_cap:unfold_unit_mean",
+  "tree": "main",
+  "result": "RED",
+  "n_sites": 1
+ },
+ "tip__arithmetic_toolkit___classify": {
+  "callable": "arithmetic_toolkit:_classify",
+  "tree": "tip",
+  "result": "RED",
+  "n_sites": 1
+ },
+ "tip__arithmetic_toolkit___direct_nns": {
+  "callable": "arithmetic_toolkit:_direct_nns",
+  "tree": "tip",
+  "result": "RED",
+  "n_sites": 1
+ },
+ "tip__arithmetic_toolkit__joint_q_profile": {
+  "callable": "arithmetic_toolkit:joint_q_profile",
+  "tree": "tip",
+  "result": "RED",
+  "n_sites": 1
+ },
+ "tip__arithmetic_toolkit__pair_correlation_full": {
+  "callable": "arithmetic_toolkit:pair_correlation_full",
+  "tree": "tip",
+  "result": "RED",
+  "n_sites": 1
+ },
+ "tip__arithmetic_toolkit__ramanujan_fourier": {
+  "callable": "arithmetic_toolkit:ramanujan_fourier",
+  "tree": "tip",
+  "result": "RED",
+  "n_sites": 1
+ },
+ "tip__cross_substrate_allen_depth___task": {
+  "callable": "cross_substrate.allen_depth:_task",
+  "tree": "tip",
+  "result": "UNTESTABLE",
+  "n_sites": 1
+ },
+ "tip__cross_substrate_allen_hpf___burst_stats": {
+  "callable": "cross_substrate.allen_hpf:_burst_stats",
+  "tree": "tip",
+  "result": "RED",
+  "n_sites": 2
+ },
+ "tip__cross_substrate_axes__V1_lyapunov": {
+  "callable": "cross_substrate.axes:V1_lyapunov",
+  "tree": "tip",
+  "result": "UNTESTABLE",
+  "n_sites": 1
+ },
+ "tip__cross_substrate_hc3_port___burst_stats": {
+  "callable": "cross_substrate.hc3_port:_burst_stats",
+  "tree": "tip",
+  "result": "RED",
+  "n_sites": 2
+ },
+ "tip__cross_substrate_longrange_discriminator__unfold_empirical": {
+  "callable": "cross_substrate.longrange_discriminator:unfold_empirical",
+  "tree": "tip",
+  "result": "GREEN",
+  "n_sites": 1
+ },
+ "tip__cross_substrate_quadrant_marginal_test__assess": {
+  "callable": "cross_substrate.quadrant_marginal_test:assess",
+  "tree": "tip",
+  "result": "RED",
+  "n_sites": 1
+ },
+ "tip__cross_substrate_ret1_port___burst_stats": {
+  "callable": "cross_substrate.ret1_port:_burst_stats",
+  "tree": "tip",
+  "result": "RED",
+  "n_sites": 2
+ },
+ "tip__cross_substrate_sturmian_hamiltonian_run__poly_unfold": {
+  "callable": "cross_substrate.sturmian_hamiltonian_run:poly_unfold",
+  "tree": "tip",
+  "result": "GREEN",
+  "n_sites": 1
+ },
+ "tip__phase22a_ars_classify__unfold_unit_mean": {
+  "callable": "phase22a.ars_classify:unfold_unit_mean",
+  "tree": "tip",
+  "result": "RED",
+  "n_sites": 2
+ },
+ "tip__phase33a_pilot_direct_stats__stats_for": {
+  "callable": "phase33a.pilot_direct_stats:stats_for",
+  "tree": "tip",
+  "result": "RED",
+  "n_sites": 1
+ },
+ "tip__phase33b_pilot_mass_spectrum__stats_for": {
+  "callable": "phase33b.pilot_mass_spectrum:stats_for",
+  "tree": "tip",
+  "result": "RED",
+  "n_sites": 1
+ },
+ "tip__phase35a_unfold_rotnum__spacings": {
+  "callable": "phase35a.unfold_rotnum:spacings",
+  "tree": "tip",
+  "result": "GREEN",
+  "n_sites": 1
+ },
+ "tip__surrogates__phase_randomized_events": {
+  "callable": "surrogates:phase_randomized_events",
+  "tree": "tip",
+  "result": "RED",
+  "n_sites": 1
+ },
+ "tip__universality__compute_nns": {
+  "callable": "universality:compute_nns",
+  "tree": "tip",
+  "result": "RED",
+  "n_sites": 1
+ },
+ "tip__universality__number_variance": {
+  "callable": "universality:number_variance",
+  "tree": "tip",
+  "result": "RED",
+  "n_sites": 1
+ },
+ "tip__universality__spectral_form_factor": {
+  "callable": "universality:spectral_form_factor",
+  "tree": "tip",
+  "result": "RED",
+  "n_sites": 1
+ },
+ "tip__verify_tier1_lfunction_guard__analytical_nns": {
+  "callable": "verify.tier1_lfunction_guard:analytical_nns",
+  "tree": "tip",
+  "result": "UNTESTABLE",
+  "n_sites": 2
+ },
+ "tip__verify_tier1_lfunction_guard__classify": {
+  "callable": "verify.tier1_lfunction_guard:classify",
+  "tree": "tip",
+  "result": "RED",
+  "n_sites": 1
+ },
+ "tip__verify_tier3_chirp_and_cap__unfold_unit_mean": {
+  "callable": "verify.tier3_chirp_and_cap:unfold_unit_mean",
+  "tree": "tip",
+  "result": "RED",
+  "n_sites": 1
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "id": "main__run_fungal_nns__analytical_nns",
+ "callable": "run_fungal_nns:analytical_nns",
+ "tree": "main",
+ "kind": "UNTESTABLE",
+ "result": "UNTESTABLE",
+ "why": "pools every band into one array; no per-band output to test",
+ "sites": [
+  "F03:run_fungal_nns.py:991bee0db194"
+ ]
+}

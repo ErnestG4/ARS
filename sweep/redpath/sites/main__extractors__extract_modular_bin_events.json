@@ -1,0 +1,16 @@
+{
+ "result": "RED",
+ "compared": 1,
+ "changed": {
+  "": "shape changed"
+ },
+ "id": "main__extractors__extract_modular_bin_events",
+ "callable": "extractors:extract_modular_bin_events",
+ "tree": "main",
+ "rev": "fe9176617e13f422d28e849532be0a61dc8a918b",
+ "kind": "F04_g1",
+ "sites": [
+  "F04:extractors.py:7921769519d6"
+ ],
+ "seconds": 0.0
+}

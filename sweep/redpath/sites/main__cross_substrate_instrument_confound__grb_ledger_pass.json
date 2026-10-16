@@ -1,0 +1,11 @@
+{
+ "id": "main__cross_substrate_instrument_confound__grb_ledger_pass",
+ "callable": "cross_substrate.instrument_confound:grb_ledger_pass",
+ "tree": "main",
+ "kind": "UNTESTABLE",
+ "result": "UNTESTABLE",
+ "why": "writes a ledger file and runs the ledger pass; not callable on an event array alone",
+ "sites": [
+  "F12:cross_substrate/instrument_confound.py:888017a47638"
+ ]
+}

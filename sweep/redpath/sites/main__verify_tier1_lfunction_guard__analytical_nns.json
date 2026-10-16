@@ -1,0 +1,12 @@
+{
+ "id": "main__verify_tier1_lfunction_guard__analytical_nns",
+ "callable": "verify.tier1_lfunction_guard:analytical_nns",
+ "tree": "main",
+ "kind": "UNTESTABLE",
+ "result": "UNTESTABLE",
+ "why": "needs the driver's PLL parameter set (dur_s, transient_s, lock_confirm_s, tongue_prefac, sr)",
+ "sites": [
+  "F02:verify/tier1_lfunction_guard.py:45a7d68d119f",
+  "F04:verify/tier1_lfunction_guard.py:45a7d68d119f"
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "result": "RED",
+ "seeds_pass": 0.0,
+ "ks_mean": 0.10493811705934619,
+ "n_spacings": 1667,
+ "id": "tip__verify_tier3_chirp_and_cap__unfold_unit_mean",
+ "callable": "verify.tier3_chirp_and_cap:unfold_unit_mean",
+ "tree": "tip",
+ "rev": "0d17e0dc6f61e2ed0368ad7e812dc0512203db31",
+ "kind": "F02_positions",
+ "sites": [
+  "F02:verify/tier3_chirp_and_cap.py:0b5f7597af28"
+ ],
+ "seconds": 0.1
+}

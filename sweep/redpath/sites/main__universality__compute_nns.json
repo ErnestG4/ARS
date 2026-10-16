@@ -1,0 +1,17 @@
+{
+ "result": "RED",
+ "labels": {
+  "clock": "gue",
+  "jittered": "gue"
+ },
+ "via": "import",
+ "id": "main__universality__compute_nns",
+ "callable": "universality:compute_nns",
+ "tree": "main",
+ "rev": "fe9176617e13f422d28e849532be0a61dc8a918b",
+ "kind": "F06_label",
+ "sites": [
+  "F06:universality.py:fde7af27f480"
+ ],
+ "seconds": 0.0
+}

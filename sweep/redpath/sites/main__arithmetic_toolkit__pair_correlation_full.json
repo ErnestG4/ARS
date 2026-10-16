@@ -1,0 +1,20 @@
+{
+ "result": "RED",
+ "at_bound": 20,
+ "values": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "id": "main__arithmetic_toolkit__pair_correlation_full",
+ "callable": "arithmetic_toolkit:pair_correlation_full",
+ "tree": "main",
+ "rev": "fe9176617e13f422d28e849532be0a61dc8a918b",
+ "kind": "F01_rail",
+ "sites": [
+  "F01:arithmetic_toolkit.py:cd28b4e3d540"
+ ],
+ "seconds": 0.4
+}

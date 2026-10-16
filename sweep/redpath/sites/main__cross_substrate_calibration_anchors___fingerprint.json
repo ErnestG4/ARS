@@ -1,0 +1,55 @@
+{
+ "result": "RED",
+ "keys_compared": 18,
+ "moved": {
+  "I.10_cv": {
+   "inhom": 1.9015286985244362,
+   "oracle": 0.9888059264516142,
+   "se": 0.030315887675669947
+  },
+  "I.11_mass03": {
+   "inhom": 0.335078125,
+   "oracle": 0.255,
+   "se": 0.001786675700294449
+  },
+  "I.1_w1_clock": {
+   "inhom": 0.8934637575548248,
+   "oracle": 0.7302560304674387,
+   "se": 0.002562746261428977
+  },
+  "I.2_w1_gue": {
+   "inhom": 0.6188918567907257,
+   "oracle": 0.40950399828610157,
+   "se": 0.0033722650858882537
+  },
+  "I.3_w1_goe": {
+   "inhom": 0.5574182459896786,
+   "oracle": 0.3322145445210701,
+   "se": 0.003666416343646323
+  },
+  "I.4_w1_poisson": {
+   "inhom": 0.2926077897229472,
+   "oracle": 0.01869936840609231,
+   "se": 0.0037841020465855576
+  },
+  "I.5_ks_gue": {
+   "inhom": 0.3814332117600646,
+   "oracle": 0.27976269715629226,
+   "se": 0.0020672261238281176
+  },
+  "I.5q_ks_gue_med": {
+   "inhom": 0.3765905339110477,
+   "oracle": 0.2785454274710938,
+   "se": 0.0019617481038548277
+  }
+ },
+ "id": "main__cross_substrate_calibration_anchors___fingerprint",
+ "callable": "cross_substrate.calibration_anchors:_fingerprint",
+ "tree": "main",
+ "rev": "fe9176617e13f422d28e849532be0a61dc8a918b",
+ "kind": "F02_scalar",
+ "sites": [
+  "F02:cross_substrate/calibration_anchors.py:a73c9ac43a53"
+ ],
+ "seconds": 105.1
+}

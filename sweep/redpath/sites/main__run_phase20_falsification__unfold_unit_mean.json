@@ -1,0 +1,24 @@
+{
+ "F02": {
+  "result": "RED",
+  "seeds_pass": 0.0,
+  "ks_mean": 0.0988522258686497,
+  "n_spacings": 9999
+ },
+ "F12": {
+  "result": "RED",
+  "rtilde_full": 0.5998143465524074,
+  "rtilde_after": 0.6270281989727192
+ },
+ "result": "RED",
+ "id": "main__run_phase20_falsification__unfold_unit_mean",
+ "callable": "run_phase20_falsification:unfold_unit_mean",
+ "tree": "main",
+ "rev": "fe9176617e13f422d28e849532be0a61dc8a918b",
+ "kind": "F02_or_F12_unfold",
+ "sites": [
+  "F02:run_phase20_falsification.py:f8a85bef804c",
+  "F12:run_phase20_falsification.py:f8a85bef804c"
+ ],
+ "seconds": 22.6
+}

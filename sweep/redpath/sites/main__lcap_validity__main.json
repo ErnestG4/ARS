@@ -1,0 +1,16 @@
+{
+ "result": "GREEN",
+ "n": 2000,
+ "windows_out_of_band": [],
+ "sha256": "bc161bc6ce21ad61114e55154e5ab0f730628acaaf2e08216f70952e36e5a88e",
+ "path": "/home/combust/fmexplorer/criticality_tool/zeros_2000.npy",
+ "id": "main__lcap_validity__main",
+ "callable": "lcap.validity:main",
+ "tree": "main",
+ "rev": "fe9176617e13f422d28e849532be0a61dc8a918b",
+ "kind": "F20_file",
+ "sites": [
+  "F20:lcap/validity.py:4df9f41bb37e"
+ ],
+ "seconds": 0.0
+}

@@ -1,0 +1,13 @@
+{
+ "result": "UNTESTABLE",
+ "why": "extractor returned 19 events on the no-structure input",
+ "id": "main__run_fungal_nns__detect_spikes",
+ "callable": "run_fungal_nns:detect_spikes",
+ "tree": "main",
+ "rev": "fe9176617e13f422d28e849532be0a61dc8a918b",
+ "kind": "F11_events",
+ "sites": [
+  "F11:run_fungal_nns.py:991bee0db194"
+ ],
+ "seconds": 0.1
+}

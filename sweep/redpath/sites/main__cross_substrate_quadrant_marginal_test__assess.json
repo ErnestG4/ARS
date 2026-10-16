@@ -1,0 +1,44 @@
+{
+ "result": "RED",
+ "rows": [
+  {
+   "seed": 0,
+   "bands": 30,
+   "across": 0.06551237652611268,
+   "separate": 0.11769928211383487
+  },
+  {
+   "seed": 1,
+   "bands": 30,
+   "across": 0.09322052368129127,
+   "separate": 0.13755820561174756
+  },
+  {
+   "seed": 2,
+   "bands": 30,
+   "across": 0.11099914670625169,
+   "separate": 0.09702080568410464
+  },
+  {
+   "seed": 3,
+   "bands": 30,
+   "across": 0.10548792510360513,
+   "separate": 0.1189683682217209
+  },
+  {
+   "seed": 4,
+   "bands": 30,
+   "across": 0.033485974676696964,
+   "separate": 0.20294566671266945
+  }
+ ],
+ "id": "main__cross_substrate_quadrant_marginal_test__assess",
+ "callable": "cross_substrate.quadrant_marginal_test:assess",
+ "tree": "main",
+ "rev": "fe9176617e13f422d28e849532be0a61dc8a918b",
+ "kind": "F03_bands",
+ "sites": [
+  "F03:cross_substrate/quadrant_marginal_test.py:1f0feb673bf5"
+ ],
+ "seconds": 671.4
+}

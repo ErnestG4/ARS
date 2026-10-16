@@ -1,0 +1,13 @@
+{
+ "result": "RED",
+ "mass03": 0.0,
+ "id": "main__cross_substrate_population_fingerprint___avalanche_onsets",
+ "callable": "cross_substrate.population_fingerprint:_avalanche_onsets",
+ "tree": "main",
+ "rev": "fe9176617e13f422d28e849532be0a61dc8a918b",
+ "kind": "F11_events",
+ "sites": [
+  "F11:cross_substrate/population_fingerprint.py:accf94aaaaf9"
+ ],
+ "seconds": 0.0
+}

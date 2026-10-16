@@ -1,0 +1,14 @@
+{
+ "result": "GREEN",
+ "rtilde_full": 0.5998143465524074,
+ "rtilde_after": 0.5996839320376482,
+ "id": "tip__phase35a_unfold_rotnum__spacings",
+ "callable": "phase35a.unfold_rotnum:spacings",
+ "tree": "tip",
+ "rev": "0d17e0dc6f61e2ed0368ad7e812dc0512203db31",
+ "kind": "F12_rtilde",
+ "sites": [
+  "F12:phase35a/unfold_rotnum.py:3f3bc905d70a"
+ ],
+ "seconds": 22.3
+}

@@ -1,0 +1,35 @@
+{
+ "result": "RED",
+ "keys_compared": 6,
+ "moved": {
+  "ks_o": {
+   "inhom": 0.31004353152619546,
+   "oracle": 0.21432417584916572,
+   "se": 0.0018339187376370245
+  },
+  "ks_p": {
+   "inhom": 0.09969155310772355,
+   "oracle": 0.015912350872415208,
+   "se": 0.0020568785983478377
+  },
+  "ks_u": {
+   "inhom": 0.37655552128108594,
+   "oracle": 0.2786914772979992,
+   "se": 0.0019582019175605737
+  },
+  "mass03": {
+   "inhom": 0.3313406703351675,
+   "oracle": 0.2543021510755378,
+   "se": 0.0017068799097933551
+  }
+ },
+ "id": "tip__arithmetic_toolkit___direct_nns",
+ "callable": "arithmetic_toolkit:_direct_nns",
+ "tree": "tip",
+ "rev": "0d17e0dc6f61e2ed0368ad7e812dc0512203db31",
+ "kind": "F02_scalar",
+ "sites": [
+  "F02:arithmetic_toolkit.py:56594f567e55"
+ ],
+ "seconds": 0.3
+}

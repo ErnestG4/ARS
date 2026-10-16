@@ -1,0 +1,11 @@
+{
+ "id": "main__cross_substrate_allen_depth_fam2___task_f2",
+ "callable": "cross_substrate.allen_depth_fam2:_task_f2",
+ "tree": "main",
+ "kind": "UNTESTABLE",
+ "result": "UNTESTABLE",
+ "why": "needs a per-unit metadata record from the Allen driver",
+ "sites": [
+  "F02:cross_substrate/allen_depth_fam2.py:b33e5ede1246"
+ ]
+}
