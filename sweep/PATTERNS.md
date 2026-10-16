@@ -235,8 +235,11 @@ Shared settings:
     - **F11 functions that take events rather than a trace** (avalanche onsets, phase-randomised
       surrogates): the "no-structure" input is a Poisson train, and the sealed mass<0.3 < 0.13 rule applies to
       the events they return.
-    - **F12 with a cap of 5,000** needs more than 5,000 levels. The input is a β = 2 Dumitriu–Edelman
-      tridiagonal GUE, N = 12,000, unfolded at its own radius 2√N (checked in the harness self-test).
+    - **F12 with a cap of 5,000** needs more than 10,000 bulk levels before the stride exceeds 1. The input
+      is a β = 2 Dumitriu–Edelman tridiagonal GUE, N = 16,000 (12,800 bulk levels), unfolded at its own
+      radius 2√N. The harness self-test refuses unless its edge, ⟨r̃⟩ and flatness agree with the dense GUE.
+      (Corrected from N = 12,000 before any run: 9,600 bulk levels give stride 1 at cap 5,000, so the test
+      would have passed vacuously.)
     - **F19 Σ² references** are scored at L ∈ {5, 10} against the exact Σ² from the GUE/GOE two-point
       functions (numerical integration). L = 1 is reported only: there the correct asymptotic GOE form itself
       deviates 1.0% from exact, so a 1% bar cannot separate correct from wrong.
