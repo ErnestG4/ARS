@@ -1,0 +1,114 @@
+family	path	blob	reader_disposition	session_disposition	agree_disposition	reader_record	agree_record	record_check
+F01	cross_substrate/validate_fitters.py	953c1af94ba7	FP	FP	True	-		
+F01	cross_substrate/validate_fitters.py	a31ff9f4d06a	FP	FP	True	-		
+F01	khinchin/render.py	da456906f837	FP	FP	True	-		
+F01	universality.py	68caa7dedab1	FP	FP	True	-		
+F01	universality.py	fde7af27f480	FP	FP	True	-		
+F01	arithmetic_toolkit.py	56594f567e55	SHAPE	SHAPE	True	REPORTED	True	cited commit names the path
+F01	arithmetic_toolkit.py	cd28b4e3d540	SHAPE	SHAPE	True	REPORTED	True	cited commit names the path
+F01	cross_substrate/axes.py	09aeba6aad68	SHAPE	SHAPE	True	REPORTED	True	cited commit names the path
+F01	cross_substrate/axes.py	bf93e37d699a	SHAPE	SHAPE	True	REPORTED	True	cited commit names the path
+F01	phase34e/run_berry_robnik.py	a78520ef1974	SHAPE	SHAPE	True	REPORTED	False	cited commit does not name this path (construction-level reference)
+F02	arsrh/fungal_surrogate_port.py	8cf935a54081	FP	FP	True	-		
+F02	arsrh/taskB_falpha.py	1602d121bc36	FP	FP	True	-		
+F02	cross_substrate/validate_fitters.py	953c1af94ba7	FP	FP	True	-		
+F02	rf_lenses/threadE_universality_diff.py	87704f7c7e09	FP	FP	True	-		
+F02	sessionK/maass_analysis.py	e2b31fe9d6fa	FP	FP	True	-		
+F02	arsrh/solar_surrogate_port.py	447578d3658a	SHAPE	SHAPE	True	REPORTED	False	cited commit does not name this path (construction-level reference)
+F02	cross_substrate/allen_osi_gap.py	f3b27fd3d920	SHAPE	SHAPE	True	REPORTED	False	cited commit does not name this path (construction-level reference)
+F02	cross_substrate/ret1_port.py	46cf6acc1d6f	SHAPE	SHAPE	True	REPORTED	False	cited commit does not name this path (construction-level reference)
+F02	run_controls.py	12ec5d95d442	SHAPE	SHAPE	True	MISSED	True	no family commit names the path
+F02	run_per_pll_nns.py	da0aa81795d8	SHAPE	SHAPE	True	MISSED	True	no family commit names the path
+F03	cross_substrate/rf_decoy_battery.py	da1494e43156	FP	FP	True	-		
+F03	phase31b/kuramoto_per_window_padic.py	3e1e3ef88dce	FP	FP	True	-		
+F03	phase31b/pvc11_all_qmax200.py	5922425cbb4e	FP	FP	True	-		
+F03	phase33a/pilot_ars_runs.py	2db5254b9c25	FP	FP	True	-		
+F03	run_chirp_prediction.py	c3f927be9cbc	FP	FP	True	-		
+F03	arithmetic_toolkit.py	cd28b4e3d540	SHAPE	SHAPE	True	REPORTED	True	cited commit names the path
+F03	phase31b/allen_full_12session_padic.py	9c3e066c596b	SHAPE	SHAPE	True	REPORTED	False	cited commit does not name this path (construction-level reference)
+F03	run_padic_v3.py	bf0eccfb3818	SHAPE	SHAPE	True	REPORTED	False	cited commit does not name this path (construction-level reference)
+F03	run_phase21_calibrators.py	0a5f6f46bae3	SHAPE	SHAPE	True	MISSED	True	no family commit names the path
+F03	run_phase21_falsification.py	1fef4797cea8	SHAPE	SHAPE	True	MISSED	True	no family commit names the path
+F04	phase24/loader.py	3657114d22a2	FP	FP	True	-		
+F04	phase34a/fast_rf.py	99de1b958802	FP	FP	True	-		
+F04	rf_lenses/promoA1_multiplicativity.py	5553064e0fb7	FP	FP	True	-		
+F04	rf_lenses/threadB_figure.py	88c2466210f4	FP	FP	True	-		
+F04	tests/test_joint_q_profile.py	db933950448d	FP	FP	True	-		
+F04	cross_substrate/dual_region_port.py	1c9362599cef	SHAPE	SHAPE	True	REPORTED	False	cited commit does not name this path (construction-level reference)
+F04	cross_substrate/hc3_port.py	423fae7d81df	SHAPE	SHAPE	True	REPORTED	False	cited commit does not name this path (construction-level reference)
+F04	cross_substrate/longrange_audit.py	e649734326c4	SHAPE	SHAPE	True	REPORTED	False	cited commit does not name this path (construction-level reference)
+F04	run_lmfdb_family.py	e4d3a2ff8caf	SHAPE	SHAPE	True	MISSED	True	no family commit names the path
+F04	run_lmfdb_family.py	f51015c73e96	SHAPE	SHAPE	True	MISSED	True	no family commit names the path
+F05	cross_substrate/pillar2_burst_control.py	55a8cf7e4d82	FP	FP	True	-		
+F05	fullseq/regime_law.py	d173e300de3d	FP	FP	True	-		
+F05	holonomy/predict_p2.py	e4f79d1760ca	FP	FP	True	-		
+F05	run_phase18_finding_validation.py	3899cac859fc	FP	FP	True	-		
+F05	sessionK/partC_refusal_zoo.py	674c16963bf9	FP	FP	True	-		
+F05	arsrh/phase3_sigma2.py	573c50930b45	SHAPE	SHAPE	True	REPORTED	True	cited commit names the path
+F05	arsrh/phase3b_curvature.py	bdd006df7b93	SHAPE	SHAPE	True	REPORTED	True	cited commit names the path
+F05	holonomy/transitions.py	e3afd3c256ce	SHAPE	SHAPE	True	REPORTED	False	cited commit does not name this path (construction-level reference)
+F05	phase35a/q3_halt_extraction.py	008d627beefd	SHAPE	SHAPE	True	REPORTED	False	cited commit does not name this path (construction-level reference)
+F05	run_second_order.py	e59b671aedcf	SHAPE	SHAPE	True	REPORTED	False	cited commit does not name this path (construction-level reference)
+F06	cross_substrate/allen_osi_gap.py	f3b27fd3d920	FP	FP	True	-		
+F06	cross_substrate/axes.py	bf93e37d699a	FP	FP	True	-		
+F06	cross_substrate/validate_fitters.py	953c1af94ba7	FP	FP	True	-		
+F06	overnight_2026_07_12/run_overnight.py	d48df48776a5	FP	FP	True	-		
+F06	run_phase12_planat.py	5e30c9683308	FP	FP	True	-		
+F06	run_earthquake_nns.py	dfab4701cd42	SHAPE	SHAPE	True	REPORTED	False	cited commit does not name this path (construction-level reference)
+F06	run_lmfdb_family.py	e4d3a2ff8caf	SHAPE	SHAPE	True	REPORTED	False	cited commit does not name this path (construction-level reference)
+F06	run_per_pll_nns.py	da0aa81795d8	SHAPE	SHAPE	True	REPORTED	False	cited commit does not name this path (construction-level reference)
+F06	run_phase13_calibrators.py	ea1c2f1db7ff	SHAPE	SHAPE	True	MISSED	True	no family commit names the path
+F06	universality.py	68caa7dedab1	SHAPE	SHAPE	True	REPORTED	False	cited commit does not name this path (construction-level reference)
+F10	approximability/certify_sparse.py	fdd769c8e671	FP	FP	True	-		
+F10	approximability/depth4_lambdas.py	9c6fba974627	FP	FP	True	-		
+F10	approximability/depth5_q33215_floquet.py	b46d674875b9	FP	FP	True	-		
+F10	demod_ret1/prior_look/demod_labels_and_ret1_toy.py	83623dd7dbe5	FP	FP	True	-		
+F10	field_generator.py	22f4a5ba8a58	FP	FP	True	-		
+F10	phase31b/loo_influence.py	739514d3a74f	SHAPE	SHAPE	True	REPORTED	False	cited commit does not name this path (construction-level reference)
+F11	arsrh/fungal_real_detector.py	7ed2ce51982f	FP	FP	True	-		
+F11	diagnose_phase17_sigma_saturation.py	ff8f3e2c3f93	FP	FP	True	-		
+F11	llmspec/peaks.py	46e24ddb7a9a	FP	FP	True	-		
+F11	specarith/cs4/route_a_zeta.py	580bd9912512	FP	FP	True	-		
+F11	specarith/cs4/route_a_zeta.py	b845514d642d	FP	FP	True	-		
+F11	llm_cascade.py	02dfee00fa65	SHAPE	SHAPE	True	REPORTED	False	cited commit does not name this path (construction-level reference)
+F11	phase22a/population_events.py	f3a7bda9a5a9	SHAPE	SHAPE	True	MISSED	True	no family commit names the path
+F11	run_phase13_layer_sweep.py	5fb0e0fce9de	SHAPE	SHAPE	True	REPORTED	False	cited commit does not name this path (construction-level reference)
+F11	surrogates.py	263ac2271515	SHAPE	SHAPE	True	REPORTED	True	cited commit names the path
+F11	surrogates.py	9f5e054bac88	SHAPE	SHAPE	True	REPORTED	True	cited commit names the path
+F12	approximability/thouless_amo_gates.py	6fe8edda0c16	FP	FP	True	-		
+F12	phase35a/q3_halt_extraction.py	008d627beefd	FP	FP	True	-		
+F12	phase38/reliability_ledger.py	37b784c3e7ad	FP	FP	True	-		
+F12	rf_lenses/threadE_figure.py	eb279ee644ef	FP	FP	True	-		
+F12	specarith/cs4/route_a_zeta.py	b845514d642d	FP	FP	True	-		
+F12	cross_substrate/axes.py	09aeba6aad68	SHAPE	SHAPE	True	MISSED	False	family commit(s) name it: 954839d12e
+F12	phase22a/ars_classify.py	02d29cbcdc95	SHAPE	SHAPE	True	REPORTED	True	cited commit names the path
+F12	phase22a/ars_classify.py	82ea8a494521	SHAPE	SHAPE	True	REPORTED	True	cited commit names the path
+F12	phase23/run_phase23_targeted.py	228ee67a3a86	SHAPE	SHAPE	True	REPORTED	False	cited commit does not name this path (construction-level reference)
+F12	run_phase20_falsification.py	f8a85bef804c	SHAPE	SHAPE	True	REPORTED	False	cited commit does not name this path (construction-level reference)
+F14	derivflow/modes/ml_diagnosis.py	9907f1834f2e	FP	FP	True	-		
+F14	phase24/run_h1.py	ec55180812ab	FP	FP	True	-		
+F14	ring/stage3f_traversal2.py	552a2b81cb5c	FP	FP	True	-		
+F14	specarith/cs4/check_zeta.py	906fee7370ab	FP	FP	True	-		
+F14	tests/test_dfa.py	e50ad2ccbcd9	FP	FP	True	-		
+F14	universality.py	68caa7dedab1	SHAPE	SHAPE	True	MISSED	False	family commit(s) name it: 4cb23b65f3
+F14	universality.py	fde7af27f480	SHAPE	SHAPE	True	MISSED	False	family commit(s) name it: 4cb23b65f3
+F19	approximability/task1_floquet_bank.py	5e93a7b26a07	FP	FP	True	-		
+F19	bridge/bank_gue_pcf_anchor.py	54c9c03790b3	FP	FP	True	-		
+F19	fix_gue_generator.py	22670983f21d	FP	FP	True	-		
+F19	gate_census/calibrate_fitpoor.py	8ab2b75cfb90	FP	FP	True	-		
+F19	run_chirp_prediction.py	c3f927be9cbc	FP	FP	True	-		
+F19	phase34e/run_berry_robnik.py	a78520ef1974	SHAPE	SHAPE	True	MISSED	False	family commit(s) name it: cd68cc1ee5
+F19	run_phase18_control.py	1dd226a07dcb	SHAPE	SHAPE	True	MISSED	True	no family commit names the path
+F19	run_phase9.py	5372d6b7a4a3	SHAPE	SHAPE	True	MISSED	True	no family commit names the path
+F19	signal_gen.py	34c336a57b77	SHAPE	SHAPE	True	MISSED	True	no family commit names the path
+F19	transition_calibrators_blended.py	1c7f260efc8f	SHAPE	SHAPE	True	MISSED	True	no family commit names the path
+F20	specarith/ph1/gen_twists_e11.py	783ee3e77c2d	FP	FP	True	-		
+F20	specarith/ph1/gen_zeros_u.py	2d211fd05577	FP	FP	True	-		
+F20	specarith/ph1/pari_probe.py	c9731bbc0858	FP	FP	True	-		
+F20	specarith/ph6/chi4_zeros_v2.py	7336097c36ce	FP	FP	True	-		
+F20	specarith/ph6/make_seal_json.py	4a72c7ef8091	FP	FP	True	-		
+F20	fix_gue_generator.py	22670983f21d	SHAPE	SHAPE	True	MISSED	True	no family commit names the path
+F20	holonomy/run_p1.py	3f5d65ca974f	SHAPE	SHAPE	True	MISSED	True	no family commit names the path
+F20	run_controls.py	80aa659dd47d	SHAPE	SHAPE	True	MISSED	True	no family commit names the path
+F20	run_dirichlet_family.py	b035631c04fa	SHAPE	SHAPE	True	MISSED	True	no family commit names the path
+F20	run_phase9.py	5372d6b7a4a3	SHAPE	SHAPE	True	MISSED	True	no family commit names the path
