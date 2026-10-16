@@ -215,3 +215,30 @@ Shared settings:
   pinned blob with `ast` and executed on its own, with numpy in its namespace, only when it is
   self-contained. The blob hash is recorded. This is how F05's witness (`run_second_order.py`
   `unfolded_spacings_lfunction`) is reached.
+- **A6 — site tests (written before any site test is run).**
+  - **Where code runs.** Writable scratch copies made by `git archive <rev>` (rev recorded in `.ARCHIVED_REV`
+    and checked before use). The read-only pinned trees refused the imports: many `cross_substrate` modules
+    `mkdir` at import time.
+  - **Each site test is the family's sealed test applied to that site's own output,** through an adapter
+    registered in `redpath/sites.py`. Adapter kinds, and where a site's output is not the sealed test's
+    object:
+    - **F02 scalar outputs** (CV, burst fraction, I_rep, mass<0.3 …). Input: the inhomogeneous train
+      (rate 1 + 0.9·sin) and its oracle-unfolded twin Λ(t) (the same events made homogeneous), both scaled to
+      a 10 Hz mean rate. RED if any numeric output differs between the two by more than
+      max(3·SE of the paired difference over 20 seeds, 5% of the oracle mean). The 5% floor keeps a
+      statistic's small, legitimate sensitivity from counting as the defect.
+    - **F04 scalar outputs** use the sealed G1 rule (A4 input). Outputs that declare a unit, or that are
+      counts of bins, are exempt only where named in the adapter.
+    - **F05 unfolds** are tested on the sealed GUE (i) flatness criterion only: 20 bins, χ² p ≥ 0.01, GREEN if
+      at least 18 of 20 seeds pass. Mean spacing is reported but not scored, because several unfolds return
+      a scaled coordinate by contract. F05 counting functions for L-functions use sealed (ii).
+    - **F11 functions that take events rather than a trace** (avalanche onsets, phase-randomised
+      surrogates): the "no-structure" input is a Poisson train, and the sealed mass<0.3 < 0.13 rule applies to
+      the events they return.
+    - **F12 with a cap of 5,000** needs more than 5,000 levels. The input is a β = 2 Dumitriu–Edelman
+      tridiagonal GUE, N = 12,000, unfolded at its own radius 2√N (checked in the harness self-test).
+    - **F19 Σ² references** are scored at L ∈ {5, 10} against the exact Σ² from the GUE/GOE two-point
+      functions (numerical integration). L = 1 is reported only: there the correct asymptotic GOE form itself
+      deviates 1.0% from exact, so a 1% bar cannot separate correct from wrong.
+  - **UNTESTABLE** is recorded with a reason where a callable needs a driver's parameter set or real data, has
+    no event input, or writes outside its arguments. **F10** sites are UNTESTED (test defective).
