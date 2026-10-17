@@ -1,0 +1,134 @@
+{
+ "reference": "dfbba37c12dc",
+ "variants": {
+  "b678f94416f5": {
+   "sites": [
+    [
+     "bridge/run_bridge_a.py",
+     "8a29f672b6bf"
+    ]
+   ],
+   "arg": "u",
+   "values": {
+    "gue_2000": 0.5962863983845242,
+    "poisson_1e4": 0.38663992790289387,
+    "n5": 0.7395104895104895,
+    "with_zero": 0.3277056277056277
+   },
+   "differs_on": [],
+   "outcome": "GREEN"
+  },
+  "a67da1fb98d2": {
+   "sites": [
+    [
+     "derivflow/track0_harness.py",
+     "363abc4643bc"
+    ]
+   ],
+   "arg": "gaps",
+   "values": {
+    "gue_2000": 0.5962863983845242,
+    "poisson_1e4": 0.3866399279028991,
+    "n5": 0.7395104895104896,
+    "with_zero": 0.3277056277056277
+   },
+   "differs_on": [],
+   "outcome": "GREEN"
+  },
+  "05abfe078b4e": {
+   "sites": [
+    [
+     "fullseq/transitions_1d.py",
+     "bfd368c91ae6"
+    ]
+   ],
+   "arg": "events",
+   "values": {
+    "gue_2000": 0.5962863983845242,
+    "poisson_1e4": 0.38663992790289387,
+    "n5": 0.7395104895104894,
+    "with_zero": 0.7890909090909093
+   },
+   "differs_on": [
+    "with_zero"
+   ],
+   "outcome": "RED"
+  },
+  "5e05157d7717": {
+   "sites": [
+    [
+     "holonomy/transitions.py",
+     "e3afd3c256ce"
+    ]
+   ],
+   "arg": "events",
+   "values": {
+    "gue_2000": 0.5962863983845242,
+    "poisson_1e4": 0.38663992790289387,
+    "n5": 0.7395104895104894,
+    "with_zero": 0.3277056277056277
+   },
+   "differs_on": [],
+   "outcome": "GREEN"
+  },
+  "019c87acadd8": {
+   "sites": [
+    [
+     "llmspec/stage2_g7.py",
+     "583de5b95bf4"
+    ]
+   ],
+   "arg": "s",
+   "values": {
+    "gue_2000": 0.5962863983845242,
+    "poisson_1e4": 0.3866399279028991,
+    "n5": 0.7395104895104895,
+    "with_zero": 0.3277056277056277
+   },
+   "differs_on": [],
+   "outcome": "GREEN"
+  },
+  "dfbba37c12dc": {
+   "sites": [
+    [
+     "sessionK/farey_stride_calibrator.py",
+     "1b3c9ba078e1"
+    ]
+   ],
+   "arg": "sp",
+   "values": {
+    "gue_2000": 0.5962863983845242,
+    "poisson_1e4": 0.3866399279028991,
+    "n5": 0.7395104895104896,
+    "with_zero": 0.3277056277056277
+   },
+   "differs_on": [],
+   "outcome": "GREEN"
+  },
+  "a32331f04fb0": {
+   "sites": [
+    [
+     "specarith/ph6/bands61.py",
+     "61d2fdc75960"
+    ],
+    [
+     "specarith/ph6/preread61.py",
+     "01b5383cd831"
+    ],
+    [
+     "specarith/ph6/redpaths61.py",
+     "e98cdee6be3c"
+    ]
+   ],
+   "arg": "levels",
+   "values": {
+    "gue_2000": 0.5962863983845242,
+    "poisson_1e4": 0.38663992790289387,
+    "n5": 0.7395104895104895,
+    "with_zero": 0.3277056277056277
+   },
+   "differs_on": [],
+   "outcome": "GREEN"
+  }
+ }
+}
