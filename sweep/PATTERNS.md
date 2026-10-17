@@ -245,3 +245,110 @@ Shared settings:
       deviates 1.0% from exact, so a 1% bar cannot separate correct from wrong.
   - **UNTESTABLE** is recorded with a reason where a callable needs a driver's parameter set or real data, has
     no event input, or writes outside its arguments. **F10** sites are UNTESTED (test defective).
+- **A7 — tier B (2026-10-17, committed before any tier-B hit is disposed or any tier-B test is run on a site).**
+  - **Population.** The 1,021 tier-B hit lines in `sites.tsv`:
+    - 69 F09 estimator-definition hits (S09a) go to the mechanical drift inventory (T09 below);
+    - the other 952 are grouped by (family, path, blob) into 753 reader groups (`tierB/build_inputs.py`):
+      F08 93, F09 16 (constants), F13 10, F16 153, F17 424.
+    - 19 F16 hits were already disposed on the ledger's traced paths (`ledger/failopen/`) at the pinned blob.
+      They carry that label and grade, and are not re-disposed.
+  - **F14 tier B (grids, convergence, tolerances) was never inventoried.** `site_signatures.py` has no
+    signature for it. It is recorded **NOT_SWEPT**, not swept-and-clean. Its commits go to Task 1 as
+    construction-time rules (a convergence check at the sealed scale).
+  - **Labels.** FP / SHAPE, as sealed. A tier-B SHAPE then carries one of:
+    - **RED / GREEN**, where a mechanical test below exists and ran on the site;
+    - **BY_READING**, where tier B disposes by reading. That is a shape finding, never RED.
+  - **F08, what counts as SHAPE.** Any of:
+    - (a) a z-score against N null draws, read as significant at a threshold c. The reader records N, ddof,
+      c, sidedness, and the line where the reading is made. The site then goes to T08.
+    - (b) an empirical p from N draws, where the reading needs p < 1/(N+1), or where p = 0 can be reported
+      (no +1).
+    - (c) a z or p extrapolated beyond the range the null actually sampled, and read as a probability.
+    - (d) an RNG re-seeded inside a loop so surrogates repeat across iterations or units, or null and data
+      (or two arms) drawing from overlapping seed streams.
+
+    A draw count that is not a null (replicate seeds, sweep sizes) is FP.
+  - **T08 (the sealed simulation, made exact).**
+    - Construction: x and N null draws are iid N(0, 1); z = (x − mean)/std(ddof). 10⁶ replicates per
+      (N, ddof, c, sidedness), seed 20261019.
+    - RED if the exceedance rate is > 0.05. A7 extends the sealed "z > 2" to the site's own c; the 5% bar is
+      unchanged.
+    - Witnesses: the simulation must agree within 5 SE with the exact Student-t rate at N = 12, ddof 0,
+      c = 2, one-sided. N = 4, ddof 0, c = 2, one-sided must be RED. N = 1000, c = 2, one-sided must be
+      GREEN.
+    - Limit: the null is Gaussian. A skewed or heavy-tailed null has a different rate, and that rate is not
+      shown.
+  - **T09 (copy drift, mechanical).**
+    - Every definition hit by S09a, across all branch-tip blobs, is hashed after normalisation: docstring
+      removed, `ast.dump(include_attributes=False)`, and argument and local names renamed to positional
+      placeholders.
+    - **Drift** means more than one normalised hash for one name.
+    - Each name with drift is disposed by the session:
+      - **SHAPE**: the variants differ in a guard, filter, constant or formula;
+      - **FP**: they differ cosmetically (print, message, a dead branch), or the same name computes a
+        different quantity by design.
+    - Where every variant of a name is self-contained (A5) and takes one 1-D array, the variants are also
+      run on a common battery:
+      - unfolded GUE spacings, N = 2,000;
+      - Poisson spacings, n = 10⁴;
+      - n = 5 spacings;
+      - spacings that contain a 0.
+
+      All seeds are fixed. A relative difference > 1e-9 on any input is RED; otherwise the result is the
+      reading.
+  - **F09 constants (S09b), by reader.** One reference table (`tierB/constants.json`), with every value
+    fetched from its primary source before any hit is scored, and UNVERIFIED until then:
+    - Atas et al. 2013 (PRL 110, 084101) for ⟨r̃⟩, surmise and large N;
+    - Poisson 2 ln 2 − 1, exact.
+
+    SHAPE if a constant has a wrong digit, is mislabelled (surmise vs large N), or is used as the reference
+    for data at a precision where the surmise / large-N difference (≈ 0.003 for GUE) matters.
+  - **F13, what counts as SHAPE (by reading, by the session; 10 groups).**
+    - `absolute_sigma=True` where sigma is not an independently known measurement error (estimated,
+      nominal, or under a misspecified model);
+    - fit covariance from replicates that are shared across points, treated as independent;
+    - a max(1, χ²/dof) rescale applied to only one of two compared arms, or whose effect differs
+      between them.
+  - **F16, what counts as SHAPE.** FAIL_OPEN under the `ledger/failopen_on_path.py` rule:
+    - the label goes on the **shape**; whether it fired is recorded separately (fired / not shown to fire /
+      unknown);
+    - COUNTED and BENIGN are FP;
+    - also SHAPE: `.get('verdict')` where a missing, None or amended verdict is read as a pass or as
+      unamended.
+  - **F17, what counts as SHAPE, with a severity.**
+    - **LIVE_TREE**: an absolute path to a legacy checkout put on `sys.path` or read as code. The banked
+      number's code is then whatever was checked out at run time, not the blob.
+    - **SILENT**: can change a result without an error. Examples:
+      - an unexpanded `'$HOME/'` literal in Python that reaches a glob, an `exists` check, or a polite skip;
+      - a tree walk that descends nested worktrees or `.claude/`;
+      - an exit status read through a pipe;
+      - a `pgrep -f` self-match.
+    - **LOUD**: fails with an error on a clean clone or another machine (an absolute data path, or a
+      `'$HOME'` literal, opened directly).
+    - FP: `$HOME/` that the shell expands, `expandvars` / `expanduser` applied, a path in a comment,
+      docstring or print.
+  - **T17-self (ARSv2's own evidence).**
+    - Every 0b site test that imported legacy code is re-run in import-only mode, under an import audit
+      (`sys.addaudithook` plus a final `sys.modules` scan).
+    - RED if any module's file resolves outside the run's scratch archive, the stdlib, or the venv's
+      site-packages.
+    - A RED voids that site's TEST grade until it is re-run with the path blocked.
+    - Witness: a constructed scratch package that, at import, puts a decoy directory with a shadow module on
+      `sys.path` must be RED; a plain numpy import must be GREEN.
+  - **Session check (DECISIONS grade rule).** Seed 20261019.
+    - Per (family, reader label) stratum: k = min(N, max(5, ⌈0.10 N⌉)).
+    - Re-read regardless of sampling:
+      - every reader SHAPE in F16;
+      - every F17 SHAPE tagged LIVE_TREE or SILENT;
+      - every F08 SHAPE (its N, ddof, c and sidedness are re-read before T08 runs on them, so T08's input is
+        SESSION grade).
+    - Agreement is scored on FP / SHAPE (and on F17 severity), with Wilson 95%, per family and pooled.
+    - The draw is committed before anything is re-read.
+  - **Ledger.** Tier-B SHAPE sites at the pinned blob link to claims through `claim_site` (path:enclosing),
+    as tier A does. A linked claim gets a graded flag, and its status becomes flagged (not re-scoped):
+    - `tierB_F08` (RED);
+    - `tierB_F09` (RED, or BY_READING drift);
+    - `tierB_F13`;
+    - `tierB_F17_live_tree` or `tierB_F17_silent`.
+
+    F16 stays `F16_fail_open`. LOUD-only F17 does not flag: it cannot move a banked number.
