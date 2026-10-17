@@ -64,12 +64,18 @@ def row_fibonacci():
     fg = np.arange(5 / T, 2 * rho, W / 2)
     Sg = sf.structure_factor(x, fg, K=K)
     med = np.median(Sg)
-    h = sf.taper_values(x, x[0], T, K)
-    scale = np.mean(h.sum(1) ** 2 / np.sum(h * h, 1))          # S at a peak ~ I * scale
-    I_min = 10 * med / scale
-    visible = np.array([p[0] for p in peaks if p[1] >= I_min])
+    # D2-b: a local maximum is explained when a module point within W_res has a predicted relative intensity
+    # I/I0 within a factor 2 of the measured relative height S/S0 (relative scales only; no absolute factor)
+    S0 = sf.structure_factor(x, [peaks[0][0]], K=K)[0]
+    pk_k = np.array([p[0] for p in peaks])
+    pk_r = np.array([p[1] for p in peaks]) / peaks[0][1]
     loc = [i for i in range(1, fg.size - 1) if Sg[i] > Sg[i - 1] and Sg[i] >= Sg[i + 1] and Sg[i] > 10 * med]
-    unexplained = [float(fg[i]) for i in loc if visible.size == 0 or np.min(np.abs(visible - fg[i])) > W]
+
+    def explained(i):
+        near = np.abs(pk_k - fg[i]) <= W
+        r = Sg[i] / S0
+        return bool(np.any(near & (pk_r >= r / 2) & (pk_r <= 2 * r)))
+    unexplained = [float(fg[i]) for i in loc if not explained(i)]
     ok = ok_peaks and not unexplained
     # witness: a Sturmian chain of slope sqrt2 - 1 with the same tiles, scored against the Fibonacci prediction
     a = np.sqrt(2) - 1
@@ -97,6 +103,15 @@ def circle_events(p, q, N, kappa=0.9):
             th = th + Om - kappa / (2 * np.pi) * np.sin(2 * np.pi * th)
         return (th - th0) / n
     target = p / q
+    # D2-c: Omega = p/q need not lie inside the p/q tongue (it does not for 2/3 at kappa 0.9). Scan for an
+    # inside point first, then bisect each edge from it.
+    grid = np.arange(target - 0.05, target + 0.05, 2e-4)
+    inside_pts = [Om for Om in grid if abs(rotation(Om, n=4000, tr=1000) - target) < 1e-6]
+    if not inside_pts:
+        raise RuntimeError(f"no Omega with rotation number {p}/{q} found near {target}")
+    seed_in = inside_pts[len(inside_pts) // 2]
+    if abs(rotation(seed_in) - target) >= 1e-7:
+        raise RuntimeError("scan point not confirmed inside the tongue")
 
     def edge(lo, hi, below):
         for _ in range(50):
@@ -108,8 +123,8 @@ def circle_events(p, q, N, kappa=0.9):
             else:
                 lo, hi = (mid, hi) if inside else (lo, mid)
         return lo, hi
-    lo_edge = edge(target - 0.2, target, below=True)[1]
-    hi_edge = edge(target, target + 0.2, below=False)[0]
+    lo_edge = edge(seed_in - 0.2, seed_in, below=True)[1]
+    hi_edge = edge(seed_in, seed_in + 0.2, below=False)[0]
     Om = 0.5 * (lo_edge + hi_edge)
     th, ev, n = 0.0, [], 0
     for _ in range(5000):

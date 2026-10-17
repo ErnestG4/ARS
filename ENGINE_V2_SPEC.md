@@ -300,3 +300,36 @@ For taper j = 1..K, with h_j a taper function on the record [x_1, x_N]:
 
 ## 12. Amendments
 (none yet)
+
+### D2 (2026-10-17)
+- **D2-a, sources** (`inputs/sources/SOURCES.md`; made before any gate that uses them ran).
+  - [SRC 1] VERIFIED: Diaconis & Evans 2001, Thm 2.1(b), confirmed by Haake et al. 1996 eq. (45).
+  - [SRC 2] VERIFIED: Haake, Kuś, Sommers, **Schomerus**, Życzkowski 1996 (chao-dyn/9603006) eq. (48).
+    It is derived for even N, so `refs.coe_S` refuses odd N; the gate sizes are even.
+  - [SRC 3] VERIFIED from Guhr, Müller-Groeling & Weidenmüller 1998 eq. (3.42), with the convention
+    K = 1 − b and τ in Heisenberg units. Mehta is not read.
+  - [SRC 4] VERIFIED (physics/0002053). Jarvis & Mitra use Slepian tapers, and χ²_{2K} is asymptotic: their
+    eqs. (37)/(39) lower the degrees of freedom for finite spike counts. So the Gamma(K, 1/K) reference in
+    §2.1 is an asymptotic statement for the sine tapers.
+    - G0.Poisson tests it directly at N = 10⁴.
+    - Task 3 reading rules on short trains must use the finite-count correction or a simulated null at the
+      train's own N.
+  - [SRC 5] VERIFIED (author preprint). The source states per-taper window locations, not a bandwidth formula.
+    W_res = (K + 1)/T is a **reading** of those locations (taper j concentrated at ±j/(2T), so the K-taper
+    estimate spans about (K + 1)/(2T) on each side). It is labelled derived, not quoted.
+  - [SRC 6] VERIFIED: Baake & Grimm 2012 eq. (13); Grimm & Baake 2014 eq. (11).
+  - [SRC 7] VERIFIED for the general displacement formula (Baake, Birkner & Moody 2010, Example 8). The Gaussian
+    unit-lattice case is a one-line derivation: |ν̂(f)|² = e^{−(2πσf)²}.
+- **D2-b, G0.Fibonacci "unexplained peak" clause** (made **after** seeing the D1 FAIL, kept in
+  `gates/results/sealed_fail/`).
+  - The D1 implementation judged visibility on an absolute scale, and marked as unexplained 5+ maxima that sit
+    within 0.25 W_res of module points whose predicted relative intensity matches the measured height to ~3%.
+  - The engine read those peaks correctly; the clause's implementation was wrong.
+  - Successor: a local maximum above 10× the median is explained when a module point within W_res has
+    predicted I/I0 within a factor 2 of the measured S/S0.
+- **D2-c, G0.circle tongue search** (made **after** seeing the D1 FAIL).
+  - The D1 harness assumed Ω = p/q lies inside the p/q tongue. At κ = 0.9 it does not for 2/3: both
+    bisections collapsed onto Ω = 2/3, where the orbit is not locked.
+  - Successor: scan Ω ∈ p/q ± 0.05 for an inside point, then bisect each edge from it. The midpoint rule is
+    unchanged.
+- **D2-d, harness:** the T17-self audit judges the Debian `sitecustomize` symlink by its unresolved stdlib path.
