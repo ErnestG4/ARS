@@ -1,0 +1,27 @@
+{
+ "peak_rel_err": [
+  7.771561172376096e-16,
+  7.771561172376096e-16
+ ],
+ "leakage_max_over_peak": 1.4683653769496196e-05,
+ "W_res": 0.0006000600060006001,
+ "passed": true,
+ "witness": {
+  "jitter_peak_rel_err": [
+   0.7902906428738117,
+   0.9979177637686278
+  ],
+  "all_fail": true
+ },
+ "gate": "G0.picket",
+ "witness_fails_as_required": true,
+ "convergence_agrees": true,
+ "outcome": "PASS",
+ "environment": {
+  "python": "3.12.3",
+  "numpy": "2.4.4",
+  "scipy": "1.17.1",
+  "machine": "DESKTOP-VTRRUTO",
+  "cupy": "14.0.1"
+ }
+}

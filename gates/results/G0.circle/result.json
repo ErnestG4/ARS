@@ -1,0 +1,137 @@
+{
+ "1/2": {
+  "Omega": 0.5,
+  "tongue": [
+   0.4696653301284642,
+   0.5303346698715359
+  ],
+  "physical": {
+   "passed": true,
+   "line_S": [
+    1865.9243777130548,
+    1865.9243594734187,
+    1865.9243560957088,
+    1865.92435491351
+   ],
+   "bg_median": 8.661541043036797e-11,
+   "bg_max_over_strongest": 1.5000322691588067e-05
+  },
+  "unfolded": {
+   "passed": true,
+   "line_S": [
+    1828.6021556863202,
+    1828.6021370744081
+   ],
+   "bg_median": 5.585490070711649e-11,
+   "bg_max_over_strongest": 1.8682776036660034e-05
+  },
+  "mode_tags": [
+   "physical: f in drive-frequency units",
+   "unfolded: local, sigma_u=50"
+  ]
+ },
+ "2/3": {
+  "Omega": 0.6509910367351495,
+  "tongue": [
+   0.6395598739832169,
+   0.662422199487082
+  ],
+  "physical": {
+   "passed": true,
+   "line_S": [
+    4.495887916271204,
+    1847.9783236421051,
+    40.2034212826407,
+    1794.8476043610485,
+    110.24522119873646,
+    1708.5697586050355
+   ],
+   "bg_median": 2.0289220277225698e-10,
+   "bg_max_over_strongest": 1.5037784612655758e-05
+  },
+  "unfolded": {
+   "passed": true,
+   "line_S": [
+    4.405960953080571,
+    1811.015070151981,
+    39.3992705168652,
+    1758.9470726591996
+   ],
+   "bg_median": 1.3722511320189898e-10,
+   "bg_max_over_strongest": 1.4842488522946047e-05
+  },
+  "mode_tags": [
+   "physical: f in drive-frequency units",
+   "unfolded: local, sigma_u=50"
+  ]
+ },
+ "3/5": {
+  "Omega": 0.5933914192582962,
+  "tongue": [
+   0.5902594225544819,
+   0.5965234159621104
+  ],
+  "physical": {
+   "passed": true,
+   "line_S": [
+    3.366385352451565,
+    11.818481981981261,
+    1808.3334231361048,
+    59.09995871868663,
+    62.17774104440095,
+    1643.5185176181265,
+    191.7862907296429,
+    127.72982374553347,
+    1394.0145802316592,
+    401.2469503171013
+   ],
+   "bg_median": 8.22563942847664e-10,
+   "bg_max_over_strongest": 1.500019399432119e-05
+  },
+  "unfolded": {
+   "passed": true,
+   "line_S": [
+    3.299037806711106,
+    11.582066145333561,
+    1772.1573949269914,
+    57.91762478889397,
+    60.93390934798839,
+    1610.6396258879222
+   ],
+   "bg_median": 3.78562006152889e-10,
+   "bg_max_over_strongest": 1.4835408361580775e-05
+  },
+  "mode_tags": [
+   "physical: f in drive-frequency units",
+   "unfolded: local, sigma_u=50"
+  ]
+ },
+ "witness": {
+  "data": "1/2",
+  "prediction": "2/3 physical lines",
+  "passes": false,
+  "all_fail": true,
+  "line_S": [
+   4.221885153784396e-11,
+   5.62900042580473e-11,
+   1865.9243594734187,
+   6.012345428586898e-11,
+   6.059196805926893e-11,
+   1865.92435491351
+  ],
+  "bg_median": 8.800981720275925e-11,
+  "bg_max_over_strongest": 0.9943877115417272
+ },
+ "gate": "G0.circle",
+ "passed": true,
+ "witness_fails_as_required": true,
+ "convergence_agrees": true,
+ "outcome": "PASS",
+ "environment": {
+  "python": "3.12.3",
+  "numpy": "2.4.4",
+  "scipy": "1.17.1",
+  "machine": "DESKTOP-VTRRUTO",
+  "cupy": "14.0.1"
+ }
+}

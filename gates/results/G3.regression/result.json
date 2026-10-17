@@ -1,0 +1,82 @@
+{
+ "gate": "G3.regression",
+ "v1": {
+  "flat_GUE": {
+   "n_bands": 30,
+   "worst_ks_over_crit": 0.09709707881866952,
+   "flat": true
+  },
+  "flat_Poisson": {
+   "n_bands": 30,
+   "worst_ks_over_crit": 0.1577716746127316,
+   "flat": true
+  },
+  "classify_clock": {
+   "label": "GUE",
+   "labelled_a_class": true
+  },
+  "classify_jclock": {
+   "label": "GUE",
+   "labelled_a_class": true
+  },
+  "shows_defects": true
+ },
+ "v2": {
+  "radii": {
+   "Poisson": {
+    "d_accept": 0.020157004077414754,
+    "n": 500
+   },
+   "GOE": {
+    "d_accept": 0.01934085999822137,
+    "n": 500
+   },
+   "GUE": {
+    "d_accept": 0.01984728361194034,
+    "n": 500
+   }
+  },
+  "validation": {
+   "clock": {
+    "counts": {
+     "LATTICE": 200
+    },
+    "n": 200
+   },
+   "GUE": {
+    "counts": {
+     "REJECT": 2,
+     "GUE": 198
+    },
+    "n": 200,
+    "correct_rate": 0.99,
+    "wilson99_lo": 0.950488485522818
+   },
+   "Poisson": {
+    "counts": {
+     "Poisson": 199,
+     "REJECT": 1
+    },
+    "n": 200,
+    "correct_rate": 0.995,
+    "wilson99_lo": 0.9587998286784949
+   }
+  },
+  "clock_lattice": true,
+  "gue_ok": 1.0,
+  "poisson_ok": 1.0,
+  "no_false_gue": true,
+  "separates": true
+ },
+ "passed": true,
+ "witness_fails_as_required": true,
+ "convergence_agrees": true,
+ "outcome": "PASS",
+ "environment": {
+  "python": "3.12.3",
+  "numpy": "2.4.4",
+  "scipy": "1.17.1",
+  "machine": "DESKTOP-VTRRUTO",
+  "cupy": "14.0.1"
+ }
+}

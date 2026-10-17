@@ -1,0 +1,14 @@
+N=64: R pass=False 2R pass=False witness fails=True
+N=256: R pass=False 2R pass=False witness fails=True
+N=1024: R pass=False 2R pass=False witness fails=True
+Traceback (most recent call last):
+  File "/home/combust/fmexplorer/ARSv2/gates/g0_cue.py", line 89, in <module>
+    witness_ok &= w_fails
+^^^^^^
+  File "/home/combust/fmexplorer/ARSv2/gates/g0_cue.py", line 83, in main
+    small = [r for r in roww if r["n_range"][1] <= N // 4]
+^^^^^^^^^^^^^^^^^
+  File "/home/combust/fmexplorer/ARSv2/gates/common.py", line 61, in audit_imports
+    # unresolved path for that one module, resolved paths for everything else
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: T17-self audit: modules outside ARSv2/stdlib/venv: {'sitecustomize': '/usr/lib/python3.12/sitecustomize.py'}
