@@ -1,0 +1,6 @@
+{
+ "_doc": "Session overrides of tier-B group labels that are not in a session check file. Each entry: group key FAM:path:blob -> new disposition, with the reason.",
+ "group": [
+  ["F16:guard_usage_census.py:0171fdb4215e", "SHAPE", "the carried ledger prior BENIGN at scan:90 was relabelled FAIL_OPEN not fired (ledger/failopen/check/CORRECTIONS.tsv, label-by-firing convention); the group follows"]
+ ]
+}

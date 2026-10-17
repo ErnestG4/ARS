@@ -66,13 +66,35 @@ def main():
 
     # --- sites
     res = site_results()
+    # T17-self (sweep/tierB/T17_SELF_RESULTS.md): a site test whose blocked-path rerun did not reproduce the banked
+    # JSON loses its TEST grade; the import needed an unpinned external module, so it is UNTESTABLE.
+    t17 = ROOT / "sweep/tierB/t17_rerun.json"
+    if t17.exists():
+        for eid, e in json.load(open(t17))["entries"].items():
+            if not e["equal"]:
+                for s in json.load(open(ROOT / f"sweep/redpath/sites/{eid}.json"))["sites"]:
+                    res[s] = ("UNTESTABLE", "sweep/tierB/T17_SELF_RESULTS.md")
     sites = [json.loads(l) for l in open(ROOT / "sweep/dispositions.jsonl")]
     for s in sites:
         sid = f"{s['family']}:{s['path']}:{s['blob']}"
+        s["id"] = sid
         r, ev = res.get(sid, (None, None))
         grade = "TEST" if r in ("RED", "GREEN") else "READER"
         cur.execute("INSERT INTO site VALUES (?,?,?,?,?,?,?,?,?)",
                     (sid, s["family"], s["path"], s["blob"], s["disposition"], s.get("record"), r, ev, grade))
+    # tier-B sites (PATTERNS.md A7; ledger/tierb_import.py). T09 drift variants get their own id suffix.
+    import sys
+    sys.path.insert(0, str(ROOT / "ledger"))
+    import tierb_import
+    tb = tierb_import.load(ROOT)
+    for s in tb:
+        sid = f"{s['family']}:{s['path']}:{s['blob']}" + ("#T09" if s["test_ref"].endswith("F09_drift_session.jsonl") else "")
+        s["id"] = sid
+        r = s["test_result"] or (f"BY_READING:{s['severity']}" if s.get("severity") else None)
+        cur.execute("INSERT INTO site VALUES (?,?,?,?,?,?,?,?,?)",
+                    (sid, s["family"], s["path"], s["blob"], s["disposition"], s.get("record"), r, s["test_ref"],
+                     s["grade"]))
+    sites = sites + tb
 
     # --- claims from session traces
     traced = {}
@@ -193,8 +215,14 @@ def main():
             encl = {e.strip() for e in (s.get("enclosing") or "").split(";")}
             if func and not encl & {fn, func}:
                 continue
-            sid = f"{s['family']}:{s['path']}:{s['blob']}"
+            sid = s["id"]
             con.execute("INSERT OR IGNORE INTO claim_site VALUES (?,?,?)", (cid, sid, f"on the traced path ({kind} {ref}; path traced at {dgrade} grade)"))
+            if s.get("flag"):
+                fired = f"[{s['fired']}] " if s["family"] == "F16" and s.get("fired") else ""
+                con.execute("INSERT OR IGNORE INTO flag VALUES (?,?,?,?,?)",
+                            (cid, s["flag"], f"{s['test_ref']}#{s['path']}:{s['blob']}", s["grade"],
+                             f"{fired}[tier B {s['family']}{', ' + s['test_result'] if s.get('test_result') else ''}"
+                             f"{', ' + s['severity'] if s.get('severity') else ''}] " + (s.get("reason") or "")[:300]))
 
     # --- calibrator-radius flags: a consumer script on a claim's dependency list (any grade)
     for line in open(ROOT / "sweep/calibrators/consumers.jsonl"):
@@ -244,7 +272,7 @@ def main():
     # Any other open claim carrying one of the brief's flags is 'flagged'. Status grade = best grade among the
     # flags that set it. Session-traced claims keep their session status.
     BRIEF = ("joint_q_profile", "rf_physical_time", "global_mean_nonstationary", "calibrator", "calibrator_radius",
-             "F16_fail_open")
+             "F16_fail_open", "tierB_F08", "tierB_F09", "tierB_F13", "tierB_F17_live_tree", "tierB_F17_silent")
     order = {"TEST": 0, "SESSION": 1, "READER": 2}
     for (cid,) in cur.execute("SELECT id FROM claim WHERE status = 'open'").fetchall():
         fl = cur.execute("SELECT flag, grade FROM flag WHERE claim_id = ?", (cid,)).fetchall()

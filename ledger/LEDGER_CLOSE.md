@@ -70,3 +70,11 @@ for example:
   - Off-path fail-open sites, plus the latent shapes queued here (for example `pair_correlation_full`'s
     0.0-on-insufficient branch).
 - **Then Task 1** (ENGINE_V2_SPEC and the gates).
+
+## Addendum 2026-10-17: the rest of tier B
+- Tier B is imported (`sweep/tierB/RESULTS.md`, `ledger/tierb_import.py`).
+- Statuses: flagged 104 (was 56), open 76 (was 124). The other statuses are unchanged. No claim is cleared.
+- One 0b site test lost its TEST grade: `calibration_anchors:_fingerprint` is UNTESTABLE, because it needs the
+  unpinned `riemann_explorer`.
+- Module-level LIVE_TREE shapes do not link to traced functions under the sealed rule: 30 more claims,
+  BRODY_PVC11_CLUSTERED among them. A linking amendment is proposed for Will, not applied.
