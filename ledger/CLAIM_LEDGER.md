@@ -20,7 +20,7 @@ Pin `fe9176617e13`. Grades: TEST (a sealed test in this repo), SESSION (traced b
 | H2 | re-scoped | SESSION | per band: rep_int_q(real) > 95th percentile of 7 surrogate seeds; counted over 30 bands. Events = 5 ms bin centres with ≥ k_thresh co-active units (a lattice).  | F01, F16_fail_open, calibrator_radius, global_mean_nonstationary, joint_q_profile, lattice_events | 5 (5) | EPISTEMIC_STATE.md:233; EPISTEMIC_STATE.md:233; EPISTEMIC_STATE.md:235; EPISTEMIC_STATE.md:241; EPISTEMIC_STATE.md:247; EPISTEMIC_STATE.md:273; README.md:536; R |
 | LLM_RESIDUAL_GUE | withdrawn | TEST | NNS classification of llm_extractors.extract_residual_norm_peaks event times | F11 | 1 (1) | README.md:798; EPISTEMIC_STATE.md:1401; README.md:798 [this source: not standing] |
 | P7_ENRICHMENT | withdrawn | SESSION | p-adic v4 dominance / RF a_q at q = 7 on physical time | rf_physical_time | 2 (2) | EPISTEMIC_STATE.md:333; EPISTEMIC_STATE.md:371; EPISTEMIC_STATE.md:333; EPISTEMIC_STATE.md:371; EPISTEMIC_STATE.md:392; EPISTEMIC_STATE.md:445; README.md:550; R |
-| QPO_909HZ | non-evidence | SESSION | rep_int_q delta at the '909 Hz q-band', real vs lightcurve-modulated Poisson surrogate | joint_q_profile | 0 (0) | EPISTEMIC_STATE.md:814; EPISTEMIC_STATE.md:814; README.md:676; RESULTS.md:10550 |
+| QPO_909HZ | non-evidence | SESSION | rep_int_q delta at the '909 Hz q-band', real vs lightcurve-modulated Poisson surrogate | joint_q_profile | 2 (2) | EPISTEMIC_STATE.md:814; EPISTEMIC_STATE.md:814; README.md:676; RESULTS.md:10550 |
 | XSUB_FINGERPRINTS | flagged | SESSION | per-substrate Family I/II coordinates from cross_substrate/axes.py; per-substrate rows come from the census |  | 0 (0) | README.md:587 |
 | ALLEN_PERCELL_COHERE_POP_FRAGMENT | open | READER | correlation-matrix eigenspectrum GUE-like, avalanche onsets intermediate, synchrony-event times Poisson-like |  | 0 (0) | README.md:634 |
 | ALLEN_PHASE24_REPLICATION | open | READER | H1 meta-fixed ρ = +0.363 (all 12 positive, 10 of 12 significant; I² = 43%); DSI +0.269 vs pvc-11 +0.223; F1/F0 meta-fix −0.183 vs pvc-11 +0.388, I² = 29%; H2 3/ |  | 0 (0) | RESULTS.md:10532 |
@@ -83,7 +83,7 @@ Pin `fe9176617e13`. Grades: TEST (a sealed test in this repo), SESSION (traced b
 | DIRICHLET_BULK_GUE_SPU | open | READER | bulk GUE, conductor-normalised γ₁ Sp/U separation at p = 0.001 |  | 0 (0) | RESULTS.md:9972; README.md:501 |
 | EEG_THETA_FILTER_ARTIFACT | open | READER | mass<0.3 ≈ 0.001 |  | 0 (0) | RESULTS.md:10277; EPISTEMIC_STATE.md:1383; EPISTEMIC_STATE.md:1389 [this source: not standing]; README.md:576 |
 | EPS_HORIZON_OVERSTATES_AUDIBILITY | open | READER | 13 structural regions → 3 audible at −40 dB |  | 0 (0) | EPISTEMIC_STATE.md:2409 |
-| ESTIMAND_CENSUS_CLOSED | open | READER | AST detector self-test 1 of 2; 8 candidates classified | calibrator_radius | 0 (0) | EPISTEMIC_STATE.md:2268 |
+| ESTIMAND_CENSUS_CLOSED | open | READER | AST detector self-test 1 of 2; 8 candidates classified | calibrator_radius | 1 (0) | EPISTEMIC_STATE.md:2268 |
 | ESTIMAND_OWN_ARM_TWO_DEFECTS | open | READER | sd = 0.0000 for railed fitters |  | 0 (0) | EPISTEMIC_STATE.md:2215 |
 | ESTIMAND_PER_REALIZATION_POLICY | open | READER | per-realization arm vs ratio of ensemble means |  | 0 (0) | EPISTEMIC_STATE.md:2205; EPISTEMIC_STATE.md:2207 |
 | FITTED_PARAM_STANDS_IN_PATTERN | open | READER | none |  | 0 (0) | EPISTEMIC_STATE.md:2493; EPISTEMIC_STATE.md:2495 |
@@ -204,7 +204,7 @@ Pin `fe9176617e13`. Grades: TEST (a sealed test in this repo), SESSION (traced b
 | PHASING_CUE_BIMODAL_NOT_IN_SIGNAL | withdrawn | READER | 97% vs 34% answered |  | 0 (0) | EPISTEMIC_STATE.md:2416 |
 | PHYSBIO_FIRSTPASS_CLASSIFICATIONS | open | READER | mass<0.3; quadrant label (BL); box: exact-0 counts on the censored repulsion axis |  | 0 (0) | EPISTEMIC_STATE.md:1357; EPISTEMIC_STATE.md:1368 |
 | PLANAT_SCOPE | open | READER | none stated |  | 0 (0) | EPISTEMIC_STATE.md:1427 |
-| PREAMBLE_PLL_BANK_UNUSED | open | READER | none (architectural claim); engines' outputs named: ks_gue_med, rep_med, p-adic v4 (\|a_q\|) |  | 0 (0) | EPISTEMIC_STATE.md:18; EPISTEMIC_STATE.md:32; EPISTEMIC_STATE.md:35 |
+| PREAMBLE_PLL_BANK_UNUSED | open | READER | none (architectural claim); engines' outputs named: ks_gue_med, rep_med, p-adic v4 (\|a_q\|) |  | 5 (5) | EPISTEMIC_STATE.md:18; EPISTEMIC_STATE.md:32; EPISTEMIC_STATE.md:35 |
 | PREMISE_ARMS_COST_OF_FINDING | open | READER | premise re-derivations 0/80, 0/10, 0/16, 0/40 |  | 0 (0) | EPISTEMIC_STATE.md:2518 |
 | PRIMES_SIGMA_HAT | open | READER | σ̂ = 0.048, 95% CI [0.023, 0.073]; σ̂ = 0.093, 95% CI [0.068, 0.118] |  | 0 (0) | RESULTS.md:9976; README.md:505 |
 | PVC11_V1_ARS_SUITE | open | READER | 1,144 / 1,159 H1-passing pairs BL; OSI ρ_partial = +0.720 with ks_gue_med (n=210, p < 1e-37); F1/F0 ρ_partial = +0.388 with rep_med (p = 6e-9); meta-fixed ρ = + |  | 0 (0) | RESULTS.md:10281 |

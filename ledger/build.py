@@ -85,10 +85,10 @@ def main():
         flags = list(traced[c["flags_from"]]["flags"]) if c.get("flags_from") else []
         flags += c.get("flags", [])
         status = c["status"]
-        cur.execute("INSERT INTO claim VALUES (?,?,?,?,?,?,?,?,?,?)",
+        cur.execute("INSERT INTO claim VALUES (?,?,?,?,?,?,?,?,?,?,?)",
                     (cid, c["text"], c["source"], c["legacy_status"], c.get("verdict_statistic"), c.get("scope_rule"),
                      "open" if status == "cleared" else status, c.get("status_reason"), c.get("status_grade"),
-                     c.get("decided_in")))
+                     c.get("decided_in"), "TRACED"))
         for kind, ref, note, grade in deps:
             if kind == "data":
                 note = f"{note} | sha256 {sha256(ref)} (live tree, hashed at build)".lstrip(" |")
@@ -117,9 +117,9 @@ def main():
                 raise ValueError(f"census id {cid} ({fname}) collides with an existing claim and has no merge entry")
             status = "open" if r.get("standing", True) else "withdrawn"
             reason = r.get("standing_reason") if not r.get("standing", True) else None
-            cur.execute("INSERT INTO claim VALUES (?,?,?,?,?,?,?,?,?,?)",
+            cur.execute("INSERT INTO claim VALUES (?,?,?,?,?,?,?,?,?,?,?)",
                         (cid, r["text"], r["source"], str(r.get("legacy_status")), r.get("statistic_stated"),
-                         None, status, reason, "READER", f"census {fname}"))
+                         None, status, reason, "READER", f"census {fname}", None))
             for ref in r.get("cites", []):
                 if isinstance(ref, str) and (ref.endswith(".py") or ".py:" in ref):
                     cur.execute("INSERT OR IGNORE INTO dep VALUES (?,?,?,?,?,?)",
@@ -138,12 +138,29 @@ def main():
     if unused:
         raise ValueError(f"merge entries match no census row: {sorted(unused)}")
 
+    # --- reader traces of census claims (READER grade whatever the file says); unknown ids fail closed
+    for p in sorted(glob.glob(str(ROOT / "ledger/traces/reader/B*.json"))):
+        for t in json.load(open(p))["claims"]:
+            row = cur.execute("SELECT verdict_statistic FROM claim WHERE id = ?", (t["id"],)).fetchone()
+            if row is None:
+                raise ValueError(f"reader trace {t['id']} ({p}) matches no claim")
+            stat = t.get("verdict_statistic")
+            merged = (f"[code, reader] {stat}" + (f" | [stated] {row[0]}" if row[0] else "")) if stat else row[0]
+            cur.execute("UPDATE claim SET verdict_statistic = ?, trace_status = ? WHERE id = ?",
+                        (merged, t.get("trace_status"), t["id"]))
+            for d in t.get("deps", []):
+                cur.execute("INSERT OR IGNORE INTO dep VALUES (?,?,?,?,?,?)",
+                            (t["id"], d[0], d[1], PIN, d[2] if len(d) > 2 else None, "READER"))
+            for f in t.get("flags", []):
+                cur.execute("INSERT OR IGNORE INTO flag VALUES (?,?,?,?,?)",
+                            (t["id"], f[0], f[1], "READER", f[3] if len(f) > 3 else None))
+
     # --- claim_site: sites at the pinned blob of each traced function / unfolding / script dep
     by_path = {}
     for s in sites:
         by_path.setdefault(s["path"], []).append(s)
-    for cid, kind, ref in cur.execute("SELECT claim_id, kind, ref FROM dep WHERE kind IN "
-                                      "('function','unfolding','script') AND grade != 'READER'").fetchall():
+    for cid, kind, ref, dgrade in cur.execute("SELECT claim_id, kind, ref, grade FROM dep WHERE kind IN "
+                                      "('function','unfolding','script')").fetchall():
         path, _, func = ref.partition(":")
         blob = pin_blob(path)
         for s in by_path.get(path, []):
@@ -154,7 +171,7 @@ def main():
             if func and not encl & {fn, func}:
                 continue
             sid = f"{s['family']}:{s['path']}:{s['blob']}"
-            con.execute("INSERT OR IGNORE INTO claim_site VALUES (?,?,?)", (cid, sid, f"on the traced path ({kind} {ref})"))
+            con.execute("INSERT OR IGNORE INTO claim_site VALUES (?,?,?)", (cid, sid, f"on the traced path ({kind} {ref}; path traced at {dgrade} grade)"))
 
     # --- calibrator-radius flags: a consumer script on a claim's dependency list (any grade)
     for line in open(ROOT / "sweep/calibrators/consumers.jsonl"):

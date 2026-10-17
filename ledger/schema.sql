@@ -19,7 +19,8 @@ CREATE TABLE claim (
                   CHECK (status IN ('open','flagged','re-scoped','non-evidence','withdrawn','cleared')),
   status_reason   TEXT,
   status_grade    TEXT CHECK (status_grade IN ('TEST','SESSION','READER')),
-  decided_in      TEXT                        -- commit or DECISIONS.md entry that set the status
+  decided_in      TEXT,                       -- commit or DECISIONS.md entry that set the status
+  trace_status    TEXT CHECK (trace_status IN ('TRACED','PARTIAL','NO_CODE','NOT_APPLICABLE'))
 );
 
 -- claim -> producing script -> functions -> data -> engine version -> unfolding -> statistic
