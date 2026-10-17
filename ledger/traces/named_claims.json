@@ -1,0 +1,511 @@
+{
+ "_about": "Session traces of the brief's named claims, read in the pinned source fe9176617e13 (ARS_legacy_main). Grade SESSION = traced by the main CC session in the pinned code (a model check, not a human one); TEST = a sealed test in this repo exercised it (evidence path given); READER = a subagent disposition only. Data artifacts live in the LIVE legacy working tree (gitignored), hashed at build time by ledger/build.py, fail-closed if absent.",
+ "claims": [
+  {
+   "id": "H1",
+   "text": "per-unit orientation selectivity index (OSI) of V1 single units correlates with `ks_gue_med`, the global NNS engine output on the recording. … pvc-11 … partial ρ = +0.720 (n=210 …, controlling for mean firing rate); Allen … meta-fixed ρ = +0.363 across 12 sessions",
+   "source": "EPISTEMIC_STATE.md:106; EPISTEMIC_STATE.md:157 (marginal-vs-class downgrade)",
+   "legacy_status": "Locked findings with multiple disciplines verified; structural reading downgraded 2026-06-05 to 'selectivity ↔ a marginal-spacing gradient'",
+   "verdict_statistic": "Spearman partial ρ(ks_gue_med, OSI | mean_rate); ks_gue_med = median over well-powered q ≤ 30 of KS(pooled band spacings, GUE Wigner surmise). Under band collapse every band is the same global-mean-normalised ISI set (minus the first ~q/a events), pooled φ(q)-fold, so ks_gue_med ≈ one KS distance of the global-mean-normalised ISI marginal to the GUE surmise.",
+   "scope_rule": "re-scoped (agreed amendment): 'orientation selectivity ↔ local spacing shape'. Spacing-only statistic; no classifier-verdict status.",
+   "status": "re-scoped",
+   "status_reason": "verdict rests on a single spacing-marginal KS (band collapse); agreed H1 re-scope; Task 3 re-read first, with the PSTH unfold",
+   "status_grade": "SESSION",
+   "decided_in": "briefs/ENGINE_REPAIR_BRIEF.md Amendments (H1 re-scope); this trace",
+   "deps": [
+    [
+     "script",
+     "phase22a/h1_per_unit_ars.py:_classify_one",
+     "per unit: rec.concatenated_spikes(unit) (all conditions × trials, condition-major) -> classify",
+     "SESSION"
+    ],
+    [
+     "function",
+     "phase22a/loader.py:Recording.concatenated_spikes",
+     "trials stitched end-to-end with gap_sec=0.0 (default): every trial boundary contributes one artificial spacing",
+     "SESSION"
+    ],
+    [
+     "unfolding",
+     "phase22a/ars_classify.py:unfold_unit_mean",
+     "GLOBAL mean ISI, then stride decimation to cap 1500 spacings",
+     "SESSION"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:joint_q_profile",
+     "q_max=30, fc_ref=1; passage = t*a/q - 1 then sp/sp.mean() -> band collapse",
+     "SESSION"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:pair_correlation_full",
+     "rep_int (not H1's statistic; listed because classify computes it on the same path)",
+     "SESSION"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:_classify",
+     "ks_u = sup|F_emp - nns_cdf_gue| (analytic Wigner surmise, not a calibrator)",
+     "SESSION"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:joint_quadrant_diagnostic",
+     "well = not underpowered; ks_gue_med = median ks_gue_q",
+     "SESSION"
+    ],
+    [
+     "script",
+     "phase22a/h1_crossval.py:partial_corr_table",
+     "Spearman partial on mean_rate; p via t with n-3 df (underflows to 0.00e+00 in the findings table)",
+     "SESSION"
+    ],
+    [
+     "data",
+     "data/phase22a_results/h1_classifications.parquet",
+     "per-unit ks_gue_med",
+     "SESSION"
+    ],
+    [
+     "data",
+     "data/phase22a_results/h1_functional.parquet",
+     "per-unit OSI/DSI/F1F0",
+     "SESSION"
+    ],
+    [
+     "engine",
+     "E2 (t*f - 1, no selection) via joint_q_profile",
+     "Task 0 lineage",
+     "SESSION"
+    ],
+    [
+     "statistic",
+     "KS(global-mean-normalised ISI marginal, GUE surmise), median over identical bands",
+     "",
+     "SESSION"
+    ]
+   ],
+   "flags": [
+    [
+     "joint_q_profile",
+     "sweep/redpath/sites/main__arithmetic_toolkit__joint_q_profile.json",
+     "TEST",
+     "the 30 q-bands are one set of spacings; 'median over bands' is one number, and the q index carries no information"
+    ],
+    [
+     "global_mean_nonstationary",
+     "sweep/redpath/sites/main__phase22a_ars_classify__unfold_unit_mean.json",
+     "TEST",
+     "marginal: a global-mean unfold of a rate-modulated train moves the spacing shape (F02 RED: KS 0.105 on the rate-modulated Poisson against its oracle-unfolded twin). Selective cells are the ones whose rate changes most across the concatenated conditions, so this confound is aligned with OSI. Direction unmeasured; Task 3."
+    ],
+    [
+     "F12",
+     "sweep/redpath/sites/main__phase22a_ars_classify__unfold_unit_mean.json",
+     "TEST",
+     "stride decimation at cap 1500; leaves the marginal unbiased in expectation, but destroys adjacency (r̃ moves 0.600 -> 0.635)"
+    ],
+    [
+     "F06",
+     "sweep/redpath/sites/main__arithmetic_toolkit___classify.json",
+     "TEST",
+     "_classify names a class for a clock; ks_gue itself is a distance, so this does not move H1's statistic, only any 'class' reading of it"
+    ],
+    [
+     "trial_stitch_gap0",
+     "ledger/traces/named_claims.json#H1",
+     "SESSION",
+     "one artificial spacing per trial boundary; magnitude unmeasured"
+    ],
+    [
+     "unattributed_constant",
+     "EPISTEMIC_STATE.md:115 (PVC11_REF hardcode, p-value in three forms)",
+     "READER",
+     "the headline number's provenance; the legacy record raised it itself"
+    ]
+   ],
+   "calibrator_effect": "the 0.10/0.55 cuts set only the quadrant label ('primary'); ks_gue_med does not read them"
+  },
+  {
+   "id": "DSI_KSGUE",
+   "text": "direction selectivity index (DSI) correlates with `ks_gue_med`, replicating in the same direction across substrates with *stronger* Allen magnitude: Allen meta-fixed +0.269 vs pvc-11 +0.223.",
+   "source": "EPISTEMIC_STATE.md:299",
+   "legacy_status": "Locked findings with multiple disciplines verified ('SURVIVES_STRATIFIED, monkey2 underpowered')",
+   "verdict_statistic": "Spearman (partial) ρ(ks_gue_med, DSI); same ks_gue_med as H1",
+   "scope_rule": "re-scoped: 'direction selectivity ↔ local spacing shape' (same statistic as H1)",
+   "status": "re-scoped",
+   "status_reason": "same pipeline and statistic as H1",
+   "status_grade": "SESSION",
+   "decided_in": "this trace",
+   "deps_from": "H1",
+   "deps": [
+    [
+     "script",
+     "phase22a/h1_crossval.py:partial_corr_table",
+     "descriptor 'dsi'",
+     "SESSION"
+    ]
+   ],
+   "flags_from": "H1"
+  },
+  {
+   "id": "F1F0_REPMED",
+   "text": "the modulation index F1/F0 … correlates with `rep_med` (repulsion integral median) in **opposite directions** across the two substrates … The substrate-systematic sign flip … SURVIVES at 4.70σ (repaired, signed)",
+   "source": "EPISTEMIC_STATE.md:169",
+   "legacy_status": "LOCKED (re-verified 2026-07-28/29 on the signed axis; Allen-arm-plus-contrast)",
+   "verdict_statistic": "Fisher z of Δρ between substrates, ρ = Spearman(rep_med_signed, F1/F0). rep_med_signed = median over bands of repulsion_integral_signed from pair_correlation_full on t_synth = cumsum(pooled band spacings). Under band collapse a band pools φ(q) near-copies of one spacing sequence end to end, so the pair correlation is of a concatenated, repeated spacing sequence.",
+   "scope_rule": "re-scoped: 'F1/F0 ↔ short-range spacing-sequence statistic, sign differs by substrate'. Spacing-only; no class reading.",
+   "status": "re-scoped",
+   "status_reason": "spacing-sequence statistic on collapsed bands",
+   "status_grade": "SESSION",
+   "decided_in": "this trace",
+   "deps_from": "H1",
+   "deps": [
+    [
+     "function",
+     "arithmetic_toolkit.py:joint_q_profile",
+     "t_synth = np.cumsum(pooled_sp); pair_correlation_full(t_synth, r_max=5, n_bins=50); repulsion_integral(_signed)",
+     "SESSION"
+    ],
+    [
+     "function",
+     "phase22a/ars_classify.py:classify",
+     "rep_med (clipped) and rep_med_signed (R-173)",
+     "SESSION"
+    ]
+   ],
+   "flags_from": "H1",
+   "flags": [
+    [
+     "F01",
+     "EPISTEMIC_STATE.md:169 (82.4% of pvc-11 cells on the clip rail; repaired on the signed field)",
+     "READER",
+     "the deployed clipped arm; the legacy repair moved pvc-11 to n.s."
+    ]
+   ],
+   "calibrator_effect": "the cuts set only the quadrant label; rep_med(_signed) does not read them"
+  },
+  {
+   "id": "H2",
+   "text": "on specific pvc-11 recordings, population-event NNS structure on (q=30) Farey-band passages survives the required conjunction of Aitchison-null surrogates … at all q-bands … full-sequence surrogate at 30/30 q-bands and 7 surrogate seeds",
+   "source": "EPISTEMIC_STATE.md:233",
+   "legacy_status": "Locked findings with multiple disciplines verified; INSTRUMENT-EXPOSED 2026-07-28 (R-180), direction CONSERVATIVE (R-183)",
+   "verdict_statistic": "per band: rep_int_q(real) > 95th percentile of 7 surrogate seeds; counted over 30 bands. Events = 5 ms bin centres with ≥ k_thresh co-active units (a lattice). Under band collapse the 30 bands are one test counted 30 times.",
+   "scope_rule": "re-scoped: 'population-event spacing sequence differs from three surrogate families on one statistic'. '30/30 bands' is not replication evidence.",
+   "status": "re-scoped",
+   "status_reason": "30/30 = copies of one test (F03); spacing-only statistic on lattice events",
+   "status_grade": "SESSION",
+   "decided_in": "this trace",
+   "deps": [
+    [
+     "script",
+     "phase22b/pass_e_tighten_seeds.py:main",
+     "N_SEEDS=7, Q_MAX=30, survival = real_rep > nanpercentile(sur_reps, 95)",
+     "SESSION"
+    ],
+    [
+     "function",
+     "phase22a/population_events.py:extract_events",
+     "(bin_idx + 0.5) * bin_s: event times on the 5 ms lattice",
+     "SESSION"
+    ],
+    [
+     "function",
+     "phase22a/ars_classify.py:classify",
+     "unfold_unit_mean -> joint_q_profile",
+     "SESSION"
+    ],
+    [
+     "unfolding",
+     "phase22a/ars_classify.py:unfold_unit_mean",
+     "global mean + stride cap 1500 (via classify)",
+     "SESSION"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:joint_q_profile",
+     "q_max=30 (via classify)",
+     "SESSION"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:pair_correlation_full",
+     "repulsion_integral (clipped) on t_synth (via joint_q_profile)",
+     "SESSION"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:joint_quadrant_diagnostic",
+     "quadrants_per_q, used by n_q_quad_diff / n_q_both",
+     "SESSION"
+    ],
+    [
+     "data",
+     "data/phase22a_results/h2_population_classifications.parquet",
+     "real rep_int_per_q",
+     "SESSION"
+    ],
+    [
+     "data",
+     "data/phase22b_results/pass_e_survival.parquet",
+     "n_q_rep_survives",
+     "SESSION"
+    ],
+    [
+     "statistic",
+     "rep_int_q (clipped) vs surrogate 95th pct, ×30 identical bands",
+     "",
+     "SESSION"
+    ]
+   ],
+   "flags": [
+    [
+     "joint_q_profile",
+     "sweep/redpath/sites/main__arithmetic_toolkit__joint_q_profile.json",
+     "TEST",
+     "30/30 is one test"
+    ],
+    [
+     "global_mean_nonstationary",
+     "sweep/redpath/sites/main__phase22a_ars_classify__unfold_unit_mean.json",
+     "TEST",
+     "population event rate follows the stimulus; global-mean unfold"
+    ],
+    [
+     "F01",
+     "EPISTEMIC_STATE.md:235 (R-180/R-183)",
+     "READER",
+     "clipped rep_int; the legacy analysis says conservative"
+    ],
+    [
+     "lattice_events",
+     "ledger/traces/named_claims.json#H2",
+     "SESSION",
+     "spacings are integer multiples of 5 ms, so the short-spacing region the repulsion integral reads is quantised"
+    ]
+   ],
+   "calibrator_effect": "the survival count H2 reports (n_q_rep_survives) does not read the cuts; the companion n_q_quad_diff / n_q_both counts do"
+  },
+  {
+   "id": "BRODY_PVC11_CLUSTERED",
+   "text": "C2 repaired all 1,159 pvc-11 records (`I.8_brody_q_unbounded` …): **pvc-11 is 99.4% clustered, median Brody q = −0.373, range −0.634…+0.098, 0.0% railed**",
+   "source": "EPISTEMIC_STATE.md:2331",
+   "legacy_status": "rail recovery C1/C2 (acceptance-gated)",
+   "verdict_statistic": "unbounded Brody-q MLE on canonical_spacings(unfold_unit_mean(concatenated_spikes)); 'clustered' = q < 0",
+   "scope_rule": "re-scoped: 'pvc-11 per-cell ISI marginals are more weighted at short spacings than exponential'. Spacing-only.",
+   "status": "re-scoped",
+   "status_reason": "spacing-only; and the global-mean confound alone produces the sign: for a rate mixture normalised to unit mean, P(0) = E[λ²]/E[λ]² > 1 = Poisson P(0), which a Brody fit reads as q < 0",
+   "status_grade": "SESSION",
+   "decided_in": "this trace",
+   "deps": [
+    [
+     "script",
+     "c2_acceptance/run_c2_pvc11.py:main",
+     "pos = unfold_unit_mean(recording.concatenated_spikes(u)); q = I8_brody_q_unbounded(s) if s.size >= 50",
+     "SESSION"
+    ],
+    [
+     "unfolding",
+     "phase22a/ars_classify.py:unfold_unit_mean",
+     "global mean + stride cap 1500",
+     "SESSION"
+    ],
+    [
+     "function",
+     "cross_substrate/axes.py:canonical_spacings",
+     "2–98% trim + unit-mean renorm",
+     "SESSION"
+    ],
+    [
+     "function",
+     "cross_substrate/axes.py:I8_brody_q_unbounded",
+     "MLE on [-1, 4]",
+     "SESSION"
+    ],
+    [
+     "data",
+     "cross_substrate/coordinates/pvc-11.jsonl",
+     "I.8_brody_q_unbounded per record",
+     "SESSION"
+    ]
+   ],
+   "flags": [
+    [
+     "global_mean_nonstationary",
+     "sweep/redpath/sites/main__phase22a_ars_classify__unfold_unit_mean.json",
+     "TEST",
+     "the confound produces the claimed direction (q < 0) by itself; magnitude unmeasured. Task 3 candidate"
+    ],
+    [
+     "trial_stitch_gap0",
+     "ledger/traces/named_claims.json#H1",
+     "SESSION",
+     "same stitching as H1"
+    ]
+   ]
+  },
+  {
+   "id": "LLM_RESIDUAL_GUE",
+   "text": "Wigner-class classification on residual_norm_peaks: retracted as find_peaks autocorrelation rhythm.",
+   "source": "README.md:798; EPISTEMIC_STATE.md:1401",
+   "legacy_status": "retracted",
+   "verdict_statistic": "NNS classification of llm_extractors.extract_residual_norm_peaks event times",
+   "scope_rule": "n/a (withdrawn). The brief's scope rule is moot: the claim is retracted at the pin.",
+   "status": "withdrawn",
+   "status_reason": "retracted at the pin. 0b adds a TEST-grade mechanism: extract_residual_norm_peaks, fed AR(1) noise, returns events with no spacing below 0.3 of the mean (a manufactured hard core), so the retraction stands on an instrument test as well as on the legacy diagnosis",
+   "status_grade": "TEST",
+   "decided_in": "pin; sweep/redpath/sites (F11)",
+   "deps": [
+    [
+     "function",
+     "llm_extractors.py:extract_residual_norm_peaks",
+     "find_peaks(norms, prominence=...) on a per-token series: two peaks cannot sit on adjacent samples, so the spacing has a floor of 2 samples whatever the input",
+     "SESSION"
+    ]
+   ],
+   "flags": [
+    [
+     "F11",
+     "sweep/redpath/SITE_RESULTS.md (F11 REDs)",
+     "TEST",
+     "manufactures a complete hard core from structureless input"
+    ]
+   ]
+  },
+  {
+   "id": "QPO_909HZ",
+   "text": "GRB 230307A 909 Hz QPO (Chen 2025) — substantive fail … detects no signature distinguishing the published 45–47 s claim window from surrounding sub-windows at the 909 Hz q-band",
+   "source": "EPISTEMIC_STATE.md:814",
+   "legacy_status": "substantive fail",
+   "verdict_statistic": "rep_int_q delta at the '909 Hz q-band', real vs lightcurve-modulated Poisson surrogate",
+   "scope_rule": "non-evidence (DECISIONS 2026-10-16): neither a fail nor a pass of the published QPO",
+   "status": "non-evidence",
+   "status_reason": "re-labelled by Will's decision. Under band collapse no q-band selects a frequency, so a null at the '909 Hz q-band' does not bear on a 909 Hz QPO",
+   "status_grade": "SESSION",
+   "decided_in": "DECISIONS.md 2026-10-16",
+   "deps": [
+    [
+     "function",
+     "arithmetic_toolkit.py:joint_q_profile",
+     "assumed on the Phase 23 path; not traced through the Phase 23 script",
+     "READER"
+    ]
+   ],
+   "flags": [
+    [
+     "joint_q_profile",
+     "sweep/redpath/sites/main__arithmetic_toolkit__joint_q_profile.json",
+     "TEST",
+     "the q-band carries no frequency"
+    ]
+   ]
+  },
+  {
+   "id": "P7_ENRICHMENT",
+   "text": "p=7 enrichment in pvc-11 spontaneous + gratings (full-recording scope); p=7 enrichment in Allen natural_movie_one (per-window scope)",
+   "source": "EPISTEMIC_STATE.md:333; EPISTEMIC_STATE.md:371",
+   "legacy_status": "listed under 'Newer findings still acquiring disciplines' at the pin; withdrawn per the brief",
+   "verdict_statistic": "p-adic v4 dominance / RF a_q at q = 7 on physical time",
+   "scope_rule": "n/a (withdrawn)",
+   "status": "withdrawn",
+   "status_reason": "ramanujan_fourier(normalize=False) bins floor(t - t.min()), one bin per unit of t, so on spike times in seconds q = 7 reads a 7 s period (Task 0). The brief records p = 7 as withdrawn; the pin's EPISTEMIC_STATE still lists it, so the record lags the withdrawal",
+   "status_grade": "SESSION",
+   "decided_in": "briefs/ENGINE_REPAIR_BRIEF.md; archaeology/TASK0_LINEAGE.md",
+   "deps": [
+    [
+     "function",
+     "arithmetic_toolkit.py:ramanujan_fourier",
+     "normalize=False -> integer bins of physical time",
+     "SESSION"
+    ]
+   ],
+   "flags": [
+    [
+     "rf_physical_time",
+     "archaeology/TASK0_LINEAGE.md",
+     "SESSION",
+     "the period is in seconds, not arithmetic"
+    ]
+   ]
+  },
+  {
+   "id": "AM_FIB",
+   "text": "The almost-Mathieu operator and the Fibonacci Hamiltonian are empirically the same operator family up to an approximability-dependent reparametrization.",
+   "source": "README.md:620",
+   "legacy_status": "exploratory charting results — progress-log (README); load-bearing among them",
+   "verdict_statistic": "fingerprint match over a coupling sweep: Family I (spacing distances) on canonical_spacings(poly_unfold(eigs, deg 12)), Family II (Σ², Δ₃, K) on poly_unfold(eigs), and box_dim on raw eigenvalues",
+   "scope_rule": "flagged pending Task 3: the spacing and long-range axes are unfold-dependent on a Cantor spectrum; only box_dim is unfold-free",
+   "status": "flagged",
+   "status_reason": "two of the three axis families rest on a density unfold of a singular-continuous spectrum. The unfold-dependence check was VOID by its own rule (its GUE control also moved), so there is no clearing evidence either way. Descriptively, Fibonacci Σ² is in the thousands at every degree",
+   "status_grade": "SESSION",
+   "decided_in": "this trace; sweep/checks/sturmian_unfold_dependence.json",
+   "deps": [
+    [
+     "script",
+     "cross_substrate/am_confluence.py:_fingerprint",
+     "poly_unfold(ev) per φ; canonical_spacings; FAMILY_I pooled; compute_family_II per φ; box_dim raw",
+     "SESSION"
+    ],
+    [
+     "unfolding",
+     "cross_substrate/sturmian_hamiltonian_run.py:poly_unfold",
+     "deg-12 staircase fit",
+     "SESSION"
+    ],
+    [
+     "function",
+     "unfold_rotnum.py:am_eigs",
+     "AM tridiagonal eigenvalues, θ golden",
+     "SESSION"
+    ]
+   ],
+   "flags": [
+    [
+     "F05",
+     "sweep/redpath/SITE_RESULTS.md (GREEN caveat table)",
+     "TEST",
+     "poly_unfold passes GUE flatness, which does not test a Cantor spectrum; the GREEN does not clear"
+    ],
+    [
+     "unfold_dependence_unresolved",
+     "sweep/checks/sturmian_unfold_dependence.json",
+     "TEST",
+     "check VOID; a successor with a sealed degree range is pending"
+    ]
+   ]
+  },
+  {
+   "id": "XSUB_FINGERPRINTS",
+   "text": "each substrate is fingerprinted on its spectral side and placed in a shared universality-class space … nearest-neighbour spacing distances (W1δ, Brody q, Berry-Robnik ρ), long-range rigidity (Σ² / Δ₃ / K), spectral box-dimension, and dynamical … axes",
+   "source": "README.md:587",
+   "legacy_status": "exploratory charting results — progress-log, with verdicts adjudicated separately",
+   "verdict_statistic": "per-substrate Family I/II coordinates from cross_substrate/axes.py; per-substrate rows come from the census",
+   "scope_rule": "umbrella row; each substrate's own row carries its scope. Family I is spacing-only, so any 'class' placement from Family I alone is re-scoped",
+   "status": "flagged",
+   "status_reason": "umbrella over 18–25 substrates with different unfolds; Family II references and unfolds vary by substrate",
+   "status_grade": "SESSION",
+   "decided_in": "this trace",
+   "deps": [
+    [
+     "function",
+     "cross_substrate/axes.py:compute_family_I",
+     "",
+     "SESSION"
+    ],
+    [
+     "function",
+     "cross_substrate/axes.py:compute_family_II",
+     "",
+     "SESSION"
+    ],
+    [
+     "function",
+     "cross_substrate/axes.py:canonical_spacings",
+     "",
+     "SESSION"
+    ]
+   ],
+   "flags": []
+  }
+ ]
+}

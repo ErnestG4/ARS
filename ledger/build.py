@@ -1,0 +1,185 @@
+"""Build ledger/ledger.db from committed sources, then export ledger/CLAIM_LEDGER.md. Deterministic; rebuild from scratch.
+
+Sources (all in this repo):
+  ledger/schema.sql                       tables + guard triggers
+  sweep/dispositions.jsonl                Task 0b sites (READER disposition)
+  sweep/redpath/sites/*.json              sealed site tests (TEST grade where RED/GREEN)
+  ledger/traces/*.json                    session traces (grade per row as written)
+  ledger/census/*.jsonl                   reader census rows (READER), merged per ledger/census/MERGES.json
+  sweep/calibrators/consumers.jsonl       semicircle-radius calibrator consumers (READER)
+Data dependencies are hashed from the LIVE legacy working tree (gitignored data); a missing file is an error.
+claim_site links a claim to every 0b site whose blob is the pinned blob of a file on the claim's traced path,
+at the traced function (enclosing name), so the link is to the code the claim actually ran at the pin.
+"""
+import glob
+import hashlib
+import json
+import os
+import sqlite3
+import subprocess
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DB = ROOT / "ledger" / "ledger.db"
+PIN = "fe9176617e13f422d28e849532be0a61dc8a918b"
+LEGACY_TREE = "/home/combust/fmexplorer/ARS_legacy_main"
+LIVE = "/home/combust/fmexplorer/criticality_tool"
+
+
+def pin_blob(path):
+    p = subprocess.run(["git", "-C", LEGACY_TREE, "rev-parse", f"{PIN}:{path}"], capture_output=True, text=True)
+    return p.stdout.strip()[:12] if p.returncode == 0 else None
+
+
+def sha256(path):
+    full = Path(LIVE) / path
+    if not full.exists():
+        raise FileNotFoundError(f"data dependency missing from the live tree: {full}")
+    h = hashlib.sha256()
+    with open(full, "rb") as f:
+        for b in iter(lambda: f.read(1 << 20), b""):
+            h.update(b)
+    return h.hexdigest()
+
+
+def site_results():
+    """site key 'FAM:path:blob' -> (result, evidence file)."""
+    out = {}
+    for p in sorted(glob.glob(str(ROOT / "sweep/redpath/sites/*.json"))):
+        name = os.path.basename(p)
+        if name.startswith("_"):
+            continue
+        d = json.load(open(p))
+        for s in d.get("sites", []):
+            fam = s.split(":", 1)[0]
+            res = d[fam]["result"] if isinstance(d.get(fam), dict) and "result" in d[fam] else d.get("result")
+            out[s] = (res, f"sweep/redpath/sites/{name}")
+    return out
+
+
+def main():
+    if DB.exists():
+        DB.unlink()
+    con = sqlite3.connect(DB)
+    con.executescript((ROOT / "ledger/schema.sql").read_text())
+    cur = con.cursor()
+
+    # --- sites
+    res = site_results()
+    sites = [json.loads(l) for l in open(ROOT / "sweep/dispositions.jsonl")]
+    for s in sites:
+        sid = f"{s['family']}:{s['path']}:{s['blob']}"
+        r, ev = res.get(sid, (None, None))
+        grade = "TEST" if r in ("RED", "GREEN") else "READER"
+        cur.execute("INSERT INTO site VALUES (?,?,?,?,?,?,?,?,?)",
+                    (sid, s["family"], s["path"], s["blob"], s["disposition"], s.get("record"), r, ev, grade))
+
+    # --- claims from session traces
+    traced = {}
+    for p in sorted(glob.glob(str(ROOT / "ledger/traces/*.json"))):
+        for c in json.load(open(p))["claims"]:
+            traced[c["id"]] = c
+    for cid, c in traced.items():
+        deps = list(traced[c["deps_from"]]["deps"]) if c.get("deps_from") else []
+        deps += c.get("deps", [])
+        flags = list(traced[c["flags_from"]]["flags"]) if c.get("flags_from") else []
+        flags += c.get("flags", [])
+        status = c["status"]
+        cur.execute("INSERT INTO claim VALUES (?,?,?,?,?,?,?,?,?,?)",
+                    (cid, c["text"], c["source"], c["legacy_status"], c.get("verdict_statistic"), c.get("scope_rule"),
+                     "open" if status == "cleared" else status, c.get("status_reason"), c.get("status_grade"),
+                     c.get("decided_in")))
+        for kind, ref, note, grade in deps:
+            if kind == "data":
+                note = f"{note} | sha256 {sha256(ref)} (live tree, hashed at build)".lstrip(" |")
+            cur.execute("INSERT OR REPLACE INTO dep VALUES (?,?,?,?,?,?)", (cid, kind, ref, PIN, note, grade))
+        for flag, evidence, grade, effect in flags:
+            cur.execute("INSERT OR REPLACE INTO flag VALUES (?,?,?,?,?)", (cid, flag, evidence, grade, effect))
+
+    # --- census rows (READER), skipping units merged into a traced or earlier claim
+    merges = {}
+    mp = ROOT / "ledger/census/MERGES.json"
+    if mp.exists():
+        merges = json.load(open(mp))          # {"<census file>#<cid>": "<ledger claim id>"}
+    for p in sorted(glob.glob(str(ROOT / "ledger/census/*.jsonl"))):
+        fname = os.path.basename(p)
+        for line in open(p):
+            if not line.strip():
+                continue
+            r = json.loads(line)
+            key = f"{fname}#{r['cid']}"
+            if key in merges:
+                tgt = merges[key]
+                cur.execute("UPDATE claim SET source = source || '; ' || ? WHERE id = ?", (r["source"], tgt))
+                continue
+            cid = r["cid"]
+            if cur.execute("SELECT 1 FROM claim WHERE id = ?", (cid,)).fetchone():
+                cid = f"{cid}@{fname.split('.')[0]}"
+            status = "open" if r.get("standing", True) else "withdrawn"
+            reason = r.get("standing_reason") if not r.get("standing", True) else None
+            cur.execute("INSERT INTO claim VALUES (?,?,?,?,?,?,?,?,?,?)",
+                        (cid, r["text"], r["source"], str(r.get("legacy_status")), r.get("statistic_stated"),
+                         None, status, reason, "READER", f"census {fname}"))
+            for ref in r.get("cites", []):
+                if isinstance(ref, str) and ref.endswith(".py") or (isinstance(ref, str) and ".py:" in ref):
+                    cur.execute("INSERT OR IGNORE INTO dep VALUES (?,?,?,?,?,?)",
+                                (cid, "script", ref, PIN, "cited by the document (not traced)", "READER"))
+
+    # --- claim_site: sites at the pinned blob of each traced function / unfolding / script dep
+    by_path = {}
+    for s in sites:
+        by_path.setdefault(s["path"], []).append(s)
+    for cid, kind, ref in cur.execute("SELECT claim_id, kind, ref FROM dep WHERE kind IN "
+                                      "('function','unfolding','script') AND grade != 'READER'").fetchall():
+        path, _, func = ref.partition(":")
+        blob = pin_blob(path)
+        for s in by_path.get(path, []):
+            if s["blob"] != blob or s["disposition"] != "SHAPE":
+                continue
+            fn = func.split(".")[-1]
+            encl = {e.strip() for e in (s.get("enclosing") or "").split(";")}
+            if func and not encl & {fn, func}:
+                continue
+            sid = f"{s['family']}:{s['path']}:{s['blob']}"
+            con.execute("INSERT OR IGNORE INTO claim_site VALUES (?,?,?)", (cid, sid, f"on the traced path ({kind} {ref})"))
+
+    # --- calibrator-radius flags: a consumer script on a claim's dependency list (any grade)
+    for line in open(ROOT / "sweep/calibrators/consumers.jsonl"):
+        c = json.loads(line)
+        cpath = c["consumer"].split(":")[0]
+        # exact consumer (path:function) on the traced path; a bare-path consumer matches any dep in that file
+        hit = ("SELECT DISTINCT claim_id FROM dep WHERE ref = ?" if ":" in c["consumer"] else
+               "SELECT DISTINCT claim_id FROM dep WHERE ref = ? OR ref LIKE ? || ':%'")
+        args = (c["consumer"],) if ":" in c["consumer"] else (cpath, cpath)
+        for (cid,) in cur.execute(hit, args).fetchall():
+            t = traced.get(cid, {})
+            effect = t.get("calibrator_effect") or traced.get(t.get("deps_from"), {}).get("calibrator_effect")
+            con.execute("INSERT OR IGNORE INTO flag VALUES (?,?,?,?,?)",
+                        (cid, "calibrator_radius", f"sweep/calibrators/consumers.jsonl#{c['consumer']}", "READER",
+                         f"{c['generator']} generator, uses {c['uses']}" + (f"; {effect}" if effect else "")))
+    con.commit()
+    export(con)
+
+
+def export(con):
+    q = con.execute
+    lines = ["# CLAIM_LEDGER (export of ledger/ledger.db; generated by ledger/build.py, do not edit)", "",
+             f"Pin `{PIN[:12]}`. Grades: TEST (a sealed test in this repo), SESSION (traced by the main session in "
+             "the pinned source; a model check), READER (subagent only; cannot clear).", ""]
+    tally = q("SELECT status, COUNT(*) FROM claim GROUP BY status ORDER BY 2 DESC").fetchall()
+    lines += ["| status | n |", "|---|---|"] + [f"| {s} | {n} |" for s, n in tally] + [""]
+    lines += ["| claim | status | grade | statistic the verdict rests on | flags | on-path 0b sites (RED) | source |",
+              "|---|---|---|---|---|---|---|"]
+    for cid, status, grade, stat, src in q("SELECT id, status, status_grade, verdict_statistic, source FROM claim "
+                                           "ORDER BY (status_grade='READER'), id").fetchall():
+        flags = ", ".join(sorted({f for (f,) in q("SELECT flag FROM flag WHERE claim_id=?", (cid,))}))
+        n_site, n_red = q("SELECT COUNT(*), SUM(s.test_result='RED') FROM claim_site cs JOIN site s ON s.id=cs.site_id "
+                          "WHERE cs.claim_id=?", (cid,)).fetchone()
+        cell = lambda x: (x or "").replace("|", "\\|").replace("\n", " ")[:160]
+        lines.append(f"| {cid} | {status} | {grade} | {cell(stat)} | {flags} | {n_site} ({n_red or 0}) | {cell(src)} |")
+    (ROOT / "ledger/CLAIM_LEDGER.md").write_text("\n".join(lines) + "\n")
+    print("\n".join(lines[:12]))
+
+
+if __name__ == "__main__":
+    main()
