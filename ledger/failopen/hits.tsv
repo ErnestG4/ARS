@@ -1,0 +1,37 @@
+ref	line	pattern	text
+arithmetic_toolkit.py:joint_q_profile	747	GETD	rf_amps = np.abs(np.asarray(rf.get('amplitudes', []), dtype=np.float64))
+arithmetic_toolkit.py:joint_q_profile	761	GETD	a_list = by_q.get(q, [])
+arithmetic_toolkit.py:joint_q_profile	768	SKIP	if f_pll <= 0: continue
+arithmetic_toolkit.py:joint_q_profile	771	SKIP	if passage.size < 2: continue
+arithmetic_toolkit.py:joint_q_profile	783	NANR	cl = dict(best='insufficient', ks_p=np.nan, ks_o=np.nan,
+arithmetic_toolkit.py:joint_q_profile	784	NANR	ks_u=np.nan, mass03=np.nan, n=int(pooled_sp.size))
+arithmetic_toolkit.py:joint_q_profile	793	GETD	F1 = float(fan.get('F_at_1', np.nan))
+arithmetic_toolkit.py:joint_q_profile	794	GETD	F5 = float(fan.get('F_at_5', np.nan))
+arithmetic_toolkit.py:joint_q_profile	795	GETD	rep = float(pc.get('repulsion_integral', np.nan))
+arithmetic_toolkit.py:joint_q_profile	799	GETD	rep_signed = float(pc.get('repulsion_integral_signed', np.nan))
+arithmetic_toolkit.py:joint_q_profile	801	NANR	F1 = F5 = np.nan
+arithmetic_toolkit.py:joint_q_profile	802	NANR	rep = rep_signed = np.nan
+arithmetic_toolkit.py:joint_q_profile	812	GETD	ks_gue_q=float(cl.get('ks_u', np.nan)),
+arithmetic_toolkit.py:joint_q_profile	813	GETD	ks_goe_q=float(cl.get('ks_o', np.nan)),
+arithmetic_toolkit.py:joint_q_profile	814	GETD	ks_p_q=float(cl.get('ks_p', np.nan)),
+arithmetic_toolkit.py:joint_q_profile	815	GETD	mass_lt_0_3_q=float(cl.get('mass03', np.nan)),
+arithmetic_toolkit.py:joint_quadrant_diagnostic	875	GETD	rep = row.get('rep_int_q', np.nan)
+arithmetic_toolkit.py:joint_quadrant_diagnostic	876	GETD	ks_u = row.get('ks_gue_q', np.nan)
+arithmetic_toolkit.py:joint_quadrant_diagnostic	878	GETD	underpwr = bool(row.get('underpowered', False))
+arithmetic_toolkit.py:joint_quadrant_diagnostic	879	SKIP	if np.isnan(rep) or underpwr:
+arithmetic_toolkit.py:joint_quadrant_diagnostic	883	SKIP	if spike:
+c2_acceptance/run_c2_pvc11.py:main	39	EXC	except Exception as e:
+c2_acceptance/run_c2_pvc11.py:main	47	SKIP	if u is None:
+c2_acceptance/run_c2_pvc11.py:main	53	EXC	except Exception as e:
+cross_substrate/axes.py:I8_brody_q_unbounded	186	NANR	return None
+phase22a/ars_classify.py:classify	97	NANR	return dict(primary='underpowered', rep_med=np.nan, rep_med_signed=np.nan, ks_gue_med=np.nan,
+phase22a/ars_classify.py:classify	102	NANR	return dict(primary='underpowered', rep_med=np.nan, rep_med_signed=np.nan, ks_gue_med=np.nan,
+phase22a/ars_classify.py:classify	109	NANR	return dict(primary='underpowered', rep_med=np.nan, rep_med_signed=np.nan, ks_gue_med=np.nan,
+phase22a/ars_classify.py:classify	119	NANR	if 'rep_int_signed_q' in well.columns else float('nan'))
+phase22a/h1_crossval.py:partial_corr_table	155	SKIP	if descriptor not in joined.columns: continue
+phase22a/h1_crossval.py:partial_corr_table	157	NANAGG	sub = joined.dropna(subset=[descriptor, ars_metric, 'mean_rate'])
+phase22a/h1_crossval.py:partial_corr_table	158	SKIP	if len(sub) < 20: continue
+phase22b/pass_e_tighten_seeds.py:main	109	SKIP	if not len(real_row): continue
+phase22b/pass_e_tighten_seeds.py:main	117	SKIP	if not len(sg): continue
+phase22b/pass_e_tighten_seeds.py:main	121	NANAGG	pct_hi = np.nanpercentile(sur_reps, 95, axis=0)
+phase22b/pass_e_tighten_seeds.py:main	161	SKIP	if not len(sub): continue

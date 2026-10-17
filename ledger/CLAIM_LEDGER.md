@@ -4,20 +4,56 @@ Pin `fe9176617e13`. Grades: TEST (a sealed test in this repo), SESSION (traced b
 
 | status | n |
 |---|---|
+| open | 32 |
+| withdrawn | 5 |
 | re-scoped | 5 |
-| withdrawn | 2 |
 | flagged | 2 |
 | non-evidence | 1 |
 
 | claim | status | grade | statistic the verdict rests on | flags | on-path 0b sites (RED) | source |
 |---|---|---|---|---|---|---|
 | AM_FIB | flagged | SESSION | fingerprint match over a coupling sweep: Family I (spacing distances) on canonical_spacings(poly_unfold(eigs, deg 12)), Family II (Σ², Δ₃, K) on poly_unfold(eig | F05, unfold_dependence_unresolved | 1 (0) | README.md:620 |
-| BRODY_PVC11_CLUSTERED | re-scoped | SESSION | unbounded Brody-q MLE on canonical_spacings(unfold_unit_mean(concatenated_spikes)); 'clustered' = q < 0 | global_mean_nonstationary, trial_stitch_gap0 | 3 (2) | EPISTEMIC_STATE.md:2331 |
+| BRODY_PVC11_CLUSTERED | re-scoped | SESSION | unbounded Brody-q MLE on s = diff(sort(unfold_unit_mean(concatenated_spikes))), s > 0, no trim (run_c2_pvc11 does NOT use canonical_spacings); 'clustered' = q < | global_mean_nonstationary, trial_stitch_gap0 | 3 (2) | EPISTEMIC_STATE.md:2331 |
 | DSI_KSGUE | re-scoped | SESSION | Spearman (partial) ρ(ks_gue_med, DSI); same ks_gue_med as H1 | F06, F12, calibrator_radius, global_mean_nonstationary, joint_q_profile, trial_stitch_gap0, unattributed_constant | 6 (6) | EPISTEMIC_STATE.md:299 |
-| F1F0_REPMED | re-scoped | SESSION | Fisher z of Δρ between substrates, ρ = Spearman(rep_med_signed, F1/F0). rep_med_signed = median over bands of repulsion_integral_signed from pair_correlation_fu | F01, F06, F12, calibrator_radius, global_mean_nonstationary, joint_q_profile, trial_stitch_gap0, unattributed_constant | 6 (6) | EPISTEMIC_STATE.md:169 |
+| F1F0_REPMED | re-scoped | SESSION | Fisher z of Δρ between substrates, ρ = Spearman(rep_med_signed, F1/F0). rep_med_signed = median over bands of repulsion_integral_signed from pair_correlation_fu | F01, F06, F12, F16_fail_open, calibrator_radius, global_mean_nonstationary, joint_q_profile, trial_stitch_gap0, unattributed_constant | 6 (6) | EPISTEMIC_STATE.md:169 |
 | H1 | re-scoped | SESSION | Spearman partial ρ(ks_gue_med, OSI \| mean_rate); ks_gue_med = median over well-powered q ≤ 30 of KS(pooled band spacings, GUE Wigner surmise). Under band colla | F06, F12, calibrator_radius, global_mean_nonstationary, joint_q_profile, trial_stitch_gap0, unattributed_constant | 6 (6) | EPISTEMIC_STATE.md:106; EPISTEMIC_STATE.md:157 (marginal-vs-class downgrade) |
-| H2 | re-scoped | SESSION | per band: rep_int_q(real) > 95th percentile of 7 surrogate seeds; counted over 30 bands. Events = 5 ms bin centres with ≥ k_thresh co-active units (a lattice).  | F01, calibrator_radius, global_mean_nonstationary, joint_q_profile, lattice_events | 5 (5) | EPISTEMIC_STATE.md:233 |
+| H2 | re-scoped | SESSION | per band: rep_int_q(real) > 95th percentile of 7 surrogate seeds; counted over 30 bands. Events = 5 ms bin centres with ≥ k_thresh co-active units (a lattice).  | F01, F16_fail_open, calibrator_radius, global_mean_nonstationary, joint_q_profile, lattice_events | 5 (5) | EPISTEMIC_STATE.md:233 |
 | LLM_RESIDUAL_GUE | withdrawn | TEST | NNS classification of llm_extractors.extract_residual_norm_peaks event times | F11 | 1 (1) | README.md:798; EPISTEMIC_STATE.md:1401 |
 | P7_ENRICHMENT | withdrawn | SESSION | p-adic v4 dominance / RF a_q at q = 7 on physical time | rf_physical_time | 2 (2) | EPISTEMIC_STATE.md:333; EPISTEMIC_STATE.md:371 |
 | QPO_909HZ | non-evidence | SESSION | rep_int_q delta at the '909 Hz q-band', real vs lightcurve-modulated Poisson surrogate | joint_q_profile | 0 (0) | EPISTEMIC_STATE.md:814 |
 | XSUB_FINGERPRINTS | flagged | SESSION | per-substrate Family I/II coordinates from cross_substrate/axes.py; per-substrate rows come from the census |  | 0 (0) | README.md:587 |
+| BAND_INVARIANCE_7TER10 | open | READER | unit-mean-normalised NNS → KS (invariance under linear time scaling) |  | 0 (0) | EPISTEMIC_STATE.md:839; EPISTEMIC_STATE.md:86 |
+| CAPABILITY_APPLICATION_GAP | open | READER | none stated (calibrator-zoo runs, induction-on-noise, extractor-invariance probes) |  | 0 (0) | EPISTEMIC_STATE.md:909 |
+| CROSSDOMAIN_PARTICLE_33B | open | READER | CV, mass<0.3, KS_Poisson z vs rate-matched uniform-in-mass surrogate (direct-stats per §7.ter.10) |  | 0 (0) | EPISTEMIC_STATE.md:1068; EPISTEMIC_STATE.md:1082; EPISTEMIC_STATE.md:1099; EPISTEMIC_STATE.md:1103 |
+| CROSSDOMAIN_PULSAR_33A | open | READER | CV, mass<0.3, median normalized spacing, z_KS (Mode A raw TOAs); CV, KS_Poisson z (Mode B epoch-collapsed); direct-statistics, no full Farey decomposition |  | 0 (0) | EPISTEMIC_STATE.md:977; EPISTEMIC_STATE.md:985; EPISTEMIC_STATE.md:1020 |
+| CROSSDOMAIN_SMF_33C | open | READER | none stated (survey/literature verdict; no ARS pilot statistic) |  | 0 (0) | EPISTEMIC_STATE.md:1152; EPISTEMIC_STATE.md:1167; EPISTEMIC_STATE.md:1179 |
+| CROSSDOMAIN_SYNTHESIS_33 | open | READER | none stated (synthesis of Phase 33a/b/c verdicts) |  | 0 (0) | EPISTEMIC_STATE.md:1202; EPISTEMIC_STATE.md:1281; EPISTEMIC_STATE.md:1298; EPISTEMIC_STATE.md:1303 |
+| CROSS_ENGINE_BOTH_ORTHOGONAL | withdrawn | READER | R² of per-window p=7 mean z, rep_med, ks_gue_med regressed on Williamson FA loadings (condition-matched FA, 200 ms bins, sqrt-stabilised, CV up to 8 factors) an |  | 0 (0) | EPISTEMIC_STATE.md:502; EPISTEMIC_STATE.md:513; EPISTEMIC_STATE.md:521; EPISTEMIC_STATE.md:535 |
+| CROSS_ENGINE_INDEP_AXES | open | READER | cross-session Spearman ρ between within-session F1/F0 ↔ rep_med ρ and per-session p=7 score; Pearson r |  | 0 (0) | EPISTEMIC_STATE.md:467; EPISTEMIC_STATE.md:479; EPISTEMIC_STATE.md:489; EPISTEMIC_STATE.md:496 |
+| DATASET_SELECTION_7TER19 | open | READER | none stated (extractor gap structure under scipy.signal.find_peaks) |  | 0 (0) | EPISTEMIC_STATE.md:927; EPISTEMIC_STATE.md:953 |
+| DSI_KSGUE@ES_part1 | open | READER | ks_gue_med vs DSI; meta-fixed ρ (Engine: NNS) |  | 0 (0) | EPISTEMIC_STATE.md:299; EPISTEMIC_STATE.md:318 |
+| EEG_THETA_ZEROCROSSINGS | withdrawn | READER | mass<0.3 |  | 0 (0) | EPISTEMIC_STATE.md:1383; EPISTEMIC_STATE.md:1389 |
+| F1F0_REPMED@ES_part1 | open | READER | rep_med (repulsion integral median) vs F1/F0; per-substrate ρ; Δρ; Fisher z (+4.70, p=2.6e−06) on the repaired (signed) axis vs deployed (clipped) |  | 0 (0) | EPISTEMIC_STATE.md:169; EPISTEMIC_STATE.md:171; EPISTEMIC_STATE.md:180; EPISTEMIC_STATE.md:195 |
+| H1@ES_part1 | open | READER | ks_gue_med (KS-to-GUE on Farey-band analytical passages, Engine: NNS); partial ρ controlling for mean firing rate; meta-fixed ρ; I² |  | 0 (0) | EPISTEMIC_STATE.md:106; EPISTEMIC_STATE.md:157 |
+| H2@ES_part1 | open | READER | surrogate survival on `rep_int_per_q` (reported as `n_q_rep_survives`) — resolved from code, section does not name it (:236-238); 30/30 q-bands, 7 surrogate see |  | 0 (0) | EPISTEMIC_STATE.md:233; EPISTEMIC_STATE.md:235; EPISTEMIC_STATE.md:241; EPISTEMIC_STATE.md:247; EPISTEMIC_STATE.md:273 |
+| KURAMOTO_KAXIS_IEI | open | READER | agg_ks_med / ks_med (Engine: NNS); ρ(\|r\|, agg_ks_med); ρ(rate_std, agg_ks_med) |  | 0 (0) | EPISTEMIC_STATE.md:570 |
+| KURAMOTO_PERWINDOW_PADIC_NULL | open | READER | per-window p-adic v4 (RF engine) above-threshold rate at q_max=200 (and q_max=30) |  | 0 (0) | EPISTEMIC_STATE.md:751 |
+| LLM_CASCADE | withdrawn | READER | rep_int_q (attention_target_jumps: Qwen 0.70 vs Phi-3 0.35) |  | 0 (0) | EPISTEMIC_STATE.md:1393; EPISTEMIC_STATE.md:1398 |
+| NT_INSTRUMENT_VALIDATION | open | READER | KS_GUE_q, rep_int_q (Engine: NNS); bulk GUE / edge separation by root number; conductor-normalised γ₁ Sp/U separation; σ̂ |  | 0 (0) | EPISTEMIC_STATE.md:1326; EPISTEMIC_STATE.md:1341 |
+| P7_ALLEN_NMO_PERWINDOW | open | READER | per-window p-adic (RF engine, p-adic v4) at q_max=200; window z-scores; windows z>2 |  | 0 (0) | EPISTEMIC_STATE.md:371; EPISTEMIC_STATE.md:392; EPISTEMIC_STATE.md:445 |
+| P7_MONKEY1_SPONT_COHERENCE | open | READER | per-window p-adic v4 (RF engine) at q_max=200; windows z>2; full-recording z |  | 0 (0) | EPISTEMIC_STATE.md:613 |
+| P7_PVC11_FULLREC | open | READER | p-adic v4 (RF engine) at q_max=200; matched z-score against rate-matched Poisson; §7.ter.13 1.5× surrogate threshold |  | 0 (0) | EPISTEMIC_STATE.md:333 |
+| PERWINDOW_DISCIPLINE | open | READER | surrogate survival at full-sequence vs per-window scope |  | 0 (0) | EPISTEMIC_STATE.md:886 |
+| PHASE20_BGP_POC | open | READER | none stated |  | 0 (0) | EPISTEMIC_STATE.md:1415 |
+| PHASE21_23_26_GRB_POC | open | READER | none stated |  | 0 (0) | EPISTEMIC_STATE.md:1421 |
+| PHASE25_GLM_FIT_CEILING | open | READER | GLM fit status (FIT-PROPER count); unconstrained-GLM history-kernel max (Engine: GLM null target, adjacent to NNS) |  | 0 (0) | EPISTEMIC_STATE.md:793 |
+| PHASE28_H2_NOT_LOCAL | open | READER | TR-structured fraction by spatial bin (Engine: NNS spatial) |  | 0 (0) | EPISTEMIC_STATE.md:776 |
+| PHASE30_KURAMOTO_NO_MECHANISM | open | READER | NNS aggregate modal classification (rep_int/quadrant; BR_artifact); correction boxes: clustering axis CV / mass<τ vs order parameter R; rep_med on matched spati |  | 0 (0) | EPISTEMIC_STATE.md:638; EPISTEMIC_STATE.md:640; EPISTEMIC_STATE.md:728 |
+| PHYSBIO_FIRSTPASS_CLASSIFICATIONS | open | READER | mass<0.3; quadrant label (BL); box: exact-0 counts on the censored repulsion axis |  | 0 (0) | EPISTEMIC_STATE.md:1357; EPISTEMIC_STATE.md:1368 |
+| PLANAT_SCOPE | open | READER | none stated |  | 0 (0) | EPISTEMIC_STATE.md:1427 |
+| PREAMBLE_PLL_BANK_UNUSED | open | READER | none (architectural claim); engines' outputs named: ks_gue_med, rep_med, p-adic v4 (\|a_q\|) |  | 0 (0) | EPISTEMIC_STATE.md:18; EPISTEMIC_STATE.md:32; EPISTEMIC_STATE.md:35 |
+| QMAX200_REQUIRED | open | READER | p-adic v4 §7.ter.13 1.5× threshold pass rate; matched z-scores |  | 0 (0) | EPISTEMIC_STATE.md:898 |
+| QPO_909HZ@ES_part1 | open | READER | rep_int_q delta at the 909 Hz q-band (real vs lightcurve-modulated Poisson surrogate) |  | 0 (0) | EPISTEMIC_STATE.md:814 |
+| RATEMATCH_DKS_RESIDUAL_LOWRATE | open | READER | Δks_med residual after rate-matched-Poisson correction; ρ(Δks, rate) (Engine: NNS) |  | 0 (0) | EPISTEMIC_STATE.md:592 |
+| RATE_STRATIFIED_DISCIPLINE | open | READER | within-cell rate-tertile comparison of the finding's statistic (ks_gue_med / rep_med) |  | 0 (0) | EPISTEMIC_STATE.md:867; EPISTEMIC_STATE.md:876 |
+| TWO_ENGINE_ARCH | open | READER | per-q ks_gue_q and rep_int_q (std across q); Ramanujan-Fourier amplitude axis |  | 0 (0) | EPISTEMIC_STATE.md:853 |

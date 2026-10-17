@@ -157,6 +157,19 @@ def main():
             con.execute("INSERT OR IGNORE INTO flag VALUES (?,?,?,?,?)",
                         (cid, "calibrator_radius", f"sweep/calibrators/consumers.jsonl#{c['consumer']}", "READER",
                          f"{c['generator']} generator, uses {c['uses']}" + (f"; {effect}" if effect else "")))
+    # --- tier-B F16 on the traced paths (ledger/failopen/DISPOSITIONS.tsv, session reading)
+    dp = ROOT / "ledger/failopen/DISPOSITIONS.tsv"
+    if dp.exists():
+        import csv
+        for r in csv.DictReader(open(dp), delimiter="\t"):
+            if r["disposition"] != "FAIL_OPEN":
+                continue
+            claims = r["claims"].split(",") if r["claims"] != "all" else [c for (c,) in cur.execute("SELECT id FROM claim")]
+            for cid in claims:
+                if cur.execute("SELECT 1 FROM claim WHERE id=?", (cid,)).fetchone():
+                    con.execute("INSERT OR IGNORE INTO flag VALUES (?,?,?,?,?)",
+                                (cid, "F16_fail_open", f"ledger/failopen/DISPOSITIONS.tsv#{r['ref']}:{r['line']}",
+                                 "SESSION", r["reason"][:300]))
     con.commit()
     export(con)
 

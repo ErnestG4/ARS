@@ -291,7 +291,7 @@
    "text": "C2 repaired all 1,159 pvc-11 records (`I.8_brody_q_unbounded` …): **pvc-11 is 99.4% clustered, median Brody q = −0.373, range −0.634…+0.098, 0.0% railed**",
    "source": "EPISTEMIC_STATE.md:2331",
    "legacy_status": "rail recovery C1/C2 (acceptance-gated)",
-   "verdict_statistic": "unbounded Brody-q MLE on canonical_spacings(unfold_unit_mean(concatenated_spikes)); 'clustered' = q < 0",
+   "verdict_statistic": "unbounded Brody-q MLE on s = diff(sort(unfold_unit_mean(concatenated_spikes))), s > 0, no trim (run_c2_pvc11 does NOT use canonical_spacings); 'clustered' = q < 0; summary frac_negative 0.99396, median -0.3728, n 1159, 0 skipped",
    "scope_rule": "re-scoped: 'pvc-11 per-cell ISI marginals are more weighted at short spacings than exponential'. Spacing-only.",
    "status": "re-scoped",
    "status_reason": "spacing-only; and the global-mean confound alone produces the sign: for a rate mixture normalised to unit mean, P(0) = E[λ²]/E[λ]² > 1 = Poisson P(0), which a Brody fit reads as q < 0",
@@ -312,12 +312,6 @@
     ],
     [
      "function",
-     "cross_substrate/axes.py:canonical_spacings",
-     "2–98% trim + unit-mean renorm",
-     "SESSION"
-    ],
-    [
-     "function",
      "cross_substrate/axes.py:I8_brody_q_unbounded",
      "MLE on [-1, 4]",
      "SESSION"
@@ -326,6 +320,12 @@
      "data",
      "cross_substrate/coordinates/pvc-11.jsonl",
      "I.8_brody_q_unbounded per record",
+     "SESSION"
+    ],
+    [
+     "data",
+     "c2_acceptance/c2_pvc11_summary.json",
+     "frac_negative, qmedian, n_skipped",
      "SESSION"
     ]
    ],
@@ -454,7 +454,7 @@
     ],
     [
      "function",
-     "unfold_rotnum.py:am_eigs",
+     "phase35a/unfold_rotnum.py:am_eigs",
      "AM tridiagonal eigenvalues, θ golden",
      "SESSION"
     ]

@@ -1,0 +1,38 @@
+ref	line	pattern	disposition	claims	reason
+arithmetic_toolkit.py:joint_q_profile	747	GETD	BENIGN	all	RF amplitudes default to [] -> NaN; no named claim's statistic reads rf_amplitude_q
+arithmetic_toolkit.py:joint_q_profile	761	GETD	BENIGN	all	every q >= 1 has at least one coprime numerator; the default is unreachable
+arithmetic_toolkit.py:joint_q_profile	768	SKIP	BENIGN	all	f_pll = a/q > 0 always; unreachable
+arithmetic_toolkit.py:joint_q_profile	771	SKIP	COUNTED	all	a numerator with < 2 passages is dropped, and n_events_q counts only what was kept, so the underpowered flag sees the drop
+arithmetic_toolkit.py:joint_q_profile	783	NANR	COUNTED	all	pooled band < 5 spacings -> NaN KS; such a band has n_events_q < 30 and is flagged underpowered, so it is excluded and n_well counts it out
+arithmetic_toolkit.py:joint_q_profile	784	NANR	COUNTED	all	as 783
+arithmetic_toolkit.py:joint_q_profile	793	GETD	BENIGN	F1F0_REPMED,H2	fano_curve's keys are always present on this path
+arithmetic_toolkit.py:joint_q_profile	794	GETD	BENIGN	F1F0_REPMED,H2	as 793
+arithmetic_toolkit.py:joint_q_profile	795	GETD	BENIGN	F1F0_REPMED,H2	pair_correlation_full always returns repulsion_integral. Its own insufficient branch (t.size < 20) substitutes 0.0, a FAIL_OPEN shape, but joint_q_profile calls it only at >= 50 spacings, so it is unreachable here (latent, off-path; queued for the off-path tier-B pass)
+arithmetic_toolkit.py:joint_q_profile	799	GETD	BENIGN	F1F0_REPMED,H2	as 795
+arithmetic_toolkit.py:joint_q_profile	801	NANR	FAIL_OPEN	F1F0_REPMED,H2	a band with 30 <= n_events_q but < 50 pooled spacings is NOT underpowered (it stays in `well` and in n_well) yet gets rep = NaN, and classify's pandas .median() skips NaN silently; rep_med is then the median over fewer bands than n_well reports. Reachable only for low-count trains (pooled size ~ phi(q)*n, so q = 1, 2 at n < 50); the effect on banked rep_med is unmeasured and likely small
+arithmetic_toolkit.py:joint_q_profile	802	NANR	FAIL_OPEN	F1F0_REPMED,H2	as 801
+arithmetic_toolkit.py:joint_q_profile	812	GETD	BENIGN	H1,DSI_KSGUE	_classify always returns ks_u for n >= 5
+arithmetic_toolkit.py:joint_q_profile	813	GETD	BENIGN	all	as 812
+arithmetic_toolkit.py:joint_q_profile	814	GETD	BENIGN	all	as 812
+arithmetic_toolkit.py:joint_q_profile	815	GETD	BENIGN	all	as 812
+arithmetic_toolkit.py:joint_quadrant_diagnostic	875	GETD	BENIGN	H2	column always present
+arithmetic_toolkit.py:joint_quadrant_diagnostic	876	GETD	BENIGN	H2	column always present
+arithmetic_toolkit.py:joint_quadrant_diagnostic	878	GETD	BENIGN	H2	column always present
+arithmetic_toolkit.py:joint_quadrant_diagnostic	879	SKIP	COUNTED	H2	NaN rep or underpowered -> quadrant 'ambiguous' with confidence 'missing_data' / 'underpowered' recorded. Note that a 'missing_data' band (the 801 case) is not underpowered, so it stays in classify's `well` and enters the modal-quadrant count as 'ambiguous'
+arithmetic_toolkit.py:joint_quadrant_diagnostic	883	SKIP	BENIGN	H2	normal control flow (RF-spike branch)
+c2_acceptance/run_c2_pvc11.py:main	39	EXC	COUNTED	BRODY_PVC11_CLUSTERED	load failures go into `skipped`, which the summary reports: n_skipped = 0 in c2_pvc11_summary.json
+c2_acceptance/run_c2_pvc11.py:main	47	SKIP	COUNTED	BRODY_PVC11_CLUSTERED	as 39 (n_skipped = 0)
+c2_acceptance/run_c2_pvc11.py:main	53	EXC	COUNTED	BRODY_PVC11_CLUSTERED	as 39 (n_skipped = 0)
+cross_substrate/axes.py:I8_brody_q_unbounded	186	NANR	COUNTED	BRODY_PVC11_CLUSTERED	None for n < MIN_N_NNS is written as null; the summary reports n_repaired = 1159 = n_records
+phase22a/ars_classify.py:classify	97	NANR	COUNTED	H1,DSI_KSGUE,F1F0_REPMED,H2	underpowered unit -> NaN statistics, primary 'underpowered'; dropped by partial_corr_table's dropna with n_units reported (n = 210)
+phase22a/ars_classify.py:classify	102	NANR	COUNTED	as 97	as 97
+phase22a/ars_classify.py:classify	109	NANR	COUNTED	as 97	as 97
+phase22a/ars_classify.py:classify	119	NANR	BENIGN	F1F0_REPMED	rep_int_signed_q is always a column at the pin
+phase22a/h1_crossval.py:partial_corr_table	155	SKIP	COUNTED	H1,DSI_KSGUE,F1F0_REPMED	a missing descriptor leaves its row out of the table, which shows as an absent row
+phase22a/h1_crossval.py:partial_corr_table	157	NANAGG	COUNTED	H1,DSI_KSGUE,F1F0_REPMED	dropna with n_units reported per row
+phase22a/h1_crossval.py:partial_corr_table	158	SKIP	COUNTED	H1,DSI_KSGUE,F1F0_REPMED	n < 20 leaves the row out (visible absence)
+phase22b/pass_e_tighten_seeds.py:main	109	SKIP	COUNTED	H2	a missing recording leaves no survival row (visible absence)
+phase22b/pass_e_tighten_seeds.py:main	117	SKIP	COUNTED	H2	as 109
+phase22b/pass_e_tighten_seeds.py:main	121	NANAGG	FAIL_OPEN	H2	nanpercentile over 7 seeds silently drops NaN seeds per band, so the survival threshold for a band can be the 95th percentile of fewer than 7 surrogates, with nothing in the output saying so; if every seed is NaN the band cannot survive (conservative). Direction unmeasured
+phase22b/pass_e_tighten_seeds.py:main	161	SKIP	COUNTED	H2	as 109
+unfold_rotnum.py:am_eigs	-	NOT_FOUND	TRACE_ERROR	AM_FIB	trace ref wrong: am_confluence puts phase35a/ on sys.path, so the module is phase35a/unfold_rotnum.py (corrected in the trace)
