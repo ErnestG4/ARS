@@ -101,6 +101,7 @@ def main():
     mp = ROOT / "ledger/census/MERGES.json"
     if mp.exists():
         merges = json.load(open(mp))          # {"<census file>#<cid>": "<ledger claim id>"}
+    pending = []
     for p in sorted(glob.glob(str(ROOT / "ledger/census/*.jsonl"))):
         fname = os.path.basename(p)
         for line in open(p):
@@ -109,21 +110,33 @@ def main():
             r = json.loads(line)
             key = f"{fname}#{r['cid']}"
             if key in merges:
-                tgt = merges[key]
-                cur.execute("UPDATE claim SET source = source || '; ' || ? WHERE id = ?", (r["source"], tgt))
+                pending.append((key, merges[key], r))
                 continue
             cid = r["cid"]
             if cur.execute("SELECT 1 FROM claim WHERE id = ?", (cid,)).fetchone():
-                cid = f"{cid}@{fname.split('.')[0]}"
+                raise ValueError(f"census id {cid} ({fname}) collides with an existing claim and has no merge entry")
             status = "open" if r.get("standing", True) else "withdrawn"
             reason = r.get("standing_reason") if not r.get("standing", True) else None
             cur.execute("INSERT INTO claim VALUES (?,?,?,?,?,?,?,?,?,?)",
                         (cid, r["text"], r["source"], str(r.get("legacy_status")), r.get("statistic_stated"),
                          None, status, reason, "READER", f"census {fname}"))
             for ref in r.get("cites", []):
-                if isinstance(ref, str) and ref.endswith(".py") or (isinstance(ref, str) and ".py:" in ref):
+                if isinstance(ref, str) and (ref.endswith(".py") or ".py:" in ref):
                     cur.execute("INSERT OR IGNORE INTO dep VALUES (?,?,?,?,?,?)",
                                 (cid, "script", ref, PIN, "cited by the document (not traced)", "READER"))
+    for key, tgt, r in pending:                 # second pass: every merge target must exist (fail closed)
+        if not cur.execute("SELECT 1 FROM claim WHERE id = ?", (tgt,)).fetchone():
+            raise ValueError(f"merge target {tgt} for {key} does not exist")
+        flag = "" if r.get("standing", True) else " [this source: not standing]"
+        cur.execute("UPDATE claim SET source = source || '; ' || ? WHERE id = ?", (r["source"] + flag, tgt))
+        if tgt not in traced:
+            for ref in r.get("cites", []):
+                if isinstance(ref, str) and (ref.endswith(".py") or ".py:" in ref):
+                    cur.execute("INSERT OR IGNORE INTO dep VALUES (?,?,?,?,?,?)",
+                                (tgt, "script", ref, PIN, "cited by the document (not traced)", "READER"))
+    unused = set(merges) - {k for k, _, _ in pending}
+    if unused:
+        raise ValueError(f"merge entries match no census row: {sorted(unused)}")
 
     # --- claim_site: sites at the pinned blob of each traced function / unfolding / script dep
     by_path = {}
