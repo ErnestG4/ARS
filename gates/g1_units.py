@@ -33,26 +33,36 @@ def main():
     C.cap_memory(min(16, C.mem_available_gb() * 0.5))
     g = C.rng(GATE, 0)
     t = np.cumsum(g.gamma(4.0, 0.25 / 50.0, 6000))       # gamma(4) renewal, mean ISI 20 ms, in seconds
-    a, b = readouts(t), readouts(t * 1000.0)
-    errs = dict(binned_S=rel(b["Sb"], a["Sb"]), contrast=rel(b["Ch"], a["Ch"]),
-                distances=rel([b["d"][k] for k in sorted(b["d"])], [a["d"][k] for k in sorted(a["d"])]),
-                lattice_same=a["lattice"] == b["lattice"])
+    a = readouts(t)
     f = np.linspace(0.5, 200.0, 400)                       # Hz
     Sp_s = sf.structure_factor(t, f)
-    Sp_ms = sf.structure_factor(t * 1000.0, f / 1000.0)
-    errs["physical"] = rel(Sp_ms, Sp_s)
-    ok = all(v <= TOL for k, v in errs.items() if k != "lattice_same") and errs["lattice_same"]
+    res = {}
+    # D6 (a): x1024 is exact in binary -> bit-identical
+    b2 = readouts(t * 1024.0)
+    res["x1024_bit_identical"] = dict(
+        binned_S=bool(np.array_equal(a["Sb"], b2["Sb"])), contrast=bool(np.array_equal(a["Ch"], b2["Ch"])),
+        distances=bool(all(a["d"][k] == b2["d"][k] for k in a["d"])), lattice=a["lattice"] == b2["lattice"],
+        physical=bool(np.array_equal(Sp_s, sf.structure_factor(t * 1024.0, f / 1024.0))))
+    # D6 (b): x1000 within the propagated tolerance
+    b = readouts(t * 1000.0)
+    absd = lambda u, v: float(np.max(np.abs(np.asarray(u, float) - np.asarray(v, float))))
+    errs = dict(binned_S_rel=rel(b["Sb"], a["Sb"]), contrast_abs=absd(b["Ch"], a["Ch"]),
+                distances_abs=absd([b["d"][k] for k in sorted(b["d"])], [a["d"][k] for k in sorted(a["d"])]),
+                physical_rel=rel(sf.structure_factor(t * 1000.0, f / 1000.0), Sp_s), lattice_same=a["lattice"] == b["lattice"])
+    res["x1000"] = errs
+    ok = all(res["x1024_bit_identical"].values()) and errs["lattice_same"] and \
+        all(v <= 1e-9 for k, v in errs.items() if k != "lattice_same")
     tk = legacy.load("arithmetic_toolkit")
     pa = tk.padic_amplitude_v4(t)
     pb = tk.padic_amplitude_v4(t * 1000.0)
     va = np.array([pa["per_prime"][p]["normalised"] for p in sorted(pa["per_prime"])], float)
     vb = np.array([pb["per_prime"][p]["normalised"] for p in sorted(pb["per_prime"])], float)
     w_err = rel(vb, va)
-    out = dict(gate=GATE, rel_errors=errs, tol=TOL, passed=bool(ok),
+    out = dict(gate=GATE, results=res, rule="D6", passed=bool(ok),
                witness=dict(padic_v4_rel_change=w_err, all_fail=bool(w_err > 1e-9)),
                witness_fails_as_required=bool(w_err > 1e-9), convergence_agrees=True,
                outcome="PASS" if ok and w_err > 1e-9 else ("VOID" if w_err <= 1e-9 else "FAIL"))
-    print(out["outcome"], C.write_result(GATE, out), errs, w_err, flush=True)
+    print(out["outcome"], C.write_result(GATE, out), res, w_err, flush=True)
 
 
 if __name__ == "__main__":

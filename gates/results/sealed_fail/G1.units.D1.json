@@ -1,0 +1,26 @@
+{
+ "gate": "G1.units",
+ "rel_errors": {
+  "binned_S": 2.959412646350788e-12,
+  "contrast": 4.424714749764355e-10,
+  "distances": 1.2188298557022185e-13,
+  "lattice_same": true,
+  "physical": 5.749265758345827e-12
+ },
+ "tol": 1e-12,
+ "passed": false,
+ "witness": {
+  "padic_v4_rel_change": 2.2773987811401626,
+  "all_fail": true
+ },
+ "witness_fails_as_required": true,
+ "convergence_agrees": true,
+ "outcome": "FAIL",
+ "environment": {
+  "python": "3.12.3",
+  "numpy": "2.4.4",
+  "scipy": "1.17.1",
+  "machine": "DESKTOP-VTRRUTO",
+  "cupy": "14.0.1"
+ }
+}

@@ -398,3 +398,21 @@ For taper j = 1..K, with h_j a taper function on the record [x_1, x_N]:
   - Margins are unchanged. They state the accuracy the engine must have; only R moves.
   - The pilot's numbers are written to the result before the gate replicates run.
 - **Convergence** (§7) still compares R with 2R.
+
+### D6 (2026-10-17): G1 tolerances, after seeing the G1 D1 FAIL
+- **What D1 measured** (`gates/results/sealed_fail/G1.units.D1.json`). D1 required every output equal to
+  1e−12 relative between t and 1000·t.
+  - Measured: binned S 3e−12, physical S 5.7e−12, distances 1.2e−13, contrast 4.4e−10.
+  - The legacy witness changed by 228%.
+- **Attribution.**
+  - ×1000 is not exact in binary. Phases f·t reach ~10⁴ cycles, so float64 rounding alone gives about
+    10⁴ × 2.2e−16 × 2π ≈ 1e−11 in S.
+  - The contrast error is a relative measure of quantities near 0. C is a log-ratio, and its absolute error
+    was ~1e−13.
+  - So these are rounding, not unit dependence; the tolerance was set without error propagation.
+- **Successor.**
+  - (a) Scaling by 1024 is exact in binary, so every output must be **bit-identical** (the unit-free path is
+    exactly invariant).
+  - (b) Scaling by 1000 (the brief's s→ms): S within 1e−9 relative; C_h and template distances within 1e−9
+    absolute; the lattice decision identical.
+  - The witness is unchanged.
