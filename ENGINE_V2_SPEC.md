@@ -435,6 +435,6 @@ For taper j = 1..K, with h_j a taper function on the record [x_1, x_N]:
   required to fail, and the row is VOID again. The gate's own comparisons passed again on the same replicates.
 - **Successor.** The witness kernel is chosen so that the sealed high-pass formula predicts a shortfall above
   2 margins in **both** bins of τ ∈ [0.10, 0.20]: σ_u = 1.
-  - Predicted: 0.0088 against 0.125, and 0.036 against 0.175.
+  - Predicted: 0.0096 against 0.125, and 0.0372 against 0.175. The D8 text first gave hand estimates of 0.0088 and 0.036; these are the computed values.
   - The code computes this before running and refuses if it does not hold.
   - The rule is otherwise D7's.

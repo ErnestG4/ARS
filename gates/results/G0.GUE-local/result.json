@@ -43,32 +43,35 @@
    }
   },
   "witness": {
-   "sigma_u": 2,
+   "sigma_u": 1.0,
    "rows": [
     {
-     "mean": 0.06363125658131331,
-     "se": 0.0006238640078097041,
+     "mean": 0.009055142778909482,
+     "se": 0.00010295965079640331,
      "target": 0.12499999999999999,
-     "lo": 0.06188004924453717,
-     "hi": 0.06538246391808947,
+     "lo": 0.008766131562347092,
+     "hi": 0.009344153995471872,
      "ok": false,
-     "predicted_by_highpass": 0.0641222571853722,
-     "must_fail": false
+     "predicted_by_highpass": 0.009637793838380742,
+     "must_fail": true
     },
     {
-     "mean": 0.14544242562125134,
-     "se": 0.0012865141149231516,
+     "mean": 0.03247986107901212,
+     "se": 0.00031500765887417897,
      "target": 0.17500000000000002,
-     "lo": 0.1418311370572111,
-     "hi": 0.1490537141852916,
-     "ok": true,
-     "predicted_by_highpass": 0.14458760336975918,
-     "must_fail": false
+     "lo": 0.03159562394326537,
+     "hi": 0.03336409821475887,
+     "ok": false,
+     "predicted_by_highpass": 0.037189714810086795,
+     "must_fail": true
     }
    ],
-   "rule": "D7",
-   "must_fail_bins": [],
-   "all_fail": false
+   "rule": "D8",
+   "must_fail_bins": [
+    0,
+    1
+   ],
+   "all_fail": true
   }
  },
  "3200": {
@@ -115,32 +118,35 @@
    }
   },
   "witness": {
-   "sigma_u": 2,
+   "sigma_u": 1.0,
    "rows": [
     {
-     "mean": 0.062150148293575035,
-     "se": 0.0004175607189498609,
+     "mean": 0.009140007266989224,
+     "se": 6.804486255973435e-05,
      "target": 0.12499999999999999,
-     "lo": 0.06097804125514886,
-     "hi": 0.06332225533200121,
+     "lo": 0.008949003040021736,
+     "hi": 0.009331011493956713,
      "ok": false,
-     "predicted_by_highpass": 0.0641222571853722,
-     "must_fail": false
+     "predicted_by_highpass": 0.009637793838380742,
+     "must_fail": true
     },
     {
-     "mean": 0.14520127233339522,
-     "se": 0.0008912526550567711,
+     "mean": 0.03297650931540732,
+     "se": 0.0002280040848005794,
      "target": 0.17500000000000002,
-     "lo": 0.14269949603452478,
-     "hi": 0.14770304863226566,
-     "ok": true,
-     "predicted_by_highpass": 0.14458760336975918,
-     "must_fail": false
+     "lo": 0.03233649415005177,
+     "hi": 0.03361652448076287,
+     "ok": false,
+     "predicted_by_highpass": 0.037189714810086795,
+     "must_fail": true
     }
    ],
-   "rule": "D7",
-   "must_fail_bins": [],
-   "all_fail": false
+   "rule": "D8",
+   "must_fail_bins": [
+    0,
+    1
+   ],
+   "all_fail": true
   }
  },
  "pilot_D5": {
@@ -183,9 +189,9 @@
  },
  "gate": "G0.GUE-local",
  "passed": true,
- "witness_fails_as_required": false,
+ "witness_fails_as_required": true,
  "convergence_agrees": true,
- "outcome": "VOID",
+ "outcome": "PASS",
  "environment": {
   "python": "3.12.3",
   "numpy": "2.4.4",
