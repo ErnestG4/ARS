@@ -1,0 +1,627 @@
+{
+ "n_hits": 69,
+ "n_extracted": 69,
+ "failures": [],
+ "names": {
+  "_classify": {
+   "bb02d6e1c5a7": [
+    {
+     "path": "arithmetic_toolkit.py",
+     "blob": "56594f567e55",
+     "line": 105,
+     "n_revs": 7,
+     "self_contained": null
+    }
+   ],
+   "0fe6e2cd5c77": [
+    {
+     "path": "arithmetic_toolkit.py",
+     "blob": "cd28b4e3d540",
+     "line": 105,
+     "n_revs": 9,
+     "self_contained": null
+    }
+   ],
+   "165bd3389b94": [
+    {
+     "path": "cross_substrate/lzeros_split.py",
+     "blob": "f5e3aacaaa58",
+     "line": 32,
+     "n_revs": 16,
+     "self_contained": null
+    }
+   ]
+  },
+  "analytical_nns": {
+   "0b84105b145f": [
+    {
+     "path": "run_analytical_nns.py",
+     "blob": "c397a2f21758",
+     "line": 84,
+     "n_revs": 7,
+     "self_contained": null
+    },
+    {
+     "path": "run_analytical_nns.py",
+     "blob": "6d3bb76bc560",
+     "line": 84,
+     "n_revs": 9,
+     "self_contained": null
+    }
+   ],
+   "503aa8b9d62c": [
+    {
+     "path": "run_dirichlet_family.py",
+     "blob": "bb270b1a65e2",
+     "line": 52,
+     "n_revs": 7,
+     "self_contained": null
+    },
+    {
+     "path": "run_dirichlet_family.py",
+     "blob": "b035631c04fa",
+     "line": 52,
+     "n_revs": 9,
+     "self_contained": null
+    },
+    {
+     "path": "run_lmfdb_extend.py",
+     "blob": "56203e8199e5",
+     "line": 36,
+     "n_revs": 7,
+     "self_contained": null
+    },
+    {
+     "path": "run_lmfdb_extend.py",
+     "blob": "07115292e454",
+     "line": 36,
+     "n_revs": 9,
+     "self_contained": null
+    }
+   ],
+   "a683e2293ba3": [
+    {
+     "path": "run_fungal_nns.py",
+     "blob": "991bee0db194",
+     "line": 119,
+     "n_revs": 16,
+     "self_contained": null
+    }
+   ],
+   "e211bf295a70": [
+    {
+     "path": "run_lmfdb_family.py",
+     "blob": "e4d3a2ff8caf",
+     "line": 66,
+     "n_revs": 7,
+     "self_contained": null
+    },
+    {
+     "path": "run_lmfdb_family.py",
+     "blob": "f51015c73e96",
+     "line": 66,
+     "n_revs": 9,
+     "self_contained": null
+    }
+   ],
+   "d9f74c23e0db": [
+    {
+     "path": "run_lmfdb_postprocess.py",
+     "blob": "6f77d68497d1",
+     "line": 23,
+     "n_revs": 7,
+     "self_contained": null
+    },
+    {
+     "path": "run_lmfdb_postprocess.py",
+     "blob": "9a50f8362cbe",
+     "line": 23,
+     "n_revs": 9,
+     "self_contained": null
+    }
+   ],
+   "8f24473bc06b": [
+    {
+     "path": "run_mertens_liouville.py",
+     "blob": "f6584bef3889",
+     "line": 120,
+     "n_revs": 7,
+     "self_contained": null
+    },
+    {
+     "path": "run_mertens_liouville.py",
+     "blob": "4c79b31ac236",
+     "line": 120,
+     "n_revs": 9,
+     "self_contained": null
+    }
+   ],
+   "f58aa90dd882": [
+    {
+     "path": "run_phase4.py",
+     "blob": "91306b05bd99",
+     "line": 52,
+     "n_revs": 7,
+     "self_contained": null
+    },
+    {
+     "path": "run_phase4.py",
+     "blob": "39c5e479477a",
+     "line": 52,
+     "n_revs": 9,
+     "self_contained": null
+    }
+   ],
+   "b99230a71bbe": [
+    {
+     "path": "run_phase5.py",
+     "blob": "60528b11e6bc",
+     "line": 53,
+     "n_revs": 7,
+     "self_contained": null
+    },
+    {
+     "path": "run_phase5.py",
+     "blob": "4b4fb1fc375d",
+     "line": 53,
+     "n_revs": 9,
+     "self_contained": null
+    }
+   ],
+   "7662d2e1d07f": [
+    {
+     "path": "verify/tier1_lfunction_guard.py",
+     "blob": "2dfcf8af2ad6",
+     "line": 38,
+     "n_revs": 7,
+     "self_contained": null
+    },
+    {
+     "path": "verify/tier1_lfunction_guard.py",
+     "blob": "45a7d68d119f",
+     "line": 38,
+     "n_revs": 9,
+     "self_contained": null
+    }
+   ]
+  },
+  "brody_fit": {
+   "ba4dd996b3c3": [
+    {
+     "path": "cross_substrate/brody_cut_diagnostic.py",
+     "blob": "6b960eb86f56",
+     "line": 27,
+     "n_revs": 9,
+     "self_contained": null
+    }
+   ]
+  },
+  "brody_pdf": {
+   "bf51c52efa92": [
+    {
+     "path": "cross_substrate/axes.py",
+     "blob": "09aeba6aad68",
+     "line": 139,
+     "n_revs": 7,
+     "self_contained": null
+    },
+    {
+     "path": "cross_substrate/axes.py",
+     "blob": "bf93e37d699a",
+     "line": 141,
+     "n_revs": 9,
+     "self_contained": null
+    }
+   ]
+  },
+  "brody_q": {
+   "4cb4f42c3c15": [
+    {
+     "path": "railed.py",
+     "blob": "829e312bb143",
+     "line": 139,
+     "n_revs": 9,
+     "self_contained": null
+    }
+   ]
+  },
+  "brody_unbounded": {
+   "562f1460278b": [
+    {
+     "path": "overnight_2026_07_12/run_overnight.py",
+     "blob": "d48df48776a5",
+     "line": 337,
+     "n_revs": 9,
+     "self_contained": null
+    }
+   ]
+  },
+  "compute_nns": {
+   "0485e83f87e6": [
+    {
+     "path": "universality.py",
+     "blob": "68caa7dedab1",
+     "line": 95,
+     "n_revs": 7,
+     "self_contained": null
+    },
+    {
+     "path": "universality.py",
+     "blob": "fde7af27f480",
+     "line": 103,
+     "n_revs": 9,
+     "self_contained": null
+    }
+   ]
+  },
+  "fano_curve": {
+   "775476b2e489": [
+    {
+     "path": "arithmetic_toolkit.py",
+     "blob": "56594f567e55",
+     "line": 421,
+     "n_revs": 7,
+     "self_contained": null
+    },
+    {
+     "path": "arithmetic_toolkit.py",
+     "blob": "cd28b4e3d540",
+     "line": 458,
+     "n_revs": 9,
+     "self_contained": null
+    }
+   ]
+  },
+  "number_variance": {
+   "6b8e22a93009": [
+    {
+     "path": "sessionK/nns_stats.py",
+     "blob": "8ed6d91e1202",
+     "line": 41,
+     "n_revs": 9,
+     "self_contained": null
+    }
+   ],
+   "e39128834fbd": [
+    {
+     "path": "universality.py",
+     "blob": "68caa7dedab1",
+     "line": 126,
+     "n_revs": 7,
+     "self_contained": null
+    },
+    {
+     "path": "universality.py",
+     "blob": "fde7af27f480",
+     "line": 134,
+     "n_revs": 9,
+     "self_contained": null
+    }
+   ]
+  },
+  "pair_correlation": {
+   "f66f9363f694": [
+    {
+     "path": "universality.py",
+     "blob": "68caa7dedab1",
+     "line": 194,
+     "n_revs": 7,
+     "self_contained": null
+    },
+    {
+     "path": "universality.py",
+     "blob": "fde7af27f480",
+     "line": 202,
+     "n_revs": 9,
+     "self_contained": null
+    }
+   ]
+  },
+  "pair_correlation_full": {
+   "290f289b8bc7": [
+    {
+     "path": "arithmetic_toolkit.py",
+     "blob": "56594f567e55",
+     "line": 484,
+     "n_revs": 7,
+     "self_contained": null
+    }
+   ],
+   "88f4cd6a47e0": [
+    {
+     "path": "arithmetic_toolkit.py",
+     "blob": "cd28b4e3d540",
+     "line": 551,
+     "n_revs": 9,
+     "self_contained": null
+    }
+   ]
+  },
+  "r_tilde": {
+   "a83e3ae067ea": [
+    {
+     "path": "arsrh/phase0_measure_gate.py",
+     "blob": "e326af610eaa",
+     "line": 79,
+     "n_revs": 9,
+     "self_contained": null
+    }
+   ]
+  },
+  "rtilde": {
+   "b678f94416f5": [
+    {
+     "path": "bridge/run_bridge_a.py",
+     "blob": "8a29f672b6bf",
+     "line": 35,
+     "n_revs": 9,
+     "self_contained": null
+    }
+   ],
+   "a67da1fb98d2": [
+    {
+     "path": "derivflow/track0_harness.py",
+     "blob": "363abc4643bc",
+     "line": 110,
+     "n_revs": 9,
+     "self_contained": null
+    }
+   ],
+   "05abfe078b4e": [
+    {
+     "path": "fullseq/transitions_1d.py",
+     "blob": "bfd368c91ae6",
+     "line": 128,
+     "n_revs": 9,
+     "self_contained": null
+    }
+   ],
+   "5e05157d7717": [
+    {
+     "path": "holonomy/transitions.py",
+     "blob": "e3afd3c256ce",
+     "line": 102,
+     "n_revs": 9,
+     "self_contained": null
+    }
+   ],
+   "019c87acadd8": [
+    {
+     "path": "llmspec/stage2_g7.py",
+     "blob": "583de5b95bf4",
+     "line": 192,
+     "n_revs": 6,
+     "self_contained": null
+    }
+   ],
+   "dfbba37c12dc": [
+    {
+     "path": "sessionK/farey_stride_calibrator.py",
+     "blob": "1b3c9ba078e1",
+     "line": 39,
+     "n_revs": 9,
+     "self_contained": null
+    }
+   ],
+   "a32331f04fb0": [
+    {
+     "path": "specarith/ph6/bands61.py",
+     "blob": "61d2fdc75960",
+     "line": 23,
+     "n_revs": 2,
+     "self_contained": null
+    },
+    {
+     "path": "specarith/ph6/preread61.py",
+     "blob": "01b5383cd831",
+     "line": 31,
+     "n_revs": 2,
+     "self_contained": null
+    },
+    {
+     "path": "specarith/ph6/redpaths61.py",
+     "blob": "e98cdee6be3c",
+     "line": 23,
+     "n_revs": 2,
+     "self_contained": null
+    }
+   ]
+  },
+  "rtilde_bounded_support": {
+   "2661a9c431c5": [
+    {
+     "path": "arsrh/phase0_measure_gate.py",
+     "blob": "e326af610eaa",
+     "line": 87,
+     "n_revs": 9,
+     "self_contained": null
+    }
+   ]
+  },
+  "rtilde_distance": {
+   "ba55381f59f9": [
+    {
+     "path": "knownanswer.py",
+     "blob": "448388b1da28",
+     "line": 125,
+     "n_revs": 9,
+     "self_contained": null
+    }
+   ],
+   "fce7b872226b": [
+    {
+     "path": "spacings.py",
+     "blob": "db78c9e012a4",
+     "line": 146,
+     "n_revs": 9,
+     "self_contained": null
+    }
+   ]
+  },
+  "spectral_form_factor": {
+   "a334ea039dc1": [
+    {
+     "path": "universality.py",
+     "blob": "68caa7dedab1",
+     "line": 173,
+     "n_revs": 7,
+     "self_contained": null
+    },
+    {
+     "path": "universality.py",
+     "blob": "fde7af27f480",
+     "line": 181,
+     "n_revs": 9,
+     "self_contained": null
+    }
+   ]
+  },
+  "unfold_unit_mean": {
+   "1b61cef47db4": [
+    {
+     "path": "phase22a/ars_classify.py",
+     "blob": "02d29cbcdc95",
+     "line": 37,
+     "n_revs": 7,
+     "self_contained": null
+    },
+    {
+     "path": "phase22a/ars_classify.py",
+     "blob": "82ea8a494521",
+     "line": 37,
+     "n_revs": 9,
+     "self_contained": null
+    }
+   ],
+   "17d05b47123a": [
+    {
+     "path": "phase22a/verify_calibrators.py",
+     "blob": "b73a0ef8e3c4",
+     "line": 77,
+     "n_revs": 16,
+     "self_contained": null
+    },
+    {
+     "path": "run_phase20_calibrators.py",
+     "blob": "f0c61edc0a0b",
+     "line": 71,
+     "n_revs": 16,
+     "self_contained": null
+    },
+    {
+     "path": "run_phase20_classification.py",
+     "blob": "2f16c02a5d80",
+     "line": 56,
+     "n_revs": 16,
+     "self_contained": null
+    }
+   ],
+   "6ccdfa015916": [
+    {
+     "path": "phase23/run_phase23_targeted.py",
+     "blob": "228ee67a3a86",
+     "line": 78,
+     "n_revs": 16,
+     "self_contained": null
+    },
+    {
+     "path": "run_phase21_calibrators.py",
+     "blob": "0a5f6f46bae3",
+     "line": 61,
+     "n_revs": 16,
+     "self_contained": null
+    }
+   ],
+   "0b564f897a50": [
+    {
+     "path": "run_phase20_falsification.py",
+     "blob": "f8a85bef804c",
+     "line": 79,
+     "n_revs": 16,
+     "self_contained": null
+    }
+   ],
+   "f4878ae6b84b": [
+    {
+     "path": "run_phase21_classification.py",
+     "blob": "2fa2469b331c",
+     "line": 59,
+     "n_revs": 16,
+     "self_contained": null
+    },
+    {
+     "path": "run_phase21_falsification.py",
+     "blob": "1fef4797cea8",
+     "line": 71,
+     "n_revs": 16,
+     "self_contained": null
+    }
+   ],
+   "98c6d200c88b": [
+    {
+     "path": "verify/tier3_chirp_and_cap.py",
+     "blob": "0b5f7597af28",
+     "line": 153,
+     "n_revs": 7,
+     "self_contained": null
+    },
+    {
+     "path": "verify/tier3_chirp_and_cap.py",
+     "blob": "7c11cf61cc75",
+     "line": 153,
+     "n_revs": 9,
+     "self_contained": null
+    }
+   ]
+  },
+  "wigner_renewal": {
+   "d4d79e837cce": [
+    {
+     "path": "cross_substrate/longrange_discriminator.py",
+     "blob": "1c9aa862e977",
+     "line": 55,
+     "n_revs": 7,
+     "self_contained": null
+    },
+    {
+     "path": "cross_substrate/longrange_discriminator.py",
+     "blob": "e80c28006bd4",
+     "line": 55,
+     "n_revs": 9,
+     "self_contained": null
+    }
+   ]
+  },
+  "wigner_spacings": {
+   "dbc68afdd5bf": [
+    {
+     "path": "rigidgate/gate_probe.py",
+     "blob": "8d5041ecccd5",
+     "line": 59,
+     "n_revs": 9,
+     "self_contained": null
+    }
+   ]
+  },
+  "wigner_unfold": {
+   "410cc9abf348": [
+    {
+     "path": "phase34c/rmt_sampler.py",
+     "blob": "e5b8ee060bbf",
+     "line": 65,
+     "n_revs": 16,
+     "self_contained": null
+    }
+   ]
+  }
+ },
+ "drift": [
+  "_classify",
+  "analytical_nns",
+  "number_variance",
+  "pair_correlation_full",
+  "rtilde",
+  "rtilde_distance",
+  "unfold_unit_mean"
+ ]
+}

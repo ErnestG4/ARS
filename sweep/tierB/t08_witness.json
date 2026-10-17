@@ -1,0 +1,37 @@
+{
+ "W1": {
+  "id": "W1",
+  "n_draws": 12,
+  "ddof": 0,
+  "threshold": 2.0,
+  "sided": "one",
+  "rate": 0.046848,
+  "se": 0.0002113131914860026,
+  "exact": 0.046463307028256406,
+  "outcome": "GREEN"
+ },
+ "W1_agrees_exact": true,
+ "W2": {
+  "id": "W2",
+  "n_draws": 4,
+  "ddof": 0,
+  "threshold": 2.0,
+  "sided": "one",
+  "rate": 0.109498,
+  "se": 0.00031226301093149027,
+  "exact": 0.10955101870852396,
+  "outcome": "RED"
+ },
+ "W3": {
+  "id": "W3",
+  "n_draws": 1000,
+  "ddof": 0,
+  "threshold": 2.0,
+  "sided": "one",
+  "rate": 0.022817,
+  "se": 0.0001493197391874229,
+  "exact": 0.022993640685447004,
+  "outcome": "GREEN"
+ },
+ "witnesses_hold": true
+}
