@@ -1,0 +1,47 @@
+{
+ "R": {
+  "ks_within_crit": 200,
+  "n": 200,
+  "need": 190,
+  "mean_S": {
+   "mean": 0.9996322851155497,
+   "se": 0.000811842381270168,
+   "target": 1.0,
+   "lo": 0.9975411177200111,
+   "hi": 1.0017234525110883,
+   "ok": true
+  },
+  "passed": true
+ },
+ "2R": {
+  "ks_within_crit": 399,
+  "n": 400,
+  "need": 380,
+  "mean_S": {
+   "mean": 0.9991716837179979,
+   "se": 0.0005572160451254779,
+   "target": 1.0,
+   "lo": 0.997736390300556,
+   "hi": 1.0006069771354398,
+   "ok": true
+  },
+  "passed": true
+ },
+ "witness": {
+  "gue_ks_beyond_crit": 200,
+  "n": 200,
+  "all_fail": true
+ },
+ "gate": "G0.Poisson",
+ "passed": true,
+ "witness_fails_as_required": true,
+ "convergence_agrees": true,
+ "outcome": "PASS",
+ "environment": {
+  "python": "3.12.3",
+  "numpy": "2.4.4",
+  "scipy": "1.17.1",
+  "machine": "DESKTOP-VTRRUTO",
+  "cupy": "14.0.1"
+ }
+}
