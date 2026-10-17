@@ -55,7 +55,12 @@ def audit_imports():
     bad = {}
     for name, m in list(sys.modules.items()):
         f = getattr(m, "__file__", None)
-        if f and not any(str(Path(f).resolve()).startswith(a.rstrip("/") + "/") for a in allowed):
+        if not f:
+            continue
+        # the platform's sitecustomize lives in the stdlib dir as a symlink to /etc (Debian); judge the
+        # unresolved path for that one module, resolved paths for everything else
+        cand = Path(f) if name == "sitecustomize" else Path(f).resolve()
+        if not any(str(cand).startswith(a.rstrip("/") + "/") for a in allowed):
             bad[name] = f
     if bad:
         raise RuntimeError(f"T17-self audit: modules outside ARSv2/stdlib/venv: {bad}")
