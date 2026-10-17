@@ -95,6 +95,7 @@ def circle_events(p, q, N, kappa=0.9):
     """Integer crossings of the lifted circle map at the midpoint of the p/q tongue (bisection on the rotation
     number); crossing times linearly interpolated between drive steps (brief amendment)."""
     def rotation(Om, n=20000, tr=2000):
+        n = q * (n // q)                    # D2-c': exact for a locked period-q orbit only when q | n
         th = 0.0
         for _ in range(tr):
             th = th + Om - kappa / (2 * np.pi) * np.sin(2 * np.pi * th)

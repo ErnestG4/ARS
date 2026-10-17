@@ -332,4 +332,9 @@ For taper j = 1..K, with h_j a taper function on the record [x_1, x_N]:
     bisections collapsed onto Ω = 2/3, where the orbit is not locked.
   - Successor: scan Ω ∈ p/q ± 0.05 for an inside point, then bisect each edge from it. The midpoint rule is
     unchanged.
+  - **Correction to D2-c's stated cause** (found when the successor raised "no Ω with rotation number 2/3").
+    The rotation estimate (θ_n − θ_0)/n is exact for a locked period-q orbit only when q | n. D1 used
+    n = 20,000, so a locked q = 3 orbit read about 1e−4 off and never passed the 1e−7 "inside" test. This is
+    why 1/2 and 3/5 passed (2 and 5 divide 20,000) and 2/3 did not. Whether Ω = 2/3 lies in the tongue was
+    never the issue. Fix: n is rounded down to a multiple of q. The scan is kept; it is harmless.
 - **D2-d, harness:** the T17-self audit judges the Debian `sitecustomize` symlink by its unresolved stdlib path.
