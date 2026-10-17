@@ -135,3 +135,20 @@ traced functions in the same file.
   linked. BRODY_PVC11_CLUSTERED (`run_c2_pvc11.py`) is one of them.
 - Changing the rule after seeing this would be post-hoc. A linking amendment for module-level F17 is
   proposed for Will's decision, not applied.
+
+## A8 applied (2026-10-17, Will's decision)
+Module-level F17 SHAPE sites now link to every traced dep in their file.
+
+| | A7 rule | A8 rule |
+|---|---|---|
+| tierB_F17_live_tree claims | 51 | 68 |
+| tierB_F17_silent claims | 10 | 10 |
+| flagged | 104 | 117 |
+| open | 76 | 63 |
+
+- 13 claims moved from open to flagged: the holonomy P/OP/ADD claims, fullseq saturation and pool-risk, the
+  brocot n = 343 claim, rigidgate rate annotations, the invariance dual-grid guard, and DELTA3_GROWTH.
+- BRODY_PVC11_CLUSTERED now carries `tierB_F17_live_tree` (`c2_acceptance/run_c2_pvc11.py` puts the main
+  checkout root on `sys.path`). Its status was already set by earlier flags.
+- Gap still open: the earlier count of "53 unlinked pairs on 30 claims" counted the pairs that A8 now links,
+  but 13 of those 30 claims already had a live-tree flag from another site.

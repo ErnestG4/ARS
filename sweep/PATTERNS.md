@@ -352,3 +352,9 @@ Shared settings:
     - `tierB_F17_live_tree` or `tierB_F17_silent`.
 
     F16 stays `F16_fail_open`. LOUD-only F17 does not flag: it cannot move a banked number.
+- **A8 — ledger linking of module-level F17 (2026-10-17, Will's decision in DECISIONS.md; applied after the
+  A7 results were seen, at Will's direction).**
+  - A tier-B F17 SHAPE site whose `enclosing` is `<module>` acts on every import made in its file. So it links
+    to every function / unfolding / script dep in that file at the pinned blob.
+  - All other sites keep the A7 path:enclosing rule.
+  - Before and after counts are both reported in `sweep/tierB/RESULTS.md`.

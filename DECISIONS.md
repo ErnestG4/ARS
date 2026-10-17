@@ -38,3 +38,17 @@ Filed verbatim, then the operational reading CC applies.
   under `OPEN_LEADS.md`, to revisit after the v2 gates pass.
 - **909 Hz QPO** (`EPISTEMIC_STATE.md`, "GRB 230307A 909 Hz QPO (Chen 2025) — substantive fail"): in the
   ledger it is NON-EVIDENCE, not a fail (`sweep/VERIFIED.md` V6).
+
+## 2026-10-17: after the tier-B close-out (ARSv2 `b148044`)
+
+Filed verbatim:
+
+> Apply the linking amendment, then start Task 1.
+
+**Operational reading:**
+- The amendment proposed in `sweep/tierB/RESULTS.md` is PATTERNS.md **A8**. Under it, a tier-B F17 SHAPE site
+  whose enclosing scope is `<module>` (an import-path or root change at file level) links to **every** traced
+  function, unfolding or script dep in that file at the pinned blob, not only to script-level deps.
+- Scope is F17 only, which is what was proposed. The other unlinked tier-B pairs (F08 2, F13 4, F16 2,
+  F09 17) are function-level mismatches, not file-level shapes, and stay under the sealed rule.
+- Then Task 1.

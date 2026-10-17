@@ -73,8 +73,8 @@ for example:
 
 ## Addendum 2026-10-17: the rest of tier B
 - Tier B is imported (`sweep/tierB/RESULTS.md`, `ledger/tierb_import.py`).
-- Statuses: flagged 104 (was 56), open 76 (was 124). The other statuses are unchanged. No claim is cleared.
+- Statuses: flagged 104 (was 56), open 76 (was 124) under A7; flagged 117, open 63 after A8 (module-level F17 linking, Will 10-17). The other statuses are unchanged. No claim is cleared.
 - One 0b site test lost its TEST grade: `calibration_anchors:_fingerprint` is UNTESTABLE, because it needs the
   unpinned `riemann_explorer`.
 - Module-level LIVE_TREE shapes do not link to traced functions under the sealed rule: 30 more claims,
-  BRODY_PVC11_CLUSTERED among them. A linking amendment is proposed for Will, not applied.
+  BRODY_PVC11_CLUSTERED among them. Will approved the amendment (A8); applied, and the live-tree flag is now on 68 claims.

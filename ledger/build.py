@@ -213,7 +213,8 @@ def main():
                 continue
             fn = func.split(".")[-1]
             encl = {e.strip() for e in (s.get("enclosing") or "").split(";")}
-            if func and not encl & {fn, func}:
+            module_level_f17 = s["family"] == "F17" and encl <= {"<module>", ""}   # PATTERNS.md A8
+            if func and not encl & {fn, func} and not module_level_f17:
                 continue
             sid = s["id"]
             con.execute("INSERT OR IGNORE INTO claim_site VALUES (?,?,?)", (cid, sid, f"on the traced path ({kind} {ref}; path traced at {dgrade} grade)"))
