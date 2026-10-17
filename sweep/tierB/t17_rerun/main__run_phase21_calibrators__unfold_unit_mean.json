@@ -1,0 +1,25 @@
+{
+ "F02": {
+  "result": "RED",
+  "seeds_pass": 0.0,
+  "ks_mean": 0.0988522258686497,
+  "n_spacings": 9999
+ },
+ "F12": {
+  "result": "RED",
+  "rtilde_full": 0.5998143465524074,
+  "rtilde_after": 0.6270281989727192
+ },
+ "result": "RED",
+ "via": "import",
+ "id": "main__run_phase21_calibrators__unfold_unit_mean",
+ "callable": "run_phase21_calibrators:unfold_unit_mean",
+ "tree": "main",
+ "rev": "fe9176617e13f422d28e849532be0a61dc8a918b",
+ "kind": "F02_or_F12_unfold",
+ "sites": [
+  "F02:run_phase21_calibrators.py:0a5f6f46bae3",
+  "F12:run_phase21_calibrators.py:0a5f6f46bae3"
+ ],
+ "seconds": 23.2
+}

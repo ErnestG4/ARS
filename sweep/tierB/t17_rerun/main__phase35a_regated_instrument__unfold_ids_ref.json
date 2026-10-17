@@ -1,0 +1,16 @@
+{
+ "result": "GREEN",
+ "seeds_pass": 20,
+ "p_median": 0.9999999999848286,
+ "mean_spacing": 0.9997498436522827,
+ "via": "import",
+ "id": "main__phase35a_regated_instrument__unfold_ids_ref",
+ "callable": "phase35a.regated_instrument:unfold_ids_ref",
+ "tree": "main",
+ "rev": "fe9176617e13f422d28e849532be0a61dc8a918b",
+ "kind": "F05_flat",
+ "sites": [
+  "F05:phase35a/regated_instrument.py:55c59858f73c"
+ ],
+ "seconds": 0.0
+}

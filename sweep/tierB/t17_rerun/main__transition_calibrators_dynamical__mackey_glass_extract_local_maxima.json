@@ -1,0 +1,14 @@
+{
+ "result": "RED",
+ "mass03": 0.025447180622232324,
+ "via": "import",
+ "id": "main__transition_calibrators_dynamical__mackey_glass_extract_local_maxima",
+ "callable": "transition_calibrators_dynamical:mackey_glass_extract_local_maxima",
+ "tree": "main",
+ "rev": "fe9176617e13f422d28e849532be0a61dc8a918b",
+ "kind": "F11_events",
+ "sites": [
+  "F11:transition_calibrators_dynamical.py:45e5997cab49"
+ ],
+ "seconds": 0.4
+}

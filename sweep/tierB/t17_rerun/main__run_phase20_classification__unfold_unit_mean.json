@@ -1,0 +1,16 @@
+{
+ "result": "RED",
+ "seeds_pass": 0.0,
+ "ks_mean": 0.0988522258686497,
+ "n_spacings": 9999,
+ "via": "import",
+ "id": "main__run_phase20_classification__unfold_unit_mean",
+ "callable": "run_phase20_classification:unfold_unit_mean",
+ "tree": "main",
+ "rev": "fe9176617e13f422d28e849532be0a61dc8a918b",
+ "kind": "F02_positions",
+ "sites": [
+  "F02:run_phase20_classification.py:2f16c02a5d80"
+ ],
+ "seconds": 0.2
+}

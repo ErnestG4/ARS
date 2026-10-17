@@ -1,0 +1,15 @@
+{
+ "result": "ERROR",
+ "error": "NameError: name 'classify' is not defined",
+ "trace": "Traceback (most recent call last):\n  File \"/home/combust/fmexplorer/ARSv2/sweep/redpath/sites.py\", line 496, in worker\n    res = KINDS[sp[\"kind\"]](f, sp)\n          ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/combust/fmexplorer/ARSv2/sweep/redpath/sites.py\", line 253, in t_F02_scalar\n    a.append(mean_of(call_with(f, sp, scale * t, s)))\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/combust/fmexplorer/ARSv2/sweep/redpath/sites.py\", line 224, in call_with\n    return f(x, **kw)\n           ^^^^^^^^^^\n  File \"cross_substrate.calibration_anchors:_fingerprint\", line 2, in _fingerprint\nNameError: name 'classify' is not defined\n",
+ "via": "A5_verbatim_def",
+ "id": "main__cross_substrate_calibration_anchors___fingerprint",
+ "callable": "cross_substrate.calibration_anchors:_fingerprint",
+ "tree": "main",
+ "rev": "fe9176617e13f422d28e849532be0a61dc8a918b",
+ "kind": "F02_scalar",
+ "sites": [
+  "F02:cross_substrate/calibration_anchors.py:a73c9ac43a53"
+ ],
+ "seconds": 0.6
+}

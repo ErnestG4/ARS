@@ -1,0 +1,16 @@
+{
+ "result": "GREEN",
+ "seeds_pass": 20,
+ "p_median": 0.9999999999999998,
+ "mean_spacing": 1.0004854862465888,
+ "via": "A5_verbatim_def",
+ "id": "main__holonomy_transitions__unfold_poly",
+ "callable": "holonomy.transitions:unfold_poly",
+ "tree": "main",
+ "rev": "fe9176617e13f422d28e849532be0a61dc8a918b",
+ "kind": "F05_flat",
+ "sites": [
+  "F05:holonomy/transitions.py:e3afd3c256ce"
+ ],
+ "seconds": 13.7
+}

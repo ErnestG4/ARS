@@ -1,0 +1,15 @@
+{
+ "result": "RED",
+ "rtilde_full": 0.5998143465524074,
+ "rtilde_after": 0.7346262764408777,
+ "via": "import",
+ "id": "main__phase34c_survey_engine__cap_events",
+ "callable": "phase34c.survey_engine:cap_events",
+ "tree": "main",
+ "rev": "fe9176617e13f422d28e849532be0a61dc8a918b",
+ "kind": "F12_rtilde",
+ "sites": [
+  "F12:phase34c/survey_engine.py:d5e9a28b1379"
+ ],
+ "seconds": 22.9
+}

@@ -1,0 +1,162 @@
+{
+ "blocked": [
+  "/home/combust/fmexplorer/criticality_tool",
+  "/home/combust/fmexplorer/riemann_explorer"
+ ],
+ "n": 25,
+ "leaked_modules": {},
+ "entries": {
+  "main__cross_substrate_calibration_anchors___fingerprint": {
+   "banked": "RED",
+   "rerun": "ERROR",
+   "equal": false,
+   "error": "NameError: name 'classify' is not defined"
+  },
+  "main__holonomy_transitions__unfold_poly": {
+   "banked": "GREEN",
+   "rerun": "GREEN",
+   "equal": true,
+   "error": null
+  },
+  "main__lcap_validity__main": {
+   "banked": "GREEN",
+   "rerun": "GREEN",
+   "equal": true,
+   "error": null
+  },
+  "main__llm_cascade__get_event_times": {
+   "banked": "GREEN",
+   "rerun": "GREEN",
+   "equal": true,
+   "error": null
+  },
+  "main__llm_extractors__extract_residual_norm_peaks": {
+   "banked": "RED",
+   "rerun": "RED",
+   "equal": true,
+   "error": null
+  },
+  "main__overnight_2026_07_12_run_drport__irep": {
+   "banked": "RED",
+   "rerun": "RED",
+   "equal": true,
+   "error": null
+  },
+  "main__overnight_2026_07_12_run_overnight__axes_of": {
+   "banked": "RED",
+   "rerun": "RED",
+   "equal": true,
+   "error": null
+  },
+  "main__phase22a_ars_classify__unfold_unit_mean": {
+   "banked": "RED",
+   "rerun": "RED",
+   "equal": true,
+   "error": null
+  },
+  "main__phase22a_population_events__extract_events_envelope": {
+   "banked": "GREEN",
+   "rerun": "GREEN",
+   "equal": true,
+   "error": null
+  },
+  "main__phase31b_sensitivity__rf_per_q_sensitivity": {
+   "banked": "RED",
+   "rerun": "RED",
+   "equal": true,
+   "error": null
+  },
+  "main__phase34c_survey_engine__cap_events": {
+   "banked": "RED",
+   "rerun": "RED",
+   "equal": true,
+   "error": null
+  },
+  "main__phase35a_q3_halt_extraction__unfold_ids_ref": {
+   "banked": "GREEN",
+   "rerun": "GREEN",
+   "equal": true,
+   "error": null
+  },
+  "main__phase35a_regated_instrument__unfold_ids_ref": {
+   "banked": "GREEN",
+   "rerun": "GREEN",
+   "equal": true,
+   "error": null
+  },
+  "main__phase35a_unfolding_invariance_campaign__unfold_ids_ref": {
+   "banked": "GREEN",
+   "rerun": "GREEN",
+   "equal": true,
+   "error": null
+  },
+  "main__run_fungal_nns__classify": {
+   "banked": "RED",
+   "rerun": "RED",
+   "equal": true,
+   "error": null
+  },
+  "main__run_phase15_cross_signal___unfold_lfunc": {
+   "banked": "RED",
+   "rerun": "RED",
+   "equal": true,
+   "error": null
+  },
+  "main__run_phase17_real_signal_recovery___subsample": {
+   "banked": "RED",
+   "rerun": "RED",
+   "equal": true,
+   "error": null
+  },
+  "main__run_phase20_calibrators__unfold_unit_mean": {
+   "banked": "RED",
+   "rerun": "RED",
+   "equal": true,
+   "error": null
+  },
+  "main__run_phase20_classification__unfold_unit_mean": {
+   "banked": "RED",
+   "rerun": "RED",
+   "equal": true,
+   "error": null
+  },
+  "main__run_phase20_falsification__unfold_unit_mean": {
+   "banked": "RED",
+   "rerun": "RED",
+   "equal": true,
+   "error": null
+  },
+  "main__run_phase21_calibrators__unfold_unit_mean": {
+   "banked": "RED",
+   "rerun": "RED",
+   "equal": true,
+   "error": null
+  },
+  "main__sessionK_nns_stats__classify_nns": {
+   "banked": "RED",
+   "rerun": "RED",
+   "equal": true,
+   "error": null
+  },
+  "main__transition_calibrators_dynamical__mackey_glass_extract_local_maxima": {
+   "banked": "RED",
+   "rerun": "RED",
+   "equal": true,
+   "error": null
+  },
+  "main__verify_tier1_lfunction_guard__classify": {
+   "banked": "RED",
+   "rerun": "RED",
+   "equal": true,
+   "error": null
+  },
+  "main__verify_tier3_chirp_and_cap__unfold_unit_mean": {
+   "banked": "RED",
+   "rerun": "RED",
+   "equal": true,
+   "error": null
+  }
+ },
+ "void": false,
+ "n_equal": 24
+}

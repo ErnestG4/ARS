@@ -1,0 +1,21 @@
+{
+ "result": "RED",
+ "keys_compared": 1,
+ "moved": {
+  "value": {
+   "inhom": -0.35236368184092043,
+   "oracle": 0.011505752876438236,
+   "se": 0.006380727913620349
+  }
+ },
+ "via": "import",
+ "id": "main__overnight_2026_07_12_run_drport__irep",
+ "callable": "overnight_2026_07_12.run_drport:irep",
+ "tree": "main",
+ "rev": "fe9176617e13f422d28e849532be0a61dc8a918b",
+ "kind": "F02_scalar",
+ "sites": [
+  "F02:overnight_2026_07_12/run_drport.py:2b4de112e47b"
+ ],
+ "seconds": 0.2
+}

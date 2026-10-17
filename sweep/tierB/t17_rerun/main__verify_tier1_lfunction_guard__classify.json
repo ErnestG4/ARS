@@ -1,0 +1,17 @@
+{
+ "result": "RED",
+ "labels": {
+  "clock": "GUE",
+  "jittered": "GUE"
+ },
+ "via": "import",
+ "id": "main__verify_tier1_lfunction_guard__classify",
+ "callable": "verify.tier1_lfunction_guard:classify",
+ "tree": "main",
+ "rev": "fe9176617e13f422d28e849532be0a61dc8a918b",
+ "kind": "F06_label",
+ "sites": [
+  "F06:verify/tier1_lfunction_guard.py:45a7d68d119f"
+ ],
+ "seconds": 0.0
+}
