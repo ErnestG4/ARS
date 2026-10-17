@@ -1,0 +1,109 @@
+"""Gate harness (ENGINE_V2_SPEC.md §7-§8): seeds, simultaneous equivalence intervals, chunked checkpoints with
+byte-identical resume, a memory cap, the pinned environment and the T17-self import audit."""
+import hashlib
+import json
+import os
+import platform
+import resource
+import sys
+import sysconfig
+import zlib
+from pathlib import Path
+
+import numpy as np
+from scipy import stats
+
+ROOT = Path(__file__).resolve().parent.parent
+RESULTS = ROOT / "gates" / "results"
+sys.path.insert(0, str(ROOT))
+
+
+def cap_memory(gb):
+    """RLIMIT_AS cap for this process (brief Compute guards)."""
+    lim = int(gb * 2 ** 30)
+    resource.setrlimit(resource.RLIMIT_AS, (lim, lim))
+
+
+def mem_available_gb():
+    for line in open("/proc/meminfo"):
+        if line.startswith("MemAvailable"):
+            return int(line.split()[1]) / 2 ** 20
+    raise RuntimeError("MemAvailable not found")
+
+
+def rng(gate, *words, validation=False):
+    base = 20261018 if validation else 20261017
+    return np.random.default_rng([base, zlib.crc32(gate.encode())] + [int(w) for w in words])
+
+
+def environment():
+    import scipy
+    env = {"python": platform.python_version(), "numpy": np.__version__, "scipy": scipy.__version__,
+           "machine": platform.node()}
+    try:
+        import cupy
+        env["cupy"] = cupy.__version__
+    except ImportError:
+        env["cupy"] = None
+    return env
+
+
+def audit_imports():
+    """T17-self: every loaded module's file must be inside ARSv2, the stdlib or the venv. Raises otherwise."""
+    p = sysconfig.get_paths()
+    allowed = [str(ROOT.resolve()), p["stdlib"], p["platstdlib"], p["purelib"], p["platlib"]]
+    bad = {}
+    for name, m in list(sys.modules.items()):
+        f = getattr(m, "__file__", None)
+        if f and not any(str(Path(f).resolve()).startswith(a.rstrip("/") + "/") for a in allowed):
+            bad[name] = f
+    if bad:
+        raise RuntimeError(f"T17-self audit: modules outside ARSv2/stdlib/venv: {bad}")
+
+
+def z_simultaneous(n_tests, conf=0.99):
+    return float(stats.norm.ppf(1 - (1 - conf) / (2 * n_tests)))
+
+
+def equivalence(means, ses, targets, margin, relative=False, conf=0.99):
+    """Bonferroni-simultaneous `conf` intervals over all entries; pass iff every interval lies inside
+    target +- margin (or target*(1 +- margin) when relative). Returns (passed, per-entry dict list)."""
+    means, ses, targets = map(lambda a: np.asarray(a, float), (means, ses, targets))
+    z = z_simultaneous(means.size, conf)
+    lo, hi = means - z * ses, means + z * ses
+    if relative:
+        ok = (lo >= targets * (1 - margin)) & (hi <= targets * (1 + margin))
+    else:
+        ok = (lo >= targets - margin) & (hi <= targets + margin)
+    rows = [dict(mean=float(m), se=float(s), target=float(t), lo=float(a), hi=float(b), ok=bool(o))
+            for m, s, t, a, b, o in zip(means, ses, targets, lo, hi, ok)]
+    return bool(ok.all()), rows, z
+
+
+class Checkpoint:
+    """Per-chunk results on disk; a rerun skips finished chunks, so resume is byte-identical."""
+
+    def __init__(self, gate, tag):
+        self.dir = RESULTS / gate / "chunks" / tag
+        self.dir.mkdir(parents=True, exist_ok=True)
+
+    def run(self, n_chunks, fn):
+        out = []
+        for c in range(n_chunks):
+            p = self.dir / f"chunk_{c:04d}.npy"
+            if not p.exists():
+                arr = np.asarray(fn(c))
+                tmp = p.with_suffix(".tmp.npy")
+                np.save(tmp, arr)
+                os.replace(tmp, p)
+            out.append(np.load(p))
+        return np.concatenate(out, axis=0)
+
+
+def write_result(gate, payload):
+    d = RESULTS / gate
+    d.mkdir(parents=True, exist_ok=True)
+    payload = dict(payload, environment=environment())
+    txt = json.dumps(payload, indent=1, default=float) + "\n"
+    (d / "result.json").write_text(txt)
+    return hashlib.sha256(txt.encode()).hexdigest()
