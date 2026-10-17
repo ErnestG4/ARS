@@ -47,7 +47,7 @@ def main():
     OUT.mkdir(exist_ok=True)
     S.OUT = OUT
     S.worker("main", entries)
-    leaked = {k: getattr(m, "__file__", "") for k, m in sys.modules.items()
+    leaked = {k: getattr(m, "__file__", "") for k, m in list(sys.modules.items())
               if getattr(m, "__file__", None) and blocked(m.__file__)}
     summary = {"blocked": BLOCKED, "n": len(entries), "leaked_modules": leaked, "entries": {}}
     for e in entries:
