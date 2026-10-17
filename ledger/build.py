@@ -102,6 +102,7 @@ def main():
     if mp.exists():
         merges = json.load(open(mp))          # {"<census file>#<cid>": "<ledger claim id>"}
     pending = []
+    kinds = {}
     for p in sorted(glob.glob(str(ROOT / "ledger/census/*.jsonl"))):
         fname = os.path.basename(p)
         for line in open(p):
@@ -113,6 +114,7 @@ def main():
                 pending.append((key, merges[key], r))
                 continue
             cid = r["cid"]
+            kinds[cid] = r.get("kind")
             if cur.execute("SELECT 1 FROM claim WHERE id = ?", (cid,)).fetchone():
                 raise ValueError(f"census id {cid} ({fname}) collides with an existing claim and has no merge entry")
             status = "open" if r.get("standing", True) else "withdrawn"
@@ -221,6 +223,28 @@ def main():
                     con.execute("INSERT OR IGNORE INTO flag VALUES (?,?,?,?,?)",
                                 (cid, "F16_fail_open", f"ledger/failopen/DISPOSITIONS.tsv#{r['ref']}:{r['line']}",
                                  "SESSION", r["reason"][:300]))
+    # --- statuses from flags (brief Task 2). Scope rule: a finding-type claim (kind finding / bounded / mechanism /
+    # negative) whose verdict rests only on spacing statistics is re-scoped and loses classifier-verdict status.
+    # Any other open claim carrying one of the brief's flags is 'flagged'. Status grade = best grade among the
+    # flags that set it. Session-traced claims keep their session status.
+    BRIEF = ("joint_q_profile", "rf_physical_time", "global_mean_nonstationary", "calibrator", "calibrator_radius",
+             "F16_fail_open")
+    order = {"TEST": 0, "SESSION": 1, "READER": 2}
+    for (cid,) in cur.execute("SELECT id FROM claim WHERE status = 'open'").fetchall():
+        fl = cur.execute("SELECT flag, grade FROM flag WHERE claim_id = ?", (cid,)).fetchall()
+        sp = [g for f, g in fl if f == "spacing_only"]
+        br = [(f, g) for f, g in fl if f in BRIEF]
+        if sp and kinds.get(cid) in ("finding", "bounded", "mechanism", "negative"):
+            g = min(sp, key=order.get)
+            cur.execute("UPDATE claim SET status = 're-scoped', scope_rule = ?, status_reason = ?, status_grade = ?, "
+                        "decided_in = 'brief Task 2 scope rule (ledger/build.py)' WHERE id = ?",
+                        ("spacing-only verdict: read as 'local spacings are [class]-like'; no classifier-verdict status",
+                         "spacing_only flag" + (f"; also {sorted({f for f, _ in br})}" if br else ""), g, cid))
+        elif br:
+            g = min((g for _, g in br), key=order.get)
+            cur.execute("UPDATE claim SET status = 'flagged', status_reason = ?, status_grade = ?, "
+                        "decided_in = 'brief Task 2 flags (ledger/build.py)' WHERE id = ?",
+                        (f"flags: {sorted({f for f, _ in br})}", g, cid))
     con.commit()
     export(con)
 
