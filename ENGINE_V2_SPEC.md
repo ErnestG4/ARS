@@ -359,3 +359,25 @@ For taper j = 1..K, with h_j a taper function on the record [x_1, x_N]:
   - every local maximum of the measured S above 10× the median lies within W_res of a local maximum of
     S_pred, and S/S_pred there is in [0.8, 1.25].
 - **Witness:** unchanged.
+
+### D4 — PROPOSED, not applied (pending Will): where the locking readout may run
+- **Finding** (synthetic only, 2026-10-17). The local unfold divides by a spacing mean estimated from the same
+  train. On a noisy train that estimate has relative noise σ_m ~ 1/√σ_u, and integrating it is a random time
+  warp.
+  - Its displacement over the record is a random walk with variance ∝ T, **independent of σ_u**: measured
+    sd ≈ 50 units at T = 2·10⁴ for σ_u = 10, 50 and 200, and 40 for σ_u = 1,000.
+  - It erases phase-coherent lines. A planted 20% lock at f0 = 1/3 (von Mises κ = 4) reads S(1/3) = 126 on
+    physical times with constant-rate subtraction, and 0.6–2.6 after any local unfold.
+  - Regular trains are unaffected (G0.circle passes): their spacing estimate has no noise.
+- **Consequence.** In a noisy train, locking at a fraction of the train's **own** mean rate cannot be read
+  through a self-estimated unfold at any bandwidth.
+- **Proposed amendment:**
+  - (i) The arithmetic contrast and the locking detector run **in physical mode only**, with:
+    - f = (a/q)·f_base and f_base a declared physical quantity;
+    - the rate handled by the Jarvis & Mitra subtraction of an **external** rate (constant for a
+      stationary train; λ̂_LOO from the other trials for trial data);
+    - no warp of the time axis.
+  - (ii) Unfolded mode keeps the class templates and the short-range witness, where G0.GUE-local decides
+    whether the warp is tolerable.
+  - (iii) G2's c\* and G4's planted locking move to physical mode accordingly.
+  - (iv) The limit is stated in every reading rule.

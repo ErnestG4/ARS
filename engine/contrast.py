@@ -1,0 +1,64 @@
+"""Arithmetic contrast readout (ENGINE_V2_SPEC.md §4.3-4.4).
+
+C(f) = ln S(f) - median_c ln S(f_c) over resolution-separated controls; C_h(a/q) = mean over the harmonics n*a/q
+in the band of C(n*a/q), each with its own controls. Every harmonic n*a/q reduces to a denominator <= q <= Q_max,
+so it is itself a Farey point of the read set and its controls (>= W_res from every Farey point) automatically
+avoid all harmonic images. A fraction is testable only with >= M_MIN controls at every harmonic; untestable
+fractions are counted. The readout is the max of C_h over the testable set; c* is calibrated elsewhere (G2).
+"""
+import numpy as np
+
+from . import farey, sf
+
+M_MIN = 8
+
+
+def contrast_profile(x, K=5, f_max=1.0, f_min=0.0, f_base=1.0, seed=0):
+    """x: unfolded positions (or physical times with f_base declared). Frequencies are (a/q) * f_base."""
+    x = np.asarray(x, dtype=np.float64)
+    T = float(x[-1] - x[0])
+    W = farey.resolution_width(T, K)
+    lo = max(f_min, 5.0 / T)
+    Q = farey.q_max(T, K)
+    pts = farey.farey(Q, lo / f_base, f_max / f_base)
+    ctrl_cache, plan, untestable = {}, [], 0
+    for fr in pts:
+        nh = farey.n_harmonics(fr, f_max / f_base)
+        harm = []
+        for n in range(1, nh + 1):
+            h = fr * n
+            if h not in ctrl_cache:
+                ctrl_cache[h] = farey.controls(h, pts, W / f_base, lo / f_base, f_max / f_base, 1) * f_base
+            if ctrl_cache[h].size < M_MIN:
+                harm = None
+                break
+            harm.append(h)
+        if not harm:
+            untestable += 1
+            continue
+        plan.append((fr, harm))
+    out = dict(T=T, W=W, Q_max=Q, n_points=len(pts), n_testable=len(plan), untestable=untestable, rows=[],
+               max_Ch=None, argmax=None, argmax_all_harmonics_positive=None)
+    if not plan:
+        return out
+    need = sorted({h for _, hs in plan for h in hs})
+    freqs = np.concatenate([[float(h) * f_base for h in need]] + [ctrl_cache[h] for h in need])
+    uf, inv = np.unique(np.round(freqs, 12), return_inverse=True)
+    S = sf.structure_factor(x, uf, K=K, seed=seed)
+    Sf = S[inv]
+    pos, logC = 0, {}
+    S_at = {}
+    for i, h in enumerate(need):
+        S_at[h] = Sf[i]
+    pos = len(need)
+    for h in need:
+        m = ctrl_cache[h].size
+        logC[h] = float(np.median(np.log(Sf[pos:pos + m])))
+        pos += m
+    for fr, hs in plan:
+        cs = [float(np.log(S_at[h]) - logC[h]) for h in hs]
+        out["rows"].append(dict(frac=f"{fr.numerator}/{fr.denominator}", C=cs, C_h=float(np.mean(cs)),
+                                all_harmonics_positive=bool(all(c > 0 for c in cs))))
+    best = max(out["rows"], key=lambda r: r["C_h"])
+    out.update(max_Ch=best["C_h"], argmax=best["frac"], argmax_all_harmonics_positive=best["all_harmonics_positive"])
+    return out
