@@ -1,0 +1,677 @@
+ref	line	pattern	text
+$HOME/fmexplorer/brocot/phase3/partial_prediction.py:order_bound	-	NOT_FOUND	
+$HOME/fmexplorer/brocot/phase3/partial_prediction.py:predict_partials	-	NOT_FOUND	
+approximability/F_oscillation_amendment.py:analyse	131	SKIP	if r <= 0:
+approximability/F_oscillation_amendment.py:analyse	138	NANR	return None
+approximability/F_reproduce.py:rate_ratio	238	NANR	return None
+arithmetic_toolkit.py:_analytical_passage	244	SKIP	if q == 0: continue
+arithmetic_toolkit.py:_analytical_passage	246	SKIP	if f_pll <= 0: continue
+arithmetic_toolkit.py:_analytical_passage	249	SKIP	if passage.size < 5: continue
+arithmetic_toolkit.py:_analytical_passage	251	SKIP	if sp.size == 0 or sp.mean() <= 0: continue
+arithmetic_toolkit.py:full_analysis	694	GETD	float(primary.get('ks_u', float('nan'))),
+arithmetic_toolkit.py:full_analysis	694	NANR	float(primary.get('ks_u', float('nan'))),
+arithmetic_toolkit.py:full_analysis	695	GETD	float(primary.get('ks_o', float('nan'))),
+arithmetic_toolkit.py:full_analysis	695	NANR	float(primary.get('ks_o', float('nan'))),
+arithmetic_toolkit.py:full_analysis	696	GETD	float(primary.get('ks_p', float('nan'))),
+arithmetic_toolkit.py:full_analysis	696	NANR	float(primary.get('ks_p', float('nan'))),
+arithmetic_toolkit.py:full_analysis	697	GETD	float(primary.get('mass03', float('nan'))),
+arithmetic_toolkit.py:full_analysis	697	NANR	float(primary.get('mass03', float('nan'))),
+arithmetic_toolkit.py:full_analysis	698	GETD	float(fan.get('F_at_1', float('nan'))),
+arithmetic_toolkit.py:full_analysis	698	NANR	float(fan.get('F_at_1', float('nan'))),
+arithmetic_toolkit.py:full_analysis	699	GETD	float(fan.get('F_at_5', float('nan'))),
+arithmetic_toolkit.py:full_analysis	699	NANR	float(fan.get('F_at_5', float('nan'))),
+arithmetic_toolkit.py:full_analysis	700	GETD	float(pc.get('repulsion_integral', float('nan'))),
+arithmetic_toolkit.py:full_analysis	700	NANR	float(pc.get('repulsion_integral', float('nan'))),
+arithmetic_toolkit.py:full_analysis	701	GETD	float(ram.get('peak_q', 0)),
+arithmetic_toolkit.py:full_analysis	702	GETD	float(sbs.get('symmetry_ks', float('nan'))),
+arithmetic_toolkit.py:full_analysis	702	NANR	float(sbs.get('symmetry_ks', float('nan'))),
+arithmetic_toolkit.py:full_analysis	703	GETD	float(pad.get('dominant_prime', 0)),
+arithmetic_toolkit.py:joint_q_profile	747	GETD	rf_amps = np.abs(np.asarray(rf.get('amplitudes', []), dtype=np.float64))
+arithmetic_toolkit.py:joint_q_profile	761	GETD	a_list = by_q.get(q, [])
+arithmetic_toolkit.py:joint_q_profile	768	SKIP	if f_pll <= 0: continue
+arithmetic_toolkit.py:joint_q_profile	771	SKIP	if passage.size < 2: continue
+arithmetic_toolkit.py:joint_q_profile	783	NANR	cl = dict(best='insufficient', ks_p=np.nan, ks_o=np.nan,
+arithmetic_toolkit.py:joint_q_profile	784	NANR	ks_u=np.nan, mass03=np.nan, n=int(pooled_sp.size))
+arithmetic_toolkit.py:joint_q_profile	793	GETD	F1 = float(fan.get('F_at_1', np.nan))
+arithmetic_toolkit.py:joint_q_profile	794	GETD	F5 = float(fan.get('F_at_5', np.nan))
+arithmetic_toolkit.py:joint_q_profile	795	GETD	rep = float(pc.get('repulsion_integral', np.nan))
+arithmetic_toolkit.py:joint_q_profile	799	GETD	rep_signed = float(pc.get('repulsion_integral_signed', np.nan))
+arithmetic_toolkit.py:joint_q_profile	801	NANR	F1 = F5 = np.nan
+arithmetic_toolkit.py:joint_q_profile	802	NANR	rep = rep_signed = np.nan
+arithmetic_toolkit.py:joint_q_profile	812	GETD	ks_gue_q=float(cl.get('ks_u', np.nan)),
+arithmetic_toolkit.py:joint_q_profile	813	GETD	ks_goe_q=float(cl.get('ks_o', np.nan)),
+arithmetic_toolkit.py:joint_q_profile	814	GETD	ks_p_q=float(cl.get('ks_p', np.nan)),
+arithmetic_toolkit.py:joint_q_profile	815	GETD	mass_lt_0_3_q=float(cl.get('mass03', np.nan)),
+arithmetic_toolkit.py:joint_quadrant_diagnostic	875	GETD	rep = row.get('rep_int_q', np.nan)
+arithmetic_toolkit.py:joint_quadrant_diagnostic	876	GETD	ks_u = row.get('ks_gue_q', np.nan)
+arithmetic_toolkit.py:joint_quadrant_diagnostic	878	GETD	underpwr = bool(row.get('underpowered', False))
+arithmetic_toolkit.py:joint_quadrant_diagnostic	879	SKIP	if np.isnan(rep) or underpwr:
+arithmetic_toolkit.py:joint_quadrant_diagnostic	883	SKIP	if spike:
+arithmetic_toolkit.py:padic_amplitude_v4	383	SKIP	if not q_pows:
+arithmetic_toolkit.py:padic_per_band	300	GETD	for a, q in by_q.get(q_pow, []):
+arithmetic_toolkit.py:padic_per_band	302	SKIP	if f_pll <= 0: continue
+arithmetic_toolkit.py:padic_per_band	305	SKIP	if passage.size < 5: continue
+arithmetic_toolkit.py:padic_per_band	307	SKIP	if sp.size == 0 or sp.mean() <= 0: continue
+arithmetic_toolkit.py:padic_per_band	312	GETD	ks_p = np.array([b.get('ks_p', np.nan) for b in bands], dtype=np.float64)
+arithmetic_toolkit.py:padic_per_band	313	GETD	ks_o = np.array([b.get('ks_o', np.nan) for b in bands], dtype=np.float64)
+arithmetic_toolkit.py:padic_per_band	314	GETD	ks_u = np.array([b.get('ks_u', np.nan) for b in bands], dtype=np.float64)
+arithmetic_toolkit.py:padic_per_band	315	GETD	mass = np.array([b.get('mass03', np.nan) for b in bands], dtype=np.float64)
+arithmetic_toolkit.py:padic_per_band	316	GETD	n_arr = np.array([b.get('n', 0) for b in bands], dtype=np.int64)
+arithmetic_toolkit.py:padic_per_band	319	NANAGG	median_ks_p=float(np.nanmedian(ks_p)),
+arithmetic_toolkit.py:padic_per_band	320	NANAGG	median_ks_o=float(np.nanmedian(ks_o)),
+arithmetic_toolkit.py:padic_per_band	321	NANAGG	median_ks_u=float(np.nanmedian(ks_u)),
+arithmetic_toolkit.py:padic_per_band	322	NANAGG	median_mass03=float(np.nanmedian(mass)),
+arithmetic_toolkit.py:padic_profile	436	SKIP	if not sub:
+arithmetic_toolkit.py:padic_profile	444	GETD	ks_min = min(cl.get('ks_p', 1), cl.get('ks_o', 1), cl.get('ks_u', 1))
+arithmetic_toolkit.py:padic_profile	445	GETD	best_by_prime[int(p)] = dict(best=cl.get('best', 'insufficient'),
+arsrh/fungal_real_detector.py:deployed_detector	80	NANR	return {"n_bl": 0, "n_exact0": 0, "frac_exact0": float("nan")}
+arsrh/fungal_surrogate_port.py:i_rep_clipped	82	GETD	return float(res.get("repulsion_integral", 0.0))
+arsrh/solar_dedup_test.py:cycle_null_z	89	SKIP	if ev.size < 100:
+arsrh/solar_dedup_test.py:load_mx	46	NANAGG	df = df.dropna(subset=["tstart"]).sort_values("tstart").reset_index(drop=True)
+arsrh/solar_gap_checks.py:null_ensemble	36	NANAGG	return np.array([x for x in m if np.isfinite(x)])
+arsrh/solar_surrogate_port.py:load_solar_onsets	49	NANAGG	df = df.dropna(subset=["tstart"]).sort_values("tstart")
+arsrh/solar_surrogate_port.py:main	99	GETD	real_irep = float(pair_correlation_full(real_t).get("repulsion_integral", 0.0))
+arsrh/solar_surrogate_port.py:main	114	SKIP	if ev.size < 100:
+arsrh/solar_surrogate_port.py:main	118	GETD	ir_null.append(float(pair_correlation_full(t).get("repulsion_integral", 0.0)))
+bridge/observer_b.py:sigma2_direct_1d	245	SKIP	if pos.size < 5:
+bridge/observer_b.py:sigma2_direct_1d	246	NANR	out[i] = np.nan
+bulk_recovery.py:recover_periodic_jitter	197	NANR	return float('nan'), (float('nan'), float('nan'))
+bulk_recovery.py:recover_poisson_rate	94	NANR	return float('nan'), (float('nan'), float('nan'))
+bulk_recovery.py:recover_poisson_rate	97	NANR	return float('nan'), (float('nan'), float('nan'))
+bulk_recovery.py:recover_uniform_jitter_sigma	240	NANR	return float('nan'), (float('nan'), float('nan')), True
+bulk_recovery.py:recover_wigner_beta	123	NANR	return float('nan'), (float('nan'), float('nan')), True
+bulk_recovery.py:recover_wigner_beta	130	NANAGG	wig_mask = ~np.isnan(beta_anchor)
+bulk_recovery.py:recover_wigner_beta	140	NANR	beta_hat_nonclamped = beta_hat if _lo <= rep_med <= _hi else float("nan")
+c2_acceptance/run_c2_pvc11.py:main	39	EXC	except Exception as e:
+c2_acceptance/run_c2_pvc11.py:main	47	SKIP	if u is None:
+c2_acceptance/run_c2_pvc11.py:main	53	EXC	except Exception as e:
+comb/exact_offsets.py:measure	93	NANR	out[cid] = dict(C=Csum, E=Esum, S_hat=float("nan"),
+comb/singular_series.py:cprime_g	51	SKIP	if p == 2:
+cross_substrate/agreement_check.py:collect	55	SKIP	if not (isinstance(i5, (int, float)) and isinstance(i5q, (int, float))):
+cross_substrate/agreement_check.py:collect	57	GETD	aud = r.get("extraction_audit", {})
+cross_substrate/agreement_check.py:regress	74	NANAGG	p_slope1 = float(2 * stats.t.sf(abs(t_slope), df)) if df > 0 and np.isfinite(t_slope) else None
+cross_substrate/allen_depth_analysis.py:cross_area	104	SKIP	if len(sub) < 10:
+cross_substrate/allen_depth_analysis.py:cross_area	110	NANAGG	v = sub["i5q"].dropna()
+cross_substrate/allen_depth_analysis.py:cross_area	115	NANAGG	spread = (piv.max(axis=1) - piv.min(axis=1)).dropna()
+cross_substrate/allen_depth_analysis.py:h1_across_areas	71	SKIP	if rq is None:
+cross_substrate/aq_floor_sweep.py:detection_rate	61	SKIP	if t.size < 50:
+cross_substrate/aq_floor_sweep.py:detection_rate	66	NANAGG	if np.isfinite(v) and v >= floor:
+cross_substrate/aq_floor_sweep.py:main	80	NANR	rate = k / n if n else float("nan")
+cross_substrate/axes.py:I5_ks_gue	117	NANR	return _ks_cdf(s, nns_cdf_gue) if s.size >= MIN_N_NNS else None
+cross_substrate/axes.py:I8_brody_q	154	NANR	return None
+cross_substrate/axes.py:I8_brody_q_unbounded	186	NANR	return None
+cross_substrate/axes.py:I9_berry_robnik_rho	200	NANR	return None
+cross_substrate/axes.py:II1_sigma2_at_L	382	NANR	return None
+cross_substrate/axes.py:II1_sigma2_at_L	387	NANR	return None
+cross_substrate/axes.py:II1_sigma2_at_L	390	NANR	return float(np.var(counts, ddof=1)) if counts.size > 1 else None
+cross_substrate/axes.py:II2_delta3_at_L	398	NANR	return None
+cross_substrate/axes.py:II2_delta3_at_L	403	NANR	return None
+cross_substrate/brocot_audible_horizon.py:witness_level	169	NANR	return None
+cross_substrate/brocot_cue_presence.py:partials	144	SKIP	if abs(a) < floor:
+cross_substrate/brocot_cue_presence.py:witness_beat	188	NANR	return None
+cross_substrate/brocot_cue_salience.py:render	145	SKIP	if abs(a) < FLOOR:
+cross_substrate/brocot_filter_worth_it.py:pair_audible	205	SKIP	if amp == 0:
+cross_substrate/brocot_filter_worth_it.py:pair_audible	217	SKIP	if not o.any():
+cross_substrate/brocot_filter_worth_it.py:score	155	SKIP	if e <= 0:
+cross_substrate/brocot_filter_worth_it.py:score	158	SKIP	if nu <= 1e-4:
+cross_substrate/brocot_gap_alphabet.py:pearson_ci	184	SKIP	if np.std(x[i]) == 0 or np.std(y[i]) == 0:
+cross_substrate/brocot_horizon_extensions.py:has_coincidence	116	SKIP	if first and require_first_nonzero and a == 0:
+cross_substrate/brocot_horizon_extensions.py:has_coincidence	119	GETD	nxt[k] = nxt.get(k, 0) + w
+cross_substrate/brocot_horizon_extensions.py:has_coincidence	123	GETD	return ways.get(0, 0) > 0      # carrier coefficient already forced nonzero
+cross_substrate/brocot_horizon_extensions.py:has_coincidence	124	GETD	return ways.get(0, 0) > 1          # subtract the all-zero vector
+cross_substrate/brocot_horizon_resolution.py:cv_max	81	NANAGG	steps = steps[np.isfinite(steps)]
+cross_substrate/brocot_horizon_resolution.py:cv_max	83	NANR	return np.nan, np.nan
+cross_substrate/brocot_horizon_resolution.py:u_of	74	NANR	return np.nan
+cross_substrate/brocot_horizon_resolution.py:u_of	76	NANR	return np.nan if v is None else float(v)
+cross_substrate/brocot_masked_horizon.py:lattice	188	SKIP	if a == 0.0:
+cross_substrate/brocot_masked_horizon.py:lattice	192	SKIP	if f < 20.0 or f > 16000.0:
+cross_substrate/brocot_masked_horizon.py:witness_audible	216	NANR	return None
+cross_substrate/brocot_musical_depth.py:measure	102	SKIP	if r.get("D") is None:
+cross_substrate/brocot_musical_depth.py:measure	105	SKIP	if sp.freqs.size < MIN_PARTIALS:
+cross_substrate/brocot_musical_depth.py:measure	109	SKIP	if u is None:
+cross_substrate/brocot_musical_depth.py:measure	134	SKIP	if t.sum() < 10 or np.ptp(d[t]) == 0:
+cross_substrate/brocot_musical_depth.py:measure	145	NANR	prho = partial_rho(np.array(mD), np.array(sl), np.array(sD)) if len(mD) >= 5 else float("nan")
+cross_substrate/brocot_parent_theorem.py:minimisers	148	SKIP	if a1 == 0 and a2 == 0:
+cross_substrate/brocot_parent_theorem.py:parent	193	NANR	return Fraction(abs(a1), abs(a2)) if a2 else None
+cross_substrate/brocot_perAlpha.py:q_of	70	NANR	return None
+cross_substrate/brocot_suggest_score_census.py:score	164	SKIP	if e <= 0.0:
+cross_substrate/brocot_suggest_score_census.py:score	168	SKIP	if nu <= 1.0e-4:
+cross_substrate/brocot_tie_lemma.py:all_minimisers	95	SKIP	if a1 == 0 and a2 == 0:
+cross_substrate/brocot_two_layer_field.py:gap_and_parent	63	SKIP	if a1 == 0 and a2 == 0:
+cross_substrate/brocot_two_layer_field.py:gap_and_parent	69	NANR	return Fraction(v, q), (Fraction(abs(a1), abs(a2)) if a2 else None)
+cross_substrate/brocot_useful_depth.py:descriptors	136	NANR	return None
+cross_substrate/chialvo_calibrate.py:chialvo_trajectory	59	SKIP	if ev.size < min_events or sp.size < 4 or sp.mean() <= 0:
+cross_substrate/chialvo_calibrate.py:chialvo_trajectory	60	NANR	rows.append(dict(primary='underpowered', rep_med=np.nan))
+cross_substrate/chialvo_calibrate.py:chialvo_trajectory	68	SKIP	if not len(well):
+cross_substrate/chialvo_calibrate.py:chialvo_trajectory	69	NANR	rows.append(dict(primary='underpowered', rep_med=np.nan))
+cross_substrate/chialvo_calibrate.py:chialvo_trajectory	82	EXC	except Exception:
+cross_substrate/chialvo_calibrate.py:chialvo_trajectory	83	NANR	rows.append(dict(primary='underpowered', rep_med=np.nan))
+cross_substrate/chialvo_calibrate.py:main	238	GETD	det_key, nfp_key = axis_map.get(d['engine_attribution'], ('rf_spike_monotonicity', 'rf_spike_monotonicity'))
+cross_substrate/chialvo_calibrate.py:run_detection	129	NANAGG	series = [dict(a=round(float(a_mean[i]), 4) if np.isfinite(a_mean[i]) else None,
+cross_substrate/chialvo_calibrate.py:run_detection	131	NANAGG	rep_med=round(float(eng['rep_int'][i]), 4) if np.isfinite(eng['rep_int'][i]) else None,
+cross_substrate/chialvo_calibrate.py:run_detection	132	NANAGG	rf_spike=round(float(eng['rf_spike_frac'][i]), 4) if np.isfinite(eng['rf_spike_frac'][i]) else None)
+cross_substrate/chialvo_calibrate.py:run_detection	144	NANAGG	(abs(rfamp_mono), 'RF_amplitude'), key=lambda t: (t[0] if np.isfinite(t[0]) else -1))
+cross_substrate/chialvo_calibrate.py:run_nfp	173	NANAGG	subquad_flat = (abs(rep_mono) < 0.5 if np.isfinite(rep_mono) else True) and \
+cross_substrate/chialvo_calibrate.py:run_nfp	174	NANAGG	(abs(rfspk_mono) < 0.5 if np.isfinite(rfspk_mono) else True)
+cross_substrate/chialvo_calibrate.py:run_nfp	182	NANAGG	rep_int_monotonicity=round(rep_mono, 3) if np.isfinite(rep_mono) else None,
+cross_substrate/chialvo_calibrate.py:run_nfp	183	NANAGG	rf_spike_monotonicity=round(rfspk_mono, 3) if np.isfinite(rfspk_mono) else None,
+cross_substrate/chialvo_run.py:ns_locus	96	NANR	return np.nan
+cross_substrate/chialvo_run.py:ns_locus	101	NANAGG	valid = np.isfinite(d)
+cross_substrate/chialvo_run.py:ns_locus	109	EXC	except Exception:
+cross_substrate/chialvo_run.py:ns_locus	116	NANR	return None
+cross_substrate/hc3_instrument_pass.py:parse_units	78	SKIP	if not os.path.exists(cluf):
+cross_substrate/hc3_instrument_pass.py:parse_units	82	SKIP	if res.size == 0:
+cross_substrate/hc3_instrument_pass.py:parse_units	86	SKIP	if cc < 2:
+cross_substrate/instrument_confound.py:apparatus_bracket	385	SKIP	if a not in wide:
+cross_substrate/instrument_confound.py:gue_positions	235	EXC	except Exception:
+cross_substrate/longrange_allen_audit.py:collect	61	SKIP	if not present:
+cross_substrate/longrange_allen_audit.py:collect	67	SKIP	if not LD.enough_for_longrange(train, L=L)["enough"]:
+cross_substrate/longrange_allen_audit.py:collect	71	SKIP	if i5 is None:
+cross_substrate/longrange_allen_psth_audit.py:main	64	SKIP	if not present:
+cross_substrate/longrange_allen_psth_audit.py:main	69	NANAGG	conds = [(float(o) if np.isfinite(o) else -1.0,
+cross_substrate/longrange_allen_psth_audit.py:main	70	NANAGG	float(t) if np.isfinite(t) else 2.0) for o, t in zip(ori, tf)]
+cross_substrate/longrange_allen_psth_audit.py:main	73	SKIP	if total < LD.MIN_N_LONGRANGE:
+cross_substrate/longrange_allen_psth_audit.py:main	76	SKIP	if u_unf.size < LD.MIN_N_LONGRANGE:
+cross_substrate/longrange_allen_psth_audit.py:main	98	NANAGG	print(f"  (pre, smooth-poly):              {dict(Counter(df.longrange_poly.dropna()))}")
+cross_substrate/longrange_allen_psth_audit.py:main	102	NANAGG	med_pre = float(np.nanmedian(df.sigma2_poly)); med_post = float(np.nanmedian(df.sigma2_psth))
+cross_substrate/longrange_audit.py:_row	41	GETD	obs_s2 = s2.get("obs", float("nan"))
+cross_substrate/longrange_audit.py:_row	41	NANR	obs_s2 = s2.get("obs", float("nan"))
+cross_substrate/longrange_audit.py:_row	45	NANAGG	if np.isfinite(obs_s2) and obs_s2 > AUDIT_L:
+cross_substrate/longrange_audit.py:_row	54	GETD	f"σ²={s2.get('obs', float('nan')):7.3f}  "
+cross_substrate/longrange_audit.py:_row	54	NANR	f"σ²={s2.get('obs', float('nan')):7.3f}  "
+cross_substrate/longrange_audit.py:_row	55	GETD	f"[GUE {s2.get('gue',{}).get('mean',float('nan')):.2f} | "
+cross_substrate/longrange_audit.py:_row	55	NANR	f"[GUE {s2.get('gue',{}).get('mean',float('nan')):.2f} | "
+cross_substrate/longrange_audit.py:_row	56	GETD	f"Poisson {s2.get('poisson',{}).get('mean',float('nan')):.2f}]  "
+cross_substrate/longrange_audit.py:_row	56	NANR	f"Poisson {s2.get('poisson',{}).get('mean',float('nan')):.2f}]  "
+cross_substrate/longrange_audit.py:_row	57	GETD	f"z_gue={s2.get('z_vs_gue',float('nan')):5.1f} z_poi={s2.get('z_vs_poisson',float('nan')):5.1f}"
+cross_substrate/longrange_audit.py:_row	57	NANR	f"z_gue={s2.get('z_vs_gue',float('nan')):5.1f} z_poi={s2.get('z_vs_poisson',float('nan')):5.1f}"
+cross_substrate/longrange_audit.py:main	83	EXC	except Exception as e:
+cross_substrate/longrange_audit.py:main	86	SKIP	if np.asarray(ev).size < 200:
+cross_substrate/longrange_discriminator.py:longrange_verdict	315	NANR	return None
+cross_substrate/longrange_discriminator.py:unfolding_sensitivity	372	GETD	per[d] = {"verdict": v["verdict"], "sigma2": round(s2.get("obs", float("nan")), 3)}
+cross_substrate/longrange_discriminator.py:unfolding_sensitivity	372	NANR	per[d] = {"verdict": v["verdict"], "sigma2": round(s2.get("obs", float("nan")), 3)}
+cross_substrate/longrange_neural_audit.py:main	74	SKIP	if not os.path.isdir(sdir):
+cross_substrate/longrange_neural_audit.py:main	90	SKIP	if not floor["enough"]:
+cross_substrate/phase2b_recompute.py:recompute_pvc11	111	SKIP	if u is None:
+cross_substrate/population_fingerprint.py:_avalanche_onsets	111	NANR	return None
+cross_substrate/population_fingerprint.py:_avalanche_onsets	120	NANR	return np.array(onsets, float) if len(onsets) > 50 else None
+cross_substrate/population_fingerprint.py:_corr_eig	96	NANR	return None
+cross_substrate/population_fingerprint.py:_corr_eig	105	NANR	return None
+cross_substrate/population_fingerprint.py:_sync_events	128	NANR	return t if t.size > 50 else None
+cross_substrate/quadrant_marginal_test.py:agreement	143	NANR	return float("nan"), 0
+cross_substrate/quadrant_marginal_test.py:assess	150	NANR	return None
+cross_substrate/quadrant_marginal_test.py:assess	155	NANAGG	sub = qd0.dropna(subset=["rep_int_q", "ks_gue_q"])
+cross_substrate/quadrant_marginal_test.py:assess	157	NANR	if len(sub) >= 5 else float("nan"))
+cross_substrate/quadrant_marginal_test.py:assess	163	NANAGG	if np.isfinite(agr):
+cross_substrate/quadrant_marginal_test.py:assess	165	NANR	med_agr = float(np.median(agrs)) if agrs else float("nan")
+cross_substrate/quadrant_marginal_test.py:main	216	EXC	except Exception as e:
+cross_substrate/quadrant_marginal_test.py:main	234	EXC	except Exception as e:
+cross_substrate/rf_decoy_battery.py:aq_at	122	NANR	return float("nan")
+cross_substrate/rf_decoy_battery.py:aq_profile	112	NANAGG	if amps.size == 0 or not np.isfinite(amps).any():
+cross_substrate/rf_decoy_battery.py:aq_profile	113	NANR	return 0, float("nan"), df
+cross_substrate/rf_decoy_battery.py:calibrate_floor	167	GETD	if KNOWN_PERIODS.get(name, ()):       # skip the period-bearing classes
+cross_substrate/rf_decoy_battery.py:calibrate_floor	167	SKIP	if KNOWN_PERIODS.get(name, ()):       # skip the period-bearing classes
+cross_substrate/rf_decoy_battery.py:calibrate_floor	171	SKIP	if t.size < 50:
+cross_substrate/rf_decoy_battery.py:calibrate_floor	174	NANAGG	if np.isfinite(a):
+cross_substrate/rf_decoy_battery.py:run_apparatus_gate	276	SKIP	if td.size < 50:
+cross_substrate/rf_decoy_battery.py:run_apparatus_gate	280	NANAGG	m0, m1 = np.nanmedian(pre), np.nanmedian(post)
+cross_substrate/rf_decoy_battery.py:run_apparatus_gate	285	NANAGG	_okm = np.isfinite(_p1)
+cross_substrate/rf_decoy_battery.py:run_apparatus_gate	286	NANR	inj = float(np.mean(_p1[_okm] >= floor)) if _okm.any() else float("nan")
+cross_substrate/rf_decoy_battery.py:run_apparatus_gate	299	SKIP	if tt.size < 50:
+cross_substrate/rf_decoy_battery.py:run_apparatus_gate	305	NANAGG	m7 = np.nanmedian(a7)
+cross_substrate/rf_decoy_battery.py:run_apparatus_gate	316	NANAGG	_ok = np.isfinite(_a7)
+cross_substrate/rf_decoy_battery.py:run_apparatus_gate	317	NANR	surv = float(np.mean(_a7[_ok] >= floor)) if _ok.any() else float("nan")
+cross_substrate/rf_decoy_battery.py:run_ground_truth_and_decoy	196	GETD	known = KNOWN_PERIODS.get(name, ())
+cross_substrate/rf_decoy_battery.py:run_ground_truth_and_decoy	200	SKIP	if t.size < 50:
+cross_substrate/rf_decoy_battery.py:run_ground_truth_and_decoy	212	SKIP	if not pk_a:
+cross_substrate/rf_decoy_battery.py:run_ground_truth_and_decoy	216	NANAGG	m_pk, m_scr, m_iid = np.nanmedian(pk_a), np.nanmedian(scr_a), np.nanmedian(iid_a)
+cross_substrate/rf_decoy_battery.py:run_ground_truth_and_decoy	217	NANAGG	m_ks = np.nanmedian(ks_a)
+cross_substrate/rf_decoy_battery.py:run_ground_truth_and_decoy	229	NANR	scr_keep = m_scr / m_pk if m_pk else float("nan")
+cross_substrate/rf_decoy_battery.py:run_ground_truth_and_decoy	230	NANR	iid_keep = m_iid / m_pk if m_pk else float("nan")
+cross_substrate/trial_psth_unfold.py:psth_unfold	63	SKIP	if len(rel) == 0:
+cross_substrate/validate_fitters.py:reliability_arm	198	NANR	sd = float(np.std(vals, ddof=1)) if len(vals) > 1 else float("nan")
+derivflow/cumulant_gate.py:run	86	SKIP	if k not in KS:
+derivflow/free_conv.py:F_empirical	57	NANR	return lambda w: 1.0 / np.mean(1.0 / (w[:, None] - r[None, :]), axis=1)
+derivflow/science_rate_question.py:fit_ladder	96	NANAGG	if not np.isfinite(chi2) or not np.all(np.isfinite(cov)):
+derivflow/science_rate_question.py:fit_ladder	96	SKIP	if not np.isfinite(chi2) or not np.all(np.isfinite(cov)):
+derivflow/science_rate_question.py:fit_ladder	100	EXC	except Exception:
+derivflow/science_rate_question.py:fit_ladder	102	SKIP	if best is None:
+derivflow/science_rate_question.py:one_flow	47	SKIP	if k not in k_list:
+derivflow/stage3c_window_surface_alln.py:fit_f3	141	NANAGG	if np.isfinite(c2) and np.all(np.isfinite(cov)) and (
+derivflow/stage3c_window_surface_alln.py:fit_f3	144	EXC	except Exception:
+derivflow/stage3e_identifiability.py:fit_kstar	143	NANAGG	if np.isfinite(c2) and (best is None or c2 < best[0]):
+derivflow/stage3e_identifiability.py:fit_kstar	145	EXC	except Exception:
+derivflow/stage3e_identifiability.py:fit_native	125	NANAGG	if np.isfinite(c2) and (best is None or c2 < best[0]):
+derivflow/stage3e_identifiability.py:fit_native	127	EXC	except Exception:
+errormodel.py:degeneracy_of	86	SKIP	if j <= i:
+existence.py:summarise	243	EXC	except (TypeError, ValueError):
+field_generator.py:generate	81	GETD	return _gen_poisson(params.get('rate', 1.0), n_events, seed)
+field_generator.py:generate	89	GETD	return _gen_periodic(int(params['q']), float(params.get('jitter', 0.05)),
+field_generator.py:generate	92	GETD	return _gen_uniform_jitter(float(params.get('sigma', 0.10)),
+finalize_phase17_extractor_matrix.py:main	87	NANAGG	valid_idx = ~np.isnan(M_sigma[:, k]) & ~M_flag[:, k]
+finalize_phase17_extractor_matrix.py:main	91	NANR	spread = np.nan
+finalize_phase17_extractor_matrix.py:main	112	NANAGG	s = pd.DataFrame(rows).dropna(subset=["spread"])
+fullseq/regime_law.py:measure	71	SKIP	if not admissible(o):
+fullseq/regime_law.py:measure	75	NANAGG	pair[f"{a}{b}"] = float(np.nanmean(v))
+fullseq/regime_law.py:measure	81	NANAGG	d = d[np.isfinite(d)]
+fullseq/regime_law.py:measure	87	GETD	add += pair.get(f"{a}{b}", 0.0)
+fullseq/subadditivity_test.py:main	83	SKIP	if not admissible(o):
+fullseq/subadditivity_test.py:main	90	NANAGG	pair[f"{a}{b}"] = float(np.nanmean(v))
+fullseq/subadditivity_test.py:main	103	NANAGG	d = d[np.isfinite(d)]
+fullseq/subadditivity_test.py:main	110	GETD	pred += pair.get(f"{a}{b}", 0.0)
+fullseq/subadditivity_test.py:main	131	NANAGG	if np.isfinite(v["z"]) and v["z"] < -3}
+fullseq/transitions_1d.py:apply_sequence	109	GETD	p, meta = TRANSITIONS[t](p, meta, **kw.get(t, {}))
+fullseq/transitions_1d.py:rtilde	132	NANR	return np.nan
+fullseq/transitions_1d.py:sigma2	118	NANR	return np.nan
+fullseq/transitions_1d.py:sigma2	122	NANR	return np.nan
+gate_census/c3_divergence_inventory.py:analyse	39	NANR	return None
+gate_census/c3_inline_inventory.py:main	278	SKIP	if not os.path.exists(full):
+gate_census/measure_copy_dedup.py:body	37	EXC	except SyntaxError:
+gate_census/measure_copy_dedup.py:body	38	NANR	return None
+gate_census/measure_copy_dedup.py:body	44	NANR	return None
+gate_census/measure_copy_dedup.py:strip_comments	25	SKIP	if tok.type in (tokenize.COMMENT, tokenize.NL):
+gate_census/measure_copy_dedup.py:strip_comments	28	EXC	except Exception:
+gate_census/rail_concentration.py:main	36	EXC	except OSError:
+gate_census/rail_concentration.py:main	38	SKIP	if "brody_q" not in txt:
+gate_census/rail_concentration.py:main	47	EXC	except json.JSONDecodeError:
+gate_census/rail_concentration.py:main	51	EXC	except json.JSONDecodeError:
+gate_census/rail_concentration.py:main	57	SKIP	if "unbounded" in k.lower():
+gate_census/rail_concentration.py:main	68	SKIP	if r == 0:
+gate_census/run_sweep.py:body	45	EXC	except SyntaxError:
+gate_census/run_sweep.py:body	46	NANR	return None, None
+gate_census/run_sweep.py:body	50	NANR	return None, None
+gate_census/sweep_rejected_fits.py:main	71	EXC	except OSError:
+gate_census/sweep_rejected_fits.py:main	73	SKIP	if not any(k in txt for k in KEYS):
+gate_census/sweep_rejected_fits.py:main	84	EXC	except json.JSONDecodeError:
+gate_census/sweep_rejected_fits.py:main	88	EXC	except json.JSONDecodeError:
+gate_census/sweep_rejected_fits.py:scan_obj	52	EXC	except (TypeError, ValueError):
+guard_usage_census.py:scan	84	SKIP	if not f.endswith(".py"):
+guard_usage_census.py:scan	90	EXC	except Exception:
+holonomy/invariance_demo.py:centroid	68	NANR	return float(np.sum(np.asarray(grid) * e) / np.sum(e)) if e.sum() > 0 else np.nan
+holonomy/ownership_map.py:verify_enum	194	EXC	except OSError:
+holonomy/p1_degree_diagnostic.py:main	97	NANAGG	d = np.asarray(d, float); d = d[np.isfinite(d)]
+holonomy/predict_p1_absorption.py:absorption	98	NANR	return np.nan
+holonomy/resolve_arc.py:main	85	EXC	except OSError:
+holonomy/ridge_stageA.py:measure	85	NANAGG	mean, sem = np.nanmean(M, axis=1), np.nanstd(M, axis=1, ddof=1) / np.sqrt(M.shape[1])
+holonomy/ridge_stageA.py:measure	87	NANAGG	boots = [centroid(np.nanmean(M[:, rng.integers(0, M.shape[1], M.shape[1])], axis=1), dials)
+holonomy/ridge_stageA.py:measure	89	NANAGG	boots = np.asarray([b for b in boots if np.isfinite(b)])
+holonomy/run_c4.py:F_of	104	NANR	return None if out is None else out["F"]
+lcap/policy_rederive60.py:cap_smooth	83	NANR	return float(grid[ok].max()) if ok.any() else None
+lightcurve_modulated_surrogate.py:lightcurve_modulated_poisson	87	SKIP	if c <= 0:
+overnight_2026_08_22/run_b3_keys.py:categorise	28	NANAGG	a = np.asarray(v, float); a = a[np.isfinite(a)]
+overnight_2026_08_22/run_b4_extraction.py:enclosing	40	NANR	return None, None, None
+overnight_2026_08_23/mutate_def_baselines.py:m_statistic_perturb	129	NANR	return out, None
+overnight_2026_08_23/mutate_def_baselines.py:m_statistic_perturb	130	NANR	return None, "site does not build an empirical CDF as arange(1, k+1)/k"
+overnight_2026_08_23/mutate_def_baselines.py:main	156	SKIP	if mutated is None:
+overnight_2026_08_23/mutate_def_baselines.py:main	161	EXC	except Exception as exc:                              # noqa: BLE001
+overnight_2026_08_23/mutate_def_baselines.py:main	196	GETD	verdicts[r["verdict"]] = verdicts.get(r["verdict"], 0) + 1
+overnight_2026_08_23/mutate_def_baselines.py:main	214	GETD	print(f"  {k:36s} {a:18s} edit: {rows[k]['attacks'][a].get('edit', '')}")
+overnight_2026_08_23/mutate_def_baselines.py:observe	143	EXC	except Exception as exc:                              # noqa: BLE001
+phase22a/ars_classify.py:classify	97	NANR	return dict(primary='underpowered', rep_med=np.nan, rep_med_signed=np.nan, ks_gue_med=np.nan,
+phase22a/ars_classify.py:classify	102	NANR	return dict(primary='underpowered', rep_med=np.nan, rep_med_signed=np.nan, ks_gue_med=np.nan,
+phase22a/ars_classify.py:classify	109	NANR	return dict(primary='underpowered', rep_med=np.nan, rep_med_signed=np.nan, ks_gue_med=np.nan,
+phase22a/ars_classify.py:classify	119	NANR	if 'rep_int_signed_q' in well.columns else float('nan'))
+phase22a/h1_crossval.py:partial_corr_table	155	SKIP	if descriptor not in joined.columns: continue
+phase22a/h1_crossval.py:partial_corr_table	157	NANAGG	sub = joined.dropna(subset=[descriptor, ars_metric, 'mean_rate'])
+phase22a/h1_crossval.py:partial_corr_table	158	SKIP	if len(sub) < 20: continue
+phase22a/h1_per_unit_ars.py:main	149	GETD	bl = int(c.get('BL', 0))
+phase22a/h1_per_unit_ars.py:main	150	GETD	tr = int(c.get('TR', 0))
+phase22a/h1_per_unit_ars.py:main	151	GETD	br = int(c.get('BR_artifact', 0)) + int(c.get('BR_novel', 0))
+phase22a/h1_per_unit_ars.py:main	152	GETD	tl = int(c.get('TL', 0))
+phase22a/h1_per_unit_ars.py:main	153	GETD	amb = int(c.get('ambiguous', 0))
+phase22a/h1_per_unit_ars.py:main	154	GETD	und = int(c.get('underpowered', 0))
+phase22a/h2_population.py:_classify_recording	76	NANR	n_events=0, primary='no_units', rep_med=np.nan,
+phase22a/h2_population.py:_classify_recording	77	NANR	ks_gue_med=np.nan, n_well=0, per_q=None,
+phase22a/h2_population.py:_classify_recording	78	NANR	q_max=q_max, freq_band_lo_hz=np.nan,
+phase22a/h2_population.py:_classify_recording	79	NANR	freq_band_hi_hz=np.nan)
+phase22b/pass_a_recording_blocked.py:meta_analyse	98	NANAGG	keep = (~np.isnan(rhos)) & (ns >= N_MIN)
+phase22b/pass_a_recording_blocked.py:meta_analyse	100	NANR	return dict(n_studies=0, fixed_rho=np.nan, fixed_z=np.nan,
+phase22b/pass_a_recording_blocked.py:meta_analyse	101	NANR	random_rho=np.nan, random_z=np.nan,
+phase22b/pass_a_recording_blocked.py:meta_analyse	102	NANR	Q=np.nan, I2=np.nan, tau2=np.nan)
+phase22b/pass_e_tighten_seeds.py:main	109	SKIP	if not len(real_row): continue
+phase22b/pass_e_tighten_seeds.py:main	117	SKIP	if not len(sg): continue
+phase22b/pass_e_tighten_seeds.py:main	121	NANAGG	pct_hi = np.nanpercentile(sur_reps, 95, axis=0)
+phase22b/pass_e_tighten_seeds.py:main	161	SKIP	if not len(sub): continue
+phase23/run_phase23_targeted.py:classify_subwindow	96	NANR	return dict(primary='underpowered', rep_med=np.nan,
+phase23/run_phase23_targeted.py:classify_subwindow	97	NANR	ks_gue_med=np.nan, n_events=n_in, n_well=0,
+phase23/run_phase23_targeted.py:classify_subwindow	103	NANR	return dict(primary='underpowered', rep_med=np.nan,
+phase23/run_phase23_targeted.py:classify_subwindow	104	NANR	ks_gue_med=np.nan, n_events=n_in, n_well=0,
+phase23/run_phase23_targeted.py:classify_subwindow	112	NANR	return dict(primary='underpowered', rep_med=np.nan,
+phase23/run_phase23_targeted.py:classify_subwindow	113	NANR	ks_gue_med=np.nan, n_events=n_in, n_well=0,
+phase24/loader.py:AllenRecording.concatenated_spikes_drifting	115	GETD	sp = self.spike_times.get(unit_id, np.zeros(0))
+phase24/loader.py:load_session	204	GETD	lambda ch: peak_to_loc.get(ch, 'unknown'))
+phase24/run_h1.py:_partial_spearman	159	NANAGG	df = pd.DataFrame({'x': x, 'y': y, 'z': z}).dropna()
+phase24/run_h1.py:_partial_spearman	161	NANR	if n < 10: return (float('nan'), float('nan'), n)
+phase24/run_h1.py:_partial_spearman	166	NANR	if denom <= 0: return (float('nan'), float('nan'), n)
+phase24/run_h1.py:_partial_spearman	168	NANR	if n <= 4: return (float(rho), float('nan'), n)
+phase24/run_h1.py:f1_f0_at_preferred	118	NANR	if not len(pres): return float('nan')
+phase24/run_h1.py:f1_f0_at_preferred	121	NANAGG	for tf in sorted(pres['temporal_frequency'].dropna().unique()):
+phase24/run_h1.py:f1_f0_at_preferred	129	NANR	if not tf_rates: return float('nan')
+phase24/run_h1.py:f1_f0_at_preferred	142	NANR	if n_pres == 0 or psth.sum() == 0: return float('nan')
+phase24/run_h1.py:f1_f0_at_preferred	145	NANR	if f0 <= 0: return float('nan')
+phase24/run_h1.py:f1_f0_at_preferred	148	NANR	if not freqs.size: return float('nan')
+phase24/run_h1.py:f1_f0_at_preferred	150	NANR	if k < 1: return float('nan')
+phase24/run_h1.py:main	241	NANR	f1f0 = float('nan')
+phase24/run_h1.py:main	266	NANAGG	sub = joined.dropna(subset=['osi', 'g_osi_dg'])
+phase24/run_h1.py:main	269	NANAGG	r_dsi, p_dsi = spearmanr(sub.dropna(subset=['dsi', 'g_dsi_dg'])['dsi'],
+phase24/run_h1.py:main	270	NANAGG	sub.dropna(subset=['dsi', 'g_dsi_dg'])['g_dsi_dg'])
+phase24/run_h1.py:main	288	NANAGG	sub = j.dropna(subset=[descriptor, ars_metric, 'mean_rate'])
+phase24/run_h1.py:main	289	SKIP	if len(sub) < 20: continue
+phase24/run_h1.py:osi_dsi	94	NANR	if not per_dir_rate: return dict(osi=np.nan, dsi=np.nan,
+phase24/run_h1.py:osi_dsi	95	NANR	pref_ori_deg=np.nan, pref_dir_deg=np.nan)
+phase24/run_h1.py:osi_dsi	100	NANR	return dict(osi=np.nan, dsi=np.nan,
+phase24/run_h1.py:osi_dsi	101	NANR	pref_ori_deg=np.nan, pref_dir_deg=np.nan)
+phase24/run_h1.py:per_direction_rate	80	NANAGG	for ori in sorted(rec.drifting_gratings['orientation'].dropna().unique()):
+phase24/run_h2.py:main	167	SKIP	if not chunks:
+phase24/run_h2.py:main	241	SKIP	if not len(sg): continue
+phase24/run_h2.py:main	245	NANAGG	pct95 = np.nanpercentile(stack, 95, axis=0)
+phase24/run_h2.py:main	286	SKIP	if not len(sub): continue
+phase24/run_meta_analysis.py:main	59	SKIP	if not len(sub): continue
+phase24/run_meta_analysis.py:main	82	SKIP	if not len(sub): continue
+phase24/run_meta_analysis.py:main	108	SKIP	if not len(sub): continue
+phase24/run_meta_analysis.py:main	136	SKIP	if not len(row): continue
+phase24/run_per_session_h1.py:main	116	SKIP	if not nwb_path.exists() or nwb_path.stat().st_size < 1_000_000_000:
+phase24/run_per_session_h1.py:main	123	EXC	except Exception as e:
+phase24/run_per_session_h1.py:main	126	SKIP	if ars is None: continue
+phase24/run_per_session_h1.py:process_session	47	NANR	return None, None, None
+phase24/run_per_session_h1.py:process_session	58	NANR	return None, None, None
+phase24/run_per_session_h1.py:process_session	72	NANR	f1f0 = float('nan')
+phase24/run_per_session_h1.py:process_session	87	NANAGG	sub = j.dropna(subset=[descriptor, ars_metric, 'mean_rate'])
+phase24/run_per_session_h1.py:process_session	88	SKIP	if len(sub) < 20: continue
+phase24/run_per_session_h2.py:main	312	EXC	except Exception as e:
+phase24/run_per_session_h2.py:main	319	SKIP	if not nwb_path.exists() or nwb_path.stat().st_size < 1_000_000_000:
+phase24/run_per_session_h2.py:main	329	EXC	except Exception as e:
+phase24/run_per_session_h2.py:main	356	SKIP	if not len(ssub): continue
+phase24/run_sensitivity_grid.py:main	106	SKIP	if not nwb_path.exists() or nwb_path.stat().st_size < 1_000_000_000:
+phase24/run_sensitivity_grid.py:main	111	EXC	except Exception as e:
+phase24/run_sensitivity_grid.py:main	118	SKIP	if not chunks:
+phase24/run_sensitivity_grid.py:main	166	NANR	if len(g[(g['k_thresh']==5) & (g['w_ms']==5.0)]) else float('nan'),
+phase24/run_verdicts.py:main	76	GETD	pvc = PVC11_REF.get(key, float('nan'))
+phase24/run_verdicts.py:main	76	NANR	pvc = PVC11_REF.get(key, float('nan'))
+phase24/run_verdicts.py:main	194	SKIP	if not len(ssub): continue
+phase25/fit_quality.py:per_unit_pass	83	GETD	converged = bool(diag.get('converged', False))
+phase25/fit_quality.py:per_unit_pass	84	GETD	hist_l2 = float(diag.get('history_kernel_l2', 0.0))
+phase25/fit_quality.py:per_unit_pass	85	GETD	hist_max = float(diag.get('history_kernel_max', 0.0))
+phase25/fit_quality.py:per_unit_pass	86	GETD	hist_min = float(diag.get('history_kernel_min', 0.0))
+phase25/fit_quality.py:per_unit_pass	87	GETD	stim_l2 = float(diag.get('stim_kernel_l2', 0.0))
+phase25/glm_fit.py:fit_one_unit	126	SKIP	if start >= bins_per_trial: continue
+phase25/glm_fit.py:fit_one_unit	139	SKIP	if start >= bins_per_trial: continue
+phase25/glm_fit.py:fit_one_unit	210	NANR	if rate > 0 else float('nan'))
+phase25/glm_fit.py:fit_one_unit	212	NANR	if np.isfinite(ll_null) else float('nan'))
+phase25/glm_fit.py:fit_one_unit	212	NANAGG	if np.isfinite(ll_null) else float('nan'))
+phase25/run_phase25.py:fit_cell	146	EXC	except Exception as exc:
+phase25/run_phase25.py:fit_cell	149	NANR	diag = dict(converged=False, dev_explained=float('nan'),
+phase25/run_phase25.py:fit_cell	158	NANR	ll_glm=float('nan'), ll_null=float('nan'),
+phase25/run_phase25.py:fit_cell	166	GETD	f"conv={diag.get('converged', '?')}  "
+phase25/run_phase25.py:fit_cell	167	GETD	f"dev={diag.get('dev_explained', float('nan')):+.4f}")
+phase25/run_phase25.py:fit_cell	167	NANR	f"dev={diag.get('dev_explained', float('nan')):+.4f}")
+phase25/summarize_grid.py:aggregate_verdict	152	SKIP	if not sp.exists():
+phase25/summarize_grid.py:aggregate_verdict	186	GETD	v1 = verdicts_by_nlags.get(1, '?')
+phase25/summarize_grid.py:aggregate_verdict	187	GETD	v4 = verdicts_by_nlags.get(4, '?')
+phase25/summarize_grid.py:aggregate_verdict	188	GETD	v8 = verdicts_by_nlags.get(8, '?')
+phase26/per_cell_classify.py:main	145	NANR	if len(sub[sub['band_idx'] == b]) else float('nan')
+phase26/per_cell_classify.py:main	147	NANAGG	m = float(np.nanmean(fracs))
+phase26/per_cell_surrogate.py:per_cell_surrogate	83	SKIP	if ev_us.size < 100:
+phase26/per_cell_surrogate.py:per_cell_surrogate	104	NANR	tr_fraction=(n_tr / max(n_well, 1)) if n_well else float('nan'),
+phase27/analysis3_spatial_scale.py:aggregate_verdict	295	SKIP	if not len(sess_real): continue
+phase27/analysis3_spatial_scale.py:aggregate_verdict	307	NANR	rwide_rep_med = float('nan')
+phase27/analysis3_spatial_scale.py:aggregate_verdict	308	NANR	rwide_ks_gue = float('nan')
+phase27/analysis3_spatial_scale.py:aggregate_verdict	314	NANR	if len(sur_well) else float('nan'))
+phase27/analysis3_spatial_scale.py:aggregate_verdict	347	NANAGG	if np.isfinite(s['delta_local_minus_rwide_rep'])]))
+phase27/analysis3_spatial_scale.py:aggregate_verdict	350	NANAGG	if np.isfinite(s['delta_local_minus_rwide_ks_gue'])]))
+phase28/analysis1_spatial_scale_neuropixels.py:aggregate_verdict	268	NANR	fl_rep = float(fl['median_rep'].mean()) if len(fl) else float('nan')
+phase28/analysis1_spatial_scale_neuropixels.py:aggregate_verdict	269	NANR	md_rep = float(md['median_rep'].mean()) if len(md) else float('nan')
+phase28/analysis1_spatial_scale_neuropixels.py:aggregate_verdict	270	NANR	fl_ks = float(fl['median_ks'].mean()) if len(fl) else float('nan')
+phase28/analysis1_spatial_scale_neuropixels.py:aggregate_verdict	271	NANR	md_ks = float(md['median_ks'].mean()) if len(md) else float('nan')
+phase30/analysis1_K_sweep.py:_classify_one	77	NANR	return dict(i=i, primary='underpowered', rep_med=np.nan,
+phase30/analysis1_K_sweep.py:_classify_one	78	NANR	ks_gue_med=np.nan, n_well=0, n_events=int(ev.size),
+phase30/analysis3_realdata_mapping.py:locate_on_map	130	NANAGG	if not np.isfinite(ks_r) or not np.isfinite(rep_r):
+phase30/analysis3_realdata_mapping.py:locate_on_map	132	NANR	nearest_K_factor=np.nan, nearest_sigma_factor=np.nan,
+phase30/analysis3_realdata_mapping.py:locate_on_map	133	NANR	nearest_distance=np.nan, modal_match=False)
+phase30/analysis3_realdata_mapping.py:locate_on_map	165	GETD	scale=real_row['scale'], n_events=real_row.get('n_events', np.nan),
+phase30/kuramoto.py:rate_matched_poisson_surrogate	242	SKIP	if r * duration < 1:
+phase30/kuramoto.py:rate_matched_poisson_surrogate	246	SKIP	if n == 0:
+phase31b/allen_f1f0_rate_stratified.py:magnitude_range	51	NANAGG	vals = [v for v in (rho_low, rho_mid, rho_high) if np.isfinite(v)]
+phase31b/allen_f1f0_rate_stratified.py:magnitude_range	53	NANR	return np.nan
+phase31b/allen_f1f0_rate_stratified.py:signs_consistent	40	NANAGG	vals = [v for v in (rho_low, rho_mid, rho_high) if np.isfinite(v)]
+phase31b/allen_per_window_padic.py:main	115	SKIP	if not rows: continue
+phase31b/allen_per_window_sst_replication.py:main	102	EXC	except Exception as e:
+phase31b/allen_per_window_sst_replication.py:main	107	SKIP	if not rows: continue
+phase31b/h1_f1f0_rate_stratified.py:stratified_correlations	58	SKIP	if n_units < 9:
+phase31b/h1_f1f0_rate_stratified.py:stratified_correlations	79	NANR	rho_all, p_all = np.nan, np.nan
+phase31b/h1_f1f0_rate_stratified.py:stratified_correlations	88	NANR	rho_t, p_t = np.nan, np.nan
+phase31b/p7_per_window_stationarity.py:analyze_window	63	NANR	return None
+phase31b/padic_v4_sweep.py:padic_v4_from_amps	77	NANAGG	if amps.size != q_max or np.all(~np.isfinite(amps)):
+phase31b/padic_v4_sweep.py:padic_v4_from_amps	78	NANR	return dict(dominant_prime_per_q=0, confidence=np.nan,
+phase31b/padic_v4_sweep.py:padic_v4_from_amps	79	NANR	per_prime={int(p): dict(amplitude=np.nan,
+phase31b/padic_v4_sweep.py:padic_v4_from_amps	80	NANR	normalised=np.nan,
+phase31b/padic_v4_sweep.py:padic_v4_from_amps	81	NANR	normalised_per_q=np.nan)
+phase31b/padic_v4_sweep.py:padic_v4_from_amps	85	NANAGG	mean_amp_all = float(np.nanmean(amps[1:])) + 1e-12
+phase31b/padic_v4_sweep.py:padic_v4_from_amps	92	SKIP	if not bands:
+phase31b/padic_v4_sweep.py:sweep_parquet	140	SKIP	if amps is None:
+phase31b/padic_v4_sweep.py:sweep_parquet	144	EXC	except Exception:
+phase31b/padic_v4_sweep.py:sweep_parquet	146	SKIP	if amps_arr.size != Q_MAX:
+phase31b/padic_v4_sweep.py:sweep_parquet	157	GETD	primary_modal=r.get('primary', None),
+phase31b/padic_v4_sweep.py:sweep_parquet	158	GETD	n_events=int(r.get('n_events', 0)),
+phase31b/pvc11_per_window_padic_all.py:main	85	SKIP	if not units:
+phase31b/pvc11_per_window_padic_all.py:main	90	EXC	except Exception as e:
+phase31b/pvc11_per_window_padic_all.py:main	93	SKIP	if events.size < 1000:
+phase31b/pvc11_per_window_padic_all.py:main	106	SKIP	if win_events.size < 100:
+phase31b/pvc11_per_window_padic_all.py:main	141	SKIP	if n_total < 1:
+phase31b/pvc11_per_window_padic_all.py:main	196	GETD	verdict_val = pv.get('verdict', 'PER_WINDOW_NULL')
+phase32b/cross_engine_correlation.py:allen_per_session_scores	144	NANAGG	merged = merged.dropna(subset=['f1_f0_pref', 'rep_med'])
+phase32b/cross_engine_correlation.py:allen_per_session_scores	148	SKIP	if len(grp) < 5:
+phase32b/cross_engine_correlation.py:pvc11_per_recording_scores	72	NANAGG	merged = merged.dropna(subset=['f1_f0_pref', 'rep_med'])
+phase32b/cross_engine_correlation.py:pvc11_per_recording_scores	77	SKIP	if len(grp) < 5:
+phase32b/per_cell_decomposition.py:173	-	NOT_FOUND	
+phase32b/per_cell_decomposition.py:cv_fa_dim	214	EXC	except Exception:
+phase32b/per_cell_decomposition.py:per_cell_per_window_p7	167	SKIP	if n < min_events:
+phase32b/per_cell_decomposition.py:per_cell_per_window_p7	182	NANAGG	valid = ~np.isnan(z_arr)
+phase32b/per_cell_decomposition.py:per_cell_per_window_p7	187	NANR	mean_z=float(np.nanmean(z_arr)) if n_valid > 0 else float('nan'),
+phase32b/per_cell_decomposition.py:per_cell_per_window_p7	187	NANAGG	mean_z=float(np.nanmean(z_arr)) if n_valid > 0 else float('nan'),
+phase32b/per_cell_decomposition.py:per_cell_per_window_p7	188	NANR	frac_z_gt2=float(np.nansum(z_arr > 2) / n_valid) if n_valid > 0 else float('nan'),
+phase33a/pilot_direct_stats.py:ks_distance	55	NANR	return np.nan
+phase33a/pilot_direct_stats.py:run_one	107	NANR	return None
+phase33a/pilot_direct_stats.py:run_one	111	NANR	return None
+phase33a/pilot_direct_stats.py:stats_for	78	NANR	return None
+phase33b/pilot_mass_spectrum.py:ks_distance	63	NANR	return np.nan
+phase33b/pilot_mass_spectrum.py:main	149	SKIP	if not path.exists():
+phase33b/pilot_mass_spectrum.py:main	159	SKIP	if r is None:
+phase33b/pilot_mass_spectrum.py:run_one	110	NANAGG	masses = np.sort(masses[np.isfinite(masses) & (masses > 0)])
+phase33b/pilot_mass_spectrum.py:run_one	112	NANR	return None
+phase33b/pilot_mass_spectrum.py:run_one	115	NANR	return None
+phase33b/pilot_mass_spectrum.py:stats_for	84	NANR	return None
+phase34a/fast_rf.py:fast_padic_v4	141	GETD	return dict(error=rf.get('error', 'empty'),
+phase34a/fast_rf.py:fast_padic_v4	144	GETD	q_max=int(q_max), rf_n_bins=int(rf.get('n_bins', 0)))
+phase34a/fast_rf.py:fast_padic_v4	157	SKIP	if not q_pows:
+phase34a/fast_rf.py:fast_rf_indicator	99	NANR	return dict(amplitudes=np.full(q_max, np.nan),
+phase34a/fast_rf.py:fast_rf_indicator	102	NANR	n_bins=int(n_bins), a0=float('nan'),
+phase34a/run_falsify.py:falsification_A	150	SKIP	if sp.size < 10:
+phase34a/run_falsify.py:falsification_A	155	GETD	sur_dom_per_q[s] = pv4.get('dominant_prime_per_q', 0)
+phase34a/run_falsify.py:squarefree_local_density	117	SKIP	if bin_sqf.size == 0:
+phase34a/run_falsify.py:squarefree_local_density	120	SKIP	if k_pois == 0:
+phase34a/run_rf_padic_survey.py:survey	90	SKIP	if sur_pos.size < 10:
+phase34a/run_rf_padic_survey.py:survey	97	GETD	sur_dom_per_q[s] = pv4_s.get('dominant_prime_per_q', 0)
+phase34a/run_rf_padic_survey.py:survey	98	GETD	sur_dom[s] = pv4_s.get('dominant_prime', 0)
+phase34a/run_rf_padic_survey.py:survey	129	GETD	frac_same_prime = float(sur_dom_counter.get(dom_per_q_real, 0) / N_SEEDS)
+phase34a/surrogate.py:local_density_poisson	70	SKIP	if bin_width < 1:
+phase34a/surrogate.py:local_density_poisson	73	SKIP	if k_pois == 0:
+phase34b/liouville_events.py:load_or_compute	213	GETD	decades = [decades_value.get(d, None) for d in decades_target]
+phase34b/run_survey.py:survey_with_nulls	137	SKIP	if sp.size < 5:
+phase34b/run_survey.py:survey_with_nulls	144	GETD	sur_dom_per_q_A[s] = pv4_s.get('dominant_prime_per_q', 0)
+phase34b/run_survey.py:survey_with_nulls	181	SKIP	if rw_pos.size < 5:
+phase34b/run_survey.py:survey_with_nulls	187	GETD	sur_dom_per_q_B[s] = pv4_s.get('dominant_prime_per_q', 0)
+phase34b/run_survey.py:within_window_stability	262	SKIP	if sub.size < 10:
+phase34c/run_pooling_artifact_check.py:main	127	SKIP	if K > len(minus):
+phase34c/run_pooling_artifact_check.py:main	140	SKIP	if K > len(plus):
+phase34c/run_pooling_artifact_check.py:main	169	SKIP	if sur_unf.size < 100:
+phase34c/run_pooling_artifact_check.py:pooled_rmt_surrogate	75	NANAGG	nt = nt[~np.isnan(nt)]
+phase34c/run_prepilot.py:main	74	NANAGG	unfolded = unfolded[~np.isnan(unfolded)]
+phase34c/run_surveys_ec_only.py:main	35	GETD	new_panels = {k: v for k, v in existing.get('panels', {}).items()
+phase34c/survey_engine.py:padic_v4_from_amplitudes	111	SKIP	if not q_pows:
+phase34c/survey_engine.py:rf_mode_B	84	GETD	amps = np.asarray(rf.get('amplitudes', []), dtype=np.float64)
+phase34c/survey_engine.py:rf_mode_B	86	NANR	return np.full(q_max, np.nan)
+phase34c/survey_engine.py:rmt_unfolded_surrogate	161	NANAGG	nt = nt[~np.isnan(nt)]
+phase34c/survey_engine.py:within_window_stability	235	SKIP	if sub.size < 30:
+phase34c/unfolding.py:pool_unfolded	156	SKIP	if gz_arr.size == 0:
+phase34d/run_x_rate_scan.py:fit_deficit_vs_log_x	129	SKIP	if len(recs) < 2:
+phase34d/run_x_rate_scan.py:fit_deficit_vs_log_x	143	EXC	except Exception:
+phase34e/run_cross_level.py:main	54	EXC	except FileNotFoundError:
+phase34e/run_cross_level.py:main	60	EXC	except FileNotFoundError:
+phase34e/run_cross_level.py:main	70	EXC	except FileNotFoundError:
+phase34e/run_cross_level.py:main	84	GETD	r = t1['results'].get(f'level_{lvl}', None)
+phase34e/run_cross_level.py:main	85	SKIP	if r is None:
+phase34e/run_cross_level.py:main	93	SKIP	if lvl not in primary_full:
+phase34e/run_cross_level.py:main	119	SKIP	if r is None:
+phase34e/run_cross_level.py:main	145	SKIP	if r is None:
+phase34e/run_nns_classification.py:main	140	GETD	print(f"  Γ₀({lvl}): {counts.get(lvl, 0)} forms")
+phase34e/run_sato_tate_v3.py:run_level_st_v3	93	SKIP	if p in bad:
+phase34e/run_sato_tate_v3.py:run_level_st_v3	111	NANR	ks_stat, ks_p = float('nan'), float('nan')
+phase34f/run_pipeline_validation.py:synth_weyl_3d	85	NANAGG	x = np.sort(x[~np.isnan(x)])[:n]
+phase34f/run_pipeline_validation.py:synth_weyl_3d	97	NANAGG	g = np.sort(g[~np.isnan(g)])[:n_goe]
+phase34f/zomega_loader.py:normalization_gate	153	NANAGG	checks["r_real_finite"] = bool(np.all(np.isfinite(r)))
+phase34f/zomega_loader.py:normalization_gate	162	NANAGG	checks["hecke_finite"] = bool(np.all(np.isfinite(hecke)))
+phase34f_cohh/bianchi_data_loader.py:parse_newforms	62	SKIP	if not line:
+phase34f_cohh/bianchi_data_loader.py:parse_newforms	65	SKIP	if len(t) != 12 or t[4] != "2" or t[10] != "x":
+phase34f_cohh/bianchi_data_loader.py:parse_newforms	70	EXC	except ValueError:
+phase34f_cohh/bianchi_data_loader.py:parse_newforms	73	SKIP	if not ap:
+phase34f_cohh/bianchi_data_loader.py:rp_good	225	SKIP	if p in bad:
+phase34f_cohh/bianchi_data_loader.py:select_ordering	168	NANR	return (eq / tot) if tot else float("nan"), tot
+phase34f_cohh/bianchi_data_loader.py:select_ordering	180	SKIP	if p in bad:
+phase34f_cohh/bianchi_data_loader.py:select_ordering	184	NANR	frac_within = (within / tot) if tot else float("nan")
+phase34f_cohh/run_cohh.py:main	181	SKIP	if not chunks:
+phase34f_cohh/run_cohh.py:main	189	SKIP	if n < 200:
+phase34f_cohh/run_cohh.py:main	199	NANR	ks0 = scan[0][2] if scan else float("nan")
+phase34f_cohh/run_cohh.py:main	200	NANR	ksN = scan[-1][2] if scan else float("nan")
+phase34f_cohh/run_cohh.py:main	229	GETD	v = st_out.get(key, {}).get("verdict", "")
+phase34f_cohh/run_floor_analysis.py:floor	55	NANR	return 0.8687 / math.sqrt(n) if n > 0 else float("nan")
+phase34f_cohh/run_floor_analysis.py:main	87	SKIP	if len(xs) < 200:
+phase35a/run_35b_diagnostic.py:cell_row	57	NANR	rep_med = float(np.nanmedian(j['rep_int_q'])) if 'rep_int_q' in j else float('nan')
+phase35a/run_35b_diagnostic.py:cell_row	57	NANAGG	rep_med = float(np.nanmedian(j['rep_int_q'])) if 'rep_int_q' in j else float('nan')
+phase36/kaneko_gcm.py:snapshot_fingerprint	98	EXC	except Exception:
+phase36/kaneko_gcm.py:snapshot_fingerprint	100	NANR	return dict(rep_med=round(float(np.mean(reps)), 4) if reps else None,
+phase36/lanczos_local_measure.py:phi_exact	74	NANR	return (w[None, :] * np.exp(-1j * t[:, None] * E[None, :])).sum(1)
+phase36/lanczos_local_measure.py:phi_from_measure	68	NANR	return (wts[None, :] * np.exp(-1j * t[:, None] * th[None, :])).sum(1)
+phase36/track0_regression.py:main	196	EXC	except Exception as ex:
+phase36/track4_frontend.py:f1_crossing_intervals	90	NANR	return None
+phase36/track4_frontend.py:f1_readout	101	NANR	return None
+phase36/track4_frontend.py:f1_readout	113	EXC	except Exception:
+phase36/track4_frontend.py:phi_t	75	NANR	return (w[None, :] * np.exp(-1j * t[:, None] * E[None, :])).sum(1)
+pll_bank.py:pll_bank_gpu	331	EXC	except Exception:
+railed.py:brody_q	145	NANR	return None
+railed.py:brody_q	146	GETD	axes = record.get("axes_computed", record) if isinstance(record, dict) else {}
+rigidgate/annotate_rates.py:main	78	GETD	collect("gate_measured.R2", g.get("R2", {}), out, "R2")
+rigidgate/annotate_rates.py:main	79	GETD	collect("gate_measured.R3", g.get("R3", {}), out, "R3")
+rigidgate/annotate_rates.py:main	80	GETD	collect("kag_measured.witness", k.get("witness", {}), out, "kag")
+rigidgate/annotate_rates.py:main	81	GETD	collect("kag_measured.hyper_arm", k.get("hyper_arm", {}), out, "kag")
+rigidgate/delta3_short_lever.py:d3_pair	53	NANR	return np.nan
+rigidgate/delta3_short_lever.py:main	81	NANAGG	gue = gue[np.isfinite(gue)]
+rigidgate/delta3_short_lever.py:main	82	SKIP	if gue.size < 5:
+rigidgate/delta3_short_lever.py:main	92	NANAGG	gue_t = gue_t[np.isfinite(gue_t)]
+rigidgate/delta3_short_lever.py:main	98	NANAGG	v = v[np.isfinite(v)]
+rigidgate/proposed_rule.py:deployed_cell	68	NANR	return ("RIGID_GUE" if sigma2_obs <= gm + mult * gs else None,
+rigidgate/proposed_rule.py:rigid_cell	61	NANR	return None, z                      # deployed cells take over
+run_analytical_nns.py:220	-	NOT_FOUND	
+run_dirichlet_edge.py:gamma1_norm	86	NANR	return c['zeros'][0] * np.log(c['conductor']) / (2 * np.pi) if c['zeros'] else None
+run_dirichlet_edge.py:two_sample_ks	38	NANR	if n1 < 5 or n2 < 5: return float('nan'), float('nan')
+run_dirichlet_family.py:aggregate_pool	207	NANR	if not arrs: return None
+run_dirichlet_family.py:analytical_nns	57	SKIP	if f_pll <= 0.5: continue
+run_dirichlet_family.py:analytical_nns	63	SKIP	if qual.size < 11: continue
+run_dirichlet_family.py:analytical_nns	65	SKIP	if sp.size == 0 or sp.mean() <= 0: continue
+run_earthquake_nns.py:parse_csv	60	NANR	mags.append(float(cols[i_m]) if cols[i_m] else float('nan'))
+run_earthquake_nns.py:parse_csv	61	NANR	lats.append(float(cols[i_lat]) if cols[i_lat] else float('nan'))
+run_earthquake_nns.py:parse_csv	62	NANR	lons.append(float(cols[i_lon]) if cols[i_lon] else float('nan'))
+run_earthquake_nns.py:parse_csv	63	EXC	except Exception:
+run_eeg_full.py:agg_print	146	NANR	if not pool: return None
+run_eeg_full.py:load_eeg	62	NANR	if not os.path.exists(p): return None, None
+run_fungal_nns.py:detect_spikes	85	NANAGG	std = float(np.nanstd(detrended))
+run_fungal_nns.py:detect_spikes	107	SKIP	if e <= s: continue
+run_fungal_nns.py:detect_spikes	109	SKIP	if width < min_spike_width_sec: continue
+run_lmfdb_edge.py:two_sample_ks	55	NANR	if n1 < 5 or n2 < 5: return float('nan'), float('nan')
+run_lmfdb_family.py:aggregate_pool	208	GETD	if r.get('classification', {}).get('best') == 'insufficient': continue
+run_lmfdb_family.py:aggregate_pool	208	SKIP	if r.get('classification', {}).get('best') == 'insufficient': continue
+run_lmfdb_family.py:analytical_nns	73	SKIP	if f_pll <= 0.5: continue
+run_lmfdb_family.py:analytical_nns	79	SKIP	if qualifying.size < min_events + 1: continue
+run_lmfdb_family.py:analytical_nns	81	SKIP	if spacings.size == 0 or spacings.mean() <= 0: continue
+run_lmfdb_family.py:ks_to	91	NANR	if n < 5: return float('nan')
+run_phase13_layer_sweep.py:main	103	SKIP	if events.size < 20:
+run_phase13_layer_sweep.py:main	110	SKIP	if 'error' in res:
+run_phase13_layer_sweep.py:main	120	GETD	rep_int=pc.get('repulsion_integral', 0),
+run_phase13_layer_sweep.py:main	125	GETD	f"{fan.get('F_at_5', float('nan')):>7.3f}  "
+run_phase13_layer_sweep.py:main	125	NANR	f"{fan.get('F_at_5', float('nan')):>7.3f}  "
+run_phase13_layer_sweep.py:main	126	GETD	f"{pc.get('repulsion_integral', 0):>7.3f}  "
+run_phase15_calibrators.py:main	105	EXC	except Exception as e:
+run_phase15_calibrators.py:main	139	NANAGG	well = well.dropna(subset=feat_cols)
+run_phase15_calibrators.py:main	203	SKIP	if len(well_sub) < 10: continue
+run_phase15_cross_signal.py:load_binance	149	NANR	if not day_files: return None
+run_phase15_cross_signal.py:load_fungal_pool	164	EXC	except Exception:
+run_phase15_cross_signal.py:load_fungal_pool	165	NANR	return None
+run_phase15_cross_signal.py:load_fungal_pool	173	EXC	except Exception:
+run_phase15_cross_signal.py:load_fungal_pool	189	NANR	if not pool: return None
+run_phase15_cross_signal.py:load_solar_M_plus	133	NANR	if not os.path.exists(p): return None
+run_phase15_cross_signal.py:load_solar_M_plus	136	NANAGG	df = df.dropna(subset=['tstart']).sort_values('tstart').reset_index(drop=True)
+run_phase15_cross_signal.py:load_solar_M_plus	138	NANR	if len(df) < 100: return None
+run_phase15_cross_signal.py:main	217	EXC	except Exception as e:
+run_phase15_cross_signal.py:main	220	SKIP	if t_k is None or t_k.size < 100:
+run_phase15_cross_signal.py:main	262	GETD	color=colors.get(q, '#aaaaaa'))
+run_phase17_extractor_arch_matrix.py:main	286	EXC	except Exception as e:
+run_phase17_extractor_arch_matrix.py:main	307	NANAGG	valid = col.dropna(subset=["sigma_hat"])
+run_phase17_extractor_arch_matrix.py:main	308	SKIP	if len(valid) < 2:
+run_phase17_extractor_arch_matrix.py:main	311	NANR	spread=np.nan, n_valid=len(valid)))
+run_phase17_extractor_arch_matrix.py:main	328	NANAGG	summary_df = pd.DataFrame(summary).dropna(subset=["spread"])
+run_phase17_extractor_arch_matrix.py:run_architecture_extractors	136	EXC	except Exception as e:
+run_phase17_extractor_arch_matrix.py:run_architecture_extractors	141	NANR	sigma_hat=np.nan, ci_lo=np.nan, ci_hi=np.nan,
+run_phase17_extractor_arch_matrix.py:run_architecture_extractors	142	NANR	ci_width=np.nan, flagged=True,
+run_phase17_extractor_arch_matrix.py:run_architecture_extractors	143	NANR	rep_int_q_median=np.nan,
+run_phase17_extractor_arch_matrix.py:run_architecture_extractors	147	SKIP	if events is None or len(events) < 50:
+run_phase17_extractor_arch_matrix.py:run_architecture_extractors	154	NANR	sigma_hat=np.nan, ci_lo=np.nan, ci_hi=np.nan,
+run_phase17_extractor_arch_matrix.py:run_architecture_extractors	155	NANR	ci_width=np.nan, flagged=True,
+run_phase17_extractor_arch_matrix.py:run_architecture_extractors	156	NANR	rep_int_q_median=np.nan,
+run_phase17_extractor_arch_matrix.py:run_architecture_extractors	163	NANR	rep_med = float(well["rep_int_q"].median()) if len(well) else float("nan")
+run_phase17_limits.py:main	66	NANR	rel_err = abs(est - truth_value) / truth_value if truth_value else float('nan')
+run_phase17_limits.py:main	87	SKIP	if len(sub) == 0: continue
+run_phase17_limits.py:main	119	SKIP	if len(sub) == 0: continue
+run_phase17_pure_recovery.py:main	149	SKIP	if len(sub) == 0: continue
+run_phase17_pure_recovery.py:main	173	SKIP	if len(sub) == 0:
+run_phase17_pure_recovery.py:main	177	SKIP	if truth_col not in sub.columns:
+run_phase17_real_signal_recovery.py:main	164	EXC	except Exception as e:
+run_phase17_real_signal_recovery.py:main	167	SKIP	if t_k is None or len(t_k) < 50:
+run_phase17_real_signal_recovery.py:main	170	NANR	sigma_hat=np.nan, ci_lo=np.nan, ci_hi=np.nan,
+run_phase17_real_signal_recovery.py:main	206	SKIP	if len(row) == 0: continue
+run_phase17_real_signal_recovery.py:main	217	SKIP	if len(row) == 0: continue
+run_phase17_real_signal_recovery.py:main	225	SKIP	if len(row) == 0: continue
+run_phase17_real_signal_recovery.py:main	231	NANAGG	valid = df.dropna(subset=['sigma_hat']).copy()
+run_phase17_real_signal_recovery.py:main	250	GETD	colors = [family_colors.get(f, '#777777') for f in valid['family']]
+run_phase17_real_signal_recovery.py:main	258	GETD	ax.scatter([sh], [y], c=family_colors.get(fam, '#777777'),
+run_phase17_threshold_induction.py:measure	88	NANR	rep_int_q_median=np.nan, primary_quadrant=None,
+run_phase17_threshold_induction.py:measure	89	NANR	quadrant_pct=np.nan, underpowered=True)
+run_phase17_threshold_induction.py:measure	92	NANR	rep_med = float(well["rep_int_q"].median()) if len(well) else float("nan")
+run_phase17_threshold_induction.py:measure	101	NANR	primary, pct = "ambiguous", float("nan")
+run_phase18_finding_validation.py:load_dirichlet_pooled	151	GETD	z = np.asarray(r.get('zeros', []), dtype=np.float64)
+run_phase18_finding_validation.py:load_dirichlet_pooled	152	SKIP	if z.size < 5:
+run_phase18_finding_validation.py:load_dirichlet_pooled	156	SKIP	if sp.size == 0 or sp.mean() <= 0:
+run_phase18_finding_validation.py:load_lmfdb_pooled	128	GETD	z = np.asarray(r.get('zeros', []), dtype=np.float64)
+run_phase18_finding_validation.py:load_lmfdb_pooled	129	SKIP	if z.size < 5:
+run_phase18_finding_validation.py:load_lmfdb_pooled	133	SKIP	if sp.size == 0 or sp.mean() <= 0:
+run_phase20_classification.py:main	184	SKIP	if not cell_parquet_exists(p):
+run_phase20_classification.py:main	205	SKIP	if not cell_parquet_exists(p):
+run_phase20_classification.py:main	211	SKIP	if traj.empty:
+run_phase20_classification.py:main	234	SKIP	if collector not in baselines:
+run_phase20_classification.py:main	266	SKIP	if mask.sum() < 2:
+run_phase20_classification.py:main	272	NANR	r2 = float('nan')
+run_phase20_classification.py:main	297	GETD	color = quad_colors.get(row['primary'], '#888')
+run_phase20_classification.py:main	331	SKIP	if mask.sum() < 2:
+run_phase9.py:load_earthquakes_unfolded	117	NANAGG	times = pd.to_datetime(df[t_col], utc=True, errors='coerce').dropna()
+run_phase9.py:load_fungal_pool	86	EXC	except Exception:
+survey/mask_kag.py:kag	92	SKIP	if len(xy_d) < 500:
+survey/mask_kag.py:run_tile	61	NANAGG	if np.isfinite(de) and de > 25:
+survey/tiling.py:build_tiles	57	SKIP	if abs(dc) > 80:                      # RA compression blowup guard
+survey/tiling.py:build_tiles	61	SKIP	if not row.any():
+survey/tiling.py:build_tiles	70	SKIP	if eff_area / nominal < MIN_EFF_FRACTION:
+thermo/gauss_thermo.py:GaussOperator.leading_perron	243	SKIP	if scale == 0:
+thermo/tier1_compare.py:main	81	GETD	controls_ok = all(r.get("digits_vs_published", 99) > 20
+transition_diagnostic.py:characterize_transition	465	NANAGG	if np.isfinite(monotonicity) else None,
+transition_diagnostic.py:characterize_transition	466	NANAGG	steepness=float(steepness) if np.isfinite(steepness) else None,
+universality.py:129	-	NOT_FOUND	
+universality.py:compute_nns	111	NANR	return NNSResult(np.zeros(0), np.nan, np.nan, np.nan,
+universality.py:compute_nns	116	NANR	return NNSResult(s, np.nan, np.nan, np.nan, np.nan, np.nan, np.nan, 'empty')
