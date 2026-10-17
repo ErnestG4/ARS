@@ -17,6 +17,7 @@ from engine import farey, refs, sf, unfold  # noqa: E402
 
 K = 5
 CHUNK = 20
+WITNESS_SU = 1.0      # D8
 
 
 def poisson_events(n, g):
@@ -272,21 +273,23 @@ def row_gue_local():
             ev, rad = refs.gue(N, C.rng(gate + ".witness", N, r))
             ev = np.sort(ev)
             n = ev.size
-            xl = unfold.local_unfold(ev[int(round(0.1 * n)):int(round(0.9 * n))], sigma_u=2).x
+            xl = unfold.local_unfold(ev[int(round(0.1 * n)):int(round(0.9 * n))], sigma_u=WITNESS_SU).x
             fl = np.arange(0.1, 0.2, farey.resolution_width(xl[-1] - xl[0], K) / 2)
             return bin_means(sf.structure_factor(xl, fl, K=K), fl, [(0.1, 0.15), (0.15, 0.2)])
         Aw = np.array([per_rep_w(r) for r in range(min(R, 200))])
         tw = np.array([refs.K_gue(np.linspace(a, b, 101)).mean() for a, b in [(0.1, 0.15), (0.15, 0.2)]])
         okw, roww, _ = score_bins(Aw, tw, 0.04)
         # D7: the witness must fail in every bin where the sealed high-pass formula predicts a shortfall > 2 margins
-        su_w = 2.0
+        su_w = WITNESS_SU
         pred = [float(np.mean(refs.K_gue(fb) * (1 - np.exp(-2 * np.pi ** 2 * su_w ** 2 * fb ** 2)) ** 2))
                 for fb in (np.linspace(0.1, 0.15, 101), np.linspace(0.15, 0.2, 101))]
         must = [i for i in range(2) if abs(tw[i] - pred[i]) > 2 * 0.04]
         for i, r_ in enumerate(roww):
             r_["predicted_by_highpass"] = pred[i]
             r_["must_fail"] = i in must
-        res["witness"] = dict(sigma_u=2, rows=roww, rule="D7", must_fail_bins=must,
+        if len(must) != 2:
+            raise RuntimeError(f"D8: witness kernel sigma_u={su_w} does not give a 2-margin shortfall in both bins")
+        res["witness"] = dict(sigma_u=su_w, rows=roww, rule="D8", must_fail_bins=must,
                               all_fail=bool(must) and all(not roww[i]["ok"] for i in must))
         out[str(N)] = res
         ok_all &= res["R"]["passed"]

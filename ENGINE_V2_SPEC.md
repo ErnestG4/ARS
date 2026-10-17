@@ -428,3 +428,13 @@ For taper j = 1..K, with h_j a taper function on the record [x_1, x_N]:
 - **Successor.** The witness must fail in every bin where the sealed formula's predicted shortfall
   |K − K·|1 − G|²| exceeds 2× the margin. For σ_u = 2 that is [0.10, 0.15].
 - The result is recomputed from the same deterministic replicates.
+
+### D8 (2026-10-17): G0.GUE-local witness kernel, after seeing the D7 VOID
+- **D7's error** (`gates/results/sealed_fail/G0.GUE-local.D7.json`). D7 stated that its rule selects
+  [0.10, 0.15] for σ_u = 2. It does not: the predicted shortfall there is 0.061, under 2 × 0.04. So no bin was
+  required to fail, and the row is VOID again. The gate's own comparisons passed again on the same replicates.
+- **Successor.** The witness kernel is chosen so that the sealed high-pass formula predicts a shortfall above
+  2 margins in **both** bins of τ ∈ [0.10, 0.20]: σ_u = 1.
+  - Predicted: 0.0088 against 0.125, and 0.036 against 0.175.
+  - The code computes this before running and refuses if it does not hold.
+  - The rule is otherwise D7's.
