@@ -1,0 +1,162 @@
+{
+ "witness": {
+  "W1": {
+   "id": "W1",
+   "n_draws": 12,
+   "ddof": 0,
+   "threshold": 2.0,
+   "sided": "one",
+   "rate": 0.046848,
+   "se": 0.0002113131914860026,
+   "exact": 0.046463307028256406,
+   "outcome": "GREEN"
+  },
+  "W1_agrees_exact": true,
+  "W2": {
+   "id": "W2",
+   "n_draws": 4,
+   "ddof": 0,
+   "threshold": 2.0,
+   "sided": "one",
+   "rate": 0.109498,
+   "se": 0.00031226301093149027,
+   "exact": 0.10955101870852396,
+   "outcome": "RED"
+  },
+  "W3": {
+   "id": "W3",
+   "n_draws": 1000,
+   "ddof": 0,
+   "threshold": 2.0,
+   "sided": "one",
+   "rate": 0.022817,
+   "se": 0.0001493197391874229,
+   "exact": 0.022993640685447004,
+   "outcome": "GREEN"
+  },
+  "witnesses_hold": true
+ },
+ "sites": [
+  {
+   "id": "N3_d0_c2_one",
+   "n_draws": 3,
+   "ddof": 0,
+   "threshold": 2.0,
+   "sided": "one",
+   "rate": 0.145522,
+   "se": 0.00035262635680844963,
+   "exact": 0.14644660940672627,
+   "outcome": "RED"
+  },
+  {
+   "id": "N5_d0_c2_one",
+   "n_draws": 5,
+   "ddof": 0,
+   "threshold": 2.0,
+   "sided": "one",
+   "rate": 0.088466,
+   "se": 0.00028397141906184853,
+   "exact": 0.08890390417811068,
+   "outcome": "RED"
+  },
+  {
+   "id": "N8_d0_c2.5_two",
+   "n_draws": 8,
+   "ddof": 0,
+   "threshold": 2.5,
+   "sided": "two",
+   "rate": 0.062965,
+   "se": 0.00024289999747838614,
+   "exact": 0.06328174706073411,
+   "outcome": "RED"
+  },
+  {
+   "id": "N10_d0_c2.5_two",
+   "n_draws": 10,
+   "ddof": 0,
+   "threshold": 2.5,
+   "sided": "two",
+   "rate": 0.049852,
+   "se": 0.00021763910056788968,
+   "exact": 0.05006722735081967,
+   "outcome": "GREEN"
+  },
+  {
+   "id": "N12_d0_c2.5_two",
+   "n_draws": 12,
+   "ddof": 0,
+   "threshold": 2.5,
+   "sided": "two",
+   "rate": 0.042107,
+   "se": 0.0002008332655488129,
+   "exact": 0.04205666647255571,
+   "outcome": "GREEN"
+  },
+  {
+   "id": "N16_d0_c2.5_two",
+   "n_draws": 16,
+   "ddof": 0,
+   "threshold": 2.5,
+   "sided": "two",
+   "rate": 0.033068,
+   "se": 0.0001788141699530549,
+   "exact": 0.032984364675769214,
+   "outcome": "GREEN"
+  },
+  {
+   "id": "N24_d0_c2.5_two",
+   "n_draws": 24,
+   "ddof": 0,
+   "threshold": 2.5,
+   "sided": "two",
+   "rate": 0.025192,
+   "se": 0.00015670789110954178,
+   "exact": 0.024997792600828662,
+   "outcome": "GREEN"
+  },
+  {
+   "id": "N8_d0_c2.5_one",
+   "n_draws": 8,
+   "ddof": 0,
+   "threshold": 2.5,
+   "sided": "one",
+   "rate": 0.031514,
+   "se": 0.0001747022260991542,
+   "exact": 0.031640873530367056,
+   "outcome": "GREEN"
+  },
+  {
+   "id": "N10_d0_c2.5_one",
+   "n_draws": 10,
+   "ddof": 0,
+   "threshold": 2.5,
+   "sided": "one",
+   "rate": 0.025076,
+   "se": 0.00015635598557138772,
+   "exact": 0.025033613675409835,
+   "outcome": "GREEN"
+  },
+  {
+   "id": "N12_d0_c2.5_one",
+   "n_draws": 12,
+   "ddof": 0,
+   "threshold": 2.5,
+   "sided": "one",
+   "rate": 0.02099,
+   "se": 0.00014335068852293665,
+   "exact": 0.021028333236277855,
+   "outcome": "GREEN"
+  },
+  {
+   "id": "N40_d1_c2.5_two",
+   "n_draws": 40,
+   "ddof": 1,
+   "threshold": 2.5,
+   "sided": "two",
+   "rate": 0.01804,
+   "se": 0.00013309604952815092,
+   "exact": 0.018020953146285143,
+   "outcome": "GREEN"
+  }
+ ]
+}
