@@ -1,0 +1,19 @@
+{
+ "_about": "Session corrections to reader traces, applied by ledger/build.py after the reader traces load. 'sample' = disagreement found in the seeded check (TRACE_AGREEMENT.md); 'definition' = a flag the reader itself reported setting outside the committed TRACE_INSTRUCTIONS definition, relabelled (kept as information, not as the brief's flag) for every claim it occurs on, sampled or not.",
+ "relabel": [
+  ["PRIMES_SIGMA_HAT", "calibrator", "calibrator_other", "definition+sample: reference is hard-coded uniform-jitter anchors (bulk_recovery.py:243), not signal_gen / Phase 9"],
+  ["LFN_ZEROS_NULL_BEYOND_RMT", "calibrator", "calibrator_other", "definition: phase34c/rmt_sampler.py, not signal_gen / Phase 9"],
+  ["RECON_PRINCIPLE_MARGINAL_NOT_CLASS", "calibrator", "calibrator_other", "definition: instrument_confound.gue_positions (radius sqrt(2 beta n), correct for its scaling)"],
+  ["RECON_ZETA_HYPER_RIGID", "calibrator", "calibrator_other", "definition: instrument_confound.gue_positions"],
+  ["MERTENS_NULL_ORTHO", "rf_physical_time", "rf_integer_grid", "definition: RF on integer positions, the arithmetic coordinate, not physical time"],
+  ["LIOUVILLE_NULL_ORTHO", "rf_physical_time", "rf_integer_grid", "definition: as Mertens"],
+  ["FM_THRESHOLD_UPCROSSING_TR", "rf_physical_time", "rf_integer_grid", "definition: RF on token / sample index"],
+  ["LLM_ATTN_TARGET_JUMPS_ARCH_DESCRIPTOR", "rf_physical_time", "rf_integer_grid", "definition: RF on token index"]
+ ],
+ "remove": [
+  ["RECON_NEURAL_PERUNIT_MARGINAL", "spacing_only", "sample: the claim's Allen leg rests on long-range Sigma^2 (longrange_verdict), so the verdict does not rest only on spacings"]
+ ],
+ "add": [
+  ["ESTIMAND_OWN_ARM_TWO_DEFECTS", "spacing_only", "cross_substrate/validate_fitters.py:188", "sample: the arm certifies Brody q / Berry-Robnik rho fitters on surmise-sampled spacings only"]
+ ]
+}

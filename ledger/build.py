@@ -155,6 +155,27 @@ def main():
                 cur.execute("INSERT OR IGNORE INTO flag VALUES (?,?,?,?,?)",
                             (t["id"], f[0], f[1], "READER", f[3] if len(f) > 3 else None))
 
+    # --- session check of reader traces: corrections, then re-grade the sampled claims (TRACE_AGREEMENT.md)
+    cp = ROOT / "ledger/traces/check/CORRECTIONS.json"
+    if cp.exists():
+        corr = json.load(open(cp))
+        for cid, old, new, why in corr["relabel"]:
+            n = cur.execute("UPDATE flag SET flag = ?, effect = COALESCE(effect, '') || ' [session: ' || ? || ']' "
+                            "WHERE claim_id = ? AND flag = ?", (new, why, cid, old)).rowcount
+            if n == 0:
+                raise ValueError(f"correction relabel matched nothing: {cid} {old}")
+        for cid, flag, why in corr["remove"]:
+            if cur.execute("DELETE FROM flag WHERE claim_id = ? AND flag = ?", (cid, flag)).rowcount == 0:
+                raise ValueError(f"correction remove matched nothing: {cid} {flag}")
+        for cid, flag, ev, why in corr["add"]:
+            cur.execute("INSERT INTO flag VALUES (?,?,?,?,?)", (cid, flag, ev, "SESSION", f"[session] {why}"))
+    sp = ROOT / "ledger/traces/reader/SAMPLE.json"
+    if sp.exists() and (ROOT / "ledger/TRACE_AGREEMENT.md").exists():
+        for cid in json.load(open(sp))["sample"]:
+            cur.execute("UPDATE dep SET grade = 'SESSION', note = COALESCE(note, '') || ' [checked in trace sample]' "
+                        "WHERE claim_id = ? AND kind IN ('script','function','unfolding','statistic')", (cid,))
+            cur.execute("UPDATE flag SET grade = 'SESSION' WHERE claim_id = ?", (cid,))
+
     # --- claim_site: sites at the pinned blob of each traced function / unfolding / script dep
     by_path = {}
     for s in sites:
