@@ -1,0 +1,6 @@
+cross_substrate/brocot_audible_horizon.py:witness_level	169	NANR	BENIGN	none	the ratio enumeration enforces max(p, q) <= A = 2B, so ceil(p/2), ceil(q/2) <= B and the out-of-lattice None is unreachable; and it is a definitional 'witness outside the spectrum', not a failure
+cross_substrate/brocot_cue_presence.py:partials	144	SKIP	BENIGN	none	the render amplitude floor is the swept design parameter (1e-4 / 1e-6 / 1e-9) of the claim, not a failure path
+cross_substrate/brocot_cue_presence.py:witness_beat	188	NANR	BENIGN	none	RATIOS have p, q <= A = 2B (A well under 64, so limit_denominator(64) is exact), hence the witness orders are <= B and None is unreachable
+cross_substrate/brocot_cue_salience.py:render	145	SKIP	BENIGN	none	fixed synthesis amplitude floor (a design constant of the rendered stimulus), not a failure path
+cross_substrate/brocot_filter_worth_it.py:pair_audible	205	SKIP	BENIGN	none	an exactly-zero Bessel product contributes nothing to the lattice; skipping it is identical to adding 0
+cross_substrate/brocot_filter_worth_it.py:pair_audible	217	SKIP	BENIGN	none	a lattice with no other partial has no masker, so the masking test is vacuous; normal control flow, not a failure

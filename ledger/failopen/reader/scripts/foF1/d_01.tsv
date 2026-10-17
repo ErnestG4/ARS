@@ -1,0 +1,10 @@
+arithmetic_toolkit.py:padic_amplitude_v4	383	SKIP	BENIGN	none	q_pows is empty only when p > q_max; primes <= 13 against q_max 30/200 on every listed claim, unreachable
+arsrh/fungal_real_detector.py:deployed_detector	80	NANR	COUNTED	FUNGAL_INTRINSIC_CLUSTERING	no BL rows -> frac_exact0 NaN, but n_bl = 0 and n_exact0 = 0 are returned alongside, so the empty population is marked in the record the count (c) is read from
+arsrh/fungal_surrogate_port.py:i_rep_clipped	82	GETD	BENIGN	none	pair_correlation_full always returns repulsion_integral; its 0.0 insufficient branch needs < 20 points, and the pools here are the ~1470-spacing per-unit concatenations, unreachable
+arsrh/solar_dedup_test.py:cycle_null_z	89	SKIP	BENIGN	none	thinning draws ~onsets.size events (5.8k-6.6k per merge window on the banked run), so a < 100-event draw cannot occur; the drop would be uncounted, but it is unreachable
+arsrh/solar_dedup_test.py:load_mx	46	NANAGG	BENIGN	none	errors='coerce' + dropna would silently drop unparseable flare starts, but the CSV has 0 unparseable tstart among 358,885 rows (0 of 9,750 M+X), so no event is removed
+arsrh/solar_gap_checks.py:null_ensemble	36	NANAGG	BENIGN	none	drops non-finite null mass03 without reporting len(ens) (B = 400 is what is written), a FAIL_OPEN shape, but mass03 is finite for any draw with >= 3 events and each draw has ~5.8k-6.6k; unreachable
+arsrh/solar_surrogate_port.py:load_solar_onsets	49	NANAGG	BENIGN	none	as solar_dedup_test.load_mx: 0 unparseable tstart in the CSV, nothing dropped
+arsrh/solar_surrogate_port.py:main	99	GETD	BENIGN	none	pair_correlation_full always returns repulsion_integral (pool n ~2000 >> 20); and I_rep is a side readout, the claim rests on mass03
+arsrh/solar_surrogate_port.py:main	114	SKIP	BENIGN	none	as cycle_null_z 89: draws carry ~onsets.size events, unreachable
+arsrh/solar_surrogate_port.py:main	118	GETD	BENIGN	none	as 99

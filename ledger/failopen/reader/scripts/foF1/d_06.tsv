@@ -1,0 +1,11 @@
+cross_substrate/longrange_audit.py:_row	41	GETD	BENIGN	none	s2 lacks 'obs' only when the sigma2 judge is None; obs sigma2 None already returns verdict UNDERPOWERED (upshot 'n/a', visible), and a None judge with data present needs an all-None reference ensemble, unreachable at n_ref with L = 50. So the NaN cannot let the sigma^2 > Poisson guard be bypassed on a real verdict
+cross_substrate/longrange_audit.py:_row	41	NANR	BENIGN	none	as 41 GETD
+cross_substrate/longrange_audit.py:_row	45	NANAGG	BENIGN	none	as 41: the isfinite test only bypasses the guard when obs is NaN, which co-occurs with UNDERPOWERED -> 'n/a'
+cross_substrate/longrange_audit.py:_row	54	GETD	BENIGN	none	print formatting only
+cross_substrate/longrange_audit.py:_row	54	NANR	BENIGN	none	print formatting only
+cross_substrate/longrange_audit.py:_row	55	GETD	BENIGN	none	print formatting only
+cross_substrate/longrange_audit.py:_row	55	NANR	BENIGN	none	print formatting only
+cross_substrate/longrange_audit.py:_row	56	GETD	BENIGN	none	print formatting only
+cross_substrate/longrange_audit.py:_row	56	NANR	BENIGN	none	print formatting only
+cross_substrate/longrange_audit.py:_row	57	GETD	BENIGN	none	print formatting only
+cross_substrate/longrange_audit.py:_row	57	NANR	BENIGN	none	print formatting only

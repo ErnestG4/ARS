@@ -1,0 +1,7 @@
+cross_substrate/brocot_perAlpha.py:q_of	70	NANR	BENIGN	none	< 20 partials -> None and main drops the alpha uncounted (the same FAIL_OPEN shape as axes.I8_brody_q 154), but unreached: replaying the seeded 256-alpha roster, every alpha has >= 20 partials at DEPTH 8; the one dropped alpha (0.49996, 36 partials) is lost inside I8_brody_q, not here
+cross_substrate/brocot_suggest_score_census.py:score	164	SKIP	BENIGN	none	a sideband with zero Bessel energy adds nothing; identical to adding 0 (faithful port of Coherence.h)
+cross_substrate/brocot_suggest_score_census.py:score	168	SKIP	BENIGN	none	excludes a sideband folded to ~0 Hz; part of the scored definition (Coherence.h), not a failure
+cross_substrate/brocot_tie_lemma.py:all_minimisers	95	SKIP	BENIGN	none	the zero vector is excluded by the definition of a minimiser
+cross_substrate/brocot_two_layer_field.py:gap_and_parent	63	SKIP	BENIGN	none	the zero vector is excluded by definition
+cross_substrate/brocot_two_layer_field.py:gap_and_parent	69	NANR	BENIGN	none	a2 = 0 -> parent None; the claim is a set of construction assertions (str(parent) equality, gap 0 at nodes) that raise on mismatch, so a None cannot pass silently
+cross_substrate/brocot_useful_depth.py:descriptors	136	NANR	BENIGN	none	< 3 nonzero amplitudes -> None -> entropy NaN, which feeds only the entropy table (plain np.median, NaN propagates visibly); the claim's 508/508 agree count comes from coincidences(), not descriptors

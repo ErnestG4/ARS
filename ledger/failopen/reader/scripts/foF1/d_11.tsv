@@ -1,0 +1,19 @@
+cross_substrate/chialvo_calibrate.py:chialvo_trajectory	59	SKIP	COUNTED	P36_TRACK11_CHIALVO	a sub-window with < 100 events is kept as a row labelled primary 'underpowered' (NaN axes), and the label reaches the reported primaries lists; flips skip it explicitly. Unreached: replaying the harness, 0 of 30 (detection), 0 of 25 (NFP budget) and 0 of 30 (NFP extended, both regimes) sub-windows are underpowered, matching the banked primaries ['BR_artifact']
+cross_substrate/chialvo_calibrate.py:chialvo_trajectory	60	NANR	COUNTED	P36_TRACK11_CHIALVO	as 59 (the NaN rep_med travels with the 'underpowered' label)
+cross_substrate/chialvo_calibrate.py:chialvo_trajectory	68	SKIP	COUNTED	P36_TRACK11_CHIALVO	no well-powered band -> 'underpowered' row, as 59; unreached on the replayed runs
+cross_substrate/chialvo_calibrate.py:chialvo_trajectory	69	NANR	COUNTED	P36_TRACK11_CHIALVO	as 68
+cross_substrate/chialvo_calibrate.py:chialvo_trajectory	82	EXC	COUNTED	P36_TRACK11_CHIALVO	a bare except turns any engine failure into an 'underpowered' row (mislabelling a crash as low power, but still marked non-measured in primary and visible in the primaries lists); replay with joint_q_profile instrumented: 0 exceptions across detection and both NFP regimes
+cross_substrate/chialvo_calibrate.py:chialvo_trajectory	83	NANR	COUNTED	P36_TRACK11_CHIALVO	as 82
+cross_substrate/chialvo_calibrate.py:main	238	GETD	BENIGN	none	engine_attribution is always one of the three axis_map keys (it is the argmax over a fixed 3-tuple in run_detection); default unreachable
+cross_substrate/chialvo_calibrate.py:run_detection	129	NANAGG	BENIGN	none	JSON serialisation of the per-sub-window series (NaN -> null); visible, not a failure substitution
+cross_substrate/chialvo_calibrate.py:run_detection	131	NANAGG	BENIGN	none	as 129
+cross_substrate/chialvo_calibrate.py:run_detection	132	NANAGG	BENIGN	none	as 129
+cross_substrate/chialvo_calibrate.py:run_detection	144	NANAGG	BENIGN	none	a NaN monotonicity ranks -1 so it cannot win the engine attribution; all three banked monotonicities are finite (0.645 / 0.791 / 0.181)
+cross_substrate/chialvo_calibrate.py:run_nfp	173	NANAGG	BENIGN	none	a NaN rep_int monotonicity (< 4 finite sub-windows) is read as FLAT, i.e. counted toward no_false_positive (a fail-open shape on the NFP null); unreached: banked rep_int_monotonicity is finite (1.0) in both regimes and replay finds 30/30 finite sub-windows
+cross_substrate/chialvo_calibrate.py:run_nfp	174	NANAGG	BENIGN	none	as 173 for rf_spike (banked 0.369 / 0.427, finite)
+cross_substrate/chialvo_calibrate.py:run_nfp	182	NANAGG	BENIGN	none	JSON serialisation (NaN -> None); visible
+cross_substrate/chialvo_calibrate.py:run_nfp	183	NANAGG	BENIGN	none	as 182
+cross_substrate/chialvo_run.py:ns_locus	96	NANR	BENIGN	none	ns_locus is exported but called by no script at the pin, so nothing on the claim path reads it; the NaN marks k with no fixed point (outside the function's domain)
+cross_substrate/chialvo_run.py:ns_locus	101	NANAGG	BENIGN	none	as 96 (drops grid points with no fixed point before the sign-change scan); not called
+cross_substrate/chialvo_run.py:ns_locus	109	EXC	BENIGN	none	a failed brentq bracket moves to the next sign change and the function returns None if none succeeds; root-finder control flow, and not called on any claim path
+cross_substrate/chialvo_run.py:ns_locus	116	NANR	BENIGN	none	explicit 'no NS locus found'; not called

@@ -1,0 +1,41 @@
+approximability/F_oscillation_amendment.py:analyse	131	SKIP	BENIGN	none	not a failure path: drops an index v whose residual |N_v/p^v - 1| is exactly 0 (log10 undefined); it is the log-fit's domain, applied to ratio and predicted alike, and no curve is removed (n_curves 212 = 57 + 155, the full smooth battery that F_reproduce enumerates independently)
+approximability/F_oscillation_amendment.py:analyse	138	NANR	BENIGN	none	< 3 usable v -> None and the caller's `if r:` drops the curve uncounted (a FAIL_OPEN shape), but at VMAX 12 this needs >= 10 exact-zero residuals; unreached on the banked run: n_curves = 212 with by_genus n 57/155, matching F_reproduce's smooth battery count (57/155) exactly
+approximability/F_reproduce.py:rate_ratio	238	NANR	COUNTED	MORNING_F_NUMBERS_DO_NOT_REPLICATE	< 3 usable v -> ratio None; the row is kept in `rows` (ratio null, written to F_reproduce.json) and the mean/dispersion skip it with the per-genus n reported (dispersion n 57/155 = n_g1/n_g2, so 0 Nones on the banked run)
+arithmetic_toolkit.py:_analytical_passage	244	SKIP	BENIGN	none	q == 0 never occurs (Farey pairs have q >= 1); and BAND_INVARIANCE_7TER10 is an architecture theorem with no statistic for a value to enter
+arithmetic_toolkit.py:_analytical_passage	246	SKIP	BENIGN	none	fc_ref, p, q > 0 on every caller, unreachable; BAND_INVARIANCE_7TER10 has no statistic
+arithmetic_toolkit.py:_analytical_passage	249	SKIP	BENIGN	none	a p:q band with < 5 positive passages is dropped from the pool, recorded only by its absence from `info` (latent uncounted-drop shape for pooled-NNS callers, off this claim); BAND_INVARIANCE_7TER10 is an architecture theorem with no statistic
+arithmetic_toolkit.py:_analytical_passage	251	SKIP	BENIGN	none	as 249 (zero-mean spacings need all passages identical); BAND_INVARIANCE_7TER10 has no statistic
+arithmetic_toolkit.py:full_analysis	694	GETD	BENIGN	none	fingerprint_vector slot; t.size >= 20 is enforced at 679 so _direct_nns returns ks_u unless < 5 positive spacings remain (then best='insufficient' is also reported, NaN is not passed as measured); and the listed claims read primary_nns / pair_correlation directly, not fingerprint_vector
+arithmetic_toolkit.py:full_analysis	694	NANR	BENIGN	none	as 694 GETD
+arithmetic_toolkit.py:full_analysis	695	GETD	BENIGN	none	as 694
+arithmetic_toolkit.py:full_analysis	695	NANR	BENIGN	none	as 694
+arithmetic_toolkit.py:full_analysis	696	GETD	BENIGN	none	as 694
+arithmetic_toolkit.py:full_analysis	696	NANR	BENIGN	none	as 694
+arithmetic_toolkit.py:full_analysis	697	GETD	BENIGN	none	as 694 (claims read mass03 from primary_nns, not this slot)
+arithmetic_toolkit.py:full_analysis	697	NANR	BENIGN	none	as 697
+arithmetic_toolkit.py:full_analysis	698	GETD	BENIGN	none	fano_curve always returns F_at_1 (its own insufficient branches substitute 0.0, off this hit); the slot is fingerprint-only and no listed claim reads F(T)
+arithmetic_toolkit.py:full_analysis	698	NANR	BENIGN	none	as 698 GETD
+arithmetic_toolkit.py:full_analysis	699	GETD	BENIGN	none	as 698
+arithmetic_toolkit.py:full_analysis	699	NANR	BENIGN	none	as 698
+arithmetic_toolkit.py:full_analysis	700	GETD	BENIGN	none	pair_correlation_full always returns repulsion_integral (its t.size < 20 branch substitutes 0.0, unreachable here since full_analysis returns early below 20 events); FM_FINDPEAKS reads rep_int from pair_correlation, not this fingerprint slot
+arithmetic_toolkit.py:full_analysis	700	NANR	BENIGN	none	as 700 GETD
+arithmetic_toolkit.py:full_analysis	701	GETD	BENIGN	none	ramanujan_fourier returns peak_q on every branch; fingerprint-only, no listed claim reads it
+arithmetic_toolkit.py:full_analysis	702	GETD	BENIGN	none	sb_directional_split always returns symmetry_ks; fingerprint-only, no listed claim reads it
+arithmetic_toolkit.py:full_analysis	702	NANR	BENIGN	none	as 702 GETD
+arithmetic_toolkit.py:full_analysis	703	GETD	BENIGN	none	padic_profile always returns dominant_prime; fingerprint-only, no listed claim reads it
+arithmetic_toolkit.py:padic_per_band	300	GETD	BENIGN	none	every q in 2..q_max has coprime numerators, default unreachable; BAND_INVARIANCE_7TER10 has no statistic (v4 acceptance runs padic_amplitude_v4, not this v3 table)
+arithmetic_toolkit.py:padic_per_band	302	SKIP	BENIGN	none	a, q, fc_ref > 0; unreachable
+arithmetic_toolkit.py:padic_per_band	305	SKIP	BENIGN	none	a band with < 5 passages is dropped; n_bands in the cell counts only kept bands (latent shape), but BAND_INVARIANCE_7TER10 has no statistic and v4 acceptance does not use this function
+arithmetic_toolkit.py:padic_per_band	307	SKIP	BENIGN	none	as 305
+arithmetic_toolkit.py:padic_per_band	312	GETD	BENIGN	none	bands only hold passages >= 5 so >= 4 spacings; a 4-spacing band gets best='insufficient' and NaN here (then skipped by nanmedian, 319); no claim statistic reads this table
+arithmetic_toolkit.py:padic_per_band	313	GETD	BENIGN	none	as 312
+arithmetic_toolkit.py:padic_per_band	314	GETD	BENIGN	none	as 312
+arithmetic_toolkit.py:padic_per_band	315	GETD	BENIGN	none	as 312
+arithmetic_toolkit.py:padic_per_band	316	GETD	BENIGN	none	_classify always returns n; unreachable
+arithmetic_toolkit.py:padic_per_band	319	NANAGG	BENIGN	none	nanmedian skips the NaN of a 4-spacing band while n_bands still counts it (latent uncounted shape), but BAND_INVARIANCE_7TER10 is an architecture theorem with no statistic and v4 acceptance does not read padic_per_band
+arithmetic_toolkit.py:padic_per_band	320	NANAGG	BENIGN	none	as 319
+arithmetic_toolkit.py:padic_per_band	321	NANAGG	BENIGN	none	as 319
+arithmetic_toolkit.py:padic_per_band	322	NANAGG	BENIGN	none	as 319
+arithmetic_toolkit.py:padic_profile	436	SKIP	BENIGN	none	a prime with no qualifying Farey denominator gets best='insufficient', n_pairs=0, recorded in the output; and BAND_INVARIANCE_7TER10 has no statistic
+arithmetic_toolkit.py:padic_profile	444	GETD	BENIGN	none	< 5 pooled spacings -> ks_min defaults to 1 (a substitution that can only lose the dominant-prime argmin) with best='insufficient' recorded; BAND_INVARIANCE_7TER10 has no statistic
+arithmetic_toolkit.py:padic_profile	445	GETD	BENIGN	none	_classify always returns best; unreachable default

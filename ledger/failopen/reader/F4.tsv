@@ -1,0 +1,158 @@
+ref	line	pattern	disposition	claims	reason
+phase34e/run_cross_level.py:main	54	EXC	BENIGN	P34E_SARNAK_ANOMALY_REPLICATED	missing Test-1 file prints ERROR and returns before any output is written (fails closed)
+phase34e/run_cross_level.py:main	60	EXC	COUNTED	P34E_SARNAK_ANOMALY_REPLICATED	missing berry_robnik.json -> t2=None -> test2_consistent=None, which the fully_consistent verdict treats as a pass; the substitution is marked: summary.test2_consistent is written as null. Banked cross_level_test4.json has test2_consistent=true (file present)
+phase34e/run_cross_level.py:main	70	EXC	FAIL_OPEN	P34E_SARNAK_ANOMALY_REPLICATED	if sato_tate_v3.json is absent the loop silently falls back to the superseded v1 sato_tate.json and its KS stats / normalization gate enter test3_* as if v3; nothing records which file was read. Latent: banked cross_level_test4.json (all four summary fields true) and data/phase34e_results show v3 was read. Conservative on the verdict: v1's normalization_gate pass_check is False at all 6 levels, so the fallback gives PARTIAL, but v1 KS stats would be reported as test3_ks_consistent. If neither file exists t3=None is marked null in summary
+phase34e/run_cross_level.py:main	84	GETD	BENIGN	P34E_SARNAK_ANOMALY_REPLICATED	run_nns_classification.main writes every PRIMARY_LEVELS key unconditionally (it raises otherwise), so the None default is unreachable
+phase34e/run_cross_level.py:main	85	SKIP	BENIGN	P34E_SARNAK_ANOMALY_REPLICATED	as 84 (unreachable)
+phase34e/run_cross_level.py:main	93	SKIP	BENIGN	P34E_SARNAK_ANOMALY_REPLICATED	as 84 (print loop only; unreachable)
+phase34e/run_cross_level.py:main	119	SKIP	BENIGN	P34E_SARNAK_ANOMALY_REPLICATED	run_berry_robnik writes every level unconditionally; unreachable
+phase34e/run_cross_level.py:main	145	SKIP	BENIGN	P34E_SARNAK_ANOMALY_REPLICATED	run_sato_tate_v3 (and v1) write every level unconditionally; unreachable
+phase34e/run_nns_classification.py:main	140	GETD	BENIGN	P34E_SARNAK_ANOMALY_REPLICATED	print-only count of forms per level; never reaches a statistic
+phase34e/run_sato_tate_v3.py:run_level_st_v3	93	SKIP	BENIGN	P34E_SARNAK_ANOMALY_REPLICATED	bad primes p | N excluded by definition (Sato-Tate is stated at good primes); design selection, not a failure; n_ap reported
+phase34e/run_sato_tate_v3.py:run_level_st_v3	111	NANR	BENIGN	P34E_SARNAK_ANOMALY_REPLICATED	KS NaN only if <= 1 a(p) inside [-2,2]; thousands per level, unreachable; NaN would also fail the ks_consistent comparison (fail closed)
+phase34f/run_pipeline_validation.py:synth_weyl_3d	85	NANAGG	BENIGN	P34FG_E_BIANCHI_PIPELINES	wigner_unfold returns NaN only for eigenvalues outside the semicircle radius 2 sqrt(N); sample_rmt_unfolded has already cut 7.5% per edge, so no NaN reaches the mask (unreachable). Note: the [:n] slice yields 0.85(n+200) < n points, a size shortfall unrelated to this hit
+phase34f/run_pipeline_validation.py:synth_weyl_3d	97	NANAGG	BENIGN	P34FG_E_BIANCHI_PIPELINES	as 85
+phase34f/zomega_loader.py:normalization_gate	153	NANAGG	BENIGN	P34FG_E_BIANCHI_PIPELINES	finiteness check feeding an assert (a guard that raises)
+phase34f/zomega_loader.py:normalization_gate	162	NANAGG	BENIGN	P34FG_E_BIANCHI_PIPELINES	as 153
+phase34f_cohh/bianchi_data_loader.py:parse_newforms	62	SKIP	BENIGN	BIANCHI_SATO_TATE_FINITE_DEPTH,P34F_COHOMOLOGICAL_H_SATO_TATE	blank line; normal control flow
+phase34f_cohh/bianchi_data_loader.py:parse_newforms	65	SKIP	COUNTED	BIANCHI_SATO_TATE_FINITE_DEPTH,P34F_COHOMOLOGICAL_H_SATO_TATE	malformed / non-weight-2 lines counted in parse_newforms.stats n_bad, printed by run_cohh ('skipped N malformed'); findings record 0 malformed of 40,030 + 42,343 forms
+phase34f_cohh/bianchi_data_loader.py:parse_newforms	70	EXC	COUNTED	BIANCHI_SATO_TATE_FINITE_DEPTH,P34F_COHOMOLOGICAL_H_SATO_TATE	as 65 (n_bad)
+phase34f_cohh/bianchi_data_loader.py:parse_newforms	73	SKIP	COUNTED	BIANCHI_SATO_TATE_FINITE_DEPTH,P34F_COHOMOLOGICAL_H_SATO_TATE	as 65 (n_bad)
+phase34f_cohh/bianchi_data_loader.py:rp_good	225	SKIP	BENIGN	BIANCHI_SATO_TATE_FINITE_DEPTH,P34F_COHOMOLOGICAL_H_SATO_TATE	bad primes excluded by definition (Hecke eigenvalue only at good primes); design selection, not a failure
+phase34f_cohh/bianchi_data_loader.py:select_ordering	168	NANR	BENIGN	BIANCHI_SATO_TATE_FINITE_DEPTH,P34F_COHOMOLOGICAL_H_SATO_TATE	tot = 0 -> NaN, which fails every passes() comparison -> verdict UNRESOLVED -> run_cohh halts (fails closed)
+phase34f_cohh/bianchi_data_loader.py:select_ordering	180	SKIP	BENIGN	BIANCHI_SATO_TATE_FINITE_DEPTH,P34F_COHOMOLOGICAL_H_SATO_TATE	bad-prime exclusion inside the decode gate's RP-bound check; design
+phase34f_cohh/bianchi_data_loader.py:select_ordering	184	NANR	BENIGN	BIANCHI_SATO_TATE_FINITE_DEPTH,P34F_COHOMOLOGICAL_H_SATO_TATE	as 168
+phase34f_cohh/run_cohh.py:main	181	SKIP	COUNTED	BIANCHI_SATO_TATE_FINITE_DEPTH,P34F_COHOMOLOGICAL_H_SATO_TATE	empty stratum written as verdict EMPTY with n=0 in st_results.json; cell verdict then PARTIAL
+phase34f_cohh/run_cohh.py:main	189	SKIP	COUNTED	BIANCHI_SATO_TATE_FINITE_DEPTH,P34F_COHOMOLOGICAL_H_SATO_TATE	n < 200 written as verdict UNDERPOWERED with n in st_results.json
+phase34f_cohh/run_cohh.py:main	199	NANR	BENIGN	BIANCHI_SATO_TATE_FINITE_DEPTH,P34F_COHOMOLOGICAL_H_SATO_TATE	NaN only when no P-cut has >= 200 values; chen_shrinks then requires len(scan) >= 2 and is False -> ENGINE_DISCREPANCY (fails closed); NaN only printed. finite_P_scan lists the cuts that survived
+phase34f_cohh/run_cohh.py:main	200	NANR	BENIGN	BIANCHI_SATO_TATE_FINITE_DEPTH,P34F_COHOMOLOGICAL_H_SATO_TATE	as 199
+phase34f_cohh/run_cohh.py:main	229	GETD	BENIGN	BIANCHI_SATO_TATE_FINITE_DEPTH,P34F_COHOMOLOGICAL_H_SATO_TATE	missing stratum key -> '' -> not ok -> COHOMOLOGICAL_H_PARTIAL (fails closed)
+phase34f_cohh/run_floor_analysis.py:floor	55	NANR	BENIGN	BIANCHI_SATO_TATE_FINITE_DEPTH,P34F_COHOMOLOGICAL_H_SATO_TATE	called only after len(xs) >= 200; n > 0 always, unreachable
+phase34f_cohh/run_floor_analysis.py:main	87	SKIP	COUNTED	BIANCHI_SATO_TATE_FINITE_DEPTH,P34F_COHOMOLOGICAL_H_SATO_TATE	a depth k with < 200 pooled values is left out of the scan; every surviving row carries per_form_depth and n, so the drop is a visible absence in floor_analysis.json (and the 'deep' endpoint is labelled with its actual depth). Off-hit: line 68 ignores select_ordering's verdict, so an UNRESOLVED decode (ordering None) silently falls to ratprime ordering; run_cohh resolved it on the banked data
+phase35a/run_35b_diagnostic.py:cell_row	57	NANR	BENIGN	P36_TRACK0_REGRESSION_PASS	joint_q_profile always returns a rep_int_q column; the NaN fallback is unreachable
+phase35a/run_35b_diagnostic.py:cell_row	57	NANAGG	BENIGN	P36_TRACK0_REGRESSION_PASS	nanmedian over ALL bands (not only well-powered) drops NaN-rep bands uncounted, but at N=2584 every q <= 30 band has >= 50 pooled spacings, so no NaN occurs; and P36_TRACK0 item 3 gates on modal quadrant + a bit-match against run_35b_results.json made by this same function, so the match boolean cannot be moved by it
+phase36/kaneko_gcm.py:snapshot_fingerprint	98	EXC	FAIL_OPEN	P36_TRACK14_KANEKO_GCM,P36_UNIFYING_TAXONOMY	bare except: pass. A snapshot whose joint_q_profile / joint_quadrant_diagnostic raises is silently dropped, and rep_med (mean of per-snapshot medians) and the modal quad are taken over the survivors; nothing records how many of the ~30 snapshots per epsilon contributed (the same uncounted drop applies to snapshots with no well-powered band, line 95). Touches the repulsion-axis readout (rep_med/quad, sep_rep) of both claims; CV and mass<0.3 are computed before the try and are unaffected. Reachability not established: a local probe of all 14 epsilon cells did not finish in 15 min, so whether any snapshot raises is unmeasured
+phase36/kaneko_gcm.py:snapshot_fingerprint	100	NANR	COUNTED	P36_TRACK14_KANEKO_GCM,P36_UNIFYING_TAXONOMY	no surviving snapshot -> rep_med/quad None, printed as None in the epsilon table; sep_rep excludes None cells explicitly. Visible marking; the uncounted part is the per-snapshot drop at 98
+phase36/lanczos_local_measure.py:phi_exact	74	NANR	BENIGN	P36_LANCZOS_LOCAL_MEASURE_GATE	pattern matched the None newaxis in w[None, :]; not a failure path
+phase36/lanczos_local_measure.py:phi_from_measure	68	NANR	BENIGN	P36_LANCZOS_LOCAL_MEASURE_GATE	as phi_exact:74 (None is a newaxis index)
+phase36/track0_regression.py:main	196	EXC	BENIGN	P36_TRACK0_REGRESSION_PASS	an item that raises is set to False, the error recorded in RESULTS[error_*], and overall_pass becomes False (fails closed)
+phase36/track4_frontend.py:f1_crossing_intervals	90	NANR	COUNTED	P36_TRACK4_CONTINUOUS_FRONTEND,P36_TRACK4_F1_HILBERT	too few 2pi crossings -> None -> f1_readout None; in f1_run a None band/alpha is left out of band_sweep/alpha_sweep and counted by verdict F1_n_bands_measured / F1_n_alpha_measured (robustness needs >= 2); lambda_bracket keeps None entries (visible) and monotonicity needs >= 4; metal/insul None -> F1_separates False
+phase36/track4_frontend.py:f1_readout	101	NANR	COUNTED	P36_TRACK4_CONTINUOUS_FRONTEND,P36_TRACK4_F1_HILBERT	as f1_crossing_intervals:90
+phase36/track4_frontend.py:f1_readout	113	EXC	BENIGN	P36_TRACK4_CONTINUOUS_FRONTEND,P36_TRACK4_F1_HILBERT	a joint_q_profile failure drops only the optional rep_med/quad keys; F1 promotion booleans use W1d (computed before the try) and never read rep_med/quad
+phase36/track4_frontend.py:phi_t	75	NANR	BENIGN	P36_TRACK4_CONTINUOUS_FRONTEND,P36_TRACK4_F1_HILBERT	pattern matched the None newaxis index; not a failure path
+pll_bank.py:pll_bank_gpu	331	EXC	BENIGN	PREAMBLE_PLL_BANK_UNUSED	kernel-compile failure falls back to the CPU implementation of the same PLL bank; and the claim is a call-site census with no statistic
+railed.py:brody_q	145	NANR	BENIGN	FM_BOUNDED_FITTER_RAIL	missing key -> Bounded(value=None) (railed=False), but brody_q has no call site on the rail-count path: verify_pvc11_retention.py reads pvc-11.jsonl directly and fails on any null (arm E) and on a count != 1152 (arm D)
+railed.py:brody_q	146	GETD	BENIGN	FM_BOUNDED_FITTER_RAIL	flat-record fallback for the axes dict; and off the counting path as 145
+rigidgate/annotate_rates.py:main	78	GETD	BENIGN	RIGIDGATE_RATE_ANNOTATIONS	R2, R3 (gate_measured.json) and witness, hyper_arm (kag_measured.json) are all present at the pin; default unreachable (n_rows = 22 also reported)
+rigidgate/annotate_rates.py:main	79	GETD	BENIGN	RIGIDGATE_RATE_ANNOTATIONS	R2, R3 (gate_measured.json) and witness, hyper_arm (kag_measured.json) are all present at the pin; default unreachable (n_rows = 22 also reported)
+rigidgate/annotate_rates.py:main	80	GETD	BENIGN	RIGIDGATE_RATE_ANNOTATIONS	R2, R3 (gate_measured.json) and witness, hyper_arm (kag_measured.json) are all present at the pin; default unreachable (n_rows = 22 also reported)
+rigidgate/annotate_rates.py:main	81	GETD	BENIGN	RIGIDGATE_RATE_ANNOTATIONS	R2, R3 (gate_measured.json) and witness, hyper_arm (kag_measured.json) are all present at the pin; default unreachable (n_rows = 22 also reported)
+rigidgate/delta3_short_lever.py:d3_pair	53	NANR	BENIGN	DELTA3_GROWTH_FIX_NOT_CANDIDATE	delta3 returns None only for < 200 points or span <= L; here n >= 343 unit-mean points and L <= 40, so NaN is unreachable
+rigidgate/delta3_short_lever.py:main	81	NANAGG	BENIGN	DELTA3_GROWTH_FIX_NOT_CANDIDATE	no NaN can arise (see d3_pair:53), so the finite-mask removes nothing; note the FP dict carries no n if it ever did
+rigidgate/delta3_short_lever.py:main	82	SKIP	BENIGN	DELTA3_GROWTH_FIX_NOT_CANDIDATE	unreachable (as 81); would write an explicit error row
+rigidgate/delta3_short_lever.py:main	92	NANAGG	BENIGN	DELTA3_GROWTH_FIX_NOT_CANDIDATE	as 81
+rigidgate/delta3_short_lever.py:main	98	NANAGG	BENIGN	DELTA3_GROWTH_FIX_NOT_CANDIDATE	as 81 (GOE/clock/antithetic FP draws all finite)
+rigidgate/proposed_rule.py:deployed_cell	68	NANR	BENIGN	FM_ONESIDED_THRESHOLD_FAR_SIDE,RECON_ZETA_HYPER_RIGID,RIGIDGATE_ONE_SIDED_CLOCK_EARNS_RIGID_GUE	None = 'not RIGID_GUE, defer to the Poisson-side cells'; the rule's normal output, not a failure
+rigidgate/proposed_rule.py:rigid_cell	61	NANR	BENIGN	FM_ONESIDED_THRESHOLD_FAR_SIDE,RECON_ZETA_HYPER_RIGID,RIGIDGATE_ONE_SIDED_CLOCK_EARNS_RIGID_GUE	as deployed_cell:68 (documented hand-off value)
+run_dirichlet_edge.py:gamma1_norm	86	NANR	BENIGN	DIRICHLET_BULK_GUE_SPU	no character has an empty zero list (min 114 zeros of 630); unreachable. Would also show as gamma1_raw.n < n_real (same filter)
+run_dirichlet_edge.py:two_sample_ks	38	NANR	BENIGN	DIRICHLET_BULK_GUE_SPU	group sizes 92 / 538 >= 5; unreachable
+run_dirichlet_family.py:aggregate_pool	207	NANR	BENIGN	DIRICHLET_BULK_GUE_SPU	all three groups non-empty (4.05M / 566k / 3.49M pooled); unreachable. The size > 50 filter at 206 drops nothing either (recomputed: every character pools > 50)
+run_dirichlet_family.py:analytical_nns	57	SKIP	BENIGN	DIRICHLET_BULK_GUE_SPU	f_pll <= 1/2 bands excluded by design (fixed bank definition), not a failure
+run_dirichlet_family.py:analytical_nns	63	SKIP	BENIGN	DIRICHLET_BULK_GUE_SPU	recomputed from data/dirichlet_zeros.json: 0 bands dropped over 630 characters, and the pooled total 4,051,472 equals the banked aggregate n exactly
+run_dirichlet_family.py:analytical_nns	65	SKIP	BENIGN	DIRICHLET_BULK_GUE_SPU	unreachable after >= 11 sorted distinct heights
+run_earthquake_nns.py:parse_csv	60	NANR	BENIGN	USGS_ETAS_CLUSTERED	empty mag -> NaN affects only magnitude-band masks; the claim's mass03 is on the global catalogue (times only). 0 empty mags in the CSV
+run_earthquake_nns.py:parse_csv	61	NANR	BENIGN	USGS_ETAS_CLUSTERED	latitude never reaches the global statistic
+run_earthquake_nns.py:parse_csv	62	NANR	BENIGN	USGS_ETAS_CLUSTERED	longitude never reaches the global statistic
+run_earthquake_nns.py:parse_csv	63	EXC	BENIGN	USGS_ETAS_CLUSTERED	unparseable rows would be dropped uncounted, but all 37,284 rows of usgs_M45_5yr.csv parse (re-checked) and n_events = 37284 is reported; unreachable on the claim's data
+run_eeg_full.py:agg_print	146	NANR	BENIGN	EEG_THETA_FILTER_ARTIFACT	pools are defaultdict lists created only on append, so an empty pool never reaches agg_print; unreachable
+run_eeg_full.py:load_eeg	62	NANR	BENIGN	EEG_THETA_FILTER_ARTIFACT	subjects are admitted only with >= 14 EDFs (the full R01-R14 set), so a missing run file is unreachable for used subjects; a missing subject x condition would anyway appear as absent segment rows
+run_fungal_nns.py:detect_spikes	85	NANAGG	BENIGN	FUNGAL_INTRINSIC_CLUSTERING,PHYSBIO_FIRSTPASS_CLASSIFICATIONS	nanstd after nan_to_num: no NaN remains, so nothing is skipped
+run_fungal_nns.py:detect_spikes	107	SKIP	BENIGN	FUNGAL_INTRINSIC_CLUSTERING,PHYSBIO_FIRSTPASS_CLASSIFICATIONS	e <= s cannot occur after the start/end alignment; guard
+run_fungal_nns.py:detect_spikes	109	SKIP	BENIGN	FUNGAL_INTRINSIC_CLUSTERING,PHYSBIO_FIRSTPASS_CLASSIFICATIONS	minimum spike width is part of the detector definition (normal control flow), not a failure
+run_lmfdb_edge.py:two_sample_ks	55	NANR	BENIGN	LMFDB_EC_BULK_GUE	root-number groups n = 70 / 17 >= 5; unreachable
+run_lmfdb_family.py:aggregate_pool	208	GETD	BENIGN	LMFDB_EC_BULK_GUE	classification always set for every curve in the per-curve loop; default unreachable
+run_lmfdb_family.py:aggregate_pool	208	SKIP	BENIGN	LMFDB_EC_BULK_GUE	no curve is 'insufficient' (recomputed at height 200: every curve pools > 50; total 748,013 = banked aggregate n); per_curve records best anyway
+run_lmfdb_family.py:analytical_nns	73	SKIP	BENIGN	LMFDB_EC_BULK_GUE	f_pll <= 1/2 excluded by design
+run_lmfdb_family.py:analytical_nns	79	SKIP	BENIGN	LMFDB_EC_BULK_GUE	recomputed at height 200 over 87 curves: 0 bands dropped, pooled 748,013 = banked n
+run_lmfdb_family.py:analytical_nns	81	SKIP	BENIGN	LMFDB_EC_BULK_GUE	unreachable after >= 11 sorted distinct heights
+run_lmfdb_family.py:ks_to	91	NANR	BENIGN	LMFDB_EC_BULK_GUE	classify is only reached with >= 50 spacings; unreachable
+run_phase13_layer_sweep.py:main	103	SKIP	COUNTED	FM_FINDPEAKS_AUTOCORR_RHYTHM	layer with < 20 peaks written as a per_layer row with error='insufficient'
+run_phase13_layer_sweep.py:main	110	SKIP	COUNTED	FM_FINDPEAKS_AUTOCORR_RHYTHM	full_analysis error written into the layer's row
+run_phase13_layer_sweep.py:main	120	GETD	BENIGN	FM_FINDPEAKS_AUTOCORR_RHYTHM	pair_correlation_full always returns repulsion_integral; its 0.0 insufficient branch (t.size < 20) is unreachable because full_analysis requires >= 20 events
+run_phase13_layer_sweep.py:main	125	GETD	BENIGN	FM_FINDPEAKS_AUTOCORR_RHYTHM	print-only
+run_phase13_layer_sweep.py:main	125	NANR	BENIGN	FM_FINDPEAKS_AUTOCORR_RHYTHM	print-only
+run_phase13_layer_sweep.py:main	126	GETD	BENIGN	FM_FINDPEAKS_AUTOCORR_RHYTHM	print-only (as 120)
+run_phase15_calibrators.py:main	105	EXC	FAIL_OPEN	SYNTH_8CLASS_KNN	a generator that raises silently drops that (class, seed) from the parquet and so from KNN train/test, while phase15_seeds.json still lists all 5 seeds for the class (seeds_log is filled before the loop). Reachable for the file-backed zeta_first_2000 loader (missing odlyzko_zeros6.txt); the synthetic generators are pure numpy. Latent: banked parquet has all 8 synthetic classes x seeds 0-4 and zeta seed 0
+run_phase15_calibrators.py:main	139	NANAGG	BENIGN	SYNTH_8CLASS_KNN	re-checked on the banked parquet: 8200 well-powered rows before and after dropna (n = 2000 gives >= 50 pooled spacings in every non-underpowered band)
+run_phase15_calibrators.py:main	203	SKIP	BENIGN	SYNTH_8CLASS_KNN	plot-only
+run_phase15_cross_signal.py:load_binance	149	NANR	COUNTED	BINANCE_BTC_RANDOM,PHYSBIO_FIRSTPASS_CLASSIFICATIONS	no day file -> None -> main skips the signal with a printed message and it has no rows in the parquet; the claim's number is absent rather than substituted (visible absence)
+run_phase15_cross_signal.py:load_fungal_pool	164	EXC	COUNTED	FUNGAL_INTRINSIC_CLUSTERING	import failure -> None -> whole signal skipped (visible absence)
+run_phase15_cross_signal.py:load_fungal_pool	165	NANR	COUNTED	FUNGAL_INTRINSIC_CLUSTERING	as 164
+run_phase15_cross_signal.py:load_fungal_pool	173	EXC	BENIGN	FUNGAL_INTRINSIC_CLUSTERING	a per-file load failure would drop the file from the pool uncounted, but the identical load_fungal_csv loads all 18 CSVs (run_fungal_nns reports n_files = 18 of 18 found); unreachable on the claim's data
+run_phase15_cross_signal.py:load_fungal_pool	189	NANR	BENIGN	FUNGAL_INTRINSIC_CLUSTERING	pool has 35 units on the claim's data; unreachable
+run_phase15_cross_signal.py:load_solar_M_plus	133	NANR	COUNTED	SOLAR_INTRINSIC_RESIDUAL	missing CSV -> None -> signal skipped (visible absence)
+run_phase15_cross_signal.py:load_solar_M_plus	136	NANAGG	BENIGN	SOLAR_INTRINSIC_RESIDUAL	re-checked: 0 of 358,885 tstart values fail to parse, so dropna removes nothing
+run_phase15_cross_signal.py:load_solar_M_plus	138	NANR	BENIGN	SOLAR_INTRINSIC_RESIDUAL	9,750 M/X flares >= 100; unreachable
+run_phase15_cross_signal.py:main	217	EXC	COUNTED	BINANCE_BTC_RANDOM,NT_INSTRUMENT_VALIDATION,PHYSBIO_FIRSTPASS_CLASSIFICATIONS,ZETA_2000_GUE	loader exception -> signal skipped with a printed message and no parquet rows; each listed claim reads one signal, which is then absent rather than substituted
+run_phase15_cross_signal.py:main	220	SKIP	COUNTED	BINANCE_BTC_RANDOM,NT_INSTRUMENT_VALIDATION,PHYSBIO_FIRSTPASS_CLASSIFICATIONS,ZETA_2000_GUE	as 217
+run_phase15_cross_signal.py:main	262	GETD	BENIGN	BINANCE_BTC_RANDOM,NT_INSTRUMENT_VALIDATION,PHYSBIO_FIRSTPASS_CLASSIFICATIONS,ZETA_2000_GUE	plot colour
+run_phase17_extractor_arch_matrix.py:main	286	EXC	COUNTED	LLM_ATTN_TARGET_JUMPS_ARCH_DESCRIPTOR	an architecture that fails has no rows in the parquet (visible absence); the claim's per-arch rep median is then missing, not substituted
+run_phase17_extractor_arch_matrix.py:main	307	NANAGG	BENIGN	LLM_ATTN_TARGET_JUMPS_ARCH_DESCRIPTOR	per-extractor sigma-hat spread, not the claim's statistic (per-arch rep_int_q median); n_valid is reported anyway
+run_phase17_extractor_arch_matrix.py:main	308	SKIP	BENIGN	LLM_ATTN_TARGET_JUMPS_ARCH_DESCRIPTOR	as 307
+run_phase17_extractor_arch_matrix.py:main	311	NANR	BENIGN	LLM_ATTN_TARGET_JUMPS_ARCH_DESCRIPTOR	as 307 (spread NaN with n_valid recorded)
+run_phase17_extractor_arch_matrix.py:main	328	NANAGG	BENIGN	LLM_ATTN_TARGET_JUMPS_ARCH_DESCRIPTOR	as 307
+run_phase17_extractor_arch_matrix.py:run_architecture_extractors	136	EXC	COUNTED	LLM_ATTN_TARGET_JUMPS_ARCH_DESCRIPTOR	extractor failure written as a row with NaN, flagged=True and the error string
+run_phase17_extractor_arch_matrix.py:run_architecture_extractors	141	NANR	COUNTED	LLM_ATTN_TARGET_JUMPS_ARCH_DESCRIPTOR	as 136 (row marked by error and flagged)
+run_phase17_extractor_arch_matrix.py:run_architecture_extractors	142	NANR	COUNTED	LLM_ATTN_TARGET_JUMPS_ARCH_DESCRIPTOR	as 136 (row marked by error and flagged)
+run_phase17_extractor_arch_matrix.py:run_architecture_extractors	143	NANR	COUNTED	LLM_ATTN_TARGET_JUMPS_ARCH_DESCRIPTOR	as 136 (row marked by error and flagged)
+run_phase17_extractor_arch_matrix.py:run_architecture_extractors	147	SKIP	COUNTED	LLM_ATTN_TARGET_JUMPS_ARCH_DESCRIPTOR	< 50 events written as a row with n and error='underpowered' (banked: Qwen/Phi-3 target_jumps n = 139 / 55, both measured)
+run_phase17_extractor_arch_matrix.py:run_architecture_extractors	154	NANR	COUNTED	LLM_ATTN_TARGET_JUMPS_ARCH_DESCRIPTOR	as 147
+run_phase17_extractor_arch_matrix.py:run_architecture_extractors	155	NANR	COUNTED	LLM_ATTN_TARGET_JUMPS_ARCH_DESCRIPTOR	as 147
+run_phase17_extractor_arch_matrix.py:run_architecture_extractors	156	NANR	COUNTED	LLM_ATTN_TARGET_JUMPS_ARCH_DESCRIPTOR	as 147
+run_phase17_extractor_arch_matrix.py:run_architecture_extractors	163	NANR	BENIGN	LLM_ATTN_TARGET_JUMPS_ARCH_DESCRIPTOR	with >= 50 events every q band has n_events_q >= 30, so `well` is never empty; unreachable. Per-band NaN rep (the joint_q_profile 801 mechanism) needs < 50 pooled spacings, also unreachable at n >= 50 with q_max = 30
+run_phase17_limits.py:main	66	NANR	BENIGN	SYNTH_PURE_CLASS_RECOVERY	truth values 1.0 / 2.0 / 0.10 / 7 are all non-zero; unreachable
+run_phase17_limits.py:main	87	SKIP	BENIGN	SYNTH_PURE_CLASS_RECOVERY	every class has rows; plot-only
+run_phase17_limits.py:main	119	SKIP	BENIGN	SYNTH_PURE_CLASS_RECOVERY	every class has rows; unreachable
+run_phase17_pure_recovery.py:main	149	SKIP	BENIGN	SYNTH_PURE_CLASS_RECOVERY	every class is generated; unreachable (and len(summary) is printed)
+run_phase17_pure_recovery.py:main	173	SKIP	BENIGN	SYNTH_PURE_CLASS_RECOVERY	plot-only
+run_phase17_pure_recovery.py:main	177	SKIP	BENIGN	SYNTH_PURE_CLASS_RECOVERY	plot-only
+run_phase17_real_signal_recovery.py:main	164	EXC	COUNTED	NT_INSTRUMENT_VALIDATION,PRIMES_SIGMA_HAT	loader failure -> no row for that signal (visible absence in the parquet); the claim's sigma-hat is then missing, not substituted
+run_phase17_real_signal_recovery.py:main	167	SKIP	COUNTED	NT_INSTRUMENT_VALIDATION,PRIMES_SIGMA_HAT	< 50 events written as a row with n = 0, flagged, error='insufficient'
+run_phase17_real_signal_recovery.py:main	170	NANR	COUNTED	NT_INSTRUMENT_VALIDATION,PRIMES_SIGMA_HAT	as 167
+run_phase17_real_signal_recovery.py:main	206	SKIP	BENIGN	NT_INSTRUMENT_VALIDATION,PRIMES_SIGMA_HAT	print loop over absent rows (normal control flow)
+run_phase17_real_signal_recovery.py:main	217	SKIP	BENIGN	NT_INSTRUMENT_VALIDATION,PRIMES_SIGMA_HAT	as 206
+run_phase17_real_signal_recovery.py:main	225	SKIP	BENIGN	NT_INSTRUMENT_VALIDATION,PRIMES_SIGMA_HAT	as 206
+run_phase17_real_signal_recovery.py:main	231	NANAGG	BENIGN	NT_INSTRUMENT_VALIDATION,PRIMES_SIGMA_HAT	forest-plot only
+run_phase17_real_signal_recovery.py:main	250	GETD	BENIGN	NT_INSTRUMENT_VALIDATION,PRIMES_SIGMA_HAT	plot colour
+run_phase17_real_signal_recovery.py:main	258	GETD	BENIGN	NT_INSTRUMENT_VALIDATION,PRIMES_SIGMA_HAT	plot colour
+run_phase17_threshold_induction.py:measure	88	NANR	COUNTED	FM_THRESHOLD_UPCROSSING_TR	< 30 events -> row with underpowered=True; the aggregate excludes it and n_seeds counts valid seeds (banked: none underpowered)
+run_phase17_threshold_induction.py:measure	89	NANR	COUNTED	FM_THRESHOLD_UPCROSSING_TR	as 88
+run_phase17_threshold_induction.py:measure	92	NANR	BENIGN	FM_THRESHOLD_UPCROSSING_TR	with >= 30 events the q = 1 band alone has n_events_q >= 30, so `well` is never empty; unreachable (banked: all 25 rows finite)
+run_phase17_threshold_induction.py:measure	101	NANR	BENIGN	FM_THRESHOLD_UPCROSSING_TR	as 92
+run_phase18_finding_validation.py:load_dirichlet_pooled	151	GETD	BENIGN	ARITH_POOLED_LONGRANGE_MARGINAL_ONLY	every record has a 'zeros' key; default unreachable
+run_phase18_finding_validation.py:load_dirichlet_pooled	152	SKIP	BENIGN	ARITH_POOLED_LONGRANGE_MARGINAL_ONLY	min zero count is 114 (Dirichlet) / 233 below height 200 (LMFDB); unreachable
+run_phase18_finding_validation.py:load_dirichlet_pooled	156	SKIP	BENIGN	ARITH_POOLED_LONGRANGE_MARGINAL_ONLY	unreachable after >= 5 distinct sorted heights
+run_phase18_finding_validation.py:load_lmfdb_pooled	128	GETD	BENIGN	ARITH_POOLED_LONGRANGE_MARGINAL_ONLY	every record has a 'zeros' key; default unreachable
+run_phase18_finding_validation.py:load_lmfdb_pooled	129	SKIP	BENIGN	ARITH_POOLED_LONGRANGE_MARGINAL_ONLY	min zero count is 114 (Dirichlet) / 233 below height 200 (LMFDB); unreachable
+run_phase18_finding_validation.py:load_lmfdb_pooled	133	SKIP	BENIGN	ARITH_POOLED_LONGRANGE_MARGINAL_ONLY	unreachable after >= 5 distinct sorted heights
+run_phase20_classification.py:main	184	SKIP	BENIGN	PHASE20_BGP_POC	claim PHASE20_BGP_POC states no statistic (exploratory status line), so nothing reaches one; missing quiescent parquet is printed
+run_phase20_classification.py:main	205	SKIP	BENIGN	PHASE20_BGP_POC	claim PHASE20_BGP_POC states no statistic (exploratory status line), so nothing reaches one; missing event parquet is printed
+run_phase20_classification.py:main	211	SKIP	BENIGN	PHASE20_BGP_POC	claim PHASE20_BGP_POC states no statistic (exploratory status line), so nothing reaches one; empty trajectory is printed
+run_phase20_classification.py:main	234	SKIP	BENIGN	PHASE20_BGP_POC	claim PHASE20_BGP_POC states no statistic (exploratory status line), so nothing reaches one; (a collector without a baseline would drop silently from the descriptor table / R^2)
+run_phase20_classification.py:main	266	SKIP	BENIGN	PHASE20_BGP_POC	claim PHASE20_BGP_POC states no statistic (exploratory status line), so nothing reaches one; insufficient-data R^2 is printed
+run_phase20_classification.py:main	272	NANR	BENIGN	PHASE20_BGP_POC	claim PHASE20_BGP_POC states no statistic (exploratory status line), so nothing reaches one; zero-variance R^2 printed as nan
+run_phase20_classification.py:main	297	GETD	BENIGN	PHASE20_BGP_POC	plot colour
+run_phase20_classification.py:main	331	SKIP	BENIGN	PHASE20_BGP_POC	plot-only
+run_phase9.py:load_earthquakes_unfolded	117	NANAGG	BENIGN	PHYSBIO_FIRSTPASS_CLASSIFICATIONS	re-checked with pandas: 0 of 37,284 USGS times coerce to NaT, so dropna removes nothing
+run_phase9.py:load_fungal_pool	86	EXC	BENIGN	PHYSBIO_FIRSTPASS_CLASSIFICATIONS	a per-file load failure would drop the file uncounted, but the identical loader loads all 18 CSVs (run_fungal_nns n_files = 18); unreachable on the claim's data
+survey/mask_kag.py:kag	92	SKIP	COUNTED	SURVEY_MASK_SELECTION_DISCIPLINE	a tile with < 500 data points is skipped; each kept tile is a row with ra0/dec0/n_d, so a skipped tile is a visible absence in the gate output
+survey/mask_kag.py:run_tile	61	NANAGG	FAIL_OPEN	SURVEY_MASK_SELECTION_DISCIPLINE	g bins with non-finite (DD = 0) or <= 25 effective DD pairs are silently left out of zs, so the D1 gate's worst_z and mean_z are computed over fewer bins, with no per-tile count of excluded bins in the rows. Reachable at the smallest separations (0.05-0.10 deg) in sparse tiles near the 500-point floor (~30 expected pairs in a 10x10-deg tile). Direction: removes chances to exceed 4.5, i.e. favours PASS on the must-read-1 arm; F and its z are unaffected
+survey/tiling.py:build_tiles	57	SKIP	BENIGN	SURVEY_DESI_LRG_CLASS_MEASURED	polar-row guard; footprint construction, not a failure
+survey/tiling.py:build_tiles	61	SKIP	BENIGN	SURVEY_DESI_LRG_CLASS_MEASURED	empty dec row; normal control flow
+survey/tiling.py:build_tiles	70	SKIP	BENIGN	SURVEY_DESI_LRG_CLASS_MEASURED	sealed pre-measurement acceptance rule (effective area >= 60% of nominal) defining the tile population, not a failure path
+thermo/gauss_thermo.py:GaussOperator.leading_perron	243	SKIP	BENIGN	GAUSS_PRESSURE_LARGE_PQ_TRANSITION,MULTIFRACTAL_LYAPUNOV_SPECTRUM	an eigenvector column cannot be identically zero; guard. Off-hit: lines 252-253 silently fall back to the power-iteration eigenvalue (the pollution-prone one) when no sign-definite vector is found, with nothing marking it
+thermo/tier1_compare.py:main	81	GETD	BENIGN	TIER1_DIM_EA_PREDICTION	every control_exact row is created with digits_vs_published; default 99 unreachable
+transition_diagnostic.py:characterize_transition	465	NANAGG	BENIGN	P36_TRACK11_CHIALVO	non-finite trajectory feature reported as None (marked); the Chialvo claim rests on rep_med separation, not on these features
+transition_diagnostic.py:characterize_transition	466	NANAGG	BENIGN	P36_TRACK11_CHIALVO	as 465
+universality.py:compute_nns	111	NANR	BENIGN	BRIDGE_TRANSITIONS_GLUE,HOLONOMY_P1_UNFOLD_WINDOW	NaN result carries an explicit 'insufficient' label; unreachable on the zeta windows (thousands of zeros) and the trended-GUE draws
+universality.py:compute_nns	116	NANR	BENIGN	BRIDGE_TRANSITIONS_GLUE,HOLONOMY_P1_UNFOLD_WINDOW	as 111 ('empty' label)

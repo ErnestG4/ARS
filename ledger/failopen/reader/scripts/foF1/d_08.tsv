@@ -1,0 +1,11 @@
+cross_substrate/brocot_filter_worth_it.py:score	155	SKIP	BENIGN	none	a sideband with zero Bessel energy adds nothing to the coincidence mass; skipping it is identical to adding 0
+cross_substrate/brocot_filter_worth_it.py:score	158	SKIP	BENIGN	none	excludes a sideband folded to ~0 Hz (no pitch to coincide on); a model definition, not a failure
+cross_substrate/brocot_gap_alphabet.py:pearson_ci	184	SKIP	BENIGN	none	drops bootstrap resamples with a constant variable (correlation undefined); with ~255 distinct alphas a constant resample is unreachable, and only the CI, not the retention statistic, would move
+cross_substrate/brocot_horizon_extensions.py:has_coincidence	116	SKIP	BENIGN	none	exact-integer DP: excluding a = 0 on the carrier is the definition of a ratio-pinned solution
+cross_substrate/brocot_horizon_extensions.py:has_coincidence	119	GETD	BENIGN	none	dict accumulator default 0 in the DP; not a failure path
+cross_substrate/brocot_horizon_extensions.py:has_coincidence	123	GETD	BENIGN	none	a sum of 0 that is unreachable means no solution; the 0 default is the correct count
+cross_substrate/brocot_horizon_extensions.py:has_coincidence	124	GETD	BENIGN	none	as 123
+cross_substrate/brocot_horizon_resolution.py:cv_max	81	NANAGG	BENIGN	none	waypoint sequences are drawn only from `below`, a subset of the nodes with finite U, so every step is finite; the filter never drops anything
+cross_substrate/brocot_horizon_resolution.py:cv_max	83	NANR	BENIGN	none	< 2 steps -> NaN CV, whose NaN reduction R3 would read as 'bar not met' (a fail-open shape on the verdict); unreached: all 4 indices are MEASURED with finite cv_ratio / cv_timbral / reduction (0.92 / 1.48 / 1.03 / 1.74)
+cross_substrate/brocot_horizon_resolution.py:u_of	74	NANR	COUNTED	BROCOT_PUNCTUATION_SCALE_FREE	< 20 partials -> NaN, and the node is excluded from `usable` before waypoints are picked, with n_usable written per index (286 at I = 0.9 vs 287 at the others, so the one exclusion is visible)
+cross_substrate/brocot_horizon_resolution.py:u_of	76	NANR	COUNTED	BROCOT_PUNCTUATION_SCALE_FREE	as 74 (unbounded fit None -> NaN -> excluded and counted out of n_usable)

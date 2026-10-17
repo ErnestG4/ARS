@@ -1,0 +1,10 @@
+cross_substrate/brocot_masked_horizon.py:lattice	188	SKIP	BENIGN	none	an exactly-zero Bessel product contributes nothing; skipping it is identical to adding 0
+cross_substrate/brocot_masked_horizon.py:lattice	192	SKIP	BENIGN	none	audio-band restriction (20 Hz - 16 kHz) is the model's definition of the audible lattice, not a failure
+cross_substrate/brocot_masked_horizon.py:witness_audible	216	NANR	BENIGN	none	the 13 probed ratios are below the horizon (max(p, q) <= 2B), so the witness orders are <= B and None is unreachable
+cross_substrate/brocot_musical_depth.py:measure	102	SKIP	BENIGN	none	every brocot_perAlpha row carries a float D (approx_D always returns one), and `total` excludes the same rows, so nothing is removed
+cross_substrate/brocot_musical_depth.py:measure	105	SKIP	COUNTED	BROCOT_DEPTHS_IS_MODULATION_INDEX	too few partials -> dropped += 1; dropped / of are written per index and any drop sets status SELECTION_BIASED (n < 30 -> NOT_MEASURABLE)
+cross_substrate/brocot_musical_depth.py:measure	109	SKIP	COUNTED	BROCOT_DEPTHS_IS_MODULATION_INDEX	as 105 (unbounded fit None -> dropped += 1, status SELECTION_BIASED)
+cross_substrate/brocot_musical_depth.py:measure	134	SKIP	BENIGN	none	drops degenerate bootstrap resamples (top tertile < 10 or constant D) from the CI; with n >= 30 the top tertile always holds >= 10 and a constant-D tertile is not reachable on the perAlpha D values; CI-only
+cross_substrate/brocot_musical_depth.py:measure	145	NANR	COUNTED	BROCOT_DEPTHS_IS_MODULATION_INDEX	< 5 qualifying classes -> partial_rho_class NaN, with n_classes written beside it
+cross_substrate/brocot_parent_theorem.py:minimisers	148	SKIP	BENIGN	none	the zero vector is excluded by the definition of a minimiser; not a failure path
+cross_substrate/brocot_parent_theorem.py:parent	193	NANR	COUNTED	BROCOT_PERCEPTUAL_PARENT_THEOREM	a2 = 0 (minimiser names no rational) -> None; the caller counts these as skipped_no_rational per population ('untested, counted as such'), outside the 37016/37023 tally
