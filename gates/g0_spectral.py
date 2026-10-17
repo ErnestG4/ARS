@@ -47,8 +47,26 @@ def score_bins(B, target, margin):
     return C.equivalence(m, se, target, margin)
 
 
-def two_sizes(gate, tag, R, per_rep):
-    """Replicate-level rows for R and 2R (2R reuses the first R chunks: seeds are per replicate)."""
+PILOTS = {}
+
+
+def two_sizes(gate, tag, R, per_rep, specs=None):
+    """Replicate-level rows for R and 2R (2R reuses the first R chunks: seeds are per replicate).
+    D5: specs = [(column slice, margin, scale or None)]; R is raised to the pilot-powered count, the strictest
+    over the specs (a relative margin is applied to the columns divided by their scale)."""
+    if specs:
+        P = np.array([np.atleast_1d(per_rep(C.PILOT_OFFSET + i)) for i in range(50)])
+        need, recs = R, []
+        for sl, margin, scale in specs:
+            cols = P[:, sl] if scale is None else P[:, sl] / np.asarray(scale)[None, :]
+            sd = cols.std(axis=0, ddof=1).max()
+            z = C.z_simultaneous(cols.shape[1])
+            r_need = int(np.ceil((2 * z * sd / margin) ** 2))
+            recs.append(dict(margin=margin, worst_sd=float(sd), z_sim=z, R_needed=r_need))
+            need = max(need, r_need)
+        PILOTS[f"{gate}/{tag}"] = dict(R_d1=R, R=need, specs=recs)
+        print(f"{gate} {tag}: D5 pilot -> R={need} (D1 {R})", flush=True)
+        R = need
     ck = C.Checkpoint(gate, tag)
     full = ck.run(int(np.ceil(2 * R / CHUNK)), lambda c: np.array([per_rep(r) for r in range(c * CHUNK, min(2 * R, (c + 1) * CHUNK))]))
     return full[:R], full
@@ -74,7 +92,7 @@ def row_poisson():
         return stat(unfold.semicircle_unfold(ev, rad).x)
 
     out = {}
-    for lab, A in zip(("R", "2R"), two_sizes(gate, "poisson", R, per_rep)):
+    for lab, A in zip(("R", "2R"), two_sizes(gate, "poisson", R, per_rep, [(slice(2, 3), 0.02, None)])):
         ks_ok = int(np.sum(A[:, 0] <= A[:, 1]))
         okm, rows, _ = C.equivalence([A[:, 2].mean()], [A[:, 2].std(ddof=1) / np.sqrt(len(A))], [1.0], 0.02)
         out[lab] = dict(ks_within_crit=ks_ok, n=len(A), need=int(np.ceil(0.95 * len(A))), mean_S=rows[0],
@@ -129,7 +147,11 @@ def row_jitter():
             Sp = sf.structure_factor(x, [1.0, 2.0], K=K)
             return np.concatenate([bin_means(S, fg, bins), Sp / picket])
         res = {}
-        for lab, A in zip(("R", "2R"), two_sizes(gate, f"sigma{sigma}", R, per_rep)):
+        nb0 = len(bins)
+        ms0 = [m for m in (1, 2) if refs.bragg_weight(m, sigma) * picket[m - 1] >= 100]
+        specs = [(slice(0, nb0), 0.03, None)] + ([(slice(nb0 + ms0[0] - 1, nb0 + ms0[-1]), 0.05,
+                                                   refs.bragg_weight(ms0, sigma))] if ms0 else [])
+        for lab, A in zip(("R", "2R"), two_sizes(gate, f"sigma{sigma}", R, per_rep, specs)):
             nb = len(bins)
             tgt = np.array([refs.jitter_diffuse(np.linspace(a, b, 101), sigma).mean() for a, b in bins])
             okb, rowb, _ = score_bins(A[:, :nb], tgt, 0.03)
@@ -170,7 +192,7 @@ def _rmt_row(gate, kind, sizes, target_fn, margin, witness):
             return bin_means(sf.structure_factor(x, fg, K=K), fg, taus)
         tgt = np.array([target_fn(np.linspace(a, b, 101)).mean() for a, b in taus])
         res = {}
-        for lab, A in zip(("R", "2R"), two_sizes(gate, f"{kind}_N{N}", R, per_rep)):
+        for lab, A in zip(("R", "2R"), two_sizes(gate, f"{kind}_N{N}", R, per_rep, [(slice(None), margin, None)])):
             ok, rows, z = score_bins(A, tgt, margin)
             res[lab] = dict(passed=ok, z=z, worst=max(rows, key=lambda r: abs(r["mean"] - r["target"])),
                             failing_bins=[(taus[i], r) for i, r in enumerate(rows) if not r["ok"]])
@@ -238,7 +260,8 @@ def row_gue_local():
         nb = len(taus)
         tgt = np.array([refs.K_gue(np.linspace(a, b, 101)).mean() for a, b in taus])
         res = {}
-        for lab, A in zip(("R", "2R"), two_sizes(gate, f"N{N}", R, per_rep)):
+        for lab, A in zip(("R", "2R"), two_sizes(gate, f"N{N}", R, per_rep,
+                                                [(slice(0, nb), 0.04, None), (slice(nb, 2 * nb), 0.03, None)])):
             ok1, rows1, _ = score_bins(A[:, :nb], tgt, 0.04)
             ok2, rows2, _ = score_bins(A[:, nb:], np.zeros(nb), 0.03)
             res[lab] = dict(passed=bool(ok1 and ok2), vs_K_gue=ok1, vs_semicircle_same_matrices=ok2,
@@ -271,6 +294,7 @@ ROWS = {"poisson": row_poisson, "picket": row_picket, "jitter": row_jitter, "gue
 def main():
     C.cap_memory(min(16, C.mem_available_gb() * 0.5))
     gate, out, ok, wfail, conv = ROWS[sys.argv[1]]()
+    out["pilot_D5"] = PILOTS
     out.update(gate=gate, passed=bool(ok), witness_fails_as_required=bool(wfail), convergence_agrees=bool(conv),
                outcome=("PASS" if ok and wfail and conv else "VOID" if not (wfail and conv) else "FAIL"))
     C.audit_imports()

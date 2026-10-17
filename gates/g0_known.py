@@ -20,6 +20,11 @@ def row_coe():
             _, U = refs.cue(N, C.rng(gate, N, r))
             return refs.coe_from(U)
         res = {}
+        ex = refs.coe_S(np.arange(1, 2 * N + 1), N)
+        edges0 = np.arange(0, 2 * N + 1, N // 16)
+        R, res["pilot_D5"] = C.powered_R(lambda r, N=N, ex=ex, e=edges0: g0_cue.block_row(coe_phases(r), N, ex, e, r),
+                                         R, g0_cue.MARGIN)                                  # D5
+        print(gate, N, "D5 pilot -> R =", R, flush=True)
         for lab, RR in (("R", R), ("2R", 2 * R)):
             B, edges = g0_cue.block_stats(coe_phases, N, RR, f"coe_N{N}", exact_fn=refs.coe_S, gate=gate)
             ok, rows, z = g0_cue.score(B, edges, N)

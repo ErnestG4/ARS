@@ -112,3 +112,17 @@ def write_result(gate, payload):
     txt = json.dumps(payload, indent=1, default=float) + "\n"
     (d / "result.json").write_text(txt)
     return hashlib.sha256(txt.encode()).hexdigest()
+
+
+PILOT_OFFSET = 1_000_000
+
+
+def powered_R(per_rep, R_d1, margin, n_bins_hint=None, pilot_n=50):
+    """D5: R = max(R_D1, ceil((2 z_sim SE1 / margin)^2)), SE1 = the pilot's worst per-replicate sd over bins.
+    per_rep(r) returns the row's per-replicate bin vector. Returns (R, pilot record)."""
+    P = np.array([np.atleast_1d(per_rep(PILOT_OFFSET + i)) for i in range(pilot_n)])
+    sd = P.std(axis=0, ddof=1)
+    nb = P.shape[1] if n_bins_hint is None else n_bins_hint
+    z = z_simultaneous(nb)
+    R = int(max(R_d1, np.ceil((2 * z * sd.max() / margin) ** 2)))
+    return R, dict(pilot_n=pilot_n, worst_sd=float(sd.max()), z_sim=z, margin=margin, R_d1=R_d1, R=R)

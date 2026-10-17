@@ -390,8 +390,9 @@ For taper j = 1..K, with h_j a taper function on the record [x_1, x_N]:
   - So a correct engine fails with high probability: the gate had no equivalence power.
   - D1's results are kept in `gates/results/sealed_fail/`.
 - **Rule** (all equivalence rows):
-  - Each row first runs a **pilot** of 50 replicates on seed base 20261019, disjoint from both the gate and
-    the validation seeds.
+  - Each row first runs a **pilot** of 50 replicates with replicate words 10⁶ … 10⁶ + 49. These are disjoint from
+    the gate replicates (0 … 2R − 1) and from the validation seed base. (Set before any D5 run, replacing a
+    separate seed base, so that every row's own generator is reused unchanged.)
   - The replicate count is R = max(R_D1, ⌈(2 · z_sim · SE₁ / δ)²⌉). SE₁ is the pilot's per-replicate sd of
     the row's worst bin and δ is the row's margin, so z_sim·SE ≤ δ/2 at R.
   - Margins are unchanged. They state the accuracy the engine must have; only R moves.

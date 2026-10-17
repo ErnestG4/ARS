@@ -20,6 +20,14 @@ MARGIN = 0.03
 CHUNK = 50
 
 
+def block_row(th, N, exact, edges, r):
+    """One replicate: untapered S(n/N) on eigenphases th, as 32 block means of S/exact."""
+    f = np.arange(1, 2 * N + 1) / N
+    S = sf.structure_factor(N * th / (2 * np.pi), f, K=0, record=(0.0, float(N)), lam=1.0, seed=r)
+    ratio = S / exact
+    return [ratio[edges[b]:edges[b + 1]].mean() for b in range(len(edges) - 1)]
+
+
 def block_stats(phases_fn, N, R, tag, exact_fn=refs.cue_S, gate=GATE):
     n = np.arange(1, 2 * N + 1)
     f = n / N
@@ -28,13 +36,7 @@ def block_stats(phases_fn, N, R, tag, exact_fn=refs.cue_S, gate=GATE):
     edges = np.arange(0, 2 * N + 1, N // 16)
 
     def chunk(c):
-        rows = []
-        for r in range(c * CHUNK, min(R, (c + 1) * CHUNK)):
-            th = phases_fn(r)
-            S = sf.structure_factor(N * th / (2 * np.pi), f, K=0, record=(0.0, float(N)), lam=1.0, seed=r)
-            ratio = S / exact
-            rows.append([ratio[edges[b]:edges[b + 1]].mean() for b in range(nb)])
-        return np.array(rows)
+        return np.array([block_row(phases_fn(r), N, exact, edges, r) for r in range(c * CHUNK, min(R, (c + 1) * CHUNK))])
 
     ck = C.Checkpoint(gate, tag)
     B = ck.run(int(np.ceil(R / CHUNK)), chunk)            # (R, 32)
@@ -53,8 +55,18 @@ def main():
     C.cap_memory(min(16, C.mem_available_gb() * 0.5))
     out = {"gate": GATE, "margin_relative": MARGIN, "sizes": {}}
     all_ok, witness_ok, conv_ok = True, True, True
-    for N, R in SIZES.items():
+    for N, R_d1 in SIZES.items():
         res = {}
+        nb = 32
+        edges = np.arange(0, 2 * N + 1, N // 16)
+        n_ = np.arange(1, 2 * N + 1)
+        ex = refs.cue_S(n_, N)
+
+        def pilot_rep(r, N=N, ex=ex, edges=edges):
+            return block_row(refs.cue(N, C.rng(GATE, N, r))[0], N, ex, edges, r)
+        R, pilot = C.powered_R(pilot_rep, R_d1, MARGIN)        # D5
+        res["pilot_D5"] = pilot
+        print(f"N={N}: D5 pilot -> R={R} (D1 {R_d1})", flush=True)
         for label, RR in (("R", R), ("2R", 2 * R)):
             def cue_phases(r, N=N):
                 th, _ = refs.cue(N, C.rng(GATE, N, r))
