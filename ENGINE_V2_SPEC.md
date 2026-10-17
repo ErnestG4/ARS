@@ -381,3 +381,19 @@ For taper j = 1..K, with h_j a taper function on the record [x_1, x_N]:
     whether the warp is tolerable.
   - (iii) G2's c\* and G4's planted locking move to physical mode accordingly.
   - (iv) The limit is stated in every reading rule.
+
+### D5 (2026-10-17): equivalence power rule, after seeing the G0.CUE D1 FAIL at N = 64 and 256
+- **What D1 did.** The engine matched every CUE block to within 1.4%: block means 0.986–1.012, SE ≈ 0.0055
+  at 2R. The gate failed because D1 sized R so that the simultaneous CI half-width (z ≈ 3.4 over 32 blocks)
+  was **just** inside the ±0.03 margin.
+  - That leaves about 0.003 for the block mean's own scatter, which has sd ≈ 0.008 at R.
+  - So a correct engine fails with high probability: the gate had no equivalence power.
+  - D1's results are kept in `gates/results/sealed_fail/`.
+- **Rule** (all equivalence rows):
+  - Each row first runs a **pilot** of 50 replicates on seed base 20261019, disjoint from both the gate and
+    the validation seeds.
+  - The replicate count is R = max(R_D1, ⌈(2 · z_sim · SE₁ / δ)²⌉). SE₁ is the pilot's per-replicate sd of
+    the row's worst bin and δ is the row's margin, so z_sim·SE ≤ δ/2 at R.
+  - Margins are unchanged. They state the accuracy the engine must have; only R moves.
+  - The pilot's numbers are written to the result before the gate replicates run.
+- **Convergence** (§7) still compares R with 2R.
