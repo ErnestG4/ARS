@@ -1,0 +1,28 @@
+==============================================================================
+Phase 34f-G — 3-D Bianchi pipeline synthetic validation
+==============================================================================
+§D.0a DATA-AVAILABILITY GATE FIRED: Then 2003 Picard eigenvalue
+list (13,950 values) unavailable; only ~60 OCR-mangled samples in
+the PDF.  This validates the methodology pipeline on synthetic
+spectra with known ground truth; substantive 34f-G bulk-NNS is
+DATA_ACQUISITION_BLOCKED until the Then 2003 list is obtained.
+
+Picard volume = 0.305322
+
+  [           poisson] ⟨s⟩=1.0149 primary=          BL rep_med=0.023 ρ=0.444±0.008
+  [         goe_beta1] ⟨s⟩=1.0002 primary=          TR rep_med=0.343 ρ=0.751±0.005
+  [  berry_robnik_0p3] ⟨s⟩=1.0333 primary=          BL rep_med=0.039 ρ=0.489±0.007
+
+==============================================================================
+Pipeline validation gates
+==============================================================================
+             unfolding_correct: True
+         poisson_classifies_BL: True
+             goe_classifies_TR: True
+            poisson_rho_near_0: False
+                goe_rho_near_1: True
+               br_rho_near_0p3: False
+
+  → PIPELINE_VALIDATION_PARTIAL — review gate failures
+
+→ wrote /tmp/claude-1000/-home-combust-fmexplorer-criticality-tool/39344442-c36a-4258-938f-783a6294c9c4/scratchpad/step3c/before/data/phase34f_results/pipeline_validation.json

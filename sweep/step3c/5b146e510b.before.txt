@@ -1,0 +1,59 @@
+...FFFF....                                                              [100%]
+=================================== FAILURES ===================================
+__________ test_value_trim_removes_outliers_where_positional_does_not __________
+
+    def test_value_trim_removes_outliers_where_positional_does_not():
+        import sys as _s
+        _s.path.insert(0, os.path.join(ROOT, "phase35a"))
+>       from unfold_rotnum import spacings, spacings_value_trimmed
+E       ImportError: cannot import name 'spacings_value_trimmed' from 'unfold_rotnum' (/tmp/claude-1000/-home-combust-fmexplorer-criticality-tool/39344442-c36a-4258-938f-783a6294c9c4/scratchpad/step3c/before/phase35a/unfold_rotnum.py)
+
+tests/test_known_defects.py:131: ImportError
+__________ test_berry_robnik_flags_every_calibrator_as_rail_proximate __________
+
+    def test_berry_robnik_flags_every_calibrator_as_rail_proximate():
+        import sys as _s
+        _s.path.insert(0, os.path.join(ROOT, "cross_substrate"))
+>       from cross_substrate.axes import I9_berry_robnik_rail_flag
+E       ImportError: cannot import name 'I9_berry_robnik_rail_flag' from 'cross_substrate.axes' (/tmp/claude-1000/-home-combust-fmexplorer-criticality-tool/39344442-c36a-4258-938f-783a6294c9c4/scratchpad/step3c/before/cross_substrate/axes.py)
+
+tests/test_known_defects.py:142: ImportError
+_______________ test_windowed_unfold_removes_drift_global_leaves _______________
+
+    def test_windowed_unfold_removes_drift_global_leaves():
+        import sys as _s
+        _s.path.insert(0, os.path.join(ROOT, "phase22a"))
+>       from ars_classify import unfold_unit_mean, unfold_unit_mean_windowed
+E       ImportError: cannot import name 'unfold_unit_mean_windowed' from 'ars_classify' (/tmp/claude-1000/-home-combust-fmexplorer-criticality-tool/39344442-c36a-4258-938f-783a6294c9c4/scratchpad/step3c/before/phase22a/ars_classify.py)
+
+tests/test_known_defects.py:151: ImportError
+______________ test_pair_correlation_warns_on_non_unit_mean_input ______________
+
+    def test_pair_correlation_warns_on_non_unit_mean_input():
+        import warnings
+        from arithmetic_toolkit import pair_correlation_full
+        rng = np.random.default_rng(4)
+        with warnings.catch_warnings(record=True) as w:
+            warnings.simplefilter("always")
+            pair_correlation_full(np.cumsum(rng.exponential(0.3, 3000)))
+>           assert any("rate-contaminated" in str(x.message) for x in w)
+E           assert False
+E            +  where False = any(<generator object test_pair_correlation_warns_on_non_unit_mean_input.<locals>.<genexpr> at 0x712b757fbe60>)
+
+tests/test_known_defects.py:166: AssertionError
+=============================== warnings summary ===============================
+tests/test_known_defects.py::test_irep_signed_recovers_what_the_clip_erased
+  /tmp/claude-1000/-home-combust-fmexplorer-criticality-tool/39344442-c36a-4258-938f-783a6294c9c4/scratchpad/step3c/before/tests/test_known_defects.py:67: DeprecationWarning: repulsion_integral clips the INTEGRAND (np.maximum(0, 1-R2)), so it saturates to exactly 0.000 for ANY clustered process and rectifies noise upward on Poisson-like input. Use repulsion_integral_signed. See R-093/R-094.
+    assert out["repulsion_integral"] == pytest.approx(IREP_CLIPPED_SATURATES_TO_ZERO, abs=1e-9), \
+
+tests/test_known_defects.py: 20 warnings
+  /tmp/claude-1000/-home-combust-fmexplorer-criticality-tool/39344442-c36a-4258-938f-783a6294c9c4/scratchpad/step3c/before/tests/test_known_defects.py:104: DeprecationWarning: repulsion_integral clips the INTEGRAND (np.maximum(0, 1-R2)), so it saturates to exactly 0.000 for ANY clustered process and rectifies noise upward on Poisson-like input. Use repulsion_integral_signed. See R-093/R-094.
+    clipped.append(out["repulsion_integral"])
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_known_defects.py::test_value_trim_removes_outliers_where_positional_does_not
+FAILED tests/test_known_defects.py::test_berry_robnik_flags_every_calibrator_as_rail_proximate
+FAILED tests/test_known_defects.py::test_windowed_unfold_removes_drift_global_leaves
+FAILED tests/test_known_defects.py::test_pair_correlation_warns_on_non_unit_mean_input
+4 failed, 7 passed, 21 warnings in 1.76s

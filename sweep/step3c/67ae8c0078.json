@@ -1,0 +1,9 @@
+{
+ "hash": "67ae8c007863b0ced6eddf07bfa37a158dda260d",
+ "family": "F05",
+ "test": "approximability/class_robust.py",
+ "step3b": "INERT",
+ "pytest_style": false,
+ "other_py_changed": [],
+ "outcome": "OVERLAY_SELF_FIX"
+}

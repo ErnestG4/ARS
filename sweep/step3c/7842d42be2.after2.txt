@@ -1,0 +1,13 @@
+SYNTHETIC VALIDATION of the local-rate-unfold memory discriminator
+(floor: inhom-Poisson -> unfolded CV~1.0, mass<.3~0.26; memory -> CV stays >1)
+
+  A. inhom-Poisson (NO mem)    n= 120029  HOMO mass<.3=0.323 CV= 1.91  | unfolded: W5:CV=0.78 W7:CV=0.85 W11:CV=0.91 W21:CV=0.95 W51:CV=0.98 W101:CV=0.99
+  B. Hawkes branch=0.5 (mem)   n= 119942  HOMO mass<.3=0.483 CV= 2.75  | unfolded: W5:CV=0.89 W7:CV=1.03 W11:CV=1.19 W21:CV=1.36 W51:CV=1.47 W101:CV=1.50
+  C. Hawkes branch=0.8 (strong) n= 182618  HOMO mass<.3=0.612 CV= 4.53  | unfolded: W5:CV=0.88 W7:CV=1.02 W11:CV=1.23 W21:CV=1.55 W51:CV=2.01 W101:CV=2.28
+  D. A + FRM duplicates        n= 168240  HOMO mass<.3=0.461 CV= 2.35  | unfolded: W5:CV=1.06 W7:CV=1.15 W11:CV=1.22 W21:CV=1.28 W51:CV=1.32 W101:CV=1.33
+
+PASS if: A unfolded CV ~1.0 (floor, no false-positive memory);
+         B,C unfolded CV >1 (memory survives, no false-negative);
+         D unfolded CV >1 despite NO real memory => duplicates fake surviving-memory,
+         which the unfold cannot remove (coincident events share local rate) => dedup
+         MUST precede unfold. This is exactly the GOES FRM-contamination lesson.

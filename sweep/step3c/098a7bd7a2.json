@@ -1,0 +1,23 @@
+{
+ "hash": "098a7bd7a2d114392796e4e8d5a5fe8d136adfd7",
+ "family": "F06",
+ "test": "gate_census/gate1_specificity.py",
+ "step3b": "INERT",
+ "pytest_style": false,
+ "other_py_changed": [
+  "arithmetic_toolkit.py"
+ ],
+ "after1": {
+  "exit": 0,
+  "seconds": 2.1
+ },
+ "after2": {
+  "exit": 0,
+  "seconds": 0.9
+ },
+ "before": {
+  "exit": 0,
+  "seconds": 1.0
+ },
+ "outcome": "INERT"
+}

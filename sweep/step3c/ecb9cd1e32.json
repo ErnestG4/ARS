@@ -1,0 +1,24 @@
+{
+ "hash": "ecb9cd1e3231981a9c0d79a8ab0f89b1dbe744d6",
+ "family": "F20",
+ "test": "cross_substrate/soc_synthetic_validate.py",
+ "step3b": "INERT",
+ "pytest_style": false,
+ "other_py_changed": [
+  "cross_substrate/goes_flares.py",
+  "cross_substrate/soc_figure.py"
+ ],
+ "after1": {
+  "exit": 0,
+  "seconds": 3.7
+ },
+ "after2": {
+  "exit": 0,
+  "seconds": 3.5
+ },
+ "before": {
+  "exit": 0,
+  "seconds": 3.5
+ },
+ "outcome": "INERT"
+}

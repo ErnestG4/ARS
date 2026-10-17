@@ -1,0 +1,24 @@
+{
+ "hash": "fc4f6d8b5a654129c5906a584dce6e72c7f2131f",
+ "family": "F19",
+ "test": "sessionK/mayer_run1.py",
+ "step3b": "INERT",
+ "pytest_style": false,
+ "other_py_changed": [
+  "sessionK/consolidate.py",
+  "sessionK/maass_analysis.py"
+ ],
+ "after1": {
+  "exit": 0,
+  "seconds": 43.5
+ },
+ "after2": {
+  "exit": 0,
+  "seconds": 42.6
+ },
+ "before": {
+  "exit": 0,
+  "seconds": 43.6
+ },
+ "outcome": "INERT"
+}

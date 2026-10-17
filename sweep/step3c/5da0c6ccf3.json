@@ -1,0 +1,23 @@
+{
+ "hash": "5da0c6ccf3cf39084cc046497e0f613617604896",
+ "family": "F01",
+ "test": "cross_substrate/rail_audit.py",
+ "step3b": "INERT",
+ "pytest_style": false,
+ "other_py_changed": [
+  "tests/test_known_defects.py"
+ ],
+ "after1": {
+  "exit": 0,
+  "seconds": 0.4
+ },
+ "after2": {
+  "exit": 0,
+  "seconds": 0.4
+ },
+ "before": {
+  "exit": 0,
+  "seconds": 0.4
+ },
+ "outcome": "INERT"
+}

@@ -1,0 +1,23 @@
+{
+ "hash": "16eb53cff37d664cb3e7ee0dbcea884c3a8057c8",
+ "family": "F01",
+ "test": "propagation_watch.py",
+ "step3b": "INERT",
+ "pytest_style": false,
+ "other_py_changed": [
+  "cross_substrate/axes.py"
+ ],
+ "after1": {
+  "exit": 0,
+  "seconds": 0.0
+ },
+ "after2": {
+  "exit": 0,
+  "seconds": 0.0
+ },
+ "before": {
+  "exit": 0,
+  "seconds": 0.0
+ },
+ "outcome": "NONDETERMINISTIC"
+}

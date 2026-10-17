@@ -1,0 +1,30 @@
+{
+ "hash": "5b146e510b25db4db03501e0595327c4a15ebb20",
+ "family": "F01",
+ "test": "tests/test_known_defects.py",
+ "step3b": "INERT",
+ "pytest_style": true,
+ "other_py_changed": [
+  "arithmetic_toolkit.py",
+  "bulk_recovery.py",
+  "cross_substrate/axes.py",
+  "cross_substrate/validate_fitters.py",
+  "phase22a/ars_classify.py",
+  "phase35a/unfold_rotnum.py",
+  "propagation_watch.py"
+ ],
+ "after1": {
+  "exit": 0,
+  "seconds": 2.2
+ },
+ "after2": {
+  "exit": 0,
+  "seconds": 2.2
+ },
+ "before": {
+  "exit": 1,
+  "seconds": 2.2
+ },
+ "outcome": "FIX_VISIBLE",
+ "sub": "SIGNALLED"
+}

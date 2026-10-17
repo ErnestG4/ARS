@@ -1,0 +1,9 @@
+{
+ "hash": "521a4eac69d9e15370471eca716f4be03b5770d5",
+ "family": "F01",
+ "test": "c2_acceptance/run_c2_pvc11.py",
+ "step3b": "INERT",
+ "pytest_style": false,
+ "other_py_changed": [],
+ "outcome": "OVERLAY_SELF_FIX"
+}

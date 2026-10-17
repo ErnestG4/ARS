@@ -1,0 +1,9 @@
+{
+ "hash": "3adcd5afd9b68a8db193dcb4d02a684fede58df2",
+ "family": "F02",
+ "test": "verify_spacings.py",
+ "step3b": "INERT",
+ "pytest_style": false,
+ "other_py_changed": [],
+ "outcome": "OVERLAY_SELF_FIX"
+}

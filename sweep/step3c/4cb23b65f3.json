@@ -1,0 +1,42 @@
+{
+ "hash": "4cb23b65f3ad2afa28a1fcc4354c83c95870eadc",
+ "family": "F14",
+ "test": "tests/test_known_defects.py",
+ "step3b": "INERT",
+ "pytest_style": true,
+ "other_py_changed": [
+  "approximability/O1_bridge.py",
+  "approximability/e_divergence.py",
+  "approximability/panel_A_K_reframe.py",
+  "approximability/panel_A_gate.py",
+  "cross_substrate/allen_depth.py",
+  "cross_substrate/e_vs_metallics_visuals.py",
+  "cross_substrate/gold_silver_ladder.py",
+  "cross_substrate/sturmian_hamiltonian_run.py",
+  "cross_substrate/trace_map_dimension.py",
+  "propagation_watch.py",
+  "run_dirichlet_edge.py",
+  "run_lmfdb_extend.py",
+  "run_phase20_5_calibrators.py",
+  "surrogates.py",
+  "thermo/tier2_weld.py",
+  "topology_hawkes.py",
+  "transition_diagnostic.py",
+  "universality.py",
+  "verify/tier2_longrange_unfold.py"
+ ],
+ "after1": {
+  "exit": 0,
+  "seconds": 6.4
+ },
+ "after2": {
+  "exit": 0,
+  "seconds": 6.0
+ },
+ "before": {
+  "exit": 1,
+  "seconds": 6.1
+ },
+ "outcome": "FIX_VISIBLE",
+ "sub": "SIGNALLED"
+}

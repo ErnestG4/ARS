@@ -1,0 +1,26 @@
+{
+ "hash": "a2d27d619b4e3238944df3c7388d0e9387c579ac",
+ "family": "F10",
+ "test": "tests/test_known_defects.py",
+ "step3b": "INERT",
+ "pytest_style": true,
+ "other_py_changed": [
+  "arsrh/cubic/gate0e_precision.py",
+  "arsrh/cubic/r077_depth_check.py",
+  "propagation_watch.py"
+ ],
+ "after1": {
+  "exit": 0,
+  "seconds": 6.0
+ },
+ "after2": {
+  "exit": 0,
+  "seconds": 5.9
+ },
+ "before": {
+  "exit": 1,
+  "seconds": 2.3
+ },
+ "outcome": "FIX_VISIBLE",
+ "sub": "SIGNALLED"
+}

@@ -1,0 +1,24 @@
+{
+ "hash": "7b6047263448598b38de7fac227e95c88318841f",
+ "family": "F19",
+ "test": "bridge/fix2_replicates.py",
+ "step3b": "INERT",
+ "pytest_style": false,
+ "other_py_changed": [
+  "bridge/patch_b2_addenda.py",
+  "bridge/seal_prereg.py"
+ ],
+ "after1": {
+  "exit": 0,
+  "seconds": 5.6
+ },
+ "after2": {
+  "exit": 0,
+  "seconds": 5.6
+ },
+ "before": {
+  "exit": 0,
+  "seconds": 5.6
+ },
+ "outcome": "INERT"
+}

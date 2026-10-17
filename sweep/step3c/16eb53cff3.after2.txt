@@ -1,0 +1,8 @@
+=== propagation watch — right results filed where they cannot fire ===
+        propagated:   0
+   local-by-design:   0
+      not-a-repair:   0
+        UNRESOLVED:   0
+
+  unresolved = 0, high-water = 0 (moves DOWN only)
+  NO REGRESSION — tracked backlog, not a permanent red light.

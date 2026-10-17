@@ -1,0 +1,23 @@
+{
+ "hash": "74c804fb049e068fcc9c572f9447bf6969b68d67",
+ "family": "F01",
+ "test": "bridge/verify_dpp_boundary.py",
+ "step3b": "INERT",
+ "pytest_style": false,
+ "other_py_changed": [
+  "verify_pending_debt.py"
+ ],
+ "after1": {
+  "exit": 0,
+  "seconds": 0.0
+ },
+ "after2": {
+  "exit": 0,
+  "seconds": 0.0
+ },
+ "before": {
+  "exit": 0,
+  "seconds": 0.0
+ },
+ "outcome": "INERT"
+}

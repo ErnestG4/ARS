@@ -1,0 +1,18 @@
+Gauss operator: N=32 Chebyshev-Lobatto nodes, dps=55, head split Ne=100
+(expected ~28 digits: convergence is ~0.86 decimal digits/node)
+
+  [ref] Briggs(385 dig) vs Wirsing(20 dig): consistent; retracted fetch-string diverges at digit 98 (dropped '6')
+  [ref] dim E_2 from arXiv 1611.09276 (100 dig); the value banked in thread3_constants.py diverges at digit 21 (transposition)
+
+  [1] lambda_0(s=1)      = 1.0
+      target 1 (definitional)            ->  29.1 digits  PASS   (1.0s)
+  [2] lambda_1(s=1)      = -0.3036630028987326585974487091
+      Briggs 2003 (385 dig) / Wirsing    ->  24.2 digits  PASS   (1.3s)
+  [3] -P'(1)             = 2.373138220831250905643445954
+      pi^2/(6 ln 2)                      ->  27.0 digits  PASS   (5.7s)
+      Levy exponent -P'(1)/2 = 1.18656911041562545282172  [pi^2/(12 ln 2) = 1.18656911041562545282172]
+  [4] dim E_2 (alphabet {1,2}) = 0.5312805062772051416244686474
+      Jenkinson-Pollicott                ->  29.6 digits  PASS   (1.6s)
+
+GATE_PASS: True
+wrote /tmp/claude-1000/-home-combust-fmexplorer-criticality-tool/39344442-c36a-4258-938f-783a6294c9c4/scratchpad/step3c/before/thermo/gate_fixtures_measured.json

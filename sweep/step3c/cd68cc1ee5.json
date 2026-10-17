@@ -1,0 +1,24 @@
+{
+ "hash": "cd68cc1ee5a2810ad4b46bd1b838e63d20702d2a",
+ "family": "F19",
+ "test": "phase34f/run_pipeline_validation.py",
+ "step3b": "INERT",
+ "pytest_style": false,
+ "other_py_changed": [
+  "phase34e/run_berry_robnik.py"
+ ],
+ "after1": {
+  "exit": 0,
+  "seconds": 9.2
+ },
+ "after2": {
+  "exit": 0,
+  "seconds": 9.0
+ },
+ "before": {
+  "exit": 0,
+  "seconds": 8.4
+ },
+ "outcome": "FIX_VISIBLE",
+ "sub": "PRINTED_ONLY"
+}

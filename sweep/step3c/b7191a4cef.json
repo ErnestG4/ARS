@@ -1,0 +1,9 @@
+{
+ "hash": "b7191a4cef894e2498bce8620bb0b373243b5d8f",
+ "family": "F01",
+ "test": "bounded_census/measure_rails.py",
+ "step3b": "INERT",
+ "pytest_style": false,
+ "other_py_changed": [],
+ "outcome": "OVERLAY_SELF_FIX"
+}

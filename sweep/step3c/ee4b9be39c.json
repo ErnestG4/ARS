@@ -1,0 +1,27 @@
+{
+ "hash": "ee4b9be39c197415f9c16f4ce769c070188c8f3a",
+ "family": "F19",
+ "test": "specarith/cs4/check_ratios_j.py",
+ "step3b": "INERT",
+ "pytest_style": false,
+ "other_py_changed": [
+  "specarith/cs4/check_zeta.py",
+  "specarith/cs4/cs4fast.py",
+  "specarith/cs4/cs4lib.py",
+  "specarith/cs4/cs4ref.py"
+ ],
+ "after1": {
+  "exit": 0,
+  "seconds": 240.6
+ },
+ "after2": {
+  "exit": 0,
+  "seconds": 241.4
+ },
+ "before": {
+  "exit": 0,
+  "seconds": 241.2
+ },
+ "outcome": "FIX_VISIBLE",
+ "sub": "PRINTED_ONLY"
+}

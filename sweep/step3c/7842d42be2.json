@@ -1,0 +1,23 @@
+{
+ "hash": "7842d42be2cddac4f3c9246ef486976753c40e05",
+ "family": "F02",
+ "test": "cross_substrate/soc_synthetic_validate.py",
+ "step3b": "INERT",
+ "pytest_style": false,
+ "other_py_changed": [
+  "cross_substrate/soc_figure.py"
+ ],
+ "after1": {
+  "exit": 0,
+  "seconds": 4.0
+ },
+ "after2": {
+  "exit": 0,
+  "seconds": 4.0
+ },
+ "before": {
+  "exit": 0,
+  "seconds": 4.1
+ },
+ "outcome": "INERT"
+}

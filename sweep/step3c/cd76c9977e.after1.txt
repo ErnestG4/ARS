@@ -1,0 +1,6 @@
+parameter              n  at boundary    frac  interpretation
+berry_robnik       20290           33    0.2%  ok
+brody_q            41265        15195   36.8%  RAILED — class space likely too narrow
+rep_int               83            2    2.4%  ok
+
+REPORTS, DOES NOT DEMOTE — a rail says the SPACE is too narrow, not that a row is wrong.

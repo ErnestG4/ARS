@@ -1,0 +1,8 @@
+VERDICT: INCONCLUSIVE-ON-INSTRUMENT-GROUNDS
+band_forms: {"primary": {"iid": "F3", "gue": "F2"}, "eps": {"iid": "F3", "gue": "F3"}, "2eps": {"iid": "F3", "gue": "F3"}}
+k*(iid, n=1024) = 11.12 ± 0.16  [F3]
+k*(iid, n=2048) = 10.76 ± 0.12  [F3]
+k*(iid, n=4096) = 11.03 ± 0.06  [F3]
+k*(gue, n=1024) = 6.33 ± 0.03  [F2]
+k*(gue, n=2048) = 6.40 ± 0.02  [F2]
+k*(gue, n=4096) = 6.22 ± 0.01  [F2]

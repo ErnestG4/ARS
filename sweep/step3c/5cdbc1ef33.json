@@ -1,0 +1,23 @@
+{
+ "hash": "5cdbc1ef33670f8df21f4b629d202159423d4905",
+ "family": "F06",
+ "test": "gate_census/sweep_rejected_fits.py",
+ "step3b": "INERT",
+ "pytest_style": false,
+ "other_py_changed": [
+  "arithmetic_toolkit.py"
+ ],
+ "after1": {
+  "exit": 0,
+  "seconds": 1.1
+ },
+ "after2": {
+  "exit": 0,
+  "seconds": 0.8
+ },
+ "before": {
+  "exit": 0,
+  "seconds": 0.8
+ },
+ "outcome": "INERT"
+}

@@ -1,0 +1,23 @@
+{
+ "hash": "cd76c9977e1fb0c1fbdadabac6638fc6a97e5d9a",
+ "family": "F01",
+ "test": "gate_census/rail_census.py",
+ "step3b": "INERT",
+ "pytest_style": false,
+ "other_py_changed": [
+  "detector_spec.py"
+ ],
+ "after1": {
+  "exit": 0,
+  "seconds": 0.9
+ },
+ "after2": {
+  "exit": 0,
+  "seconds": 0.9
+ },
+ "before": {
+  "exit": 0,
+  "seconds": 0.9
+ },
+ "outcome": "INERT"
+}

@@ -1,0 +1,9 @@
+{
+ "hash": "89d892b2c9cad8b3a48d88e960bcadc22ac3f4d4",
+ "family": "F20",
+ "test": "cross_substrate/hc3_reproduce_bank.py",
+ "step3b": "INERT",
+ "pytest_style": false,
+ "other_py_changed": [],
+ "outcome": "OVERLAY_SELF_FIX"
+}

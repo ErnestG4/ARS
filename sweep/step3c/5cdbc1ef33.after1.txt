@@ -1,0 +1,28 @@
+files containing classifier output : 91
+banked classifications found       : 1655
+rejected by SIGNIFICANCE           : 1613  (97.5%)  <- large-n artifact, not the work list
+  EFFECT SIZE as bad as a known non-member (>=0.09)     :   754  (45.6%)
+  EFFECT SIZE worse than lognormal non-member (>=0.104) :   747  (45.1%)
+  EFFECT SIZE worse than bimodal non-member (>=0.334)   :    45  (2.7%)
+
+Q1 work list — files with fits AS BAD AS A KNOWN NON-MEMBER, worst first:
+     2 poor-fit  worst_ks  0.786  Poiss                   data/mertens_liouville_results.json
+    20 poor-fit  worst_ks  0.736  Poisson                 data/solar_flare_results.json
+    17 poor-fit  worst_ks  0.579  Poiss                   data/earthquake_results.json
+    30 poor-fit  worst_ks  0.414  Poisson                 data/binance_results.json
+     6 poor-fit  worst_ks  0.400  Poisson                 data/phase9_fingerprints.json
+     2 poor-fit  worst_ks  0.400  Poiss                   data/fungal_results.json
+     6 poor-fit  worst_ks  0.357  GOE,GUE                 data/padic_finance_results.json
+    63 poor-fit  worst_ks  0.319  GOE,GUE,Poisson         data/phase10_llm_fingerprints.json
+    14 poor-fit  worst_ks  0.312  GOE,GUE,Poisson         data/phase11_model_family.json
+   520 poor-fit  worst_ks  0.262  GUE                     data/eeg_full_results.json
+     5 poor-fit  worst_ks  0.243  GUE                     data/phase12_planat.json
+    56 poor-fit  worst_ks  0.227  GUE                     data/eeg_results.json
+     9 poor-fit  worst_ks  0.153  GOE,Poisson             data/phase9_extended_fingerprints.json
+     4 poor-fit  worst_ks  0.093  GUE                     data/dirichlet_results.json
+
+  45 rows fit WORSE than a bimodal distribution does through this same gate — those are near-certainly ungradeable
+
+  Q3 is structural and needs no measurement: a rejected fit NEVER changes which class is
+  nearest (rejection is the residual to the best fit, not the ordering), so every affected
+  row becomes UNGRADED, never a different class.

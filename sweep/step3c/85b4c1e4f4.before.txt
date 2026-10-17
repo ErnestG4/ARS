@@ -1,0 +1,7 @@
+/tmp/claude-1000/-home-combust-fmexplorer-criticality-tool/39344442-c36a-4258-938f-783a6294c9c4/scratchpad/step3c/before/derivflow/science_rate_question.py:65: RuntimeWarning: invalid value encountered in power
+  def f3(k, la, tau, beta):   return la - ((k / tau) ** beta) * np.log10(np.e)
+Traceback (most recent call last):
+  File "/tmp/claude-1000/-home-combust-fmexplorer-criticality-tool/39344442-c36a-4258-938f-783a6294c9c4/scratchpad/step3c/before/derivflow/readjudicate_v151.py", line 30, in <module>
+    ks = [k for k in K_GRID_FIT if data[nn][str(k)][mkey] > FIT_WINDOW_MIN]
+                                   ~~~~~~~~~~~~~~~~^^^^^^
+KeyError: 'mean_epsraw'

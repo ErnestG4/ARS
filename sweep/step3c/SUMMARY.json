@@ -1,0 +1,210 @@
+{
+ "rows": {
+  "098a7bd7a2": {
+   "family": "F06",
+   "test": "gate_census/gate1_specificity.py",
+   "outcome": "INERT",
+   "sub": null
+  },
+  "131042fbcd": {
+   "family": "F05",
+   "test": "cross_substrate/longrange_discriminator.py",
+   "outcome": "OVERLAY_SELF_FIX",
+   "sub": null
+  },
+  "16eb53cff3": {
+   "family": "F01",
+   "test": "propagation_watch.py",
+   "outcome": "NONDETERMINISTIC",
+   "sub": null
+  },
+  "1f99120313": {
+   "family": "F02",
+   "test": "llmspec/verify_s3stats.py",
+   "outcome": "INERT",
+   "sub": null
+  },
+  "2ac152b679": {
+   "family": "F19",
+   "test": "thermo/gate_fixtures.py",
+   "outcome": "INERT",
+   "sub": null
+  },
+  "2f7f175ba9": {
+   "family": "F06",
+   "test": "phase35a/regated_instrument.py",
+   "outcome": "OVERLAY_SELF_FIX",
+   "sub": null
+  },
+  "33f9a1b4c0": {
+   "family": "F14",
+   "test": "holonomy/verify_holonomy.py",
+   "outcome": "INERT",
+   "sub": null
+  },
+  "3adcd5afd9": {
+   "family": "F02",
+   "test": "verify_spacings.py",
+   "outcome": "OVERLAY_SELF_FIX",
+   "sub": null
+  },
+  "4cb23b65f3": {
+   "family": "F14",
+   "test": "tests/test_known_defects.py",
+   "outcome": "FIX_VISIBLE",
+   "sub": "SIGNALLED"
+  },
+  "521a4eac69": {
+   "family": "F01",
+   "test": "c2_acceptance/run_c2_pvc11.py",
+   "outcome": "OVERLAY_SELF_FIX",
+   "sub": null
+  },
+  "58057c6cc6": {
+   "family": "F05",
+   "test": "phase35a/unfold_rotnum.py",
+   "outcome": "OVERLAY_SELF_FIX",
+   "sub": null
+  },
+  "5b146e510b": {
+   "family": "F01",
+   "test": "tests/test_known_defects.py",
+   "outcome": "FIX_VISIBLE",
+   "sub": "SIGNALLED"
+  },
+  "5cdbc1ef33": {
+   "family": "F06",
+   "test": "gate_census/sweep_rejected_fits.py",
+   "outcome": "INERT",
+   "sub": null
+  },
+  "5da0c6ccf3": {
+   "family": "F01",
+   "test": "cross_substrate/rail_audit.py",
+   "outcome": "INERT",
+   "sub": null
+  },
+  "67ae8c0078": {
+   "family": "F05",
+   "test": "approximability/class_robust.py",
+   "outcome": "OVERLAY_SELF_FIX",
+   "sub": null
+  },
+  "74c804fb04": {
+   "family": "F01",
+   "test": "bridge/verify_dpp_boundary.py",
+   "outcome": "INERT",
+   "sub": null
+  },
+  "7842d42be2": {
+   "family": "F02",
+   "test": "cross_substrate/soc_synthetic_validate.py",
+   "outcome": "INERT",
+   "sub": null
+  },
+  "7b60472634": {
+   "family": "F19",
+   "test": "bridge/fix2_replicates.py",
+   "outcome": "INERT",
+   "sub": null
+  },
+  "814d60d92f": {
+   "family": "F01",
+   "test": "railed.py",
+   "outcome": "OVERLAY_SELF_FIX",
+   "sub": null
+  },
+  "85b4c1e4f4": {
+   "family": "F14",
+   "test": "derivflow/readjudicate_v151.py",
+   "outcome": "FIX_VISIBLE",
+   "sub": "SIGNALLED"
+  },
+  "89d892b2c9": {
+   "family": "F20",
+   "test": "cross_substrate/hc3_reproduce_bank.py",
+   "outcome": "OVERLAY_SELF_FIX",
+   "sub": null
+  },
+  "9e73970a23": {
+   "family": "F01",
+   "test": "commensurable.py",
+   "outcome": "OVERLAY_SELF_FIX",
+   "sub": null
+  },
+  "a2d27d619b": {
+   "family": "F10",
+   "test": "tests/test_known_defects.py",
+   "outcome": "FIX_VISIBLE",
+   "sub": "SIGNALLED"
+  },
+  "adaa8eb852": {
+   "family": "F14",
+   "test": "bridge/test_sigma2_equality.py",
+   "outcome": "INERT",
+   "sub": null
+  },
+  "b21ebaf3ef": {
+   "family": "F20",
+   "test": "sessionK/maass_analysis.py",
+   "outcome": "OVERLAY_SELF_FIX",
+   "sub": null
+  },
+  "b3a084eafb": {
+   "family": "F05",
+   "test": "holonomy/condfit.py",
+   "outcome": "INERT",
+   "sub": null
+  },
+  "b7191a4cef": {
+   "family": "F01",
+   "test": "bounded_census/measure_rails.py",
+   "outcome": "OVERLAY_SELF_FIX",
+   "sub": null
+  },
+  "cd68cc1ee5": {
+   "family": "F19",
+   "test": "phase34f/run_pipeline_validation.py",
+   "outcome": "FIX_VISIBLE",
+   "sub": "PRINTED_ONLY"
+  },
+  "cd76c9977e": {
+   "family": "F01",
+   "test": "gate_census/rail_census.py",
+   "outcome": "INERT",
+   "sub": null
+  },
+  "d76ecac85c": {
+   "family": "F02",
+   "test": "cross_substrate/trial_psth_unfold.py",
+   "outcome": "OVERLAY_SELF_FIX",
+   "sub": null
+  },
+  "ecb9cd1e32": {
+   "family": "F20",
+   "test": "cross_substrate/soc_synthetic_validate.py",
+   "outcome": "INERT",
+   "sub": null
+  },
+  "ee4b9be39c": {
+   "family": "F19",
+   "test": "specarith/cs4/check_ratios_j.py",
+   "outcome": "FIX_VISIBLE",
+   "sub": "PRINTED_ONLY"
+  },
+  "fc4f6d8b5a": {
+   "family": "F19",
+   "test": "sessionK/mayer_run1.py",
+   "outcome": "INERT",
+   "sub": null
+  }
+ },
+ "witnesses": {
+  "visible": {
+   "cd68cc1ee5": true,
+   "ee4b9be39c": true
+  },
+  "some_inert": true
+ },
+ "void": false
+}

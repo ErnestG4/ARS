@@ -1,0 +1,27 @@
+{
+ "hash": "adaa8eb8525571575295ace8b3bb0fe3c3f8f7da",
+ "family": "F14",
+ "test": "bridge/test_sigma2_equality.py",
+ "step3b": "INERT",
+ "pytest_style": false,
+ "other_py_changed": [
+  "bridge/fix2_replicates.py",
+  "bridge/gaussian_prime_annulus.py",
+  "bridge/patch_b2_addenda.py",
+  "bridge/run_bridge_b.py",
+  "comb/verify_comb.py"
+ ],
+ "after1": {
+  "exit": 0,
+  "seconds": 1.9
+ },
+ "after2": {
+  "exit": 0,
+  "seconds": 1.9
+ },
+ "before": {
+  "exit": 0,
+  "seconds": 1.9
+ },
+ "outcome": "INERT"
+}

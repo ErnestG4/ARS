@@ -1,0 +1,12 @@
+...........                                                              [100%]
+=============================== warnings summary ===============================
+tests/test_known_defects.py::test_irep_signed_recovers_what_the_clip_erased
+  /tmp/claude-1000/-home-combust-fmexplorer-criticality-tool/39344442-c36a-4258-938f-783a6294c9c4/scratchpad/step3c/after/tests/test_known_defects.py:67: DeprecationWarning: repulsion_integral clips the INTEGRAND (np.maximum(0, 1-R2)), so it saturates to exactly 0.000 for ANY clustered process and rectifies noise upward on Poisson-like input. Use repulsion_integral_signed. See R-093/R-094.
+    assert out["repulsion_integral"] == pytest.approx(IREP_CLIPPED_SATURATES_TO_ZERO, abs=1e-9), \
+
+tests/test_known_defects.py: 20 warnings
+  /tmp/claude-1000/-home-combust-fmexplorer-criticality-tool/39344442-c36a-4258-938f-783a6294c9c4/scratchpad/step3c/after/tests/test_known_defects.py:104: DeprecationWarning: repulsion_integral clips the INTEGRAND (np.maximum(0, 1-R2)), so it saturates to exactly 0.000 for ANY clustered process and rectifies noise upward on Poisson-like input. Use repulsion_integral_signed. See R-093/R-094.
+    clipped.append(out["repulsion_integral"])
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+11 passed, 21 warnings in 1.78s

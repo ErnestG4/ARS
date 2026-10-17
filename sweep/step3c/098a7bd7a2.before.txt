@@ -1,0 +1,13 @@
+WHAT DOES THE 93-FILE CLASSIFIER SAY ABOUT THINGS THAT ARE NONE OF ITS THREE CLASSES?
+input                                         verdict    ks_p    ks_o    ks_u  best-fit quality
+PERFECT CLOCK (all spacings equal)                GUE   0.632   0.544   0.533  REJECTED by KS (D=0.533 > 0.036)
+UNIFORM spacings U(0,2)                           GOE   0.163   0.091   0.141  REJECTED by KS (D=0.091 > 0.036)
+LOGNORMAL spacings (heavy tail)               Poisson   0.104   0.319   0.385  REJECTED by KS (D=0.104 > 0.036)
+BIMODAL (half 0.2, half 1.8)                  Poisson   0.334   0.469   0.492  REJECTED by KS (D=0.334 > 0.036)
+CLUSTERED (Neyman-Scott-ish)                  Poisson   0.535   0.671   0.698  REJECTED by KS (D=0.535 > 0.036)
+CONSTANT 0.5 + tiny noise                         GUE   0.632   0.544   0.533  REJECTED by KS (D=0.533 > 0.036)
+--- genuine members, for contrast ---     
+true Poisson (exponential)                    Poisson   0.012   0.222   0.288  FITS
+
+  7/7 inputs received a CLASS LABEL,
+  including every non-member. The gate has no way to say 'none of these'.

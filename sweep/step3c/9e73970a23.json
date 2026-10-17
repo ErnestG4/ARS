@@ -1,0 +1,9 @@
+{
+ "hash": "9e73970a2347b09ba4c7a863dce45477a4eca3a2",
+ "family": "F01",
+ "test": "commensurable.py",
+ "step3b": "INERT",
+ "pytest_style": false,
+ "other_py_changed": [],
+ "outcome": "OVERLAY_SELF_FIX"
+}

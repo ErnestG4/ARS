@@ -1,0 +1,59 @@
+========================================================================================
+RAIL AUDIT — exact-value pileups in continuous axes, across the coordinate store
+  axes scanned 39   pileup threshold 5%   min n 40
+  a pileup is AMBIGUOUS, not invalid: q=0 is also correct for a genuinely Poisson process
+========================================================================================
+
+  [P] ARS.rep_med   n=16107  distinct=2171   [known-defect-recomputed]
+      pileup at 0.85  ->  7078/16107 = 43.9%   (UNDECLARED VALUE)
+      per substrate (rails are substrate-specific):
+        pvc-11                          0    1836   79.2%
+        allen-np                        0     770   70.8%
+        kuramoto                     0.85    7076   55.9%
+
+  [P] I.8_brody_q   n=16795  distinct=1628   [known-defect-open]
+      pileup at 6.6107e-05  ->  14882/16795 = 88.6%   (UNDECLARED VALUE)
+      within 0.02 of a declared bound: 90.9%
+      per substrate (rails are substrate-specific):
+        lambda-star-classes    6.6107e-05     108  100.0%
+        qpo-maryland           6.6107e-05      54  100.0%
+        allen-hpf-cell         6.6107e-05    4325  100.0%
+        buzsaki-port-cell      6.6107e-05    3983   99.4%
+        pvc-11                 6.6107e-05    1152   99.4%
+        dr-port-cell           6.6107e-05    1346   98.6%
+
+  [B] I.9_berry_robnik_rho   n=16625  distinct=16292   [definitional]
+      pileup at 0.998534  ->  163/16625 = 1.0%   (bound-proximate)
+      within 0.02 of a declared bound: 89.1%
+      per substrate (rails are substrate-specific):
+        brocot-approximability   0.998534      11   20.4%
+        population-strat         0.998534     116    8.0%
+
+  [P] III.1_p2   n=8142  distinct=4709   [UNRESOLVED]
+      pileup at 0  ->  745/8142 = 9.2%   (UNDECLARED VALUE)
+      per substrate (rails are substrate-specific):
+        kuramoto                        0     727   11.4%
+
+  [P] III.1_p3   n=8142  distinct=4883   [UNRESOLVED]
+      pileup at 0.0005  ->  736/8142 = 9.0%   (UNDECLARED VALUE)
+      per substrate (rails are substrate-specific):
+        kuramoto                   0.0005     736   11.6%
+
+  [P] III.1_p5   n=8142  distinct=4822   [UNRESOLVED]
+      pileup at 0  ->  955/8142 = 11.7%   (UNDECLARED VALUE)
+      per substrate (rails are substrate-specific):
+        kuramoto                        0     945   14.9%
+
+  [P] III.1_p7   n=8142  distinct=4821   [UNRESOLVED]
+      pileup at 0.000416667  ->  810/8142 = 9.9%   (UNDECLARED VALUE)
+      per substrate (rails are substrate-specific):
+        kuramoto               0.000416667     810   12.7%
+
+  [P] III.4_scalar_sum   n=8072  distinct=6715   [UNRESOLVED]
+      pileup at 0.000916667  ->  412/8072 = 5.1%   (UNDECLARED VALUE)
+      per substrate (rails are substrate-specific):
+        kuramoto               0.000916667     412    6.5%
+
+----------------------------------------------------------------------------------------
+  flagged axes 8   unresolved 5   high-water 5 (moves DOWN only)
+  NO REGRESSION — tracked, not a permanent red light.

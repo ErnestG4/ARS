@@ -1,0 +1,9 @@
+{
+ "hash": "131042fbcd0a84687e1d30a68a479e63f58f2008",
+ "family": "F05",
+ "test": "cross_substrate/longrange_discriminator.py",
+ "step3b": "INERT",
+ "pytest_style": false,
+ "other_py_changed": [],
+ "outcome": "OVERLAY_SELF_FIX"
+}

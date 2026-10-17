@@ -1,0 +1,23 @@
+{
+ "hash": "1f99120313c3091af7974be6a3101c46423ea056",
+ "family": "F02",
+ "test": "llmspec/verify_s3stats.py",
+ "step3b": "INERT",
+ "pytest_style": false,
+ "other_py_changed": [
+  "llmspec/stage3_extract.py"
+ ],
+ "after1": {
+  "exit": 0,
+  "seconds": 25.7
+ },
+ "after2": {
+  "exit": 0,
+  "seconds": 24.5
+ },
+ "before": {
+  "exit": 0,
+  "seconds": 24.4
+ },
+ "outcome": "INERT"
+}

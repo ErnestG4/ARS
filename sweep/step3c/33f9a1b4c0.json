@@ -1,0 +1,23 @@
+{
+ "hash": "33f9a1b4c018f5738be9dc6191b95318005cc5bb",
+ "family": "F14",
+ "test": "holonomy/verify_holonomy.py",
+ "step3b": "INERT",
+ "pytest_style": false,
+ "other_py_changed": [
+  "holonomy/canonical.py"
+ ],
+ "after1": {
+  "exit": 0,
+  "seconds": 0.0
+ },
+ "after2": {
+  "exit": 0,
+  "seconds": 0.0
+ },
+ "before": {
+  "exit": 0,
+  "seconds": 0.0
+ },
+ "outcome": "INERT"
+}

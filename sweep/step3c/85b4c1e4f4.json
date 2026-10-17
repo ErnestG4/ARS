@@ -1,0 +1,24 @@
+{
+ "hash": "85b4c1e4f47785b47e038cff80d43cff0551420e",
+ "family": "F14",
+ "test": "derivflow/readjudicate_v151.py",
+ "step3b": "FIX_VERIFIED",
+ "pytest_style": false,
+ "other_py_changed": [
+  "derivflow/science_rate_question.py"
+ ],
+ "after1": {
+  "exit": 0,
+  "seconds": 1.3
+ },
+ "after2": {
+  "exit": 0,
+  "seconds": 1.3
+ },
+ "before": {
+  "exit": 1,
+  "seconds": 0.4
+ },
+ "outcome": "FIX_VISIBLE",
+ "sub": "SIGNALLED"
+}

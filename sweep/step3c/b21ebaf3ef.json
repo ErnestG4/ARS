@@ -1,0 +1,9 @@
+{
+ "hash": "b21ebaf3ef263fce1e32dfb28abdbce63df6bea7",
+ "family": "F20",
+ "test": "sessionK/maass_analysis.py",
+ "step3b": "INERT",
+ "pytest_style": false,
+ "other_py_changed": [],
+ "outcome": "OVERLAY_SELF_FIX"
+}

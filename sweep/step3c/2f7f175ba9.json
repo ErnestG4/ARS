@@ -1,0 +1,9 @@
+{
+ "hash": "2f7f175ba954e67751a6d596386f27055bdf23a7",
+ "family": "F06",
+ "test": "phase35a/regated_instrument.py",
+ "step3b": "INERT",
+ "pytest_style": false,
+ "other_py_changed": [],
+ "outcome": "OVERLAY_SELF_FIX"
+}

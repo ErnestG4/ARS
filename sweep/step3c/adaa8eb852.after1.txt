@@ -1,0 +1,4 @@
+seed 5 n=5000: max |home - fast| = 0.000e+00
+seed 6 n=3000: max |home - fast| = 0.000e+00
+seed 7 n=800: max |home - fast| = 0.000e+00
+sigma2_direct_1d == universality.number_variance: EXACT

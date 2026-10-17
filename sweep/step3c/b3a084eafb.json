@@ -1,0 +1,26 @@
+{
+ "hash": "b3a084eafbbcfa31fcf4847cae1c41df4e10a71f",
+ "family": "F05",
+ "test": "holonomy/condfit.py",
+ "step3b": "INERT",
+ "pytest_style": false,
+ "other_py_changed": [
+  "holonomy/p1_degree_diagnostic.py",
+  "holonomy/p1_finite_n_arm.py",
+  "holonomy/p1_straddle_centroid.py",
+  "holonomy/p1_straddle_law.py"
+ ],
+ "after1": {
+  "exit": 0,
+  "seconds": 0.1
+ },
+ "after2": {
+  "exit": 0,
+  "seconds": 0.1
+ },
+ "before": {
+  "exit": 0,
+  "seconds": 0.1
+ },
+ "outcome": "INERT"
+}
