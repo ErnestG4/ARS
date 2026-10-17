@@ -64,6 +64,35 @@ def row_fibonacci():
     fg = np.arange(5 / T, 2 * rho, W / 2)
     Sg = sf.structure_factor(x, fg, K=K)
     med = np.median(Sg)
+    # D3: the coherent known answer, leakage included (ENGINE_V2_SPEC D3)
+    tau, s5 = refs.TAU, np.sqrt(5)
+    mod = [(kk, a_, b_) for kk, I_, a_, b_ in peaks if I_ >= 1e-12 * peaks[0][1]]
+    mod += [(kk, a_, b_) for kk, a_, b_ in list(mod)]          # placeholder replaced below
+    mod = mod[:len(mod) // 2]
+    ks_all, A_all = [], []
+    for kk, a_, b_ in mod:
+        kst = (a_ + b_ - b_ * tau) / (-s5)
+        arg = np.pi * tau * kst
+        A_ = np.exp(1j * np.pi * kst * (tau - 2)) * (tau + 2) / 5 * (np.sin(arg) / arg if arg else 1.0)
+        ks_all += [kk, -kk]
+        A_all += [A_, np.conj(A_)]
+    ks_all, A_all = np.array(ks_all), np.array(A_all)
+    sel = (ks_all >= -0.1) & (ks_all <= 2 * rho + 0.1)
+    ks_all, A_all = ks_all[sel], A_all[sel]
+    hx = sf.taper_values(x, x[0], T, K)
+    nrm = np.sum(hx * hx, 1)
+    lam = (x.size - 1) / T
+    Sp = np.zeros(fg.size)
+    for j in range(K):
+        Jp = np.zeros(fg.size, dtype=complex)
+        for i0 in range(0, ks_all.size, 64):
+            kc, Ac = ks_all[i0:i0 + 64], A_all[i0:i0 + 64]
+            Hm = sf.taper_transforms((fg[:, None] - kc[None, :]).ravel(), x[0], T, K)[j].reshape(fg.size, kc.size)
+            Jp += Hm @ Ac
+        Jp -= lam * sf.taper_transforms(fg, x[0], T, K)[j]
+        Sp += np.abs(Jp) ** 2 / nrm[j]
+    Sp /= K
+    pmax = np.array([i for i in range(1, fg.size - 1) if Sp[i] > Sp[i - 1] and Sp[i] >= Sp[i + 1]])
     # D2-b: a local maximum is explained when a module point within W_res has a predicted relative intensity
     # I/I0 within a factor 2 of the measured relative height S/S0 (relative scales only; no absolute factor)
     S0 = sf.structure_factor(x, [peaks[0][0]], K=K)[0]
@@ -75,7 +104,15 @@ def row_fibonacci():
         near = np.abs(pk_k - fg[i]) <= W
         r = Sg[i] / S0
         return bool(np.any(near & (pk_r >= r / 2) & (pk_r <= 2 * r)))
-    unexplained = [float(fg[i]) for i in loc if not explained(i)]
+    unexplained_d2b = [float(fg[i]) for i in loc if not explained(i)]
+
+    def explained_d3(i):
+        if pmax.size == 0:
+            return False
+        jn = pmax[np.argmin(np.abs(fg[pmax] - fg[i]))]
+        return bool(abs(fg[jn] - fg[i]) <= W and 0.8 <= Sg[i] / Sp[jn] <= 1.25)
+    unexplained = [float(fg[i]) for i in loc if not explained_d3(i)]
+    ratios = [float(Sg[i] / Sp[pmax[np.argmin(np.abs(fg[pmax] - fg[i]))]]) for i in loc] if pmax.size else []
     ok = ok_peaks and not unexplained
     # witness: a Sturmian chain of slope sqrt2 - 1 with the same tiles, scored against the Fibonacci prediction
     a = np.sqrt(2) - 1
@@ -87,6 +124,8 @@ def row_fibonacci():
     w_fail = bool(np.any(np.abs(rmw / rpw - 1) > 0.05))
     out = dict(k=k.tolist(), rel_measured=rm.tolist(), rel_predicted=rp.tolist(), rel_err=rel_err.tolist(),
                peaks_pass=ok_peaks, background_median=float(med), unexplained_peaks=unexplained[:20],
+               n_local_max=len(loc), ratio_measured_over_coherent=[min(ratios or [0]), max(ratios or [0])],
+               unexplained_under_D2b=unexplained_d2b[:20],
                witness=dict(rel_err=np.abs(rmw / rpw - 1).tolist(), all_fail=w_fail))
     return gate, out, ok, w_fail, True
 

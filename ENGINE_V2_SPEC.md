@@ -335,6 +335,27 @@ For taper j = 1..K, with h_j a taper function on the record [x_1, x_N]:
   - **Correction to D2-c's stated cause** (found when the successor raised "no Ω with rotation number 2/3").
     The rotation estimate (θ_n − θ_0)/n is exact for a locked period-q orbit only when q | n. D1 used
     n = 20,000, so a locked q = 3 orbit read about 1e−4 off and never passed the 1e−7 "inside" test. This is
-    why 1/2 and 3/5 passed (2 and 5 divide 20,000) and 2/3 did not. Whether Ω = 2/3 lies in the tongue was
-    never the issue. Fix: n is rounded down to a multiple of q. The scan is kept; it is harmless.
+    why 1/2 and 3/5 passed (2 and 5 divide 20,000) and 2/3 did not. Fix: n is rounded down to a multiple of q.
+  - **And the correction overstated.** The successor run found the 2/3 tongue at κ = 0.9 to be
+    [0.639560, 0.662422], so Ω = 2/3 **is** outside it. Both defects were present, and either alone would have
+    failed the row. Both fixes (the scan and q | n) are needed.
+  - The successor passes (`gates/results/G0.circle/result.json`).
 - **D2-d, harness:** the T17-self audit judges the Debian `sitecustomize` symlink by its unresolved stdlib path.
+
+### D3 (2026-10-17): G0.Fibonacci successor, after seeing the D2 FAIL
+- **What D2 left.** One "unexplained" maximum, at f = 1.17306 (`gates/results/sealed_fail/G0.Fibonacci.D2.json`).
+  It is a genuine module peak (predicted I/I0 = 3.7e−6) plus the sidelobe of the strongest peak 5.2 W_res
+  away. Measured 8.3e−6 is just outside D2-b's factor-2 band.
+- **Why not another tolerance.** A third ad-hoc tolerance would fit the gate. D3 replaces the peak-by-peak
+  clause with the full coherent known answer, which includes leakage.
+- **The known answer.** J_pred,j(f) = Σ_{k∈M} A(k) H_j(f − k) − λ̂ H_j(f), where:
+  - A(k) is the complex Fourier–Bohr amplitude of Baake & Grimm 2012 eq. (13), including its phase
+    e^{πik⋆(τ−2)}. It was code-checked against its definition (1/L) Σ_x e^{−2πikx} on a separate
+    L = 2·10⁵ set: ratio 1.00001 at 6 peaks; k = τ extinct.
+  - M is the module points in [−0.1, 2ρ + 0.1] with I ≥ 1e−12 I0, and A(−k) = conj A(k).
+  - S_pred = mean_j |J_pred,j|² / Σ_x h_j(x)².
+- **Pass:**
+  - the top-10 relative-intensity clause, unchanged;
+  - every local maximum of the measured S above 10× the median lies within W_res of a local maximum of
+    S_pred, and S/S_pred there is in [0.8, 1.25].
+- **Witness:** unchanged.
