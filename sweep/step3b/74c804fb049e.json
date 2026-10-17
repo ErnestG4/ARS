@@ -1,0 +1,17 @@
+{
+ "hash": "74c804fb049e068fcc9c572f9447bf6969b68d67",
+ "family": "F01",
+ "pattern": "railed_bounded_estimator",
+ "test": "bridge/verify_dpp_boundary.py",
+ "after": {
+  "exit": 0,
+  "seconds": 0.0,
+  "tail": "  frozen dpp_python.py blob 629a9459f3e1 \u2014 unchanged, addendum still matches\n  successor vs frozen fitter: 8 agree, 0 disagree, 4 unreported by the fitter\n  rails with no machine record: ['B1/thomas', 'B2/thomas']; sigma at grid edge: ['B1/thomas', 'B2/thomas']\n  Bounded refuses the railed kappa as a float: yes\nVERIFY_DPP_BOUNDARY: PASS \u2014 the frozen file is untouched, the successor still describes it and agrees with it everywhere it reports, and the Thomas rails now have the machine record they lacked\n"
+ },
+ "before": {
+  "exit": 0,
+  "seconds": 0.0,
+  "tail": "  frozen dpp_python.py blob 629a9459f3e1 \u2014 unchanged, addendum still matches\n  successor vs frozen fitter: 8 agree, 0 disagree, 4 unreported by the fitter\n  rails with no machine record: ['B1/thomas', 'B2/thomas']; sigma at grid edge: ['B1/thomas', 'B2/thomas']\n  Bounded refuses the railed kappa as a float: yes\nVERIFY_DPP_BOUNDARY: PASS \u2014 the frozen file is untouched, the successor still describes it and agrees with it everywhere it reports, and the Thomas rails now have the machine record they lacked\n"
+ },
+ "outcome": "INERT"
+}

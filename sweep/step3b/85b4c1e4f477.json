@@ -1,0 +1,17 @@
+{
+ "hash": "85b4c1e4f47785b47e038cff80d43cff0551420e",
+ "family": "F14",
+ "pattern": "underresolved_reference_grid",
+ "test": "derivflow/readjudicate_v151.py",
+ "after": {
+  "exit": 0,
+  "seconds": 1.3,
+  "tail": "VERDICT: INCONCLUSIVE-ON-INSTRUMENT-GROUNDS\nband_forms: {\"primary\": {\"iid\": \"F3\", \"gue\": \"F2\"}, \"eps\": {\"iid\": \"F3\", \"gue\": \"F3\"}, \"2eps\": {\"iid\": \"F3\", \"gue\": \"F3\"}}\nk*(iid, n=1024) = 11.12 \u00b1 0.16  [F3]\nk*(iid, n=2048) = 10.76 \u00b1 0.12  [F3]\nk*(iid, n=4096) = 11.03 \u00b1 0.06  [F3]\nk*(gue, n=1024) = 6.33 \u00b1 0.03  [F2]\nk*(gue, n=2048) = 6.40 \u00b1 0.02  [F2]\nk*(gue, n=4096) = 6.22 \u00b1 0.01  [F2]\n"
+ },
+ "before": {
+  "exit": 1,
+  "seconds": 0.4,
+  "tail": "/tmp/claude-1000/-home-combust-fmexplorer-criticality-tool/39344442-c36a-4258-938f-783a6294c9c4/scratchpad/step3b/before/derivflow/science_rate_question.py:65: RuntimeWarning: invalid value encountered in power\n  def f3(k, la, tau, beta):   return la - ((k / tau) ** beta) * np.log10(np.e)\nTraceback (most recent call last):\n  File \"/tmp/claude-1000/-home-combust-fmexplorer-criticality-tool/39344442-c36a-4258-938f-783a6294c9c4/scratchpad/step3b/before/derivflow/readjudicate_v151.py\", line 30, in <module>\n    ks = [k for k in K_GRID_FIT if data[nn][str(k)][mkey] > FIT_WINDOW_MIN]\n                                   ~~~~~~~~~~~~~~~~^^^^^^\nKeyError: 'mean_epsraw'\n"
+ },
+ "outcome": "FIX_VERIFIED"
+}

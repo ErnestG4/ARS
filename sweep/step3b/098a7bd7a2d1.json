@@ -1,0 +1,17 @@
+{
+ "hash": "098a7bd7a2d114392796e4e8d5a5fe8d136adfd7",
+ "family": "F06",
+ "pattern": "argmin_classifier_no_null_option",
+ "test": "gate_census/gate1_specificity.py",
+ "after": {
+  "exit": 0,
+  "seconds": 0.9,
+  "tail": "\nUNIFORM spacings U(0,2)                           GOE   0.163   0.091   0.141  REJECTED by KS (D=0.091 > 0.036)\nLOGNORMAL spacings (heavy tail)               Poisson   0.104   0.319   0.385  REJECTED by KS (D=0.104 > 0.036)\nBIMODAL (half 0.2, half 1.8)                  Poisson   0.334   0.469   0.492  REJECTED by KS (D=0.334 > 0.036)\nCLUSTERED (Neyman-Scott-ish)                  Poisson   0.535   0.671   0.698  REJECTED by KS (D=0.535 > 0.036)\nCONSTANT 0.5 + tiny noise                         GUE   0.632   0.544   0.533  REJECTED by KS (D=0.533 > 0.036)\n--- genuine members, for contrast ---     \ntrue Poisson (exponential)                    Poisson   0.012   0.222   0.288  FITS\n\n  7/7 inputs received a CLASS LABEL,\n  including every non-member. The gate has no way to say 'none of these'.\n"
+ },
+ "before": {
+  "exit": 0,
+  "seconds": 0.9,
+  "tail": "\nUNIFORM spacings U(0,2)                           GOE   0.163   0.091   0.141  REJECTED by KS (D=0.091 > 0.036)\nLOGNORMAL spacings (heavy tail)               Poisson   0.104   0.319   0.385  REJECTED by KS (D=0.104 > 0.036)\nBIMODAL (half 0.2, half 1.8)                  Poisson   0.334   0.469   0.492  REJECTED by KS (D=0.334 > 0.036)\nCLUSTERED (Neyman-Scott-ish)                  Poisson   0.535   0.671   0.698  REJECTED by KS (D=0.535 > 0.036)\nCONSTANT 0.5 + tiny noise                         GUE   0.632   0.544   0.533  REJECTED by KS (D=0.533 > 0.036)\n--- genuine members, for contrast ---     \ntrue Poisson (exponential)                    Poisson   0.012   0.222   0.288  FITS\n\n  7/7 inputs received a CLASS LABEL,\n  including every non-member. The gate has no way to say 'none of these'.\n"
+ },
+ "outcome": "INERT"
+}

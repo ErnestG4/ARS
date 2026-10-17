@@ -1,0 +1,17 @@
+{
+ "hash": "0f28f4b9e569d41d4c3ebe7df6883ae6b74f5796",
+ "family": "F01",
+ "pattern": "railed_bounded_estimator",
+ "test": "arsrh/rep_int_migration.py",
+ "after": {
+  "exit": 1,
+  "seconds": 0.0,
+  "tail": "ase30/analysis2_Ksigma_phase_space.py:110          rep_int_per_q=r.get('rep_int_per_q'),\n    phase30/analysis1_K_sweep.py:114                     rep_int_per_q=r.get('rep_int_per_q'),\n    phase30/analysis1_K_sweep.py:132                     rep_int_per_q=r.get('rep_int_per_q'),\n    run_phase15_calibrators.py:6                         `signal_class` column.  Plot a 9-panel scatter (RF amplitude vs rep_int)\n    run_phase15_calibrators.py:137                       feat_cols = ['rf_amplitude_q', 'rep_int_q', 'ks_gue_q', 'mass_lt_0_3_q',\n    ... 135 more\n\n  MIGRATION INCOMPLETE \u2014 187 needs-signed + 147 unreviewed = 334 open\n  This check EXITS NON-ZERO while any remain. That is deliberate: the bucket's default\n  action must be failure, not silence. Resolve sites into the manifest with a reason.\n"
+ },
+ "before": {
+  "exit": 1,
+  "seconds": 0.0,
+  "tail": "ase30/analysis2_Ksigma_phase_space.py:110          rep_int_per_q=r.get('rep_int_per_q'),\n    phase30/analysis1_K_sweep.py:114                     rep_int_per_q=r.get('rep_int_per_q'),\n    phase30/analysis1_K_sweep.py:132                     rep_int_per_q=r.get('rep_int_per_q'),\n    run_phase15_calibrators.py:6                         `signal_class` column.  Plot a 9-panel scatter (RF amplitude vs rep_int)\n    run_phase15_calibrators.py:137                       feat_cols = ['rf_amplitude_q', 'rep_int_q', 'ks_gue_q', 'mass_lt_0_3_q',\n    ... 135 more\n\n  MIGRATION INCOMPLETE \u2014 187 needs-signed + 147 unreviewed = 334 open\n  This check EXITS NON-ZERO while any remain. That is deliberate: the bucket's default\n  action must be failure, not silence. Resolve sites into the manifest with a reason.\n"
+ },
+ "outcome": "UNRUNNABLE"
+}

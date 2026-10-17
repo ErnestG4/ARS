@@ -1,0 +1,17 @@
+{
+ "hash": "9a1d5f6dc8a5638ce2f09270e5ec1b13e7cf2506",
+ "family": "F01",
+ "pattern": "railed_bounded_estimator",
+ "test": "cross_substrate/validate_fitters.py",
+ "after": {
+  "exit": 1,
+  "seconds": 0.7,
+  "tail": "======================================================================\n\n[poisson] N=4000 seeds=(0, 1, 2)\n  Brody q:        0.0069  (expect 0.0\u00b10.15)  PASS\n  Berry-Robnik \u03c1: 0.0705  (expect 0.0\u00b10.15)  PASS\n\n[goe] N=4000 seeds=(0, 1, 2)\n  Brody q:        0.9875  (expect 1.0\u00b10.2)  PASS\n  Berry-Robnik \u03c1: 0.9965  (expect 1.0\u00b10.2)  PASS\n\n[clustered] N=4000 seeds=(0, 1, 2)\n  Brody q:        0.0001  (expect -0.3\u00b10.2)  FAIL\n  Berry-Robnik \u03c1: 0.0051  (expect -0.3\u00b10.2)  FAIL\n\n[clustered_extreme] N=4000 seeds=(0, 1, 2)\n  Brody q:        0.0001  (expect -0.6\u00b10.25)  FAIL\n  Berry-Robnik \u03c1: 0.0028  (expect -0.6\u00b10.25)  FAIL\n\nALL_PASS = False\n\u2192 wrote /tmp/claude-1000/-home-combust-fmexplorer-criticality-tool/39344442-c36a-4258-938f-783a6294c9c4/scratchpad/step3b/after/cross_substrate/fitter_validation.json\n"
+ },
+ "before": {
+  "exit": 1,
+  "seconds": 0.7,
+  "tail": "=====================================================================\n\n[poisson] N=4000 seeds=(0, 1, 2)\n  Brody q:        0.0069  (expect 0.0\u00b10.15)  PASS\n  Berry-Robnik \u03c1: 0.0705  (expect 0.0\u00b10.15)  PASS\n\n[goe] N=4000 seeds=(0, 1, 2)\n  Brody q:        0.9875  (expect 1.0\u00b10.2)  PASS\n  Berry-Robnik \u03c1: 0.9965  (expect 1.0\u00b10.2)  PASS\n\n[clustered] N=4000 seeds=(0, 1, 2)\n  Brody q:        0.0001  (expect -0.3\u00b10.2)  FAIL\n  Berry-Robnik \u03c1: 0.0051  (expect -0.3\u00b10.2)  FAIL\n\n[clustered_extreme] N=4000 seeds=(0, 1, 2)\n  Brody q:        0.0001  (expect -0.6\u00b10.25)  FAIL\n  Berry-Robnik \u03c1: 0.0028  (expect -0.6\u00b10.25)  FAIL\n\nALL_PASS = False\n\u2192 wrote /tmp/claude-1000/-home-combust-fmexplorer-criticality-tool/39344442-c36a-4258-938f-783a6294c9c4/scratchpad/step3b/before/cross_substrate/fitter_validation.json\n"
+ },
+ "outcome": "UNRUNNABLE"
+}

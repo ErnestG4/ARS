@@ -1,0 +1,17 @@
+{
+ "hash": "be685405ad4f8dd2cb36ccc688c12b65fa81ef58",
+ "family": "F03",
+ "pattern": "band_invariant_unit_mean_nns",
+ "test": "run_padic_v4.py",
+ "after": {
+  "exit": 1,
+  "seconds": 1.3,
+  "tail": "3.2405,  others mean = 1.8271,  ratio = 1.77\u00d7,  dom = p=7\n  control (Poisson background only)       : p=7 = 1.4502,  others mean = 1.8160,  ratio = 0.80\u00d7,  dom = p=5\n  \u2713 ACCEPTANCE PASSED on this metric (target ratio 1.77\u00d7 > 1.5, dom=7, control 0.80\u00d7 < 1.5)\nTraceback (most recent call last):\n  File \"/tmp/claude-1000/-home-combust-fmexplorer-criticality-tool/39344442-c36a-4258-938f-783a6294c9c4/scratchpad/step3b/after/run_padic_v4.py\", line 153, in <module>\n    with open(os.path.join(DATA, \"padic_v4_results.json\"), 'w') as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-1000/-home-combust-fmexplorer-criticality-tool/39344442-c36a-4258-938f-783a6294c9c4/scratchpad/step3b/after/data/padic_v4_results.json'\n"
+ },
+ "before": {
+  "exit": 1,
+  "seconds": 1.0,
+  "tail": "Traceback (most recent call last):\n  File \"/tmp/claude-1000/-home-combust-fmexplorer-criticality-tool/39344442-c36a-4258-938f-783a6294c9c4/scratchpad/step3b/before/run_padic_v4.py\", line 23, in <module>\n    from arithmetic_toolkit import padic_amplitude_v4\nImportError: cannot import name 'padic_amplitude_v4' from 'arithmetic_toolkit' (/tmp/claude-1000/-home-combust-fmexplorer-criticality-tool/39344442-c36a-4258-938f-783a6294c9c4/scratchpad/step3b/before/arithmetic_toolkit.py)\n"
+ },
+ "outcome": "UNRUNNABLE"
+}

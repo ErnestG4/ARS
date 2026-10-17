@@ -1,0 +1,17 @@
+{
+ "hash": "814d60d92fa578efd7caec768389bad19b5cc0d3",
+ "family": "F01",
+ "pattern": "railed_bounded_estimator",
+ "test": "railed.py",
+ "after": {
+  "exit": 0,
+  "seconds": 0.0,
+  "tail": ""
+ },
+ "before": {
+  "exit": 0,
+  "seconds": 0.0,
+  "tail": ""
+ },
+ "outcome": "INERT"
+}

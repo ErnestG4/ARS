@@ -1,0 +1,17 @@
+{
+ "hash": "fc4f6d8b5a654129c5906a584dce6e72c7f2131f",
+ "family": "F19",
+ "pattern": "parity_label_convention_swap",
+ "test": "sessionK/mayer_run1.py",
+ "after": {
+  "exit": 0,
+  "seconds": 43.3,
+  "tail": ".7799  lmfdb  13.7798  err 0.0001\n     found  17.7392  lmfdb  17.7386  err 0.0007\n     found  19.4222  lmfdb  19.4235  err 0.0013\n\n  odd_sym1: 7 found; max_err=0.0017, median_err=0.0015\n     found   9.5354  lmfdb   9.5337  err 0.0017\n     found  12.1746  lmfdb  12.1730  err 0.0016\n     found  14.3592  lmfdb  14.3585  err 0.0007\n     found  16.1389  lmfdb  16.1381  err 0.0008\n     found  16.6428  lmfdb  16.6443  err 0.0015\n     found  18.1805  lmfdb  18.1809  err 0.0004\n     found  19.4831  lmfdb  19.4847  err 0.0016\n\nwrote mayer_run1_measured.json\n/tmp/claude-1000/-home-combust-fmexplorer-criticality-tool/39344442-c36a-4258-938f-783a6294c9c4/scratchpad/step3b/after/sessionK/mayer_run1.py:45: RuntimeWarning: divide by zero encountered in divide\n  t = np.where(exact, 0.0, w[None, :] / diff)\n"
+ },
+ "before": {
+  "exit": 0,
+  "seconds": 42.7,
+  "tail": "7799  lmfdb  13.7798  err 0.0001\n     found  17.7392  lmfdb  17.7386  err 0.0007\n     found  19.4222  lmfdb  19.4235  err 0.0013\n\n  odd_sym1: 7 found; max_err=0.0017, median_err=0.0015\n     found   9.5354  lmfdb   9.5337  err 0.0017\n     found  12.1746  lmfdb  12.1730  err 0.0016\n     found  14.3592  lmfdb  14.3585  err 0.0007\n     found  16.1389  lmfdb  16.1381  err 0.0008\n     found  16.6428  lmfdb  16.6443  err 0.0015\n     found  18.1805  lmfdb  18.1809  err 0.0004\n     found  19.4831  lmfdb  19.4847  err 0.0016\n\nwrote mayer_run1_measured.json\n/tmp/claude-1000/-home-combust-fmexplorer-criticality-tool/39344442-c36a-4258-938f-783a6294c9c4/scratchpad/step3b/before/sessionK/mayer_run1.py:45: RuntimeWarning: divide by zero encountered in divide\n  t = np.where(exact, 0.0, w[None, :] / diff)\n"
+ },
+ "outcome": "INERT"
+}

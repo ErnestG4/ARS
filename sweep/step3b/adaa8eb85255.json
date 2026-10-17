@@ -1,0 +1,17 @@
+{
+ "hash": "adaa8eb8525571575295ace8b3bb0fe3c3f8f7da",
+ "family": "F14",
+ "pattern": "bin_center_mask_includes_boundary",
+ "test": "bridge/test_sigma2_equality.py",
+ "after": {
+  "exit": 0,
+  "seconds": 1.9,
+  "tail": "seed 5 n=5000: max |home - fast| = 0.000e+00\nseed 6 n=3000: max |home - fast| = 0.000e+00\nseed 7 n=800: max |home - fast| = 0.000e+00\nsigma2_direct_1d == universality.number_variance: EXACT\n"
+ },
+ "before": {
+  "exit": 0,
+  "seconds": 1.9,
+  "tail": "seed 5 n=5000: max |home - fast| = 0.000e+00\nseed 6 n=3000: max |home - fast| = 0.000e+00\nseed 7 n=800: max |home - fast| = 0.000e+00\nsigma2_direct_1d == universality.number_variance: EXACT\n"
+ },
+ "outcome": "INERT"
+}

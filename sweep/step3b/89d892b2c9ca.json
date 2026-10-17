@@ -1,0 +1,17 @@
+{
+ "hash": "89d892b2c9cad8b3a48d88e960bcadc22ac3f4d4",
+ "family": "F20",
+ "pattern": "unpinned_glob_input_set_drift",
+ "test": "cross_substrate/hc3_reproduce_bank.py",
+ "after": {
+  "exit": 0,
+  "seconds": 502.1,
+  "tail": "   CA3  avl-onset   nU= 43 n=  10322 q=0.605 BR\u03c1=0.920\n  ec016.1047   CA3  sync-event  nU= 43 n=   2547 q=0.000 BR\u03c1=0.002\n\n\u2192 116 pop + 923 cell + 572 placefield records in 8.3 min. Analyse: attractor_analysis.py (add hc3). Flag, don't interpret.\n/tmp/claude-1000/-home-combust-fmexplorer-criticality-tool/39344442-c36a-4258-938f-783a6294c9c4/scratchpad/step3b/after/cross_substrate/population_fingerprint.py:74: RankWarning: Polyfit may be poorly conditioned\n  c = np.polyfit(e, np.arange(1, e.size + 1, dtype=float), deg)\n/tmp/claude-1000/-home-combust-fmexplorer-criticality-tool/39344442-c36a-4258-938f-783a6294c9c4/scratchpad/step3b/after/cross_substrate/population_fingerprint.py:74: RankWarning: Polyfit may be poorly conditioned\n  c = np.polyfit(e, np.arange(1, e.size + 1, dtype=float), deg)\n"
+ },
+ "before": {
+  "exit": 0,
+  "seconds": 501.8,
+  "tail": " CA3  avl-onset   nU= 43 n=  10322 q=0.605 BR\u03c1=0.920\n  ec016.1047   CA3  sync-event  nU= 43 n=   2547 q=0.000 BR\u03c1=0.002\n\n\u2192 116 pop + 923 cell + 572 placefield records in 8.3 min. Analyse: attractor_analysis.py (add hc3). Flag, don't interpret.\n/tmp/claude-1000/-home-combust-fmexplorer-criticality-tool/39344442-c36a-4258-938f-783a6294c9c4/scratchpad/step3b/before/cross_substrate/population_fingerprint.py:74: RankWarning: Polyfit may be poorly conditioned\n  c = np.polyfit(e, np.arange(1, e.size + 1, dtype=float), deg)\n/tmp/claude-1000/-home-combust-fmexplorer-criticality-tool/39344442-c36a-4258-938f-783a6294c9c4/scratchpad/step3b/before/cross_substrate/population_fingerprint.py:74: RankWarning: Polyfit may be poorly conditioned\n  c = np.polyfit(e, np.arange(1, e.size + 1, dtype=float), deg)\n"
+ },
+ "outcome": "INERT"
+}

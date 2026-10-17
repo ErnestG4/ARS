@@ -1,0 +1,17 @@
+{
+ "hash": "3adcd5afd9b68a8db193dcb4d02a684fede58df2",
+ "family": "F02",
+ "pattern": "untagged_estimator_provenance_conflation",
+ "test": "verify_spacings.py",
+ "after": {
+  "exit": 0,
+  "seconds": 0.2,
+  "tail": " vs empirical reference    REFUSED\n    raw vs Richardson arm              REFUSED\n    bandwidth 0.704 vs 2.0             REFUSED\n    bulk window vs edge section        REFUSED\n\n  PERMITTED (identical provenance, and scalars):\n    same provenance subtract              -> 0.000e+00\n    scalar multiply                       -> 0.002188\n    float() on a tagged value             -> 0.001094\n    ratio_to with matching provenance     -> 1.000000\n\n  non-monotone construction: REFUSED; with allow_nonpositive it yields 4031 gaps\n  Unfolding requires every field (no defaults to omit)\n\nVERIFY_SPACINGS: PASS \u2014 the statistic matches the instrument, all four estimator differences are refused by name, matching provenance and scalars combine freely, and a non-monotone unfolding cannot be built by accident\n"
+ },
+ "before": {
+  "exit": 0,
+  "seconds": 0.2,
+  "tail": " vs empirical reference    REFUSED\n    raw vs Richardson arm              REFUSED\n    bandwidth 0.704 vs 2.0             REFUSED\n    bulk window vs edge section        REFUSED\n\n  PERMITTED (identical provenance, and scalars):\n    same provenance subtract              -> 0.000e+00\n    scalar multiply                       -> 0.002188\n    float() on a tagged value             -> 0.001094\n    ratio_to with matching provenance     -> 1.000000\n\n  non-monotone construction: REFUSED; with allow_nonpositive it yields 4031 gaps\n  Unfolding requires every field (no defaults to omit)\n\nVERIFY_SPACINGS: PASS \u2014 the statistic matches the instrument, all four estimator differences are refused by name, matching provenance and scalars combine freely, and a non-monotone unfolding cannot be built by accident\n"
+ },
+ "outcome": "INERT"
+}

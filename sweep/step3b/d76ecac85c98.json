@@ -1,0 +1,17 @@
+{
+ "hash": "d76ecac85c987c8442df33fd137275fa2b06cb10",
+ "family": "F02",
+ "pattern": "stimulus_rate_not_removed_by_self_unfold",
+ "test": "cross_substrate/trial_psth_unfold.py",
+ "after": {
+  "exit": 0,
+  "seconds": 347.8,
+  "tail": "TRIAL-PSTH DECOY BATTERY (impose stimulus on known class \u2192 unfold \u2192 recover?):\n  GUE      intrinsic \u2192 RIGID_GUE     (\u03c3\u00b2=1.17)  want RIGID_GUE\n  Poisson  intrinsic \u2192 POISSON_INDEP (\u03c3\u00b2=57.18)  want POISSON_INDEP\n  renewal  intrinsic \u2192 INTERMEDIATE  (\u03c3\u00b2=9.59)  want INTERMEDIATE\n  no-false-RIGID gate (Poisson & renewal not RIGID): True; GUE recovered as RIGID: True\n"
+ },
+ "before": {
+  "exit": 0,
+  "seconds": 352.5,
+  "tail": "TRIAL-PSTH DECOY BATTERY (impose stimulus on known class \u2192 unfold \u2192 recover?):\n  GUE      intrinsic \u2192 RIGID_GUE     (\u03c3\u00b2=1.17)  want RIGID_GUE\n  Poisson  intrinsic \u2192 POISSON_INDEP (\u03c3\u00b2=57.18)  want POISSON_INDEP\n  renewal  intrinsic \u2192 INTERMEDIATE  (\u03c3\u00b2=9.59)  want INTERMEDIATE\n  no-false-RIGID gate (Poisson & renewal not RIGID): True; GUE recovered as RIGID: True\n"
+ },
+ "outcome": "INERT"
+}

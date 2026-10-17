@@ -1,0 +1,17 @@
+{
+ "hash": "b21ebaf3ef263fce1e32dfb28abdbce63df6bea7",
+ "family": "F20",
+ "pattern": "incomplete_upstream_dataset",
+ "test": "sessionK/maass_analysis.py",
+ "after": {
+  "exit": 0,
+  "seconds": 0.6,
+  "tail": "t\": \"Poisson\",\n    \"sigma2_slope_vs_L\": 2.5539738597868307\n  },\n  \"GOE\": {\n    \"ratio_nearest\": \"GOE\",\n    \"mean_rtilde\": 0.5235,\n    \"nns_ks_verdict\": \"GOE\",\n    \"sigma2_slope_vs_L\": 1.2763473932082956\n  },\n  \"PIPELINE_VALID\": true\n}\n\n=== real Maass level-1 (certified consecutive block) ===\n  ref <r~>: Poisson=0.386 GOE=0.536 GUE=0.603\n  odd   n= 266  <r~>=0.3992+/-0.0162  nearest=Poisson  z(Pois)=+0.8 z(GOE)=-8.4  Sig2slope/L=0.053720410228868865\n  even  n= 334  <r~>=0.4267+/-0.0157  nearest=Poisson  z(Pois)=+2.6 z(GOE)=-7.0  Sig2slope/L=0.134922126745435\n  completeness: {\"idx_consecutive\": true, \"max_single_parity_run\": 5, \"run_gate_pass\": true, \"even_count\": 334, \"odd_count\": 266, \"total_weyl_predicted\": 599.8361302121282, \"total_observed\": 599, \"COMPLETE\": true}\n\nPIPELINE_VALID: True\n"
+ },
+ "before": {
+  "exit": 0,
+  "seconds": 0.5,
+  "tail": "t\": \"Poisson\",\n    \"sigma2_slope_vs_L\": 2.5539738597868307\n  },\n  \"GOE\": {\n    \"ratio_nearest\": \"GOE\",\n    \"mean_rtilde\": 0.5235,\n    \"nns_ks_verdict\": \"GOE\",\n    \"sigma2_slope_vs_L\": 1.2763473932082956\n  },\n  \"PIPELINE_VALID\": true\n}\n\n=== real Maass level-1 (certified consecutive block) ===\n  ref <r~>: Poisson=0.386 GOE=0.536 GUE=0.603\n  odd   n= 266  <r~>=0.3992+/-0.0162  nearest=Poisson  z(Pois)=+0.8 z(GOE)=-8.4  Sig2slope/L=0.053720410228868865\n  even  n= 334  <r~>=0.4267+/-0.0157  nearest=Poisson  z(Pois)=+2.6 z(GOE)=-7.0  Sig2slope/L=0.134922126745435\n  completeness: {\"idx_consecutive\": true, \"max_single_parity_run\": 5, \"run_gate_pass\": true, \"even_count\": 334, \"odd_count\": 266, \"total_weyl_predicted\": 599.8361302121282, \"total_observed\": 599, \"COMPLETE\": true}\n\nPIPELINE_VALID: True\n"
+ },
+ "outcome": "INERT"
+}

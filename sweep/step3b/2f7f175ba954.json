@@ -1,0 +1,17 @@
+{
+ "hash": "2f7f175ba954e67751a6d596386f27055bdf23a7",
+ "family": "F06",
+ "pattern": "ks_against_point_mass_degenerate",
+ "test": "phase35a/regated_instrument.py",
+ "after": {
+  "exit": 0,
+  "seconds": 140.6,
+  "tail": "on'}\n 0.95  2584 |  deg11     poisson    95.914   1.668  51.9/ 37.4          BL\n 0.95  2584 |    ids      wigner     0.009   0.053  26.2/ 32.8 BR_artifact\n 0.95  2584 |   deg3     poisson   265.470   1.827  54.8/ 45.8          BL | NO {'deg11': 'poisson', 'ids': 'wigner', 'deg3': 'poisson'}\n 0.95  6765 |  deg11     poisson   252.498   1.704  85.8/ 62.4           \u2014\n 0.95  6765 |    ids      wigner     0.016   0.100  35.6/ 52.4           \u2014\n 0.95  6765 |   deg3     poisson   696.687   1.856  89.8/ 75.9           \u2014 | NO {'deg11': 'poisson', 'ids': 'wigner', 'deg3': 'poisson'}\n\nrecord (horizon) \u2192 /tmp/claude-1000/-home-combust-fmexplorer-criticality-tool/39344442-c36a-4258-938f-783a6294c9c4/scratchpad/step3b/after/phase35a/regated_instrument_results.json\nNO auto-adjudication. Read gates first.\n"
+ },
+ "before": {
+  "exit": 0,
+  "seconds": 141.9,
+  "tail": "n'}\n 0.95  2584 |  deg11     poisson    95.914   1.668  51.9/ 37.4          BL\n 0.95  2584 |    ids      wigner     0.009   0.053  26.2/ 32.8 BR_artifact\n 0.95  2584 |   deg3     poisson   265.470   1.827  54.8/ 45.8          BL | NO {'deg11': 'poisson', 'ids': 'wigner', 'deg3': 'poisson'}\n 0.95  6765 |  deg11     poisson   252.498   1.704  85.8/ 62.4           \u2014\n 0.95  6765 |    ids      wigner     0.016   0.100  35.6/ 52.4           \u2014\n 0.95  6765 |   deg3     poisson   696.687   1.856  89.8/ 75.9           \u2014 | NO {'deg11': 'poisson', 'ids': 'wigner', 'deg3': 'poisson'}\n\nrecord (horizon) \u2192 /tmp/claude-1000/-home-combust-fmexplorer-criticality-tool/39344442-c36a-4258-938f-783a6294c9c4/scratchpad/step3b/before/phase35a/regated_instrument_results.json\nNO auto-adjudication. Read gates first.\n"
+ },
+ "outcome": "INERT"
+}

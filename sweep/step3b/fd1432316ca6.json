@@ -1,0 +1,17 @@
+{
+ "hash": "fd1432316ca6050bf855cbaea1354183f60dd270",
+ "family": "F14",
+ "pattern": "newton_accept_on_step_only",
+ "test": "specarith/cs4/cbe.py",
+ "after": {
+  "exit": 1,
+  "seconds": 0.1,
+  "tail": "Traceback (most recent call last):\n  File \"/tmp/claude-1000/-home-combust-fmexplorer-criticality-tool/39344442-c36a-4258-938f-783a6294c9c4/scratchpad/step3b/after/specarith/cs4/cbe.py\", line 442, in <module>\n    if sys.argv[1] == \"selftest\":\n       ~~~~~~~~^^^\nIndexError: list index out of range\n"
+ },
+ "before": {
+  "exit": 1,
+  "seconds": 0.1,
+  "tail": "Traceback (most recent call last):\n  File \"/tmp/claude-1000/-home-combust-fmexplorer-criticality-tool/39344442-c36a-4258-938f-783a6294c9c4/scratchpad/step3b/before/specarith/cs4/cbe.py\", line 442, in <module>\n    if sys.argv[1] == \"selftest\":\n       ~~~~~~~~^^^\nIndexError: list index out of range\n"
+ },
+ "outcome": "UNRUNNABLE"
+}

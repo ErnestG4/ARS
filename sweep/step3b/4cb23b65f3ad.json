@@ -1,0 +1,17 @@
+{
+ "hash": "4cb23b65f3ad2afa28a1fcc4354c83c95870eadc",
+ "family": "F14",
+ "pattern": "fit_range_includes_saturated_regime",
+ "test": "tests/test_known_defects.py",
+ "after": {
+  "exit": 0,
+  "seconds": 0.1,
+  "tail": ""
+ },
+ "before": {
+  "exit": 0,
+  "seconds": 0.1,
+  "tail": ""
+ },
+ "outcome": "INERT"
+}

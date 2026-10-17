@@ -1,0 +1,17 @@
+{
+ "hash": "58057c6cc63ece7b0d76b306fd3c6506c53e62f0",
+ "family": "F05",
+ "pattern": "fixed_reference_unfold_ratio_artifact",
+ "test": "phase35a/unfold_rotnum.py",
+ "after": {
+  "exit": 0,
+  "seconds": 466.0,
+  "tail": " FAIL  \u2014 leg has NO ref-N param by construction\nG5a pipeline-scale (EXACT Poisson-after-arcsine): W1\u03b4=0.74034 vs exact 0.7358 \u2192 PASS  (unfold+W1d absolute scale correct)\nG5b discrimination: sub(\u03bb0.1)=0.003946 super(\u03bb4)=0.276053 ratio=70\u00d7 \u2192 PASS  (leg DISCRIMINATES substrate (no tautology))\nG4 L_iter-conv \u03bb=0.0: max|\u0394ids| 1e5\u21924e5 = 1e-05 \u2192 PASS\nG4 L_iter-conv \u03bb=0.5: max|\u0394ids| 1e5\u21924e5 = 1e-05 \u2192 PASS\nG4 L_iter-conv \u03bb=1.0: max|\u0394ids| 1e5\u21924e5 = 0.0 \u2192 PASS  (near-critical, slow)\n==============================================================================\nVERDICT: IDS_LEG_RATIO_FREE_PARTIAL   (asymmetric \u2014 validated instrument, never a discovery)\nSCOPING only. No \u00a73 adjudication. No substrate measurement. Arc parked.\n==============================================================================\n"
+ },
+ "before": {
+  "exit": 0,
+  "seconds": 466.3,
+  "tail": " FAIL  \u2014 leg has NO ref-N param by construction\nG5a pipeline-scale (EXACT Poisson-after-arcsine): W1\u03b4=0.74034 vs exact 0.7358 \u2192 PASS  (unfold+W1d absolute scale correct)\nG5b discrimination: sub(\u03bb0.1)=0.003946 super(\u03bb4)=0.276053 ratio=70\u00d7 \u2192 PASS  (leg DISCRIMINATES substrate (no tautology))\nG4 L_iter-conv \u03bb=0.0: max|\u0394ids| 1e5\u21924e5 = 1e-05 \u2192 PASS\nG4 L_iter-conv \u03bb=0.5: max|\u0394ids| 1e5\u21924e5 = 1e-05 \u2192 PASS\nG4 L_iter-conv \u03bb=1.0: max|\u0394ids| 1e5\u21924e5 = 0.0 \u2192 PASS  (near-critical, slow)\n==============================================================================\nVERDICT: IDS_LEG_RATIO_FREE_PARTIAL   (asymmetric \u2014 validated instrument, never a discovery)\nSCOPING only. No \u00a73 adjudication. No substrate measurement. Arc parked.\n==============================================================================\n"
+ },
+ "outcome": "INERT"
+}

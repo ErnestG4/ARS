@@ -1,0 +1,17 @@
+{
+ "hash": "291e5c21ec74a606d6a9f8550e01ddfd593988ec",
+ "family": "F14",
+ "pattern": "estimator_not_scale_converged",
+ "test": "cross_substrate/trace_map_dimension.py",
+ "after": {
+  "exit": 2,
+  "seconds": 0.1,
+  "tail": "usage: trace_map_dimension.py [-h] [--validate] [--sweep] [--degt]\n                              [--workers WORKERS]\ntrace_map_dimension.py: error: need --validate, --sweep, or --degt\n"
+ },
+ "before": {
+  "exit": 2,
+  "seconds": 0.1,
+  "tail": "usage: trace_map_dimension.py [-h] [--validate] [--sweep] [--degt]\n                              [--workers WORKERS]\ntrace_map_dimension.py: error: need --validate, --sweep, or --degt\n"
+ },
+ "outcome": "UNRUNNABLE"
+}

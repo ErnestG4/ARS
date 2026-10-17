@@ -1,0 +1,17 @@
+{
+ "hash": "5b146e510b25db4db03501e0595327c4a15ebb20",
+ "family": "F01",
+ "pattern": "repair_not_propagated_to_shared_module",
+ "test": "tests/test_known_defects.py",
+ "after": {
+  "exit": 0,
+  "seconds": 0.2,
+  "tail": ""
+ },
+ "before": {
+  "exit": 0,
+  "seconds": 0.1,
+  "tail": ""
+ },
+ "outcome": "INERT"
+}

@@ -1,0 +1,17 @@
+{
+ "hash": "1f99120313c3091af7974be6a3101c46423ea056",
+ "family": "F02",
+ "pattern": "local_kde_unfold_absorbs_long_range",
+ "test": "llmspec/verify_s3stats.py",
+ "after": {
+  "exit": 0,
+  "seconds": 24.3,
+  "tail": "wishart-square 0.5298 0.991 [0.451 0.602 0.796 0.878] [0.062 0.103 0.176 0.24 ]\nwishart-1:4 0.5292 0.995 [0.472 0.602 0.691 0.873] [0.061 0.103 0.174 0.233]\npoisson 0.3925 0.124 [0.944 1.756 4.171 7.277]\nFAILURES: none\n"
+ },
+ "before": {
+  "exit": 0,
+  "seconds": 24.1,
+  "tail": "wishart-square 0.5298 0.991 [0.451 0.602 0.796 0.878] [0.062 0.103 0.176 0.24 ]\nwishart-1:4 0.5292 0.995 [0.472 0.602 0.691 0.873] [0.061 0.103 0.174 0.233]\npoisson 0.3925 0.124 [0.944 1.756 4.171 7.277]\nFAILURES: none\n"
+ },
+ "outcome": "INERT"
+}

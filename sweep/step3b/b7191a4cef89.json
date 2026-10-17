@@ -1,0 +1,17 @@
+{
+ "hash": "b7191a4cef894e2498bce8620bb0b373243b5d8f",
+ "family": "F01",
+ "pattern": "rail_detected_by_proximity_not_pileup",
+ "test": "bounded_census/measure_rails.py",
+ "after": {
+  "exit": 0,
+  "seconds": 0.8,
+  "tail": "  (* = TRUE RAIL: near-bound AND distinct-ratio < 1%. no star = real measurements that happen to lie near the bound)\nsite                   class                          n  near lo  near hi  sealed prediction\nbrody_q_unbounded      CONVENTION (wider)        20,725    0.0%     0.2%   little/none\nbrody_q                CONVENTION                20,558   73.8%*    1.7%   substantial rail\nberry_robnik           MATHEMATICAL              20,290   36.1%     0.2%   rare, and real answers\nalpha                  MIXED (lower CONVENTION)     577    0.2%         -  only if non-repulsive data\nkappa                  CONVENTION both ends          37    0.0%     5.4%   only if non-clustered data\n"
+ },
+ "before": {
+  "exit": 0,
+  "seconds": 0.8,
+  "tail": "  (* = TRUE RAIL: near-bound AND distinct-ratio < 1%. no star = real measurements that happen to lie near the bound)\nsite                   class                          n  near lo  near hi  sealed prediction\nbrody_q_unbounded      CONVENTION (wider)        20,725    0.0%     0.2%   little/none\nbrody_q                CONVENTION                20,558   73.8%*    1.7%   substantial rail\nberry_robnik           MATHEMATICAL              20,290   36.1%     0.2%   rare, and real answers\nalpha                  MIXED (lower CONVENTION)     577    0.2%         -  only if non-repulsive data\nkappa                  CONVENTION both ends          37    0.0%     5.4%   only if non-clustered data\n"
+ },
+ "outcome": "INERT"
+}

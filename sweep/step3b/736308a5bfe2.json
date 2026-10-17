@@ -1,0 +1,17 @@
+{
+ "hash": "736308a5bfe2b4658805ffb37db430ae7e503b09",
+ "family": "F05",
+ "pattern": "underfit_polynomial_unfold_curvature",
+ "test": "arsrh/taskB_falpha.py",
+ "after": {
+  "exit": 1,
+  "seconds": 32.0,
+  "tail": "me/combust/fmexplorer/lib/python3.12/site-packages/numpy/lib/_npyio_impl.py\", line 1011, in _read\n    fh = np.lib._datasource.open(fname, 'rt', encoding=encoding)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/combust/fmexplorer/lib/python3.12/site-packages/numpy/lib/_datasource.py\", line 192, in open\n    return ds.open(path, mode, encoding=encoding, newline=newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/combust/fmexplorer/lib/python3.12/site-packages/numpy/lib/_datasource.py\", line 529, in open\n    raise FileNotFoundError(f\"{path} not found.\")\nFileNotFoundError: /tmp/claude-1000/-home-combust-fmexplorer-criticality-tool/39344442-c36a-4258-938f-783a6294c9c4/scratchpad/step3b/after/data/odlyzko_zeros6.txt not found.\n"
+ },
+ "before": {
+  "exit": 1,
+  "seconds": 32.1,
+  "tail": "e/combust/fmexplorer/lib/python3.12/site-packages/numpy/lib/_npyio_impl.py\", line 1011, in _read\n    fh = np.lib._datasource.open(fname, 'rt', encoding=encoding)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/combust/fmexplorer/lib/python3.12/site-packages/numpy/lib/_datasource.py\", line 192, in open\n    return ds.open(path, mode, encoding=encoding, newline=newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/combust/fmexplorer/lib/python3.12/site-packages/numpy/lib/_datasource.py\", line 529, in open\n    raise FileNotFoundError(f\"{path} not found.\")\nFileNotFoundError: /tmp/claude-1000/-home-combust-fmexplorer-criticality-tool/39344442-c36a-4258-938f-783a6294c9c4/scratchpad/step3b/before/data/odlyzko_zeros6.txt not found.\n"
+ },
+ "outcome": "UNRUNNABLE"
+}

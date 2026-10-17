@@ -1,0 +1,17 @@
+{
+ "hash": "ecb9cd1e3231981a9c0d79a8ab0f89b1dbe744d6",
+ "family": "F20",
+ "pattern": "server_side_filter_assumed",
+ "test": "cross_substrate/soc_synthetic_validate.py",
+ "after": {
+  "exit": 0,
+  "seconds": 3.5,
+  "tail": "V=0.98 W101:CV=0.99\n  B. Hawkes branch=0.5 (mem)   n= 119942  HOMO mass<.3=0.483 CV= 2.75  | unfolded: W11:CV=1.19 W21:CV=1.36 W51:CV=1.47 W101:CV=1.50\n  C. Hawkes branch=0.8 (strong) n= 182618  HOMO mass<.3=0.612 CV= 4.53  | unfolded: W11:CV=1.23 W21:CV=1.55 W51:CV=2.01 W101:CV=2.28\n  D. A + FRM duplicates        n= 168240  HOMO mass<.3=0.461 CV= 2.35  | unfolded: W11:CV=1.22 W21:CV=1.28 W51:CV=1.32 W101:CV=1.33\n\nPASS if: A unfolded CV ~1.0 (floor, no false-positive memory);\n         B,C unfolded CV >1 (memory survives, no false-negative);\n         D unfolded CV >1 despite NO real memory => duplicates fake surviving-memory,\n         which the unfold cannot remove (coincident events share local rate) => dedup\n         MUST precede unfold. This is exactly the GOES FRM-contamination lesson.\n"
+ },
+ "before": {
+  "exit": 0,
+  "seconds": 3.4,
+  "tail": "V=0.98 W101:CV=0.99\n  B. Hawkes branch=0.5 (mem)   n= 119942  HOMO mass<.3=0.483 CV= 2.75  | unfolded: W11:CV=1.19 W21:CV=1.36 W51:CV=1.47 W101:CV=1.50\n  C. Hawkes branch=0.8 (strong) n= 182618  HOMO mass<.3=0.612 CV= 4.53  | unfolded: W11:CV=1.23 W21:CV=1.55 W51:CV=2.01 W101:CV=2.28\n  D. A + FRM duplicates        n= 168240  HOMO mass<.3=0.461 CV= 2.35  | unfolded: W11:CV=1.22 W21:CV=1.28 W51:CV=1.32 W101:CV=1.33\n\nPASS if: A unfolded CV ~1.0 (floor, no false-positive memory);\n         B,C unfolded CV >1 (memory survives, no false-negative);\n         D unfolded CV >1 despite NO real memory => duplicates fake surviving-memory,\n         which the unfold cannot remove (coincident events share local rate) => dedup\n         MUST precede unfold. This is exactly the GOES FRM-contamination lesson.\n"
+ },
+ "outcome": "INERT"
+}

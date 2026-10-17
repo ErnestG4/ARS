@@ -1,0 +1,17 @@
+{
+ "hash": "0bcbe1783712caf210aecfd04b77ebe3a8b55994",
+ "family": "F14",
+ "pattern": "sup_over_grid_excludes_endpoint",
+ "test": "ring/stage2_nonnormal.py",
+ "after": {
+  "exit": 1,
+  "seconds": 2.2,
+  "tail": "Traceback (most recent call last):\n  File \"/tmp/claude-1000/-home-combust-fmexplorer-criticality-tool/39344442-c36a-4258-938f-783a6294c9c4/scratchpad/step3b/after/ring/stage2_nonnormal.py\", line 70, in <module>\n    Param(\"zero_mode_rail\", DECLARED, value=ZERO_MODE_RAIL, why=\"J_tw r0' relative residual ceiling\"),\n                                            ^^^^^^^^^^^^^^\nNameError: name 'ZERO_MODE_RAIL' is not defined\n"
+ },
+ "before": {
+  "exit": 1,
+  "seconds": 1.3,
+  "tail": "Traceback (most recent call last):\n  File \"/tmp/claude-1000/-home-combust-fmexplorer-criticality-tool/39344442-c36a-4258-938f-783a6294c9c4/scratchpad/step3b/before/ring/stage2_nonnormal.py\", line 70, in <module>\n    Param(\"zero_mode_rail\", DECLARED, value=ZERO_MODE_RAIL, why=\"J_tw r0' relative residual ceiling\"),\n                                            ^^^^^^^^^^^^^^\nNameError: name 'ZERO_MODE_RAIL' is not defined\n"
+ },
+ "outcome": "UNRUNNABLE"
+}

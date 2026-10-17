@@ -1,0 +1,17 @@
+{
+ "hash": "a2d27d619b4e3238944df3c7388d0e9387c579ac",
+ "family": "F10",
+ "pattern": "duplicate_units_inflate_n",
+ "test": "tests/test_known_defects.py",
+ "after": {
+  "exit": 0,
+  "seconds": 0.2,
+  "tail": ""
+ },
+ "before": {
+  "exit": 0,
+  "seconds": 0.1,
+  "tail": ""
+ },
+ "outcome": "INERT"
+}

@@ -1,0 +1,237 @@
+{
+ "098a7bd7a2d1": {
+  "family": "F06",
+  "test": "gate_census/gate1_specificity.py",
+  "outcome": "INERT"
+ },
+ "0bcbe1783712": {
+  "family": "F14",
+  "test": "ring/stage2_nonnormal.py",
+  "outcome": "UNRUNNABLE"
+ },
+ "0f28f4b9e569": {
+  "family": "F01",
+  "test": "arsrh/rep_int_migration.py",
+  "outcome": "UNRUNNABLE"
+ },
+ "131042fbcd0a": {
+  "family": "F05",
+  "test": "cross_substrate/longrange_discriminator.py",
+  "outcome": "INERT"
+ },
+ "16eb53cff37d": {
+  "family": "F01",
+  "test": "propagation_watch.py",
+  "outcome": "INERT"
+ },
+ "1f99120313c3": {
+  "family": "F02",
+  "test": "llmspec/verify_s3stats.py",
+  "outcome": "INERT"
+ },
+ "23052f320c19": {
+  "family": "F05",
+  "test": "arsrh/phase3b_curvature.py",
+  "outcome": "UNRUNNABLE"
+ },
+ "291e5c21ec74": {
+  "family": "F14",
+  "test": "cross_substrate/trace_map_dimension.py",
+  "outcome": "UNRUNNABLE"
+ },
+ "2a4262cd940c": {
+  "family": "F20",
+  "test": "llmspec/olmo_main_provenance.py",
+  "outcome": "UNRUNNABLE"
+ },
+ "2ac152b67999": {
+  "family": "F19",
+  "test": "thermo/gate_fixtures.py",
+  "outcome": "INERT"
+ },
+ "2f7f175ba954": {
+  "family": "F06",
+  "test": "phase35a/regated_instrument.py",
+  "outcome": "INERT"
+ },
+ "33f9a1b4c018": {
+  "family": "F14",
+  "test": "holonomy/verify_holonomy.py",
+  "outcome": "INERT"
+ },
+ "3adcd5afd9b6": {
+  "family": "F02",
+  "test": "verify_spacings.py",
+  "outcome": "INERT"
+ },
+ "4b3c12ea8926": {
+  "family": "F01",
+  "test": "cross_substrate/validate_fitters.py",
+  "outcome": "UNRUNNABLE"
+ },
+ "4cb23b65f3ad": {
+  "family": "F14",
+  "test": "tests/test_known_defects.py",
+  "outcome": "INERT"
+ },
+ "521a4eac69d9": {
+  "family": "F01",
+  "test": "c2_acceptance/run_c2_pvc11.py",
+  "outcome": "INERT"
+ },
+ "550daed72ae6": {
+  "family": "F02",
+  "test": "run_padic_finance.py",
+  "outcome": "UNRUNNABLE"
+ },
+ "58057c6cc63e": {
+  "family": "F05",
+  "test": "phase35a/unfold_rotnum.py",
+  "outcome": "INERT"
+ },
+ "5b146e510b25": {
+  "family": "F01",
+  "test": "tests/test_known_defects.py",
+  "outcome": "INERT"
+ },
+ "5cdbc1ef3367": {
+  "family": "F06",
+  "test": "gate_census/sweep_rejected_fits.py",
+  "outcome": "INERT"
+ },
+ "5da0c6ccf3cf": {
+  "family": "F01",
+  "test": "cross_substrate/rail_audit.py",
+  "outcome": "INERT"
+ },
+ "67ae8c007863": {
+  "family": "F05",
+  "test": "approximability/class_robust.py",
+  "outcome": "INERT"
+ },
+ "736308a5bfe2": {
+  "family": "F05",
+  "test": "arsrh/taskB_falpha.py",
+  "outcome": "UNRUNNABLE"
+ },
+ "74c804fb049e": {
+  "family": "F01",
+  "test": "bridge/verify_dpp_boundary.py",
+  "outcome": "INERT"
+ },
+ "7842d42be2cd": {
+  "family": "F02",
+  "test": "cross_substrate/soc_synthetic_validate.py",
+  "outcome": "INERT"
+ },
+ "7b6047263448": {
+  "family": "F19",
+  "test": "bridge/fix2_replicates.py",
+  "outcome": "INERT"
+ },
+ "814d60d92fa5": {
+  "family": "F01",
+  "test": "railed.py",
+  "outcome": "INERT"
+ },
+ "85b4c1e4f477": {
+  "family": "F14",
+  "test": "derivflow/readjudicate_v151.py",
+  "outcome": "FIX_VERIFIED"
+ },
+ "89d892b2c9ca": {
+  "family": "F20",
+  "test": "cross_substrate/hc3_reproduce_bank.py",
+  "outcome": "INERT"
+ },
+ "8d7a86211997": {
+  "family": "F19",
+  "test": "phase35a/q3_halt_extraction.py",
+  "outcome": "UNRUNNABLE"
+ },
+ "9920d048398a": {
+  "family": "F19",
+  "test": "approximability/ff_curve.py",
+  "outcome": "NO_TEST_AT_C"
+ },
+ "9a1d5f6dc8a5": {
+  "family": "F01",
+  "test": "cross_substrate/validate_fitters.py",
+  "outcome": "UNRUNNABLE"
+ },
+ "9e73970a2347": {
+  "family": "F01",
+  "test": "commensurable.py",
+  "outcome": "INERT"
+ },
+ "a2d27d619b4e": {
+  "family": "F10",
+  "test": "tests/test_known_defects.py",
+  "outcome": "INERT"
+ },
+ "adaa8eb85255": {
+  "family": "F14",
+  "test": "bridge/test_sigma2_equality.py",
+  "outcome": "INERT"
+ },
+ "b21ebaf3ef26": {
+  "family": "F20",
+  "test": "sessionK/maass_analysis.py",
+  "outcome": "INERT"
+ },
+ "b3a084eafbbc": {
+  "family": "F05",
+  "test": "holonomy/condfit.py",
+  "outcome": "INERT"
+ },
+ "b7191a4cef89": {
+  "family": "F01",
+  "test": "bounded_census/measure_rails.py",
+  "outcome": "INERT"
+ },
+ "be685405ad4f": {
+  "family": "F03",
+  "test": "run_padic_v4.py",
+  "outcome": "UNRUNNABLE"
+ },
+ "cd68cc1ee5a2": {
+  "family": "F19",
+  "test": "phase34f/run_pipeline_validation.py",
+  "outcome": "INERT"
+ },
+ "cd76c9977e1f": {
+  "family": "F01",
+  "test": "gate_census/rail_census.py",
+  "outcome": "INERT"
+ },
+ "d76ecac85c98": {
+  "family": "F02",
+  "test": "cross_substrate/trial_psth_unfold.py",
+  "outcome": "INERT"
+ },
+ "ecb9cd1e3231": {
+  "family": "F20",
+  "test": "cross_substrate/soc_synthetic_validate.py",
+  "outcome": "INERT"
+ },
+ "ee4b9be39c19": {
+  "family": "F19",
+  "test": "specarith/cs4/check_ratios_j.py",
+  "outcome": "INERT"
+ },
+ "ef7119f4b992": {
+  "family": "F14",
+  "test": "specarith/cs4/cbe.py",
+  "outcome": "UNRUNNABLE"
+ },
+ "fc4f6d8b5a65": {
+  "family": "F19",
+  "test": "sessionK/mayer_run1.py",
+  "outcome": "INERT"
+ },
+ "fd1432316ca6": {
+  "family": "F14",
+  "test": "specarith/cs4/cbe.py",
+  "outcome": "UNRUNNABLE"
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "hash": "2ac152b67999d1dbdd834b582b61d2120ea0e419",
+ "family": "F19",
+ "pattern": "corrupt_reference_constant",
+ "test": "thermo/gate_fixtures.py",
+ "after": {
+  "exit": 0,
+  "seconds": 10.2,
+  "tail": "21 (transposition)\n\n  [1] lambda_0(s=1)      = 1.0\n      target 1 (definitional)            ->  29.1 digits  PASS   (1.0s)\n  [2] lambda_1(s=1)      = -0.3036630028987326585974487091\n      Briggs 2003 (385 dig) / Wirsing    ->  24.2 digits  PASS   (1.3s)\n  [3] -P'(1)             = 2.373138220831250905643445954\n      pi^2/(6 ln 2)                      ->  27.0 digits  PASS   (5.8s)\n      Levy exponent -P'(1)/2 = 1.18656911041562545282172  [pi^2/(12 ln 2) = 1.18656911041562545282172]\n  [4] dim E_2 (alphabet {1,2}) = 0.5312805062772051416244686474\n      Jenkinson-Pollicott                ->  29.6 digits  PASS   (1.6s)\n\nGATE_PASS: True\nwrote /tmp/claude-1000/-home-combust-fmexplorer-criticality-tool/39344442-c36a-4258-938f-783a6294c9c4/scratchpad/step3b/after/thermo/gate_fixtures_measured.json\n"
+ },
+ "before": {
+  "exit": 0,
+  "seconds": 10.1,
+  "tail": "1 (transposition)\n\n  [1] lambda_0(s=1)      = 1.0\n      target 1 (definitional)            ->  29.1 digits  PASS   (1.0s)\n  [2] lambda_1(s=1)      = -0.3036630028987326585974487091\n      Briggs 2003 (385 dig) / Wirsing    ->  24.2 digits  PASS   (1.3s)\n  [3] -P'(1)             = 2.373138220831250905643445954\n      pi^2/(6 ln 2)                      ->  27.0 digits  PASS   (5.7s)\n      Levy exponent -P'(1)/2 = 1.18656911041562545282172  [pi^2/(12 ln 2) = 1.18656911041562545282172]\n  [4] dim E_2 (alphabet {1,2}) = 0.5312805062772051416244686474\n      Jenkinson-Pollicott                ->  29.6 digits  PASS   (1.6s)\n\nGATE_PASS: True\nwrote /tmp/claude-1000/-home-combust-fmexplorer-criticality-tool/39344442-c36a-4258-938f-783a6294c9c4/scratchpad/step3b/before/thermo/gate_fixtures_measured.json\n"
+ },
+ "outcome": "INERT"
+}

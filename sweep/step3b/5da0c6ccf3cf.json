@@ -1,0 +1,17 @@
+{
+ "hash": "5da0c6ccf3cf39084cc046497e0f613617604896",
+ "family": "F01",
+ "pattern": "railed_bounded_estimator",
+ "test": "cross_substrate/rail_audit.py",
+ "after": {
+  "exit": 0,
+  "seconds": 0.4,
+  "tail": "\n      per substrate (rails are substrate-specific):\n        kuramoto                        0     945   14.9%\n\n  [P] III.1_p7   n=8142  distinct=4821   [UNRESOLVED]\n      pileup at 0.000416667  ->  810/8142 = 9.9%   (UNDECLARED VALUE)\n      per substrate (rails are substrate-specific):\n        kuramoto               0.000416667     810   12.7%\n\n  [P] III.4_scalar_sum   n=8072  distinct=6715   [UNRESOLVED]\n      pileup at 0.000916667  ->  412/8072 = 5.1%   (UNDECLARED VALUE)\n      per substrate (rails are substrate-specific):\n        kuramoto               0.000916667     412    6.5%\n\n----------------------------------------------------------------------------------------\n  flagged axes 8   unresolved 5   high-water 5 (moves DOWN only)\n  NO REGRESSION \u2014 tracked, not a permanent red light.\n"
+ },
+ "before": {
+  "exit": 0,
+  "seconds": 0.4,
+  "tail": "\n      per substrate (rails are substrate-specific):\n        kuramoto                        0     945   14.9%\n\n  [P] III.1_p7   n=8142  distinct=4821   [UNRESOLVED]\n      pileup at 0.000416667  ->  810/8142 = 9.9%   (UNDECLARED VALUE)\n      per substrate (rails are substrate-specific):\n        kuramoto               0.000416667     810   12.7%\n\n  [P] III.4_scalar_sum   n=8072  distinct=6715   [UNRESOLVED]\n      pileup at 0.000916667  ->  412/8072 = 5.1%   (UNDECLARED VALUE)\n      per substrate (rails are substrate-specific):\n        kuramoto               0.000916667     412    6.5%\n\n----------------------------------------------------------------------------------------\n  flagged axes 8   unresolved 5   high-water 5 (moves DOWN only)\n  NO REGRESSION \u2014 tracked, not a permanent red light.\n"
+ },
+ "outcome": "INERT"
+}

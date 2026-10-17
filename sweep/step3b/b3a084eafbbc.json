@@ -1,0 +1,17 @@
+{
+ "hash": "b3a084eafbbcfa31fcf4847cae1c41df4e10a71f",
+ "family": "F05",
+ "pattern": "ill_conditioned_raw_polyfit",
+ "test": "holonomy/condfit.py",
+ "after": {
+  "exit": 0,
+  "seconds": 0.1,
+  "tail": ""
+ },
+ "before": {
+  "exit": 0,
+  "seconds": 0.1,
+  "tail": ""
+ },
+ "outcome": "INERT"
+}

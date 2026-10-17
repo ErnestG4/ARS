@@ -1,0 +1,17 @@
+{
+ "hash": "521a4eac69d9e15370471eca716f4be03b5770d5",
+ "family": "F01",
+ "pattern": "railed_bounded_estimator",
+ "test": "c2_acceptance/run_c2_pvc11.py",
+ "after": {
+  "exit": 0,
+  "seconds": 22.2,
+  "tail": "1159\n  monkey1_gratings               508/1159\n  monkey2_gratings               565/1159\n  monkey3_gratings               650/1159\n  monkey1_gratings_movie         712/1159\n  monkey1_natural_movie          782/1159\n  monkey1_noise_movie            851/1159\n  monkey2_gratings_movie         944/1159\n  monkey2_natural_movie         1053/1159\n  monkey2_noise_movie           1159/1159\n\nwrote temp: 1159 recomputed, 0 skipped, 21s\n\nACCEPTANCE: VERIFY_PVC11_RETENTION: PASS \u2014 1159 records, 1159 bounded keys present, all bit-identical, 1152 at the rail constant, 0 nulls\n\nFULL-FILE characterisation (all conditions, not the spontaneous-only probe):\n  repaired on 1159/1159; railed lo 0.0% hi 0.0%\n  range -0.634 .. +0.098   median -0.373\n  negative (clustered): 99.4%\n  headroom to the -1.0 bound: 0.366\n"
+ },
+ "before": {
+  "exit": 0,
+  "seconds": 22.0,
+  "tail": "1159\n  monkey1_gratings               508/1159\n  monkey2_gratings               565/1159\n  monkey3_gratings               650/1159\n  monkey1_gratings_movie         712/1159\n  monkey1_natural_movie          782/1159\n  monkey1_noise_movie            851/1159\n  monkey2_gratings_movie         944/1159\n  monkey2_natural_movie         1053/1159\n  monkey2_noise_movie           1159/1159\n\nwrote temp: 1159 recomputed, 0 skipped, 21s\n\nACCEPTANCE: VERIFY_PVC11_RETENTION: PASS \u2014 1159 records, 1159 bounded keys present, all bit-identical, 1152 at the rail constant, 0 nulls\n\nFULL-FILE characterisation (all conditions, not the spontaneous-only probe):\n  repaired on 1159/1159; railed lo 0.0% hi 0.0%\n  range -0.634 .. +0.098   median -0.373\n  negative (clustered): 99.4%\n  headroom to the -1.0 bound: 0.366\n"
+ },
+ "outcome": "INERT"
+}

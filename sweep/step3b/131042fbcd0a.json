@@ -1,0 +1,17 @@
+{
+ "hash": "131042fbcd0a84687e1d30a68a479e63f58f2008",
+ "family": "F05",
+ "pattern": "polynomial_staircase_unfold",
+ "test": "cross_substrate/longrange_discriminator.py",
+ "after": {
+  "exit": 0,
+  "seconds": 5.4,
+  "tail": "==========================================================\nlongrange_discriminator \u2014 closed-loop proof (NNS under-certifies)\n==========================================================================\n[PASS] P1_same_NNS\n        ks_gue_real: 0.0119\n        ks_gue_decoy: 0.0089\n[PASS] P2_longrange_separates\n        real_verdict: RIGID_GUE\n        decoy_verdict: MARGINAL_ONLY\n        real_sigma2: 0.665\n        decoy_sigma2: 7.892\n        gue_sigma2_mean: 0.804\n        renewal_sigma2_mean: 8.732\n[PASS] P3_cumulant_surrogate_collapses_longrange\n        ks_gue_surrogate: 0.0105\n        surrogate_longrange_verdict: MARGINAL_ONLY\n        note: marginal preserved (NNS still ~GUE) but long-range structure gone\n--------------------------------------------------------------------------\nALL_PASS = True\n"
+ },
+ "before": {
+  "exit": 0,
+  "seconds": 6.0,
+  "tail": "==========================================================\nlongrange_discriminator \u2014 closed-loop proof (NNS under-certifies)\n==========================================================================\n[PASS] P1_same_NNS\n        ks_gue_real: 0.0119\n        ks_gue_decoy: 0.0089\n[PASS] P2_longrange_separates\n        real_verdict: RIGID_GUE\n        decoy_verdict: MARGINAL_ONLY\n        real_sigma2: 0.665\n        decoy_sigma2: 7.892\n        gue_sigma2_mean: 0.804\n        renewal_sigma2_mean: 8.732\n[PASS] P3_cumulant_surrogate_collapses_longrange\n        ks_gue_surrogate: 0.0105\n        surrogate_longrange_verdict: MARGINAL_ONLY\n        note: marginal preserved (NNS still ~GUE) but long-range structure gone\n--------------------------------------------------------------------------\nALL_PASS = True\n"
+ },
+ "outcome": "INERT"
+}

@@ -1,0 +1,17 @@
+{
+ "hash": "9e73970a2347b09ba4c7a863dce45477a4eca3a2",
+ "family": "F01",
+ "pattern": "railed_bounded_estimator",
+ "test": "commensurable.py",
+ "after": {
+  "exit": 0,
+  "seconds": 0.0,
+  "tail": " of analysis     passed\n  [PASS] matched non-dimensionless units          passed\n  [PASS] matched restricted domain                passed\n  [PASS] DELIBERATE waiver via allow= is honoured passed\n\n-- INTERFACE: is the USAGE collision closed, not just the name collision? --\n  [PASS] bare float rejected by check()           Incommensurable\n  [PASS] HalfWidth rejected by require_bound()    TypeError\n  [PASS] bare float rejected by require_bound()   TypeError\n  [PASS] HalfWidth is not float-convertible       TypeError\n  [PASS] Bound accepted by require_bound()        ok\n  [PASS] bound() > half_width() on same sem       0.0438 > 0.0269\n  [PASS] difference() returns Difference, not a tuple bound=0.0360\n\n  sensitivity 6/6   specificity 9/9   interface 7/7   ->  22/22\n  GUARD IS LIVE AND SPECIFIC.\n"
+ },
+ "before": {
+  "exit": 0,
+  "seconds": 0.0,
+  "tail": " of analysis     passed\n  [PASS] matched non-dimensionless units          passed\n  [PASS] matched restricted domain                passed\n  [PASS] DELIBERATE waiver via allow= is honoured passed\n\n-- INTERFACE: is the USAGE collision closed, not just the name collision? --\n  [PASS] bare float rejected by check()           Incommensurable\n  [PASS] HalfWidth rejected by require_bound()    TypeError\n  [PASS] bare float rejected by require_bound()   TypeError\n  [PASS] HalfWidth is not float-convertible       TypeError\n  [PASS] Bound accepted by require_bound()        ok\n  [PASS] bound() > half_width() on same sem       0.0438 > 0.0269\n  [PASS] difference() returns Difference, not a tuple bound=0.0360\n\n  sensitivity 6/6   specificity 9/9   interface 7/7   ->  22/22\n  GUARD IS LIVE AND SPECIFIC.\n"
+ },
+ "outcome": "INERT"
+}

@@ -1,0 +1,17 @@
+{
+ "hash": "33f9a1b4c018f5738be9dc6191b95318005cc5bb",
+ "family": "F14",
+ "pattern": "underresolved_prediction_quadrature",
+ "test": "holonomy/verify_holonomy.py",
+ "after": {
+  "exit": 0,
+  "seconds": 0.0,
+  "tail": "VERIFY_HOLONOMY: seal, KAG, census, verdicts, registry all green\n"
+ },
+ "before": {
+  "exit": 0,
+  "seconds": 0.0,
+  "tail": "VERIFY_HOLONOMY: seal, KAG, census, verdicts, registry all green\n"
+ },
+ "outcome": "INERT"
+}

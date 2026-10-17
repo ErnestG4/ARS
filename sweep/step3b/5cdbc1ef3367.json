@@ -1,0 +1,17 @@
+{
+ "hash": "5cdbc1ef33670f8df21f4b629d202159423d4905",
+ "family": "F06",
+ "pattern": "argmin_classifier_no_null_option",
+ "test": "gate_census/sweep_rejected_fits.py",
+ "after": {
+  "exit": 0,
+  "seconds": 1.1,
+  "tail": "se11_model_family.json\n   520 poor-fit  worst_ks  0.262  GUE                     data/eeg_full_results.json\n     5 poor-fit  worst_ks  0.243  GUE                     data/phase12_planat.json\n    56 poor-fit  worst_ks  0.227  GUE                     data/eeg_results.json\n     9 poor-fit  worst_ks  0.153  GOE,Poisson             data/phase9_extended_fingerprints.json\n     4 poor-fit  worst_ks  0.093  GUE                     data/dirichlet_results.json\n\n  45 rows fit WORSE than a bimodal distribution does through this same gate \u2014 those are near-certainly ungradeable\n\n  Q3 is structural and needs no measurement: a rejected fit NEVER changes which class is\n  nearest (rejection is the residual to the best fit, not the ordering), so every affected\n  row becomes UNGRADED, never a different class.\n"
+ },
+ "before": {
+  "exit": 0,
+  "seconds": 0.8,
+  "tail": "se11_model_family.json\n   520 poor-fit  worst_ks  0.262  GUE                     data/eeg_full_results.json\n     5 poor-fit  worst_ks  0.243  GUE                     data/phase12_planat.json\n    56 poor-fit  worst_ks  0.227  GUE                     data/eeg_results.json\n     9 poor-fit  worst_ks  0.153  GOE,Poisson             data/phase9_extended_fingerprints.json\n     4 poor-fit  worst_ks  0.093  GUE                     data/dirichlet_results.json\n\n  45 rows fit WORSE than a bimodal distribution does through this same gate \u2014 those are near-certainly ungradeable\n\n  Q3 is structural and needs no measurement: a rejected fit NEVER changes which class is\n  nearest (rejection is the residual to the best fit, not the ordering), so every affected\n  row becomes UNGRADED, never a different class.\n"
+ },
+ "outcome": "INERT"
+}

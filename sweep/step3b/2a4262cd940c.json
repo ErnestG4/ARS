@@ -1,0 +1,17 @@
+{
+ "hash": "2a4262cd940c1f273c0abb4cc2496e1b1ce8cddf",
+ "family": "F20",
+ "pattern": "wrong_checkpoint_lineage_assumed",
+ "test": "llmspec/olmo_main_provenance.py",
+ "after": {
+  "exit": 1,
+  "seconds": 66.5,
+  "tail": "all last):\n  File \"/tmp/claude-1000/-home-combust-fmexplorer-criticality-tool/39344442-c36a-4258-938f-783a6294c9c4/scratchpad/step3b/after/llmspec/olmo_main_provenance.py\", line 63, in <module>\n    Path(\"results/olmo_main_provenance.json\").write_text(json.dumps(out, indent=1))\n  File \"/usr/lib/python3.12/pathlib.py\", line 1049, in write_text\n    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/pathlib.py\", line 1015, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'results/olmo_main_provenance.json'\n"
+ },
+ "before": {
+  "exit": 1,
+  "seconds": 59.7,
+  "tail": "ll last):\n  File \"/tmp/claude-1000/-home-combust-fmexplorer-criticality-tool/39344442-c36a-4258-938f-783a6294c9c4/scratchpad/step3b/before/llmspec/olmo_main_provenance.py\", line 63, in <module>\n    Path(\"results/olmo_main_provenance.json\").write_text(json.dumps(out, indent=1))\n  File \"/usr/lib/python3.12/pathlib.py\", line 1049, in write_text\n    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/pathlib.py\", line 1015, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'results/olmo_main_provenance.json'\n"
+ },
+ "outcome": "UNRUNNABLE"
+}

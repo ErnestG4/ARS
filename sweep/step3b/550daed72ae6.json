@@ -1,0 +1,17 @@
+{
+ "hash": "550daed72ae68514d079a289cfdcf84ebf4ecd17",
+ "family": "F02",
+ "pattern": "unit_mean_normalise_destroys_period",
+ "test": "run_padic_finance.py",
+ "after": {
+  "exit": 1,
+  "seconds": 2.0,
+  "tail": "on  KS_GUE=0.294  mass<0.3=0.271\n   RF mode=indicator  peak_q=5  top10_q=[5, 8, 6, 9, 4]\u2026\n   p-adic filter=pure_power  dominant_prime=13\n   p-adic KS_min by prime:  p=2: 0.013  p=3: 0.014  p=5: 0.014  p=7: 0.014  p=11: 0.013  p=13: 0.013\nTraceback (most recent call last):\n  File \"/tmp/claude-1000/-home-combust-fmexplorer-criticality-tool/39344442-c36a-4258-938f-783a6294c9c4/scratchpad/step3b/after/run_padic_finance.py\", line 195, in <module>\n    with open(os.path.join(DATA, \"padic_finance_results.json\"), 'w') as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-1000/-home-combust-fmexplorer-criticality-tool/39344442-c36a-4258-938f-783a6294c9c4/scratchpad/step3b/after/data/padic_finance_results.json'\n"
+ },
+ "before": {
+  "exit": 1,
+  "seconds": 1.5,
+  "tail": "======================================================\nTraceback (most recent call last):\n  File \"/tmp/claude-1000/-home-combust-fmexplorer-criticality-tool/39344442-c36a-4258-938f-783a6294c9c4/scratchpad/step3b/before/run_padic_finance.py\", line 154, in <module>\n    results[f\"{label} v1\"] = _run_engine(label, t_unit, \"v1 default\",\n                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/claude-1000/-home-combust-fmexplorer-criticality-tool/39344442-c36a-4258-938f-783a6294c9c4/scratchpad/step3b/before/run_padic_finance.py\", line 132, in _run_engine\n    res = full_analysis(raw, label=f\"{label} [{mode_label}]\", **flags)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: full_analysis() got an unexpected keyword argument 'rf_normalize'\n"
+ },
+ "outcome": "UNRUNNABLE"
+}

@@ -1,0 +1,17 @@
+{
+ "hash": "cd68cc1ee5a2810ad4b46bd1b838e63d20702d2a",
+ "family": "F19",
+ "pattern": "unnormalised_closed_form_pdf_mle",
+ "test": "phase34f/run_pipeline_validation.py",
+ "after": {
+  "exit": 0,
+  "seconds": 9.4,
+  "tail": "=0.091\u00b10.042\n  [         goe_beta1] \u27e8s\u27e9=1.0002 primary=          TR rep_med=0.343 \u03c1=0.996\u00b10.004\n  [  berry_robnik_0p3] \u27e8s\u27e9=1.0333 primary=          BL rep_med=0.039 \u03c1=0.255\u00b10.017\n\n==============================================================================\nPipeline validation gates\n==============================================================================\n             unfolding_correct: True\n         poisson_classifies_BL: True\n             goe_classifies_TR: True\n            poisson_rho_near_0: True\n                goe_rho_near_1: True\n               br_rho_near_0p3: True\n\n  \u2192 PIPELINE_VALIDATED_READY_TO_FIRE\n\n\u2192 wrote /tmp/claude-1000/-home-combust-fmexplorer-criticality-tool/39344442-c36a-4258-938f-783a6294c9c4/scratchpad/step3b/after/data/phase34f_results/pipeline_validation.json\n"
+ },
+ "before": {
+  "exit": 0,
+  "seconds": 8.6,
+  "tail": "    goe_beta1] \u27e8s\u27e9=1.0002 primary=          TR rep_med=0.343 \u03c1=0.751\u00b10.005\n  [  berry_robnik_0p3] \u27e8s\u27e9=1.0333 primary=          BL rep_med=0.039 \u03c1=0.489\u00b10.007\n\n==============================================================================\nPipeline validation gates\n==============================================================================\n             unfolding_correct: True\n         poisson_classifies_BL: True\n             goe_classifies_TR: True\n            poisson_rho_near_0: False\n                goe_rho_near_1: True\n               br_rho_near_0p3: False\n\n  \u2192 PIPELINE_VALIDATION_PARTIAL \u2014 review gate failures\n\n\u2192 wrote /tmp/claude-1000/-home-combust-fmexplorer-criticality-tool/39344442-c36a-4258-938f-783a6294c9c4/scratchpad/step3b/before/data/phase34f_results/pipeline_validation.json\n"
+ },
+ "outcome": "INERT"
+}

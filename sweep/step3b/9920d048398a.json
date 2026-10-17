@@ -1,0 +1,7 @@
+{
+ "hash": "9920d048398adcba70be6a6bdf016901bb40f7fc",
+ "family": "F19",
+ "pattern": "newton_identity_missing_terms",
+ "test": "approximability/ff_curve.py",
+ "outcome": "NO_TEST_AT_C"
+}

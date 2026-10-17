@@ -1,0 +1,17 @@
+{
+ "hash": "4b3c12ea8926e8575ff2d6210fffa4f4140f36bf",
+ "family": "F01",
+ "pattern": "railed_bounded_estimator",
+ "test": "cross_substrate/validate_fitters.py",
+ "after": {
+  "exit": 1,
+  "seconds": 0.7,
+  "tail": "9  (expect 0.0\u00b10.15)  PASS\n  Berry-Robnik \u03c1: 0.0705  (expect 0.0\u00b10.15)  PASS\n\n[goe] N=4000 seeds=(0, 1, 2)\n  Brody q:        0.9875  (expect 1.0\u00b10.2)  PASS\n  Berry-Robnik \u03c1: 0.9965  (expect 1.0\u00b10.2)  PASS\n\n[clustered] N=4000 seeds=(0, 1, 2)\n  Brody q:        0.0001  (expect -0.3\u00b10.2)  FAIL\n  Berry-Robnik \u03c1: 0.0051  (expect -0.3\u00b10.2)  FAIL\n\n[clustered_extreme] N=4000 seeds=(0, 1, 2)\n  Brody q:        0.0001  (expect -0.6\u00b10.25)  FAIL\n  Berry-Robnik \u03c1: 0.0028  (expect -0.6\u00b10.25)  FAIL\n\n[gue] N=4000 seeds=(0, 1, 2)\n  Brody q:        0.9999  (expect 2.0\u00b10.3)  FAIL\n  Berry-Robnik \u03c1: 0.9975  (expect 2.0\u00b10.3)  FAIL\n\nALL_PASS = False\n\u2192 wrote /tmp/claude-1000/-home-combust-fmexplorer-criticality-tool/39344442-c36a-4258-938f-783a6294c9c4/scratchpad/step3b/after/cross_substrate/fitter_validation.json\n"
+ },
+ "before": {
+  "exit": 1,
+  "seconds": 0.8,
+  "tail": "  (expect 0.0\u00b10.15)  PASS\n  Berry-Robnik \u03c1: 0.0705  (expect 0.0\u00b10.15)  PASS\n\n[goe] N=4000 seeds=(0, 1, 2)\n  Brody q:        0.9875  (expect 1.0\u00b10.2)  PASS\n  Berry-Robnik \u03c1: 0.9965  (expect 1.0\u00b10.2)  PASS\n\n[clustered] N=4000 seeds=(0, 1, 2)\n  Brody q:        0.0001  (expect -0.3\u00b10.2)  FAIL\n  Berry-Robnik \u03c1: 0.0051  (expect -0.3\u00b10.2)  FAIL\n\n[clustered_extreme] N=4000 seeds=(0, 1, 2)\n  Brody q:        0.0001  (expect -0.6\u00b10.25)  FAIL\n  Berry-Robnik \u03c1: 0.0028  (expect -0.6\u00b10.25)  FAIL\n\n[gue] N=4000 seeds=(0, 1, 2)\n  Brody q:        0.9999  (expect 2.0\u00b10.3)  FAIL\n  Berry-Robnik \u03c1: 0.9975  (expect 2.0\u00b10.3)  FAIL\n\nALL_PASS = False\n\u2192 wrote /tmp/claude-1000/-home-combust-fmexplorer-criticality-tool/39344442-c36a-4258-938f-783a6294c9c4/scratchpad/step3b/before/cross_substrate/fitter_validation.json\n"
+ },
+ "outcome": "UNRUNNABLE"
+}

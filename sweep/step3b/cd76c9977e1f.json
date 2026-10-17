@@ -1,0 +1,17 @@
+{
+ "hash": "cd76c9977e1fb0c1fbdadabac6638fc6a97e5d9a",
+ "family": "F01",
+ "pattern": "railed_bounded_estimator",
+ "test": "gate_census/rail_census.py",
+ "after": {
+  "exit": 0,
+  "seconds": 0.9,
+  "tail": "parameter              n  at boundary    frac  interpretation\nberry_robnik       20290           33    0.2%  ok\nbrody_q            41265        15195   36.8%  RAILED \u2014 class space likely too narrow\nrep_int               83            2    2.4%  ok\n\nREPORTS, DOES NOT DEMOTE \u2014 a rail says the SPACE is too narrow, not that a row is wrong.\n"
+ },
+ "before": {
+  "exit": 0,
+  "seconds": 0.9,
+  "tail": "parameter              n  at boundary    frac  interpretation\nberry_robnik       20290           33    0.2%  ok\nbrody_q            41265        15195   36.8%  RAILED \u2014 class space likely too narrow\nrep_int               83            2    2.4%  ok\n\nREPORTS, DOES NOT DEMOTE \u2014 a rail says the SPACE is too narrow, not that a row is wrong.\n"
+ },
+ "outcome": "INERT"
+}

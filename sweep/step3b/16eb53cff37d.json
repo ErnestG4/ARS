@@ -1,0 +1,17 @@
+{
+ "hash": "16eb53cff37d664cb3e7ee0dbcea884c3a8057c8",
+ "family": "F01",
+ "pattern": "railed_bounded_estimator",
+ "test": "propagation_watch.py",
+ "after": {
+  "exit": 0,
+  "seconds": 0.0,
+  "tail": "=== propagation watch \u2014 right results filed where they cannot fire ===\n        propagated:   0\n   local-by-design:   0\n      not-a-repair:   0\n        UNRESOLVED:   0\n\n  unresolved = 0, high-water = 5 (moves DOWN only)\n  ratcheted to 0.\n  NO REGRESSION \u2014 tracked backlog, not a permanent red light.\n"
+ },
+ "before": {
+  "exit": 0,
+  "seconds": 0.0,
+  "tail": "=== propagation watch \u2014 right results filed where they cannot fire ===\n        propagated:   0\n   local-by-design:   0\n      not-a-repair:   0\n        UNRESOLVED:   0\n\n  unresolved = 0, high-water = 5 (moves DOWN only)\n  ratcheted to 0.\n  NO REGRESSION \u2014 tracked backlog, not a permanent red light.\n"
+ },
+ "outcome": "INERT"
+}

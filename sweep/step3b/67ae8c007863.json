@@ -1,0 +1,17 @@
+{
+ "hash": "67ae8c007863b0ced6eddf07bfa37a158dda260d",
+ "family": "F05",
+ "pattern": "polynomial_staircase_unfold",
+ "test": "approximability/class_robust.py",
+ "after": {
+  "exit": 0,
+  "seconds": 9.2,
+  "tail": "sub            deg10   deg14   deg16   deg20\ncbrt11         1.487   1.514   1.581   1.548\ncbrt3          1.085   1.436   1.430   1.453\ncbrt12         1.514   1.239   1.459   0.964\ncbrt4          1.233   0.882   0.938   1.010\ncbrt9          0.978   1.038   1.024   1.032\nplastic        1.006   0.943   1.039   1.050\ngolden         1.271   1.208   1.261   1.241\n\nordering (min_high > max_low) per deg:\n  deg10: min_high=1.085 max_low=1.233 -> OVERLAP\n  deg14: min_high=1.239 max_low=1.038 -> SEPARATED\n  deg16: min_high=1.430 max_low=1.039 -> SEPARATED\n  deg20: min_high=0.964 max_low=1.050 -> OVERLAP\n"
+ },
+ "before": {
+  "exit": 0,
+  "seconds": 9.0,
+  "tail": "sub            deg10   deg14   deg16   deg20\ncbrt11         1.487   1.514   1.581   1.548\ncbrt3          1.085   1.436   1.430   1.453\ncbrt12         1.514   1.239   1.459   0.964\ncbrt4          1.233   0.882   0.938   1.010\ncbrt9          0.978   1.038   1.024   1.032\nplastic        1.006   0.943   1.039   1.050\ngolden         1.271   1.208   1.261   1.241\n\nordering (min_high > max_low) per deg:\n  deg10: min_high=1.085 max_low=1.233 -> OVERLAP\n  deg14: min_high=1.239 max_low=1.038 -> SEPARATED\n  deg16: min_high=1.430 max_low=1.039 -> SEPARATED\n  deg20: min_high=0.964 max_low=1.050 -> OVERLAP\n"
+ },
+ "outcome": "INERT"
+}
