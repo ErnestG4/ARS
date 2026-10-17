@@ -1,0 +1,5 @@
+ref	line	pattern	new_disposition	claims	reason
+cross_substrate/agreement_check.py:regress	74	NANAGG	FAIL_OPEN	KSGUEMED_UNBIASED_PROXY	sample disagreement: the reader called a reachable fail-open shape BENIGN because it did not fire on the banked run (None p-value read as unbiased_at_5pct); the committed rule labels the shape, so FAIL_OPEN, not fired; the reader's claims column 'none' was also wrong
+cross_substrate/brocot_horizon_resolution.py:cv_max	83	NANR	FAIL_OPEN	BROCOT_PUNCTUATION_SCALE_FREE	consistency (same reader convention as the sample disagreement, self-described 'a fail-open shape on the verdict; unreached'): NaN reduction read as 'bar not met'; not fired
+cross_substrate/chialvo_calibrate.py:run_nfp	173	NANAGG	FAIL_OPEN	P36_TRACK11_CHIALVO	consistency (as above): NaN rep_int monotonicity read as FLAT, counting toward the no-false-positive null; not fired
+cross_substrate/chialvo_calibrate.py:run_nfp	174	NANAGG	FAIL_OPEN	P36_TRACK11_CHIALVO	consistency: second line of the same NaN-read-as-FLAT shape as 173; not fired

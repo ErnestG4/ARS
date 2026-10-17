@@ -210,19 +210,35 @@ def main():
             con.execute("INSERT OR IGNORE INTO flag VALUES (?,?,?,?,?)",
                         (cid, "calibrator_radius", f"sweep/calibrators/consumers.jsonl#{c['consumer']}", "READER",
                          f"{c['generator']} generator, uses {c['uses']}" + (f"; {effect}" if effect else "")))
-    # --- tier-B F16 on the traced paths (ledger/failopen/DISPOSITIONS.tsv, session reading)
-    dp = ROOT / "ledger/failopen/DISPOSITIONS.tsv"
-    if dp.exists():
-        import csv
-        for r in csv.DictReader(open(dp), delimiter="\t"):
-            if r["disposition"] != "FAIL_OPEN":
-                continue
-            claims = r["claims"].split(",") if r["claims"] != "all" else [c for (c,) in cur.execute("SELECT id FROM claim")]
-            for cid in claims:
-                if cur.execute("SELECT 1 FROM claim WHERE id=?", (cid,)).fetchone():
-                    con.execute("INSERT OR IGNORE INTO flag VALUES (?,?,?,?,?)",
-                                (cid, "F16_fail_open", f"ledger/failopen/DISPOSITIONS.tsv#{r['ref']}:{r['line']}",
-                                 "SESSION", r["reason"][:300]))
+    # --- tier-B F16 on the traced paths: session dispositions (DISPOSITIONS.tsv), reader dispositions
+    # (failopen/reader/F*.tsv; every reader FAIL_OPEN was re-read by the session, failopen/AGREEMENT.md) and
+    # session corrections (failopen/check/CORRECTIONS.tsv), which override a reader row. Effect is prefixed with
+    # whether the branch fired on the claim's own data.
+    import csv
+    fo_rows = {}
+    for src in [ROOT / "ledger/failopen/DISPOSITIONS.tsv"] + sorted((ROOT / "ledger/failopen/reader").glob("F*.tsv")):
+        if src.exists():
+            for r in csv.DictReader(open(src), delimiter="\t"):
+                fo_rows[(r["ref"], r["line"])] = (r, src.relative_to(ROOT))
+    cp_fo = ROOT / "ledger/failopen/check/CORRECTIONS.tsv"
+    if cp_fo.exists():
+        for r in csv.DictReader(open(cp_fo), delimiter="\t"):
+            if (r["ref"], r["line"]) not in fo_rows:
+                raise ValueError(f"fail-open correction matches no disposed hit: {r['ref']}:{r['line']}")
+            r = dict(r, disposition=r["new_disposition"])
+            fo_rows[(r["ref"], r["line"])] = (r, cp_fo.relative_to(ROOT))
+    for (ref, line), (r, src) in sorted(fo_rows.items()):
+        if r["disposition"] != "FAIL_OPEN":
+            continue
+        fired = "fired" if ("REACHED" in r["reason"] or "FIRED" in r["reason"]
+                            or "~35-60%" in r["reason"]) else "not shown to fire"
+        claims = (r["claims"].split(",") if r["claims"] not in ("all", "none")
+                  else [c for (c,) in cur.execute("SELECT id FROM claim")] if r["claims"] == "all" else [])
+        for cid in claims:
+            cid = cid.strip()
+            if cur.execute("SELECT 1 FROM claim WHERE id=?", (cid,)).fetchone():
+                con.execute("INSERT OR IGNORE INTO flag VALUES (?,?,?,?,?)",
+                            (cid, "F16_fail_open", f"{src}#{ref}:{line}", "SESSION", f"[{fired}] " + r["reason"][:300]))
     # --- statuses from flags (brief Task 2). Scope rule: a finding-type claim (kind finding / bounded / mechanism /
     # negative) whose verdict rests only on spacing statistics is re-scoped and loses classifier-verdict status.
     # Any other open claim carrying one of the brief's flags is 'flagged'. Status grade = best grade among the
