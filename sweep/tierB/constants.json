@@ -1,0 +1,19 @@
+{
+ "_source": {
+  "ref": "Y. Y. Atas, E. Bogomolny, O. Giraud, G. Roux, Phys. Rev. Lett. 110, 084101 (2013); arXiv:1212.5611v1",
+  "fetched": "2026-10-17 from https://arxiv.org/pdf/1212.5611v1",
+  "pdf_sha256": "dc3df1bcdf5a9e23d5c6c64348424374760e3e8a914510e1a3021d1d1be015e4",
+  "where": "Table I: <r~>_W from the 3x3 surmise Eq. (7) (closed forms); <r~>_fit from the numerics of Fig. 1 (Gaussian matrices, N = 1000, caption line 'matrices of size N = 1000')",
+  "status": "VERIFIED against the primary source (text extracted from the PDF; closed forms re-evaluated here)"
+ },
+ "rtilde": {
+  "poisson_exact": {"value": 0.3862943611198906, "closed_form": "2 ln 2 - 1", "table": "0.38629"},
+  "goe_surmise":   {"value": 0.5358983848622456, "closed_form": "4 - 2 sqrt 3", "table": "0.53590"},
+  "gue_surmise":   {"value": 0.6026577908435842, "closed_form": "2 sqrt3 / pi - 1/2", "table": "0.60266"},
+  "gse_surmise":   {"value": 0.6761683102331564, "closed_form": "32/15 sqrt3 / pi - 1/2", "table": "0.67617"},
+  "goe_large_N":   {"value": 0.5307, "uncertainty": 0.0001, "table": "0.5307(1)", "basis": "numerics N = 1000"},
+  "gue_large_N":   {"value": 0.5996, "uncertainty": 0.0001, "table": "0.5996(1)", "basis": "numerics N = 1000"},
+  "gse_large_N":   {"value": 0.6744, "uncertainty": 0.0001, "table": "0.6744(1)", "basis": "numerics N = 1000"}
+ },
+ "note": "S09b's regex includes 0.5359, 0.6026, 0.38629, 0.5307, 0.5996, 0.6744. GSE surmise 0.67617 is not in the signature, so its sites were not inventoried."
+}
