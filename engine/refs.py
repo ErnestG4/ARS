@@ -71,3 +71,55 @@ def goe(N, rng):
     """GOE with E H_ij^2 = 1 off-diagonal, H_ii ~ N(0,2): semicircle radius 2 sqrt(N)."""
     G = rng.standard_normal((N, N))
     return np.linalg.eigvalsh((G + G.T) / np.sqrt(2)), 2 * np.sqrt(N)
+
+
+def coe_S(n, N):
+    """E S(n/N) for COE(N), untapered: mean |tr U^n|^2 / N, Haake et al. 1996 eq. (48) [SRC 2]. The source
+    derives it for even N; odd N is refused rather than assumed."""
+    if N % 2:
+        raise ValueError("COE eq. (48) is derived for even N (SOURCES.md item 2); odd N refused")
+    out = []
+    for nn in np.atleast_1d(n):
+        nn = int(nn)
+        if nn <= N:
+            v = 2 * nn - nn * sum(1.0 / (m + (N - 1) / 2) for m in range(1, nn + 1))
+        else:
+            v = 2 * N - nn * sum(1.0 / (m + nn - (N + 1) / 2) for m in range(1, N + 1))
+        out.append(v / N)
+    return np.array(out)
+
+
+TAU = (1 + np.sqrt(5)) / 2
+
+
+def fibonacci_points(X):
+    """Fibonacci model set in [0, X): x = m + n tau with x* = m + n - n tau in W = (-1, tau - 1]
+    (Baake & Grimm 2012 p. 10 [SRC 6]). Density (tau + 2)/5."""
+    pts = []
+    s5 = np.sqrt(5)
+    n_lo, n_hi = int(np.floor(-2 / s5)) - 1, int(np.ceil((X + 2) / s5)) + 1
+    for n in range(n_lo, n_hi + 1):
+        # x* = x - n sqrt5 in (-1, tau-1]  <=>  x in (n sqrt5 - 1, n sqrt5 + tau - 1]
+        lo, hi = n * s5 - 1, n * s5 + TAU - 1
+        for m in range(int(np.floor(lo - n * TAU)) - 1, int(np.ceil(hi - n * TAU)) + 2):
+            x = m + n * TAU
+            xs = m + n - n * TAU
+            if -1 < xs <= TAU - 1 and 0 <= x < X:
+                pts.append(x)
+    return np.sort(np.array(pts))
+
+
+def fibonacci_peaks(kmax, amax=200):
+    """Fourier module L/sqrt5 = {(a + b tau)/sqrt5} in (0, kmax] with I(k) = ((tau/sqrt5) sinc(pi tau k*))^2,
+    k* = (a + b - b tau)/(-sqrt5) (star map sqrt5 -> -sqrt5) [SRC 6, Grimm & Baake 2014 eq. (11)]."""
+    s5 = np.sqrt(5)
+    out = []
+    for b in range(-amax, amax + 1):
+        for a in range(-3 * amax, 3 * amax + 1):
+            k = (a + b * TAU) / s5
+            if 0 < k <= kmax:
+                ks = (a + b - b * TAU) / (-s5)
+                arg = np.pi * TAU * ks
+                sinc = 1.0 if arg == 0 else np.sin(arg) / arg
+                out.append((k, (TAU / s5 * sinc) ** 2, a, b))
+    return sorted(out, key=lambda r: -r[1])

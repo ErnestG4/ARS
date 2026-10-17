@@ -20,10 +20,10 @@ MARGIN = 0.03
 CHUNK = 50
 
 
-def block_stats(phases_fn, N, R, tag):
+def block_stats(phases_fn, N, R, tag, exact_fn=refs.cue_S, gate=GATE):
     n = np.arange(1, 2 * N + 1)
     f = n / N
-    exact = refs.cue_S(n, N)
+    exact = exact_fn(n, N)
     nb = 32
     edges = np.arange(0, 2 * N + 1, N // 16)
 
@@ -36,7 +36,7 @@ def block_stats(phases_fn, N, R, tag):
             rows.append([ratio[edges[b]:edges[b + 1]].mean() for b in range(nb)])
         return np.array(rows)
 
-    ck = C.Checkpoint(GATE, tag)
+    ck = C.Checkpoint(gate, tag)
     B = ck.run(int(np.ceil(R / CHUNK)), chunk)            # (R, 32)
     return B, edges
 
