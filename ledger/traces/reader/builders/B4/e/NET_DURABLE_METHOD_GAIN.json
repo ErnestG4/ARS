@@ -1,0 +1,27 @@
+{
+ "id": "NET_DURABLE_METHOD_GAIN",
+ "trace_status": "NOT_APPLICABLE",
+ "verdict_statistic": "none: methodology statement.",
+ "deps": [
+  [
+   "script",
+   "cross_substrate/instrument_confound.py",
+   "apparatus subtraction (dead time / thinning)",
+   "READER"
+  ],
+  [
+   "script",
+   "cross_substrate/longrange_discriminator.py",
+   "Sigma2/Delta3 discriminator with Wigner-renewal decoy",
+   "READER"
+  ],
+  [
+   "script",
+   "cross_substrate/trial_psth_unfold.py",
+   "trial-PSTH external-rate unfold, decoy battery",
+   "READER"
+  ]
+ ],
+ "flags": [],
+ "note": "Method list only."
+}

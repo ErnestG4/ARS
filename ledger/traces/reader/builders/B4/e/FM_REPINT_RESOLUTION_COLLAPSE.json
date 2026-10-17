@@ -1,0 +1,58 @@
+{
+ "id": "FM_REPINT_RESOLUTION_COLLAPSE",
+ "trace_status": "TRACED",
+ "verdict_statistic": "std over q = 1..30 of rep_int_q from joint_q_profile(q_max=30) on field_generator uniform_jitter signals (sigma in {0.05,0.10,0.15,0.20}, n=1000, seed 0): ~1e-4.",
+ "deps": [
+  [
+   "script",
+   "diagnose_phase17_sigma_saturation.py",
+   "Phase 17 sigma saturation diagnostic (findings in its docstring)",
+   "READER"
+  ],
+  [
+   "function",
+   "field_generator.py:generate",
+   "uniform_jitter",
+   "READER"
+  ],
+  [
+   "function",
+   "field_generator.py:_gen_uniform_jitter",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "arithmetic_toolkit.py:joint_q_profile",
+   "per-band passage pooling (band collapse is the mechanism)",
+   "READER"
+  ],
+  [
+   "function",
+   "arithmetic_toolkit.py:pair_correlation_full",
+   "rep_int on cumsum(pooled spacings)",
+   "READER"
+  ],
+  [
+   "calibrator",
+   "bulk_recovery.py:recover_uniform_jitter_sigma",
+   "the sigma inversion whose resolution collapses",
+   "READER"
+  ]
+ ],
+ "flags": [
+  [
+   "joint_q_profile",
+   "diagnose_phase17_sigma_saturation.py:69",
+   "READER",
+   "the diagnosed collapse is joint_q_profile's q-flat rep_int_q"
+  ],
+  [
+   "spacing_only",
+   "arithmetic_toolkit.py:791",
+   "READER",
+   "rep_int_q is computed from cumsum(pooled spacings)"
+  ]
+ ],
+ "note": "The diagnostic's stated numbers live in its docstring (run 2026-05-08); no output file is written by the script. 'per-q values landing exactly on calibrator-grid anchor values' is prose."
+}

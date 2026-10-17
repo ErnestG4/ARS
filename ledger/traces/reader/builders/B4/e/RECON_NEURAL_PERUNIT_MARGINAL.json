@@ -1,0 +1,130 @@
+{
+ "id": "RECON_NEURAL_PERUNIT_MARGINAL",
+ "trace_status": "TRACED",
+ "verdict_statistic": "(a) pvc-11 per-unit modal quadrant over q<=30 bands of ars_classify.classify on concatenated_spikes (unfold_unit_mean global mean): 1,144/1,159 BL; (b) Allen V1: per-cell longrange_verdict (Sigma2 at L vs GUE/Poisson reference ensembles, deg-6 unfold) on gratings_train: 0/100 RIGID_GUE, 93 SUPER_POISSON; (c) hc-3: among NNS 'Poisson-pole' cells (ks_poisson < ks_gue and < POLE_KS), longrange_verdict != POISSON_INDEP in 54/57.",
+ "deps": [
+  [
+   "script",
+   "phase22a/h1_per_unit_ars.py:main",
+   "writes data/phase22a_results/h1_classifications.parquet",
+   "READER"
+  ],
+  [
+   "function",
+   "phase22a/h1_per_unit_ars.py:_classify_one",
+   "rec.concatenated_spikes(unit) -> classify",
+   "READER"
+  ],
+  [
+   "function",
+   "phase22a/loader.py:Recording.concatenated_spikes",
+   "trials stitched end-to-end",
+   "READER"
+  ],
+  [
+   "unfolding",
+   "phase22a/ars_classify.py:unfold_unit_mean",
+   "global mean ISI, stride cap 1500",
+   "READER"
+  ],
+  [
+   "function",
+   "phase22a/ars_classify.py:classify",
+   "modal quadrant",
+   "READER"
+  ],
+  [
+   "function",
+   "arithmetic_toolkit.py:joint_q_profile",
+   "q_max=30",
+   "READER"
+  ],
+  [
+   "function",
+   "arithmetic_toolkit.py:joint_quadrant_diagnostic",
+   "BL cut 0.10",
+   "READER"
+  ],
+  [
+   "script",
+   "cross_substrate/longrange_allen_audit.py:main",
+   "100 V1 units >= 200 gratings spikes",
+   "READER"
+  ],
+  [
+   "function",
+   "cross_substrate/longrange_allen_audit.py:collect",
+   "I5_ks_gue(canonical_spacings(unfold_unit_mean(tr))) + longrange_verdict(unfold_deg=6)",
+   "READER"
+  ],
+  [
+   "function",
+   "cross_substrate/allen_osi_gap.py:gratings_train",
+   "gap-removed concatenation of gratings presentations",
+   "READER"
+  ],
+  [
+   "function",
+   "cross_substrate/longrange_discriminator.py:longrange_verdict",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "cross_substrate/longrange_discriminator.py:unfolding_sensitivity",
+   "lens-invariance (deg 3/6/10)",
+   "READER"
+  ],
+  [
+   "calibrator",
+   "cross_substrate/instrument_confound.py:gue_positions",
+   "GUE reference",
+   "READER"
+  ],
+  [
+   "script",
+   "cross_substrate/longrange_neural_audit.py:main",
+   "hc-3 both-poles audit",
+   "READER"
+  ],
+  [
+   "function",
+   "cross_substrate/longrange_neural_audit.py:nns_pole",
+   "NNS pole via compute_family_I ks_gue / ks_poisson",
+   "READER"
+  ],
+  [
+   "function",
+   "cross_substrate/hc3_instrument_pass.py:parse_units",
+   "hc-3 units",
+   "READER"
+  ]
+ ],
+ "flags": [
+  [
+   "joint_q_profile",
+   "phase22a/ars_classify.py:104",
+   "READER",
+   "the pvc-11 BL count is the joint_q_profile modal quadrant"
+  ],
+  [
+   "global_mean_nonstationary",
+   "phase22a/ars_classify.py:48",
+   "READER",
+   "pvc-11 trains are stimulus-condition x trial concatenations divided by one global mean; the Allen ks_gue leg also uses unfold_unit_mean (longrange_allen_audit.py:70)"
+  ],
+  [
+   "calibrator",
+   "arithmetic_toolkit.py:828",
+   "READER",
+   "BL = Phase 15 cut 0.10; the long-range legs are judged against the finite-N GUE reference (cross_substrate/instrument_confound.py:216)"
+  ],
+  [
+   "spacing_only",
+   "arithmetic_toolkit.py:791",
+   "READER",
+   "the downgraded per-unit BL/TR verdicts themselves rest on spacing statistics (the point of the downgrade)"
+  ]
+ ],
+ "note": "The downgrade itself is a reading; the three counts are traced. The Allen long-range leg concatenates gratings presentations (stimulus-rate confound named in longrange_allen_audit.py:162 'needs trial-PSTH unfold'). Exact Allen 0/100 and hc-3 54/57 counts are printed by the scripts; the output JSON names were not opened."
+}

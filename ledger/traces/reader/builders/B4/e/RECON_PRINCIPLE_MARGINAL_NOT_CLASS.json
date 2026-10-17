@@ -1,0 +1,148 @@
+{
+ "id": "RECON_PRINCIPLE_MARGINAL_NOT_CLASS",
+ "trace_status": "TRACED",
+ "verdict_statistic": "three numbers: (a) Sigma2(L) ratio between real GUE (instrument_confound.gue_positions) and the Wigner-renewal decoy (iid GUE-surmise spacings) at matched n, L, both with KS ~ 0.01 to the GUE surmise: > 20x (longrange_discriminator.validate / longrange_audit.py); (b) median over order-scramble surrogates (ISI multiset permuted, re-cumsummed) of the fraction of jointly non-ambiguous q-bands with the same joint_quadrant_diagnostic label, per real substrate: 0.87-1.00 (quadrant_marginal_test.py; >= 0.80 = MARGINAL_ENCODABLE); (c) rf_spike fraction of bands: 0-20%.",
+ "deps": [
+  [
+   "script",
+   "cross_substrate/longrange_discriminator.py:validate",
+   "closed-loop: real GUE vs Wigner-renewal decoy vs cumulant-matched surrogate",
+   "READER"
+  ],
+  [
+   "function",
+   "cross_substrate/longrange_discriminator.py:wigner_renewal",
+   "decoy",
+   "READER"
+  ],
+  [
+   "function",
+   "cross_substrate/longrange_discriminator.py:longrange_verdict",
+   "Sigma2/Delta3 vs memoized GUE and Poisson ensembles",
+   "READER"
+  ],
+  [
+   "function",
+   "cross_substrate/longrange_discriminator.py:_reference_ensembles",
+   "",
+   "READER"
+  ],
+  [
+   "calibrator",
+   "cross_substrate/instrument_confound.py:gue_positions",
+   "Dumitriu-Edelman beta=2 tridiagonal, semicircle-unfolded GUE reference",
+   "READER"
+  ],
+  [
+   "function",
+   "cross_substrate/axes.py:II1_sigma2_at_L",
+   "Sigma2",
+   "READER"
+  ],
+  [
+   "function",
+   "cross_substrate/axes.py:II2_delta3_at_L",
+   "Delta3",
+   "READER"
+  ],
+  [
+   "script",
+   "cross_substrate/longrange_audit.py:main",
+   "banked-claim audit at AUDIT_L = 50",
+   "READER"
+  ],
+  [
+   "script",
+   "cross_substrate/quadrant_marginal_test.py:assess",
+   "order-scramble quadrant agreement, rf_spike fraction",
+   "READER"
+  ],
+  [
+   "function",
+   "cross_substrate/quadrant_marginal_test.py:order_scramble",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "cross_substrate/quadrant_marginal_test.py:agreement",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "cross_substrate/quadrant_marginal_test.py:quadrants_of",
+   "joint_q_profile -> joint_quadrant_diagnostic",
+   "READER"
+  ],
+  [
+   "function",
+   "cross_substrate/quadrant_marginal_test.py:load_solar",
+   "GOES tpeak in seconds, first 3000, no unfold",
+   "READER"
+  ],
+  [
+   "function",
+   "cross_substrate/quadrant_marginal_test.py:load_allen_units",
+   "raw gratings-interval spike times (s), first 3000",
+   "READER"
+  ],
+  [
+   "function",
+   "cross_substrate/quadrant_marginal_test.py:load_primes",
+   "raw primes (no unfold)",
+   "READER"
+  ],
+  [
+   "function",
+   "cross_substrate/quadrant_marginal_test.py:load_zeta",
+   "RvM unfold",
+   "READER"
+  ],
+  [
+   "threshold",
+   "cross_substrate/quadrant_marginal_test.py:verdict",
+   ">= 0.80 MARGINAL_ENCODABLE, <= 0.50 CARRIES_NONMARGINAL",
+   "READER"
+  ],
+  [
+   "script",
+   "cross_substrate/rf_decoy_battery.py",
+   "a_q leg: zoo-calibrated floor, order-scramble / iid-marginal decoys",
+   "READER"
+  ],
+  [
+   "function",
+   "arithmetic_toolkit.py:joint_q_profile",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "arithmetic_toolkit.py:joint_quadrant_diagnostic",
+   "",
+   "READER"
+  ]
+ ],
+ "flags": [
+  [
+   "joint_q_profile",
+   "cross_substrate/quadrant_marginal_test.py:126",
+   "READER",
+   "the order-blindness result is measured on joint_q_profile quadrants"
+  ],
+  [
+   "calibrator",
+   "cross_substrate/instrument_confound.py:216",
+   "READER",
+   "the decoy separation is judged against a finite-N GUE eigenvalue reference (tridiagonal Hermite, not signal_gen.make_beta_ensemble_eigenvalues); quadrant labels use the 0.10/0.55 cuts (arithmetic_toolkit.py:828)"
+  ],
+  [
+   "rf_physical_time",
+   "cross_substrate/quadrant_marginal_test.py:69",
+   "READER",
+   "solar (seconds), Allen (seconds) and raw primes go un-normalised into joint_q_profile, whose RF is normalize=False; the 0-20% rf_spike fraction is read on those grids"
+  ]
+ ],
+ "note": "A principle statement whose three supporting numbers are traced. The 'proof' sentence (decoy indistinguishable on NNS, > 20x on Sigma2) is the validate() closed loop; the RESULTS text does not quote which L or n produced '> 20x'."
+}

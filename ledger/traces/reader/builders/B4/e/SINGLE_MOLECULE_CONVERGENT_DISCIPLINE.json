@@ -1,0 +1,8 @@
+{
+ "id": "SINGLE_MOLECULE_CONVERGENT_DISCIPLINE",
+ "trace_status": "NOT_APPLICABLE",
+ "verdict_statistic": "none: survey-level literature audit, no pilot classification (RESULTS.md §7.ter.46).",
+ "deps": [],
+ "flags": [],
+ "note": "No phase33c directory exists at the pin (only phase33a, phase33b); the verdict labels are assigned in prose from the literature (Crouch/Sauer/Schuette 2014; Houel et al. 2016)."
+}

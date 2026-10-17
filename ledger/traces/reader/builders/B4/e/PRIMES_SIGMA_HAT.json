@@ -1,0 +1,82 @@
+{
+ "id": "PRIMES_SIGMA_HAT",
+ "trace_status": "TRACED",
+ "verdict_statistic": "sigma_hat = np.interp of median rep_int_q (well-powered bands of joint_q_profile, q_max per run_phase17_real_signal_recovery.py) onto 8 hardcoded uniform_jitter calibrator anchors (rep 0.900..0.384 <-> sigma 0..0.50); CI = 2.5/97.5 percentiles of per-band interpolated sigma widened to at least sigma_hat +/- 0.025 (seed_floor). Primes p/log p unfolded, stride-subsampled.",
+ "deps": [
+  [
+   "script",
+   "run_phase17_real_signal_recovery.py:main",
+   "writes data/phase17_real_signal_recovery.parquet",
+   "READER"
+  ],
+  [
+   "unfolding",
+   "run_phase17_real_signal_recovery.py:load_primes",
+   "sieve to 1e6, p / log p, _subsample",
+   "READER"
+  ],
+  [
+   "unfolding",
+   "run_phase17_real_signal_recovery.py:load_twin_primes",
+   "twin primes to 1e7, p / log p",
+   "READER"
+  ],
+  [
+   "function",
+   "run_phase17_real_signal_recovery.py:_subsample",
+   "stride to N_TARGET",
+   "READER"
+  ],
+  [
+   "function",
+   "arithmetic_toolkit.py:joint_q_profile",
+   "rep_int_q per band",
+   "READER"
+  ],
+  [
+   "function",
+   "arithmetic_toolkit.py:pair_correlation_full",
+   "rep_int on cumsum(pooled spacings)",
+   "READER"
+  ],
+  [
+   "calibrator",
+   "bulk_recovery.py:recover_uniform_jitter_sigma",
+   "anchors hardcoded at bulk_recovery.py:243 'Phase 15 calibrator parquet medians' (uniform_jitter class from run_phase15_calibrators.py / signal_gen.make_uniform_jitter)",
+   "READER"
+  ],
+  [
+   "threshold",
+   "bulk_recovery.py:recover_uniform_jitter_sigma",
+   "out-of-domain flag rep_med > 0.95 or < 0.35; seed_floor 0.025",
+   "READER"
+  ],
+  [
+   "data",
+   "data/phase17_real_signal_recovery.parquet",
+   "sigma_hat, ci_lo, ci_hi",
+   "READER"
+  ]
+ ],
+ "flags": [
+  [
+   "joint_q_profile",
+   "run_phase17_real_signal_recovery.py:173",
+   "READER",
+   "sigma_hat inverts joint_q_profile rep_int_q"
+  ],
+  [
+   "calibrator",
+   "bulk_recovery.py:243",
+   "READER",
+   "sigma_hat is read off hardcoded Phase 15 calibrator-zoo medians (uniform_jitter class, not the beta ensemble)"
+  ],
+  [
+   "spacing_only",
+   "arithmetic_toolkit.py:791",
+   "READER",
+   "rep_int_q is computed from cumsum(pooled spacings)"
+  ]
+ ],
+ "note": "The CI is not a bootstrap (n_bootstrap is unused); the +/- 0.025 floor is a fixed constant justified in a comment. Under band collapse the per-band spread is small, so the CI is likely set by the floor (0.048 +/- 0.025 = [0.023, 0.073] matches exactly; 0.093 +/- 0.025 = [0.068, 0.118] matches exactly)."
+}

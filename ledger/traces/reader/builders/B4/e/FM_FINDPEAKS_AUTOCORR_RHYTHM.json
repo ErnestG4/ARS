@@ -1,0 +1,52 @@
+{
+ "id": "FM_FINDPEAKS_AUTOCORR_RHYTHM",
+ "trace_status": "TRACED",
+ "verdict_statistic": "per layer of Qwen 2.5 3B on NATURAL_TEXT: rep_int (pair_correlation_full on the raw find_peaks token positions, not a per-q statistic), mass03 and KS from full_analysis on find_peaks(prominence=0.3) of the layer's residual-norm trace; rep_int = 0.900 at layer 0 (embedding) and all layers. Prose says rep_int_q; code computes direct rep_int.",
+ "deps": [
+  [
+   "script",
+   "run_phase13_layer_sweep.py:main",
+   "writes data/phase13_layer_sweep.json; find_peaks(norms_i, prominence=0.3) with fallback prominence at lines 98-101",
+   "READER"
+  ],
+  [
+   "function",
+   "arithmetic_toolkit.py:full_analysis",
+   "q_max=8, ramanujan_q_max=200",
+   "READER"
+  ],
+  [
+   "function",
+   "arithmetic_toolkit.py:_direct_nns",
+   "mass03, KS on sp/sp.mean()",
+   "READER"
+  ],
+  [
+   "function",
+   "arithmetic_toolkit.py:pair_correlation_full",
+   "repulsion_integral on raw token positions (mean spacing in tokens, not unit)",
+   "READER"
+  ],
+  [
+   "function",
+   "llm_cascade.py:extract_cascade",
+   "not used here (script runs its own forward pass); NATURAL_TEXT imported from llm_cascade",
+   "READER"
+  ],
+  [
+   "data",
+   "data/phase13_layer_sweep.json",
+   "per-layer table",
+   "READER"
+  ]
+ ],
+ "flags": [
+  [
+   "spacing_only",
+   "run_phase13_layer_sweep.py:108",
+   "READER",
+   "the signature (rep_int, mass03) is a spacing/short-range pair statistic of extracted events"
+  ]
+ ],
+ "note": "pair_correlation_full is fed token-index positions whose mean spacing is not ~1 (the function's own R-137 warning); rep_int's r<=1 window is in token units. 0.900 is the value when R2 ~ 0 on [0,1] at the r-grid (RESULTS.md 7.ter.19). The failure-mode claim (find_peaks produces rhythm 'regardless of dynamics') is supported in prose by the layer-0 result plus run_phase13_calibrators*.py; no single statistic tests the general claim."
+}

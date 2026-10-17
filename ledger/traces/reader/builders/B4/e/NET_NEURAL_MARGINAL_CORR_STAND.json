@@ -1,0 +1,8 @@
+{
+ "id": "NET_NEURAL_MARGINAL_CORR_STAND",
+ "trace_status": "NOT_APPLICABLE",
+ "verdict_statistic": "none: a net summary of H1 / DSI / F1F0 / p=7 rows (traced in named_claims.json and PVC11_V1_ARS_SUITE / ALLEN rows).",
+ "deps": [],
+ "flags": [],
+ "note": "'replicate' refers to the Allen Phase 24 rows (ALLEN_PHASE24_REPLICATION)."
+}

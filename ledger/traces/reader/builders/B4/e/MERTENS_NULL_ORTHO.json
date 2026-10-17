@@ -1,0 +1,136 @@
+{
+ "id": "MERTENS_NULL_ORTHO",
+ "trace_status": "TRACED",
+ "verdict_statistic": "(i) NNS engine: modal quadrant over well-powered q<=30 bands of ars_classify.classify (unfold_unit_mean, cap 1500, joint_q_profile, joint_quadrant_diagnostic) = BL 30/30, ks_gue_med 0.904. (ii) orthogonal channels: per spike q in {2,3,4}, ratio real |a_q| / mean over squarefree-restricted surrogates and p = frac(surrogate >= real), via fast_rf_indicator on integer sign-change positions; survives iff p < 0.001.",
+ "deps": [
+  [
+   "script",
+   "phase34a/run_nns_classify.py:main",
+   "writes data/phase34a_results/nns_classify.json",
+   "READER"
+  ],
+  [
+   "function",
+   "phase34a/mertens_events.py:load_or_compute",
+   "mu sieve to 1e7, sign changes of M(x)",
+   "READER"
+  ],
+  [
+   "function",
+   "phase34a/mertens_events.py:mu_sieve",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "phase34a/mertens_events.py:sign_change_positions",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "phase34a/run_nns_classify.py:classify_subset",
+   "calls ars_classify.classify",
+   "READER"
+  ],
+  [
+   "function",
+   "phase22a/ars_classify.py:classify",
+   "Q_MAX=30, MIN_EVENTS 30",
+   "READER"
+  ],
+  [
+   "unfolding",
+   "phase22a/ars_classify.py:unfold_unit_mean",
+   "global mean spacing, stride cap 1500",
+   "READER"
+  ],
+  [
+   "function",
+   "arithmetic_toolkit.py:joint_q_profile",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "arithmetic_toolkit.py:joint_quadrant_diagnostic",
+   "BL cut 0.10",
+   "READER"
+  ],
+  [
+   "script",
+   "phase34a/run_rf_padic_survey.py:survey",
+   "spike q vs rate-matched local-density Poisson",
+   "READER"
+  ],
+  [
+   "function",
+   "phase34a/surrogate.py:local_density_poisson",
+   "",
+   "READER"
+  ],
+  [
+   "script",
+   "phase34a/run_falsify.py:main",
+   "writes data/phase34a_results/falsify.json",
+   "READER"
+  ],
+  [
+   "function",
+   "phase34a/run_falsify.py:falsification_A",
+   "squarefree-restricted surrogate ratio and p",
+   "READER"
+  ],
+  [
+   "function",
+   "phase34a/run_falsify.py:squarefree_local_density",
+   "null construction",
+   "READER"
+  ],
+  [
+   "function",
+   "phase34a/fast_rf.py:fast_rf_indicator",
+   "equivalent of ramanujan_fourier(normalize=False) on integer positions",
+   "READER"
+  ],
+  [
+   "function",
+   "phase34a/fast_rf.py:fast_padic_v4",
+   "p-adic v4 channel",
+   "READER"
+  ],
+  [
+   "threshold",
+   "phase34a/run_falsify.py:falsification_A",
+   "p < 0.001",
+   "READER"
+  ]
+ ],
+ "flags": [
+  [
+   "joint_q_profile",
+   "phase22a/ars_classify.py:104",
+   "READER",
+   "NNS-engine leg (BL 30/30, ks_gue_med) comes from joint_q_profile"
+  ],
+  [
+   "global_mean_nonstationary",
+   "phase22a/ars_classify.py:48",
+   "READER",
+   "unfold_unit_mean divides by one global mean; Mertens sign-change density is not constant over x <= 1e7"
+  ],
+  [
+   "calibrator",
+   "arithmetic_toolkit.py:828",
+   "READER",
+   "BL label uses the Phase 15 cut 0.10"
+  ],
+  [
+   "rf_physical_time",
+   "phase34a/run_falsify.py:152",
+   "READER",
+   "RF indicator mode on raw integer positions x (1 bin per integer); the integer grid is the intended unit here"
+  ]
+ ],
+ "note": "The NNS leg is not the verdict's discriminating part; the verdict rests on the RF ratio/p table against the squarefree-restricted null. 'q = 4 at p ~ 0.03' is an AMBIGUOUS label applied by prose; the code's only threshold is p < 0.001."
+}

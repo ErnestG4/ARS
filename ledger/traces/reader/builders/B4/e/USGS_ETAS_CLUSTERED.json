@@ -1,0 +1,64 @@
+{
+ "id": "USGS_ETAS_CLUSTERED",
+ "trace_status": "TRACED",
+ "verdict_statistic": "mass03 = fraction of global-mean-normalised inter-event spacings < 0.3 on the full 2020-2024 M>=4.5 catalog (37,283 events), plus argmin-of-three KS label ('Poiss') against analytic surmises; no null, no calibrator. 'Consistent with ETAS' is prose interpretation; no ETAS model is fitted.",
+ "deps": [
+  [
+   "script",
+   "run_earthquake_nns.py",
+   "module-level script; global NNS block at lines 102-110; writes data/earthquake_results.json",
+   "READER"
+  ],
+  [
+   "function",
+   "run_earthquake_nns.py:parse_csv",
+   "USGS CSV -> event times (s), mags, lat, lon",
+   "READER"
+  ],
+  [
+   "unfolding",
+   "run_earthquake_nns.py:normalised_spacings",
+   "sp / sp.mean() over the whole 5-year catalog (one global mean)",
+   "READER"
+  ],
+  [
+   "function",
+   "run_earthquake_nns.py:classify",
+   "KS to nns_cdf_poisson/goe/gue, best=argmin; mass03=(spacings<0.3).mean()",
+   "READER"
+  ],
+  [
+   "data",
+   "data/usgs_M45_5yr.csv",
+   "input catalog",
+   "READER"
+  ],
+  [
+   "data",
+   "data/earthquake_results.json",
+   "output (global + per-tile classifications)",
+   "READER"
+  ],
+  [
+   "statistic",
+   "mass03 of globally-normalised NNS",
+   "0.33 (RESULTS.md:916)",
+   "READER"
+  ]
+ ],
+ "flags": [
+  [
+   "global_mean_nonstationary",
+   "run_earthquake_nns.py:75",
+   "READER",
+   "one global mean over a 5-year aftershock-clustered catalog whose rate varies (mainshock-aftershock sequences); the rate variation enters mass03 directly, which is the clustering the row reports"
+  ],
+  [
+   "spacing_only",
+   "run_earthquake_nns.py:87",
+   "READER",
+   "verdict is mass03 + NNS KS label only"
+  ]
+ ],
+ "note": "Cited '§7.ter.4' has no heading at the pin (headings go 7.ter.3 -> 7.ter.5); the USGS content is under 7.ter.3 (RESULTS.md:907-913). Phase 15 joint view reclassifies earthquakes to TR (RESULTS.md:2459, 2485) via run_phase15_cross_signal.py; this row rests on the 1-D NNS only."
+}

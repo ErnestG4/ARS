@@ -1,0 +1,94 @@
+{
+ "id": "ZETA_2000_GUE",
+ "trace_status": "TRACED",
+ "verdict_statistic": "medians over well-powered q-bands (q<=200) of ks_gue_q and rep_int_q from joint_q_profile on the first 2000 Odlyzko zeros, Riemann-von Mangoldt unfolded: 0.041 / 0.425 (Phase 15 Tier 5). 'Heights ~1e6: 0.012-0.015' joins two different statistics: 0.012 is the direct (non-banded) KS_GUE of full_analysis on the last 100k zeros (run_phase9_extended.py, §7.ter.8), 0.015 is the Tier 5 ks_gue_q median on the last 2000 zeros.",
+ "deps": [
+  [
+   "script",
+   "run_phase15_cross_signal.py:main",
+   "Tier 5; writes data/phase15_cross_signal_joint.parquet",
+   "READER"
+  ],
+  [
+   "unfolding",
+   "run_phase15_cross_signal.py:load_zeta_low",
+   "(z/2pi) log(z/(2pi e)) + 7/8 on first 2000 zeros",
+   "READER"
+  ],
+  [
+   "unfolding",
+   "run_phase15_cross_signal.py:load_zeta_high",
+   "same RvM unfold on last 2000 zeros of zeros6",
+   "READER"
+  ],
+  [
+   "function",
+   "arithmetic_toolkit.py:joint_q_profile",
+   "q_max=200; per-band passage t*a/q-1, sp/sp.mean(), pooled",
+   "READER"
+  ],
+  [
+   "function",
+   "arithmetic_toolkit.py:_classify",
+   "ks_u = KS to nns_cdf_gue (analytic surmise)",
+   "READER"
+  ],
+  [
+   "function",
+   "arithmetic_toolkit.py:pair_correlation_full",
+   "rep_int on cumsum(pooled spacings)",
+   "READER"
+  ],
+  [
+   "script",
+   "run_phase9_extended.py",
+   "full_analysis q_max=16 on ζ low/high 100k bands (source of 0.012)",
+   "READER"
+  ],
+  [
+   "function",
+   "run_phase9_extended.py:load_zeta_band",
+   "100k-zero band from zeros6",
+   "READER"
+  ],
+  [
+   "function",
+   "arithmetic_toolkit.py:full_analysis",
+   "direct NNS (_direct_nns) KS_GUE",
+   "READER"
+  ],
+  [
+   "script",
+   "run_phase9.py",
+   "full_analysis on first 2000 zeros: direct KS_GUE 0.041, rep_int 0.425 (same values as the banded medians)",
+   "READER"
+  ],
+  [
+   "data",
+   "data/odlyzko_zeros6.txt",
+   "zeros",
+   "READER"
+  ],
+  [
+   "data",
+   "data/phase15_cross_signal_joint.parquet",
+   "Tier 5 rows",
+   "READER"
+  ]
+ ],
+ "flags": [
+  [
+   "joint_q_profile",
+   "run_phase15_cross_signal.py:224",
+   "READER",
+   "KS_GUE_q / rep_int_q are joint_q_profile band medians"
+  ],
+  [
+   "spacing_only",
+   "arithmetic_toolkit.py:781",
+   "READER",
+   "KS to the GUE surmise and rep_int of cumsum(spacings): nearest-neighbour spacing statistics only"
+  ]
+ ],
+ "note": "Phase 9 direct KS_GUE (0.041) and rep_int (0.425) on first 2000 zeros equal the Phase 15 band medians to the stated precision, consistent with band collapse in joint_q_profile. Cited §7.ter.7 holds run_phase9.py; the 0.012 heights-1e6 value is in §7.ter.8 (run_phase9_extended.py) and §7.ter.3 (run_zeta_height_convergence.py bins 0.0109-0.0193 at 100k-zero bins). No null; KS is to the analytic surmise, not a calibrator."
+}

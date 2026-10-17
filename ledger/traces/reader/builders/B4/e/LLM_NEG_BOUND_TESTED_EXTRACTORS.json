@@ -1,0 +1,8 @@
+{
+ "id": "LLM_NEG_BOUND_TESTED_EXTRACTORS",
+ "trace_status": "NOT_APPLICABLE",
+ "verdict_statistic": "none: scope bound.",
+ "deps": [],
+ "flags": [],
+ "note": ""
+}

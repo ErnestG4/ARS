@@ -1,0 +1,70 @@
+{
+ "id": "DIRICHLET_BULK_GUE_SPU",
+ "trace_status": "TRACED",
+ "verdict_statistic": "bulk: argmin-of-three KS label on pooled passage-time spacings (q_max=8 Farey bands, band-mean normalised, raw zeros) over 630 primitive characters (4.05M spacings): GUE, KS_GUE 0.035 for real and complex alike. edge: two-sample KS of gamma_1 * log(q)/(2pi) between real (Sp) and complex (U) characters, KS 0.213, p = 0.001.",
+ "deps": [
+  [
+   "script",
+   "run_dirichlet_family.py",
+   "PARI zeros per primitive character q<=149; writes data/dirichlet_zeros.json",
+   "READER"
+  ],
+  [
+   "function",
+   "run_dirichlet_family.py:analytical_nns",
+   "per band diff, / band mean (line 66), pooled",
+   "READER"
+  ],
+  [
+   "function",
+   "run_dirichlet_family.py:aggregate_pool",
+   "pool by real/complex",
+   "READER"
+  ],
+  [
+   "function",
+   "run_dirichlet_family.py:classify",
+   "KS argmin",
+   "READER"
+  ],
+  [
+   "script",
+   "run_dirichlet_edge.py",
+   "edge test",
+   "READER"
+  ],
+  [
+   "function",
+   "run_dirichlet_edge.py:gamma1_norm",
+   "gamma_1 * log(conductor)/(2pi)",
+   "READER"
+  ],
+  [
+   "function",
+   "run_dirichlet_edge.py:two_sample_ks",
+   "real vs complex; p-value",
+   "READER"
+  ],
+  [
+   "data",
+   "data/dirichlet_zeros.json",
+   "zeros",
+   "READER"
+  ]
+ ],
+ "flags": [
+  [
+   "global_mean_nonstationary",
+   "run_dirichlet_family.py:66",
+   "READER",
+   "raw zeros, one band mean per Farey band; zero density varies with height and conductor"
+  ],
+  [
+   "spacing_only",
+   "run_dirichlet_family.py:80",
+   "READER",
+   "bulk-GUE verdict rests on NNS KS only"
+  ]
+ ],
+ "note": "Section §7.ter.3 (RESULTS.md:864-904). Sp/U separation rests on a lowest-zero location statistic, not on spacings. The two_sample_ks p-value implementation was not audited."
+}

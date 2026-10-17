@@ -1,0 +1,81 @@
+{
+ "id": "GKW_OPERATOR_PRECISION",
+ "trace_status": "TRACED",
+ "verdict_statistic": "digits_agree(computed, reference) = -log10 relative difference, for lambda0(s=1) vs 1, lambda1(s=1) vs Briggs 2003 GKW_REF, Lyapunov -P'(1) vs pi^2/(6 ln 2), dim E_2 vs Jenkinson-Pollicott DIM_E2_REF; GATE_PASS = all fixtures pass.",
+ "deps": [
+  [
+   "script",
+   "thermo/gate_fixtures.py:run",
+   "N=32, dps=55; writes thermo/gate_fixtures_measured.json",
+   "READER"
+  ],
+  [
+   "function",
+   "thermo/gate_fixtures.py:digits_agree",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "thermo/gauss_thermo.py:GaussOperator.matrix",
+   "Chebyshev-Lobatto collocation with Hurwitz-zeta tail closure",
+   "READER"
+  ],
+  [
+   "function",
+   "thermo/gauss_thermo.py:GaussOperator.leading",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "thermo/gauss_thermo.py:GaussOperator.subleading",
+   "GKW lambda1",
+   "READER"
+  ],
+  [
+   "function",
+   "thermo/gauss_thermo.py:GaussOperator.lyapunov",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "thermo/gauss_thermo.py:GaussOperator.dimension",
+   "dim E_2 by pressure root",
+   "READER"
+  ],
+  [
+   "function",
+   "thermo/gauss_thermo.py:cheb_lobatto",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "thermo/gauss_thermo.py:bary_weights",
+   "",
+   "READER"
+  ],
+  [
+   "threshold",
+   "thermo/gate_fixtures.py:run",
+   "per-fixture pass digits",
+   "READER"
+  ],
+  [
+   "data",
+   "thermo/gate_fixtures_measured.json",
+   "",
+   "READER"
+  ],
+  [
+   "script",
+   "approximability/thread3_constants.py",
+   "periodic-orbit dim E_2 convergence table (Delta = 3.3e-38 at N=14 after the transposition fix)",
+   "READER"
+  ]
+ ],
+ "flags": [],
+ "note": "References are literal strings in gate_fixtures.py (GKW_REF from Briggs 2003, DIM_E2_REF from arXiv 1611.09276); retracted strings (GKW_CORRUPT_98, DIM_E2_REPO_TRANSPOSED) kept as regression asserts. The N=88 / N=148 digit counts (66.5, 112.1) come from runs at other N/dps (run() takes N, dps args); the specific invocations are not recorded in code. Not a spectral-statistics claim; none of the five flags applies."
+}

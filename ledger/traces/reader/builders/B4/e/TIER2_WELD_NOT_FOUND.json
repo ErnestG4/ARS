@@ -1,0 +1,57 @@
+{
+ "id": "TIER2_WELD_NOT_FOUND",
+ "trace_status": "PARTIAL",
+ "verdict_statistic": "tier2_weld.py: structural derivation that L_a and C_a share log eps_a (band_count over metallic convergents via the trace-map); post-seal check that a HARDCODED banked theta_inf ladder {1:0.5486, 2:1.0169, 3:1.3081, 4:1.4131, 5:1.4196} is increasing and plateauing. The verdict 'no weld found' is a reading of these; the cruder-extrapolation sequence 0.61/1.10/1.40/1.53 and the 'fresh C_a ~10% band' have no producing code located at the pin.",
+ "deps": [
+  [
+   "script",
+   "thermo/tier2_weld.py:main",
+   "writes thermo/tier2_weld_measured.json",
+   "READER"
+  ],
+  [
+   "function",
+   "thermo/tier2_weld.py:eps_a",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "thermo/tier2_weld.py:metallic_convergents",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "thermo/tier2_weld.py:band_count",
+   "trace-map band count at lam=3.0",
+   "READER"
+  ],
+  [
+   "function",
+   "cross_substrate/trace_map_dimension.py:_potential",
+   "imported as alias `potential` (trace_map_dimension.py:60)",
+   "READER"
+  ],
+  [
+   "function",
+   "cross_substrate/trace_map_dimension.py:band_widths",
+   "",
+   "READER"
+  ],
+  [
+   "data",
+   "thermo/tier2_freshC_measured.json",
+   "fresh C_a recompute; no committed script writes it",
+   "READER"
+  ],
+  [
+   "script",
+   "approximability/O1_bridge.py",
+   "origin of the banked theta_inf ladder (Panel A; not opened)",
+   "READER"
+  ]
+ ],
+ "flags": [],
+ "note": "PARTIAL: the plateau values are literals in tier2_weld.py:100 (from MORNING_K / O1), so the ladder is not recomputed; tier2_freshC_measured.json has no generator at the pin; 'amended ... this turn' commit cite unresolved. No spectral-statistics flag applies."
+}

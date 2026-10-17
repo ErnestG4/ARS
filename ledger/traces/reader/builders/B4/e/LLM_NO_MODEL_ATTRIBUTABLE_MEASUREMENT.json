@@ -1,0 +1,8 @@
+{
+ "id": "LLM_NO_MODEL_ATTRIBUTABLE_MEASUREMENT",
+ "trace_status": "NOT_APPLICABLE",
+ "verdict_statistic": "none: a summary negative resting on the three failure-mode diagnoses (FM_FINDPEAKS_AUTOCORR_RHYTHM, FM_REPINT_RESOLUTION_COLLAPSE, FM_THRESHOLD_UPCROSSING_TR).",
+ "deps": [],
+ "flags": [],
+ "note": "No single statistic; see those rows."
+}

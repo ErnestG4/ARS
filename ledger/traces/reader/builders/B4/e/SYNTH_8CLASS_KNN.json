@@ -1,0 +1,82 @@
+{
+ "id": "SYNTH_8CLASS_KNN",
+ "trace_status": "TRACED",
+ "verdict_statistic": "sklearn KNeighborsClassifier(k=5) accuracy on well-powered q-band rows, features [rf_amplitude_q, rep_int_q, ks_gue_q, mass_lt_0_3_q, F_T5_q], trained on seeds {0,1,2}, tested on {3,4}; 'DISCRIMINATIVE' iff acc > 0.65.",
+ "deps": [
+  [
+   "script",
+   "run_phase15_calibrators.py:main",
+   "writes data/phase15_calibrator_joint.parquet; kNN block lines 132-153",
+   "READER"
+  ],
+  [
+   "calibrator",
+   "signal_gen.py:make_beta_ensemble_eigenvalues",
+   "beta = 1, 2, 4 classes",
+   "READER"
+  ],
+  [
+   "function",
+   "signal_gen.py:make_uniform_jitter",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "run_phase15_calibrators.py:gen_poisson",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "run_phase15_calibrators.py:gen_periodic_jitter",
+   "q7, q12",
+   "READER"
+  ],
+  [
+   "function",
+   "run_phase15_calibrators.py:gen_mixed_periodic",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "run_phase15_calibrators.py:load_zeta",
+   "deterministic: identical rows for every seed",
+   "READER"
+  ],
+  [
+   "function",
+   "arithmetic_toolkit.py:joint_q_profile",
+   "q_max=200 rows per class x seed",
+   "READER"
+  ],
+  [
+   "threshold",
+   "run_phase15_calibrators.py:main",
+   "acc > 0.65",
+   "READER"
+  ],
+  [
+   "data",
+   "data/phase15_calibrator_joint.parquet",
+   "8,200 rows",
+   "READER"
+  ]
+ ],
+ "flags": [
+  [
+   "calibrator",
+   "run_phase15_calibrators.py:78",
+   "READER",
+   "the pool is the calibrator zoo itself (make_beta_ensemble_eigenvalues classes)"
+  ],
+  [
+   "joint_q_profile",
+   "run_phase15_calibrators.py:28",
+   "READER",
+   "features are joint_q_profile per-band columns"
+  ]
+ ],
+ "note": "The CALIBRATORS list has 9 entries (incl. zeta_first_2000, deterministic: test rows for zeta equal training rows); the claim says 8 classes. Rows are per q-band, so per-q accuracy counts near-duplicate bands within a class-seed (band collapse) as separate test items. Not judged."
+}

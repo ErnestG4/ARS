@@ -1,0 +1,3348 @@
+{
+ "claims": [
+  {
+   "id": "CROSSDOMAIN_PARTICLE_33B",
+   "trace_status": "TRACED",
+   "verdict_statistic": "Mass-spectrum framing only: per sample (Zmumu, Jpsimumu, Ymumu, Dimuon_full), z = (real - mean_sur)/std_sur over 10 seeds of a rate-matched uniform-in-[m_min,m_max] surrogate, for CV, mass<0.3, rep_int(kappa=0.3), KS to the GUE surmise and KS to Poisson, all computed on spacings of the sorted invariant-mass values divided by their single global mean. The time-domain STRUCTURAL_MISMATCH half has no code (the docstring states CSV/NanoAOD carry no timestamps).",
+   "deps": [
+    [
+     "script",
+     "phase33b/pilot_mass_spectrum.py:main",
+     "reads data/phase33b_results/{Zmumu,Jpsimumu,Ymumu,Dimuon_DoubleMu}.csv; writes data/phase33b_results/pilot_mass_spectrum_stats.parquet",
+     "READER"
+    ],
+    [
+     "function",
+     "phase33b/pilot_mass_spectrum.py:compute_invariant_mass",
+     "massless-muon M = sqrt(2 pt1 pt2 (cosh deta - cos dphi))",
+     "READER"
+    ],
+    [
+     "function",
+     "phase33b/pilot_mass_spectrum.py:run_one",
+     "sorts finite M>0; real stats + 10-seed uniform-in-mass surrogate; z per statistic",
+     "READER"
+    ],
+    [
+     "unfolding",
+     "phase33b/pilot_mass_spectrum.py:normalize_unit_mean",
+     "diff of sorted masses, drops zero gaps, divides by ONE global mean gap",
+     "READER"
+    ],
+    [
+     "function",
+     "phase33b/pilot_mass_spectrum.py:stats_for",
+     "CV, mass<0.3, rep_int, KS_GUE, KS_Poisson; n<30 -> None",
+     "READER"
+    ],
+    [
+     "statistic",
+     "phase33b/pilot_mass_spectrum.py:ks_distance",
+     "sup|F_emp - F_target| (one-sample KS distance)",
+     "READER"
+    ],
+    [
+     "function",
+     "phase33b/pilot_mass_spectrum.py:gue_cdf",
+     "analytic GUE Wigner surmise CDF",
+     "READER"
+    ],
+    [
+     "function",
+     "phase33b/pilot_mass_spectrum.py:poisson_cdf",
+     "1 - exp(-x)",
+     "READER"
+    ],
+    [
+     "data",
+     "data/phase33b_results/pilot_mass_spectrum_stats.parquet",
+     "per-sample stats and z-scores",
+     "READER"
+    ]
+   ],
+   "flags": [
+    [
+     "global_mean_nonstationary",
+     "phase33b/pilot_mass_spectrum.py:78",
+     "READER",
+     "the 'rate' here is the event density along the mass axis, which is strongly non-uniform (resonance peaks plus falling continuum); one global mean gap converts that density variation into clustering in CV/mass<0.3/KS, which is the z the prose reads as 'the known resonance peaks'"
+    ],
+    [
+     "spacing_only",
+     "phase33b/pilot_mass_spectrum.py:81",
+     "READER",
+     "every statistic is a function of the nearest-neighbour gap multiset; no long-range or order statistic"
+    ]
+   ],
+   "note": "Producing script at the pin is the only Phase 33b script. The 'combined verdict STRUCTURAL_MATCH_BOUNDED' and the two methodological generalisations are prose readings of these z values; no code computes a verdict label. The uniform-in-mass surrogate is the one the notes themselves call inadequate (trivially large z)."
+  },
+  {
+   "id": "CROSSDOMAIN_SMF_33C",
+   "trace_status": "NOT_APPLICABLE",
+   "verdict_statistic": "None: survey/literature verdict; no ARS pilot statistic.",
+   "deps": [],
+   "flags": [],
+   "note": "No phase33c directory or Phase 33c script exists at the pin (git grep for phase33c finds only docs). The verdict rests on literature (Crouch/Sauer/Schuette 2014; Houel et al. 2016) and on the calibrator-zoo gap (no power-law-mixture class), not on computed numbers."
+  },
+  {
+   "id": "CROSSDOMAIN_SYNTHESIS_33",
+   "trace_status": "NOT_APPLICABLE",
+   "verdict_statistic": "None: synthesis of Phase 33a/b/c verdicts into a three-question pre-pilot discipline.",
+   "deps": [
+    [
+     "script",
+     "phase33a/pilot_direct_stats.py:main",
+     "Phase 33a input to the synthesis (pulsar TOAs); listed for provenance only",
+     "READER"
+    ],
+    [
+     "script",
+     "phase33b/pilot_mass_spectrum.py:main",
+     "Phase 33b input to the synthesis; see CROSSDOMAIN_PARTICLE_33B",
+     "READER"
+    ]
+   ],
+   "flags": [],
+   "note": "Method/discipline statement. The envelope IN/BOUNDED/OUT lists are prose classifications with no producing code."
+  },
+  {
+   "id": "NT_INSTRUMENT_VALIDATION",
+   "trace_status": "PARTIAL",
+   "verdict_statistic": "zeta: median over well-powered q-bands (q<=200) of ks_gue_q (KS of pooled per-band unit-mean passage spacings to the GUE surmise) and of rep_int_q, from joint_q_profile on the first 2000 Odlyzko zeros unfolded by Riemann-von Mangoldt; heights ~1e6 = same on the last 2000 zeros of zeros6 (0.012 is the Phase 9 direct-NNS value on the high window). sigma-hat primes / twin primes = inversion of the Phase 15 uniform-jitter calibrator curve rep_int_q(sigma). L-function families: KS of pooled conductor-unfolded spacings to the surmises. The 2026-08-19 reopening rests on _classify's argmin and the best_ks / ks_crit_01 / fit_poor (0.0629) keys.",
+   "deps": [
+    [
+     "script",
+     "run_phase15_cross_signal.py:main",
+     "zeta_low / zeta_high / primes / twin primes / LMFDB / Dirichlet pools through joint_q_profile + joint_quadrant_diagnostic; prints rep_int and KS_GUE medians over well-powered q; writes data/phase15_cross_signal_joint.parquet",
+     "READER"
+    ],
+    [
+     "function",
+     "run_phase15_cross_signal.py:load_zeta_low",
+     "first 2000 zeros of odlyzko_zeros6.txt; unfold (z/2pi) log(z/(2 pi e)) + 7/8",
+     "READER"
+    ],
+    [
+     "function",
+     "run_phase15_cross_signal.py:load_zeta_high",
+     "last 2000 zeros of zeros6 (heights ~1.1e6), same unfold",
+     "READER"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:joint_q_profile",
+     "per q: passage = t*a/q - 1 over coprime a, sp/sp.mean() per (p,q) band, pooled; _classify -> ks_gue_q; rep_int_q",
+     "READER"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:_classify",
+     "argmin over {Poisson, GOE, GUE} surmise KS; best_ks, ks_crit_01 = 1.63/sqrt(n), fit_poor = best_ks >= 0.0629",
+     "READER"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:joint_quadrant_diagnostic",
+     "applied; supplies 'underpowered' filtering and quadrant labels (labels not the quoted statistic)",
+     "READER"
+    ],
+    [
+     "script",
+     "run_phase17_real_signal_recovery.py:main",
+     "sigma-hat for primes <=1e6 and twin primes <=1e7",
+     "READER"
+    ],
+    [
+     "function",
+     "run_phase17_real_signal_recovery.py:load_primes",
+     "sieve; unfold p / log p",
+     "READER"
+    ],
+    [
+     "function",
+     "run_phase17_real_signal_recovery.py:load_twin_primes",
+     "twin primes; unfold p / log p",
+     "READER"
+    ],
+    [
+     "calibrator",
+     "bulk_recovery.py:recover_uniform_jitter_sigma",
+     "inverts the Phase 15 calibrator rep_int_q(sigma) curve; bootstrap CI",
+     "READER"
+    ],
+    [
+     "calibrator",
+     "bulk_recovery.py:_load_calibrator",
+     "reads data/phase15_calibrator_joint.parquet (written by run_phase15_calibrators.py)",
+     "READER"
+    ],
+    [
+     "script",
+     "run_lmfdb_family.py:classify",
+     "87 EC L-functions: pooled spacings KS to surmises; root-number edge split",
+     "READER"
+    ],
+    [
+     "script",
+     "run_dirichlet_family.py:classify",
+     "Dirichlet q<=149 pooled spacings KS to surmises",
+     "READER"
+    ],
+    [
+     "script",
+     "gate_census/gate1_specificity.py",
+     "7/7 non-member inputs and the perfect-clock 15x-critical read",
+     "READER"
+    ],
+    [
+     "script",
+     "gate_census/sweep_rejected_fits.py:main",
+     "the 754 banked classifications that fit no better than a non-member (writes gate_census/rejected_fits.json)",
+     "READER"
+    ],
+    [
+     "data",
+     "data/phase15_zeta_joint.parquet",
+     "canonical zeta first-2000 joint output cited by RESULTS.md:2392; NO writer for this file at the pin (only a docstring mention in run_phase15_cross_signal.py:9)",
+     "READER"
+    ],
+    [
+     "data",
+     "data/phase15_cross_signal_joint.parquet",
+     "cross-signal joint rows incl. zeta low/high",
+     "READER"
+    ]
+   ],
+   "flags": [
+    [
+     "joint_q_profile",
+     "run_phase15_cross_signal.py:224",
+     "READER",
+     "zeta/primes/L-function KS_GUE_q and rep_int_q are medians over q-bands of joint_q_profile, whose per-band sp/sp.mean() (arithmetic_toolkit.py:774) makes bands near-copies of one marginal"
+    ],
+    [
+     "spacing_only",
+     "arithmetic_toolkit.py:111",
+     "READER",
+     "KS_GUE_q / rep_int_q / sigma-hat are nearest-neighbour-spacing statistics"
+    ]
+   ],
+   "note": "Several sub-claims bundled. The 0.041 / 0.425 'canonical' numbers are attributed to data/phase15_zeta_joint.parquet, which no script at the pin writes; run_phase15_cross_signal.py recomputes the same zeta_low input, so the path is reconstructable but the banked artifact is unattributed. 0.012 at heights ~1e6 appears in the Phase 9 direct-NNS table (RESULTS.md:1211, run_phase9_extended.py lineage, not re-traced here). sigma-hat routes through the Phase 15 uniform_jitter calibrator curve (make_uniform_jitter, not the beta ensemble), so the calibrator flag as defined is not set; the curve file is the same parquet that holds the beta-ensemble calibrators. LMFDB/Dirichlet sub-claims traced to script level only."
+  },
+  {
+   "id": "PHYSBIO_FIRSTPASS_CLASSIFICATIONS",
+   "trace_status": "PARTIAL",
+   "verdict_statistic": "Four separate reads from three scripts. Earthquakes mass<0.3 = 0.33 and fungal mass<0.3 = 0.655: Phase 9 full_analysis -> _direct_nns -> _classify on spacings divided by one global mean (Phase 9 table, RESULTS.md:1158). Solar 'Poisson-clustered': Phase 13 full_analysis primary_nns best-label (argmin over Poisson/GOE/GUE surmise KS) on raw flare start times 1986-2023. Binance 'BL quadrant': Phase 15 cross-signal modal joint_quadrant_diagnostic label across well-powered q-bands, i.e. rep_int_q < 0.10 with no RF spike (RESULTS.md:2462: rep_int 0.018, BL 92.5%). The 2026-08-31 box rests on exact-0 counts of the clipped repulsion integral on a full sweep whose script was not located.",
+   "deps": [
+    [
+     "script",
+     "run_phase9.py",
+     "module-level loop: full_analysis on six reference signals (Phase 9 table)",
+     "READER"
+    ],
+    [
+     "function",
+     "run_phase9.py:load_earthquakes_unfolded",
+     "USGS M>=4.5 5-yr times; diffs / ONE global mean diff; cumsum",
+     "READER"
+    ],
+    [
+     "function",
+     "run_phase9.py:load_fungal_pool",
+     "per channel threshold-searched spike detection; isi / per-channel mean isi; pooled across channels, cumsum",
+     "READER"
+    ],
+    [
+     "function",
+     "run_fungal_nns.py:detect_spikes",
+     "fungal spike extraction (threshold_std search to hit TARGET_LO..TARGET_HI spikes)",
+     "READER"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:full_analysis",
+     "runs _direct_nns + RF + p-adic + pair correlation + Fano",
+     "READER"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:_direct_nns",
+     "sp / sp.mean() over the whole input, then _classify",
+     "READER"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:_classify",
+     "mass03 = fraction of spacings < 0.3; best = argmin surmise KS",
+     "READER"
+    ],
+    [
+     "script",
+     "run_phase13_solar.py",
+     "module-level: full_analysis per stratum (all, C+, M+, X, solar max/min) on t_sec since first flare",
+     "READER"
+    ],
+    [
+     "script",
+     "run_phase15_cross_signal.py:main",
+     "Binance day-1 BL label",
+     "READER"
+    ],
+    [
+     "function",
+     "run_phase15_cross_signal.py:load_binance",
+     "first 2024-01 day file; raw seconds since first trade; stride-subsampled to 2000",
+     "READER"
+    ],
+    [
+     "function",
+     "run_phase15_cross_signal.py:_subsample",
+     "every k-th event (stride decimation)",
+     "READER"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:joint_q_profile",
+     "q_max=200; RF indicator mode on the raw input + per-band passage spacings",
+     "READER"
+    ],
+    [
+     "threshold",
+     "arithmetic_toolkit.py:joint_quadrant_diagnostic",
+     "BL = rep_int_q < 0.10 and no RF spike (5x median |a_q|)",
+     "READER"
+    ],
+    [
+     "data",
+     "data/phase15_cross_signal_joint.parquet",
+     "per-q rows for Binance day 1",
+     "READER"
+    ],
+    [
+     "data",
+     "data/usgs_M45_5yr.csv",
+     "earthquake catalog input",
+     "READER"
+    ]
+   ],
+   "flags": [
+    [
+     "global_mean_nonstationary",
+     "run_phase9.py:123",
+     "READER",
+     "earthquake inter-event times over a 5-yr catalog divided by one global mean; the catalog rate is aftershock-modulated, so mass<0.3 = 0.33 mixes rate variation into the spacing shape (direction: toward clustering, the reported read)"
+    ],
+    [
+     "global_mean_nonstationary",
+     "arithmetic_toolkit.py:162",
+     "READER",
+     "solar flares (run_phase13_solar.py:87, t_sec 1986-2023) go through _direct_nns, which divides by one global mean across ~3 solar cycles; the solar-max/min strata exist in the same script but the headline read is the pooled stratum"
+    ],
+    [
+     "joint_q_profile",
+     "run_phase15_cross_signal.py:224",
+     "READER",
+     "Binance BL label is the modal quadrant over joint_q_profile bands"
+    ],
+    [
+     "rf_physical_time",
+     "run_phase15_cross_signal.py:155",
+     "READER",
+     "load_binance returns raw seconds (secs - secs[0]); joint_q_profile runs ramanujan_fourier(normalize=False) on them (arithmetic_toolkit.py:745), binning floor(t - t.min()) in seconds; the RF-spike test gates the BL/TL assignment"
+    ],
+    [
+     "calibrator",
+     "arithmetic_toolkit.py:828",
+     "READER",
+     "Binance 'BL' is the Phase 15 calibrator-scatter cut rep_int_low = 0.10"
+    ],
+    [
+     "spacing_only",
+     "arithmetic_toolkit.py:162",
+     "READER",
+     "earthquake/fungal/solar reads are nearest-neighbour spacing statistics (mass<0.3, surmise KS argmin)"
+    ]
+   ],
+   "note": "Kept as one unit per input, but four substrates with four different paths. The box's 'two of these reads are inverted' rests on fungal 194/194 and flares 191/191 exact-0 vs Binance 0/185 (ESTIMATOR_CLAIM_PROVENANCE.md:42); the producing sweep for those counts was not found at the pin (commit d20f2b9 only adds phase32b/RAIL_AS_DETECTOR.md, which tabulates pvc-11/allen/kuramoto/maass/pulsar, not fungal/solar/Binance). Prose 'Poisson-clustered' for solar is a label not emitted by any code: _classify emits only Poisson/GOE/GUE. Fungal per-channel normalisation is per-channel global mean (not flagged; rate variation within a channel not established from code)."
+  },
+  {
+   "id": "PHASE20_BGP_POC",
+   "trace_status": "NOT_APPLICABLE",
+   "verdict_statistic": "None stated; exploratory status line.",
+   "deps": [
+    [
+     "script",
+     "run_phase20_classification.py:main",
+     "Phase 20 BGP classifications (pointer only; not traced)",
+     "READER"
+    ],
+    [
+     "script",
+     "bgp_pipeline.py",
+     "BGP event-extraction pipeline (pointer only)",
+     "READER"
+    ]
+   ],
+   "flags": [],
+   "note": "Status statement ('exploratory', 'not extended'); no number to trace. BGP_NEXT_STEPS.md does not exist at the pin."
+  },
+  {
+   "id": "PHASE21_23_26_GRB_POC",
+   "trace_status": "NOT_APPLICABLE",
+   "verdict_statistic": "None stated; status line pointing to the GRB 230307A bound and the QPO_909HZ fail.",
+   "deps": [
+    [
+     "script",
+     "grb_pipeline.py",
+     "Phase 21 GRB PoC pipeline (pointer only)",
+     "READER"
+    ],
+    [
+     "script",
+     "phase26/run_phase26.py",
+     "Phase 26 GRB 230307A per-cell analysis (pointer only; see NONSTATIONARY_RATE_CAPABILITY_UNCERTAIN)",
+     "READER"
+    ]
+   ],
+   "flags": [],
+   "note": "Scope/status statement; the substantive numbers live in other claims (GRB 230307A negative elimination, QPO_909HZ)."
+  },
+  {
+   "id": "PLANAT_SCOPE",
+   "trace_status": "NOT_APPLICABLE",
+   "verdict_statistic": "None: scope statement; Phase 12 is declared non-interpretable because its Wigner-class baseline (LLM_CASCADE) was retracted.",
+   "deps": [
+    [
+     "script",
+     "run_phase12_planat.py",
+     "Phase 12 lock-in-phase perturbation sweep (pointer only)",
+     "READER"
+    ]
+   ],
+   "flags": [],
+   "note": "No statistic carries this claim."
+  },
+  {
+   "id": "ARITH_ARC_HONEST_HEADLINE",
+   "trace_status": "NOT_APPLICABLE",
+   "verdict_statistic": "None: arc-level summary over 34a-34f.",
+   "deps": [],
+   "flags": [],
+   "note": "Summary verdict; each component is traced in its own claim (P34AD_ARITH_ORTHOGONAL_SURVEY, P34E_SARNAK_ANOMALY_REPLICATED, P34FG_E_BIANCHI_PIPELINES, P34F_COHOMOLOGICAL_H_SATO_TATE)."
+  },
+  {
+   "id": "P34AD_ARITH_ORTHOGONAL_SURVEY",
+   "trace_status": "PARTIAL",
+   "verdict_statistic": "34a/34b: RF indicator-mode |a_q| (q>=2 flagged if > 5x median) and p-adic v4 dominant prime on integer sign-change positions, survival p < 0.001 against surrogate ensembles: rate-matched local-density Poisson (wrong null) vs squarefree-restricted (34a, run_falsify) / +-1 random-walk sign-change (34b) right nulls; cross-phase = matched-n (132) bootstrap comparison of RF profiles. 34c: RF mode B (normalize=True on unfolded zeros) + p-adic v4 from amplitudes vs Poisson and beta-Hermite RMT surrogates, p < 0.001; plus ars_classify.classify NNS reproduction. 34d: sigma^2(K,X)/(N/K) (variance of arc counts of prime angles) vs the RW asymptote with bootstrap errors and an X-rate scan; 'BL-bulk' = modal quadrant of ars_classify.classify over 20 seed subsamples. The verdict labels NULL_IN_ORTHOGONAL_CHANNELS / NULL_BEYOND_RMT / RW_SHAPE_CONFIRMED_AT_FINITE_X are not emitted by code; they are prose readings of survivor counts and ratios.",
+   "deps": [
+    [
+     "script",
+     "phase34a/run_rf_padic_survey.py:main",
+     "Mertens sign changes to N=1e7; RF + p-adic v4 vs local-density Poisson",
+     "READER"
+    ],
+    [
+     "function",
+     "phase34a/run_rf_padic_survey.py:survey",
+     "5x median flag; surrogate p-value",
+     "READER"
+    ],
+    [
+     "function",
+     "phase34a/fast_rf.py:fast_rf_indicator",
+     "residue-class RF indicator mode (parity-tested vs arithmetic_toolkit.ramanujan_fourier normalize=False)",
+     "READER"
+    ],
+    [
+     "function",
+     "phase34a/fast_rf.py:fast_padic_v4",
+     "p-adic v4 replica",
+     "READER"
+    ],
+    [
+     "script",
+     "phase34a/run_falsify.py:main",
+     "squarefree-restricted right null (falsification_A/B/C)",
+     "READER"
+    ],
+    [
+     "function",
+     "phase34a/run_falsify.py:falsification_A",
+     "squarefree local-density surrogate",
+     "READER"
+    ],
+    [
+     "script",
+     "phase34b/run_survey.py:main",
+     "Liouville 132 cluster events, two nulls",
+     "READER"
+    ],
+    [
+     "function",
+     "phase34b/run_survey.py:survey_with_nulls",
+     "RF + p-adic vs Poisson and random-walk nulls",
+     "READER"
+    ],
+    [
+     "function",
+     "phase34b/run_survey.py:random_walk_signchange_surrogate",
+     "right null for L(n)",
+     "READER"
+    ],
+    [
+     "script",
+     "phase34b/run_cross_phase.py:main",
+     "matched-n Mertens vs Liouville cross-phase; verdict string",
+     "READER"
+    ],
+    [
+     "script",
+     "phase34c/run_surveys.py:main",
+     "zeta / Dirichlet / EC L panels",
+     "READER"
+    ],
+    [
+     "function",
+     "phase34c/survey_engine.py:run_panel",
+     "stationarity, NNS reproduction, stability, RF vs two nulls",
+     "READER"
+    ],
+    [
+     "function",
+     "phase34c/survey_engine.py:survey_vs_null",
+     "RF mode B + p-adic v4, 5x median flag, p < 0.001 survival",
+     "READER"
+    ],
+    [
+     "function",
+     "phase34c/survey_engine.py:rf_mode_B",
+     "ramanujan_fourier(normalize=True) on unfolded coordinate",
+     "READER"
+    ],
+    [
+     "function",
+     "phase34c/survey_engine.py:nns_reproduction",
+     "ars_classify.classify, Q_MAX=30",
+     "READER"
+    ],
+    [
+     "function",
+     "phase34c/rmt_sampler.py:sample_beta_hermite_eigenvalues",
+     "Dumitriu-Edelman beta-Hermite right null (not signal_gen)",
+     "READER"
+    ],
+    [
+     "unfolding",
+     "phase34c/unfolding.py:zeta_unfold",
+     "zeta zero unfolding via Riemann-Siegel theta (L-function unfolds in the same module not traced)",
+     "READER"
+    ],
+    [
+     "script",
+     "phase34d/run_rw_variance_direct.py:main",
+     "sigma^2(K,X) direct",
+     "READER"
+    ],
+    [
+     "function",
+     "phase34d/run_rw_variance_direct.py:variance_in_arcs",
+     "Var over K equal arcs of angle counts",
+     "READER"
+    ],
+    [
+     "script",
+     "phase34d/run_amendments.py:main",
+     "bootstrap sigma^2 + seed-replicate NNS + bulk verdict string",
+     "READER"
+    ],
+    [
+     "function",
+     "phase34d/run_amendments.py:seed_replicate_nns",
+     "20 x 80% subsamples through ars_classify.classify",
+     "READER"
+    ],
+    [
+     "script",
+     "phase34d/run_x_rate_scan.py:main",
+     "X-dependence of the saturation deficit",
+     "READER"
+    ],
+    [
+     "function",
+     "phase22a/ars_classify.py:classify",
+     "unfold_unit_mean (global mean, stride cap 1500) -> joint_q_profile -> joint_quadrant_diagnostic; primary = modal quadrant",
+     "READER"
+    ],
+    [
+     "function",
+     "phase22a/ars_classify.py:unfold_unit_mean",
+     "global mean + stride decimation to 1500",
+     "READER"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:joint_q_profile",
+     "on 34c/34d NNS path",
+     "READER"
+    ],
+    [
+     "threshold",
+     "arithmetic_toolkit.py:joint_quadrant_diagnostic",
+     "BL/TR cut 0.10 behind 'BL-bulk' and the earlier TR",
+     "READER"
+    ]
+   ],
+   "flags": [
+    [
+     "joint_q_profile",
+     "phase34c/survey_engine.py:199",
+     "READER",
+     "34c NNS reproduction and 34d seed-replicate NNS (phase34d/run_amendments.py:176) go through ars_classify.classify -> joint_q_profile"
+    ],
+    [
+     "calibrator",
+     "phase22a/ars_classify.py:106",
+     "READER",
+     "34d 'both substrates BL-bulk (an earlier TR was a threshold artifact)' is the quadrant label from the Phase 15 cuts 0.10/0.55"
+    ]
+   ],
+   "note": "Four sub-verdicts in one unit; traced to script/function level per sub-verdict, not number by number (no specific numbers are quoted except the RW asymptote framing). RF in 34a/34b runs in indicator mode on integer positions n; that is the arithmetic coordinate, not physical time, so rf_physical_time is not set. 34c's right null is a separate beta-Hermite sampler (phase34c/rmt_sampler.py), not signal_gen.make_beta_ensemble_eigenvalues, so the calibrator flag is not set for 34c. EC root-minus q=17 AMBIGUOUS attribution ('pooled-substrate methodology gap') has no code; phase34c/run_pooling_artifact_check.py is the likely locus (not read)."
+  },
+  {
+   "id": "P34E_SARNAK_ANOMALY_REPLICATED",
+   "trace_status": "TRACED",
+   "verdict_statistic": "Three tests per level N in {91,95,85,77,93,87}: (1) modal joint_quadrant_diagnostic label ('BL') from ars_classify.classify on Weyl-unfolded Maass spectral parameters, full data plus 20 x 80% subsamples; (2) Berry-Robnik rho by ML fit of the normalised BR pdf to unit-mean spacings (clipped s<10), bootstrap mean, averaged across levels (0.1264); the 0.09 'pure-Poisson fitter baseline' is the phase34f synthetic harness; (3) scipy kstest of a(p) at good primes (no rescale, v3) against the semicircular CDF, p-values 0.22-0.77.",
+   "deps": [
+    [
+     "script",
+     "phase34e/run_nns_classification.py:main",
+     "Test 1; writes data/phase34e_results/nns_classification.json",
+     "READER"
+    ],
+    [
+     "function",
+     "phase34e/run_nns_classification.py:run_level",
+     "load + unfold + mean-spacing check + classify full + 20 subsample seeds",
+     "READER"
+    ],
+    [
+     "function",
+     "phase34e/maass_loader.py:load_eigenvalues_at_level",
+     "Seymour-Howell Zenodo rigorous spectral parameters",
+     "READER"
+    ],
+    [
+     "unfolding",
+     "phase34e/maass_loader.py:unfold_gamma0",
+     "x = ([SL2Z:Gamma0(N)]/12) r^2 (Weyl leading term)",
+     "READER"
+    ],
+    [
+     "function",
+     "phase34e/sl2z_unfolding.py:mean_spacing_check",
+     "<s> ~ 1 sanity",
+     "READER"
+    ],
+    [
+     "function",
+     "phase22a/ars_classify.py:classify",
+     "unfold_unit_mean (global mean, cap 1500 stride) -> joint_q_profile(q_max=30) -> joint_quadrant_diagnostic; primary = modal quadrant",
+     "READER"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:joint_q_profile",
+     "per-band passage spacings",
+     "READER"
+    ],
+    [
+     "threshold",
+     "arithmetic_toolkit.py:joint_quadrant_diagnostic",
+     "BL = rep_int_q < 0.10, no RF spike",
+     "READER"
+    ],
+    [
+     "script",
+     "phase34e/run_berry_robnik.py:main",
+     "Test 2; writes data/phase34e_results/berry_robnik.json",
+     "READER"
+    ],
+    [
+     "statistic",
+     "phase34e/run_berry_robnik.py:fit_rho",
+     "bounded ML over rho in [0,1] on berry_robnik_pdf_normalized; 30 bootstraps",
+     "READER"
+    ],
+    [
+     "function",
+     "phase34e/run_berry_robnik.py:berry_robnik_pdf_normalized",
+     "the corrected (normalised) pdf after the SQ-2 fitter-bias fix",
+     "READER"
+    ],
+    [
+     "calibrator",
+     "phase34f/run_pipeline_validation.py:validate",
+     "synthetic Poisson / GOE / BR(0.3) streams through fit_rho give the fitter rails (pure Poisson ~0.09)",
+     "READER"
+    ],
+    [
+     "script",
+     "phase34e/run_sato_tate_v3.py:main",
+     "Test 3 v3; writes data/phase34e_results/sato_tate_v3.json",
+     "READER"
+    ],
+    [
+     "function",
+     "phase34e/run_sato_tate_v3.py:run_level_st_v3",
+     "a(p) at good primes, clipped to [-2,2], kstest vs semicircular",
+     "READER"
+    ],
+    [
+     "function",
+     "phase34e/run_sato_tate.py:semicircular_cdf",
+     "SU(2) Sato-Tate CDF",
+     "READER"
+    ],
+    [
+     "script",
+     "phase34e/run_cross_level.py:main",
+     "Test 4: cross-level agreement of the three tests",
+     "READER"
+    ],
+    [
+     "data",
+     "data/phase34e_results/nns_classification.json",
+     "",
+     "READER"
+    ],
+    [
+     "data",
+     "data/phase34e_results/berry_robnik.json",
+     "",
+     "READER"
+    ],
+    [
+     "data",
+     "data/phase34e_results/sato_tate_v3.json",
+     "",
+     "READER"
+    ]
+   ],
+   "flags": [
+    [
+     "joint_q_profile",
+     "phase34e/run_nns_classification.py:74",
+     "READER",
+     "Test 1's 'bulk-Delta NNS BL' is ars_classify.classify -> joint_q_profile"
+    ],
+    [
+     "calibrator",
+     "phase22a/ars_classify.py:106",
+     "READER",
+     "'BL on all 6' is the quadrant label from the Phase 15 calibrator-scatter cut rep_int_low = 0.10 (arithmetic_toolkit.py:828)"
+    ]
+   ],
+   "note": "The 'replicated' verdict combines a quadrant label, an ML-fitted rho and a KS p-value; no code emits SARNAK_ANOMALY_REPLICATED_AT_GAMMA0_N_SQUAREFREE (prose label in PHASE34E_FINDINGS.md:5). Berry-Robnik main unit-mean normalises the Weyl-unfolded spacings again before fitting. The '0.09 pure-Poisson baseline' cited in the claim is a synthetic-rail number from the 34f harness; the legacy findings also say the rho-vs-literature convention alignment was never audited (PHASE34E_FINDINGS.md:162)."
+  },
+  {
+   "id": "P34FG_E_BIANCHI_PIPELINES",
+   "trace_status": "TRACED",
+   "verdict_statistic": "Six boolean gates on synthetic 3-D Weyl streams (n=5000): unfolding <s>~1; Poisson -> 'BL' quadrant; GOE(beta=1) -> TR/TR_GOE/BR_artifact; BR rho(Poisson) < 0.15; rho(GOE) > 0.7; |rho(BR0.3) - 0.3| < 0.15. All true -> PIPELINE_VALIDATED_READY_TO_FIRE. Volume pin: volume_constants_self_test asserts G/3 reproduces Then 2003's 0.305.",
+   "deps": [
+    [
+     "script",
+     "phase34f/run_pipeline_validation.py:main",
+     "34f-G Picard; writes data/phase34f_results/pipeline_validation.json",
+     "READER"
+    ],
+    [
+     "function",
+     "phase34f/run_pipeline_validation.py:validate",
+     "synth -> unfold -> classify + fit_rho",
+     "READER"
+    ],
+    [
+     "function",
+     "phase34f/run_pipeline_validation.py:synth_weyl_3d",
+     "Poisson / beta=1 RMT (phase34c rmt_sampler) / BR(0.3) mixture synthetic streams",
+     "READER"
+    ],
+    [
+     "function",
+     "phase34c/rmt_sampler.py:sample_rmt_unfolded",
+     "GOE rail (beta-Hermite)",
+     "READER"
+    ],
+    [
+     "unfolding",
+     "phase34f/bianchi_unfolding.py:unfold_bianchi_3d",
+     "cubic 3-D Weyl law, lambda = r^2 + 1",
+     "READER"
+    ],
+    [
+     "function",
+     "phase34f/bianchi_unfolding.py:picard_volume",
+     "Humbert G/3",
+     "READER"
+    ],
+    [
+     "function",
+     "phase34f/bianchi_unfolding.py:volume_constants_self_test",
+     "asserts the Then-2003 anchor 0.305 to 4 s.f.",
+     "READER"
+    ],
+    [
+     "script",
+     "phase34f/run_pipeline_validation_e.py:main",
+     "34f-E Z[omega]; identical six-gate structure; data_availability_gate fires",
+     "READER"
+    ],
+    [
+     "function",
+     "phase34f/zomega_loader.py:data_availability_gate",
+     "declares no accessible Z[omega] Maass dataset",
+     "READER"
+    ],
+    [
+     "function",
+     "phase34f/zomega_loader.py:normalization_gate",
+     "lambda convention / volume check on the stream",
+     "READER"
+    ],
+    [
+     "function",
+     "phase22a/ars_classify.py:classify",
+     "quadrant label gates",
+     "READER"
+    ],
+    [
+     "threshold",
+     "arithmetic_toolkit.py:joint_quadrant_diagnostic",
+     "BL / TR cuts 0.10 / 0.55 used by two of the six gates",
+     "READER"
+    ],
+    [
+     "statistic",
+     "phase34e/run_berry_robnik.py:fit_rho",
+     "rho gates",
+     "READER"
+    ]
+   ],
+   "flags": [
+    [
+     "joint_q_profile",
+     "phase34f/run_pipeline_validation.py:117",
+     "READER",
+     "two of six gates read ars_classify.classify primary quadrant"
+    ],
+    [
+     "calibrator",
+     "phase34f/run_pipeline_validation.py:157",
+     "READER",
+     "poisson_classifies_BL / goe_classifies_TR gates are the Phase 15 quadrant cuts"
+    ]
+   ],
+   "note": "Validation-only; the substantive bulk-NNS is DATA_ACQUISITION_BLOCKED by data_availability_gate, which is a declaration in code, not a measurement. The GOE rail is phase34c's beta-Hermite sampler, not signal_gen.make_beta_ensemble_eigenvalues; the calibrator flag is set only for the quadrant-cut gates."
+  },
+  {
+   "id": "BCGNT2025_PROVEN_THEOREM_TIER",
+   "trace_status": "NOT_APPLICABLE",
+   "verdict_statistic": "None: literature lock plus a METHODS labelling tier.",
+   "deps": [],
+   "flags": [],
+   "note": "Literature statement (Boxer-Calegari-Gee-Newton-Thorne 2025) and a documentation change to METHODS.md section 1; no code."
+  },
+  {
+   "id": "P34F_COHOMOLOGICAL_H_SATO_TATE",
+   "trace_status": "TRACED",
+   "verdict_statistic": "Per field (Q(i), Q(sqrt-3)) and stratum B/C: KS statistic of RP-normalised Hecke eigenvalues a_p pooled over forms, truncated at per-form prime depth k in {25,50,100,200,400,800, max}, divided by the perfect-sample Kolmogorov floor 0.8687/sqrt(n). Verdict text compares the deep endpoint (~1.4-3x floor) to the bulk (~12-78x floor). Stratum A (CM) is a one-sided negative control (KS >= 0.10 expected).",
+   "deps": [
+    [
+     "script",
+     "phase34f_cohh/run_floor_analysis.py:main",
+     "depth scan, KS/floor; writes data/phase34f_cohh/floor_analysis.json; verdict string",
+     "READER"
+    ],
+    [
+     "threshold",
+     "phase34f_cohh/run_floor_analysis.py:floor",
+     "E[D_n] = 0.8687/sqrt(n)",
+     "READER"
+    ],
+    [
+     "function",
+     "phase34f_cohh/run_floor_analysis.py:semicircular_cdf",
+     "Sato-Tate target",
+     "READER"
+    ],
+    [
+     "script",
+     "phase34f_cohh/run_cohh.py:main",
+     "gates 6 (engine prevalidation) and 4 (decode) then substantive per-field ST",
+     "READER"
+    ],
+    [
+     "function",
+     "phase34f_cohh/run_cohh.py:gate_6_engine_prevalidation",
+     "kstest on semicircular draws vs uniform",
+     "READER"
+    ],
+    [
+     "function",
+     "phase34f_cohh/run_cohh.py:gate_4_decode",
+     "decode/ordering resolution",
+     "READER"
+    ],
+    [
+     "function",
+     "phase34f_cohh/bianchi_data_loader.py:parse_newforms",
+     "Cremona bianchi-data newforms",
+     "READER"
+    ],
+    [
+     "function",
+     "phase34f_cohh/bianchi_data_loader.py:select_ordering",
+     "prime-ideal ordering decode",
+     "READER"
+    ],
+    [
+     "function",
+     "phase34f_cohh/bianchi_data_loader.py:rp_good",
+     "RP-normalised good-prime eigenvalues",
+     "READER"
+    ],
+    [
+     "function",
+     "phase34f_cohh/bianchi_data_loader.py:stratum",
+     "A (CM) / B / C stratum assignment",
+     "READER"
+    ],
+    [
+     "data",
+     "data/phase34f_cohh/floor_analysis.json",
+     "",
+     "READER"
+    ]
+   ],
+   "flags": [],
+   "note": "The retraction of METHODOLOGY_VALIDATED_AT_FINITE_P and the attribution to Thorner/Murty-Sinha are prose (the latter is embedded as a string in the floor-analysis verdict). The run_floor_analysis.py comments note that a max-depth endpoint pool is biased toward long forms (selection), which the scan handles by fixed-k truncation."
+  },
+  {
+   "id": "QSQRT3_DELTA_CLOSER_BLOCKED",
+   "trace_status": "NOT_APPLICABLE",
+   "verdict_statistic": "None: data-acquisition-blocked status.",
+   "deps": [
+    [
+     "function",
+     "phase34f/zomega_loader.py:data_availability_gate",
+     "the code-side declaration of the Z[omega] Maass data block",
+     "READER"
+    ]
+   ],
+   "flags": [],
+   "note": "Status claim; no statistic."
+  },
+  {
+   "id": "ARITH_OPEN_FRONTIER",
+   "trace_status": "NOT_APPLICABLE",
+   "verdict_statistic": "None: forward plan.",
+   "deps": [],
+   "flags": [],
+   "note": "Plan and data-block list; no measured result."
+  },
+  {
+   "id": "P32A_STIMULUS_CONTENT_RULED_OUT",
+   "trace_status": "TRACED",
+   "verdict_statistic": "pvc-11 natural-movie (monkey1/2_natural_movie) per-window z(p=7) = (real normalised_per_q - mean_sur)/std_sur over 5 uniform-in-window Poisson surrogates, from padic_amplitude_v4 at q_max=200 on population-event times in 5 equal-duration windows; summarised as mean z (-0.253) and count of windows with z>2 (0/10), against the same on Allen natural_movie_one (+3.49, 19/30). Verdict assigned by present = mean_z > 1.5 and frac_z>2 >= 0.4 per substrate.",
+   "deps": [
+    [
+     "script",
+     "phase32a/extract_natural_movie_comparison.py:main",
+     "reads the two Phase 31b per-window parquets; filters pvc-11 natural-movie / gratings-movie recordings and Allen natural_movie_one; mean z and frac z>2 per prime; writes data/phase32a_results/natural_movie_per_window_padic_{comparison.parquet,verdict.json}",
+     "READER"
+    ],
+    [
+     "function",
+     "phase32a/extract_natural_movie_comparison.py:stationarity_verdict",
+     "PER_WINDOW_* label from the count of windows with z>2",
+     "READER"
+    ],
+    [
+     "script",
+     "phase31b/pvc11_per_window_padic_all.py:main",
+     "pvc-11: population events, 5 equal-duration windows, padic_amplitude_v4 q_max=200 per window, z vs 5 uniform-in-window surrogates; writes data/phase31b_results/pvc11_per_window_padic_all.parquet",
+     "READER"
+    ],
+    [
+     "function",
+     "phase22a/population_events.py:build_unit_matrix",
+     "pvc-11 binned unit matrix",
+     "READER"
+    ],
+    [
+     "function",
+     "phase22a/population_events.py:extract_events",
+     "pvc-11 synchronous population events (k-threshold), times in seconds",
+     "READER"
+    ],
+    [
+     "script",
+     "phase31b/allen_per_window_padic.py:main",
+     "Allen 3 sessions x 3 conditions x 5 windows; same p-adic v4 + surrogate z",
+     "READER"
+    ],
+    [
+     "script",
+     "phase31b/allen_per_window_sst_replication.py:main",
+     "3 more Allen sessions; writes data/phase31b_results/allen_per_window_padic_combined.parquet (6 sessions)",
+     "READER"
+    ],
+    [
+     "function",
+     "phase24/run_per_session_h2.py:extract_events",
+     "Allen population events",
+     "READER"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:padic_amplitude_v4",
+     "per-prime normalised_per_q from ramanujan_fourier(normalize=False) amplitudes",
+     "READER"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:ramanujan_fourier",
+     "indicator mode: f(n) = #{k: floor(t_k - t_min) == n}",
+     "READER"
+    ],
+    [
+     "data",
+     "data/phase31b_results/pvc11_per_window_padic_all.parquet",
+     "",
+     "READER"
+    ],
+    [
+     "data",
+     "data/phase31b_results/allen_per_window_padic_combined.parquet",
+     "",
+     "READER"
+    ],
+    [
+     "data",
+     "data/phase32a_results/natural_movie_per_window_padic_verdict.json",
+     "",
+     "READER"
+    ],
+    [
+     "threshold",
+     "phase32a/extract_natural_movie_comparison.py:main",
+     "assign_verdict (nested): present iff mean_z > 1.5 and frac_gt2 >= 0.4",
+     "READER"
+    ]
+   ],
+   "flags": [
+    [
+     "rf_physical_time",
+     "phase31b/pvc11_per_window_padic_all.py:108",
+     "READER",
+     "padic_amplitude_v4 runs on window event times in seconds (win_events = events - t0), so the RF indicator bins are 1 s wide and q indexes periods in seconds; same at phase31b/allen_per_window_padic.py:77. The per-prime z is therefore a 1-s-grid period statistic, compared against a uniform-in-window surrogate"
+    ]
+   ],
+   "note": "assign_verdict is a nested function inside main (phase32a/extract_natural_movie_comparison.py:153), so it is referenced through main. The surrogate is uniform on [0, win_dur) with matched count, i.e. it destroys within-window rate modulation as well as any arithmetic structure; the z reads 'p=7 beyond a flat-rate window'. The legacy note that p=7 is withdrawn elsewhere is not checked here."
+  },
+  {
+   "id": "P32C_AWAKE_MACAQUE_DATA_PATHWAY",
+   "trace_status": "NOT_APPLICABLE",
+   "verdict_statistic": "None: data-pathway audit of public awake-macaque V1 datasets against criteria (spike-sorted single units, >= ~30 V1 units/session, comparable conditions).",
+   "deps": [],
+   "flags": [],
+   "note": "Literature/data-availability survey; no Phase 32c code exists at the pin (no phase32c directory). The verdict DATA_PATHWAY_BOUNDED is a prose judgement."
+  },
+  {
+   "id": "P32A_P2_SUBSTRATE_SHARED",
+   "trace_status": "TRACED",
+   "verdict_statistic": "Per-window z(p=2) from the same Phase 31b p-adic v4 per-window pipeline as P32A_STIMULUS_CONTENT_RULED_OUT: pvc-11 natural-movie mean z +2.53, pvc-11 monkey2_gratings_movie mean z +5.15 (PER_WINDOW_STATIONARY from stationarity_verdict: >= 4 windows with z>2), Allen natural_movie_one +7.92.",
+   "deps": [
+    [
+     "script",
+     "phase32a/extract_natural_movie_comparison.py:main",
+     "reads the two Phase 31b per-window parquets; filters pvc-11 natural-movie / gratings-movie recordings and Allen natural_movie_one; mean z and frac z>2 per prime; writes data/phase32a_results/natural_movie_per_window_padic_{comparison.parquet,verdict.json}",
+     "READER"
+    ],
+    [
+     "function",
+     "phase32a/extract_natural_movie_comparison.py:stationarity_verdict",
+     "PER_WINDOW_* label from the count of windows with z>2",
+     "READER"
+    ],
+    [
+     "script",
+     "phase31b/pvc11_per_window_padic_all.py:main",
+     "pvc-11: population events, 5 equal-duration windows, padic_amplitude_v4 q_max=200 per window, z vs 5 uniform-in-window surrogates; writes data/phase31b_results/pvc11_per_window_padic_all.parquet",
+     "READER"
+    ],
+    [
+     "function",
+     "phase22a/population_events.py:build_unit_matrix",
+     "pvc-11 binned unit matrix",
+     "READER"
+    ],
+    [
+     "function",
+     "phase22a/population_events.py:extract_events",
+     "pvc-11 synchronous population events (k-threshold), times in seconds",
+     "READER"
+    ],
+    [
+     "script",
+     "phase31b/allen_per_window_padic.py:main",
+     "Allen 3 sessions x 3 conditions x 5 windows; same p-adic v4 + surrogate z",
+     "READER"
+    ],
+    [
+     "script",
+     "phase31b/allen_per_window_sst_replication.py:main",
+     "3 more Allen sessions; writes data/phase31b_results/allen_per_window_padic_combined.parquet (6 sessions)",
+     "READER"
+    ],
+    [
+     "function",
+     "phase24/run_per_session_h2.py:extract_events",
+     "Allen population events",
+     "READER"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:padic_amplitude_v4",
+     "per-prime normalised_per_q from ramanujan_fourier(normalize=False) amplitudes",
+     "READER"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:ramanujan_fourier",
+     "indicator mode: f(n) = #{k: floor(t_k - t_min) == n}",
+     "READER"
+    ],
+    [
+     "data",
+     "data/phase31b_results/pvc11_per_window_padic_all.parquet",
+     "",
+     "READER"
+    ],
+    [
+     "data",
+     "data/phase31b_results/allen_per_window_padic_combined.parquet",
+     "",
+     "READER"
+    ],
+    [
+     "data",
+     "data/phase32a_results/natural_movie_per_window_padic_verdict.json",
+     "",
+     "READER"
+    ]
+   ],
+   "flags": [
+    [
+     "rf_physical_time",
+     "phase31b/pvc11_per_window_padic_all.py:108",
+     "READER",
+     "padic_amplitude_v4 runs on window event times in seconds (win_events = events - t0), so the RF indicator bins are 1 s wide and q indexes periods in seconds; same at phase31b/allen_per_window_padic.py:77. The per-prime z is therefore a 1-s-grid period statistic, compared against a uniform-in-window surrogate"
+    ]
+   ],
+   "note": "'p=2 substrate-shared vs p=7 substrate-systematic' is a prose contrast of the per-prime means; no code computes a shared/systematic label."
+  },
+  {
+   "id": "P32B_SESSION_INDEPENDENT_AXES",
+   "trace_status": "TRACED",
+   "verdict_statistic": "Spearman rho across the 6 Allen sessions between (a) per-session Spearman(f1_f0_pref, rep_med) over drifting-grating units and (b) per-session mean per-window z(p=7) on natural_movie_one: rho = -0.086. INDEPENDENT_AXES requires |rho| < 0.2 in BOTH substrates (pvc-11 per-recording rho(F1/F0_rho, p7_z) also).",
+   "deps": [
+    [
+     "script",
+     "phase32b/cross_engine_correlation.py:main",
+     "writes data/phase32b_results/{pvc11_per_recording,allen_per_session}_scores.parquet and the verdict",
+     "READER"
+    ],
+    [
+     "function",
+     "phase32b/cross_engine_correlation.py:allen_per_session_scores",
+     "per-session F1/F0<->rep_med Spearman and per-window p7 mean z",
+     "READER"
+    ],
+    [
+     "function",
+     "phase32b/cross_engine_correlation.py:pvc11_per_recording_scores",
+     "pvc-11 side of the verdict",
+     "READER"
+    ],
+    [
+     "threshold",
+     "phase32b/cross_engine_correlation.py:assign_verdict",
+     "|rho| < 0.2 both -> INDEPENDENT_AXES; > 0.5 both -> SHARED_AXIS",
+     "READER"
+    ],
+    [
+     "script",
+     "phase24/run_per_session_h1.py:process_session",
+     "per-unit rep_med on concatenated drifting-grating spikes -> data/phase24_results/per_session_h1_ars.parquet",
+     "READER"
+    ],
+    [
+     "function",
+     "phase24/loader.py:AllenRecording.concatenated_spikes_drifting",
+     "drifting-grating trials concatenated per unit",
+     "READER"
+    ],
+    [
+     "function",
+     "phase24/run_h1.py:_classify_one",
+     "ars_classify.classify per unit",
+     "READER"
+    ],
+    [
+     "function",
+     "phase22a/ars_classify.py:classify",
+     "unfold_unit_mean -> joint_q_profile -> rep_med",
+     "READER"
+    ],
+    [
+     "unfolding",
+     "phase22a/ars_classify.py:unfold_unit_mean",
+     "one global mean ISI per unit, stride cap 1500",
+     "READER"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:joint_q_profile",
+     "rep_int_q per band",
+     "READER"
+    ],
+    [
+     "function",
+     "phase24/run_h1.py:f1_f0_at_preferred",
+     "F1/F0 at preferred direction",
+     "READER"
+    ],
+    [
+     "script",
+     "phase31b/allen_per_window_sst_replication.py:main",
+     "p=7 per-window side (combined parquet)",
+     "READER"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:padic_amplitude_v4",
+     "per-window p=7",
+     "READER"
+    ],
+    [
+     "data",
+     "data/phase24_results/per_session_h1_ars.parquet",
+     "",
+     "READER"
+    ],
+    [
+     "data",
+     "data/phase24_results/per_session_h1_functional.parquet",
+     "",
+     "READER"
+    ],
+    [
+     "data",
+     "data/phase31b_results/allen_per_window_padic_combined.parquet",
+     "",
+     "READER"
+    ]
+   ],
+   "flags": [
+    [
+     "joint_q_profile",
+     "phase24/run_h1.py:60",
+     "READER",
+     "rep_med per unit is ars_classify.classify -> joint_q_profile"
+    ],
+    [
+     "global_mean_nonstationary",
+     "phase22a/ars_classify.py:48",
+     "READER",
+     "rep_med per unit is computed on concatenated drifting-grating spikes divided by one global mean ISI; grating responses are stimulus-rate-modulated"
+    ],
+    [
+     "rf_physical_time",
+     "phase31b/allen_per_window_padic.py:77",
+     "READER",
+     "the p=7 side is padic_amplitude_v4 on window times in seconds"
+    ]
+   ],
+   "note": "n = 6 sessions; the verdict also depends on the pvc-11 side (n = 9 recordings per the script's print). Reader agrees with the input note that the WITHDRAWN-PENDING-RERUN bracket attaches to the per-cell sentence, which is produced by a different script (phase32b/per_cell_decomposition.py)."
+  },
+  {
+   "id": "V1_PUB_FRAMING_TWO_INDEPENDENT_FINDINGS",
+   "trace_status": "PARTIAL",
+   "verdict_statistic": "Rests on three axes and their FA-independence: H1 = Spearman partial rho(ks_gue_med, OSI | rate) (see named H1 trace); F1/F0-rep_med and per-window p=7 = per-cell R^2 of each on Williamson FA loadings and on raw per-cell properties (Allen, n = 465), labelled ORTHOGONAL if R^2 < R2_ORTHOGONAL_CEIL, giving BOTH_ORTHOGONAL; plus the session-aggregate INDEPENDENT_AXES rho.",
+   "deps": [
+    [
+     "script",
+     "phase32b/per_cell_decomposition.py:main",
+     "per-cell regression; writes data/phase32b_results/per_cell_decomposition_verdict.json; BOTH_ORTHOGONAL",
+     "READER"
+    ],
+    [
+     "function",
+     "phase32b/per_cell_decomposition.py:per_cell_per_window_p7",
+     "per-cell per-window padic v4 z(p=7) vs uniform surrogates",
+     "READER"
+    ],
+    [
+     "function",
+     "phase32b/per_cell_decomposition.py:fit_session_fa",
+     "200 ms counts, sqrt(x+0.5), FactorAnalysis with CV-selected n_factors",
+     "READER"
+    ],
+    [
+     "function",
+     "phase32b/per_cell_decomposition.py:cv_fa_dim",
+     "n_factors selection",
+     "READER"
+    ],
+    [
+     "statistic",
+     "phase32b/per_cell_decomposition.py:r2_with_bootstrap",
+     "R^2 with bootstrap",
+     "READER"
+    ],
+    [
+     "threshold",
+     "phase32b/per_cell_decomposition.py:classify_r2",
+     "ORTHOGONAL / PARTIAL / SUBSUMED cuts",
+     "READER"
+    ],
+    [
+     "script",
+     "phase32b/cross_engine_correlation.py:main",
+     "session-aggregate INDEPENDENT_AXES",
+     "READER"
+    ],
+    [
+     "script",
+     "phase27/analysis2_ars_vs_fa.py",
+     "Phase 27 FA protocol and the pvc-11 SUBSUMED(ks_gue_med)/ORTHOGONAL(rep_med) pattern (pointer only)",
+     "READER"
+    ],
+    [
+     "function",
+     "phase22a/ars_classify.py:classify",
+     "rep_med / ks_gue_med per unit",
+     "READER"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:padic_amplitude_v4",
+     "p=7",
+     "READER"
+    ]
+   ],
+   "flags": [
+    [
+     "joint_q_profile",
+     "phase24/run_h1.py:60",
+     "READER",
+     "rep_med and ks_gue_med per unit come from ars_classify.classify -> joint_q_profile"
+    ],
+    [
+     "global_mean_nonstationary",
+     "phase22a/ars_classify.py:48",
+     "READER",
+     "rep_med / ks_gue_med per unit on concatenated stimulus-driven spikes divided by one global mean ISI"
+    ],
+    [
+     "rf_physical_time",
+     "phase32b/per_cell_decomposition.py:133",
+     "READER",
+     "per-cell per-window p=7 is padic_amplitude_v4 on spike times shifted to window start, in seconds"
+    ]
+   ],
+   "note": "Framing claim over three separately produced axes. The per-cell decomposition it leans on is marked WITHDRAWN-PENDING-RERUN at EPISTEMIC_STATE.md:1648 (surrogate leak); this framing sentence itself is not marked. R2 threshold constants not read; H1 path is the named-claims trace, not re-traced. phase27/analysis2_ars_vs_fa.py listed by path only."
+  },
+  {
+   "id": "NONSTATIONARY_RATE_CAPABILITY_UNCERTAIN",
+   "trace_status": "PARTIAL",
+   "verdict_statistic": "Per (detector, energy band) cell of GRB 230307A: fraction of 100 ms sub-windows whose modal joint_quadrant_diagnostic label is TR, real vs 5 lightcurve-modulated Poisson surrogates preserving the cell's per-bin rate profile; 'surrogate reproduces most of the TR signal' = surrogate TR fraction close to real.",
+   "deps": [
+    [
+     "script",
+     "phase26/per_cell_surrogate.py:main",
+     "per-cell surrogate TR fractions",
+     "READER"
+    ],
+    [
+     "function",
+     "phase26/per_cell_surrogate.py:per_cell_surrogate",
+     "lightcurve-modulated surrogates, classified with the Phase 23 sub-window machinery",
+     "READER"
+    ],
+    [
+     "script",
+     "phase26/per_cell_classify.py:main",
+     "real per-cell TR fractions",
+     "READER"
+    ],
+    [
+     "function",
+     "phase26/energy_binning.py:assign_bands_to_events",
+     "energy-band cells",
+     "READER"
+    ],
+    [
+     "function",
+     "lightcurve_modulated_surrogate.py:lightcurve_modulated_poisson",
+     "inhomogeneous Poisson at the empirical lightcurve",
+     "READER"
+    ],
+    [
+     "function",
+     "lightcurve_modulated_surrogate.py:empirical_lightcurve",
+     "binned rate profile",
+     "READER"
+    ],
+    [
+     "function",
+     "phase23/run_phase23_targeted.py:trajectory_classify",
+     "slides 100 ms sub-windows",
+     "READER"
+    ],
+    [
+     "function",
+     "phase23/run_phase23_targeted.py:classify_subwindow",
+     "us -> s; unfold_unit_mean; joint_q_profile; joint_quadrant_diagnostic; modal quadrant",
+     "READER"
+    ],
+    [
+     "unfolding",
+     "phase22a/ars_classify.py:unfold_unit_mean",
+     "one mean per sub-window",
+     "READER"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:joint_q_profile",
+     "",
+     "READER"
+    ],
+    [
+     "threshold",
+     "arithmetic_toolkit.py:joint_quadrant_diagnostic",
+     "TR = 0.10 <= rep_int_q < 0.55",
+     "READER"
+    ]
+   ],
+   "flags": [
+    [
+     "joint_q_profile",
+     "phase23/run_phase23_targeted.py:107",
+     "READER",
+     "TR labels come from joint_q_profile bands"
+    ],
+    [
+     "calibrator",
+     "phase23/run_phase23_targeted.py:109",
+     "READER",
+     "TR = the Phase 15 quadrant band 0.10..0.55"
+    ],
+    [
+     "global_mean_nonstationary",
+     "phase23/run_phase23_targeted.py:101",
+     "READER",
+     "each 100 ms sub-window of a GRB lightcurve is unit-mean normalised by its own single mean while the rate changes within it; this is the confound the claim names"
+    ]
+   ],
+   "note": "The claim is a structural-decision statement; its one empirical clause (surrogate reproduces most of the TR signal) is traced to the Phase 26 per-cell surrogate. 'Most' is not quantified in code. The other substrates listed (BGP, earthquakes, solar, Binance) are cited as members of the class, not measured here."
+  },
+  {
+   "id": "V1_SIDE_CLOSURE_STATUS",
+   "trace_status": "NOT_APPLICABLE",
+   "verdict_statistic": "None new: roll-up restating SPATIAL-SCALE-DEPENDENT, PER_WINDOW_SUBSTRATE_CONSISTENT, INDEPENDENT_AXES, BOTH_ORTHOGONAL, DATA_PATHWAY_BOUNDED.",
+   "deps": [
+    [
+     "script",
+     "phase28/analysis1_spatial_scale_neuropixels.py",
+     "Phase 28 spatial-scale <300 um on Allen NP (pointer only; not traced)",
+     "READER"
+    ],
+    [
+     "script",
+     "phase32a/extract_natural_movie_comparison.py:main",
+     "PER_WINDOW_SUBSTRATE_CONSISTENT (see P32A_STIMULUS_CONTENT_RULED_OUT)",
+     "READER"
+    ],
+    [
+     "script",
+     "phase32b/cross_engine_correlation.py:main",
+     "INDEPENDENT_AXES (see P32B_SESSION_INDEPENDENT_AXES)",
+     "READER"
+    ],
+    [
+     "script",
+     "phase32b/per_cell_decomposition.py:main",
+     "BOTH_ORTHOGONAL (WITHDRAWN-PENDING-RERUN)",
+     "READER"
+    ]
+   ],
+   "flags": [],
+   "note": "Roll-up; components traced in their own claims. The Phase 28 spatial-scale item is listed by script only."
+  },
+  {
+   "id": "P36_NOT_SPECTRALLY_SEPARABLE_DEFINED",
+   "trace_status": "NOT_APPLICABLE",
+   "verdict_statistic": "None: verdict-label definition.",
+   "deps": [],
+   "flags": [],
+   "note": "Vocabulary definition; no statistic."
+  },
+  {
+   "id": "P36_TRACK0_REGRESSION_PASS",
+   "trace_status": "TRACED",
+   "verdict_statistic": "Boolean: each of 5 items re-runs its banked computation and compares to the banked JSON (bit-exact on the deterministic AM leg); overall_pass = all five. Item 3 (35b NFP) reproduces 'no quadrant flip' from per-cell modal quadrants; 'VALIDATED' is human adjudication of the auto-verdict UNRESOLVED.",
+   "deps": [
+    [
+     "script",
+     "phase36/track0_regression.py:main",
+     "writes phase36/track0_regression.{json,md}",
+     "READER"
+    ],
+    [
+     "function",
+     "phase36/track0_regression.py:item1_ids_leg",
+     "IDS-unfold leg ratio-free",
+     "READER"
+    ],
+    [
+     "function",
+     "phase36/track0_regression.py:item2_zoo_gap",
+     "zoo-gap 56x sub/super contrast",
+     "READER"
+    ],
+    [
+     "function",
+     "phase36/track0_regression.py:item3_nfp",
+     "35b no-false-positive vs banked run_35b_results.json",
+     "READER"
+    ],
+    [
+     "function",
+     "phase36/track0_regression.py:item4_sensitivity_floor",
+     "N >~ 5e4 sensitivity floor",
+     "READER"
+    ],
+    [
+     "function",
+     "phase36/track0_regression.py:item5_dynamical_loci",
+     "logistic + Mackey-Glass loci",
+     "READER"
+    ],
+    [
+     "function",
+     "phase36/track0_regression.py:banked_35b",
+     "reads phase35a/run_35b_results.json",
+     "READER"
+    ],
+    [
+     "function",
+     "phase35a/run_35b_diagnostic.py:cell_row",
+     "rotnum-unfolded AM cell -> joint_q_profile -> joint_quadrant_diagnostic -> modal quadrant, rep_med",
+     "READER"
+    ],
+    [
+     "unfolding",
+     "phase35a/unfold_rotnum.py:unfold_rotnum",
+     "rotation-number (Sturm) IDS unfold via ids_rotnum",
+     "READER"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:joint_q_profile",
+     "",
+     "READER"
+    ],
+    [
+     "threshold",
+     "arithmetic_toolkit.py:joint_quadrant_diagnostic",
+     "quadrant labels whose non-flip is item 3",
+     "READER"
+    ],
+    [
+     "function",
+     "transition_calibrators_dynamical.py:logistic_period_doubling_sweep",
+     "item 5 logistic locus (pointer)",
+     "READER"
+    ],
+    [
+     "function",
+     "transition_calibrators_dynamical.py:mackey_glass",
+     "item 5 MG locus (pointer)",
+     "READER"
+    ],
+    [
+     "data",
+     "phase35a/run_35b_results.json",
+     "banked 35b verdict",
+     "READER"
+    ],
+    [
+     "data",
+     "phase36/track0_regression.json",
+     "",
+     "READER"
+    ]
+   ],
+   "flags": [
+    [
+     "joint_q_profile",
+     "phase35a/run_35b_diagnostic.py:53",
+     "READER",
+     "items reproducing 35b go through joint_q_profile"
+    ],
+    [
+     "calibrator",
+     "phase35a/run_35b_diagnostic.py:54",
+     "READER",
+     "the NFP 'no quadrant flip' is defined on the Phase 15 quadrant cuts"
+    ]
+   ],
+   "note": "A regression gate certifies reproducibility, not correctness; the claim says so."
+  },
+  {
+   "id": "P36_TRACK11_CHIALVO",
+   "trace_status": "PARTIAL",
+   "verdict_statistic": "As banked: rep_med (median rep_int_q over well-powered joint_q_profile bands) on the |Delta peak-amplitude| observable, torus vs chaos, in-sample 0.046 -> 0.342 (BL -> TR), separation chaos - torus = +0.296 in-sample vs -0.067 on a fresh (b,k) = (0.35,0.08) slice. The committed harness instead runs the median-upcrossing timing observable through per-subwindow joint_q_profile + characterize_transition and banks DETECTED-but-NFP-FAILED.",
+   "deps": [
+    [
+     "script",
+     "cross_substrate/chialvo_calibrate.py:main",
+     "Track 1.1 harness; writes phase36/track1_1_chialvo_results.json and cross_substrate/coordinates/chialvo.jsonl",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/chialvo_calibrate.py:chialvo_trajectory",
+     "per-subwindow sp/sp.mean() unit-mean, joint_q_profile, joint_quadrant_diagnostic",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/chialvo_calibrate.py:run_detection",
+     "swept-a trajectory",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/chialvo_calibrate.py:run_nfp",
+     "stationary torus / chaos no-false-positive",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/chialvo_run.py:chialvo_swept_a_events_tagged",
+     "Chialvo map events (median upcrossings)",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/chialvo_run.py:median_upcrossing_events",
+     "default timing observable",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/chialvo_run.py:chialvo_lyapunov",
+     "ground-truth lambda_1 (Benettin)",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/chialvo_run.py:ns_locus",
+     "analytic Neimark-Sacker onset",
+     "READER"
+    ],
+    [
+     "function",
+     "transition_diagnostic.py:characterize_transition",
+     "transition detection on the quadrant trajectory",
+     "READER"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:joint_q_profile",
+     "",
+     "READER"
+    ],
+    [
+     "threshold",
+     "arithmetic_toolkit.py:joint_quadrant_diagnostic",
+     "BL/TR labels",
+     "READER"
+    ],
+    [
+     "data",
+     "phase36/track1_1_chialvo_results.json",
+     "status_tag 'DETECTED-but-NFP-FAILED'",
+     "READER"
+    ]
+   ],
+   "flags": [
+    [
+     "joint_q_profile",
+     "cross_substrate/chialvo_calibrate.py:65",
+     "READER",
+     "the harness and (per the findings) the |Delta peak-amp| readout use joint_q_profile rep_med"
+    ],
+    [
+     "calibrator",
+     "cross_substrate/chialvo_calibrate.py:65",
+     "READER",
+     "BL -> TR reading of 0.046 -> 0.342 uses the Phase 15 quadrant cuts via joint_quadrant_diagnostic (called on the same path)"
+    ]
+   ],
+   "note": "GAP: the observable investigation that produced the banked verdict numbers (IEI|Delta x|, |Delta peak-amp| in-sample 0.046 -> 0.342, out-of-sample -0.067) has no committed script at the pin; the harness docstring says to read TRACK1_1_CHIALVO_FINDINGS.md and not to read its own auto-string as the verdict. So the verdict statistic is quoted from phase36/TRACK1_1_CHIALVO_FINDINGS.md:39 and :56, not produced by pinned code. The later 'CORRECTS' (clustering axis CV +0.196 / +0.124) likewise has no producing script found."
+  },
+  {
+   "id": "P36_TRACK14_KANEKO_GCM",
+   "trace_status": "TRACED",
+   "verdict_statistic": "Snapshot spatial NNS of a globally coupled circle-map ensemble: per coupling eps, circular nearest-neighbour phase gaps of each snapshot (unit mean), averaged over snapshots: CV (std of unit-mean gaps) and mass<0.3 (clustering axis), and rep_med = median rep_int_q over well-powered joint_q_profile(q_max=25) bands + modal quadrant (repulsion axis). Separation = mean over R>0.6 (clustered) minus mean over R<0.3 (desync), in-sample (N=3000, K=0.6, Delta=0.04) and out-of-sample (N=1500, K=1.0, Delta=0.06).",
+   "deps": [
+    [
+     "script",
+     "phase36/kaneko_gcm.py",
+     "__main__ 'instrument' mode: two instrument runs + adjudication (sep_rep, sep_clust defined inline)",
+     "READER"
+    ],
+    [
+     "function",
+     "phase36/kaneko_gcm.py:instrument",
+     "eps sweep; R and snapshot fingerprints",
+     "READER"
+    ],
+    [
+     "function",
+     "phase36/kaneko_gcm.py:gcm_run",
+     "GCM iteration; sync order parameter R; snapshots",
+     "READER"
+    ],
+    [
+     "function",
+     "phase36/kaneko_gcm.py:gcm_step",
+     "map step",
+     "READER"
+    ],
+    [
+     "function",
+     "phase36/kaneko_gcm.py:circular_gaps",
+     "sorted phases mod 1, wrap gap, / mean",
+     "READER"
+    ],
+    [
+     "function",
+     "phase36/kaneko_gcm.py:snapshot_fingerprint",
+     "CV, mass<0.3, rep_med, quadrant",
+     "READER"
+    ],
+    [
+     "function",
+     "phase36/kaneko_gcm.py:feasibility",
+     "pre-check that gap-CV moves across the transition",
+     "READER"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:joint_q_profile",
+     "q_max=25, min_events_per_q=100",
+     "READER"
+    ],
+    [
+     "threshold",
+     "arithmetic_toolkit.py:joint_quadrant_diagnostic",
+     "BL label of the flat repulsion axis",
+     "READER"
+    ]
+   ],
+   "flags": [
+    [
+     "joint_q_profile",
+     "phase36/kaneko_gcm.py:93",
+     "READER",
+     "the repulsion-axis half (rep_med FLAT at 0/BL) is joint_q_profile"
+    ],
+    [
+     "calibrator",
+     "phase36/kaneko_gcm.py:94",
+     "READER",
+     "'0/BL' is the quadrant label from the Phase 15 cuts"
+    ],
+    [
+     "spacing_only",
+     "phase36/kaneko_gcm.py:90",
+     "READER",
+     "both axes are functions of the nearest-neighbour circular-gap multiset of a snapshot (CV, mass<0.3, and rep_int via joint_q_profile on cumsum of gaps)"
+    ]
+   ],
+   "note": "The 2026-08-31 flag on the repulsion half is consistent with rep_int being the clipped repulsion integral (exact 0 = clustering detection); not judged here. 'in-sample +36.95, oos +25.89' are the sep_clust CV differences printed by the __main__ block (no named function)."
+  },
+  {
+   "id": "P36_UNIFYING_TAXONOMY",
+   "trace_status": "PARTIAL",
+   "verdict_statistic": "Classification of torus-breakdown transitions by which axis separates out-of-sample: Kaneko (clustering axis CV, kaneko_gcm.py adjudication) and Chialvo re-read on the clustering axis (CV of |Delta peak-amp| +0.196 in-sample / +0.124 oos) vs AM (rigidity axis W1delta, Track 4).",
+   "deps": [
+    [
+     "script",
+     "phase36/kaneko_gcm.py",
+     "Kaneko member (see P36_TRACK14_KANEKO_GCM)",
+     "READER"
+    ],
+    [
+     "function",
+     "phase36/kaneko_gcm.py:snapshot_fingerprint",
+     "clustering axis CV / mass<0.3",
+     "READER"
+    ],
+    [
+     "script",
+     "phase36/track4_frontend.py:main",
+     "AM rigidity member (W1delta)",
+     "READER"
+    ],
+    [
+     "script",
+     "phase36/kuramoto_clustering_recheck.py",
+     "clustering-axis recheck on Kuramoto (related; pointer only)",
+     "READER"
+    ]
+   ],
+   "flags": [
+    [
+     "spacing_only",
+     "phase36/kaneko_gcm.py:90",
+     "READER",
+     "both taxonomy axes (W1delta, CV/mass<tau) are nearest-neighbour spacing statistics"
+    ]
+   ],
+   "note": "GAP: the Chialvo clustering-axis cross-check numbers (+0.196 / +0.124, mass<0.3 0.148 -> 0.230) have no producing script at the pin (not in cross_substrate/chialvo_calibrate.py, phase36/kaneko_gcm.py or phase36/kuramoto_clustering_recheck.py); they appear only in phase36/TRACK1_1_CHIALVO_FINDINGS.md:9-13. The taxonomy itself is a prose synthesis."
+  },
+  {
+   "id": "P36_TRACK31_PVC11_DEFERRED",
+   "trace_status": "NOT_APPLICABLE",
+   "verdict_statistic": "None: status line.",
+   "deps": [],
+   "flags": [],
+   "note": "Deferral; no measured result."
+  },
+  {
+   "id": "P36_TRACK4_CONTINUOUS_FRONTEND",
+   "trace_status": "PARTIAL",
+   "verdict_statistic": "Two front-ends on the Almost-Mathieu operator (N=2584, metal lam=0.5 vs insulator lam=1.5): F2 = W1delta of eigenvalues unfolded by a KDE-smoothed IDS at 4 bandwidths; F1 = W1delta of unit-mean 2pi-crossing intervals of the Hilbert phase of the band-passed wavepacket return amplitude phi(t), swept over lam, band and alpha. Promotion booleans computed in main. The 'phi(t) bridge |phi| late/early 0.08 -> 0.99' ratio is the mean |phi| over t > 0.8T divided by over t < 5, computed in the Lanczos calibrate step (exact diag).",
+   "deps": [
+    [
+     "script",
+     "phase36/track4_frontend.py:main",
+     "F1 + F2 + promotion verdict; writes phase36/track4_frontend_results.json",
+     "READER"
+    ],
+    [
+     "function",
+     "phase35a/unfold_rotnum.py:am_diag",
+     "Almost-Mathieu diagonal 2 lam cos(2 pi alpha_g n + phi), golden frequency",
+     "READER"
+    ],
+    [
+     "statistic",
+     "phase35a/unfold_rotnum.py:W1d",
+     "mean |s - 1| of spacings",
+     "READER"
+    ],
+    [
+     "function",
+     "phase35a/unfold_rotnum.py:spacings",
+     "diff of sorted positions, POSITIONAL 2-98% slice (docstring: removes no outliers), unit mean",
+     "READER"
+    ],
+    [
+     "function",
+     "phase36/track4_frontend.py:f2_run",
+     "F2 bandwidth sweep, separation, knob-robustness",
+     "READER"
+    ],
+    [
+     "function",
+     "phase36/track4_frontend.py:f2_unfold",
+     "gaussian_kde DOS -> CDF -> unfold",
+     "READER"
+    ],
+    [
+     "function",
+     "phase36/track4_frontend.py:f1_run",
+     "F1 lambda bracket, band sweep, alpha sweep",
+     "READER"
+    ],
+    [
+     "function",
+     "phase36/track4_frontend.py:f1_readout",
+     "W1delta + optional joint_q_profile quadrant readout",
+     "READER"
+    ],
+    [
+     "function",
+     "phase36/track4_frontend.py:f1_crossing_intervals",
+     "butter band-pass, Hilbert, unwrap, 2pi crossings",
+     "READER"
+    ],
+    [
+     "function",
+     "phase36/track4_frontend.py:phi_t",
+     "return amplitude from full eigendecomposition",
+     "READER"
+    ],
+    [
+     "function",
+     "phase36/lanczos_local_measure.py:calibrate",
+     "late/early |phi| ratio (exact vs Lanczos)",
+     "READER"
+    ],
+    [
+     "data",
+     "phase36/track4_frontend_results.json",
+     "",
+     "READER"
+    ]
+   ],
+   "flags": [
+    [
+     "spacing_only",
+     "phase35a/unfold_rotnum.py:98",
+     "READER",
+     "W1delta = mean |s - 1| over unit-mean nearest-neighbour spacings (positional 2-98% slice in spacings()); the verdict is a spacing-marginal distance"
+    ]
+   ],
+   "note": "The |phi| late/early 0.08/0.99 numbers are not computed in track4_frontend.py; the only producing code found is phase36/lanczos_local_measure.py:calibrate at N=1200, not the N=2584 Track 4 run, so attribution of that bridge number to this claim is uncertain. 'No real continuous data run' (prose) agrees with the code: synthetic AM only. joint_q_profile is called in f1_readout for an auxiliary quadrant readout but the verdict booleans rest on W1delta only, so the joint_q_profile flag is not set."
+  },
+  {
+   "id": "P36_TRACK4_F1_HILBERT",
+   "trace_status": "TRACED",
+   "verdict_statistic": "F1 W1delta (mean |s-1| of unit-mean 2pi-crossing intervals of the Hilbert phase of band-passed phi(t)) at N=2584: lambda-bracket monotonicity at alpha=0 (0.097 metal -> 0.001 insulator), band-robust sign, and the alpha sweep of sep = W1delta_insul - W1delta_metal at alpha in {0, 0.13, 0.27, 0.41}; F1_promoted requires separation, band- and alpha-robust sign.",
+   "deps": [
+    [
+     "script",
+     "phase36/track4_frontend.py:main",
+     "F1_alpha_robust / F1_promoted booleans",
+     "READER"
+    ],
+    [
+     "function",
+     "phase35a/unfold_rotnum.py:am_diag",
+     "Almost-Mathieu diagonal 2 lam cos(2 pi alpha_g n + phi), golden frequency",
+     "READER"
+    ],
+    [
+     "statistic",
+     "phase35a/unfold_rotnum.py:W1d",
+     "mean |s - 1| of spacings",
+     "READER"
+    ],
+    [
+     "function",
+     "phase35a/unfold_rotnum.py:spacings",
+     "diff of sorted positions, POSITIONAL 2-98% slice (docstring: removes no outliers), unit mean",
+     "READER"
+    ],
+    [
+     "function",
+     "phase36/track4_frontend.py:f1_run",
+     "lambda bracket, band sweep, alpha sweep",
+     "READER"
+    ],
+    [
+     "function",
+     "phase36/track4_frontend.py:f1_readout",
+     "s = iv / iv.mean(); W1delta",
+     "READER"
+    ],
+    [
+     "function",
+     "phase36/track4_frontend.py:f1_crossing_intervals",
+     "Hilbert 2pi-crossing intervals",
+     "READER"
+    ],
+    [
+     "function",
+     "phase36/track4_frontend.py:phi_t",
+     "",
+     "READER"
+    ]
+   ],
+   "flags": [
+    [
+     "spacing_only",
+     "phase35a/unfold_rotnum.py:98",
+     "READER",
+     "W1delta = mean |s - 1| over unit-mean nearest-neighbour spacings (positional 2-98% slice in spacings()); the verdict is a spacing-marginal distance"
+    ]
+   ],
+   "note": "Tag CARRIES_TRANSITION_alpha-CONFOUND-UNRESOLVABLE_AT_REACHABLE_N is prose; code emits only booleans. The 'unresolvable at reachable N' clause is overtaken by P36_LANCZOS_LOCAL_MEASURE_GATE / P36_TRACK4_F1_ALPHA_INTRINSIC."
+  },
+  {
+   "id": "P36_TRACK4_F2_KDE",
+   "trace_status": "TRACED",
+   "verdict_statistic": "F2 W1delta of AM eigenvalues unfolded by a gaussian_kde-smoothed IDS (h_factor in {0.25,0.5,1,2} x Silverman), metal vs insulator: insul - metal separation at every bandwidth (+0.35), vs the banked floor test min metal W1delta < 0.02 (BANKED_FLOOR) which fails (metal 0.48-1.0) -> SEPARATES_ROBUST_BUT_NO_FLOOR.",
+   "deps": [
+    [
+     "script",
+     "phase36/track4_frontend.py:main",
+     "F2_status string SEPARATES_ROBUST_BUT_NO_FLOOR; BANKED_FLOOR = 0.02",
+     "READER"
+    ],
+    [
+     "function",
+     "phase35a/unfold_rotnum.py:am_diag",
+     "Almost-Mathieu diagonal 2 lam cos(2 pi alpha_g n + phi), golden frequency",
+     "READER"
+    ],
+    [
+     "statistic",
+     "phase35a/unfold_rotnum.py:W1d",
+     "mean |s - 1| of spacings",
+     "READER"
+    ],
+    [
+     "function",
+     "phase35a/unfold_rotnum.py:spacings",
+     "diff of sorted positions, POSITIONAL 2-98% slice (docstring: removes no outliers), unit mean",
+     "READER"
+    ],
+    [
+     "function",
+     "phase36/track4_frontend.py:f2_run",
+     "separation and knob-robustness",
+     "READER"
+    ],
+    [
+     "function",
+     "phase36/track4_frontend.py:f2_unfold",
+     "KDE-DOS IDS unfold",
+     "READER"
+    ],
+    [
+     "function",
+     "phase36/track4_frontend.py:am_eig_full",
+     "eigh_tridiagonal",
+     "READER"
+    ]
+   ],
+   "flags": [
+    [
+     "spacing_only",
+     "phase35a/unfold_rotnum.py:98",
+     "READER",
+     "W1delta = mean |s - 1| over unit-mean nearest-neighbour spacings (positional 2-98% slice in spacings()); the verdict is a spacing-marginal distance"
+    ]
+   ],
+   "note": "Prose quotes the banked floor as ~0.005; the code's floor test threshold is 0.02 (generous band, per the in-code comment)."
+  },
+  {
+   "id": "P36_LANCZOS_LOCAL_MEASURE_GATE",
+   "trace_status": "TRACED",
+   "verdict_statistic": "Calibration gate at N=1200: Lanczos-Jacobi local spectral measure reproduces exact phi(t) (max |Delta phi|), the |phi| late/early ratio and the F1 W1delta (insulator floor 0.00135) across reorth {none, periodic, full} and m in {N/2, N}; convergence ladder at N=8000 for m in {1500..6000}; 'none'-reorth guard at N=8000 before the high-N run.",
+   "deps": [
+    [
+     "script",
+     "phase36/lanczos_local_measure.py",
+     "__main__ modes calibrate / converge / highn",
+     "READER"
+    ],
+    [
+     "function",
+     "phase35a/unfold_rotnum.py:am_diag",
+     "Almost-Mathieu diagonal 2 lam cos(2 pi alpha_g n + phi), golden frequency",
+     "READER"
+    ],
+    [
+     "statistic",
+     "phase35a/unfold_rotnum.py:W1d",
+     "mean |s - 1| of spacings",
+     "READER"
+    ],
+    [
+     "function",
+     "phase35a/unfold_rotnum.py:spacings",
+     "diff of sorted positions, POSITIONAL 2-98% slice (docstring: removes no outliers), unit mean",
+     "READER"
+    ],
+    [
+     "function",
+     "phase36/lanczos_local_measure.py:calibrate",
+     "exact vs Lanczos at N=1200",
+     "READER"
+    ],
+    [
+     "function",
+     "phase36/lanczos_local_measure.py:convergence_ladder",
+     "sub-N m convergence at N=8000",
+     "READER"
+    ],
+    [
+     "function",
+     "phase36/lanczos_local_measure.py:lanczos_jacobi",
+     "Lanczos with reorth option -> Ritz values/weights",
+     "READER"
+    ],
+    [
+     "function",
+     "phase36/lanczos_local_measure.py:phi_from_measure",
+     "phi(t) from (theta, w)",
+     "READER"
+    ],
+    [
+     "function",
+     "phase36/lanczos_local_measure.py:phi_exact",
+     "exact reference",
+     "READER"
+    ],
+    [
+     "statistic",
+     "phase36/lanczos_local_measure.py:f1_W1d",
+     "F1 W1delta",
+     "READER"
+    ]
+   ],
+   "flags": [
+    [
+     "spacing_only",
+     "phase35a/unfold_rotnum.py:98",
+     "READER",
+     "W1delta = mean |s - 1| over unit-mean nearest-neighbour spacings (positional 2-98% slice in spacings()); the verdict is a spacing-marginal distance"
+    ]
+   ],
+   "note": "Printed comparison only; the gate's pass/fail is a reading of printed values (no assert/boolean verdict in code)."
+  },
+  {
+   "id": "P36_TRACK4_F1_ALPHA_INTRINSIC",
+   "trace_status": "TRACED",
+   "verdict_statistic": "F1 W1delta separation (insul - metal) at alpha in {0, 0.13, 0.27, 0.41} from the Lanczos local measure at N=50000 (m passed on the command line; the claim states m=2000, default is 4500), compared with the N=2584 exact-diag alpha sweep: [-0.096, +0.002, -0.003, -0.112], mixed sign, identical to N=2584.",
+   "deps": [
+    [
+     "script",
+     "phase36/lanczos_local_measure.py",
+     "__main__ 'highn' mode: n, m from argv",
+     "READER"
+    ],
+    [
+     "function",
+     "phase35a/unfold_rotnum.py:am_diag",
+     "Almost-Mathieu diagonal 2 lam cos(2 pi alpha_g n + phi), golden frequency",
+     "READER"
+    ],
+    [
+     "statistic",
+     "phase35a/unfold_rotnum.py:W1d",
+     "mean |s - 1| of spacings",
+     "READER"
+    ],
+    [
+     "function",
+     "phase35a/unfold_rotnum.py:spacings",
+     "diff of sorted positions, POSITIONAL 2-98% slice (docstring: removes no outliers), unit mean",
+     "READER"
+    ],
+    [
+     "function",
+     "phase36/lanczos_local_measure.py:high_n_alpha_resolution",
+     "guard at N=8000 then alpha sweep at high N",
+     "READER"
+    ],
+    [
+     "function",
+     "phase36/lanczos_local_measure.py:lanczos_jacobi",
+     "reorth='none'",
+     "READER"
+    ],
+    [
+     "statistic",
+     "phase36/lanczos_local_measure.py:f1_W1d",
+     "",
+     "READER"
+    ],
+    [
+     "script",
+     "phase36/track4_frontend.py:f1_run",
+     "N=2584 alpha sweep it is compared against",
+     "READER"
+    ]
+   ],
+   "flags": [
+    [
+     "spacing_only",
+     "phase35a/unfold_rotnum.py:98",
+     "READER",
+     "W1delta = mean |s - 1| over unit-mean nearest-neighbour spacings (positional 2-98% slice in spacings()); the verdict is a spacing-marginal distance"
+    ]
+   ],
+   "note": "m=2000 in the claim vs default m=4500 in code: the run's m is a CLI argument, so the claim's value is not checkable from code alone. 'bit-identical to N=2584' is a prose comparison of printed values."
+  },
+  {
+   "id": "P36_TRACK4_F2_KPM_RIGIDITY",
+   "trace_status": "TRACED",
+   "verdict_statistic": "F2 with a KPM (Jackson-kernel Chebyshev, R=24 random vectors) global DOS -> IDS unfold of exact eigenvalues at N=1200: metal W1delta vs moment count M in {256..4096} (1.10 -> 1.15, floor not recovered); alpha-invariance spread of metal W1delta at M=2048 over 4 alphas (< 0.02 passes; 0.0088); insul - metal separation.",
+   "deps": [
+    [
+     "script",
+     "phase36/kpm_dos.py:gate",
+     "the whole KPM F2 gate (prints)",
+     "READER"
+    ],
+    [
+     "function",
+     "phase35a/unfold_rotnum.py:am_diag",
+     "Almost-Mathieu diagonal 2 lam cos(2 pi alpha_g n + phi), golden frequency",
+     "READER"
+    ],
+    [
+     "statistic",
+     "phase35a/unfold_rotnum.py:W1d",
+     "mean |s - 1| of spacings",
+     "READER"
+    ],
+    [
+     "function",
+     "phase35a/unfold_rotnum.py:spacings",
+     "diff of sorted positions, POSITIONAL 2-98% slice (docstring: removes no outliers), unit mean",
+     "READER"
+    ],
+    [
+     "function",
+     "phase36/kpm_dos.py:f2_kpm_W1d",
+     "KPM IDS unfold -> W1delta",
+     "READER"
+    ],
+    [
+     "function",
+     "phase36/kpm_dos.py:kpm_moments",
+     "stochastic Chebyshev moments",
+     "READER"
+    ],
+    [
+     "function",
+     "phase36/kpm_dos.py:kpm_ids",
+     "Jackson-damped DOS -> IDS",
+     "READER"
+    ],
+    [
+     "function",
+     "phase36/kpm_dos.py:jackson_kernel",
+     "",
+     "READER"
+    ]
+   ],
+   "flags": [
+    [
+     "spacing_only",
+     "phase35a/unfold_rotnum.py:98",
+     "READER",
+     "W1delta = mean |s - 1| over unit-mean nearest-neighbour spacings (positional 2-98% slice in spacings()); the verdict is a spacing-marginal distance"
+    ]
+   ],
+   "note": "'floor is spectral RIGIDITY, not density' / 'resolution limit, not ergodicity failure' is an interpretation; the code computes the M ladder and alpha spread only."
+  },
+  {
+   "id": "P36_TRACK4_CLOSED",
+   "trace_status": "NOT_APPLICABLE",
+   "verdict_statistic": "None new: closing synthesis of F1 (track4_frontend + Lanczos) and F2 (KDE + KPM).",
+   "deps": [
+    [
+     "script",
+     "phase36/track4_frontend.py:main",
+     "see P36_TRACK4_*",
+     "READER"
+    ],
+    [
+     "script",
+     "phase36/kpm_dos.py:gate",
+     "see P36_TRACK4_F2_KPM_RIGIDITY",
+     "READER"
+    ],
+    [
+     "function",
+     "phase36/lanczos_local_measure.py:high_n_alpha_resolution",
+     "see P36_TRACK4_F1_ALPHA_INTRINSIC",
+     "READER"
+    ]
+   ],
+   "flags": [],
+   "note": "Roll-up of claims traced individually above."
+  },
+  {
+   "id": "IC_ARC_APPARATUS_BUILT",
+   "trace_status": "NOT_APPLICABLE",
+   "verdict_statistic": "None: inventory of tools built.",
+   "deps": [
+    [
+     "function",
+     "cross_substrate/instrument_confound.py:apply_deadtime",
+     "apparatus subtraction: dead time",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/instrument_confound.py:random_thin",
+     "thinning",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/instrument_confound.py:apparatus_bracket",
+     "three-zone bracket",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/longrange_discriminator.py:longrange_verdict",
+     "Sigma^2(L)/Delta_3(L) between GUE and Poisson poles",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/longrange_discriminator.py:wigner_renewal",
+     "Wigner-renewal decoy",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/trial_psth_unfold.py:psth_unfold",
+     "leave-one-out condition-PSTH external-rate unfold",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/trial_psth_unfold.py:decoy_battery",
+     "pre-deployment gate",
+     "READER"
+    ],
+    [
+     "script",
+     "cross_substrate/rf_decoy_battery.py",
+     "RF decoy battery",
+     "READER"
+    ],
+    [
+     "script",
+     "cross_substrate/quadrant_marginal_test.py:main",
+     "combined-quadrant marginal test",
+     "READER"
+    ]
+   ],
+   "flags": [],
+   "note": "Inventory; the tools' outputs are traced under IC_QUADRANT_ORDER_BLIND, IC_H1_STRUCTURAL_READING_WALKED_BACK, IC_RF_AQ_MARGINAL_DOMINATED, ARITH_POOLED_LONGRANGE_MARGINAL_ONLY."
+  },
+  {
+   "id": "PREAMBLE_PLL_BANK_UNUSED",
+   "trace_status": "NOT_APPLICABLE",
+   "verdict_statistic": "None: architectural claim, checked by call-site search. pll_bank_gpu / pll_bank_cpu / single_pll_cpu have no call sites under phase*/ or cross_substrate/ at the pin; the neural engines import only pll_bank.farey_rationals (via arithmetic_toolkit.py:34). The one analytical-side caller named by the fact-check is confirmed: run_analytical_nns.py:220 calls pll_bank_gpu with PLLParams(K_p=0.02, K_i=0.001, rho=0.95), vs class defaults K_p=0.10, K_i=0.005.",
+   "deps": [
+    [
+     "function",
+     "pll_bank.py:pll_bank_gpu",
+     "the bank; called at run_analytical_nns.py:220",
+     "READER"
+    ],
+    [
+     "function",
+     "pll_bank.py:PLLParams",
+     "defaults K_p=0.10, K_i=0.005 (pll_bank.py:66-67)",
+     "READER"
+    ],
+    [
+     "function",
+     "pll_bank.py:farey_rationals",
+     "the only pll_bank symbol the deployed neural path imports (arithmetic_toolkit.py:34)",
+     "READER"
+    ],
+    [
+     "script",
+     "run_analytical_nns.py",
+     "measured zeta NNS via the PLL bank (module-level call at line 220)",
+     "READER"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:joint_q_profile",
+     "deployed neural engine (analytical passage, no PLL)",
+     "READER"
+    ]
+   ],
+   "flags": [],
+   "note": "Not a statistic; recorded as NOT_APPLICABLE with the grep evidence. Many top-level run_*.py scripts (run_phase3/4, run_calibration, run_lmfdb_*, run_dirichlet_family, ...) also import pll_bank; their use was not checked, and they are not neural analyses."
+  },
+  {
+   "id": "IC_QUADRANT_ORDER_BLIND",
+   "trace_status": "TRACED",
+   "verdict_statistic": "Per substrate: median over N_SCR order-scramble surrogates (ISI multiset permuted, re-cumsummed) of the fraction of jointly non-ambiguous q-bands whose joint_quadrant_diagnostic label equals the original's; >= 0.80 -> MARGINAL_ENCODABLE. Also rf_spike_frac = fraction of q-bands with an RF spike (the '0-20% of bands').",
+   "deps": [
+    [
+     "script",
+     "cross_substrate/quadrant_marginal_test.py:main",
+     "anchors + real substrates",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/quadrant_marginal_test.py:assess",
+     "scramble agreement, rf_spike fraction, rep-vs-ks rho",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/quadrant_marginal_test.py:quadrants_of",
+     "joint_q_profile + joint_quadrant_diagnostic on the RAW input times",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/quadrant_marginal_test.py:order_scramble",
+     "marginal-preserving surrogate",
+     "READER"
+    ],
+    [
+     "statistic",
+     "cross_substrate/quadrant_marginal_test.py:agreement",
+     "label agreement fraction",
+     "READER"
+    ],
+    [
+     "threshold",
+     "cross_substrate/quadrant_marginal_test.py:verdict",
+     ">= 0.80 MARGINAL_ENCODABLE, <= 0.50 CARRIES_NONMARGINAL",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/quadrant_marginal_test.py:load_zeta",
+     "first 2000 zeros1, RvM unfold",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/quadrant_marginal_test.py:load_primes",
+     "first 3000 primes, RAW integers (no unfold)",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/quadrant_marginal_test.py:load_solar",
+     "flare peak times in SECONDS, first 3000",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/quadrant_marginal_test.py:load_allen_units",
+     "20 Allen units, drifting-gratings interval, spike times in SECONDS, first 3000",
+     "READER"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:joint_q_profile",
+     "q_max=Q_MAX",
+     "READER"
+    ],
+    [
+     "threshold",
+     "arithmetic_toolkit.py:joint_quadrant_diagnostic",
+     "the labels compared",
+     "READER"
+    ]
+   ],
+   "flags": [
+    [
+     "joint_q_profile",
+     "cross_substrate/quadrant_marginal_test.py:126",
+     "READER",
+     "the compared labels are joint_q_profile quadrants"
+    ],
+    [
+     "calibrator",
+     "cross_substrate/quadrant_marginal_test.py:127",
+     "READER",
+     "labels are the Phase 15 quadrant cuts 0.10/0.55"
+    ],
+    [
+     "rf_physical_time",
+     "cross_substrate/quadrant_marginal_test.py:68",
+     "READER",
+     "solar (and Allen, cross_substrate/quadrant_marginal_test.py:90) times enter joint_q_profile in seconds, so the RF indicator bins (arithmetic_toolkit.py:745) are 1 s wide; rf_spike_frac and the TL/ambiguous assignments on those substrates are 1-s-grid period reads"
+    ],
+    [
+     "global_mean_nonstationary",
+     "arithmetic_toolkit.py:774",
+     "READER",
+     "solar flares and Allen grating spike trains enter un-unfolded; joint_q_profile's per-band passage spacings are divided by one band mean over the whole window, on rate-varying inputs"
+    ]
+   ],
+   "note": "The claim is about the instrument itself; the scramble preserves the multiset, so the agreement is order-blindness regardless of the flags. Primes enter as raw integers (density ~1/log p drifts over the first 3000 primes); not flagged as global_mean_nonstationary since the drift is mild but noted."
+  },
+  {
+   "id": "ARITH_POOLED_LONGRANGE_MARGINAL_ONLY",
+   "trace_status": "TRACED",
+   "verdict_statistic": "For LMFDB EC pooled and Dirichlet pooled spacings: ks_gue < 0.06 (GUE-marginal) while longrange_verdict (Sigma^2 at L=50 vs memoized GUE and Poisson reference ensembles, z-scored) returns INTERMEDIATE / POISSON_INDEP / SUPER_POISSON -> upshot 'DOWNGRADE -> marginal-only'.",
+   "deps": [
+    [
+     "script",
+     "cross_substrate/longrange_audit.py:main",
+     "controls + banked arithmetic claims",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/longrange_audit.py:_row",
+     "ks_gue marginal + long-range verdict -> upshot; sigma2 > L guard",
+     "READER"
+    ],
+    [
+     "function",
+     "run_phase18_finding_validation.py:load_lmfdb_pooled",
+     "pooled EC L-function spacings",
+     "READER"
+    ],
+    [
+     "function",
+     "run_phase18_finding_validation.py:load_dirichlet_pooled",
+     "pooled Dirichlet spacings",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/longrange_discriminator.py:longrange_verdict",
+     "Sigma^2 primary, Delta_3 cross-check; |z| rules",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/longrange_discriminator.py:_reference_ensembles",
+     "GUE and Poisson poles at matched n, L",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/instrument_confound.py:gue_positions",
+     "Dumitriu-Edelman beta=2 tridiagonal + semicircle unfold (own sampler, not signal_gen)",
+     "READER"
+    ],
+    [
+     "statistic",
+     "cross_substrate/axes.py:II1_sigma2_at_L",
+     "number variance",
+     "READER"
+    ],
+    [
+     "statistic",
+     "cross_substrate/axes.py:II2_delta3_at_L",
+     "spectral rigidity",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/longrange_discriminator.py:ks_gue",
+     "NNS marginal",
+     "READER"
+    ]
+   ],
+   "flags": [],
+   "note": "The input fragment's lost subject is recovered from RESULTS.md:10643: 'LMFDB EC / Dirichlet pooled spacings ... pooled long-range is MARGINAL_ONLY'. The code emits the upshot string 'DOWNGRADE -> marginal-only (pooled=>superposition expected)', not the token MARGINAL_ONLY. The GUE reference is a separate sampler (instrument_confound.gue_positions), so the calibrator flag as defined is not set."
+  },
+  {
+   "id": "IC_H1_STRUCTURAL_READING_WALKED_BACK",
+   "trace_status": "TRACED",
+   "verdict_statistic": "Spearman rho(OSI, Sigma^2) across Allen V1 units before (smooth-poly deg-6 unfold of gratings trains: +0.135) and after the leave-one-out trial-PSTH external-rate unfold (-0.077); '96/100 survive' = count of units whose post-PSTH longrange_verdict is SUPER_POISSON; high-OSI tertile mix.",
+   "deps": [
+    [
+     "script",
+     "cross_substrate/longrange_allen_psth_audit.py:main",
+     "post-PSTH verdicts, joins pre-unfold parquet, Spearman(OSI, sigma2_psth)",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/longrange_allen_psth_audit.py:unit_presentations",
+     "per-unit per-presentation relative spike times by (orientation, TF) condition",
+     "READER"
+    ],
+    [
+     "unfolding",
+     "cross_substrate/trial_psth_unfold.py:psth_unfold",
+     "LOO condition PSTH -> expected-count time; unit mean",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/trial_psth_unfold.py:decoy_battery",
+     "gate (no false RIGID)",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/longrange_discriminator.py:longrange_verdict",
+     "L=50, n_seeds=12, ref_n=1500, unfold_deg=None post-PSTH",
+     "READER"
+    ],
+    [
+     "statistic",
+     "cross_substrate/axes.py:II1_sigma2_at_L",
+     "Sigma^2(L)",
+     "READER"
+    ],
+    [
+     "script",
+     "cross_substrate/longrange_allen_audit.py:main",
+     "pre-unfold run; writes cross_substrate/longrange_allen_cells.parquet; Spearman(OSI, sigma2) = +0.135",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/longrange_allen_audit.py:collect",
+     "gratings trains, longrange_verdict with unfold_deg=6",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/allen_osi_gap.py:gratings_train",
+     "per-unit drifting-gratings spike train",
+     "READER"
+    ],
+    [
+     "data",
+     "data/phase24_results/h1_allen_comparison.parquet",
+     "per-unit OSI",
+     "READER"
+    ],
+    [
+     "data",
+     "cross_substrate/longrange_allen_cells.parquet",
+     "pre-unfold verdicts",
+     "READER"
+    ]
+   ],
+   "flags": [],
+   "note": "Verdict statistic is a long-range (Sigma^2) statistic, so spacing_only is not set; the PSTH unfold removes the stimulus-rate confound by construction, so global_mean_nonstationary is not set for the post-unfold arm (the pre-unfold arm used a deg-6 polynomial unfold, not a global mean). The input note says source RESULTS.md:10675 is 'not standing'; not judged here."
+  },
+  {
+   "id": "IC_CROSS_DOMAIN_ENVELOPE",
+   "trace_status": "NOT_APPLICABLE",
+   "verdict_statistic": "None stated: envelope restatement.",
+   "deps": [
+    [
+     "script",
+     "cross_substrate/comcat_port.py",
+     "earthquake declustering read (pointer only, not traced)",
+     "READER"
+    ]
+   ],
+   "flags": [],
+   "note": "Restates section 7.ter.19. The one empirical clause (earthquakes/solar clustering recovered; declustering moves it Poisson-ward) points to cross_substrate/comcat_port.py, which was not traced in this batch."
+  },
+  {
+   "id": "IC_RF_AQ_MARGINAL_DOMINATED",
+   "trace_status": "TRACED",
+   "verdict_statistic": "Floor = 95th percentile, over the no-period stationary calibrators x 8 seeds, of the max over q in 2..q_max of rf_amplitude_q_normalized (|a_q| / mean |a_q|, indicator-mode RF inside joint_q_profile); a period 'detects' only above that floor (~6). Order-scramble and iid-marginal twins and the rigid_grid_jittered positive control test whether a_q peaks survive marginal-preserving surrogates; apparatus gate = dead-time injection must not push the peak above floor, thinning must preserve periodic_q7.",
+   "deps": [
+    [
+     "script",
+     "cross_substrate/rf_decoy_battery.py",
+     "battery driver (module __main__)",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/rf_decoy_battery.py:calibrate_floor",
+     "95th pct of no-period peak amplitudes",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/rf_decoy_battery.py:aq_profile",
+     "joint_q_profile -> max rf_amplitude_q_normalized, q >= 2",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/rf_decoy_battery.py:run_ground_truth_and_decoy",
+     "order_scramble / iid_marginal twins vs ground truth",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/rf_decoy_battery.py:run_apparatus_gate",
+     "dead-time / thinning transfer",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/rf_decoy_battery.py:order_scramble",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/rf_decoy_battery.py:iid_marginal",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/rf_decoy_battery.py:_gen_rigid_grid_jittered",
+     "order-borne positive control",
+     "READER"
+    ],
+    [
+     "calibrator",
+     "calibrator_panel.py:STATIONARY_CALIBRATORS",
+     "module-level list (calibrator_panel.py:59): no-period calibrator classes incl. beta=1/2/4",
+     "READER"
+    ],
+    [
+     "calibrator",
+     "signal_gen.py:make_beta_ensemble_eigenvalues",
+     "beta-ensemble calibrators inside STATIONARY_CALIBRATORS (calibrator_panel.py:61-63)",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/instrument_confound.py:apply_deadtime",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/instrument_confound.py:random_thin",
+     "",
+     "READER"
+    ],
+    [
+     "script",
+     "cross_substrate/aq_floor_sweep.py:main",
+     "detection rate vs jitter and n against the floor; writes cross_substrate/aq_floor_sweep.json",
+     "READER"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:joint_q_profile",
+     "RF a_q source",
+     "READER"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:ramanujan_fourier",
+     "normalize=False indicator mode",
+     "READER"
+    ],
+    [
+     "data",
+     "cross_substrate/aq_floor_sweep.json",
+     "",
+     "READER"
+    ]
+   ],
+   "flags": [
+    [
+     "joint_q_profile",
+     "cross_substrate/rf_decoy_battery.py:109",
+     "READER",
+     "a_q is read from joint_q_profile's rf_amplitude_q_normalized"
+    ],
+    [
+     "calibrator",
+     "cross_substrate/rf_decoy_battery.py:62",
+     "READER",
+     "the floor (~6) is the 95th percentile over STATIONARY_CALIBRATORS, which include the signal_gen beta-ensemble classes"
+    ]
+   ],
+   "note": "The floor-of-6 is computed on unit-scale calibrators; the RF indicator bin is 1 unit, so the floor is tied to inputs on the calibrators' scale. The module __main__ runs run_ground_truth_and_decoy then run_apparatus_gate."
+  },
+  {
+   "id": "IC_DURABLE_METHODOLOGY",
+   "trace_status": "NOT_APPLICABLE",
+   "verdict_statistic": "None: methodology statement.",
+   "deps": [],
+   "flags": [],
+   "note": "Discipline statement."
+  },
+  {
+   "id": "IC_RECONCILIATION_H1_NO_MECHANISM",
+   "trace_status": "NOT_APPLICABLE",
+   "verdict_statistic": "None: reconciliation status of the record.",
+   "deps": [],
+   "flags": [],
+   "note": "Documentation-status claim (RESULTS.md section 8 subsection and section 7.ter.30/34 flags); the substantive 'no mechanism' rests on IC_H1_STRUCTURAL_READING_WALKED_BACK."
+  },
+  {
+   "id": "BRIDGE_TRANSITIONS_GLUE",
+   "trace_status": "TRACED",
+   "verdict_statistic": "Zeta window (odlyzko_zeros1, Riemann-von Mangoldt unfold) through both dialects: home side r-tilde and compute_nns KS_GUE; spatial side max |g_hat(r) - (1 - sinc^2)| over r in [0.25, 5] from the in-house 1-D pcf, gated against the sealed tolerance G_A2_gue_pcf (0.091). Estimator agreement with spatstat (K <= 1.1%) and DPP fitter vs spatstat dppm on the Ginibre KAG are cross-check comparisons; Ginibre sampler passes its own known-answer gate (intensity, radius).",
+   "deps": [
+    [
+     "script",
+     "bridge/run_bridge_a.py",
+     "BRIDGE-A gate run (module-level); tolerances from bridge/prereg_sealed.json; writes bridge/bridge_a_measured.json",
+     "READER"
+    ],
+    [
+     "unfolding",
+     "arsrh/phase1_zeta_crossover.py:unfold_zeta",
+     "the one transition on the zeta path",
+     "READER"
+    ],
+    [
+     "function",
+     "bridge/run_bridge_a.py:rtilde",
+     "<r-tilde> adjacent-gap ratio",
+     "READER"
+    ],
+    [
+     "function",
+     "universality.py:compute_nns",
+     "home-dialect KS_GUE / KS_Poisson",
+     "READER"
+    ],
+    [
+     "statistic",
+     "bridge/observer_b.py:pcf_1d",
+     "border-corrected 1-D pair correlation",
+     "READER"
+    ],
+    [
+     "statistic",
+     "bridge/observer_b.py:k_1d",
+     "1-D Ripley K",
+     "READER"
+    ],
+    [
+     "function",
+     "bridge/observer_b.py:sigma2_from_g_1d",
+     "gluing identity Sigma^2 from pcf",
+     "READER"
+    ],
+    [
+     "function",
+     "bridge/observer_b.py:sigma2_direct_1d",
+     "direct Sigma^2",
+     "READER"
+    ],
+    [
+     "script",
+     "bridge/run_bridge_b.py",
+     "B1 Ginibre KAG: in-house DPP fits vs spatstat dppm (spatstat_fits via Rscript)",
+     "READER"
+    ],
+    [
+     "function",
+     "bridge/run_bridge_b.py:spatstat_fits",
+     "calls bridge/dppm_fit.R",
+     "READER"
+    ],
+    [
+     "function",
+     "bridge/dpp_python.py:fit_all",
+     "minimum-contrast DPP / Thomas fits",
+     "READER"
+    ],
+    [
+     "function",
+     "bridge/ginibre_sampler.py:sample_ginibre",
+     "unscaled complex Ginibre eigenvalues",
+     "READER"
+    ],
+    [
+     "calibrator",
+     "bridge/ginibre_sampler.py:kag",
+     "Ginibre known-answer gate",
+     "READER"
+    ],
+    [
+     "script",
+     "bridge/spatstat_xcheck.R",
+     "K / g cross-check (writes bridge/xout_*_K.csv)",
+     "READER"
+    ],
+    [
+     "data",
+     "bridge/prereg_sealed.json",
+     "sealed tolerances",
+     "READER"
+    ],
+    [
+     "data",
+     "bridge/bridge_a_measured.json",
+     "",
+     "READER"
+    ],
+    [
+     "data",
+     "bridge/bridge_b_measured.json",
+     "",
+     "READER"
+    ],
+    [
+     "data",
+     "bridge/gue_pcf_anchor.json",
+     "banked GUE pcf anchor (bridge/bank_gue_pcf_anchor.py)",
+     "READER"
+    ]
+   ],
+   "flags": [],
+   "note": "The 'no new science claims' anti-claim is prose. The <=1.1% K agreement figure is a comparison of bridge/xout_*_K.csv against in-house K; the comparing code was not located by name (verify_bridge.py is the live checker of banked state). The KS_GUE 0.019 here is universality.compute_nns on the full zeros1 window, not joint_q_profile."
+  },
+  {
+   "id": "BRIDGE_GLUING_IDENTITY_SNR_LAW",
+   "trace_status": "TRACED",
+   "verdict_statistic": "Measured disagreement between Sigma^2 from the gluing identity (integral of pcf) and direct Sigma^2 on Ginibre (2-D) and GUE (1-D) at growing window size; the mechanism stated in the generator docstring: g-hat noise amplified by ~(lambda pi R^2)^2 / Var N(R) (1-D: ~L^2/Sigma^2(L)). Used to derive the sealed small-window-only gate tolerances.",
+   "deps": [
+    [
+     "script",
+     "bridge/pilot2_gluing.py",
+     "amended G-A3 pilot, pre-seal tolerance derivation; writes bridge/pilot2_gluing.json",
+     "READER"
+    ],
+    [
+     "function",
+     "bridge/observer_b.py:sigma2_from_g_2d",
+     "gluing identity 2-D",
+     "READER"
+    ],
+    [
+     "function",
+     "bridge/observer_b.py:sigma2_disk_direct",
+     "direct disk-count variance",
+     "READER"
+    ],
+    [
+     "function",
+     "bridge/observer_b.py:pcf_2d",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "bridge/bank_gue_pcf_anchor.py:gue_levels",
+     "GUE levels for the 1-D arm",
+     "READER"
+    ],
+    [
+     "function",
+     "bridge/bank_gue_pcf_anchor.py:semicircle_unfold",
+     "",
+     "READER"
+    ],
+    [
+     "data",
+     "bridge/pilot2_gluing.json",
+     "",
+     "READER"
+    ]
+   ],
+   "flags": [],
+   "note": "The SNR law as stated (amplification ~(lambda|B|)^2/Var) is derived analytically in the pilot docstring and supported by the measured rel disagreement; no code fits the law's exponent."
+  },
+  {
+   "id": "BRIDGE_B2B3_GAUSSIAN_PRIME_WEDGE",
+   "trace_status": "TRACED",
+   "verdict_statistic": "B2: in-house minimum-contrast fits of DPP families and Thomas to the border-corrected pcf of Gaussian primes in the sealed annular wedge, contrast vs Poisson (best DPP beats Poisson by 2.3% for r >~ 2; Thomas degenerates); B3: pcf at sub-spacing r reads the lattice comb, e.g. g(sqrt 2) = 3.07, g(sqrt 10) = 3.66.",
+   "deps": [
+    [
+     "script",
+     "bridge/run_bridge_b.py",
+     "B2 section: WedgeWindow, pcf_2d, fit_all, contrast; spatstat on a theta-subwindow",
+     "READER"
+    ],
+    [
+     "function",
+     "bridge/gaussian_prime_annulus.py:build",
+     "Gaussian primes in the sealed wedge (R1, R2, T1, T2)",
+     "READER"
+    ],
+    [
+     "function",
+     "bridge/observer_b.py:pcf_2d",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "bridge/observer_b.py:WedgeWindow",
+     "wedge window geometry (class)",
+     "READER"
+    ],
+    [
+     "function",
+     "bridge/dpp_python.py:fit_all",
+     "",
+     "READER"
+    ],
+    [
+     "statistic",
+     "bridge/dpp_python.py:contrast",
+     "uniform minimum-contrast D",
+     "READER"
+    ],
+    [
+     "function",
+     "bridge/dpp_python.py:fit_thomas",
+     "",
+     "READER"
+    ],
+    [
+     "script",
+     "bridge/patch_b2_addenda.py",
+     "B2 addenda (comb readings; pointer only)",
+     "READER"
+    ],
+    [
+     "data",
+     "bridge/bridge_b_measured.json",
+     "",
+     "READER"
+    ]
+   ],
+   "flags": [],
+   "note": "Scale-qualified two-clause statement; the 'one fact, two clauses' framing is prose. The comb pcf values are reported in RESULTS_BRIDGE.md; the specific producing line (run_bridge_b.py vs patch_b2_addenda.py) was not pinned down."
+  },
+  {
+   "id": "BRIDGE_FIX2_TWIN_SPATIAL",
+   "trace_status": "TRACED",
+   "verdict_statistic": "Inhomogeneous K (K_inhom) on a 4.7x-gradient synthetic point process (exact thinning-theorem sampler), with the wrong (flat) vs correct intensity lens: relative K excess +14% (wrong) vs +-1-2% (correct), 3 seeds.",
+   "deps": [
+    [
+     "script",
+     "bridge/fix2_replicates.py",
+     "committed generator of B2's fix2_powered_replicates (3 seeds)",
+     "READER"
+    ],
+    [
+     "statistic",
+     "bridge/observer_b.py:k_inhom",
+     "inhomogeneous K with an intensity function",
+     "READER"
+    ],
+    [
+     "statistic",
+     "bridge/observer_b.py:k_2d",
+     "homogeneous K",
+     "READER"
+    ],
+    [
+     "function",
+     "bridge/observer_b.py:WedgeWindow",
+     "",
+     "READER"
+    ]
+   ],
+   "flags": [],
+   "note": "The 'thin-window (2%) variation, lens provably immaterial' clause is a separate reading, not traced to a line. RESULTS_BRIDGE.md 'Defect ledger' records the 1.05x proposal-count bug this generator caught."
+  },
+  {
+   "id": "BRIDGE_STANDING_INSTRUMENT_NOTES",
+   "trace_status": "NOT_APPLICABLE",
+   "verdict_statistic": "None: standing instrument notes (quarantine location, OOM scope reduction, untranslated rows).",
+   "deps": [
+    [
+     "script",
+     "bridge/run_bridge_b.py",
+     "declares the theta-subwindow scope reduction for spatstat (comment at the spatstat cross-check)",
+     "READER"
+    ]
+   ],
+   "flags": [],
+   "note": "Operational notes; no statistic."
+  },
+  {
+   "id": "COMB_WEIGHTS_MATCH_SINGULAR_SERIES",
+   "trace_status": "TRACED",
+   "verdict_statistic": "Per offset class (19 classes; 12 mandatory): empirical comb weight S-hat with sigma from two sealed norm bands of a fresh wedge theta in [0.45, 0.65] (norms to 5.2e7), pooled inverse-variance, compared with the Z[i] Hardy-Littlewood singular series S'(h) (C'_G = 0.83829544, zero free parameters); PASS iff every mandatory class within 3 sigma (seal thresholds) and the N=50 discriminator resolved (53.9 sigma).",
+   "deps": [
+    [
+     "script",
+     "comb/run_measurement.py",
+     "G3 runner (module-level); thresholds from comb/prereg_sealed.json; writes comb/comb_measured.json; verdict 'PASS (WEIGHTS_MATCH_SINGULAR_SERIES)'",
+     "READER"
+    ],
+    [
+     "function",
+     "comb/exact_offsets.py:build_points",
+     "Gaussian primes in the wedge band",
+     "READER"
+    ],
+    [
+     "function",
+     "comb/exact_offsets.py:measure",
+     "offset-class pair counts vs lam_model",
+     "READER"
+    ],
+    [
+     "function",
+     "comb/exact_offsets.py:lam_model",
+     "smooth intensity model",
+     "READER"
+    ],
+    [
+     "function",
+     "comb/exact_offsets.py:synthetic_null",
+     "",
+     "READER"
+    ],
+    [
+     "calibrator",
+     "comb/exact_offsets.py:kag",
+     "estimator known-answer gate (comb/run_kag.py writes comb/exact_offsets_kag_measured.json)",
+     "READER"
+    ],
+    [
+     "script",
+     "comb/singular_series.py:main",
+     "certified singular series; writes comb/singular_series_banked.json",
+     "READER"
+    ],
+    [
+     "function",
+     "comb/singular_series.py:cprime_g",
+     "C'_G",
+     "READER"
+    ],
+    [
+     "function",
+     "comb/singular_series.py:s_prime",
+     "S'(h) per class",
+     "READER"
+    ],
+    [
+     "function",
+     "comb/singular_series.py:classify_offset",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "phase34d/gaussian_primes.py:sieve_primes",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "phase34d/gaussian_primes.py:split_p_as_sum_of_two_squares",
+     "",
+     "READER"
+    ],
+    [
+     "script",
+     "comb/verify_comb.py",
+     "live checker",
+     "READER"
+    ],
+    [
+     "data",
+     "comb/prereg_sealed.json",
+     "",
+     "READER"
+    ],
+    [
+     "data",
+     "comb/comb_measured.json",
+     "",
+     "READER"
+    ],
+    [
+     "data",
+     "comb/singular_series_banked.json",
+     "",
+     "READER"
+    ]
+   ],
+   "flags": [],
+   "note": "Seal commit 9eb285a cited; not re-verified here."
+  },
+  {
+   "id": "COMB_CALIBRATOR_TIER_SCHEMA",
+   "trace_status": "NOT_APPLICABLE",
+   "verdict_statistic": "None: schema statement. Code side: calibrator_panel.py defines CALIBRATOR_TIERS (line 159), assert_sole_anchor_allowed (line 203) and CALIBRATORS_2D (line 261), with an import-time self-check that every extended / 2D calibrator has a tier (lines 277-280).",
+   "deps": [
+    [
+     "calibrator",
+     "calibrator_panel.py:CALIBRATOR_TIERS",
+     "tier per calibrator (module-level dict)",
+     "READER"
+    ],
+    [
+     "function",
+     "calibrator_panel.py:assert_sole_anchor_allowed",
+     "raises when a calibrator's tier cannot anchor a claim tier",
+     "READER"
+    ],
+    [
+     "calibrator",
+     "calibrator_panel.py:CALIBRATORS_2D",
+     "gp_comb, poisson2d, ginibre2d",
+     "READER"
+    ],
+    [
+     "script",
+     "comb/verify_comb.py",
+     "imports calibrator_panel (runs the schema self-check)",
+     "READER"
+    ]
+   ],
+   "flags": [],
+   "note": "Schema/discipline claim; the zeta_first_400 reclassification is a tier value in CALIBRATOR_TIERS (not opened line by line). 'verified to fire' is not traced to a specific test."
+  },
+  {
+   "id": "SURVEY_DESI_LRG_CLASS_MEASURED",
+   "trace_status": "TRACED",
+   "verdict_statistic": "Per sealed slice and tile: cells-in-cells variance ratio F(L) = Var(N_D)/expected from randoms-backed estimator; per-L z vs the Poisson null -> tile class (SUPER if z >= Z_CLASS at every sealed L); slice verdict via verdict_lattice.resolve (CLASS_MEASURED if all gates green, power ok, tiles agree, drift chi2 below seal). Exponent s = weighted least-squares slope of log(F - 1) vs log L over L in [0.1, 0.5] deg with its error.",
+   "deps": [
+    [
+     "script",
+     "survey/run_d3_measure.py",
+     "D3 runner (module-level); freeze check; writes survey/d3_measured.json",
+     "READER"
+    ],
+    [
+     "function",
+     "survey/run_d3_measure.py:q_mass",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "survey/survey_io.py:load_cat",
+     "DESI DR1 LRG catalog",
+     "READER"
+    ],
+    [
+     "function",
+     "survey/survey_io.py:load_randoms_split",
+     "randoms halves (null / kag)",
+     "READER"
+    ],
+    [
+     "function",
+     "survey/tiling.py:build_tiles",
+     "sealed tiling",
+     "READER"
+    ],
+    [
+     "function",
+     "survey/tiling.py:tile_points",
+     "tangent-plane projection per tile",
+     "READER"
+    ],
+    [
+     "statistic",
+     "survey/estimators.py:cells_F",
+     "randoms-backed counts-in-cells F(L)",
+     "READER"
+    ],
+    [
+     "statistic",
+     "survey/estimators.py:g_ratio",
+     "DD/RR pcf",
+     "READER"
+    ],
+    [
+     "function",
+     "survey/verdict_lattice.py:tile_class",
+     "SUPER / SUB / POISSON per tile from z",
+     "READER"
+    ],
+    [
+     "threshold",
+     "survey/verdict_lattice.py:resolve",
+     "slice verdict lattice incl. drift chi2 vs seal",
+     "READER"
+    ],
+    [
+     "data",
+     "survey/prereg_sealed.json",
+     "seal 93ce1d7",
+     "READER"
+    ],
+    [
+     "data",
+     "survey/d3_measured.json",
+     "",
+     "READER"
+    ]
+   ],
+   "flags": [],
+   "note": "Anti-claim (no cosmology / 3D) is prose. The 28/28 tile count and s = 1.190 are banked outputs of this runner; not recomputed."
+  },
+  {
+   "id": "SURVEY_MASK_SELECTION_DISCIPLINE",
+   "trace_status": "TRACED",
+   "verdict_statistic": "Gate statistics: (D1) mask KAG — thinned randoms-as-data vs null randoms, DD/RR and F must read 1 (caught the +4% randoms-shot-noise bias); red path (catalog structure injected) must read F(1 deg) = 15-19; (D2) FIX-2 powered gate — the WRONG-lens arm must fire at >= 5 sigma in every tile, the RIGHT lens within the D1 arms; released weights shift F by up to 4.47 sigma.",
+   "deps": [
+    [
+     "script",
+     "survey/run_mask_kag.py",
+     "D1 runner; writes survey/mask_kag_measured.json",
+     "READER"
+    ],
+    [
+     "function",
+     "survey/mask_kag.py:kag",
+     "green/red KAG per tile",
+     "READER"
+    ],
+    [
+     "function",
+     "survey/mask_kag.py:run_tile",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "survey/mask_kag.py:thin_to_data",
+     "thinning to the catalog weight",
+     "READER"
+    ],
+    [
+     "script",
+     "survey/run_d2_gates.py",
+     "D2 FIX-2 weights gate; writes survey/d2_gates_measured.json",
+     "READER"
+    ],
+    [
+     "function",
+     "survey/run_d2_gates.py:run_arm",
+     "RIGHT / WRONG-real / WRONG-amplified arms",
+     "READER"
+    ],
+    [
+     "statistic",
+     "survey/estimators.py:cells_F",
+     "",
+     "READER"
+    ],
+    [
+     "script",
+     "survey/verify_survey.py",
+     "live checker",
+     "READER"
+    ],
+    [
+     "data",
+     "survey/mask_kag_measured.json",
+     "",
+     "READER"
+    ],
+    [
+     "data",
+     "survey/d2_gates_measured.json",
+     "",
+     "READER"
+    ]
+   ],
+   "flags": [],
+   "note": "Discipline claim with gate numbers; each number maps to a committed generator. The '+4% algebraically forced' derivation is prose."
+  }
+ ]
+}

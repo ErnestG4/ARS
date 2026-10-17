@@ -1,0 +1,112 @@
+{
+ "id": "ALLEN_PHASE24_REPLICATION",
+ "trace_status": "TRACED",
+ "verdict_statistic": "per session (12): Spearman partial rho of {ks_gue_med, rep_med} vs {OSI, DSI, F1/F0}; meta-analysis by Fisher z with weights n-3 (fixed and random effects, I^2): H1 fixed rho = +0.363, I^2 = 43%; F1/F0 fixed -0.183, I^2 = 29%; H2: per-session surrogate survival counted PASS under default and rate-matched configs (3/12, 1/8).",
+ "deps": [
+  [
+   "script",
+   "phase24/run_per_session_h1.py:main",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "phase24/run_per_session_h1.py:process_session",
+   "concatenated_spikes_drifting -> _classify_one; _partial_spearman",
+   "READER"
+  ],
+  [
+   "function",
+   "phase24/run_h1.py:_partial_spearman",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "phase24/run_h1.py:_classify_one",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "phase24/loader.py:AllenRecording.concatenated_spikes_drifting",
+   "",
+   "READER"
+  ],
+  [
+   "script",
+   "phase24/run_meta_analysis.py:main",
+   "writes h1_meta_overall / by_cre / by_rate_quartile parquets",
+   "READER"
+  ],
+  [
+   "function",
+   "phase22b/pass_a_recording_blocked.py:meta_analyse",
+   "Fisher-z fixed/random, I^2",
+   "READER"
+  ],
+  [
+   "function",
+   "phase22b/pass_a_recording_blocked.py:fisher_z",
+   "",
+   "READER"
+  ],
+  [
+   "script",
+   "phase24/run_per_session_h2.py:main",
+   "H2 per session",
+   "READER"
+  ],
+  [
+   "script",
+   "phase24/run_sensitivity_grid.py:main",
+   "rate-matched configs",
+   "READER"
+  ],
+  [
+   "script",
+   "phase24/run_verdicts.py:main",
+   "PASS counts",
+   "READER"
+  ],
+  [
+   "function",
+   "phase22a/ars_classify.py:classify",
+   "",
+   "READER"
+  ],
+  [
+   "unfolding",
+   "phase22a/ars_classify.py:unfold_unit_mean",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "arithmetic_toolkit.py:joint_q_profile",
+   "",
+   "READER"
+  ]
+ ],
+ "flags": [
+  [
+   "joint_q_profile",
+   "phase24/run_per_session_h1.py:60",
+   "READER",
+   "ks_gue_med / rep_med per unit via classify -> joint_q_profile"
+  ],
+  [
+   "global_mean_nonstationary",
+   "phase22a/ars_classify.py:48",
+   "READER",
+   "drifting-gratings concatenation divided by one global mean"
+  ],
+  [
+   "spacing_only",
+   "arithmetic_toolkit.py:781",
+   "READER",
+   "H1 rests on ks_gue_med"
+  ]
+ ],
+ "note": "'Substrate-rate-regime hypothesis falsified' rests on the rate-matched configs (run_sensitivity_grid.py), not opened in detail. 10/12 significant uses per-session p from _partial_spearman."
+}

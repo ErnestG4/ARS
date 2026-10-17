@@ -1,0 +1,57 @@
+{
+ "id": "FM_RANKING_TWO_AXES",
+ "trace_status": "TRACED",
+ "verdict_statistic": "ratio sd_tau(covariance) / sd_tau(bootstrap) for the F3 fit on 7 iid points (k = 5..11) at n = 4096: 0.643 / 0.099 = 6.5x, recomputed in verify_paper_numbers.py from stage3 curves and the stage3e bootstrap cloud; selection rule = errormodel.shape_z fork at a declared degeneracy threshold (max |corr| of shape params >= threshold -> covariance, else bootstrap), both z returned.",
+ "deps": [
+  [
+   "function",
+   "errormodel.py:shape_z",
+   "declared-threshold fork, refuses without threshold",
+   "READER"
+  ],
+  [
+   "function",
+   "errormodel.py:degeneracy_of",
+   "max |corr| among shape params",
+   "READER"
+  ],
+  [
+   "function",
+   "errormodel.py:ShapeZ",
+   "",
+   "READER"
+  ],
+  [
+   "script",
+   "derivflow/stage3e_identifiability.py",
+   "bootstrap cloud, B sweep; writes stage3e_identifiability.json",
+   "READER"
+  ],
+  [
+   "function",
+   "derivflow/stage3e_identifiability.py:fit_native",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "derivflow/stage3e_identifiability.py:fit_kstar",
+   "(lambda, beta, k*) reparameterisation",
+   "READER"
+  ],
+  [
+   "script",
+   "derivflow/paper/verify_paper_numbers.py",
+   "derives the 6.5x (line 148)",
+   "READER"
+  ],
+  [
+   "script",
+   "derivflow/stage3d_error_model.py",
+   "the reversed 'covariance inflated it' reading (item 16)",
+   "READER"
+  ]
+ ],
+ "flags": [],
+ "note": "The 'written twice in opposite directions' history is in RECERT_CORRECTIONS.md items 14/16/20, not code. errormodel.ShapeZ is a class (dataclass/namedtuple); listed as path:Class."
+}

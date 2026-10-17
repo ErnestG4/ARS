@@ -1,0 +1,81 @@
+{
+ "id": "TIER1_DIM_EA_PREDICTION",
+ "trace_status": "TRACED",
+ "verdict_statistic": "dim E_A by two routes: (1) root of pressure P_A(s)=0 on the alphabet-restricted collocation operator; (2) zero of the periodic-orbit Fredholm determinant at cycle length nmax; cross-route digits agreement; external check: {1,2} vs Jenkinson-Pollicott, {1,3}/{2,3} inside Falk-Nussbaum literal brackets; tier1_plateau: agreement vs nmax for E_4 (30.3 digits at nmax=11).",
+ "deps": [
+  [
+   "script",
+   "thermo/tier1_dim_EA.py:main",
+   "writes thermo/TIER1_PREREG_SEALED.json (the seal file is the output of this script)",
+   "READER"
+  ],
+  [
+   "function",
+   "thermo/tier1_dim_EA.py:dim_collocation",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "thermo/tier1_dim_EA.py:dim_cycle_expansion",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "thermo/tier1_dim_EA.py:fredholm_det",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "thermo/tier1_dim_EA.py:build_multipliers",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "thermo/tier1_dim_EA.py:word_multiplier",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "thermo/gauss_thermo.py:GaussOperator.dimension",
+   "",
+   "READER"
+  ],
+  [
+   "script",
+   "thermo/tier1_compare.py:main",
+   "Falk-Nussbaum bracket comparison (literal brackets); writes thermo/tier1_compare_measured.json",
+   "READER"
+  ],
+  [
+   "script",
+   "thermo/tier1_plateau.py:main",
+   "truncation falsifier; writes thermo/tier1_plateau_measured.json",
+   "READER"
+  ],
+  [
+   "function",
+   "thermo/tier1_plateau.py:agreement_at",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "thermo/tier1_plateau.py:traces_dfs",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "thermo/tier1_plateau.py:fredholm_det_from_traces",
+   "",
+   "READER"
+  ]
+ ],
+ "flags": [],
+ "note": "'Sealed before any literature lookup' is backed by thermo/TIER1_PREREG_SEALED.json (not checked for order here)."
+}

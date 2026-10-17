@@ -1,0 +1,8 @@
+{
+ "id": "TLDR_TOOLKIT_VALIDATED",
+ "trace_status": "NOT_APPLICABLE",
+ "verdict_statistic": "none: TL;DR summary over the instrument rows (ZETA_2000_GUE, LMFDB_EC_BULK_GUE, DIRICHLET_BULK_GUE_SPU, USGS_ETAS_CLUSTERED, SYNTH rows).",
+ "deps": [],
+ "flags": [],
+ "note": "'GUE/GOE eigenvalue ensembles' validation is the Phase 9 / Phase 15 calibrator runs (run_phase9.py, run_phase15_calibrators.py), i.e. the toolkit agreeing with its own calibrator generator."
+}

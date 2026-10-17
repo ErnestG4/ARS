@@ -1,0 +1,87 @@
+{
+ "id": "BIANCHI_SATO_TATE_FINITE_DEPTH",
+ "trace_status": "TRACED",
+ "verdict_statistic": "KS statistic D of normalised Hecke eigenvalues a_p / sqrt(N p) (genuine non-CM stratum C) against the semicircular SU(2) CDF, scanned by per-form prime depth k (25 -> 800), compared with the Kolmogorov mean floor E[D_n] = 0.8687 / sqrt(n); CM stratum A as negative control (must be non-semicircular). Engine pre-validated (gate 6) on semicircular vs uniform draws.",
+ "deps": [
+  [
+   "script",
+   "phase34f_cohh/run_cohh.py:main",
+   "gate 6, gate 4, Sato-Tate strata; writes checkpoint_gate.json and results",
+   "READER"
+  ],
+  [
+   "function",
+   "phase34f_cohh/run_cohh.py:semicircular_cdf",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "phase34f_cohh/run_cohh.py:gate_6_engine_prevalidation",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "phase34f_cohh/run_cohh.py:gate_4_decode",
+   "",
+   "READER"
+  ],
+  [
+   "script",
+   "phase34f_cohh/run_floor_analysis.py:main",
+   "per-form-depth scan vs floor",
+   "READER"
+  ],
+  [
+   "function",
+   "phase34f_cohh/run_floor_analysis.py:floor",
+   "0.8687/sqrt(n)",
+   "READER"
+  ],
+  [
+   "function",
+   "phase34f_cohh/bianchi_data_loader.py:fetch",
+   "Cremona bianchi-data",
+   "READER"
+  ],
+  [
+   "function",
+   "phase34f_cohh/bianchi_data_loader.py:parse_newforms",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "phase34f_cohh/bianchi_data_loader.py:prime_ideals",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "phase34f_cohh/bianchi_data_loader.py:select_ordering",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "phase34f_cohh/bianchi_data_loader.py:rp_good",
+   "a_p / sqrt(norm)",
+   "READER"
+  ],
+  [
+   "function",
+   "phase34f_cohh/bianchi_data_loader.py:stratum",
+   "A=CM, B=base change, C=genuine",
+   "READER"
+  ],
+  [
+   "threshold",
+   "phase34f_cohh/run_floor_analysis.py:floor",
+   "1.4-3x floor (deep) / 12-78x (bulk) are ratios to this",
+   "READER"
+  ]
+ ],
+ "flags": [],
+ "note": "Not a spacing statistic; distribution test against a proven measure. The claim text says E[D_n] ~ 0.87/sqrt(n); code uses 0.8687. The ~1.4-3x and 12-78x floor multiples are ratios read off the scan (no code threshold)."
+}

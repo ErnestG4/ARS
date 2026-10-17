@@ -1,0 +1,21 @@
+{
+ "id": "LLM_APPLICATION_SCOPE",
+ "trace_status": "NOT_APPLICABLE",
+ "verdict_statistic": "none: scope statement (4 architectures x 8 extractors).",
+ "deps": [
+  [
+   "function",
+   "llm_extractors.py:extract_llm",
+   "dispatcher over the eight extractors",
+   "READER"
+  ],
+  [
+   "function",
+   "llm_cascade.py:extract_cascade",
+   "forward pass",
+   "READER"
+  ]
+ ],
+ "flags": [],
+ "note": "Retracted intermediate findings are in §7.ter.19-23."
+}

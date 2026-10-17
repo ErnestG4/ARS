@@ -1,0 +1,81 @@
+{
+ "id": "FM_PAIRWISE_HOLONOMY_NOT_BOUND",
+ "trace_status": "PARTIAL",
+ "verdict_statistic": "per admissible ordering o of the five transitions (T1 window, T2 unfold, T3 thin, T4 rescale, T5 pool): H(o) = mean over draws of [Sigma2(apply_sequence(o)) - Sigma2(reference order)] minus the sum of pairwise-transposition deltas; z = H / sem. Sub-additivity falsified: 12/52 out-of-sample multi-inversion orderings H <= 0, 10 with z < -3. The '6.9x' is measured/predicted for ordering T1T4T3T5T2 (-3.2116 / -0.4653 = 6.90, z = -14.6), computed from subadditivity.json rows, not by the script.",
+ "deps": [
+  [
+   "script",
+   "fullseq/subadditivity_test.py:main",
+   "writes fullseq/subadditivity.json",
+   "READER"
+  ],
+  [
+   "function",
+   "fullseq/subadditivity_test.py:gue_unfolded",
+   "test substrate: complex GUE matrix, semicircle-CDF unfold",
+   "READER"
+  ],
+  [
+   "function",
+   "fullseq/subadditivity_test.py:inversions",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "fullseq/transitions_1d.py:apply_sequence",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "fullseq/transitions_1d.py:admissible",
+   "59 admissible orderings",
+   "READER"
+  ],
+  [
+   "function",
+   "fullseq/transitions_1d.py:t1_window",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "fullseq/transitions_1d.py:t2_unfold",
+   "deg-6",
+   "READER"
+  ],
+  [
+   "function",
+   "fullseq/transitions_1d.py:t3_thin",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "fullseq/transitions_1d.py:t4_rescale",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "fullseq/transitions_1d.py:t5_pool",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "fullseq/transitions_1d.py:sigma2",
+   "Sigma2(L_STAT)",
+   "READER"
+  ],
+  [
+   "data",
+   "fullseq/subadditivity.json",
+   "rows, P1/P2/P3",
+   "READER"
+  ]
+ ],
+ "flags": [],
+ "note": "PARTIAL: the headline ratio 6.9x is not computed in code; it is derivable from subadditivity.json (measured/predicted maximum over multi-inversion rows = 6.902 at T1T4T3T5T2, i.e. POOL (T5) before UNFOLD (T2)). The script's own 'worst' key names T1T3T4T5T2 (most negative H), a different ordering. The GUE matrices are the test substrate, not a reference, so calibrator is not set."
+}

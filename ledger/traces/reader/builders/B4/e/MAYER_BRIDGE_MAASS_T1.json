@@ -1,0 +1,45 @@
+{
+ "id": "MAYER_BRIDGE_MAASS_T1",
+ "trace_status": "TRACED",
+ "verdict_statistic": "t1 = root in r of det(I + L_{1/2+ir}) (odd sector) by mpmath findroot on the GaussOperator collocation matrix, over an (N, dps) ladder; self-consistency = digits between successive ladder rungs; external check digits vs T1_REF_STR (Booker/LMFDB 21 digits); |Im r| of the root; second zero from det(I - L) (even sector).",
+ "deps": [
+  [
+   "script",
+   "thermo/maass_t1.py:main",
+   "writes thermo/maass_t1_measured.json",
+   "READER"
+  ],
+  [
+   "function",
+   "thermo/maass_t1.py:F",
+   "det(I +/- L_s) by parity",
+   "READER"
+  ],
+  [
+   "function",
+   "thermo/maass_t1.py:solve_root",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "thermo/maass_t1.py:solve_t1",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "thermo/gauss_thermo.py:GaussOperator.matrix",
+   "",
+   "READER"
+  ],
+  [
+   "data",
+   "thermo/maass_t1_measured.json",
+   "",
+   "READER"
+  ]
+ ],
+ "flags": [],
+ "note": "The reference is a literal (maass_t1.py:47, 'treated as a CHECK'). Parity corroboration by LMFDB labels is prose."
+}

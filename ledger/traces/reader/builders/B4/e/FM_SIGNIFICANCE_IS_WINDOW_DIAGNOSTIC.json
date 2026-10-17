@@ -1,0 +1,63 @@
+{
+ "id": "FM_SIGNIFICANCE_IS_WINDOW_DIAGNOSTIC",
+ "trace_status": "TRACED",
+ "verdict_statistic": "over 15 window rules (k_lo in 1..5 x upper edge {sealed threshold, k<=11, k<=16}) at n in {1024, 2048, 4096}: swing = max/min of z(beta) for the iid-vs-GUE seed-class F3 fit difference (covariance errors: 108.9x / 15.1x / 95.6x; bootstrap 98.3x / 11.4x / 42.9x) and spread = (max-min)/mean of |k*_iid - k*_gue| (6.3% / 7.8% / 6.1%); stage 3b bars C1 spread <= 0.25, C2 swing >= 3.0.",
+ "deps": [
+  [
+   "script",
+   "derivflow/stage3c_window_surface_alln.py",
+   "all-n surface; writes derivflow/stage3c_window_surface_alln.json",
+   "READER"
+  ],
+  [
+   "function",
+   "derivflow/stage3c_window_surface_alln.py:fit_f3",
+   "F3 fit (k/tau)^beta",
+   "READER"
+  ],
+  [
+   "function",
+   "derivflow/stage3c_window_surface_alln.py:kstar_of",
+   "level crossing k*",
+   "READER"
+  ],
+  [
+   "function",
+   "derivflow/stage3c_window_surface_alln.py:mask",
+   "window rule",
+   "READER"
+  ],
+  [
+   "function",
+   "derivflow/stage3c_window_surface_alln.py:_one",
+   "",
+   "READER"
+  ],
+  [
+   "script",
+   "derivflow/stage3b_window_surface.py",
+   "sealed C1/C2/C3 criteria at n=4096; writes stage3b_window_surface.json",
+   "READER"
+  ],
+  [
+   "script",
+   "derivflow/stage3d_error_model.py",
+   "covariance vs bootstrap z",
+   "READER"
+  ],
+  [
+   "script",
+   "derivflow/paper/verify_paper_numbers.py",
+   "checks the paper table numerals against banked JSON",
+   "READER"
+  ],
+  [
+   "threshold",
+   "derivflow/stage3b_window_surface.py",
+   "C1 <= 0.25, C2 >= 3.0, C3 <= 0.75",
+   "READER"
+  ]
+ ],
+ "flags": [],
+ "note": "'unstable in n under the sealed rule' = sealed z(beta) 3.80 / 3.11 / 9.31 (paper.tex:320-322). Not a spacing statistic; none of the five flags applies (the seed classes are derivflow's own iid/GUE generators, not a classifier reference)."
+}

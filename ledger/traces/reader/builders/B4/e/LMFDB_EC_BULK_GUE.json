@@ -1,0 +1,88 @@
+{
+ "id": "LMFDB_EC_BULK_GUE",
+ "trace_status": "TRACED",
+ "verdict_statistic": "bulk: argmin-of-three KS label on pooled passage-time spacings (Farey bands q_max=8, fc_ref=1, each band's spacings / band mean) of RAW (not unfolded) PARI lfunzeros heights to 200, pooled over 87 curves (748,013 spacings): best=GUE, KS_GUE 0.015. edge: two-sample KS of gamma_1 and gamma_1 * log(N)/(2pi) between root number +1 and -1 (KS 0.70 / 0.94, p ~ 0).",
+ "deps": [
+  [
+   "script",
+   "run_lmfdb_family.py",
+   "PARI ellrootno + lfunzeros(L, 200) per curve; writes data/lmfdb_zeros.json and family results",
+   "READER"
+  ],
+  [
+   "function",
+   "run_lmfdb_family.py:analytical_nns",
+   "per (p,q) band: eligible heights window, lock-threshold cut, diff/f_pll, then / band mean (line 82); pooled",
+   "READER"
+  ],
+  [
+   "function",
+   "run_lmfdb_family.py:aggregate_pool",
+   "pool by root-number group",
+   "READER"
+  ],
+  [
+   "function",
+   "run_lmfdb_family.py:classify",
+   "KS to Poisson/GOE/GUE surmises, argmin",
+   "READER"
+  ],
+  [
+   "function",
+   "run_lmfdb_family.py:ks_to",
+   "sup |F_emp - F_theory|",
+   "READER"
+  ],
+  [
+   "script",
+   "run_lmfdb_edge.py",
+   "edge test on the same zeros",
+   "READER"
+  ],
+  [
+   "function",
+   "run_lmfdb_edge.py:gamma1_normalised",
+   "gamma_1 * log(N)/(2pi)",
+   "READER"
+  ],
+  [
+   "function",
+   "run_lmfdb_edge.py:two_sample_ks",
+   "root +1 vs -1",
+   "READER"
+  ],
+  [
+   "function",
+   "run_lmfdb_edge.py:per_curve_low_spacings",
+   "edge NNS of first N zeros",
+   "READER"
+  ],
+  [
+   "data",
+   "lmfdb_ec_curvedata_0507_1029.txt",
+   "curve list (conductor <= 99)",
+   "READER"
+  ],
+  [
+   "data",
+   "data/lmfdb_zeros.json",
+   "computed zeros + root numbers",
+   "READER"
+  ]
+ ],
+ "flags": [
+  [
+   "global_mean_nonstationary",
+   "run_lmfdb_family.py:82",
+   "READER",
+   "raw zero heights are not unfolded; each band's spacings are divided by one band mean although zero density grows with height (log(N t / 2pi)) across 0-200"
+  ],
+  [
+   "spacing_only",
+   "run_lmfdb_family.py:104",
+   "READER",
+   "bulk-GUE verdict rests on NNS KS / mass03 only (the edge leg is a lowest-zero location statistic, not a spacing)"
+  ]
+ ],
+ "note": "Cited '§7.ter.4' has no heading at the pin; the content is §7.ter.1 / 7.ter.1.bis (RESULTS.md:653-769). '~10,000 zeros' matches neither the §7.ter.1 setup (87 curves x ~280 zeros to height 200) nor 748,013 pooled spacings; it matches the Phase 15 Tier 5 LMFDB pool cap N_TARGET*5 = 10,000 (run_phase15_cross_signal.py:load_lmfdb_pool), which is a different statistic (joint_q_profile band medians). PARI lfunzeros close-pair dropping is a known risk for these zeros (not checked here)."
+}

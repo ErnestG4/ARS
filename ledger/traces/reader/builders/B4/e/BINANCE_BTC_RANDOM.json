@@ -1,0 +1,100 @@
+{
+ "id": "BINANCE_BTC_RANDOM",
+ "trace_status": "TRACED",
+ "verdict_statistic": "modal quadrant over well-powered q-bands (q<=200) of joint_quadrant_diagnostic on joint_q_profile of one day of BTCUSDT trade times in SECONDS (secs - secs[0]), stride-subsampled to 2000: BL (92.5%, rep_int_q median 0.018). BL = rep_int_q < 0.10 and no RF spike.",
+ "deps": [
+  [
+   "script",
+   "run_phase15_cross_signal.py:main",
+   "Tier 5 cross-signal loop; writes data/phase15_cross_signal_joint.parquet",
+   "READER"
+  ],
+  [
+   "function",
+   "run_phase15_cross_signal.py:load_binance",
+   "first day file 2024-01-01; times in seconds from first trade; no unfolding",
+   "READER"
+  ],
+  [
+   "function",
+   "run_phase15_cross_signal.py:_subsample",
+   "stride t[::step] to 2000 events",
+   "READER"
+  ],
+  [
+   "function",
+   "arithmetic_toolkit.py:joint_q_profile",
+   "q_max=200, min_events_per_q=30; RF normalize=False on the seconds grid; passage t*a/q-1 bands with sp/sp.mean()",
+   "READER"
+  ],
+  [
+   "function",
+   "arithmetic_toolkit.py:ramanujan_fourier",
+   "indicator mode, 1 bin per second",
+   "READER"
+  ],
+  [
+   "function",
+   "arithmetic_toolkit.py:pair_correlation_full",
+   "rep_int_q on cumsum(pooled spacings)",
+   "READER"
+  ],
+  [
+   "function",
+   "arithmetic_toolkit.py:_classify",
+   "ks_gue_q",
+   "READER"
+  ],
+  [
+   "function",
+   "arithmetic_toolkit.py:joint_quadrant_diagnostic",
+   "BL/TR/BR/TL by rep_int 0.10/0.55 and RF spike factor 5",
+   "READER"
+  ],
+  [
+   "data",
+   "data/binance/spot/daily/trades/BTCUSDT/BTCUSDT-trades-2024-01-01.csv",
+   "input",
+   "READER"
+  ],
+  [
+   "data",
+   "data/phase15_cross_signal_joint.parquet",
+   "output rows",
+   "READER"
+  ],
+  [
+   "threshold",
+   "arithmetic_toolkit.py:joint_quadrant_diagnostic",
+   "rep_int_low=0.10",
+   "READER"
+  ]
+ ],
+ "flags": [
+  [
+   "joint_q_profile",
+   "run_phase15_cross_signal.py:224",
+   "READER",
+   "verdict is the joint_q_profile modal quadrant"
+  ],
+  [
+   "rf_physical_time",
+   "run_phase15_cross_signal.py:155",
+   "READER",
+   "trade times in seconds passed to joint_q_profile, whose RF runs normalize=False (arithmetic_toolkit.py:746): bins are 1 s wide; the RF-spike gate that separates BL from TL/ambiguous reads that grid"
+  ],
+  [
+   "calibrator",
+   "arithmetic_toolkit.py:828",
+   "READER",
+   "BL = rep_int_q < 0.10, a Phase 15 quadrant cut"
+  ],
+  [
+   "spacing_only",
+   "arithmetic_toolkit.py:791",
+   "READER",
+   "rep_int_q is a pair correlation of cumsum(pooled spacings); the RF-spike gate is the only non-spacing input"
+  ]
+ ],
+ "note": "Cited '§7.ter.14' at the pin is Phase 10 LLM; Binance is §7.ter.18 (week-long full_analysis, all Poisson-best super-Poissonian, run_phase14_binance.py) and the 'one trading day ... BL' reading is the Phase 15 Tier 5 row (RESULTS.md:2462). Prose 'essentially random' vs the §7.ter.18 table (mass<0.3 0.44-0.54, F(T=5) 13-41, super-Poissonian) disagree; commit 9ad46d6 calls binance BL rows 'genuine weak repulsion' (0/185 exact-0)."
+}

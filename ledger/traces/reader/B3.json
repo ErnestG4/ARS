@@ -1,0 +1,3595 @@
+{
+ "claims": [
+  {
+   "id": "FUSION_DENSITY_EARNS_DIMENSION",
+   "trace_status": "TRACED",
+   "verdict_statistic": "Two results. (1) EARNS_A_DIMENSION = compose() over bars on the per-node pairwise 'fuse' fraction (nf/nt over enabled-operator pairs): B1a distinct values >= 50, B1b top-share <= 0.60, B2 max |Spearman| vs bright/dense/odd/tonal/crit <= 0.60, B3 median within-family IQR / global IQR >= 0.30, B4 share of nodes beating < 20 Hz (MECH). (2) asymmetric corollary 4784/4784 = n_agree/n_checks of predicate p<=2B(I1) & q<=2B(I2) vs exact enumeration over 299 ratios (p,q<=22) x 4x4 index grid.",
+   "deps": [
+    [
+     "script",
+     "cross_substrate/brocot_map_dimension.py",
+     "writes cross_substrate/brocot_map_dimension.json (verdict EARNS_A_DIMENSION)",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/brocot_map_dimension.py:walk",
+     "Stern-Brocot path -> ratio",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/brocot_map_dimension.py:pair_gap",
+     "per-pair horizon status and gap",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/brocot_map_dimension.py:iqr",
+     "B3 statistic",
+     "READER"
+    ],
+    [
+     "function",
+     "$HOME/fmexplorer/brocot/phase3/partial_prediction.py:order_bound",
+     "EXTERNAL: imported from the brocot repo via sys.path, not present at the pin",
+     "READER"
+    ],
+    [
+     "data",
+     "$HOME/fmexplorer/brocot/resources/landscape_graph_16mix.json.gz",
+     "EXTERNAL input (shipped landscape graph, n_ops=16), outside the pin",
+     "READER"
+    ],
+    [
+     "threshold",
+     "reachable.py:Bar.score",
+     "bar scoring (range-checked threshold)",
+     "READER"
+    ],
+    [
+     "function",
+     "verdictlattice.py:compose",
+     "verdict head from EXISTENCE arms",
+     "READER"
+    ],
+    [
+     "data",
+     "cross_substrate/brocot_map_dimension.json",
+     "banked verdict",
+     "READER"
+    ],
+    [
+     "script",
+     "cross_substrate/brocot_asymmetric_horizon.py",
+     "writes brocot_asymmetric_horizon.json: n_checks 4784, n_agree 4784, ASYMMETRIC_COROLLARY_VERIFIED",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/brocot_asymmetric_horizon.py:truth",
+     "exact enumeration of a*r1+b*r2=0 in the box",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/brocot_asymmetric_horizon.py:predicted",
+     "the asymmetric predicate",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/brocot_asymmetric_horizon.py:witness",
+     "sufficiency witness (1250/1250)",
+     "READER"
+    ],
+    [
+     "data",
+     "cross_substrate/brocot_asymmetric_horizon.json",
+     "4784/4784",
+     "READER"
+    ]
+   ],
+   "flags": [],
+   "note": "FM-synthesis arithmetic on the shipped landscape graph; no spike-spacing engine on the path, so none of the five flags applies. order_bound and the landscape graph are external (brocot repo), not at the pin. The 4784/4784 comes from brocot_asymmetric_horizon.py, which the claim's cites do not name."
+  },
+  {
+   "id": "COHERENCESUGGEST_WRONG_IN_PRACTICE",
+   "trace_status": "TRACED",
+   "verdict_statistic": "CRITERION_WRONG_IN_PRACTICE (code label; prose drops 'CRITERION_'): fraction of enumerated shared-prefix extension candidates (bases = all L/R paths of length 1-5, tails 1..maxExtra) that fail the asymmetric reachability predicate at I_base=I_ext=I. Headline 97.5% = rate at I=0.9, maxExtra=3 (S1 bar 0.10); '100%' end = near-unity stratum [0.7,1.4] (99.7-100%), reported not scored.",
+   "deps": [
+    [
+     "script",
+     "cross_substrate/brocot_suggest_census.py",
+     "writes cross_substrate/brocot_suggest_census.json",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/brocot_suggest_census.py:walk",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/brocot_suggest_census.py:paths",
+     "the engine's candidate construction re-implemented in Python",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/brocot_suggest_census.py:reachable",
+     "p<=2B(I_base) and q<=2B(I_ext)",
+     "READER"
+    ],
+    [
+     "function",
+     "$HOME/fmexplorer/brocot/phase3/partial_prediction.py:order_bound",
+     "EXTERNAL: imported from the brocot repo via sys.path, not present at the pin",
+     "READER"
+    ],
+    [
+     "threshold",
+     "reachable.py:Bar.score",
+     "bar scoring (range-checked threshold)",
+     "READER"
+    ],
+    [
+     "function",
+     "verdictlattice.py:compose",
+     "verdict head from EXISTENCE arms",
+     "READER"
+    ],
+    [
+     "data",
+     "cross_substrate/brocot_suggest_census.json",
+     "rate_at_I09_mx3 = 0.9753",
+     "READER"
+    ],
+    [
+     "data",
+     "threadledger.py",
+     "LANDED row note: 97.5% pool, near-unity 99.7-100%",
+     "READER"
+    ]
+   ],
+   "flags": [],
+   "note": "Census of the candidate POOL (re-implemented enumeration), not CoherenceSuggest.h itself (C++ source is outside the pin) and not the topN shown; the script says a pool rate is an upper bound. Rates range 94.1-97.5% over the 12 (I, maxExtra) cells; '97.5-100%' quotes the I=0.9 cell plus the near-unity stratum."
+  },
+  {
+   "id": "COHERENCE_RANKING_ORDER_DEPENDENT",
+   "trace_status": "TRACED",
+   "verdict_statistic": "(a) ORDER_DEPENDENT_NO_CONVENTION_DETECTED = amendment-1(ii) relabel of the sealed head COLUMN_IS_CONDITIONED_ON_ROUTING: W1 swap-sensitive share n_sens/n_pairs = 69097/1140006 = 0.0606 (bar 0.05) and W3 median |fusion-density change| met, W2 |alignment-0.5| not met. (b) RANKING_PARTLY_DEPENDS_ON_EXACT_COINCIDENCE = verdict_amended (amendment 2, jurisdiction arm re-roled as EXISTENCE) where C2 exact_share_of_shared = 0.649 of topN shared energy from a Python re-implementation of Coherence.h::score; the sealed-role head is RANKING_DOES_NOT_DEPEND_ON_EXACT_COINCIDENCE.",
+   "deps": [
+    [
+     "script",
+     "cross_substrate/brocot_index_routing.py",
+     "writes brocot_index_routing.json (verdict + verdict_amended)",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/brocot_index_routing.py:walk",
+     "",
+     "READER"
+    ],
+    [
+     "script",
+     "cross_substrate/brocot_suggest_score_census.py",
+     "writes brocot_suggest_score_census.json (n_cases 300, seed 20260825)",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/brocot_suggest_score_census.py:score",
+     "re-implementation of Coherence.h::score with exactness split, 12-cent bins",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/brocot_suggest_score_census.py:reachable_any",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/brocot_suggest_score_census.py:tails",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "$HOME/fmexplorer/brocot/phase3/partial_prediction.py:order_bound",
+     "EXTERNAL: imported from the brocot repo via sys.path, not present at the pin",
+     "READER"
+    ],
+    [
+     "data",
+     "$HOME/fmexplorer/brocot/resources/landscape_graph_16mix.json.gz",
+     "EXTERNAL input (shipped landscape graph, n_ops=16), outside the pin",
+     "READER"
+    ],
+    [
+     "threshold",
+     "reachable.py:Bar.score",
+     "bar scoring (range-checked threshold)",
+     "READER"
+    ],
+    [
+     "function",
+     "verdictlattice.py:compose",
+     "verdict head from EXISTENCE arms",
+     "READER"
+    ],
+    [
+     "data",
+     "cross_substrate/brocot_index_routing.json",
+     "swap_sensitive_share 0.0606",
+     "READER"
+    ],
+    [
+     "data",
+     "cross_substrate/brocot_suggest_score_census.json",
+     "exact_share_of_shared 0.649",
+     "READER"
+    ]
+   ],
+   "flags": [],
+   "note": "Prose says '6.1% of unequal-index pairs'; code denominator is ALL scored enabled pairs (n_pairs = 1,140,006, brocot_index_routing.py:179 w1 = n_sens / n_pairs), equal-index pairs included; over unequal-index pairs (n_unequal_index 1,121,650) the share would be 6.16%. Both quoted labels are amended heads, not the sealed lattice heads, which the scripts also print."
+  },
+  {
+   "id": "TRUNCATED_BUTTERFLY_NOT_SHIPPABLE",
+   "trace_status": "PARTIAL",
+   "verdict_statistic": "Code verdict is MAP_TRACKS_THE_TRUNCATION (compose over H1 matched-minus-mismatched |rho| gap, H4 matched |rho| floor 0.05, H2 shuffled-field null, H3) on 4000 sampled nodes, primary field crit. 'weak/one-field, not shippable' is a judgement in threadledger.py (note 'WEAK AND ONE-FIELD. matched-mismatched +0.0434 on crit'), not a code verdict.",
+   "deps": [
+    [
+     "script",
+     "cross_substrate/brocot_truncated_butterfly.py",
+     "writes brocot_truncated_butterfly.json (verdict MAP_TRACKS_THE_TRUNCATION)",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/brocot_truncated_butterfly.py:prom",
+     "prominence (q<=60 cap)",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/brocot_truncated_butterfly.py:parent",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/brocot_truncated_butterfly.py:rho",
+     "Spearman",
+     "READER"
+    ],
+    [
+     "data",
+     "$HOME/fmexplorer/brocot/resources/landscape_graph_16mix.json.gz",
+     "EXTERNAL input (shipped landscape graph, n_ops=16), outside the pin",
+     "READER"
+    ],
+    [
+     "threshold",
+     "reachable.py:Bar.score",
+     "bar scoring (range-checked threshold)",
+     "READER"
+    ],
+    [
+     "function",
+     "verdictlattice.py:compose",
+     "verdict head from EXISTENCE arms",
+     "READER"
+    ],
+    [
+     "data",
+     "threadledger.py",
+     "row note at threadledger.py:237 'WEAK AND ONE-FIELD'",
+     "READER"
+    ]
+   ],
+   "flags": [],
+   "note": "Prose-vs-code: the banked head is the positive MAP_TRACKS_THE_TRUNCATION; 'not shippable' is the ledger's reading of a +0.0434 effect on one field. No code computes shippability."
+  },
+  {
+   "id": "REACHABILITY_FILTER_INAUDIBLE",
+   "trace_status": "TRACED",
+   "verdict_statistic": "FILTER_OPTIMISES_AN_INAUDIBLE_PROPERTY = fails-head of compose over F1 mean Jaccard(shipped vs filtered topN), F2 audible coincidences per suggestion filtered minus shipped (bar 0.10), F3 brute-force agreement. +2.1% = audible_gain at margin 0 dB, sigma_scale 1.0 (ERB); +19.9% = the sweep cell margin 0 dB, sigma_scale 0.4 (ERB/2.5): 0.334 - 0.135.",
+   "deps": [
+    [
+     "script",
+     "cross_substrate/brocot_filter_worth_it.py",
+     "writes brocot_filter_worth_it.json (n_cases 220, seed 20260826)",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/brocot_filter_worth_it.py:score",
+     "Coherence.h score re-implementation",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/brocot_filter_worth_it.py:reach",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/brocot_filter_worth_it.py:reach_brute",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/brocot_filter_worth_it.py:erb_w",
+     "Glasberg-Moore ERB",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/brocot_filter_worth_it.py:pair_audible",
+     "relative masking per pair (pair's own 2-op lattice only)",
+     "READER"
+    ],
+    [
+     "function",
+     "modelparams.py:Model.seal",
+     "instrument params TESTED/DECLARED",
+     "READER"
+    ],
+    [
+     "data",
+     "$HOME/fmexplorer/brocot/resources/landscape_graph_16mix.json.gz",
+     "EXTERNAL input (shipped landscape graph, n_ops=16), outside the pin",
+     "READER"
+    ],
+    [
+     "threshold",
+     "reachable.py:Bar.score",
+     "bar scoring (range-checked threshold)",
+     "READER"
+    ],
+    [
+     "function",
+     "verdictlattice.py:compose",
+     "verdict head from EXISTENCE arms",
+     "READER"
+    ],
+    [
+     "data",
+     "cross_substrate/brocot_filter_worth_it.json",
+     "audible_gain 0.0208; sweep margin=0,sigma=0.4 gain 0.199",
+     "READER"
+    ],
+    [
+     "data",
+     "cross_substrate/brocot_filter_worth_it_regraph.json",
+     "later regraph: audible_gain 0.0155 (pinned graph)",
+     "READER"
+    ]
+   ],
+   "flags": [],
+   "note": "The regraph artifact (written by the criterion_scope scripts) gives audible_gain 0.0155, not 0.021; the prose quotes the original artifact. 'the C++ change did not ship' is not a code fact at the pin."
+  },
+  {
+   "id": "EPS_HORIZON_OVERSTATES_AUDIBILITY",
+   "trace_status": "TRACED",
+   "verdict_statistic": "EPS_HORIZON_OVERSTATES_AUDIBILITY: of n_below_horizon = 13 ratios in [7/10, 7/5] at I=0.9, regions_surviving_at_40db = 3 whose strongest witness coincidence clears a -40 dB floor relative to the reference.",
+   "deps": [
+    [
+     "script",
+     "cross_substrate/brocot_audible_horizon.py",
+     "writes brocot_audible_horizon.json",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/brocot_audible_horizon.py:strongest",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/brocot_audible_horizon.py:witness_level",
+     "witness coincidence level in dB",
+     "READER"
+    ],
+    [
+     "function",
+     "$HOME/fmexplorer/brocot/phase3/partial_prediction.py:order_bound",
+     "EXTERNAL: imported from the brocot repo via sys.path, not present at the pin",
+     "READER"
+    ],
+    [
+     "threshold",
+     "reachable.py:Bar.score",
+     "bar scoring (range-checked threshold)",
+     "READER"
+    ],
+    [
+     "function",
+     "verdictlattice.py:compose",
+     "verdict head from EXISTENCE arms",
+     "READER"
+    ],
+    [
+     "data",
+     "cross_substrate/brocot_audible_horizon.json",
+     "13 -> 3",
+     "READER"
+    ]
+   ],
+   "flags": [],
+   "note": "Chosen dB floor (40) is a declared parameter; superseded by the masking criterion (MASKING_DERIVED_HORIZON)."
+  },
+  {
+   "id": "MASKING_DERIVED_HORIZON",
+   "trace_status": "TRACED",
+   "verdict_statistic": "MASKING_GIVES_A_DERIVED_HORIZON: count of the 13 below-horizon ratios at I=0.9 whose witness coincidence clears Glasberg-Moore relative masking at 0 dB margin (bar <= 12), plus margin-swing stability and width_sensitivity table. Code count at I=0.9 is 1 of 13 (the survivor is alpha=1); 'zero of the 12 non-degenerate' is Amendment 2 in the docstring excluding alpha=1.",
+   "deps": [
+    [
+     "script",
+     "cross_substrate/brocot_masked_horizon.py",
+     "writes brocot_masked_horizon.json",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/brocot_masked_horizon.py:erb_w",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/brocot_masked_horizon.py:lattice",
+     "2-op sideband lattice",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/brocot_masked_horizon.py:audible",
+     "Gaussian sigma=ERB*width_scale masking test",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/brocot_masked_horizon.py:witness_audible",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "reachable.py:edge_probe",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "$HOME/fmexplorer/brocot/phase3/partial_prediction.py:order_bound",
+     "EXTERNAL: imported from the brocot repo via sys.path, not present at the pin",
+     "READER"
+    ],
+    [
+     "threshold",
+     "reachable.py:Bar.score",
+     "bar scoring (range-checked threshold)",
+     "READER"
+    ],
+    [
+     "function",
+     "verdictlattice.py:compose",
+     "verdict head from EXISTENCE arms",
+     "READER"
+    ],
+    [
+     "data",
+     "cross_substrate/brocot_masked_horizon.json",
+     "bars: 'audible ratios at 0 dB margin' value 1 of 13",
+     "READER"
+    ]
+   ],
+   "flags": [],
+   "note": "The corrected headline (0/12) is a re-reading of the banked count (1/13, the one survivor alpha=1) stated in the docstring at brocot_masked_horizon.py:100-118; the code does not exclude alpha=1, so the banked number is 1/13. Consistent, but the 0/12 itself is not a code output."
+  },
+  {
+   "id": "CUE_IS_PRESENT_THROUGHOUT",
+   "trace_status": "TRACED",
+   "verdict_statistic": "CUE_IS_PRESENT_THROUGHOUT = fails-head of compose (holds ABSENCE_IS_A_DELIVERY_FLOOR): per non-degenerate ratio, beat-band SNR (dB) of the rendered FM tone at the witness beat frequency, at render floors 1e-4/1e-6/1e-9 x float64/int16; presence = SNR above 6 dB. Range 21-101 dB across rows.",
+   "deps": [
+    [
+     "script",
+     "cross_substrate/brocot_cue_presence.py",
+     "writes brocot_cue_presence.json",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/brocot_cue_presence.py:partials",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/brocot_cue_presence.py:render",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/brocot_cue_presence.py:cue_snr",
+     "beat-band SNR",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/brocot_cue_presence.py:witness_beat",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/brocot_cue_presence.py:present",
+     "",
+     "READER"
+    ],
+    [
+     "threshold",
+     "reachable.py:Bar.score",
+     "bar scoring (range-checked threshold)",
+     "READER"
+    ],
+    [
+     "function",
+     "verdictlattice.py:compose",
+     "verdict head from EXISTENCE arms",
+     "READER"
+    ],
+    [
+     "data",
+     "cross_substrate/brocot_cue_presence.json",
+     "rows[*] SNR per floor",
+     "READER"
+    ]
+   ],
+   "flags": [],
+   "note": "The 97-vs-34 correlation demoted 'to unexplained' is a reading; no code computes that demotion."
+  },
+  {
+   "id": "SKIP_STRUCTURE_REAL_MECHANISM_UNRESOLVED",
+   "trace_status": "TRACED",
+   "verdict_statistic": "SKIP_STRUCTURE_IS_REAL_MECHANISM_UNRESOLVED = verdict_amended (amendments 1-2); sealed head is SKIPS_TRACK_SALIENCE. Statistic: |Spearman rho| of modulation-spectrum concentration (9 configs: participation_ratio/gini/top_band_share x 0.5/1/2 Hz) vs listener answer rate; S1 >= 0.60, S2 concentration minus total-energy |rho| >= 0.20 (rival), S3 bootstrap CI. Pre-registrable participation_ratio|1.0 rho = 0.418 misses 0.60; selected max 0.749 clears; energy rival 0.621 also clears S1.",
+   "deps": [
+    [
+     "script",
+     "cross_substrate/brocot_cue_salience.py",
+     "writes brocot_cue_salience.json",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/brocot_cue_salience.py:render",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/brocot_cue_salience.py:diffspec",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/brocot_cue_salience.py:concentration",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/brocot_cue_salience.py:rho",
+     "Spearman vs answer rate",
+     "READER"
+    ],
+    [
+     "data",
+     "listener answer rates (Stage B trials)",
+     "input; produced by cross_substrate/brocot_stageb_* scripts",
+     "READER"
+    ],
+    [
+     "threshold",
+     "reachable.py:Bar.score",
+     "bar scoring (range-checked threshold)",
+     "READER"
+    ],
+    [
+     "function",
+     "verdictlattice.py:compose",
+     "verdict head from EXISTENCE arms",
+     "READER"
+    ],
+    [
+     "data",
+     "cross_substrate/brocot_cue_salience.json",
+     "preregistrable_rho 0.418, energy_best 0.621",
+     "READER"
+    ]
+   ],
+   "flags": [],
+   "note": "Quoted label is the amended head; the sealed lattice head (SKIPS_TRACK_SALIENCE) is also banked."
+  },
+  {
+   "id": "BROCOT_ADVERSARIAL_REVIEW",
+   "trace_status": "NOT_APPLICABLE",
+   "verdict_statistic": "none (review of the arc's guards); the one number, '468 flips' -> 234 distinct across 78 ratios, is asymmetric_flips / asymmetric_flip_distinct_ratios",
+   "deps": [
+    [
+     "script",
+     "cross_substrate/brocot_asymmetric_horizon.py",
+     "asymmetric_flips 234 over 78 distinct ratios after the unordered-index-pair dedupe (key on min/max I)",
+     "READER"
+    ],
+    [
+     "data",
+     "cross_substrate/brocot_asymmetric_horizon.json",
+     "asymmetric_flips 234, asymmetric_flip_distinct_ratios 78",
+     "READER"
+    ],
+    [
+     "function",
+     "verdictlattice.py:compose",
+     "verdict head from EXISTENCE arms",
+     "READER"
+    ]
+   ],
+   "flags": [],
+   "note": "Method/discipline statement; the 6x double-count correction is visible in brocot_asymmetric_horizon.py's dedupe comment."
+  },
+  {
+   "id": "INFRA_RULINGS_AS_CODE",
+   "trace_status": "NOT_APPLICABLE",
+   "verdict_statistic": "none (guard-module inventory); 'board 25/25' is a count of passing verify scripts at that date",
+   "deps": [
+    [
+     "script",
+     "verify_all.py",
+     "the board runner",
+     "READER"
+    ],
+    [
+     "script",
+     "threadledger.py",
+     "QUEUED/LANDED/DROPPED rows",
+     "READER"
+    ],
+    [
+     "function",
+     "verdictlattice.py:compose",
+     "verdict head from EXISTENCE arms",
+     "READER"
+    ],
+    [
+     "threshold",
+     "reachable.py:Bar.score",
+     "bar scoring (range-checked threshold)",
+     "READER"
+    ],
+    [
+     "function",
+     "modelparams.py:swept",
+     "",
+     "READER"
+    ]
+   ],
+   "flags": [],
+   "note": "The board count is date-dependent (later 41/41, 47->54); not recomputed at the pin."
+  },
+  {
+   "id": "MODELPARAMS_SELECTION_PENALTY",
+   "trace_status": "TRACED",
+   "verdict_statistic": "selection_penalty = |max config value| - |prereg config value| returned by modelparams.swept: 0.749 (participation_ratio|0.5) - 0.418 (participation_ratio|1.0) = +0.331, on the cue_salience rho table.",
+   "deps": [
+    [
+     "function",
+     "modelparams.py:swept",
+     "returns selection_penalty",
+     "READER"
+    ],
+    [
+     "script",
+     "modelparams.py",
+     "self-test block (modelparams.py:253) calls swept() on the 'real table'",
+     "READER"
+    ],
+    [
+     "data",
+     "cross_substrate/brocot_cue_salience.json",
+     "rho_candidates (source of the table)",
+     "READER"
+    ],
+    [
+     "script",
+     "cross_substrate/brocot_cue_salience.py",
+     "computes the nine rhos",
+     "READER"
+    ]
+   ],
+   "flags": [],
+   "note": "The 'real table' in modelparams.py:253-258 is TYPED as 3-decimal literals copied from brocot_cue_salience.json, not read from the artifact (agrees to rounding: 0.7487 / 0.4176)."
+  },
+  {
+   "id": "SURVEY_FILING_LATENESS",
+   "trace_status": "NOT_APPLICABLE",
+   "verdict_statistic": "none (filing-discipline note: D4 executed 23 days late)",
+   "deps": [],
+   "flags": [],
+   "note": "Discipline statement; no statistic."
+  },
+  {
+   "id": "FITTED_PARAM_STANDS_IN_PATTERN",
+   "trace_status": "NOT_APPLICABLE",
+   "verdict_statistic": "none (pattern statement over the approximability F-cells and derivflow C2; see APPROX_GENUS_EXPONENT_NOT_EMPIRICAL and DERIVFLOW_TAU_UNSAFE_USE_KSTAR)",
+   "deps": [
+    [
+     "script",
+     "approximability/F_oscillation_amendment.py",
+     "",
+     "READER"
+    ],
+    [
+     "script",
+     "derivflow/gue_isoconfig_kstar_amendment.py",
+     "",
+     "READER"
+    ]
+   ],
+   "flags": [],
+   "note": "Method statement; the two instances are traced under their own claims."
+  },
+  {
+   "id": "APPROX_GENUS_EXPONENT_NOT_EMPIRICAL",
+   "trace_status": "TRACED",
+   "verdict_statistic": "No verdict lattice (POST-HOC, UNSEALED amendment). identity_max_error = max over 212 curves (genus 1 n=57 elliptic, genus 2 n=155, p in {7..29}, vmax 12) of |fitted log-residual slope ratio - (1 - trend(log10 oscillation)/(0.5 log10 p))| = 2.77e-3; gates_hold = 212 (rh_gate and hasse_weil_gate); oscillation_amplitude_ratio = mean |trend| genus 2 / genus 1 = 0.0653/0.00608 = 10.74.",
+   "deps": [
+    [
+     "script",
+     "approximability/F_oscillation_amendment.py",
+     "writes approximability/F_oscillation_amendment.json",
+     "READER"
+    ],
+    [
+     "function",
+     "approximability/ff_curve.py:g1_Nv",
+     "point counts N_v, genus 1",
+     "READER"
+    ],
+    [
+     "function",
+     "approximability/ff_curve.py:g2_Nv",
+     "point counts N_v, genus 2",
+     "READER"
+    ],
+    [
+     "function",
+     "approximability/ff_curve.py:rh_gate",
+     "|alpha_i| = sqrt(p) check",
+     "READER"
+    ],
+    [
+     "function",
+     "approximability/ff_curve.py:hasse_weil_gate",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "approximability/F_oscillation_amendment.py:squarefree",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "approximability/F_oscillation_amendment.py:theil_sen",
+     "trend estimator",
+     "READER"
+    ],
+    [
+     "function",
+     "approximability/F_oscillation_amendment.py:analyse",
+     "ratio, oscillation trend, identity error",
+     "READER"
+    ],
+    [
+     "data",
+     "approximability/F_oscillation_amendment.json",
+     "identity_max_error 0.00277, n_curves 212, ratio 10.74",
+     "READER"
+    ],
+    [
+     "script",
+     "approximability/F_reproduce.py",
+     "prior cell: genus_gap 0.1138 (vmax 6)",
+     "READER"
+    ],
+    [
+     "script",
+     "approximability/F_genus_exponent.py",
+     "prior cell: 0.0800 (Theil-Sen)",
+     "READER"
+    ],
+    [
+     "script",
+     "approximability/F_window_exponent.py",
+     "prior cell: gap moved 0.0049 vs 0.01 bar",
+     "READER"
+    ]
+   ],
+   "flags": [],
+   "note": "Finite-field curve arithmetic, no spacing engine; no flag applies. The amendment is explicitly post-hoc and unsealed; it moves no banked verdict."
+  },
+  {
+   "id": "MORNING_F_NUMBERS_DO_NOT_REPLICATE",
+   "trace_status": "TRACED",
+   "verdict_statistic": "SESSION_F_CLAIMS_DO_NOT_REPLICATE (F_reproduce.py compose): rate_ratio per genus on an independent 212-curve family at vmax 6 (g1 1.0008, g2 1.1147) vs banked MORNING_F values (0.9748, 0.9583); genus_gap 0.1138 vs 0.05 tol. Hasse-Weil 212/212 and RH 212/212 replicate.",
+   "deps": [
+    [
+     "script",
+     "approximability/F_reproduce.py",
+     "writes approximability/F_reproduce.json",
+     "READER"
+    ],
+    [
+     "function",
+     "approximability/F_reproduce.py:poly_gcd_deg",
+     "squarefree test",
+     "READER"
+    ],
+    [
+     "function",
+     "approximability/F_reproduce.py:rate_ratio",
+     "log-slope fit of log10|N_n/p^n - 1| vs n",
+     "READER"
+    ],
+    [
+     "function",
+     "approximability/ff_curve.py:g1_Nv",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "approximability/ff_curve.py:g2_Nv",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "approximability/ff_curve.py:rh_gate",
+     "",
+     "READER"
+    ],
+    [
+     "data",
+     "approximability/F_results.json",
+     "the banked Session F numbers being compared",
+     "READER"
+    ],
+    [
+     "data",
+     "approximability/F_reproduce.json",
+     "",
+     "READER"
+    ],
+    [
+     "script",
+     "approximability/F_oscillation_amendment.py",
+     "the genus-independence-is-correct-arithmetic half",
+     "READER"
+    ],
+    [
+     "function",
+     "verdictlattice.py:compose",
+     "verdict head",
+     "READER"
+    ]
+   ],
+   "flags": [],
+   "note": "'correct about the arithmetic' is from F_oscillation_amendment.json reading; 'numbers do not replicate' is F_reproduce's verdict. F_results.json's own generator is not identified here."
+  },
+  {
+   "id": "DERIVFLOW_TAU_UNSAFE_USE_KSTAR",
+   "trace_status": "TRACED",
+   "verdict_statistic": "(a) slowest-bin k* (fitted curve crossing KSTAR_LEVEL=1e-2) ratio K_COND=2 / K_COND=1 from the banked per-bin fits: iid 13.631/13.510 = 1.009, gue 7.039/6.754 = 1.042 vs C2's 1.5 bar (C2 itself, a cross-form tau ratio, MISSED at 1.897 and stays missed). (b) census: k* strictly decreasing across bins in 4 of 5 conditionings; tau ordering in 1 of those 4. No verdict moves.",
+   "deps": [
+    [
+     "script",
+     "derivflow/gue_isoconfig_adapted.py",
+     "sealed cell; writes gue_isoconfig_adapted.json (C2 miss)",
+     "READER"
+    ],
+    [
+     "function",
+     "derivflow/gue_isoconfig_adapted.py:run_arm",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "derivflow/step2_env_decomposition.py:per_root_ratios",
+     "per-root r = min/max adjacent unfolded gaps, binned by environment",
+     "READER"
+    ],
+    [
+     "function",
+     "derivflow/science_rate_question.py:fit_ladder",
+     "AICc selection among F1/F2/F3 (form selected per bin)",
+     "READER"
+    ],
+    [
+     "script",
+     "derivflow/gue_isoconfig_kstar_amendment.py",
+     "post-hoc; writes gue_isoconfig_kstar_amendment.json",
+     "READER"
+    ],
+    [
+     "function",
+     "derivflow/gue_isoconfig_kstar_amendment.py:kstar",
+     "level crossing per form",
+     "READER"
+    ],
+    [
+     "function",
+     "derivflow/gue_isoconfig_kstar_amendment.py:arm",
+     "",
+     "READER"
+    ],
+    [
+     "script",
+     "derivflow/tau_vs_kstar_census.py",
+     "post-hoc census; writes tau_vs_kstar_census.json",
+     "READER"
+    ],
+    [
+     "function",
+     "derivflow/tau_vs_kstar_census.py:arm_kstar",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "derivflow/tau_vs_kstar_census.py:strictly_decreasing",
+     "",
+     "READER"
+    ],
+    [
+     "threshold",
+     "derivflow/science_rate_question.py:KSTAR_LEVEL",
+     "1e-2",
+     "READER"
+    ],
+    [
+     "function",
+     "derivflow/track0_harness.py:diff_step",
+     "polynomial differentiation step (root flow)",
+     "READER"
+    ],
+    [
+     "unfolding",
+     "derivflow/track0_iid_scaling.py:reference_cdf",
+     "free-convolution reference CDF of the seed at s=k/n",
+     "READER"
+    ],
+    [
+     "function",
+     "derivflow/free_conv.py:F_empirical",
+     "empirical seed CDF",
+     "READER"
+    ],
+    [
+     "function",
+     "derivflow/track0_harness.py:bulk_idx",
+     "central bulk window",
+     "READER"
+    ],
+    [
+     "statistic",
+     "derivflow/track0_harness.py:rtilde",
+     "mean adjacent-gap ratio min/max",
+     "READER"
+    ]
+   ],
+   "flags": [
+    [
+     "spacing_only",
+     "derivflow/step2_env_decomposition.py:60",
+     "READER",
+     "per-bin curves are the per-root nearest-neighbour gap ratio; k*/tau are fit parameters of its decay"
+    ]
+   ],
+   "note": "Both amendment cells are post-hoc/unsealed by their own statement; 'PROSE now quotes k*' not checked."
+  },
+  {
+   "id": "PREMISE_ARMS_COST_OF_FINDING",
+   "trace_status": "NOT_APPLICABLE",
+   "verdict_statistic": "none (discipline statement); 0/80, 0/10, 0/16, 0/40 are PREMISE-arm mismatch counts in the night's cells, not individually traced",
+   "deps": [],
+   "flags": [],
+   "note": "Counts not attributed to specific cells in the prose; not traced."
+  },
+  {
+   "id": "BOARD_41_GUARD_CENSUS",
+   "trace_status": "NOT_APPLICABLE",
+   "verdict_statistic": "none (board inventory); 'guard census fails if a consumed guard drops to zero' = verify_guard_usage.py over guard_usage_census.json",
+   "deps": [
+    [
+     "script",
+     "guard_usage_census.py",
+     "writes guard_usage_census.json",
+     "READER"
+    ],
+    [
+     "script",
+     "verify_guard_usage.py",
+     "board row",
+     "READER"
+    ],
+    [
+     "script",
+     "verify_all.py",
+     "board runner (41/41 at that date)",
+     "READER"
+    ],
+    [
+     "script",
+     "railed.py",
+     "named as a codified rule with no call sites",
+     "READER"
+    ]
+   ],
+   "flags": [],
+   "note": "Infrastructure statement; the 'live rail unflagged in the bridge arc' is not detailed or traced."
+  },
+  {
+   "id": "RECERT_INSTRUMENT_SOUND_GATE_D",
+   "trace_status": "PARTIAL",
+   "verdict_statistic": "NO_RESOLVABLE_BANDWIDTH_BIAS_AT_THE_SCIENCES_OPERATING_POINT (recert_bias_surface.py compose): Richardson-read relative bias of 1-<r~> against Gate D's exact truth (2/sqrt(pi))*eta on a disordered perturbed lattice, n=4096, 16 reps, across eps/Delta 0.125-4.5; the 0.79% is Gate D's 1-sigma detectable_bias at that window (gate_resolution). The ~2e-5 absolute edge offset comes from Stage 2a (recert_section_sweep.py, verdict FLATNESS_IS_AN_ARTIFACT_OF_THE_CENTRAL_WINDOW) as re-read in RECERT_CORRECTIONS.md item 5.",
+   "deps": [
+    [
+     "script",
+     "derivflow/recert_bias_surface.py",
+     "Stage 1; writes recert_bias_surface.json",
+     "READER"
+    ],
+    [
+     "function",
+     "derivflow/recert_bias_surface.py:config",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "derivflow/recert_bias_surface.py:read_arms",
+     "raw and Richardson arms",
+     "READER"
+    ],
+    [
+     "function",
+     "derivflow/recert_bias_surface.py:mu_s_quantile",
+     "",
+     "READER"
+    ],
+    [
+     "calibrator",
+     "knownanswer.py:exact_statistic",
+     "Gate D truth 1-<r~> = (2/sqrt(pi)) eta",
+     "READER"
+    ],
+    [
+     "function",
+     "knownanswer.py:perturbed_lattice",
+     "",
+     "READER"
+    ],
+    [
+     "threshold",
+     "knownanswer.py:detectable_bias",
+     "1-sigma resolution (0.792%)",
+     "READER"
+    ],
+    [
+     "script",
+     "derivflow/recert_section_sweep.py",
+     "Stage 2a; centre_bias, outer_bias, edge_position",
+     "READER"
+    ],
+    [
+     "function",
+     "derivflow/recert_section_sweep.py:section_idx",
+     "has the clamp bug named in RECERT_CORRECTIONS item 6",
+     "READER"
+    ],
+    [
+     "unfolding",
+     "derivflow/track0_iid_scaling.py:reference_cdf",
+     "",
+     "READER"
+    ],
+    [
+     "statistic",
+     "derivflow/track0_harness.py:rtilde",
+     "",
+     "READER"
+    ],
+    [
+     "data",
+     "derivflow/RECERT_CORRECTIONS.md",
+     "items 1 and 5: |bias| < 0.79% statement; ~2e-5 absolute offset",
+     "READER"
+    ],
+    [
+     "threshold",
+     "reachable.py:Bar.score",
+     "bar scoring",
+     "READER"
+    ],
+    [
+     "function",
+     "verdictlattice.py:compose",
+     "verdict head",
+     "READER"
+    ]
+   ],
+   "flags": [
+    [
+     "spacing_only",
+     "derivflow/track0_harness.py:110",
+     "READER",
+     "the instrument certified is the 1-<r~> nearest-neighbour gap-ratio readout"
+    ]
+   ],
+   "note": "Gate D is the repo's own known-answer construction (knownanswer.py), not signal_gen/Phase 9, so the calibrator flag is not set. The '~2e-5 fixed absolute offset' reading is 'verified separately' in RECERT_CORRECTIONS.md with no committed generator found at the pin -> PARTIAL."
+  },
+  {
+   "id": "RECERT_STAGE2B_INVALID_2C_PARKED",
+   "trace_status": "PARTIAL",
+   "verdict_statistic": "Stage 2b: INVALID from recert_finite_seed.py compose (PREMISE P2 'the finite reference converges to the limit' fails: limit_gap 14.96, fitted_exponent -0.58) -- the cell's premise, not its head. Stage 2c: no code at the pin.",
+   "deps": [
+    [
+     "script",
+     "derivflow/recert_finite_seed.py",
+     "Stage 2b; writes recert_finite_seed.json (verdict INVALID, runtime 25766 s)",
+     "READER"
+    ],
+    [
+     "function",
+     "derivflow/recert_finite_seed.py:sc_sample",
+     "finite semicircle seed",
+     "READER"
+    ],
+    [
+     "function",
+     "derivflow/recert_finite_seed.py:sc_cdf",
+     "",
+     "READER"
+    ],
+    [
+     "calibrator",
+     "knownanswer.py:exact_statistic",
+     "truth held exact",
+     "READER"
+    ],
+    [
+     "data",
+     "derivflow/MORNING_2026_09_14.md",
+     "Stage 2c parked: seven constructions (prose only)",
+     "READER"
+    ],
+    [
+     "threshold",
+     "reachable.py:Bar.score",
+     "bar scoring",
+     "READER"
+    ],
+    [
+     "function",
+     "verdictlattice.py:compose",
+     "verdict head",
+     "READER"
+    ]
+   ],
+   "flags": [
+    [
+     "spacing_only",
+     "derivflow/track0_harness.py:110",
+     "READER",
+     "1-<r~> readout"
+    ]
+   ],
+   "note": "The seven Stage 2c constructions and their failure taxonomy appear only in prose (MORNING_2026_09_14.md:98, EPISTEMIC_STATE.md:2547); no generator for them at the pin."
+  },
+  {
+   "id": "RATE_SEED_DEPENDENT_SURVIVES_KSTAR",
+   "trace_status": "TRACED",
+   "verdict_statistic": "SEPARATION_ROBUST_AND_SIGNIFICANCE_WINDOW_DEPENDENT_AT_EVERY_N (stage3c compose): C1 worst-over-n (max-min)/mean of |k*_iid - k*_gue| across 15 window rules (5 k_lo x 3 upper rules) = 0.0625/0.0780/0.0614 at n=1024/2048/4096 (bar <= 0.25). '5 sigma' = per-cell z_kstar = sep / bootstrap se (min 16.9 over 45 cells); not a bar. Fits are F3 on the 16-replicate mean 1-<r~> ladder.",
+   "deps": [
+    [
+     "script",
+     "derivflow/stage3c_window_surface_alln.py",
+     "writes stage3c_window_surface_alln.json",
+     "READER"
+    ],
+    [
+     "function",
+     "derivflow/stage3c_window_surface_alln.py:_one",
+     "recovers flows at n=1024, 2048",
+     "READER"
+    ],
+    [
+     "function",
+     "derivflow/stage3c_window_surface_alln.py:fit_f3",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "derivflow/stage3c_window_surface_alln.py:kstar_of",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "derivflow/stage3c_window_surface_alln.py:mask",
+     "window rule",
+     "READER"
+    ],
+    [
+     "script",
+     "derivflow/stage3b_window_surface.py",
+     "n=4096 surface, reproduced (P3)",
+     "READER"
+    ],
+    [
+     "data",
+     "derivflow/stage3_commensurable_window.json",
+     "banked n=4096 per-replicate curves",
+     "READER"
+    ],
+    [
+     "data",
+     "derivflow/science_dense_grid.json",
+     "the sealed science bank",
+     "READER"
+    ],
+    [
+     "function",
+     "derivflow/science_rate_question.py:gue_seed",
+     "own DE beta=2 tridiagonal seed (not signal_gen)",
+     "READER"
+    ],
+    [
+     "function",
+     "derivflow/science_rate_question.py:one_flow",
+     "repeated diff_step; records 1-<r~> on the bulk per k",
+     "READER"
+    ],
+    [
+     "function",
+     "derivflow/track0_harness.py:diff_step",
+     "polynomial differentiation step (root flow)",
+     "READER"
+    ],
+    [
+     "unfolding",
+     "derivflow/track0_iid_scaling.py:reference_cdf",
+     "free-convolution reference CDF of the seed at s=k/n",
+     "READER"
+    ],
+    [
+     "function",
+     "derivflow/free_conv.py:F_empirical",
+     "empirical seed CDF",
+     "READER"
+    ],
+    [
+     "function",
+     "derivflow/track0_harness.py:bulk_idx",
+     "central bulk window",
+     "READER"
+    ],
+    [
+     "statistic",
+     "derivflow/track0_harness.py:rtilde",
+     "mean adjacent-gap ratio min/max",
+     "READER"
+    ],
+    [
+     "threshold",
+     "reachable.py:Bar.score",
+     "bar scoring",
+     "READER"
+    ],
+    [
+     "function",
+     "verdictlattice.py:compose",
+     "verdict head",
+     "READER"
+    ]
+   ],
+   "flags": [
+    [
+     "spacing_only",
+     "derivflow/science_rate_question.py:55",
+     "READER",
+     "the ladder observable is 1-<r~>, the nearest-neighbour gap ratio (track0_harness.py:110); tau/beta/k* are fit parameters of its decay along the flow"
+    ]
+   ],
+   "note": "The '6-8%' is C1's spread; '5 sigma under every rule' is read from z_kstar in the surface, not a sealed bar."
+  },
+  {
+   "id": "ZBETA_WINDOW_DIAGNOSTIC_NOT_RESULT",
+   "trace_status": "TRACED",
+   "verdict_statistic": "Same stage3c cell: per-n z(beta) = |beta_iid - beta_gue| / hypot(cov se) at the sealed rule (k_lo=1, sealed_1e-3) = 3.80 / 3.11 / 9.31; swing = max/min z(beta) over the 15 rules = 108.9 / 15.1 / 95.6 (C2: swing >= 3x at all 3 n). The covariance-based se is curve_fit absolute_sigma=True.",
+   "deps": [
+    [
+     "script",
+     "derivflow/stage3c_window_surface_alln.py",
+     "per_n sealed_zbeta, swing",
+     "READER"
+    ],
+    [
+     "function",
+     "derivflow/stage3c_window_surface_alln.py:fit_f3",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "derivflow/stage3c_window_surface_alln.py:mask",
+     "",
+     "READER"
+    ],
+    [
+     "script",
+     "derivflow/stage3d_error_model.py",
+     "same surface under a bootstrap error model (WINDOW_SWING_SURVIVES_THE_CORRECT_ERROR_MODEL)",
+     "READER"
+    ],
+    [
+     "script",
+     "derivflow/zbeta_correlated_error.py",
+     "",
+     "READER"
+    ],
+    [
+     "script",
+     "derivflow/stage3e_identifiability.py",
+     "z(tau), z(beta) as marginals of one constraint (eigen)",
+     "READER"
+    ],
+    [
+     "function",
+     "derivflow/science_rate_question.py:gue_seed",
+     "own DE beta=2 tridiagonal seed (not signal_gen)",
+     "READER"
+    ],
+    [
+     "function",
+     "derivflow/science_rate_question.py:one_flow",
+     "repeated diff_step; records 1-<r~> on the bulk per k",
+     "READER"
+    ],
+    [
+     "function",
+     "derivflow/track0_harness.py:diff_step",
+     "polynomial differentiation step (root flow)",
+     "READER"
+    ],
+    [
+     "unfolding",
+     "derivflow/track0_iid_scaling.py:reference_cdf",
+     "free-convolution reference CDF of the seed at s=k/n",
+     "READER"
+    ],
+    [
+     "function",
+     "derivflow/free_conv.py:F_empirical",
+     "empirical seed CDF",
+     "READER"
+    ],
+    [
+     "function",
+     "derivflow/track0_harness.py:bulk_idx",
+     "central bulk window",
+     "READER"
+    ],
+    [
+     "statistic",
+     "derivflow/track0_harness.py:rtilde",
+     "mean adjacent-gap ratio min/max",
+     "READER"
+    ],
+    [
+     "threshold",
+     "reachable.py:Bar.score",
+     "bar scoring",
+     "READER"
+    ],
+    [
+     "function",
+     "verdictlattice.py:compose",
+     "verdict head",
+     "READER"
+    ]
+   ],
+   "flags": [
+    [
+     "spacing_only",
+     "derivflow/science_rate_question.py:55",
+     "READER",
+     "the ladder observable is 1-<r~>, the nearest-neighbour gap ratio (track0_harness.py:110); tau/beta/k* are fit parameters of its decay along the flow"
+    ]
+   ],
+   "note": "'Section 4 of the paper now leads with the separation' is a paper-text fact (derivflow/paper), not checked."
+  },
+  {
+   "id": "TAU_OVERPARAM_F3_WRONG_IID",
+   "trace_status": "TRACED",
+   "verdict_statistic": "TAU_IS_THE_OVERPARAMETERIZATION (stage3e compose): native F3 fit corr(tau,beta) from the covariance = 0.982 (iid) / 0.994 (gue) at the sealed window; synthetic exact-F3 corr 0.992 -> 0.997 over 1.6 -> 22.5 decades; GLS chi2/dof with across-k replicate covariance (shrink 0.05..0.4) iid 11.4 -> 5.7 vs OLS 3.76.",
+   "deps": [
+    [
+     "script",
+     "derivflow/stage3e_identifiability.py",
+     "writes stage3e_identifiability.json",
+     "READER"
+    ],
+    [
+     "function",
+     "derivflow/stage3e_identifiability.py:fit_native",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "derivflow/stage3e_identifiability.py:fit_kstar",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "derivflow/stage3e_identifiability.py:f3k",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "errormodel.py:degeneracy_of",
+     "",
+     "READER"
+    ],
+    [
+     "data",
+     "derivflow/stage3_commensurable_window.json",
+     "banked curves",
+     "READER"
+    ],
+    [
+     "function",
+     "derivflow/science_rate_question.py:gue_seed",
+     "own DE beta=2 tridiagonal seed (not signal_gen)",
+     "READER"
+    ],
+    [
+     "function",
+     "derivflow/science_rate_question.py:one_flow",
+     "repeated diff_step; records 1-<r~> on the bulk per k",
+     "READER"
+    ],
+    [
+     "function",
+     "derivflow/track0_harness.py:diff_step",
+     "polynomial differentiation step (root flow)",
+     "READER"
+    ],
+    [
+     "unfolding",
+     "derivflow/track0_iid_scaling.py:reference_cdf",
+     "free-convolution reference CDF of the seed at s=k/n",
+     "READER"
+    ],
+    [
+     "function",
+     "derivflow/free_conv.py:F_empirical",
+     "empirical seed CDF",
+     "READER"
+    ],
+    [
+     "function",
+     "derivflow/track0_harness.py:bulk_idx",
+     "central bulk window",
+     "READER"
+    ],
+    [
+     "statistic",
+     "derivflow/track0_harness.py:rtilde",
+     "mean adjacent-gap ratio min/max",
+     "READER"
+    ],
+    [
+     "threshold",
+     "reachable.py:Bar.score",
+     "bar scoring",
+     "READER"
+    ],
+    [
+     "function",
+     "verdictlattice.py:compose",
+     "verdict head",
+     "READER"
+    ]
+   ],
+   "flags": [
+    [
+     "spacing_only",
+     "derivflow/science_rate_question.py:55",
+     "READER",
+     "the ladder observable is 1-<r~>, the nearest-neighbour gap ratio (track0_harness.py:110); tau/beta/k* are fit parameters of its decay along the flow"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "id": "KSTAR_CONSTRAINED_EIGENVECTOR_SEPARATION",
+   "trace_status": "TRACED",
+   "verdict_statistic": "stage3e reparam: F3 refit in (lambda, beta, k*) gives corr(beta,k*) 0.316 (iid) / 0.522 (gue); eigen: class difference projected on the constrained eigenvector of the pooled (tau,beta) covariance, z = 50.94; Mahalanobis z = 54.70 (marginals z_tau 20.4, z_beta 9.31).",
+   "deps": [
+    [
+     "script",
+     "derivflow/stage3e_identifiability.py",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "derivflow/stage3e_identifiability.py:fit_kstar",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "derivflow/stage3e_identifiability.py:kstar_from_native",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "derivflow/stage3e_identifiability.py:fit_native",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "derivflow/science_rate_question.py:gue_seed",
+     "own DE beta=2 tridiagonal seed (not signal_gen)",
+     "READER"
+    ],
+    [
+     "function",
+     "derivflow/science_rate_question.py:one_flow",
+     "repeated diff_step; records 1-<r~> on the bulk per k",
+     "READER"
+    ],
+    [
+     "function",
+     "derivflow/track0_harness.py:diff_step",
+     "polynomial differentiation step (root flow)",
+     "READER"
+    ],
+    [
+     "unfolding",
+     "derivflow/track0_iid_scaling.py:reference_cdf",
+     "free-convolution reference CDF of the seed at s=k/n",
+     "READER"
+    ],
+    [
+     "function",
+     "derivflow/free_conv.py:F_empirical",
+     "empirical seed CDF",
+     "READER"
+    ],
+    [
+     "function",
+     "derivflow/track0_harness.py:bulk_idx",
+     "central bulk window",
+     "READER"
+    ],
+    [
+     "statistic",
+     "derivflow/track0_harness.py:rtilde",
+     "mean adjacent-gap ratio min/max",
+     "READER"
+    ],
+    [
+     "function",
+     "verdictlattice.py:compose",
+     "verdict head",
+     "READER"
+    ]
+   ],
+   "flags": [
+    [
+     "spacing_only",
+     "derivflow/science_rate_question.py:55",
+     "READER",
+     "the ladder observable is 1-<r~>, the nearest-neighbour gap ratio (track0_harness.py:110); tau/beta/k* are fit parameters of its decay along the flow"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "id": "TWO_ERROR_MODELS_BRACKET",
+   "trace_status": "PARTIAL",
+   "verdict_statistic": "No single verdict. Covariance understatement ~1.9x = sqrt(OLS chi2/dof 3.76) (verify_paper_numbers.py:220); bootstrap cloud corr(tau,beta) 0.93 (iid sealed) .. 0.995 (gue k5-11) at B 400/2000/8000 from stage3e bootstrap_cloud; 6.5x = covariance sigma_tau 0.643 / bootstrap 0.099 on the k=5..11 iid window at n=4096 (RECERT_CORRECTIONS item 20). Selection by declared threshold in errormodel.shape_z.",
+   "deps": [
+    [
+     "function",
+     "errormodel.py:shape_z",
+     "refuses without a declared degeneracy threshold; records both z's",
+     "READER"
+    ],
+    [
+     "function",
+     "errormodel.py:degeneracy_of",
+     "",
+     "READER"
+    ],
+    [
+     "script",
+     "derivflow/stage3e_identifiability.py",
+     "bootstrap_cloud",
+     "READER"
+    ],
+    [
+     "script",
+     "derivflow/stage3d_error_model.py",
+     "bootstrap vs covariance surface",
+     "READER"
+    ],
+    [
+     "script",
+     "derivflow/paper/verify_paper_numbers.py",
+     "recomputes the 1.9x and the 0.643 from banked curves",
+     "READER"
+    ],
+    [
+     "data",
+     "derivflow/RECERT_CORRECTIONS.md",
+     "items 14, 17, 20",
+     "READER"
+    ]
+   ],
+   "flags": [
+    [
+     "spacing_only",
+     "derivflow/science_rate_question.py:55",
+     "READER",
+     "the ladder observable is 1-<r~>, the nearest-neighbour gap ratio (track0_harness.py:110); tau/beta/k* are fit parameters of its decay along the flow"
+    ]
+   ],
+   "note": "errormodel.py:shape_z has no production caller at the pin (only verify_errormodel.py); degeneracy_of is used by stage3e and verify_paper_numbers. The 0.643 covariance sigma_tau is not in stage3e's JSON top level; it is said to be recomputed by verify_paper_numbers.py -> PARTIAL."
+  },
+  {
+   "id": "BROCOT_PRIOR_ART_BERRY_TABOR",
+   "trace_status": "NOT_APPLICABLE",
+   "verdict_statistic": "none (literature positioning)",
+   "deps": [
+    [
+     "script",
+     "cross_substrate/brocot_perAlpha.py",
+     "the object positioned",
+     "READER"
+    ],
+    [
+     "data",
+     "cross_substrate/BROCOT_LITERATURE_STATUS.md",
+     "",
+     "READER"
+    ]
+   ],
+   "flags": [],
+   "note": "No statistic."
+  },
+  {
+   "id": "BOSHERNITZAN_DYSON_THREAT_TESTED",
+   "trace_status": "TRACED",
+   "verdict_statistic": "SATURATION_SURVIVES_GAP_ALPHABET_CONTROL (compose): C1 retention = |partial rho(D_Q, u | N_distinct)| / |rho(D_Q, u)| = 0.6765/0.7028 = 0.963 at depth 8, where u = unbounded Brody q of the canonical (2-98% trim, unit-mean) spacings of the FM partial spectrum, D_Q from brocot_perAlpha.json, N_distinct = distinct raw spacings at tolerance tau (alphabet; median 12, tau-invariant over six decades).",
+   "deps": [
+    [
+     "script",
+     "cross_substrate/brocot_gap_alphabet.py",
+     "writes brocot_gap_alphabet.json (n=255 alphas)",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/brocot_gap_alphabet.py:partials",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/brocot_gap_alphabet.py:raw_spacings",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/brocot_gap_alphabet.py:n_distinct",
+     "alphabet size",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/brocot_gap_alphabet.py:partial_corr",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/brocot_gap_alphabet.py:pearson_ci",
+     "",
+     "READER"
+    ],
+    [
+     "unfolding",
+     "cross_substrate/axes.py:canonical_spacings",
+     "2-98% trim + unit-mean renorm",
+     "READER"
+    ],
+    [
+     "statistic",
+     "cross_substrate/axes.py:I8_brody_q_unbounded",
+     "u",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/axes.py:I8_brody_q",
+     "P1 reproduction of banked bounded q",
+     "READER"
+    ],
+    [
+     "function",
+     "$HOME/fmexplorer/brocot/phase3/partial_prediction.py:predict_partials",
+     "EXTERNAL, not at the pin",
+     "READER"
+    ],
+    [
+     "data",
+     "cross_substrate/brocot_perAlpha.json",
+     "D_Q and banked q per alpha",
+     "READER"
+    ],
+    [
+     "threshold",
+     "reachable.py:Bar.score",
+     "bar scoring",
+     "READER"
+    ],
+    [
+     "function",
+     "verdictlattice.py:compose",
+     "verdict head",
+     "READER"
+    ]
+   ],
+   "flags": [
+    [
+     "spacing_only",
+     "cross_substrate/brocot_gap_alphabet.py:226",
+     "READER",
+     "the 'rigidity' side of the D_Q-rigidity relation is a Brody-q fit to the nearest-neighbour spacing marginal"
+    ]
+   ],
+   "note": "Prose says '343 spacings'; the code's spacing count per alpha is n_spacings_by_depth (not checked to equal 343). Script declares itself exploratory/unsealed."
+  },
+  {
+   "id": "TWENTYONE_COMMIT_OVERSTATEMENTS",
+   "trace_status": "NOT_APPLICABLE",
+   "verdict_statistic": "none (audit of commit messages; 21 items in derivflow/RECERT_CORRECTIONS.md; board 47 -> 54)",
+   "deps": [
+    [
+     "data",
+     "derivflow/RECERT_CORRECTIONS.md",
+     "",
+     "READER"
+    ],
+    [
+     "script",
+     "knownanswer.py",
+     "construction-time guard",
+     "READER"
+    ],
+    [
+     "script",
+     "spacings.py",
+     "",
+     "READER"
+    ],
+    [
+     "script",
+     "lineage.py",
+     "",
+     "READER"
+    ],
+    [
+     "script",
+     "errormodel.py",
+     "",
+     "READER"
+    ],
+    [
+     "script",
+     "derivflow/verify_declared_params.py",
+     "",
+     "READER"
+    ]
+   ],
+   "flags": [],
+   "note": "Discipline statement."
+  },
+  {
+   "id": "CROSS_ENGINE_INDEP_AXES",
+   "trace_status": "TRACED",
+   "verdict_statistic": "assign_verdict on cross-session Spearman rho(f1f0_repmed_rho, p7_score): Allen n=6 sessions, f1f0_repmed_rho = within-session Spearman(f1_f0_pref, rep_med) over units (drifting_pooled), p7_score = mean per-window z(p=7) over 5 natural_movie_one windows (padic v4, q_max=200, rate-matched uniform surrogate); INDEPENDENT_AXES if |rho| < 0.2. pvc-11: same with full-recording p=7 z, n=3.",
+   "deps": [
+    [
+     "script",
+     "phase32b/cross_engine_correlation.py",
+     "writes data/phase32b_results/cross_engine_verdict.json",
+     "READER"
+    ],
+    [
+     "function",
+     "phase32b/cross_engine_correlation.py:pvc11_per_recording_scores",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "phase32b/cross_engine_correlation.py:allen_per_session_scores",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "phase32b/cross_engine_correlation.py:assign_verdict",
+     "|rho| thresholds 0.2 / 0.5",
+     "READER"
+    ],
+    [
+     "script",
+     "phase24/run_per_session_h1.py",
+     "writes data/phase24_results/per_session_h1_ars.parquet (Allen rep_med)",
+     "READER"
+    ],
+    [
+     "function",
+     "phase24/loader.py:AllenRecording.concatenated_spikes_drifting",
+     "all drifting-grating presentations stitched, gap_sec=0",
+     "READER"
+    ],
+    [
+     "function",
+     "phase24/run_h1.py:_classify_one",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "phase24/run_h1.py:f1_f0_at_preferred",
+     "",
+     "READER"
+    ],
+    [
+     "script",
+     "phase22a/h1_per_unit_ars.py",
+     "pvc-11 per-unit rep_med (h1_classifications.parquet)",
+     "READER"
+    ],
+    [
+     "unfolding",
+     "phase22a/ars_classify.py:unfold_unit_mean",
+     "GLOBAL mean spacing, stride decimation to cap 1500",
+     "READER"
+    ],
+    [
+     "function",
+     "phase22a/ars_classify.py:classify",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:joint_q_profile",
+     "q_max=30; passage t*a/q - 1 then sp/sp.mean() per (a,q), pooled per q",
+     "READER"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:_classify",
+     "ks_u = sup|F_emp - nns_cdf_gue|",
+     "READER"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:pair_correlation_full",
+     "repulsion_integral -> rep_int_q",
+     "READER"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:joint_quadrant_diagnostic",
+     "quadrant labels (cuts 0.10/0.55); well = not underpowered",
+     "READER"
+    ],
+    [
+     "script",
+     "phase31b/allen_per_window_padic.py",
+     "per-window padic on Allen population events",
+     "READER"
+    ],
+    [
+     "script",
+     "phase31b/allen_per_window_sst_replication.py",
+     "writes allen_per_window_padic_combined.parquet (6 sessions)",
+     "READER"
+    ],
+    [
+     "script",
+     "phase31b/pvc11_all_qmax200.py",
+     "pvc-11 full-recording p=7 z",
+     "READER"
+    ],
+    [
+     "script",
+     "phase31b/monkey12_gratings_qmax200.py",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "phase22a/population_events.py:extract_events",
+     "population events, timestamps in SECONDS",
+     "READER"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:padic_amplitude_v4",
+     "per-prime sum of |a_q| over pure powers, normalised_per_q",
+     "READER"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:ramanujan_fourier",
+     "normalize=False: indicator on floor(t - t.min()) bins",
+     "READER"
+    ],
+    [
+     "data",
+     "data/phase24_results/per_session_h1_ars.parquet",
+     "",
+     "READER"
+    ],
+    [
+     "data",
+     "data/phase31b_results/allen_per_window_padic_combined.parquet",
+     "",
+     "READER"
+    ],
+    [
+     "data",
+     "data/phase32b_results/cross_engine_verdict.json",
+     "",
+     "READER"
+    ]
+   ],
+   "flags": [
+    [
+     "joint_q_profile",
+     "phase22a/ars_classify.py:104",
+     "READER",
+     "rep_med is the median over identical q-bands (band collapse) of rep_int"
+    ],
+    [
+     "global_mean_nonstationary",
+     "phase22a/ars_classify.py:48",
+     "READER",
+     "Allen spikes are all drifting-grating directions stitched (rate varies with orientation) and divided by one global mean ISI"
+    ],
+    [
+     "rf_physical_time",
+     "arithmetic_toolkit.py:364",
+     "READER",
+     "p=7 score is RF on population-event times in seconds: 1-s bins, so q=7 is a 7-s period, not the 35 ms the prose maps it to"
+    ]
+   ],
+   "note": "Cross-session Spearman at n=6 (Allen) and n=3 (pvc-11); verdict thresholds 0.2/0.5 are the brief's. The rep_med side and the p=7 side are different engines on different event sets (per-unit spikes vs population events)."
+  },
+  {
+   "id": "KURAMOTO_KAXIS_IEI",
+   "trace_status": "TRACED",
+   "verdict_statistic": "Spearman across all (K, seed) aggregate cells: rho(order_param_mean, agg_ks_med) = +0.925, rho(rate_std, agg_ks_med) = -0.503 (multiseed_mechanism_verdict.json q3); agg_ks_med = ks_gue_med of classify() on the pooled aggregate spike train of all oscillators. Script's own verdict is NARROWING_GENERALIZES_DELTA_KS_INCONSISTENT.",
+   "deps": [
+    [
+     "script",
+     "phase30/analysis1_K_sweep.py",
+     "simulate + classify; writes data/phase30_results/analysis1_aggregate.parquet",
+     "READER"
+    ],
+    [
+     "function",
+     "phase30/kuramoto.py:simulate",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "phase30/kuramoto.py:aggregate_spikes",
+     "concatenate all oscillators' spikes",
+     "READER"
+    ],
+    [
+     "function",
+     "phase30/kuramoto.py:per_oscillator_rates",
+     "rate_std",
+     "READER"
+    ],
+    [
+     "function",
+     "phase30/analysis1_K_sweep.py:_classify_one",
+     "",
+     "READER"
+    ],
+    [
+     "unfolding",
+     "phase22a/ars_classify.py:unfold_unit_mean",
+     "GLOBAL mean spacing, stride decimation to cap 1500",
+     "READER"
+    ],
+    [
+     "function",
+     "phase22a/ars_classify.py:classify",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:joint_q_profile",
+     "q_max=30; passage t*a/q - 1 then sp/sp.mean() per (a,q), pooled per q",
+     "READER"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:_classify",
+     "ks_u = sup|F_emp - nns_cdf_gue|",
+     "READER"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:pair_correlation_full",
+     "repulsion_integral -> rep_int_q",
+     "READER"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:joint_quadrant_diagnostic",
+     "quadrant labels (cuts 0.10/0.55); well = not underpowered",
+     "READER"
+    ],
+    [
+     "script",
+     "phase31b/multiseed_mechanism_check.py",
+     "Q3 Spearman; writes multiseed_mechanism_verdict.json",
+     "READER"
+    ],
+    [
+     "data",
+     "data/phase31b_results/multiseed_mechanism_verdict.json",
+     "q3_rho_order_param_vs_agg_ks_med 0.9248, q3_rho_rate_std_vs_agg_ks_med -0.5035",
+     "READER"
+    ]
+   ],
+   "flags": [
+    [
+     "joint_q_profile",
+     "phase22a/ars_classify.py:104",
+     "READER",
+     "agg_ks_med is the median over identical q-bands of one KS distance"
+    ],
+    [
+     "spacing_only",
+     "arithmetic_toolkit.py:112",
+     "READER",
+     "agg_ks_med is a KS distance of the global-mean-normalised spacing marginal to the GUE surmise"
+    ]
+   ],
+   "note": "The 'mechanism' claim (order-parameter-driven aggregate-IEI structure) is a reading of two Spearman rhos; the script's verdict label is about rate narrowing and an inconsistent delta-ks across seeds. Simulation is post-transient stationary, so the global-mean flag is not set."
+  },
+  {
+   "id": "RATEMATCH_DKS_RESIDUAL_LOWRATE",
+   "trace_status": "TRACED",
+   "verdict_statistic": "CARRIED_BY_RATE_REGIME: per-oscillator delta_ks = ks_gue_med(real) - ks_gue_med(rate-matched Poisson surrogate); in the band sigma_factor in {0.4, 0.6, 0.8} (5525 oscillator-cells), band['delta_ks'].corr(band['rate']) = -0.847 -- a PEARSON correlation pooled across all (K, sigma, seed) cells of the band; overall mean delta_ks 0.215.",
+   "deps": [
+    [
+     "script",
+     "phase30/analysis2_Ksigma_phase_space.py",
+     "writes analysis2_per_oscillator_real/surrogate.parquet",
+     "READER"
+    ],
+    [
+     "function",
+     "phase30/kuramoto.py:rate_matched_poisson_surrogate",
+     "per-oscillator homogeneous Poisson at empirical rate",
+     "READER"
+    ],
+    [
+     "script",
+     "phase31b/analysis_rate_matched_stratification.py",
+     "writes RateMatch_stratification_verdict.json",
+     "READER"
+    ],
+    [
+     "unfolding",
+     "phase22a/ars_classify.py:unfold_unit_mean",
+     "GLOBAL mean spacing, stride decimation to cap 1500",
+     "READER"
+    ],
+    [
+     "function",
+     "phase22a/ars_classify.py:classify",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:joint_q_profile",
+     "q_max=30; passage t*a/q - 1 then sp/sp.mean() per (a,q), pooled per q",
+     "READER"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:_classify",
+     "ks_u = sup|F_emp - nns_cdf_gue|",
+     "READER"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:pair_correlation_full",
+     "repulsion_integral -> rep_int_q",
+     "READER"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:joint_quadrant_diagnostic",
+     "quadrant labels (cuts 0.10/0.55); well = not underpowered",
+     "READER"
+    ],
+    [
+     "data",
+     "data/phase31b_results/RateMatch_stratification_verdict.json",
+     "modal_agreement_band.rho_dks_rate -0.8465",
+     "READER"
+    ]
+   ],
+   "flags": [
+    [
+     "joint_q_profile",
+     "phase22a/ars_classify.py:104",
+     "READER",
+     "per-oscillator ks_gue_med through classify"
+    ],
+    [
+     "spacing_only",
+     "arithmetic_toolkit.py:112",
+     "READER",
+     "delta of two NNS-marginal KS distances"
+    ]
+   ],
+   "note": "Prose-vs-code: 'within each (K, sigma) cell' -- the -0.847 is pooled across cells in the band (analysis_rate_matched_stratification.py:106), and pandas .corr is Pearson, not Spearman. Per-cell correlations are in RateMatch_correlation_summary.parquet (rho_dks_rate per cell, also Pearson)."
+  },
+  {
+   "id": "P7_MONKEY1_SPONT_COHERENCE",
+   "trace_status": "TRACED",
+   "verdict_statistic": "PER_WINDOW_STATIONARY_P7 = >= 4/5 windows with z(p=7) > 2, z = (normalised_per_q(p=7) real - surrogate mean)/surrogate sd over 5 uniform rate-matched surrogates per window, padic v4 at q_max=200 on H2-unit population events. monkey1_spontaneous: 4/5, mean z 3.25, with 5 windows of 247 s; at 10 windows of 123 s it is PER_WINDOW_MIXTURE (6/10).",
+   "deps": [
+    [
+     "script",
+     "phase31b/p7_per_window_stationarity.py",
+     "writes p7_per_window_stationarity_verdict.json",
+     "READER"
+    ],
+    [
+     "function",
+     "phase31b/p7_per_window_stationarity.py:analyze_window",
+     "",
+     "READER"
+    ],
+    [
+     "script",
+     "phase31b/monkey1_spont_10window_p7.py",
+     "5/10/20-window granularity; writes monkey1_spont_10window_p7.json",
+     "READER"
+    ],
+    [
+     "script",
+     "phase31b/pvc11_per_window_padic_all.py",
+     "all recordings x all primes per window",
+     "READER"
+    ],
+    [
+     "script",
+     "phase31b/pvc11_all_qmax200.py",
+     "full-recording z per prime",
+     "READER"
+    ],
+    [
+     "function",
+     "phase22a/population_events.py:build_unit_matrix",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "phase22a/population_events.py:extract_events",
+     "population events, timestamps in SECONDS",
+     "READER"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:padic_amplitude_v4",
+     "per-prime sum of |a_q| over pure powers, normalised_per_q",
+     "READER"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:ramanujan_fourier",
+     "normalize=False: indicator on floor(t - t.min()) bins",
+     "READER"
+    ],
+    [
+     "data",
+     "data/phase31b_results/p7_per_window_stationarity_verdict.json",
+     "",
+     "READER"
+    ],
+    [
+     "data",
+     "data/phase31b_results/pvc11_all_qmax200_per_prime.parquet",
+     "monkey1_spontaneous z_p7 = +1.91",
+     "READER"
+    ]
+   ],
+   "flags": [
+    [
+     "rf_physical_time",
+     "arithmetic_toolkit.py:364",
+     "READER",
+     "padic v4 on event times in seconds: 1-s bins, so p=7 multiples are 7-s, 49-s periods"
+    ]
+   ],
+   "note": "Prose-vs-artifact: (1) 'full-recording z = +9.77 also satisfied' -- pvc11_all_qmax200_per_prime.parquet gives monkey1_spontaneous z_p7 = +1.91; +9.77 is monkey1_gratings (the conflation the input notes suspected). (2) 'window lengths 60-120 s' -- the STATIONARY verdict is at 5 x 247 s; at 10 x 123 s the code returns MIXTURE."
+  },
+  {
+   "id": "PHASE30_KURAMOTO_NO_MECHANISM",
+   "trace_status": "TRACED",
+   "verdict_statistic": "(1) INSENSITIVE: aggregate classify() primary (modal quadrant over q-bands) across the K sweep (analysis1_K_sweep.py:353). (2) RATE_REGIME_CONFOUNDED (analysis2_Ksigma_phase_space.py:314). (3) NO_MECHANISTIC_MATCH (analysis3_realdata_mapping.py:270): each real-data row matched to the Kuramoto (K, sigma) map by equal agg_modal quadrant then Euclidean distance in (ks_gue_med, rep_med), clean if <= 0.10; n_no_match 156 of 160 non-underpowered (191 total, 31 underpowered), n_clean 1.",
+   "deps": [
+    [
+     "script",
+     "phase30/analysis1_K_sweep.py",
+     "",
+     "READER"
+    ],
+    [
+     "script",
+     "phase30/analysis2_Ksigma_phase_space.py",
+     "writes analysis2_summary_by_cell.parquet (the map)",
+     "READER"
+    ],
+    [
+     "script",
+     "phase30/analysis2_rate_matched.py",
+     "",
+     "READER"
+    ],
+    [
+     "script",
+     "phase30/analysis3_realdata_mapping.py",
+     "writes data/phase30_results/analysis3_verdict.json",
+     "READER"
+    ],
+    [
+     "function",
+     "phase30/analysis3_realdata_mapping.py:locate_on_map",
+     "DIST_CLEAN 0.10, DIST_AMBIG_FACTOR 1.5",
+     "READER"
+    ],
+    [
+     "function",
+     "phase30/analysis3_realdata_mapping.py:load_pvc11",
+     "h2_population_classifications.parquet",
+     "READER"
+    ],
+    [
+     "function",
+     "phase30/analysis3_realdata_mapping.py:load_allen",
+     "per_session_h2_population.parquet",
+     "READER"
+    ],
+    [
+     "function",
+     "phase30/analysis3_realdata_mapping.py:load_phase27_local_clusters",
+     "",
+     "READER"
+    ],
+    [
+     "script",
+     "phase22a/h2_population.py",
+     "real-data pvc-11 H2 population classify",
+     "READER"
+    ],
+    [
+     "function",
+     "phase22a/h2_population.py:_classify_recording",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "phase30/kuramoto.py:aggregate_spikes",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "phase22a/population_events.py:extract_events",
+     "population events, timestamps in SECONDS",
+     "READER"
+    ],
+    [
+     "unfolding",
+     "phase22a/ars_classify.py:unfold_unit_mean",
+     "GLOBAL mean spacing, stride decimation to cap 1500",
+     "READER"
+    ],
+    [
+     "function",
+     "phase22a/ars_classify.py:classify",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:joint_q_profile",
+     "q_max=30; passage t*a/q - 1 then sp/sp.mean() per (a,q), pooled per q",
+     "READER"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:_classify",
+     "ks_u = sup|F_emp - nns_cdf_gue|",
+     "READER"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:pair_correlation_full",
+     "repulsion_integral -> rep_int_q",
+     "READER"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:joint_quadrant_diagnostic",
+     "quadrant labels (cuts 0.10/0.55); well = not underpowered",
+     "READER"
+    ],
+    [
+     "script",
+     "phase36/kuramoto_snapshot_repulsion.py",
+     "correction box (a)",
+     "READER"
+    ],
+    [
+     "script",
+     "phase36/magnitude_vs_R.py",
+     "correction box",
+     "READER"
+    ],
+    [
+     "script",
+     "phase36/falsification_calibrator.py",
+     "correction box",
+     "READER"
+    ],
+    [
+     "data",
+     "data/phase30_results/analysis3_verdict.json",
+     "n_no_match 156, n_underpowered 31, n_clean 1",
+     "READER"
+    ]
+   ],
+   "flags": [
+    [
+     "joint_q_profile",
+     "phase22a/ars_classify.py:104",
+     "READER",
+     "both the Kuramoto map and the real-data rows are classify() outputs"
+    ],
+    [
+     "calibrator",
+     "arithmetic_toolkit.py:828",
+     "READER",
+     "the modal-match gate compares quadrant labels set by the 0.10/0.55 rep_int cuts"
+    ],
+    [
+     "global_mean_nonstationary",
+     "phase22a/ars_classify.py:48",
+     "READER",
+     "real-data side: pvc-11 movie/gratings population events (stimulus-driven rate) unfolded by one global mean"
+    ],
+    [
+     "spacing_only",
+     "arithmetic_toolkit.py:112",
+     "READER",
+     "match coordinates are ks_gue_med and rep_med, both from the pooled NNS spacings (rep_int from a synthetic cumsum of those spacings)"
+    ]
+   ],
+   "note": "Unitised as one row; the Phase-36 correction boxes are listed as deps but their sub-results are not traced separately. 156/160 = n_no_match / (n_total - n_underpowered)."
+  },
+  {
+   "id": "KURAMOTO_PERWINDOW_PADIC_NULL",
+   "trace_status": "TRACED",
+   "verdict_statistic": "Per-window padic v4 above-threshold rate (normalised_per_q(p) > 1.5) and z vs uniform rate-matched surrogate at q_max=200 on the Kuramoto aggregate spike train, 5 windows per K cell (kuramoto_per_window_padic_verdict.json). The q_max=30 +13.4 pp is from padic v4 on cached rf_amp_per_q (padic_v4_sweep.py, padic_v4_kuramoto_a1.parquet).",
+   "deps": [
+    [
+     "script",
+     "phase31b/kuramoto_per_window_padic.py",
+     "writes kuramoto_per_window_padic.parquet / _verdict.json",
+     "READER"
+    ],
+    [
+     "function",
+     "phase30/kuramoto.py:simulate",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "phase30/kuramoto.py:aggregate_spikes",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:padic_amplitude_v4",
+     "per-prime sum of |a_q| over pure powers, normalised_per_q",
+     "READER"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:ramanujan_fourier",
+     "normalize=False: indicator on floor(t - t.min()) bins",
+     "READER"
+    ],
+    [
+     "script",
+     "phase31b/padic_v4_sweep.py",
+     "q_max=30 arm on cached joint_q_profile RF amplitudes",
+     "READER"
+    ],
+    [
+     "function",
+     "phase31b/padic_v4_sweep.py:padic_v4_from_amps",
+     "",
+     "READER"
+    ],
+    [
+     "threshold",
+     "phase31b/kuramoto_per_window_padic.py",
+     "1.5x absolute threshold (section 7.ter.13)",
+     "READER"
+    ]
+   ],
+   "flags": [
+    [
+     "rf_physical_time",
+     "arithmetic_toolkit.py:364",
+     "READER",
+     "Kuramoto spike times are in seconds; padic v4 bins floor(t - t.min()), 1-s bins"
+    ]
+   ],
+   "note": "'fails to match on both engines' composes this null with the Phase 30 NNS legs (traced under PHASE30_KURAMOTO_NO_MECHANISM). Line of the padic call: phase31b/kuramoto_per_window_padic.py:81."
+  },
+  {
+   "id": "PHASE28_H2_NOT_LOCAL",
+   "trace_status": "TRACED",
+   "verdict_statistic": "Per spatial bin, frac_TR = fraction of anchored local clusters whose classify() primary quadrant == 'TR', vs rate-matched surrogate frac_TR; aggregate_verdict labels SPATIAL-SCALE-DEPENDENT (Allen Neuropixels, natural_movie_one blocks, k_thresh 5, q_max 30). pvc-11 leg: phase27 analysis3 CONTRA-OHIORHENUAN on 600-um local clusters of H2 units.",
+   "deps": [
+    [
+     "script",
+     "phase28/analysis1_spatial_scale_neuropixels.py",
+     "Allen spatial bins",
+     "READER"
+    ],
+    [
+     "function",
+     "phase28/analysis1_spatial_scale_neuropixels.py:per_unit_binned_spikes",
+     "natural_movie_one stimulus blocks",
+     "READER"
+    ],
+    [
+     "function",
+     "phase28/analysis1_spatial_scale_neuropixels.py:cluster_events",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "phase28/analysis1_spatial_scale_neuropixels.py:rate_matched_surrogate",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "phase28/analysis1_spatial_scale_neuropixels.py:aggregate_verdict",
+     "frac_TR by bin",
+     "READER"
+    ],
+    [
+     "script",
+     "phase27/analysis3_spatial_scale.py",
+     "pvc-11 Utah leg",
+     "READER"
+    ],
+    [
+     "function",
+     "phase27/analysis3_spatial_scale.py:aggregate_verdict",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "phase27/analysis3_spatial_scale.py:extract_cluster_events",
+     "",
+     "READER"
+    ],
+    [
+     "unfolding",
+     "phase22a/ars_classify.py:unfold_unit_mean",
+     "GLOBAL mean spacing, stride decimation to cap 1500",
+     "READER"
+    ],
+    [
+     "function",
+     "phase22a/ars_classify.py:classify",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:joint_q_profile",
+     "q_max=30; passage t*a/q - 1 then sp/sp.mean(), pooled per q",
+     "READER"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:_classify",
+     "ks_u = sup|F_emp - nns_cdf_gue|",
+     "READER"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:pair_correlation_full",
+     "repulsion_integral -> rep_int_q",
+     "READER"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:joint_quadrant_diagnostic",
+     "quadrant labels (cuts 0.10/0.55)",
+     "READER"
+    ]
+   ],
+   "flags": [
+    [
+     "joint_q_profile",
+     "phase22a/ars_classify.py:104",
+     "READER",
+     "the per-cluster label is classify()'s modal quadrant over collapsed q-bands"
+    ],
+    [
+     "calibrator",
+     "arithmetic_toolkit.py:828",
+     "READER",
+     "'TR-structured' = rep_int between the Phase 15 cuts 0.10 and 0.55"
+    ],
+    [
+     "global_mean_nonstationary",
+     "phase22a/ars_classify.py:48",
+     "READER",
+     "cluster events over natural-movie blocks (stimulus-driven rate) unfolded by one global mean"
+    ],
+    [
+     "spacing_only",
+     "arithmetic_toolkit.py:829",
+     "READER",
+     "the TR quadrant is a cut on rep_int from the pooled NNS spacings (no RF spike)"
+    ]
+   ],
+   "note": "The 'TR fraction' is quadrant-label based; per-bin numbers not re-read here."
+  },
+  {
+   "id": "PHASE25_GLM_FIT_CEILING",
+   "trace_status": "TRACED",
+   "verdict_statistic": "FIT-CEILING = no cell of the 24-cell grid (n_lags x bin_ms x variant) has configuration_verdict == 'FIT-PROPER' (fit_quality.py:161); summarize_grid.aggregate_verdict returns FIT-CEILING. History-kernel max is from glm_fit.fit_one_unit diagnostics.",
+   "deps": [
+    [
+     "script",
+     "phase25/run_phase25.py",
+     "grid driver",
+     "READER"
+    ],
+    [
+     "function",
+     "phase25/run_phase25.py:fit_cell",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "phase25/run_phase25.py:verify_fit_quality",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "phase25/glm_fit.py:fit_one_unit",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "phase25/fit_quality.py:per_unit_pass",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "phase25/fit_quality.py:configuration_verdict",
+     "FIT-PROPER criterion",
+     "READER"
+    ],
+    [
+     "function",
+     "phase25/summarize_grid.py:aggregate_verdict",
+     "FIT-CEILING when zero FIT-PROPER",
+     "READER"
+    ],
+    [
+     "script",
+     "phase25/multiframe_sta.py",
+     "stim-mis-routing diagnostic",
+     "READER"
+    ]
+   ],
+   "flags": [],
+   "note": "The verdict rests on GLM fit quality, not on an ARS statistic; survival never ran because no cell was FIT-PROPER."
+  },
+  {
+   "id": "BAND_INVARIANCE_7TER10",
+   "trace_status": "NOT_APPLICABLE",
+   "verdict_statistic": "none (architecture theorem). The invariance is visible in code: joint_q_profile's per-(a,q) passage spacings are divided by their own mean (arithmetic_toolkit.py:774), cancelling f_pll; v4 acceptance is run_padic_v4.py (ratio > 1.5 on Poisson + period-7 injection).",
+   "deps": [
+    [
+     "function",
+     "arithmetic_toolkit.py:joint_q_profile",
+     "sp / sp.mean() per band",
+     "READER"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:padic_profile",
+     "pre-v4 profile engine",
+     "READER"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:padic_per_band",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:_analytical_passage",
+     "",
+     "READER"
+    ],
+    [
+     "script",
+     "run_padic_v3.py",
+     "v3 acceptance (failed)",
+     "READER"
+    ],
+    [
+     "script",
+     "run_padic_v4.py",
+     "v4 acceptance",
+     "READER"
+    ]
+   ],
+   "flags": [],
+   "note": "Statement about the engine, not a data finding; it is the band-collapse property itself."
+  },
+  {
+   "id": "TWO_ENGINE_ARCH",
+   "trace_status": "PARTIAL",
+   "verdict_statistic": "Code fact: in joint_q_profile each band's spacings are sp/sp.mean() of sort(t*a/q - 1), so every q band carries the same normalised spacing set up to the first ~q/a events (arithmetic_toolkit.py:769-774); ks_gue_q and rep_int_q are therefore q-flat. Per-q variation enters only via the RF amplitudes (arithmetic_toolkit.py:746). The quoted std ~1e-5 is not produced by a committed script found here.",
+   "deps": [
+    [
+     "function",
+     "arithmetic_toolkit.py:joint_q_profile",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:ramanujan_fourier",
+     "per-q |a_q|",
+     "READER"
+    ],
+    [
+     "script",
+     "phase31b/sensitivity.py",
+     "Phase 31b finite-difference sensitivities built on the Phase 31a split",
+     "READER"
+    ],
+    [
+     "function",
+     "pll_bank.py:farey_rationals",
+     "the only pll_bank import on the deployed path",
+     "READER"
+    ],
+    [
+     "data",
+     "RESULTS.md",
+     "section 7.ter.39 Phase 31a: 'ks_gue_q std across q ~ 5e-5 on Poisson, 0 on periodic'",
+     "READER"
+    ]
+   ],
+   "flags": [
+    [
+     "joint_q_profile",
+     "arithmetic_toolkit.py:774",
+     "READER",
+     "the claim is the band collapse: q-indexed NNS columns are one number"
+    ]
+   ],
+   "note": "Phase 31a's empirical check (Poisson N=5000, periodic q=7) has no committed generator at the pin as far as found; the prose figure (~1e-5) and RESULTS.md (~5e-5) differ. pll_bank.py:farey_rationals verified at pll_bank.py:374."
+  },
+  {
+   "id": "RATE_STRATIFIED_DISCIPLINE",
+   "trace_status": "TRACED",
+   "verdict_statistic": "Per finding: within-recording (pvc-11) / within-session (Allen) unit rate tertiles; Spearman of the finding's pair (OSI~ks_gue_med, DSI~ks_gue_med, F1/F0~rep_med) per tertile vs unstratified; SURVIVES_STRATIFIED / PARTIAL_SURVIVAL / MATERIAL_SHIFT (h1_f1f0_rate_stratified.py:208-212) and SUBSTRATE_SYSTEMATIC_SURVIVES_STRATIFIED / PARTIAL_SURVIVAL (allen_f1f0_rate_stratified.py:165-169, sign-consistent in >= 70% of sessions and magnitude range < 0.3).",
+   "deps": [
+    [
+     "script",
+     "phase31b/h1_f1f0_rate_stratified.py",
+     "pvc-11; writes H1_F1F0_rate_stratified_verdict.json",
+     "READER"
+    ],
+    [
+     "function",
+     "phase31b/h1_f1f0_rate_stratified.py:stratified_correlations",
+     "",
+     "READER"
+    ],
+    [
+     "script",
+     "phase31b/allen_f1f0_rate_stratified.py",
+     "Allen",
+     "READER"
+    ],
+    [
+     "function",
+     "phase31b/allen_f1f0_rate_stratified.py:signs_consistent",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "phase31b/allen_f1f0_rate_stratified.py:magnitude_range",
+     "",
+     "READER"
+    ],
+    [
+     "data",
+     "data/phase22a_results/h1_classifications.parquet",
+     "pvc-11 per-unit ks_gue_med, rep_med",
+     "READER"
+    ],
+    [
+     "data",
+     "data/phase24_results/per_session_h1_ars.parquet",
+     "Allen per-unit rep_med",
+     "READER"
+    ],
+    [
+     "script",
+     "phase22a/h1_per_unit_ars.py",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "phase22a/loader.py:Recording.concatenated_spikes",
+     "pvc-11: all conditions stitched, gap 0",
+     "READER"
+    ],
+    [
+     "function",
+     "phase24/loader.py:AllenRecording.concatenated_spikes_drifting",
+     "Allen: all directions stitched",
+     "READER"
+    ],
+    [
+     "unfolding",
+     "phase22a/ars_classify.py:unfold_unit_mean",
+     "GLOBAL mean spacing, stride decimation to cap 1500",
+     "READER"
+    ],
+    [
+     "function",
+     "phase22a/ars_classify.py:classify",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:joint_q_profile",
+     "q_max=30; passage t*a/q - 1 then sp/sp.mean(), pooled per q",
+     "READER"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:_classify",
+     "ks_u = sup|F_emp - nns_cdf_gue|",
+     "READER"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:pair_correlation_full",
+     "repulsion_integral -> rep_int_q",
+     "READER"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:joint_quadrant_diagnostic",
+     "quadrant labels (cuts 0.10/0.55)",
+     "READER"
+    ]
+   ],
+   "flags": [
+    [
+     "joint_q_profile",
+     "phase22a/ars_classify.py:104",
+     "READER",
+     "the stratified statistics are classify() outputs (band collapse)"
+    ],
+    [
+     "global_mean_nonstationary",
+     "phase22a/ars_classify.py:48",
+     "READER",
+     "units' trains concatenate stimulus conditions and are unfolded by one global mean; stratifying by mean rate does not remove within-train rate changes"
+    ],
+    [
+     "spacing_only",
+     "arithmetic_toolkit.py:112",
+     "READER",
+     "ks_gue_med (H1/DSI) and rep_med (F1/F0, from a cumsum of the pooled spacings) are spacing-marginal functionals"
+    ]
+   ],
+   "note": "Kind is method but the four grades are code verdicts; traced to the two stratification scripts."
+  },
+  {
+   "id": "PERWINDOW_DISCIPLINE",
+   "trace_status": "NOT_APPLICABLE",
+   "verdict_statistic": "none (scope commitment); supporting cases: H2 WINDOW_MIXTURE on monkey2_gratings_movie and the p=7 per-window/full-recording split",
+   "deps": [
+    [
+     "script",
+     "phase31b/h2_per_window_surrogate.py",
+     "Phase 31f H2 per-window",
+     "READER"
+    ],
+    [
+     "script",
+     "phase31b/pvc11_per_window_padic_all.py",
+     "",
+     "READER"
+    ],
+    [
+     "script",
+     "phase31b/allen_per_window_padic.py",
+     "",
+     "READER"
+    ],
+    [
+     "data",
+     "data/phase31b_results/SURROGATE_SCALE_AUDIT.md",
+     "per-finding scope audit",
+     "READER"
+    ]
+   ],
+   "flags": [],
+   "note": "Discipline statement; the supporting results are traced elsewhere (P7 claims)."
+  },
+  {
+   "id": "QMAX200_REQUIRED",
+   "trace_status": "TRACED",
+   "verdict_statistic": "Surrogate above-threshold fraction: padic v4 recomputed from CACHED joint_q_profile rf_amp_per_q (q_max=30) on pvc-11 rate-matched surrogate parquets, above_threshold = max normalised_per_q > 1.5; 95.6% (padic_v4_sweep.py:202-205). The 1.5x threshold itself was validated by run_padic_v4.py at q_max=200 on synthetic Poisson + period-7 injection.",
+   "deps": [
+    [
+     "script",
+     "phase31b/padic_v4_sweep.py",
+     "writes padic_v4_pvc11_surrogates.parquet, padic_v4_summary.json",
+     "READER"
+    ],
+    [
+     "function",
+     "phase31b/padic_v4_sweep.py:padic_v4_from_amps",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "phase31b/padic_v4_sweep.py:sweep_parquet",
+     "reads rf_amp_per_q",
+     "READER"
+    ],
+    [
+     "script",
+     "phase31b/padic_v4_real_vs_surrogate.py",
+     "matched z alternative",
+     "READER"
+    ],
+    [
+     "script",
+     "run_padic_v4.py",
+     "q_max=200 acceptance (section 7.ter.13)",
+     "READER"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:joint_q_profile",
+     "source of cached rf_amp_per_q (RF on unit-mean-unfolded times)",
+     "READER"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:padic_amplitude_v4",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:ramanujan_fourier",
+     "normalize=False: indicator on floor(t - t.min()) bins",
+     "READER"
+    ]
+   ],
+   "flags": [
+    [
+     "joint_q_profile",
+     "phase31b/padic_v4_sweep.py:122",
+     "READER",
+     "the q_max=30 RF amplitudes are joint_q_profile's, computed on classify's unit-mean-unfolded times"
+    ]
+   ],
+   "note": "The q_max=30 arm is RF on unit-mean time (via classify), while the q_max=200 deployments call padic_amplitude_v4 on physical-time population events; the two arms differ in time base as well as q_max."
+  },
+  {
+   "id": "CAPABILITY_APPLICATION_GAP",
+   "trace_status": "NOT_APPLICABLE",
+   "verdict_statistic": "none (capability-envelope statement; lists extractor artifacts in sections 7.ter.19 and 7.ter.6)",
+   "deps": [],
+   "flags": [],
+   "note": "Discipline statement."
+  },
+  {
+   "id": "DATASET_SELECTION_7TER19",
+   "trace_status": "NOT_APPLICABLE",
+   "verdict_statistic": "none (dataset-compatibility gate: spike-sorted single units vs continuous-trace aggregate requiring find_peaks)",
+   "deps": [],
+   "flags": [],
+   "note": "Discipline statement."
+  },
+  {
+   "id": "CROSSDOMAIN_PULSAR_33A",
+   "trace_status": "PARTIAL",
+   "verdict_statistic": "Direct statistics on unit-mean-normalised TOA spacings (CV, mass<0.3, median spacing, KS to GUE/Poisson) and their z vs 10 uniform rate-matched surrogates, Mode A raw TOAs / Mode B epoch-collapsed (eps 3600 s). STRUCTURAL_MISMATCH and 'apparatus structure' are prose readings; no code emits them.",
+   "deps": [
+    [
+     "script",
+     "phase33a/pilot_direct_stats.py",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "phase33a/pilot_direct_stats.py:normalize_unit_mean",
+     "iei / iei.mean() over the whole TOA set",
+     "READER"
+    ],
+    [
+     "function",
+     "phase33a/pilot_direct_stats.py:stats_for",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "phase33a/pilot_direct_stats.py:ks_distance",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "phase33a/pilot_direct_stats.py:rep_int",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "phase33a/pilot_direct_stats.py:epoch_collapse",
+     "Mode B",
+     "READER"
+    ],
+    [
+     "function",
+     "phase33a/pilot_direct_stats.py:run_one",
+     "",
+     "READER"
+    ],
+    [
+     "script",
+     "phase33a/pilot_ars_runs.py",
+     "the full-engine pilot (joint_q_profile + padic v4) the claim says was not the basis",
+     "READER"
+    ]
+   ],
+   "flags": [
+    [
+     "global_mean_nonstationary",
+     "phase33a/pilot_direct_stats.py:72",
+     "READER",
+     "TOA cadence is scheduling-driven (CV 9.7-14.7); one global mean over the span"
+    ],
+    [
+     "spacing_only",
+     "phase33a/pilot_direct_stats.py:81",
+     "READER",
+     "CV, mass<0.3 and KS are all spacing-marginal statistics"
+    ]
+   ],
+   "note": "Verdict label is a hand reading of the numbers; the 2026-06-01 re-audit noted in the input is not traced."
+  },
+  {
+   "id": "KSGUEMED_UNBIASED_PROXY",
+   "trace_status": "TRACED",
+   "verdict_statistic": "OLS of I.5q (= classify ks_gue_med) on I.5 (= KS-to-GUE of the matched plain-unfold spacings), unbiased iff slope 1 and intercept 0 at 5%: R1 pvc-11 n=1159 slope 1.001; R2 7 substrate medians slope 0.991; R3 pooled n=1182 slope 0.999 (intercept p 0.03, unbiased_at_5pct False). Small-N floor -> recommended_min_n 100.",
+   "deps": [
+    [
+     "script",
+     "cross_substrate/agreement_check.py",
+     "writes cross_substrate/agreement_check.json",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/agreement_check.py:collect",
+     "reads coordinates/*.jsonl axes I.5_ks_gue, I.5q_ks_gue_med",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/agreement_check.py:regress",
+     "",
+     "READER"
+    ],
+    [
+     "script",
+     "cross_substrate/harvest.py",
+     "I.5q from banked ks_gue_med / agg_ks_med",
+     "READER"
+    ],
+    [
+     "script",
+     "cross_substrate/phase2b_recompute.py",
+     "I.5: unfold_unit_mean(concatenated_spikes) -> axes",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/axes.py:I5_ks_gue",
+     "",
+     "READER"
+    ],
+    [
+     "unfolding",
+     "phase22a/ars_classify.py:unfold_unit_mean",
+     "GLOBAL mean spacing, stride decimation to cap 1500",
+     "READER"
+    ],
+    [
+     "function",
+     "phase22a/ars_classify.py:classify",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:joint_q_profile",
+     "q_max=30; passage t*a/q - 1 then sp/sp.mean(), pooled per q",
+     "READER"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:_classify",
+     "ks_u = sup|F_emp - nns_cdf_gue|",
+     "READER"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:pair_correlation_full",
+     "repulsion_integral -> rep_int_q",
+     "READER"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:joint_quadrant_diagnostic",
+     "quadrant labels (cuts 0.10/0.55)",
+     "READER"
+    ]
+   ],
+   "flags": [
+    [
+     "joint_q_profile",
+     "phase22a/ars_classify.py:104",
+     "READER",
+     "I.5q is the band-collapsed median of one KS"
+    ],
+    [
+     "global_mean_nonstationary",
+     "cross_substrate/phase2b_recompute.py:114",
+     "READER",
+     "both legs start from unfold_unit_mean of the same stitched pvc-11 trains"
+    ],
+    [
+     "spacing_only",
+     "arithmetic_toolkit.py:112",
+     "READER",
+     "both legs are KS distances of a spacing marginal to the GUE surmise"
+    ]
+   ],
+   "note": "Code fact relevant to reading the slope: the pvc-11 matched leg I.5 is unfold_unit_mean (same global mean, same stride decimation) of the same train, and under band collapse I.5q is a KS of that same spacing set, so slope ~1 is close to built in for R1/R3 (pvc-11 dominates). Prose drops R3's intercept failure. The matched-leg axis is cross_substrate/axes.py:I5_ks_gue (axes.py:113)."
+  },
+  {
+   "id": "ALLEN_PERCELL_COHERE_POP_FRAGMENT",
+   "trace_status": "PARTIAL",
+   "verdict_statistic": "(a) per-cell: Spearman rho(OSI, I.5q) per area on drifting gratings (allen_depth_analysis.py:h1_across_areas), I.5q = classify ks_gue_med per (cell, stimulus) train. (b) population: four aggregates of one session (corr-matrix bulk eigenvalues, avalanche onsets, sync upcrossings, rate peaks) fingerprinted with I.5q/I.5/W1/Brody/Sigma2 and compared to calibration anchors. No verdict label in code.",
+   "deps": [
+    [
+     "script",
+     "cross_substrate/allen_depth.py",
+     "per (cell, stimulus) classify + unfold_unit_mean",
+     "READER"
+    ],
+    [
+     "script",
+     "cross_substrate/allen_depth_analysis.py",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/allen_depth_analysis.py:h1_across_areas",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/allen_depth_analysis.py:cross_area",
+     "",
+     "READER"
+    ],
+    [
+     "script",
+     "cross_substrate/population_fingerprint.py",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/population_fingerprint.py:_corr_eig",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/population_fingerprint.py:_avalanche_onsets",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/population_fingerprint.py:_sync_events",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/population_fingerprint.py:_fp",
+     "canonical_spacings fingerprint",
+     "READER"
+    ],
+    [
+     "unfolding",
+     "cross_substrate/axes.py:canonical_spacings",
+     "",
+     "READER"
+    ],
+    [
+     "script",
+     "cross_substrate/allen_avalanche.py",
+     "avalanche orthogonality",
+     "READER"
+    ],
+    [
+     "unfolding",
+     "phase22a/ars_classify.py:unfold_unit_mean",
+     "GLOBAL mean spacing, stride decimation to cap 1500",
+     "READER"
+    ],
+    [
+     "function",
+     "phase22a/ars_classify.py:classify",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:joint_q_profile",
+     "q_max=30; passage t*a/q - 1 then sp/sp.mean(), pooled per q",
+     "READER"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:_classify",
+     "ks_u = sup|F_emp - nns_cdf_gue|",
+     "READER"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:pair_correlation_full",
+     "repulsion_integral -> rep_int_q",
+     "READER"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:joint_quadrant_diagnostic",
+     "quadrant labels (cuts 0.10/0.55)",
+     "READER"
+    ]
+   ],
+   "flags": [
+    [
+     "joint_q_profile",
+     "cross_substrate/allen_depth.py:117",
+     "READER",
+     "I.5q per cell is classify()'s band-collapsed ks_gue_med"
+    ],
+    [
+     "global_mean_nonstationary",
+     "phase22a/ars_classify.py:48",
+     "READER",
+     "per (cell, stimulus) train across presentations unfolded by one global mean; the file's own finding (e) is that I.5q moves with stimulus state"
+    ],
+    [
+     "spacing_only",
+     "arithmetic_toolkit.py:112",
+     "READER",
+     "H1 per area rests on ks_gue of the spacing marginal"
+    ]
+   ],
+   "note": "Three results in one row; 'aggregation, not biology, sets the class' and the avalanche orthogonality are readings with no code verdict. The 8,462-cell count is from PROGRESS_REPORT.md, not re-derived."
+  },
+  {
+   "id": "FM_REPINT_SIGNAL_LEVEL_SCALAR",
+   "trace_status": "TRACED",
+   "verdict_statistic": "std across well-powered q (1..30) of joint_q_profile rep_int_q on field_generator uniform_jitter (sigma 0.05-0.20, n=1000, seed 0): ~1e-4 (printed by report()).",
+   "deps": [
+    [
+     "script",
+     "diagnose_phase17_sigma_saturation.py",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "diagnose_phase17_sigma_saturation.py:report",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "field_generator.py:generate",
+     "uniform_jitter class",
+     "READER"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:joint_q_profile",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:pair_correlation_full",
+     "",
+     "READER"
+    ]
+   ],
+   "flags": [
+    [
+     "joint_q_profile",
+     "diagnose_phase17_sigma_saturation.py:69",
+     "READER",
+     "the q-flatness measured IS the band collapse"
+    ]
+   ],
+   "note": "No artifact is written; the std is console output only."
+  },
+  {
+   "id": "FM_SIGMAHAT_GAP_POSITION",
+   "trace_status": "NOT_APPLICABLE",
+   "verdict_statistic": "none (interpretive statement about what sigma-hat describes)",
+   "deps": [
+    [
+     "script",
+     "diagnose_phase17_sigma_saturation.py",
+     "the sigma-hat saturation diagnostic behind it",
+     "READER"
+    ]
+   ],
+   "flags": [],
+   "note": ""
+  },
+  {
+   "id": "FM_SAMPLE_SIZE_BY_CLASS",
+   "trace_status": "TRACED",
+   "verdict_statistic": "CI coverage (truth inside recover_fn's CI) per class x n_events in {200,500,1000,2000,5000}, N_SEEDS = 3 per cell (run_phase17_limits.py:33); Wigner beta via recover_wigner_beta = linear interpolation of rep_med on hardcoded Phase 15 calibrator anchors.",
+   "deps": [
+    [
+     "script",
+     "run_phase17_limits.py",
+     "writes data/phase17_recovery_limits.parquet",
+     "READER"
+    ],
+    [
+     "function",
+     "field_generator.py:generate",
+     "",
+     "READER"
+    ],
+    [
+     "calibrator",
+     "field_generator.py:_gen_wigner_beta",
+     "signal_gen.make_beta_ensemble_eigenvalues",
+     "READER"
+    ],
+    [
+     "function",
+     "bulk_recovery.py:recover_wigner_beta",
+     "rep_anchor 0.311/0.368/0.430 for beta 1/2/4 (Phase 15 medians)",
+     "READER"
+    ],
+    [
+     "function",
+     "bulk_recovery.py:recover_poisson_rate",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "bulk_recovery.py:recover_uniform_jitter_sigma",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "bulk_recovery.py:recover_periodic_q",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:joint_q_profile",
+     "",
+     "READER"
+    ]
+   ],
+   "flags": [
+    [
+     "joint_q_profile",
+     "run_phase17_limits.py:63",
+     "READER",
+     "recovery reads rep_int_q medians over collapsed bands"
+    ],
+    [
+     "calibrator",
+     "bulk_recovery.py:127",
+     "READER",
+     "beta-hat is read off Phase 15 calibrator anchors; the test signals come from signal_gen.make_beta_ensemble_eigenvalues (field_generator.py:37)"
+    ]
+   ],
+   "note": "With 3 seeds per cell, 'coverage >= 80%' can only be 0/33/67/100% per cell; the 80% figure needs pooling not visible in the script."
+  },
+  {
+   "id": "FM_INTEGER_SPACING_CONFOUND",
+   "trace_status": "PARTIAL",
+   "verdict_statistic": "mass_lt_0_3_q from _classify on pooled normalised spacings; the claimed 'diagnosis flag in joint_q_profile' is not present in joint_q_profile at the pin (its output columns have no integer-spacing flag).",
+   "deps": [
+    [
+     "function",
+     "arithmetic_toolkit.py:joint_q_profile",
+     "returns mass_lt_0_3_q; no integer-support diagnostic",
+     "READER"
+    ],
+    [
+     "function",
+     "arithmetic_toolkit.py:_classify",
+     "mass03",
+     "READER"
+    ],
+    [
+     "script",
+     "diagnose_phase17_sigma_saturation.py",
+     "random-integer-support demonstration block",
+     "READER"
+    ]
+   ],
+   "flags": [
+    [
+     "joint_q_profile",
+     "arithmetic_toolkit.py:815",
+     "READER",
+     "mass<0.3 is a per-band column of the collapsed bands"
+    ],
+    [
+     "spacing_only",
+     "arithmetic_toolkit.py:815",
+     "READER",
+     "mass<0.3 is a spacing-marginal statistic"
+    ]
+   ],
+   "note": "Prose-vs-code: README says joint_q_profile reports the confound 'when detectable'; no such flag is emitted by joint_q_profile at fe91766."
+  },
+  {
+   "id": "FM_RATE_MATCHED_NOT_SUFFICIENT",
+   "trace_status": "NOT_APPLICABLE",
+   "verdict_statistic": "none (failure-mode statement; evidence traced under RATEMATCH_DKS_RESIDUAL_LOWRATE and RATE_STRATIFIED_DISCIPLINE)",
+   "deps": [
+    [
+     "script",
+     "phase31b/analysis_rate_matched_stratification.py",
+     "",
+     "READER"
+    ]
+   ],
+   "flags": [],
+   "note": ""
+  },
+  {
+   "id": "FM_PERCELL_RATE_NONSTATIONARY",
+   "trace_status": "NOT_APPLICABLE",
+   "verdict_statistic": "none (status statement: capability-uncertain territory for rate-evolving inputs)",
+   "deps": [
+    [
+     "script",
+     "grb_pipeline.py",
+     "GRB lightcurves",
+     "READER"
+    ],
+    [
+     "script",
+     "bgp_pipeline.py",
+     "BGP cascades",
+     "READER"
+    ],
+    [
+     "script",
+     "lightcurve_modulated_surrogate.py",
+     "",
+     "READER"
+    ]
+   ],
+   "flags": [],
+   "note": "No statistic stated; section 7.ter.36 evidence not traced."
+  },
+  {
+   "id": "FM_ONESIDED_THRESHOLD_FAR_SIDE",
+   "trace_status": "TRACED",
+   "verdict_statistic": "deployed_cell: RIGID_GUE iff Sigma2(L) <= GUE ensemble mean + 2.5 sd, z = (Sigma2 - mean)/sd; a perfect clock (positions arange(n)) has Sigma2 = 0 -> z = -5.09 -> RIGID_GUE (gate_measured.json); the fix rigid_cell adds HYPER_RIGID below mean - 2.5 sd.",
+   "deps": [
+    [
+     "script",
+     "rigidgate/run_gate.py",
+     "writes rigidgate/gate_measured.json",
+     "READER"
+    ],
+    [
+     "function",
+     "rigidgate/proposed_rule.py:deployed_cell",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "rigidgate/proposed_rule.py:rigid_cell",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "rigidgate/gate_probe.py:sigma2",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "rigidgate/gate_probe.py:bands",
+     "finite-N GUE / Poisson bands",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/longrange_discriminator.py:_reference_ensembles",
+     "",
+     "READER"
+    ],
+    [
+     "function",
+     "cross_substrate/instrument_confound.py:gue_positions",
+     "own DE beta=2 tridiagonal, semicircle unfold",
+     "READER"
+    ],
+    [
+     "script",
+     "rigidgate/kag_gate.py",
+     "HYPER_RIGID arm can fire",
+     "READER"
+    ],
+    [
+     "data",
+     "rigidgate/gate_measured.json",
+     "clock z -5.0917",
+     "READER"
+    ]
+   ],
+   "flags": [],
+   "note": "Statistic is the number variance Sigma2(L), not a nearest-neighbour spacing statistic; the GUE band is built from instrument_confound.gue_positions, not signal_gen, so no calibrator flag. run_gate.py and gate_probe.py hardcode ROOT=/home/combust/fmexplorer/criticality_tool and import from the LIVE tree, not the pin."
+  }
+ ]
+}

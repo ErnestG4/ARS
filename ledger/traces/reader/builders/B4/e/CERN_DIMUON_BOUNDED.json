@@ -1,0 +1,64 @@
+{
+ "id": "CERN_DIMUON_BOUNDED",
+ "trace_status": "TRACED",
+ "verdict_statistic": "on the sorted dimuon invariant masses (massless-muon approximation) per sample (Zmumu, Jpsimumu, Ymumu, Dimuon_full): CV, mass03 of mass spacings / global mean, KS to Poisson, z vs 10 uniform-in-[m_min, m_max] surrogates. STRUCTURAL_MATCH_BOUNDED is the prose reading (time framing unavailable: no timestamps).",
+ "deps": [
+  [
+   "script",
+   "phase33b/pilot_mass_spectrum.py:main",
+   "writes data/phase33b_results/pilot_mass_spectrum_stats.parquet",
+   "READER"
+  ],
+  [
+   "function",
+   "phase33b/pilot_mass_spectrum.py:compute_invariant_mass",
+   "M^2 = 2 pt1 pt2 (cosh deta - cos dphi)",
+   "READER"
+  ],
+  [
+   "function",
+   "phase33b/pilot_mass_spectrum.py:run_one",
+   "uniform-in-mass surrogate",
+   "READER"
+  ],
+  [
+   "function",
+   "phase33b/pilot_mass_spectrum.py:stats_for",
+   "",
+   "READER"
+  ],
+  [
+   "unfolding",
+   "phase33b/pilot_mass_spectrum.py:normalize_unit_mean",
+   "mass spacings / one global mean",
+   "READER"
+  ],
+  [
+   "function",
+   "phase33b/pilot_mass_spectrum.py:ks_distance",
+   "",
+   "READER"
+  ],
+  [
+   "data",
+   "record 545 CSVs (Zmumu.csv, Jpsimumu.csv, Ymumu.csv, Dimuon_DoubleMu.csv)",
+   "",
+   "READER"
+  ]
+ ],
+ "flags": [
+  [
+   "global_mean_nonstationary",
+   "phase33b/pilot_mass_spectrum.py:78",
+   "READER",
+   "the mass density is strongly non-uniform (J/psi, Upsilon, Z peaks over a falling continuum), and spacings are divided by one global mean; the uniform surrogate does not share that density"
+  ],
+  [
+   "spacing_only",
+   "phase33b/pilot_mass_spectrum.py:88",
+   "READER",
+   "CV / mass03 / KS on mass spacings only"
+  ]
+ ],
+ "note": "Same rep_int = (s > 0.3).mean() definition as phase33a. 'No information above existing methods' is prose."
+}

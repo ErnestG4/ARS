@@ -1,0 +1,160 @@
+{
+ "id": "SOLAR_INTRINSIC_RESIDUAL",
+ "trace_status": "TRACED",
+ "verdict_statistic": "mass03 of normspacing_pool(onsets) (inter-flare intervals / ONE global mean over 1986-2023, cumsum, stride-subsampled to 2000, then re-normalised) compared with a cycle-preserving inhomogeneous-Poisson null (Gaussian-kernel rate envelope). Final quotable claim (solar_gap_checks.py): observed mass03 > null 99th percentile at every overlap-merge window 0-30 min, GAP floor = min over windows of (obs - null mean) ~ 0.20. The z = 10-21 / 6-26 values are from solar_surrogate_port.py and solar_dedup_test.py and are stated non-quotable. 191/191 BL exact-0 from the Phase 15 cross-signal parquet.",
+ "deps": [
+  [
+   "script",
+   "arsrh/solar_surrogate_port.py:main",
+   "bandwidth sweep 15-90 d, z of mass03 vs inhomogeneous-Poisson null",
+   "READER"
+  ],
+  [
+   "function",
+   "arsrh/solar_surrogate_port.py:load_solar_onsets",
+   "GOES Plutino M+X onsets in seconds",
+   "READER"
+  ],
+  [
+   "unfolding",
+   "arsrh/solar_surrogate_port.py:normspacing_pool",
+   "diffs / diffs.mean() over the whole 38-year record, cumsum, stride subsample to N_TARGET=2000",
+   "READER"
+  ],
+  [
+   "function",
+   "arsrh/solar_surrogate_port.py:mass03",
+   "re-normalises the subsampled spacings by their mean; fraction < 0.3",
+   "READER"
+  ],
+  [
+   "function",
+   "arsrh/solar_surrogate_port.py:rate_envelope",
+   "Gaussian-kernel intensity at bandwidth b",
+   "READER"
+  ],
+  [
+   "function",
+   "arsrh/solar_surrogate_port.py:inhomogeneous_poisson",
+   "null draws preserving the cycle",
+   "READER"
+  ],
+  [
+   "script",
+   "arsrh/solar_dedup_test.py:main",
+   "raw vs multipleID vs overlap-merge de-duplication; cycle_null_z",
+   "READER"
+  ],
+  [
+   "function",
+   "arsrh/solar_dedup_test.py:load_mx",
+   "M+X rows",
+   "READER"
+  ],
+  [
+   "function",
+   "arsrh/solar_dedup_test.py:onsets_multipleid",
+   "one onset per multipleID",
+   "READER"
+  ],
+  [
+   "function",
+   "arsrh/solar_dedup_test.py:onsets_overlap_merge",
+   "merge overlapping [tstart,tend] within gap_min",
+   "READER"
+  ],
+  [
+   "function",
+   "arsrh/solar_dedup_test.py:cycle_null_z",
+   "bw 45 d, B=120",
+   "READER"
+  ],
+  [
+   "script",
+   "arsrh/solar_gap_checks.py:main",
+   "z-free existence: obs > null p99 at all windows; GAP floor = min(obs - null mean)",
+   "READER"
+  ],
+  [
+   "function",
+   "arsrh/solar_gap_checks.py:null_ensemble",
+   "bw 45 d, B=400",
+   "READER"
+  ],
+  [
+   "script",
+   "run_phase15_cross_signal.py:load_solar_M_plus",
+   "deployed-detector input (diffs/diffs.mean() cumsum, _subsample)",
+   "READER"
+  ],
+  [
+   "function",
+   "arithmetic_toolkit.py:joint_q_profile",
+   "191/191 BL exact-0 rows",
+   "READER"
+  ],
+  [
+   "function",
+   "arithmetic_toolkit.py:joint_quadrant_diagnostic",
+   "BL cut",
+   "READER"
+  ],
+  [
+   "data",
+   "data/solar_flares_plutino_1986_2023.csv",
+   "input catalog",
+   "READER"
+  ],
+  [
+   "data",
+   "arsrh/solar_surrogate_port_measured.json",
+   "bandwidth sweep",
+   "READER"
+  ],
+  [
+   "data",
+   "arsrh/solar_dedup_test_measured.json",
+   "dedup z",
+   "READER"
+  ],
+  [
+   "data",
+   "arsrh/solar_gap_checks_measured.json",
+   "GAP floor, p99 exceedance",
+   "READER"
+  ],
+  [
+   "data",
+   "data/phase15_cross_signal_joint.parquet",
+   "191 BL exact-0 rows",
+   "READER"
+  ]
+ ],
+ "flags": [
+  [
+   "global_mean_nonstationary",
+   "arsrh/solar_surrogate_port.py:59",
+   "READER",
+   "one global mean over a record with a ~1000x solar-cycle rate envelope; the null is passed through the same normalisation, so the comparison is construction-matched, but the observed mass03 itself carries the cycle (the record says ~half the raw excess)"
+  ],
+  [
+   "spacing_only",
+   "arsrh/solar_surrogate_port.py:69",
+   "READER",
+   "the existence claim and its floor rest on mass03 only"
+  ],
+  [
+   "joint_q_profile",
+   "run_phase15_cross_signal.py:224",
+   "READER",
+   "the 191/191 exact-0 count is from joint_q_profile bands"
+  ],
+  [
+   "calibrator",
+   "arithmetic_toolkit.py:828",
+   "READER",
+   "BL membership for the 191/191 count uses the Phase 15 cut 0.10"
+  ]
+ ],
+ "note": "Cited '§7.ter.13' at the pin is the p-adic v4 section; solar content is §7.ter.17 (RESULTS.md:2015). SOLAR_PORT_FINDINGS.md says the claim is 'reviewed against reported numbers, not independently audited'. The real 191/191 count has no committed counting script (commit 9ad46d6 message). normspacing_pool also stride-decimates (t[::step])."
+}

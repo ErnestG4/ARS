@@ -1,0 +1,63 @@
+{
+ "id": "GAUSS_PRESSURE_LARGE_PQ_TRANSITION",
+ "trace_status": "TRACED",
+ "verdict_statistic": "digits agreement of P(1) with 0 and of the golden-subsystem pressure with -2s log phi; residual P(s)+log(2s-1) on a sweep s -> 1/2+; lambda_A(1/2) fit vs log A over finite alphabets {1..A}; Farey-map orbit count of intermittent-branch visits (golden 0/400, a=50 392/400).",
+ "deps": [
+  [
+   "script",
+   "thermo/pressure_sweep.py:main",
+   "N=28, dps=45; writes thermo/pressure_sweep_measured.json",
+   "READER"
+  ],
+  [
+   "function",
+   "thermo/gauss_thermo.py:GaussOperator.pressure",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "thermo/gauss_thermo.py:GaussOperator.leading_perron",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "thermo/gauss_thermo.py:GaussOperator.matrix",
+   "alphabet-restricted operator for {1..A} and golden",
+   "READER"
+  ],
+  [
+   "script",
+   "thermo/farey_orbit_check.py:main",
+   "writes thermo/farey_orbit_measured.json",
+   "READER"
+  ],
+  [
+   "function",
+   "thermo/farey_orbit_check.py:farey_orbit_cf",
+   "branch counting over 400 steps",
+   "READER"
+  ],
+  [
+   "function",
+   "thermo/farey_orbit_check.py:x_from_cf",
+   "",
+   "READER"
+  ],
+  [
+   "data",
+   "thermo/pressure_sweep_measured.json",
+   "",
+   "READER"
+  ],
+  [
+   "data",
+   "thermo/farey_orbit_measured.json",
+   "",
+   "READER"
+  ]
+ ],
+ "flags": [],
+ "note": "'§7' in the claim is THERMO_FINDINGS.md's own section (not RESULTS §7). lambda_A(1/2) ~ log A fit is in pressure_sweep.py:117-119 (points with A >= 5)."
+}

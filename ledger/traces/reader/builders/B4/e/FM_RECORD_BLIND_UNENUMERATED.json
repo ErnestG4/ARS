@@ -1,0 +1,33 @@
+{
+ "id": "FM_RECORD_BLIND_UNENUMERATED",
+ "trace_status": "NOT_APPLICABLE",
+ "verdict_statistic": "none: a tooling failure-mode statement (enumerated-list census, stale CHECKRUN line, duplicated clamped window); the counts (11 listed, 2 dark) describe the census tool's past behaviour.",
+ "deps": [
+  [
+   "script",
+   "guard_usage_census.py:scan",
+   "discovered (not listed) guard usage; writes guard_usage_census.json",
+   "READER"
+  ],
+  [
+   "script",
+   "verify_guard_usage.py",
+   "",
+   "READER"
+  ],
+  [
+   "script",
+   ".githooks/commit-msg",
+   "supersession check on CHECKRUN lines",
+   "READER"
+  ],
+  [
+   "script",
+   "derivflow/verify_declared_params.py",
+   "declared-parameter / duplicate-window check",
+   "READER"
+  ]
+ ],
+ "flags": [],
+ "note": "Method/discipline claim with no research statistic."
+}

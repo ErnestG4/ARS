@@ -1,0 +1,51 @@
+{
+ "id": "MULTIFRACTAL_LYAPUNOV_SPECTRUM",
+ "trace_status": "TRACED",
+ "verdict_statistic": "parametric spectrum alpha = -P'(s), L = s - P/P' from GaussOperator.pressure / dpressure with Perron-positivity-filtered leading eigenvalue; landmark digits: peak L=1 at alpha = pi^2/(6 ln 2); golden edge gap vs 2 log phi at s=25 and its decay per unit s; filter-vs-unfiltered agreement digits across the interior; pollution onset s.",
+ "deps": [
+  [
+   "script",
+   "thermo/multifractal.py:main",
+   "N=32, dps=48; writes thermo/multifractal_measured.json",
+   "READER"
+  ],
+  [
+   "function",
+   "thermo/multifractal.py:spectrum_point",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "thermo/gauss_thermo.py:GaussOperator.pressure",
+   "robust flag = Perron filter",
+   "READER"
+  ],
+  [
+   "function",
+   "thermo/gauss_thermo.py:GaussOperator.dpressure",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "thermo/gauss_thermo.py:GaussOperator.leading_perron",
+   "",
+   "READER"
+  ],
+  [
+   "script",
+   "thermo/pollution_onset.py:main",
+   "writes thermo/pollution_onset_measured.json",
+   "READER"
+  ],
+  [
+   "script",
+   "thermo/golden_edge_push.py:main",
+   "writes thermo/golden_edge_push_measured.json",
+   "READER"
+  ]
+ ],
+ "flags": [],
+ "note": "Good's asymptote L -> 1/2 is a literature landmark; whether code checks it numerically was not confirmed."
+}

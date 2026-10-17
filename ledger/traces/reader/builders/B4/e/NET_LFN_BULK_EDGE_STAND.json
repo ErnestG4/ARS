@@ -1,0 +1,8 @@
+{
+ "id": "NET_LFN_BULK_EDGE_STAND",
+ "trace_status": "NOT_APPLICABLE",
+ "verdict_statistic": "none: a net summary; the statistics are those of LMFDB_EC_BULK_GUE, DIRICHLET_BULK_GUE_SPU (and ZETA_2000_GUE).",
+ "deps": [],
+ "flags": [],
+ "note": "See the component rows' traces (run_lmfdb_family.py / run_lmfdb_edge.py / run_dirichlet_family.py / run_dirichlet_edge.py)."
+}

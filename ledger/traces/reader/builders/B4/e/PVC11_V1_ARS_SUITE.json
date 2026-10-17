@@ -1,0 +1,154 @@
+{
+ "id": "PVC11_V1_ARS_SUITE",
+ "trace_status": "PARTIAL",
+ "verdict_statistic": "bundle; headline legs traced: (a) per-unit modal quadrant over q<=30 bands (ars_classify.classify on concatenated_spikes, global-mean unfold) -> 1,144/1,159 BL; (b) H1: Spearman partial rho(ks_gue_med, OSI | mean rate) = +0.720 (n=210), p via t with n-3 df; (c) F1/F0: partial rho(rep_med, F1/F0) = +0.388 (README marks this an unattributed constant, reproducible value +0.2983); (d) H2: per band rep_int_q(real population events) > 95th percentile of 7 surrogate seeds; (e) p=7: z of the p-adic v4 normalised p=7 amplitude (padic_amplitude_v4 at q_max=200 on population-event times) against rate-matched surrogates. The ~15 further sub-results (Phase 25, 28, 30, 31a/b, 32a/b, per-window, per-cell) are not traced here.",
+ "deps": [
+  [
+   "script",
+   "phase22a/h1_per_unit_ars.py:main",
+   "writes data/phase22a_results/h1_classifications.parquet",
+   "READER"
+  ],
+  [
+   "function",
+   "phase22a/h1_per_unit_ars.py:_classify_one",
+   "concatenated_spikes -> classify",
+   "READER"
+  ],
+  [
+   "function",
+   "phase22a/loader.py:Recording.concatenated_spikes",
+   "gap_sec=0 trial stitching",
+   "READER"
+  ],
+  [
+   "unfolding",
+   "phase22a/ars_classify.py:unfold_unit_mean",
+   "global mean, stride cap 1500",
+   "READER"
+  ],
+  [
+   "function",
+   "phase22a/ars_classify.py:classify",
+   "primary, rep_med, ks_gue_med",
+   "READER"
+  ],
+  [
+   "function",
+   "arithmetic_toolkit.py:joint_q_profile",
+   "q_max=30",
+   "READER"
+  ],
+  [
+   "function",
+   "arithmetic_toolkit.py:_classify",
+   "ks_gue_q",
+   "READER"
+  ],
+  [
+   "function",
+   "arithmetic_toolkit.py:pair_correlation_full",
+   "rep_int (clipped)",
+   "READER"
+  ],
+  [
+   "function",
+   "arithmetic_toolkit.py:joint_quadrant_diagnostic",
+   "BL/TR cuts",
+   "READER"
+  ],
+  [
+   "script",
+   "phase22a/h1_crossval.py:partial_corr_table",
+   "Spearman partial on mean rate",
+   "READER"
+  ],
+  [
+   "data",
+   "data/phase22a_results/h1_functional.parquet",
+   "OSI/DSI/F1F0",
+   "READER"
+  ],
+  [
+   "script",
+   "phase22a/h2_population.py",
+   "population-event classification",
+   "READER"
+  ],
+  [
+   "function",
+   "phase22a/population_events.py:extract_events",
+   "5 ms lattice event times",
+   "READER"
+  ],
+  [
+   "script",
+   "phase22b/pass_e_tighten_seeds.py:main",
+   "H2 survival, 7 seeds, 95th percentile",
+   "READER"
+  ],
+  [
+   "script",
+   "phase31b/monkey12_gratings_qmax200.py:main",
+   "p=7 on monkey1/2 gratings",
+   "READER"
+  ],
+  [
+   "script",
+   "phase31b/monkey3_gratings_qmax200.py:main",
+   "p=7 on monkey3; z at line 132",
+   "READER"
+  ],
+  [
+   "function",
+   "arithmetic_toolkit.py:padic_amplitude_v4",
+   "RF normalize=False on event times",
+   "READER"
+  ],
+  [
+   "function",
+   "arithmetic_toolkit.py:ramanujan_fourier",
+   "indicator mode",
+   "READER"
+  ],
+  [
+   "script",
+   "phase31b/pvc11_all_qmax200.py",
+   "cross-subset p=7 on all 12 recordings",
+   "READER"
+  ]
+ ],
+ "flags": [
+  [
+   "joint_q_profile",
+   "phase22a/ars_classify.py:104",
+   "READER",
+   "BL count, ks_gue_med, rep_med and H2 all come from joint_q_profile bands"
+  ],
+  [
+   "global_mean_nonstationary",
+   "phase22a/ars_classify.py:48",
+   "READER",
+   "stimulus-condition x trial concatenations divided by one global mean"
+  ],
+  [
+   "calibrator",
+   "arithmetic_toolkit.py:828",
+   "READER",
+   "BL/TR labels use the Phase 15 cuts 0.10/0.55"
+  ],
+  [
+   "spacing_only",
+   "arithmetic_toolkit.py:781",
+   "READER",
+   "H1 rests on ks_gue_med, a NN-spacing KS"
+  ],
+  [
+   "rf_physical_time",
+   "phase31b/monkey3_gratings_qmax200.py:87",
+   "READER",
+   "padic_amplitude_v4 on population-event times in seconds (5 ms lattice); normalize=False bins floor(t - t.min()) i.e. 1 s bins"
+  ]
+ ],
+ "note": "PARTIAL by construction: one bullet bundling ~20 phase results (see input notes); only the headline legs are traced. The H1, F1F0, H2 and P7 legs coincide with the session's named traces (H1, F1F0_REPMED, H2, P7_ENRICHMENT). Prose 'p < 1e-37' for H1 is a t-approximation p (the findings table shows 0.00e+00). README.md:528-530 flags +0.388 as an unattributed constant."
+}

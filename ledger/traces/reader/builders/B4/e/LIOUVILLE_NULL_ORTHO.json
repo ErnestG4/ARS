@@ -1,0 +1,82 @@
+{
+ "id": "LIOUVILLE_NULL_ORTHO",
+ "trace_status": "TRACED",
+ "verdict_statistic": "per spike q: real |a_q| from fast_rf_indicator on the 133 Liouville sign-change positions (relative to cluster offset) vs (A) rate-matched local-density Poisson (q=2: 14.08x, p ~ 0) and (B) +/-1 random-walk sign-change surrogate (q=2: 0.56x of surrogate mean, p = 0.663); p-adic v4 dominant prime p=2 in 99.0% of random-walk surrogates. Cross-phase: Pearson r of RF |a_q| profiles Liouville vs Mertens with matched-sample bootstrap (run_cross_phase.py).",
+ "deps": [
+  [
+   "script",
+   "phase34b/run_survey.py:survey_with_nulls",
+   "writes data/phase34b_results/survey.json",
+   "READER"
+  ],
+  [
+   "function",
+   "phase34b/liouville_events.py:load_or_compute",
+   "sign changes of L(x), x <= 1e9",
+   "READER"
+  ],
+  [
+   "function",
+   "phase34b/run_survey.py:random_walk_signchange_surrogate",
+   "null B, constructed parallel to 34a squarefree null",
+   "READER"
+  ],
+  [
+   "function",
+   "phase34a/surrogate.py:local_density_poisson",
+   "null A",
+   "READER"
+  ],
+  [
+   "function",
+   "phase34a/fast_rf.py:fast_rf_indicator",
+   "RF indicator mode on integer positions",
+   "READER"
+  ],
+  [
+   "function",
+   "phase34a/fast_rf.py:fast_padic_v4",
+   "dominant prime per surrogate",
+   "READER"
+  ],
+  [
+   "function",
+   "phase34b/run_survey.py:within_window_stability",
+   "",
+   "READER"
+  ],
+  [
+   "script",
+   "phase34b/run_prefalsify.py:main",
+   "count-of-sign-changes nulls (full_range_null, cluster_null)",
+   "READER"
+  ],
+  [
+   "script",
+   "phase34b/run_cross_phase.py:main",
+   "Pearson of RF profiles + matched-sample bootstrap; writes data/phase34b_results/cross_phase.json",
+   "READER"
+  ],
+  [
+   "function",
+   "phase34b/run_cross_phase.py:rf_profile",
+   "",
+   "READER"
+  ],
+  [
+   "script",
+   "phase34b/run_nns_classify.py:main",
+   "NNS engine on 133 events (ars_classify.classify)",
+   "READER"
+  ]
+ ],
+ "flags": [
+  [
+   "rf_physical_time",
+   "phase34b/run_survey.py:107",
+   "READER",
+   "RF indicator mode on raw integer positions (relative to the cluster offset), 1 bin per integer"
+  ]
+ ],
+ "note": "SAMPLE_SIZE_BOUNDED at q >= 30 is a prose bound; no code threshold for it was located. The verdict does not rest on the NNS engine (133 events), so joint_q_profile is not flagged even though run_nns_classify.py runs it."
+}

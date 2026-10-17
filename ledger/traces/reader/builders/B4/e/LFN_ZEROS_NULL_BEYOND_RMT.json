@@ -1,0 +1,190 @@
+{
+ "id": "LFN_ZEROS_NULL_BEYOND_RMT",
+ "trace_status": "TRACED",
+ "verdict_statistic": "per panel: RF mode-B (ramanujan_fourier normalize=True on the unfolded sequence, capped at N_MAX_SURVEY=5000) |a_q| spikes (> 5 x median); per spike q, p = fraction of beta-Hermite RMT right-null surrogates (Dumitriu-Edelman tridiagonal, Wigner-unfolded, central-85% bulk) with |a_q| >= real, ratio = real / surrogate mean; survives iff p < 0.001. NULL_IN_ORTHOGONAL_CHANNELS_BEYOND_RMT = no spike survives; EC root -1 q=17 survives (4.10x single-ensemble; 5.43x vs pooled K=17 RMT surrogate) -> AMBIGUOUS_AT_BOUNDARY. Pre-pilot adequacy: modal joint_q_profile quadrant of ars_classify.classify on RMT surrogates = TR on 6/6 panels.",
+ "deps": [
+  [
+   "script",
+   "phase34c/run_surveys.py:main",
+   "panels zeta x2, Dirichlet Sp/U, EC root +/-1; writes phase34c results json",
+   "READER"
+  ],
+  [
+   "script",
+   "phase34c/run_surveys_ec_only.py:main",
+   "EC re-run",
+   "READER"
+  ],
+  [
+   "function",
+   "phase34c/zeros_loaders.py:load_zeta_zeros",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "phase34c/zeros_loaders.py:load_dirichlet",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "phase34c/zeros_loaders.py:dirichlet_by_character_type",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "phase34c/zeros_loaders.py:load_ec_curves",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "phase34c/zeros_loaders.py:ec_by_root_number",
+   "",
+   "READER"
+  ],
+  [
+   "unfolding",
+   "phase34c/unfolding.py:zeta_unfold",
+   "Riemann-Siegel theta",
+   "READER"
+  ],
+  [
+   "unfolding",
+   "phase34c/unfolding.py:dirichlet_unfold",
+   "",
+   "READER"
+  ],
+  [
+   "unfolding",
+   "phase34c/unfolding.py:ec_unfold",
+   "",
+   "READER"
+  ],
+  [
+   "unfolding",
+   "phase34c/unfolding.py:pool_unfolded",
+   "per-object unfold then pooled",
+   "READER"
+  ],
+  [
+   "function",
+   "phase34c/survey_engine.py:run_panel",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "phase34c/survey_engine.py:cap_events",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "phase34c/survey_engine.py:rf_mode_B",
+   "ramanujan_fourier(normalize=True)",
+   "READER"
+  ],
+  [
+   "function",
+   "phase34c/survey_engine.py:padic_v4_from_amplitudes",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "phase34c/survey_engine.py:survey_vs_null",
+   "5 x median spike, p < 0.001",
+   "READER"
+  ],
+  [
+   "function",
+   "phase34c/survey_engine.py:rmt_unfolded_surrogate",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "phase34c/survey_engine.py:nns_reproduction",
+   "ars_classify.classify",
+   "READER"
+  ],
+  [
+   "function",
+   "phase34c/survey_engine.py:within_window_stability",
+   "",
+   "READER"
+  ],
+  [
+   "calibrator",
+   "phase34c/rmt_sampler.py:sample_beta_hermite_eigenvalues",
+   "right null (own sampler, not signal_gen)",
+   "READER"
+  ],
+  [
+   "function",
+   "phase34c/rmt_sampler.py:wigner_unfold",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "phase34c/rmt_sampler.py:sample_rmt_unfolded",
+   "",
+   "READER"
+  ],
+  [
+   "script",
+   "phase34c/run_prepilot.py:main",
+   "pre-pilot adequacy via ars_classify.classify on surrogates",
+   "READER"
+  ],
+  [
+   "script",
+   "phase34c/run_pooling_artifact_check.py:main",
+   "q=K pooled-RMT surrogate test (5.43x)",
+   "READER"
+  ],
+  [
+   "function",
+   "phase34c/run_pooling_artifact_check.py:pooled_rmt_surrogate",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "arithmetic_toolkit.py:ramanujan_fourier",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "phase22a/ars_classify.py:classify",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "arithmetic_toolkit.py:joint_q_profile",
+   "",
+   "READER"
+  ]
+ ],
+ "flags": [
+  [
+   "calibrator",
+   "phase34c/rmt_sampler.py:36",
+   "READER",
+   "the right null is a beta-Hermite ensemble (own Dumitriu-Edelman sampler, not signal_gen.make_beta_ensemble_eigenvalues); pre-pilot 'Wigner-TR' uses the 0.10/0.55 cuts (arithmetic_toolkit.py:828)"
+  ],
+  [
+   "joint_q_profile",
+   "phase34c/run_prepilot.py:76",
+   "READER",
+   "pre-pilot adequacy and the NNS-engine reproduction leg run ars_classify.classify -> joint_q_profile"
+  ]
+ ],
+ "note": "The verdict proper is the RF mode-B surrogate test on unfolded positions (not physical time, so rf_physical_time does not apply). Prose 'systematic pooling artefact for any pool size K' is a reading of run_pooling_artifact_check.py; it was not checked for K other than 17."
+}

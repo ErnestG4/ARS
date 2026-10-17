@@ -1,0 +1,88 @@
+{
+ "id": "LLM_ATTN_TARGET_JUMPS_ARCH_DESCRIPTOR",
+ "trace_status": "TRACED",
+ "verdict_statistic": "median over well-powered bands of rep_int_q from joint_q_profile on extract_attention_target_jumps events (query positions where mean-over-heads argmax target jumps >= 16 tokens, last layer), per architecture: Qwen 0.700 vs Phi-3 0.350.",
+ "deps": [
+  [
+   "script",
+   "run_phase17_extractor_arch_matrix.py:main",
+   "writes data/phase17_extractor_arch_sigma.parquet",
+   "READER"
+  ],
+  [
+   "function",
+   "run_phase17_extractor_arch_matrix.py:run_architecture_extractors",
+   "per model, per extractor; joint_q_profile on raw event positions (line 160)",
+   "READER"
+  ],
+  [
+   "function",
+   "llm_extractors.py:extract_attention_target_jumps",
+   "delta_tokens=16",
+   "READER"
+  ],
+  [
+   "function",
+   "llm_extractors.py:extract_llm",
+   "dispatcher",
+   "READER"
+  ],
+  [
+   "function",
+   "llm_cascade.py:extract_cascade",
+   "forward pass with attentions",
+   "READER"
+  ],
+  [
+   "function",
+   "arithmetic_toolkit.py:joint_q_profile",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "bulk_recovery.py:recover_uniform_jitter_sigma",
+   "sigma_hat reported alongside",
+   "READER"
+  ],
+  [
+   "script",
+   "finalize_phase17_extractor_matrix.py:main",
+   "reads the parquet for the writeup",
+   "READER"
+  ],
+  [
+   "script",
+   "run_phase17_threshold_induction.py:argmax_jump_events",
+   "iid-uniform argmax control (~0.35)",
+   "READER"
+  ],
+  [
+   "data",
+   "data/phase17_extractor_arch_sigma.parquet",
+   "",
+   "READER"
+  ]
+ ],
+ "flags": [
+  [
+   "joint_q_profile",
+   "run_phase17_extractor_arch_matrix.py:160",
+   "READER",
+   "rep_int_q from joint_q_profile"
+  ],
+  [
+   "rf_physical_time",
+   "run_phase17_extractor_arch_matrix.py:160",
+   "READER",
+   "raw token-index events into joint_q_profile (RF normalize=False on the token grid)"
+  ],
+  [
+   "spacing_only",
+   "arithmetic_toolkit.py:791",
+   "READER",
+   "rep_int_q from cumsum(pooled spacings)"
+  ]
+ ],
+ "note": "The descriptor reading (argmax-sequence autocorrelation) is prose; the code supplies only the two medians and the iid-argmax control."
+}

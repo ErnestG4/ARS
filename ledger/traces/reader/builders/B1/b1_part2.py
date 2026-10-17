@@ -1,0 +1,81 @@
+import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from common import mk
+CLAIMS, C = mk()
+
+C("PHYSBIO_FIRSTPASS_CLASSIFICATIONS", "PARTIAL",
+  "Four separate reads from three scripts. Earthquakes mass<0.3 = 0.33 and fungal mass<0.3 = 0.655: Phase 9 full_analysis -> _direct_nns -> _classify on spacings divided by one global mean (Phase 9 table, RESULTS.md:1158). Solar 'Poisson-clustered': Phase 13 full_analysis primary_nns best-label (argmin over Poisson/GOE/GUE surmise KS) on raw flare start times 1986-2023. Binance 'BL quadrant': Phase 15 cross-signal modal joint_quadrant_diagnostic label across well-powered q-bands, i.e. rep_int_q < 0.10 with no RF spike (RESULTS.md:2462: rep_int 0.018, BL 92.5%). The 2026-08-31 box rests on exact-0 counts of the clipped repulsion integral on a full sweep whose script was not located.",
+  [("script", "run_phase9.py", "module-level loop: full_analysis on six reference signals (Phase 9 table)"),
+   ("function", "run_phase9.py:load_earthquakes_unfolded", "USGS M>=4.5 5-yr times; diffs / ONE global mean diff; cumsum"),
+   ("function", "run_phase9.py:load_fungal_pool", "per channel threshold-searched spike detection; isi / per-channel mean isi; pooled across channels, cumsum"),
+   ("function", "run_fungal_nns.py:detect_spikes", "fungal spike extraction (threshold_std search to hit TARGET_LO..TARGET_HI spikes)"),
+   ("function", "arithmetic_toolkit.py:full_analysis", "runs _direct_nns + RF + p-adic + pair correlation + Fano"),
+   ("function", "arithmetic_toolkit.py:_direct_nns", "sp / sp.mean() over the whole input, then _classify"),
+   ("function", "arithmetic_toolkit.py:_classify", "mass03 = fraction of spacings < 0.3; best = argmin surmise KS"),
+   ("script", "run_phase13_solar.py", "module-level: full_analysis per stratum (all, C+, M+, X, solar max/min) on t_sec since first flare"),
+   ("script", "run_phase15_cross_signal.py:main", "Binance day-1 BL label"),
+   ("function", "run_phase15_cross_signal.py:load_binance", "first 2024-01 day file; raw seconds since first trade; stride-subsampled to 2000"),
+   ("function", "run_phase15_cross_signal.py:_subsample", "every k-th event (stride decimation)"),
+   ("function", "arithmetic_toolkit.py:joint_q_profile", "q_max=200; RF indicator mode on the raw input + per-band passage spacings"),
+   ("threshold", "arithmetic_toolkit.py:joint_quadrant_diagnostic", "BL = rep_int_q < 0.10 and no RF spike (5x median |a_q|)"),
+   ("data", "data/phase15_cross_signal_joint.parquet", "per-q rows for Binance day 1"),
+   ("data", "data/usgs_M45_5yr.csv", "earthquake catalog input")],
+  [("global_mean_nonstationary", "run_phase9.py:123", "earthquake inter-event times over a 5-yr catalog divided by one global mean; the catalog rate is aftershock-modulated, so mass<0.3 = 0.33 mixes rate variation into the spacing shape (direction: toward clustering, the reported read)"),
+   ("global_mean_nonstationary", "arithmetic_toolkit.py:162", "solar flares (run_phase13_solar.py:87, t_sec 1986-2023) go through _direct_nns, which divides by one global mean across ~3 solar cycles; the solar-max/min strata exist in the same script but the headline read is the pooled stratum"),
+   ("joint_q_profile", "run_phase15_cross_signal.py:224", "Binance BL label is the modal quadrant over joint_q_profile bands"),
+   ("rf_physical_time", "run_phase15_cross_signal.py:155", "load_binance returns raw seconds (secs - secs[0]); joint_q_profile runs ramanujan_fourier(normalize=False) on them (arithmetic_toolkit.py:745), binning floor(t - t.min()) in seconds; the RF-spike test gates the BL/TL assignment"),
+   ("calibrator", "arithmetic_toolkit.py:828", "Binance 'BL' is the Phase 15 calibrator-scatter cut rep_int_low = 0.10"),
+   ("spacing_only", "arithmetic_toolkit.py:162", "earthquake/fungal/solar reads are nearest-neighbour spacing statistics (mass<0.3, surmise KS argmin)")],
+  "Kept as one unit per input, but four substrates with four different paths. The box's 'two of these reads are inverted' rests on fungal 194/194 and flares 191/191 exact-0 vs Binance 0/185 (ESTIMATOR_CLAIM_PROVENANCE.md:42); the producing sweep for those counts was not found at the pin (commit d20f2b9 only adds phase32b/RAIL_AS_DETECTOR.md, which tabulates pvc-11/allen/kuramoto/maass/pulsar, not fungal/solar/Binance). Prose 'Poisson-clustered' for solar is a label not emitted by any code: _classify emits only Poisson/GOE/GUE. Fungal per-channel normalisation is per-channel global mean (not flagged; rate variation within a channel not established from code).")
+
+C("PHASE20_BGP_POC", "NOT_APPLICABLE",
+  "None stated; exploratory status line.",
+  [("script", "run_phase20_classification.py:main", "Phase 20 BGP classifications (pointer only; not traced)"),
+   ("script", "bgp_pipeline.py", "BGP event-extraction pipeline (pointer only)")],
+  [], "Status statement ('exploratory', 'not extended'); no number to trace. BGP_NEXT_STEPS.md does not exist at the pin.")
+
+C("PHASE21_23_26_GRB_POC", "NOT_APPLICABLE",
+  "None stated; status line pointing to the GRB 230307A bound and the QPO_909HZ fail.",
+  [("script", "grb_pipeline.py", "Phase 21 GRB PoC pipeline (pointer only)"),
+   ("script", "phase26/run_phase26.py", "Phase 26 GRB 230307A per-cell analysis (pointer only; see NONSTATIONARY_RATE_CAPABILITY_UNCERTAIN)")],
+  [], "Scope/status statement; the substantive numbers live in other claims (GRB 230307A negative elimination, QPO_909HZ).")
+
+C("PLANAT_SCOPE", "NOT_APPLICABLE",
+  "None: scope statement; Phase 12 is declared non-interpretable because its Wigner-class baseline (LLM_CASCADE) was retracted.",
+  [("script", "run_phase12_planat.py", "Phase 12 lock-in-phase perturbation sweep (pointer only)")],
+  [], "No statistic carries this claim.")
+
+C("ARITH_ARC_HONEST_HEADLINE", "NOT_APPLICABLE",
+  "None: arc-level summary over 34a-34f.",
+  [], [], "Summary verdict; each component is traced in its own claim (P34AD_ARITH_ORTHOGONAL_SURVEY, P34E_SARNAK_ANOMALY_REPLICATED, P34FG_E_BIANCHI_PIPELINES, P34F_COHOMOLOGICAL_H_SATO_TATE).")
+
+C("P34AD_ARITH_ORTHOGONAL_SURVEY", "PARTIAL",
+  "34a/34b: RF indicator-mode |a_q| (q>=2 flagged if > 5x median) and p-adic v4 dominant prime on integer sign-change positions, survival p < 0.001 against surrogate ensembles: rate-matched local-density Poisson (wrong null) vs squarefree-restricted (34a, run_falsify) / +-1 random-walk sign-change (34b) right nulls; cross-phase = matched-n (132) bootstrap comparison of RF profiles. 34c: RF mode B (normalize=True on unfolded zeros) + p-adic v4 from amplitudes vs Poisson and beta-Hermite RMT surrogates, p < 0.001; plus ars_classify.classify NNS reproduction. 34d: sigma^2(K,X)/(N/K) (variance of arc counts of prime angles) vs the RW asymptote with bootstrap errors and an X-rate scan; 'BL-bulk' = modal quadrant of ars_classify.classify over 20 seed subsamples. The verdict labels NULL_IN_ORTHOGONAL_CHANNELS / NULL_BEYOND_RMT / RW_SHAPE_CONFIRMED_AT_FINITE_X are not emitted by code; they are prose readings of survivor counts and ratios.",
+  [("script", "phase34a/run_rf_padic_survey.py:main", "Mertens sign changes to N=1e7; RF + p-adic v4 vs local-density Poisson"),
+   ("function", "phase34a/run_rf_padic_survey.py:survey", "5x median flag; surrogate p-value"),
+   ("function", "phase34a/fast_rf.py:fast_rf_indicator", "residue-class RF indicator mode (parity-tested vs arithmetic_toolkit.ramanujan_fourier normalize=False)"),
+   ("function", "phase34a/fast_rf.py:fast_padic_v4", "p-adic v4 replica"),
+   ("script", "phase34a/run_falsify.py:main", "squarefree-restricted right null (falsification_A/B/C)"),
+   ("function", "phase34a/run_falsify.py:falsification_A", "squarefree local-density surrogate"),
+   ("script", "phase34b/run_survey.py:main", "Liouville 132 cluster events, two nulls"),
+   ("function", "phase34b/run_survey.py:survey_with_nulls", "RF + p-adic vs Poisson and random-walk nulls"),
+   ("function", "phase34b/run_survey.py:random_walk_signchange_surrogate", "right null for L(n)"),
+   ("script", "phase34b/run_cross_phase.py:main", "matched-n Mertens vs Liouville cross-phase; verdict string"),
+   ("script", "phase34c/run_surveys.py:main", "zeta / Dirichlet / EC L panels"),
+   ("function", "phase34c/survey_engine.py:run_panel", "stationarity, NNS reproduction, stability, RF vs two nulls"),
+   ("function", "phase34c/survey_engine.py:survey_vs_null", "RF mode B + p-adic v4, 5x median flag, p < 0.001 survival"),
+   ("function", "phase34c/survey_engine.py:rf_mode_B", "ramanujan_fourier(normalize=True) on unfolded coordinate"),
+   ("function", "phase34c/survey_engine.py:nns_reproduction", "ars_classify.classify, Q_MAX=30"),
+   ("function", "phase34c/rmt_sampler.py:sample_beta_hermite_eigenvalues", "Dumitriu-Edelman beta-Hermite right null (not signal_gen)"),
+   ("unfolding", "phase34c/unfolding.py:zeta_unfold", "zeta zero unfolding via Riemann-Siegel theta (L-function unfolds in the same module not traced)"),
+   ("script", "phase34d/run_rw_variance_direct.py:main", "sigma^2(K,X) direct"),
+   ("function", "phase34d/run_rw_variance_direct.py:variance_in_arcs", "Var over K equal arcs of angle counts"),
+   ("script", "phase34d/run_amendments.py:main", "bootstrap sigma^2 + seed-replicate NNS + bulk verdict string"),
+   ("function", "phase34d/run_amendments.py:seed_replicate_nns", "20 x 80% subsamples through ars_classify.classify"),
+   ("script", "phase34d/run_x_rate_scan.py:main", "X-dependence of the saturation deficit"),
+   ("function", "phase22a/ars_classify.py:classify", "unfold_unit_mean (global mean, stride cap 1500) -> joint_q_profile -> joint_quadrant_diagnostic; primary = modal quadrant"),
+   ("function", "phase22a/ars_classify.py:unfold_unit_mean", "global mean + stride decimation to 1500"),
+   ("function", "arithmetic_toolkit.py:joint_q_profile", "on 34c/34d NNS path"),
+   ("threshold", "arithmetic_toolkit.py:joint_quadrant_diagnostic", "BL/TR cut 0.10 behind 'BL-bulk' and the earlier TR")],
+  [("joint_q_profile", "phase34c/survey_engine.py:199", "34c NNS reproduction and 34d seed-replicate NNS (phase34d/run_amendments.py:176) go through ars_classify.classify -> joint_q_profile"),
+   ("calibrator", "phase22a/ars_classify.py:106", "34d 'both substrates BL-bulk (an earlier TR was a threshold artifact)' is the quadrant label from the Phase 15 cuts 0.10/0.55")],
+  "Four sub-verdicts in one unit; traced to script/function level per sub-verdict, not number by number (no specific numbers are quoted except the RW asymptote framing). RF in 34a/34b runs in indicator mode on integer positions n; that is the arithmetic coordinate, not physical time, so rf_physical_time is not set. 34c's right null is a separate beta-Hermite sampler (phase34c/rmt_sampler.py), not signal_gen.make_beta_ensemble_eigenvalues, so the calibrator flag is not set for 34c. EC root-minus q=17 AMBIGUOUS attribution ('pooled-substrate methodology gap') has no code; phase34c/run_pooling_artifact_check.py is the likely locus (not read).")

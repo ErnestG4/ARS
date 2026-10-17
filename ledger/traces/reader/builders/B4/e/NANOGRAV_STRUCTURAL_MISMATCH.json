@@ -1,0 +1,82 @@
+{
+ "id": "NANOGRAV_STRUCTURAL_MISMATCH",
+ "trace_status": "TRACED",
+ "verdict_statistic": "per pulsar x mode (raw TOAs; epoch-collapsed at eps = 3600 s): CV of inter-TOA intervals, mass03 of intervals / global mean, KS to Poisson exp(-x), z = (real - mean) / sd over 10 rate-matched uniform-in-[0, duration] surrogates. STRUCTURAL_MISMATCH is the prose reading (signature = within-epoch backend clustering). joint_q_profile is bypassed ('band-invariance proposition', script docstring).",
+ "deps": [
+  [
+   "script",
+   "phase33a/pilot_direct_stats.py:main",
+   "writes data/phase33a_results/pilot_direct_stats.parquet",
+   "READER"
+  ],
+  [
+   "function",
+   "phase33a/pilot_direct_stats.py:run_one",
+   "real vs 10 uniform surrogates, z-scores",
+   "READER"
+  ],
+  [
+   "function",
+   "phase33a/pilot_direct_stats.py:stats_for",
+   "",
+   "READER"
+  ],
+  [
+   "unfolding",
+   "phase33a/pilot_direct_stats.py:normalize_unit_mean",
+   "iei / iei.mean() over the full 15-yr span",
+   "READER"
+  ],
+  [
+   "function",
+   "phase33a/pilot_direct_stats.py:epoch_collapse",
+   "keep first TOA of each >3600 s-separated group",
+   "READER"
+  ],
+  [
+   "function",
+   "phase33a/pilot_direct_stats.py:ks_distance",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "phase33a/pilot_direct_stats.py:poisson_cdf",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "phase33a/pilot_direct_stats.py:rep_int",
+   "(s > 0.3).mean(), NOT the repulsion integral",
+   "READER"
+  ],
+  [
+   "data",
+   "data/phase33a_results/{pulsar}.feather",
+   "TOAs",
+   "READER"
+  ],
+  [
+   "script",
+   "phase33a/pilot_ars_runs.py",
+   "full joint_q_profile path (not the source of the quoted numbers)",
+   "READER"
+  ]
+ ],
+ "flags": [
+  [
+   "global_mean_nonstationary",
+   "phase33a/pilot_direct_stats.py:72",
+   "READER",
+   "TOAs come in observing epochs with a cadence that changes over 15 years; intervals divided by one global mean (CV is scale-free, mass03 is not)"
+  ],
+  [
+   "spacing_only",
+   "phase33a/pilot_direct_stats.py:82",
+   "READER",
+   "CV, mass03, KS_Poisson are all inter-event spacing statistics"
+  ]
+ ],
+ "note": "Prose/code mismatch: the docstring says rep_int is the repulsion integral on normalised NNS; the function returns (s > 0.3).mean() = 1 - mass03. Not on the claim's quoted numbers. The script itself invokes band collapse to justify skipping joint_q_profile."
+}

@@ -1,0 +1,100 @@
+{
+ "id": "RECON_ZETA_HYPER_RIGID",
+ "trace_status": "TRACED",
+ "verdict_statistic": "z = (Sigma2(L_judge) of RvM-unfolded first 2000 zeros, deg-6 empirical unfold - mean of finite-N GUE reference band) / band sd, at L_judge = 5.99 = ln(T/2pi) (Berry validity scale from lcap/validity.py), reference = gate_probe.bands(2000, L, SEEDS, DEG) over instrument_confound.gue_positions; HYPER_RIGID when z < -2.5; lens sweep deg 3/6/10/15; resolvable iff |effect| > MDD from the L3 power step.",
+ "deps": [
+  [
+   "script",
+   "lcap/run_lcap.py",
+   "zeta row LAST (lines 68-100); writes lcap/lcap_measured.json",
+   "READER"
+  ],
+  [
+   "script",
+   "lcap/validity.py:main",
+   "validity_L = ln(T/2pi) (berry_scale); writes lcap/validity_scales.json",
+   "READER"
+  ],
+  [
+   "function",
+   "lcap/validity.py:berry_scale",
+   "",
+   "READER"
+  ],
+  [
+   "script",
+   "lcap/policy.py:main",
+   "L caps derived without zeta; writes lcap/policy.json",
+   "READER"
+  ],
+  [
+   "script",
+   "lcap/zoo_validate.py",
+   "order gate: zoo must PASS before zeta",
+   "READER"
+  ],
+  [
+   "function",
+   "rigidgate/gate_probe.py:bands",
+   "GUE and Poisson reference bands",
+   "READER"
+  ],
+  [
+   "function",
+   "rigidgate/gate_probe.py:sigma2",
+   "longrange_stats(positions, L, unfold_deg)",
+   "READER"
+  ],
+  [
+   "calibrator",
+   "cross_substrate/instrument_confound.py:gue_positions",
+   "finite-N GUE reference",
+   "READER"
+  ],
+  [
+   "function",
+   "cross_substrate/longrange_discriminator.py:longrange_stats",
+   "",
+   "READER"
+  ],
+  [
+   "unfolding",
+   "cross_substrate/longrange_discriminator.py:unfold_empirical",
+   "deg-6 polynomial (lens swept 3-15)",
+   "READER"
+  ],
+  [
+   "function",
+   "rigidgate/proposed_rule.py:rigid_cell",
+   "HYPER_RIGID / RIGID_GUE label",
+   "READER"
+  ],
+  [
+   "function",
+   "rigidgate/proposed_rule.py:deployed_cell",
+   "deployed one-sided label and z",
+   "READER"
+  ],
+  [
+   "data",
+   "zeros_2000.npy",
+   "first 2000 zeros",
+   "READER"
+  ],
+  [
+   "data",
+   "lcap/lcap_measured.json",
+   "z, lens sweep",
+   "READER"
+  ]
+ ],
+ "flags": [
+  [
+   "calibrator",
+   "rigidgate/gate_probe.py:111",
+   "READER",
+   "the verdict is a z against a finite-N GUE eigenvalue reference ensemble (instrument_confound.gue_positions, tridiagonal Hermite), not against an analytic form"
+  ]
+ ],
+ "note": "z_at_deployed_L = -2.33 is a hardcoded constant in run_lcap.py:90, not recomputed. The reference is not signal_gen.make_beta_ensemble_eigenvalues; calibrator flag set because the verdict is relative to a beta-ensemble reference."
+}

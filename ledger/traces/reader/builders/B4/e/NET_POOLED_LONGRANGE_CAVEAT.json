@@ -1,0 +1,15 @@
+{
+ "id": "NET_POOLED_LONGRANGE_CAVEAT",
+ "trace_status": "NOT_APPLICABLE",
+ "verdict_statistic": "none: a scope caveat (pooled spectra Poissonise Sigma2) with no number stated.",
+ "deps": [
+  [
+   "script",
+   "cross_substrate/longrange_audit.py:main",
+   "the pooled-L-function long-range audit at AUDIT_L=50 that produced the MARGINAL_ONLY reading",
+   "READER"
+  ]
+ ],
+ "flags": [],
+ "note": "Same content as RECON_POOLED_LFN_MARGINAL_ONLY per the input notes."
+}

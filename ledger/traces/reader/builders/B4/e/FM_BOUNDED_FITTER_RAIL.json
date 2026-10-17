@@ -1,0 +1,106 @@
+{
+ "id": "FM_BOUNDED_FITTER_RAIL",
+ "trace_status": "TRACED",
+ "verdict_statistic": "(a) rail count = number of pvc-11 cells whose bounded Brody MLE I.8_brody_q (q in [0,1]) equals the rail constant 6.610696135189609e-05, read from cross_substrate/coordinates/pvc-11.jsonl: 1152 of 1159 (pinned as an exact invariant in verify_pvc11_retention.py arm D); (b) repaired: unbounded Brody MLE I8_brody_q_unbounded on [-1,4] over diff(sort(unfold_unit_mean(concatenated_spikes))), frac(q<0) = 0.994, median -0.373 (run_c2_pvc11.py). The distinct-value-ratio diagnostic is railed.py / bounded_census tooling.",
+ "deps": [
+  [
+   "script",
+   "cross_substrate/phase2b_recompute.py:recompute_pvc11",
+   "writes coordinates/pvc-11.jsonl axes from unfold_unit_mean(recording.concatenated_spikes(u))",
+   "READER"
+  ],
+  [
+   "function",
+   "cross_substrate/phase2b_recompute.py:_matched_axes",
+   "compute_family_I / compute_family_II",
+   "READER"
+  ],
+  [
+   "function",
+   "cross_substrate/axes.py:compute_family_I",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "cross_substrate/axes.py:I8_brody_q",
+   "bounded MLE q in [0,1] (the railing fitter)",
+   "READER"
+  ],
+  [
+   "function",
+   "cross_substrate/axes.py:I8_brody_q_unbounded",
+   "repair: MLE on [-1,4]",
+   "READER"
+  ],
+  [
+   "function",
+   "phase22a/loader.py:Recording.concatenated_spikes",
+   "conditions x trials stitched",
+   "READER"
+  ],
+  [
+   "unfolding",
+   "phase22a/ars_classify.py:unfold_unit_mean",
+   "global mean, stride cap 1500",
+   "READER"
+  ],
+  [
+   "script",
+   "c2_acceptance/verify_pvc11_retention.py",
+   "arm D: EXPECT_RAILED = 1152 at RAIL = 6.6107e-05",
+   "READER"
+  ],
+  [
+   "script",
+   "c2_acceptance/run_c2_pvc11.py:main",
+   "repaired coordinate; summary c2_acceptance/c2_pvc11_summary.json",
+   "READER"
+  ],
+  [
+   "function",
+   "railed.py:brody_q",
+   "rail status of I.8_brody_q with its unbounded twin",
+   "READER"
+  ],
+  [
+   "script",
+   "bounded_census/measure_rails.py",
+   "rail census (distinct-value diagnostic)",
+   "READER"
+  ],
+  [
+   "data",
+   "cross_substrate/coordinates/pvc-11.jsonl",
+   "",
+   "READER"
+  ],
+  [
+   "data",
+   "c2_acceptance/c2_pvc11_summary.json",
+   "frac_negative 0.99396, median -0.3728",
+   "READER"
+  ],
+  [
+   "data",
+   "c2_acceptance/pvc11_bounded_baseline.json",
+   "pinned bounded baseline (sha in verifier)",
+   "READER"
+  ]
+ ],
+ "flags": [
+  [
+   "global_mean_nonstationary",
+   "phase22a/ars_classify.py:48",
+   "READER",
+   "both the railed and the repaired Brody fits run on unfold_unit_mean of stimulus-condition x trial concatenations (one global mean)"
+  ],
+  [
+   "spacing_only",
+   "cross_substrate/axes.py:149",
+   "READER",
+   "Brody q is a fit to the NN spacing distribution only"
+  ]
+ ],
+ "note": "'Wrong sign and wrong magnitude' compares the bounded rail (positive, 6.6e-05) with the unbounded fit (negative); 1152 is a pinned constant in the verifier (an exact invariant by the TOOLKIT rule), not recomputed by a census script at the pin. Matches named claim BRODY_PVC11_CLUSTERED for the repaired half."
+}

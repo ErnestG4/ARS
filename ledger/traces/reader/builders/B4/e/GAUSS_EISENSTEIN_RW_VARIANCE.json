@@ -1,0 +1,112 @@
+{
+ "id": "GAUSS_EISENSTEIN_RW_VARIANCE",
+ "trace_status": "TRACED",
+ "verdict_statistic": "ratio sigma2_emp(K,X) / (N/K), with sigma2_emp = sliding-window variance of arc counts (variance_in_arcs, n_grid 5000, circular sector), compared with the Rudnick-Waxman prediction min(1, 2 beta), beta = log K / log N; bootstrap (sub-sampling) error bars; X-rate scan fits the deficit vs log X at X in {1e6,1e7,1e8} (14/16 cells correct sign). 'BL in 20/20 seeds' = modal quadrant of ars_classify.classify on 20 80%-subsamples (Hecke uniform unfold) at X=1e6.",
+ "deps": [
+  [
+   "script",
+   "phase34d/run_rw_variance_direct.py",
+   "writes data/phase34d_results/rw_variance_direct.json",
+   "READER"
+  ],
+  [
+   "function",
+   "phase34d/run_rw_variance_direct.py:variance_in_arcs",
+   "RW 2019 eq. (1.2)",
+   "READER"
+  ],
+  [
+   "function",
+   "phase34d/gaussian_primes.py:gaussian_prime_angles",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "phase34d/eisenstein_primes.py:eisenstein_prime_angles",
+   "",
+   "READER"
+  ],
+  [
+   "script",
+   "phase34d/run_amendments.py:main",
+   "bootstrap variance + 20-seed NNS replicate; writes rw_variance_bootstrap.json, nns_seed_replicates.json",
+   "READER"
+  ],
+  [
+   "function",
+   "phase34d/run_amendments.py:bootstrap_variance",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "phase34d/run_amendments.py:seed_replicate_nns",
+   "classify on Hecke-unfolded subsamples",
+   "READER"
+  ],
+  [
+   "script",
+   "phase34d/run_x_rate_scan.py:main",
+   "X in {1e6,1e7,1e8}",
+   "READER"
+  ],
+  [
+   "function",
+   "phase34d/run_x_rate_scan.py:run_substrate_x_scan",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "phase34d/run_x_rate_scan.py:fit_deficit_vs_log_x",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "phase34d/run_x_rate_scan.py:k_for_beta",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "phase22a/ars_classify.py:classify",
+   "BL leg",
+   "READER"
+  ],
+  [
+   "function",
+   "arithmetic_toolkit.py:joint_q_profile",
+   "BL leg",
+   "READER"
+  ],
+  [
+   "script",
+   "phase34d/run_prepilot_ars.py",
+   "ARS-side orthogonal channels vs CUE surrogate (circular_sampler)",
+   "READER"
+  ],
+  [
+   "function",
+   "phase34d/circular_sampler.py:circular_unit_mean_spacings",
+   "",
+   "READER"
+  ]
+ ],
+ "flags": [
+  [
+   "joint_q_profile",
+   "phase34d/run_amendments.py:176",
+   "READER",
+   "the 'BL 20/20 seeds' leg is ars_classify.classify"
+  ],
+  [
+   "calibrator",
+   "arithmetic_toolkit.py:828",
+   "READER",
+   "BL = Phase 15 cut 0.10"
+  ]
+ ],
+ "note": "The headline (RW_SHAPE_CONFIRMED, finite-X rate) rests on a counting-variance statistic, not spacings. 'Consistent with Chen 2019 NLO' is a comparison drawn in run_x_rate_scan.py's docstring/prose; the NLO constant itself was not traced. §7.ter.51 content."
+}

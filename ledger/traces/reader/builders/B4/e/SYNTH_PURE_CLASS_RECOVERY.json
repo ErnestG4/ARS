@@ -1,0 +1,106 @@
+{
+ "id": "SYNTH_PURE_CLASS_RECOVERY",
+ "trace_status": "TRACED",
+ "verdict_statistic": "per class: CI coverage = fraction of seeds whose recovered-parameter CI covers the generating truth, and median |hat - truth|/truth; pass iff coverage >= 0.80 and median rel err <= 0.10 (Tier 1, n_events=1000, 5 seeds). Tier 3 minimum n per class from an n_events sweep {200,...,5000} x 3 seeds. Wigner beta_hat = interpolation of median rep_int_q on Phase 15 anchors (0.311/0.368/0.430 for beta 1/2/4) with a fixed +/-0.4 seed floor on the CI.",
+ "deps": [
+  [
+   "script",
+   "run_phase17_pure_recovery.py:main",
+   "Tier 1; writes data/phase17_pure_recovery.parquet; pass rule at line 153",
+   "READER"
+  ],
+  [
+   "script",
+   "run_phase17_limits.py:main",
+   "Tier 3 n-sweep; writes data/phase17_recovery_limits.parquet",
+   "READER"
+  ],
+  [
+   "function",
+   "field_generator.py:generate",
+   "synthetic classes",
+   "READER"
+  ],
+  [
+   "calibrator",
+   "field_generator.py:_gen_wigner_beta",
+   "signal_gen.make_beta_ensemble_eigenvalues",
+   "READER"
+  ],
+  [
+   "function",
+   "field_generator.py:_gen_uniform_jitter",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "field_generator.py:_gen_periodic",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "field_generator.py:_gen_poisson",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "arithmetic_toolkit.py:joint_q_profile",
+   "rep_int_q / RF per band",
+   "READER"
+  ],
+  [
+   "function",
+   "bulk_recovery.py:recover_poisson_rate",
+   "N/T with Poisson bootstrap",
+   "READER"
+  ],
+  [
+   "calibrator",
+   "bulk_recovery.py:recover_wigner_beta",
+   "hardcoded Phase 15 anchors (rep 0.311/0.368/0.430); seed_floor 0.4",
+   "READER"
+  ],
+  [
+   "function",
+   "bulk_recovery.py:recover_periodic_q",
+   "RF peak",
+   "READER"
+  ],
+  [
+   "function",
+   "bulk_recovery.py:recover_periodic_jitter",
+   "",
+   "READER"
+  ],
+  [
+   "calibrator",
+   "bulk_recovery.py:recover_uniform_jitter_sigma",
+   "hardcoded uniform_jitter anchors; seed_floor 0.025",
+   "READER"
+  ],
+  [
+   "threshold",
+   "run_phase17_pure_recovery.py:main",
+   "coverage >= 0.80 and median rel err <= 0.10",
+   "READER"
+  ]
+ ],
+ "flags": [
+  [
+   "calibrator",
+   "field_generator.py:36",
+   "READER",
+   "test inputs are make_beta_ensemble_eigenvalues draws, and beta_hat is read off anchors measured on the same generator (bulk_recovery.py:126), so recovery is tested against its own calibrator"
+  ],
+  [
+   "joint_q_profile",
+   "run_phase17_pure_recovery.py:87",
+   "READER",
+   "all recoveries except Poisson rate read joint_q_profile output"
+  ]
+ ],
+ "note": "Coverage is partly set by fixed CI floors (beta +/-0.4, sigma +/-0.025) rather than estimated uncertainty. Not judged."
+}

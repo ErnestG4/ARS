@@ -1,0 +1,160 @@
+{
+ "id": "FUNGAL_INTRINSIC_CLUSTERING",
+ "trace_status": "TRACED",
+ "verdict_statistic": "(a) mass03 = fraction < 0.3 of the concatenation of per-unit (sp / per-unit mean) spacings over the 35 units with >= 20 spikes (n = 1470) = 0.654; (b) z = (0.654 - mean) / sd of the same statistic over B = 500 per-unit floored-Poisson nulls matched on count and duration (fungal_surrogate_port.py); (c) count of BL q-band rows with rep_int_q exactly 0 from joint_q_profile + joint_quadrant_diagnostic: real 194/194 (from data/phase15_cross_signal_joint.parquet), nulls 0/2307 over B = 12 (fungal_real_detector.py).",
+ "deps": [
+  [
+   "script",
+   "run_fungal_nns.py",
+   "spike detection + pooled direct NNS (lines 247-257); writes data/fungal_results.json",
+   "READER"
+  ],
+  [
+   "function",
+   "run_fungal_nns.py:load_fungal_csv",
+   "raw recordings",
+   "READER"
+  ],
+  [
+   "function",
+   "run_fungal_nns.py:detect_spikes",
+   "rolling-median baseline, threshold sigma in {3,4,6}, min ISI 120 s",
+   "READER"
+  ],
+  [
+   "unfolding",
+   "run_fungal_nns.py",
+   "per-unit sp / sp.mean() (one mean per unit over a 60-360 h recording), then concatenated (lines 250-253)",
+   "READER"
+  ],
+  [
+   "function",
+   "run_fungal_nns.py:classify",
+   "mass03 = (pooled < 0.3).mean(); KS argmin label",
+   "READER"
+  ],
+  [
+   "script",
+   "arsrh/fungal_surrogate_port.py:main",
+   "z of mass03 against B=500 per-unit floored-Poisson null; FUNGAL_MASS03 hardcoded = 0.654421768707483 (line 47) from data/fungal_results.json",
+   "READER"
+  ],
+  [
+   "function",
+   "arsrh/fungal_surrogate_port.py:floored_poisson_unit",
+   "null unit: Poisson at unit's count/duration with 120 s floor",
+   "READER"
+  ],
+  [
+   "function",
+   "arsrh/fungal_surrogate_port.py:normspacings",
+   "per-unit sp/sp.mean() for the null",
+   "READER"
+  ],
+  [
+   "function",
+   "arsrh/fungal_surrogate_port.py:i_rep_clipped",
+   "I_rep via pair_correlation_full (the reconstruction half)",
+   "READER"
+  ],
+  [
+   "script",
+   "run_phase15_cross_signal.py:load_fungal_pool",
+   "real fungal for the deployed detector: per-unit isi/isi.mean() concat -> cumsum -> _subsample",
+   "READER"
+  ],
+  [
+   "function",
+   "run_phase15_cross_signal.py:_subsample",
+   "stride subsample to N_TARGET=2000",
+   "READER"
+  ],
+  [
+   "function",
+   "arithmetic_toolkit.py:joint_q_profile",
+   "q_max=200 passage-band pooling; rep_int_q",
+   "READER"
+  ],
+  [
+   "function",
+   "arithmetic_toolkit.py:pair_correlation_full",
+   "rep_int (clipped at 0) on t_synth = cumsum(pooled band spacings)",
+   "READER"
+  ],
+  [
+   "function",
+   "arithmetic_toolkit.py:joint_quadrant_diagnostic",
+   "BL = rep_int_q < 0.10 and no RF spike",
+   "READER"
+  ],
+  [
+   "script",
+   "arsrh/fungal_real_detector.py:main",
+   "B=12 corrected nulls through the deployed detector; real 194/194 is a printed constant from commit 9ad46d6 (line 92), not computed here",
+   "READER"
+  ],
+  [
+   "function",
+   "arsrh/fungal_real_detector.py:make_null",
+   "per-unit floored Poisson -> isi/isi.mean() -> concat -> cumsum -> _subsample",
+   "READER"
+  ],
+  [
+   "function",
+   "arsrh/fungal_real_detector.py:deployed_detector",
+   "exact-0 count among well-powered BL rows (|rep_int_q| < 1e-12)",
+   "READER"
+  ],
+  [
+   "data",
+   "data/fungal_results.json",
+   "per-unit counts/durations and pooled_direct (n=1470 anchor)",
+   "READER"
+  ],
+  [
+   "data",
+   "data/phase15_cross_signal_joint.parquet",
+   "real fungal q-band rows (194 BL exact-0)",
+   "READER"
+  ],
+  [
+   "data",
+   "arsrh/fungal_surrogate_port_measured.json",
+   "null mass03 0.2451 +/- 0.0101, z",
+   "READER"
+  ],
+  [
+   "data",
+   "arsrh/fungal_real_detector_measured.json",
+   "null exact-0 totals",
+   "READER"
+  ],
+  [
+   "threshold",
+   "arithmetic_toolkit.py:joint_quadrant_diagnostic",
+   "rep_int_low = 0.10 (Phase 15 quadrant cut) defines BL",
+   "READER"
+  ]
+ ],
+ "flags": [
+  [
+   "spacing_only",
+   "run_fungal_nns.py:257",
+   "READER",
+   "the headline mass03 and its z rest only on the pooled NN spacing marginal"
+  ],
+  [
+   "joint_q_profile",
+   "arsrh/fungal_real_detector.py:74",
+   "READER",
+   "the 194/194 and 0/2307 exact-0 counts come from joint_q_profile bands"
+  ],
+  [
+   "calibrator",
+   "arithmetic_toolkit.py:828",
+   "READER",
+   "BL membership uses the Phase 15 cut rep_int_low = 0.10"
+  ]
+ ],
+ "note": "The real-substrate 194/194 count is not computed by any committed script: fungal_real_detector.py prints it as a constant citing commit 9ad46d6, whose message reads it from data/phase15_cross_signal_joint.parquet (written by run_phase15_cross_signal.py). Per-unit means are taken over long recordings; whether the fungal rate is stationary is not established in the code, so global_mean_nonstationary is not set. The null is matched in construction (per-unit normalise, then concatenate)."
+}

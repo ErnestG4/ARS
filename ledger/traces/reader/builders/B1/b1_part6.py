@@ -1,0 +1,110 @@
+import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from common import mk
+CLAIMS, C = mk()
+
+C("IC_ARC_APPARATUS_BUILT", "NOT_APPLICABLE",
+  "None: inventory of tools built.",
+  [("function", "cross_substrate/instrument_confound.py:apply_deadtime", "apparatus subtraction: dead time"),
+   ("function", "cross_substrate/instrument_confound.py:random_thin", "thinning"),
+   ("function", "cross_substrate/instrument_confound.py:apparatus_bracket", "three-zone bracket"),
+   ("function", "cross_substrate/longrange_discriminator.py:longrange_verdict", "Sigma^2(L)/Delta_3(L) between GUE and Poisson poles"),
+   ("function", "cross_substrate/longrange_discriminator.py:wigner_renewal", "Wigner-renewal decoy"),
+   ("function", "cross_substrate/trial_psth_unfold.py:psth_unfold", "leave-one-out condition-PSTH external-rate unfold"),
+   ("function", "cross_substrate/trial_psth_unfold.py:decoy_battery", "pre-deployment gate"),
+   ("script", "cross_substrate/rf_decoy_battery.py", "RF decoy battery"),
+   ("script", "cross_substrate/quadrant_marginal_test.py:main", "combined-quadrant marginal test")],
+  [], "Inventory; the tools' outputs are traced under IC_QUADRANT_ORDER_BLIND, IC_H1_STRUCTURAL_READING_WALKED_BACK, IC_RF_AQ_MARGINAL_DOMINATED, ARITH_POOLED_LONGRANGE_MARGINAL_ONLY.")
+
+C("PREAMBLE_PLL_BANK_UNUSED", "NOT_APPLICABLE",
+  "None: architectural claim, checked by call-site search. pll_bank_gpu / pll_bank_cpu / single_pll_cpu have no call sites under phase*/ or cross_substrate/ at the pin; the neural engines import only pll_bank.farey_rationals (via arithmetic_toolkit.py:34). The one analytical-side caller named by the fact-check is confirmed: run_analytical_nns.py:220 calls pll_bank_gpu with PLLParams(K_p=0.02, K_i=0.001, rho=0.95), vs class defaults K_p=0.10, K_i=0.005.",
+  [("function", "pll_bank.py:pll_bank_gpu", "the bank; called at run_analytical_nns.py:220"),
+   ("function", "pll_bank.py:PLLParams", "defaults K_p=0.10, K_i=0.005 (pll_bank.py:66-67)"),
+   ("function", "pll_bank.py:farey_rationals", "the only pll_bank symbol the deployed neural path imports (arithmetic_toolkit.py:34)"),
+   ("script", "run_analytical_nns.py", "measured zeta NNS via the PLL bank (module-level call at line 220)"),
+   ("function", "arithmetic_toolkit.py:joint_q_profile", "deployed neural engine (analytical passage, no PLL)")],
+  [], "Not a statistic; recorded as NOT_APPLICABLE with the grep evidence. Many top-level run_*.py scripts (run_phase3/4, run_calibration, run_lmfdb_*, run_dirichlet_family, ...) also import pll_bank; their use was not checked, and they are not neural analyses.")
+
+C("IC_QUADRANT_ORDER_BLIND", "TRACED",
+  "Per substrate: median over N_SCR order-scramble surrogates (ISI multiset permuted, re-cumsummed) of the fraction of jointly non-ambiguous q-bands whose joint_quadrant_diagnostic label equals the original's; >= 0.80 -> MARGINAL_ENCODABLE. Also rf_spike_frac = fraction of q-bands with an RF spike (the '0-20% of bands').",
+  [("script", "cross_substrate/quadrant_marginal_test.py:main", "anchors + real substrates"),
+   ("function", "cross_substrate/quadrant_marginal_test.py:assess", "scramble agreement, rf_spike fraction, rep-vs-ks rho"),
+   ("function", "cross_substrate/quadrant_marginal_test.py:quadrants_of", "joint_q_profile + joint_quadrant_diagnostic on the RAW input times"),
+   ("function", "cross_substrate/quadrant_marginal_test.py:order_scramble", "marginal-preserving surrogate"),
+   ("statistic", "cross_substrate/quadrant_marginal_test.py:agreement", "label agreement fraction"),
+   ("threshold", "cross_substrate/quadrant_marginal_test.py:verdict", ">= 0.80 MARGINAL_ENCODABLE, <= 0.50 CARRIES_NONMARGINAL"),
+   ("function", "cross_substrate/quadrant_marginal_test.py:load_zeta", "first 2000 zeros1, RvM unfold"),
+   ("function", "cross_substrate/quadrant_marginal_test.py:load_primes", "first 3000 primes, RAW integers (no unfold)"),
+   ("function", "cross_substrate/quadrant_marginal_test.py:load_solar", "flare peak times in SECONDS, first 3000"),
+   ("function", "cross_substrate/quadrant_marginal_test.py:load_allen_units", "20 Allen units, drifting-gratings interval, spike times in SECONDS, first 3000"),
+   ("function", "arithmetic_toolkit.py:joint_q_profile", "q_max=Q_MAX"),
+   ("threshold", "arithmetic_toolkit.py:joint_quadrant_diagnostic", "the labels compared")],
+  [("joint_q_profile", "cross_substrate/quadrant_marginal_test.py:126", "the compared labels are joint_q_profile quadrants"),
+   ("calibrator", "cross_substrate/quadrant_marginal_test.py:127", "labels are the Phase 15 quadrant cuts 0.10/0.55"),
+   ("rf_physical_time", "cross_substrate/quadrant_marginal_test.py:68", "solar (and Allen, cross_substrate/quadrant_marginal_test.py:90) times enter joint_q_profile in seconds, so the RF indicator bins (arithmetic_toolkit.py:745) are 1 s wide; rf_spike_frac and the TL/ambiguous assignments on those substrates are 1-s-grid period reads"),
+   ("global_mean_nonstationary", "arithmetic_toolkit.py:774", "solar flares and Allen grating spike trains enter un-unfolded; joint_q_profile's per-band passage spacings are divided by one band mean over the whole window, on rate-varying inputs")],
+  "The claim is about the instrument itself; the scramble preserves the multiset, so the agreement is order-blindness regardless of the flags. Primes enter as raw integers (density ~1/log p drifts over the first 3000 primes); not flagged as global_mean_nonstationary since the drift is mild but noted.")
+
+C("ARITH_POOLED_LONGRANGE_MARGINAL_ONLY", "TRACED",
+  "For LMFDB EC pooled and Dirichlet pooled spacings: ks_gue < 0.06 (GUE-marginal) while longrange_verdict (Sigma^2 at L=50 vs memoized GUE and Poisson reference ensembles, z-scored) returns INTERMEDIATE / POISSON_INDEP / SUPER_POISSON -> upshot 'DOWNGRADE -> marginal-only'.",
+  [("script", "cross_substrate/longrange_audit.py:main", "controls + banked arithmetic claims"),
+   ("function", "cross_substrate/longrange_audit.py:_row", "ks_gue marginal + long-range verdict -> upshot; sigma2 > L guard"),
+   ("function", "run_phase18_finding_validation.py:load_lmfdb_pooled", "pooled EC L-function spacings"),
+   ("function", "run_phase18_finding_validation.py:load_dirichlet_pooled", "pooled Dirichlet spacings"),
+   ("function", "cross_substrate/longrange_discriminator.py:longrange_verdict", "Sigma^2 primary, Delta_3 cross-check; |z| rules"),
+   ("function", "cross_substrate/longrange_discriminator.py:_reference_ensembles", "GUE and Poisson poles at matched n, L"),
+   ("function", "cross_substrate/instrument_confound.py:gue_positions", "Dumitriu-Edelman beta=2 tridiagonal + semicircle unfold (own sampler, not signal_gen)"),
+   ("statistic", "cross_substrate/axes.py:II1_sigma2_at_L", "number variance"),
+   ("statistic", "cross_substrate/axes.py:II2_delta3_at_L", "spectral rigidity"),
+   ("function", "cross_substrate/longrange_discriminator.py:ks_gue", "NNS marginal")],
+  [],
+  "The input fragment's lost subject is recovered from RESULTS.md:10643: 'LMFDB EC / Dirichlet pooled spacings ... pooled long-range is MARGINAL_ONLY'. The code emits the upshot string 'DOWNGRADE -> marginal-only (pooled=>superposition expected)', not the token MARGINAL_ONLY. The GUE reference is a separate sampler (instrument_confound.gue_positions), so the calibrator flag as defined is not set.")
+
+C("IC_H1_STRUCTURAL_READING_WALKED_BACK", "TRACED",
+  "Spearman rho(OSI, Sigma^2) across Allen V1 units before (smooth-poly deg-6 unfold of gratings trains: +0.135) and after the leave-one-out trial-PSTH external-rate unfold (-0.077); '96/100 survive' = count of units whose post-PSTH longrange_verdict is SUPER_POISSON; high-OSI tertile mix.",
+  [("script", "cross_substrate/longrange_allen_psth_audit.py:main", "post-PSTH verdicts, joins pre-unfold parquet, Spearman(OSI, sigma2_psth)"),
+   ("function", "cross_substrate/longrange_allen_psth_audit.py:unit_presentations", "per-unit per-presentation relative spike times by (orientation, TF) condition"),
+   ("unfolding", "cross_substrate/trial_psth_unfold.py:psth_unfold", "LOO condition PSTH -> expected-count time; unit mean"),
+   ("function", "cross_substrate/trial_psth_unfold.py:decoy_battery", "gate (no false RIGID)"),
+   ("function", "cross_substrate/longrange_discriminator.py:longrange_verdict", "L=50, n_seeds=12, ref_n=1500, unfold_deg=None post-PSTH"),
+   ("statistic", "cross_substrate/axes.py:II1_sigma2_at_L", "Sigma^2(L)"),
+   ("script", "cross_substrate/longrange_allen_audit.py:main", "pre-unfold run; writes cross_substrate/longrange_allen_cells.parquet; Spearman(OSI, sigma2) = +0.135"),
+   ("function", "cross_substrate/longrange_allen_audit.py:collect", "gratings trains, longrange_verdict with unfold_deg=6"),
+   ("function", "cross_substrate/allen_osi_gap.py:gratings_train", "per-unit drifting-gratings spike train"),
+   ("data", "data/phase24_results/h1_allen_comparison.parquet", "per-unit OSI"),
+   ("data", "cross_substrate/longrange_allen_cells.parquet", "pre-unfold verdicts")],
+  [],
+  "Verdict statistic is a long-range (Sigma^2) statistic, so spacing_only is not set; the PSTH unfold removes the stimulus-rate confound by construction, so global_mean_nonstationary is not set for the post-unfold arm (the pre-unfold arm used a deg-6 polynomial unfold, not a global mean). The input note says source RESULTS.md:10675 is 'not standing'; not judged here.")
+
+C("IC_CROSS_DOMAIN_ENVELOPE", "NOT_APPLICABLE",
+  "None stated: envelope restatement.",
+  [("script", "cross_substrate/comcat_port.py", "earthquake declustering read (pointer only, not traced)")],
+  [], "Restates section 7.ter.19. The one empirical clause (earthquakes/solar clustering recovered; declustering moves it Poisson-ward) points to cross_substrate/comcat_port.py, which was not traced in this batch.")
+
+C("IC_RF_AQ_MARGINAL_DOMINATED", "TRACED",
+  "Floor = 95th percentile, over the no-period stationary calibrators x 8 seeds, of the max over q in 2..q_max of rf_amplitude_q_normalized (|a_q| / mean |a_q|, indicator-mode RF inside joint_q_profile); a period 'detects' only above that floor (~6). Order-scramble and iid-marginal twins and the rigid_grid_jittered positive control test whether a_q peaks survive marginal-preserving surrogates; apparatus gate = dead-time injection must not push the peak above floor, thinning must preserve periodic_q7.",
+  [("script", "cross_substrate/rf_decoy_battery.py", "battery driver (module __main__)"),
+   ("function", "cross_substrate/rf_decoy_battery.py:calibrate_floor", "95th pct of no-period peak amplitudes"),
+   ("function", "cross_substrate/rf_decoy_battery.py:aq_profile", "joint_q_profile -> max rf_amplitude_q_normalized, q >= 2"),
+   ("function", "cross_substrate/rf_decoy_battery.py:run_ground_truth_and_decoy", "order_scramble / iid_marginal twins vs ground truth"),
+   ("function", "cross_substrate/rf_decoy_battery.py:run_apparatus_gate", "dead-time / thinning transfer"),
+   ("function", "cross_substrate/rf_decoy_battery.py:order_scramble", ""),
+   ("function", "cross_substrate/rf_decoy_battery.py:iid_marginal", ""),
+   ("function", "cross_substrate/rf_decoy_battery.py:_gen_rigid_grid_jittered", "order-borne positive control"),
+   ("calibrator", "calibrator_panel.py:STATIONARY_CALIBRATORS", "module-level list (calibrator_panel.py:59): no-period calibrator classes incl. beta=1/2/4"),
+   ("calibrator", "signal_gen.py:make_beta_ensemble_eigenvalues", "beta-ensemble calibrators inside STATIONARY_CALIBRATORS (calibrator_panel.py:61-63)"),
+   ("function", "cross_substrate/instrument_confound.py:apply_deadtime", ""),
+   ("function", "cross_substrate/instrument_confound.py:random_thin", ""),
+   ("script", "cross_substrate/aq_floor_sweep.py:main", "detection rate vs jitter and n against the floor; writes cross_substrate/aq_floor_sweep.json"),
+   ("function", "arithmetic_toolkit.py:joint_q_profile", "RF a_q source"),
+   ("function", "arithmetic_toolkit.py:ramanujan_fourier", "normalize=False indicator mode"),
+   ("data", "cross_substrate/aq_floor_sweep.json", "")],
+  [("joint_q_profile", "cross_substrate/rf_decoy_battery.py:109", "a_q is read from joint_q_profile's rf_amplitude_q_normalized"),
+   ("calibrator", "cross_substrate/rf_decoy_battery.py:62", "the floor (~6) is the 95th percentile over STATIONARY_CALIBRATORS, which include the signal_gen beta-ensemble classes")],
+  "The floor-of-6 is computed on unit-scale calibrators; the RF indicator bin is 1 unit, so the floor is tied to inputs on the calibrators' scale. The module __main__ runs run_ground_truth_and_decoy then run_apparatus_gate.")
+
+C("IC_DURABLE_METHODOLOGY", "NOT_APPLICABLE",
+  "None: methodology statement.", [], [], "Discipline statement.")
+
+C("IC_RECONCILIATION_H1_NO_MECHANISM", "NOT_APPLICABLE",
+  "None: reconciliation status of the record.", [], [],
+  "Documentation-status claim (RESULTS.md section 8 subsection and section 7.ter.30/34 flags); the substantive 'no mechanism' rests on IC_H1_STRUCTURAL_READING_WALKED_BACK.")

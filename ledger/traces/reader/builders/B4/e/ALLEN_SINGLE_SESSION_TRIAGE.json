@@ -1,0 +1,124 @@
+{
+ "id": "ALLEN_SINGLE_SESSION_TRIAGE",
+ "trace_status": "TRACED",
+ "verdict_statistic": "session 732592105: Spearman partial rho(ks_gue_med, OSI | z) over units = +0.417 (n=91), p via t with n-3 df; same for rho(rep_med, F1/F0) = -0.222; H2: rep_med of ars_classify.classify on population events (natural_movie_one) = 0.700, quadrant BR_artifact, vs pvc-11 TR 0.250. ks_gue_med / rep_med from classify on concatenated_spikes_drifting (all directions, gap 0).",
+ "deps": [
+  [
+   "script",
+   "phase24/run_h1.py:main",
+   "SESSION_ID = 732592105",
+   "READER"
+  ],
+  [
+   "function",
+   "phase24/loader.py:load_session",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "phase24/loader.py:AllenRecording.concatenated_spikes_drifting",
+   "presentations stitched end to end, gap_sec=0",
+   "READER"
+  ],
+  [
+   "function",
+   "phase24/run_h1.py:_classify_one",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "phase24/run_h1.py:per_direction_rate",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "phase24/run_h1.py:osi_dsi",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "phase24/run_h1.py:f1_f0_at_preferred",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "phase24/run_h1.py:_partial_spearman",
+   "partial on the control column; t-test n-3 df",
+   "READER"
+  ],
+  [
+   "function",
+   "phase22a/ars_classify.py:classify",
+   "",
+   "READER"
+  ],
+  [
+   "unfolding",
+   "phase22a/ars_classify.py:unfold_unit_mean",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "arithmetic_toolkit.py:joint_q_profile",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "arithmetic_toolkit.py:joint_quadrant_diagnostic",
+   "BR_artifact = rep >= 0.55 and ks_gue_q >= 0.10",
+   "READER"
+  ],
+  [
+   "script",
+   "phase24/run_h2.py:main",
+   "population events + rate_matched_poisson / cell_shuffle surrogates",
+   "READER"
+  ],
+  [
+   "function",
+   "phase24/run_h2.py:extract_events_synchronous",
+   "5 ms bins, k co-active",
+   "READER"
+  ],
+  [
+   "function",
+   "phase24/run_h2.py:chunks_natural_movie_one",
+   "",
+   "READER"
+  ]
+ ],
+ "flags": [
+  [
+   "joint_q_profile",
+   "phase24/run_h1.py:60",
+   "READER",
+   "ks_gue_med / rep_med via classify -> joint_q_profile"
+  ],
+  [
+   "global_mean_nonstationary",
+   "phase22a/ars_classify.py:48",
+   "READER",
+   "drifting-gratings presentations across all directions concatenated and divided by one global mean"
+  ],
+  [
+   "spacing_only",
+   "arithmetic_toolkit.py:781",
+   "READER",
+   "the H1 replication rests on ks_gue_med"
+  ],
+  [
+   "calibrator",
+   "arithmetic_toolkit.py:828",
+   "READER",
+   "H2 'BR_artifact' vs 'TR' labels use the 0.55 cut and ks_gue_calibrator 0.10"
+  ]
+ ],
+ "note": "The control variable in _partial_spearman is passed by main (not opened line by line; prose says mean rate). '~58% of pvc-11' is 0.417/0.720 computed in prose. H2 population events are lattice times (5 ms), as in the named H2 trace."
+}

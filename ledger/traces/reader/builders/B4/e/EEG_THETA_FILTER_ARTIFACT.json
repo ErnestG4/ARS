@@ -1,0 +1,58 @@
+{
+ "id": "EEG_THETA_FILTER_ARTIFACT",
+ "trace_status": "PARTIAL",
+ "verdict_statistic": "mass03 of per-segment (sp / sp.mean()) zero-crossing spacings of a 4th-order Butterworth theta-bandpassed (sosfiltfilt) EEG channel, pooled by condition: 0.000-0.001. The 'bandpass filter artifact' attribution is prose; no code passes noise through the same filter.",
+ "deps": [
+  [
+   "script",
+   "run_eeg_full.py",
+   "32-subject cohort loop (lines 118-140); writes data/eeg_full_results.json",
+   "READER"
+  ],
+  [
+   "function",
+   "run_eeg_full.py:load_eeg",
+   "EEGMMIDB EDF channels",
+   "READER"
+  ],
+  [
+   "function",
+   "run_eeg_full.py:theta_zero_crossings",
+   "butter(4,[THETA_LO,THETA_HI]) sosfiltfilt -> zero crossings",
+   "READER"
+  ],
+  [
+   "unfolding",
+   "run_eeg_full.py:normalised_spacings",
+   "sp / sp.mean() per run-channel",
+   "READER"
+  ],
+  [
+   "function",
+   "run_eeg_full.py:classify",
+   "KS argmin + mass03",
+   "READER"
+  ],
+  [
+   "function",
+   "run_eeg_full.py:agg_print",
+   "per-condition pooled aggregate",
+   "READER"
+  ],
+  [
+   "data",
+   "data/eeg_full_results.json",
+   "output",
+   "READER"
+  ]
+ ],
+ "flags": [
+  [
+   "spacing_only",
+   "run_eeg_full.py:91",
+   "READER",
+   "verdict rests on mass03 / NNS KS only"
+  ]
+ ],
+ "note": "Cited '§7.ter.6' has no heading at the pin; the 32-subject content is in the 7.ter.3 block (RESULTS.md:948-971) and the 3-subject study is 7.ter.2 (run_eeg_depth.py). The filter-artifact identification is argued in prose (RESULTS.md:962-966: zero-crossings of a 4-8 Hz band are ~125 ms apart by construction); no filtered-noise control script was found (no noise/surrogate in run_eeg_full.py or run_eeg_depth.py), hence PARTIAL."
+}

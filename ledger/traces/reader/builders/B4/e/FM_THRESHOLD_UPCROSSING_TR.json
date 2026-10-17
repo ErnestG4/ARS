@@ -1,0 +1,94 @@
+{
+ "id": "FM_THRESHOLD_UPCROSSING_TR",
+ "trace_status": "TRACED",
+ "verdict_statistic": "median over well-powered bands of rep_int_q from joint_q_profile(raw up-crossing indices) for moving-mean + k*sd up-crossings of iid exponential (and Poisson) noise, 5 seeds; ~0.34, i.e. inside the TR band [0.10, 0.55) of joint_quadrant_diagnostic.",
+ "deps": [
+  [
+   "script",
+   "run_phase17_threshold_induction.py:main",
+   "writes data/phase17_threshold_induction.parquet",
+   "READER"
+  ],
+  [
+   "function",
+   "run_phase17_threshold_induction.py:_moving_mean_std",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "run_phase17_threshold_induction.py:threshold_upcross_events",
+   "replicates layer_kl_divergence_events / attention_sink_events",
+   "READER"
+  ],
+  [
+   "function",
+   "run_phase17_threshold_induction.py:argmax_jump_events",
+   "attention_target_jumps control",
+   "READER"
+  ],
+  [
+   "function",
+   "run_phase17_threshold_induction.py:measure",
+   "joint_q_profile -> median rep_int_q; joint_quadrant_diagnostic -> primary",
+   "READER"
+  ],
+  [
+   "function",
+   "llm_extractors.py:extract_layer_kl_divergence_events",
+   "LLM-side extractor being falsified",
+   "READER"
+  ],
+  [
+   "function",
+   "llm_extractors.py:extract_attention_sink_events",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "arithmetic_toolkit.py:joint_q_profile",
+   "",
+   "READER"
+  ],
+  [
+   "function",
+   "arithmetic_toolkit.py:joint_quadrant_diagnostic",
+   "TR = 0.10 <= rep < 0.55",
+   "READER"
+  ],
+  [
+   "data",
+   "data/phase17_threshold_induction.parquet",
+   "",
+   "READER"
+  ]
+ ],
+ "flags": [
+  [
+   "joint_q_profile",
+   "run_phase17_threshold_induction.py:90",
+   "READER",
+   "rep_int_q from joint_q_profile"
+  ],
+  [
+   "calibrator",
+   "arithmetic_toolkit.py:828",
+   "READER",
+   "'falls in TR' is the Phase 15 cut 0.10/0.55"
+  ],
+  [
+   "rf_physical_time",
+   "run_phase17_threshold_induction.py:90",
+   "READER",
+   "raw integer up-crossing indices go straight into joint_q_profile, whose RF runs normalize=False (arithmetic_toolkit.py:746) on the index grid; RF spike gates the quadrant"
+  ],
+  [
+   "spacing_only",
+   "arithmetic_toolkit.py:791",
+   "READER",
+   "rep_int_q is computed from cumsum(pooled spacings)"
+  ]
+ ],
+ "note": "Cited 'Finding F, §7.ter.23' matches the script's docstring. The LLM-side 0.34 values are from run_phase17_extractor_arch_matrix.py (RESULTS.md:3137-3146)."
+}
