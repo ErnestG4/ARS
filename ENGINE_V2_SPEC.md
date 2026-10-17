@@ -1,0 +1,302 @@
+# ENGINE_V2_SPEC — the structure-factor engine (DRAFT, not sealed)
+
+**Status: DRAFT D1 (2026-10-17).**
+- Written from `briefs/ENGINE_REPAIR_BRIEF.md` (body and §Amendments), DECISIONS.md, the Task 0 lineage and
+  the Task 0b / tier-B findings.
+- Brief A3 ordering: this draft → gates G0–G4 run on **synthetic data only** → seal → Task 3 reading rules →
+  Task 3 → Task 4.
+- **No S(f) is computed on real data before the substrate's Task 3 reading rule is committed** (brief
+  amendment). The only real data allowed before the seal are the pvc-11 and Allen stimulus tables (timings,
+  no spikes) for G2 (brief A5).
+- This draft, with its gate criteria, is committed **before any gate is run**. Any later change is a numbered
+  amendment in §12, with its reason and with whether a gate result had been seen when it was made.
+- `[SRC n]` marks a formula whose primary-source check is pending (`inputs/sources/SOURCES.md`). A gate that
+  rests on one cannot be sealed while it is UNVERIFIED.
+- `[S]` marks a sealed number: it becomes binding at the seal, and is fixed in this draft unless amended.
+
+---
+
+## 1. Objects and units
+- **Events.** A sorted array t_1 < … < t_N in a declared physical unit.
+  - Ties are a data defect, not spacings of zero. The engine **refuses** input with ties unless the call
+    declares a tie policy (the tier-B pulsar and `rtilde` findings).
+  - Every refusal is counted in the output.
+- **Unfolded coordinate x_k** (§3), in mean-spacing units. The span T = x_N − x_1 is in the same units.
+- **Two modes, recorded on every output.**
+  - **Unfolded mode** (the default): f is in cycles per mean spacing, and every output is unit-free.
+  - **Physical mode:** f is in cycles per declared unit. f_base is a **declared physical quantity** with its
+    unit (for example the stimulus frame rate in Hz). There is no default: a missing f_base is an error, and
+    `f_base = 1.0` in the file's unit is refused unless it is declared physical. That default was the p = 7
+    bug.
+- **Provenance.** Every output carries `Unfolding` (the method, parameters and estimator, reusing the legacy
+  `spacings.py` tag semantics), mode, f_base (physical mode), taper, K, T, N, the input sha256 and the engine
+  version. Outputs with different `Unfolding` tags cannot be combined: combining them raises.
+
+## 2. The observable: S(f)
+
+### 2.1 Estimator
+For taper j = 1..K, with h_j a taper function on the record [x_1, x_N]:
+
+  J_j(f) = Σ_k h_j(x_k) e^{−2πi f x_k} − λ̂ · H_j(f),    H_j(f) = ∫ h_j(x) e^{−2πi f x} dx
+
+  S_j(f) = |J_j(f)|² / Σ_k h_j(x_k)²,    S(f) = (1/K) Σ_j S_j(f)
+
+- **Unfolded mode:** λ̂ = (N − 1)/T, which is ≈ 1. H_j is the taper's own transform. This is the DC-leakage
+  subtraction the brief requires.
+- **Physical mode with a rate model:** λ̂·H_j(f) is replaced by ∫ h_j(t) λ̂(t) e^{−2πi f t} dt. λ̂(t) is the
+  external expected rate (§3.2) [SRC 4, Jarvis & Mitra 2001].
+- **Tapers:** sine tapers h_j(x) = √(2/T) sin(π j (x − x_1)/T), j = 1..K [SRC 5].
+  - Their transforms are closed-form, so the subtraction is exact and needs no grid.
+  - Default K = 5 [S]. "Untapered" means K = 1 with h ≡ 1/√T on the record (used by the CUE gate).
+- **Normalisation.** For a unit-rate Poisson process, E|J_j|² = ∫ h_j² = 1, and Σ_k h_j(x_k)² is its
+  unbiased estimate. So S(f) has mean 1 and, for f ≫ 1/T, follows the Gamma(K, 1/K) law
+  [SRC 4: the stated asymptotic χ²_{2K}/2K].
+- **Large phases (F14, construction rule).**
+  - The phase f·x_k is reduced mod 1 before the exponential:
+    - for a rational f = a/q, by exact integer arithmetic on ⌊x_k⌋ plus a long-double fractional part;
+    - otherwise in `np.longdouble`.
+  - A self-check compares 64 random (f, k) pairs against `mpmath` at 30 digits on every call. A phase error
+    above 1e−9 cycles raises.
+  - GPU or NUFFT acceleration is allowed only after it agrees with this direct sum to 1e−9 relative in S on
+    the G0 frequency sets (gate G0.N).
+
+### 2.2 Consistency identities (code checks, not evidence)
+- **Phase moments.** With w_k = h_j(x_k), φ_k = {f x_k}, and m_n = Σ_k w_k e^{2πi n φ_k} / Σ_k w_k, the
+  identity |m_n|² (Σw)² / Σw² = S_raw,j(n f) holds with the **same weight vector**.
+  - S_raw is S before the λ̂H subtraction.
+  - It is checked to 1e−10 relative on every gate input.
+- **Symmetry and positivity.** S(−f) = S(f), and S ≥ 0.
+
+### 2.3 What S is not
+- K(τ) is S at unit density with τ = f, plotted under declared RMT smoothing conventions. It is never a
+  second line of evidence (brief Task 1.4).
+- Frequency bins or Farey points are samples of one spectrum. They are never counted as independent tests.
+  Every multiple-comparison step uses the max statistic over the read set (§4.4).
+
+## 3. Unfolding
+
+### 3.1 Local unfold (the default)
+- **Spacings** s_k = t_{k+1} − t_k.
+- **Smoothed local spacing** m_k = Σ_j G_σ(j − k) s_j / Σ_j G_σ(j − k), with a Gaussian kernel **in event-index
+  units**, σ_u events [S, default σ_u = 50]. Near the ends the kernel is truncated and renormalised; the
+  first and last 2σ_u spacings are dropped from every statistic, and the drop is counted.
+- **Unfolded coordinate** x_k = Σ_{j<k} s_j / m_j.
+- **Unit invariance.** The bandwidth is in event counts, so unit invariance holds by construction (G1).
+- **The unfold is a high-pass** (brief amendment). To first order in the density fluctuation, the unfolded
+  spectrum is S_unf(f) ≈ |1 − G(f)|² S(f), with G(f) = exp(−2π² σ_u² f²) the kernel's transfer function in
+  index space.
+  - The sealed read floor is f_min = √(ln 200 / (2π²)) / σ_u ≈ 0.518/σ_u, where |1 − G|² ≥ 0.99 [S].
+  - **Nothing below f_min is read**, in any gate or any reading rule.
+  - The first-order derivation is checked by G0.GUE-local (§9).
+- **Stated limit** (brief amendment): within a single spike train, a rate change and clustering on the same
+  timescale cannot be told apart. Both are removed below f_min and confounded above it. Only trial structure
+  (§3.2) separates them.
+
+### 3.2 External-rate (PSTH) unfold, for trial-structured data
+- **Rate:** λ̂_LOO(t) for the event's own condition, from all **other** trials of that condition
+  (leave-one-trial-out, so a trial never unfolds itself).
+  - It is smoothed with a Gaussian kernel whose width is the time containing k_p pooled events [S, k_p = 20].
+  - So this bandwidth is also in event-count units.
+- **Coordinate:** x(t) = ∫_{trial start}^{t} λ̂_LOO(s) ds, within each trial.
+- **Never across trials.** S is computed per trial segment, each with its own tapers, and averaged over
+  segments. It is **never** computed on concatenated trials: junctions create structure (F10 lesson). The
+  segment span T_seg sets the resolution (§4.2).
+- A trial with fewer than N_seg,min = 30 events [S] is dropped, and the drop is counted.
+- **Physical-mode alternative:** the Jarvis & Mitra subtraction in §2.1, with the same λ̂_LOO.
+
+### 3.3 Forbidden constructions (from 0b and tier B; construction-time rules)
+- **F02:** global-mean normalisation of a non-stationary train.
+- **F03:** any map `t·f − 1` followed by per-band normalisation.
+- **F10:** pooling trains, trials or objects before S.
+- **F12:** stride decimation, caps and positional slicing before any statistic.
+- **F01:** clipping a quantity that can be negative.
+
+## 4. The arithmetic axis
+
+### 4.1 Grid
+- **Read band:** f ∈ [f_lo, f_max].
+  - f_lo = max(f_min, 5/T) [S]. The 5/T excludes DC leakage.
+  - f_max = 1 in unfolded mode [S]; declared per substrate in physical mode.
+- **Dense grid:** spacing W_res/2, where W_res is the resolution width (§4.2). This is for display and for the
+  class templates.
+- **Farey points:** f = (a/q)·f_base for the reduced fractions a/q of order ≤ Q_max inside the read band.
+  f_base = 1 in unfolded mode, so the points are fractions of the mean rate.
+
+### 4.2 Resolution and Q_max
+- **Resolution width:** W_res = (K + 1)/T [SRC 5]. This is the full main-lobe width of the K-sine-taper
+  estimate; c_W = K + 1.
+- **Q_max:** adjacent fractions in the Farey sequence of order Q are at least 1/Q² apart. So
+  Q_max = ⌊√(T / c_W)⌋ [S].
+- **No per-fraction exceptions** in v2.0 [S]. A low-q fraction is not read beyond Q_max.
+
+### 4.3 Contrast statistic (the arithmetic readout)
+- **Controls for a/q.**
+  - Candidate frequencies f_c lie in the two Farey gaps adjacent to a/q.
+  - Each f_c is at least W_res from **every** Farey point of order Q_max, and from every harmonic image
+    n·(a/q), n ≤ n_h, inside the read band.
+  - Controls are spaced W_res apart, so they are roughly independent.
+  - a/q is **testable** only if it has at least M_min = 8 controls [S]. So mostly low-q fractions are
+    testable (brief amendment); the testable set is reported.
+- **Contrast at one frequency:** C(f) = ln S(f) − median_c ln S(f_c).
+- **Harmonics judged together** (brief amendment). Locking at f0 = a/q produces lines at n·f0. The readout
+  is C_h(a/q) = (1/n_h) Σ_{n=1}^{n_h} C(n f0), over the harmonics inside the read band, with
+  n_h = min(4, ⌊f_max q / a⌋) [S]. Each harmonic uses its own controls.
+
+### 4.4 Decision threshold (committed before computing on real data)
+- **Statistic:** the max of C_h over the testable set.
+- **Threshold c\*(T):** the 0.99 quantile [S, α_fw = 0.01] of that statistic under the **worst** member of the
+  G2 negative battery. It is computed at the substrate's T and K with 1,000 replicates [S].
+- The procedure is sealed here; the number at a given T is computed under it in the Task 3 reading rule,
+  before any real S is computed.
+- **Locking is read only as:** max C_h > c\*, with the attributing fraction named. Its harmonics must all be
+  positive [S].
+
+## 5. Short-range witness
+- ⟨r̃⟩ and the NNS histogram are computed on the same unfolded x, with references from
+  `sweep/tierB/constants.json` (Atas 2013, sourced).
+- They are witnesses only, never a verdict.
+- Large-N values apply to large-N data, and the surmise value is never used as a large-N reference (tier-B
+  F09).
+
+## 6. Verdicts
+
+### 6.1 Readouts
+1. **Class distance.** Band-average S in bins of width 0.05 over [max(f_lo, 0.05), 2] in unfolded mode.
+   - d_T = mean over bins of (ln S̄_bin − ln T_bin)², for each template T:
+     - Poisson: 1;
+     - GOE: the form factor [SRC 3];
+     - GUE: the form factor [SRC 3].
+   - **Acceptance radius:** d_accept,T(N) is the 0.99 quantile of d_T over 1,000 replicates of T itself, at
+     the same N, unfold and K [S].
+2. **Lattice detector.** It fires if S(m) at any integer m in [1, 2] exceeds 10× the median of S over the
+   dense grid at distance ≥ 3W_res from all integers [S]. A firing lattice detector forbids every class
+   template.
+3. **Locking** (§4.4).
+
+### 6.2 Decision lattice
+- A class label is assigned only if:
+  - exactly one template is accepted (d_T ≤ d_accept,T), and
+  - the lattice detector is silent.
+- Two or more accepted templates give **AMBIGUOUS**, with both named.
+- None accepted gives **REJECT**.
+- **A perfect clock must read LATTICE, never GUE** (G3).
+- **Every detector is a `DetectorSpec`** (legacy `detector_spec.py` semantics), with:
+  - a declared positive set;
+  - a declared negative set, including the nearest confusable;
+  - both rates measured in G2 / G4 before it is certified.
+
+## 7. Implementation rules (construction-time; from the 0b, tier-B and tier-C families)
+- **One implementation per estimator** (F09). Gates import the same functions that reading rules use. No
+  copies.
+- **Fail closed** (F16).
+  - Every exception propagates.
+  - Every drop (ties, short trials, edge spacings, untestable fractions) is counted in the output.
+  - Nothing returns a substituted value.
+- **No absolute paths and no `sys.path` edits** (F17).
+  - Inputs are passed by path plus sha256 and verified at open.
+  - The engine imports nothing from the legacy tree.
+  - The T17-self audit runs on every gate run: every module's file must resolve inside ARSv2, the stdlib or
+    the venv.
+- **Nulls and replicates** (F08). No z-score against fewer than 100 draws. Empirical p-values use
+  (1 + #)/(1 + N) and are never read below 1/(1 + N).
+- **Reference formulas** (F19, F20). Each sits in one module, with its `[SRC n]` citation, and is
+  numerically tested against an independent evaluation (quadrature or exact finite-N) in G0.
+- **Precision and grids** (F14 tier B, never swept). Every gate reports the convergence of its own estimate
+  at the sealed size and at 2× the size [S]. A gate whose outcome changes between the two is void.
+- **Error models** (F13). Gate tolerances use the replicate SE, and replicates are independent by
+  construction. No fit covariance is used as an error bar.
+- **Runtime guards** (brief Compute, A7):
+  - a per-worker memory cap (`RLIMIT_AS`);
+  - the worker count set from `MemAvailable`;
+  - chunked checkpoints, written per chunk, with resume byte-identical;
+  - GPU only on the workstation;
+  - char for long, light batteries.
+- **Pinned environment.** Interpreter, numpy, scipy and cupy versions are recorded in every gate and read
+  output. A double read runs on a single pinned environment and must be bit-identical.
+
+## 8. Gate conventions
+- **Passing is by equivalence, not by failing to reject** (the review's "pass-by-not-rejecting"). A gate
+  passes only when the 99% confidence interval of the estimate lies **inside** the declared margin around the
+  known answer.
+- **Every gate has a witness that must fail**: an input on which the same test must come out FAIL. A gate
+  whose witness passes is void.
+- **Simultaneous intervals.** A gate with several bins or blocks uses Bonferroni-simultaneous 99% intervals over its bins. Without that, about 1% of the bins of a correct engine would fail.
+- **Calibration and validation are separate.** Any threshold calibrated from replicates (c\*, d_accept) is validated on a disjoint replicate set with different seeds. Its false-positive rate is read only on the validation set.
+- **Seeds:** `np.random.default_rng([20261017, gate_id_crc32, replicate])` [S]; the validation sets add 1 to the first word.
+- **Sizes:** the sealed size and 2× it (the convergence rule in §7).
+
+## 9. G0 — known answers
+
+| id | input | estimator | pass (equivalence) | witness that must FAIL |
+|---|---|---|---|---|
+| G0.CUE | Haar U(N) (QR of complex Ginibre with the phase correction), N ∈ {64, 256, 1024}; 4,000 / 1,000 / 250 replicates. x = Nθ/2π. | **Untapered** (brief amendment), f = n/N, n = 1..2N, in 32 blocks of N/16 consecutive n | For every block: the simultaneous 99% CI of mean(S/exact) lies within 1 ± 0.03, with exact = min(n, N)/N [SRC 1] | The same test on i.i.d. uniform phases (Poisson on the circle) must fail in every block with n ≤ N/4 |
+| G0.COE | COE(N) (U = VᵀV, V Haar), same N, replicates and blocks | untapered | The simultaneous 99% CI of mean(S/exact) within 1 ± 0.03, with the exact finite-N value [SRC 2] | CUE eigenphases scored against the COE answer must fail in the blocks with n ≤ N/4 |
+| G0.GUE-sc | GUE(N) with the generator's stated variance, and its semicircle radius checked first (the F19 radius lesson); N ∈ {400, 1600}; 2,000 / 500 replicates; semicircle-unfolded, central 80% by index [S] | K = 5 | In 0.05-wide bins over τ ∈ [0.1, 0.9] ∪ [1.1, 2]: the simultaneous 99% CI of the bin mean within ±0.04 of K_GUE [SRC 3] | Poisson scored against K_GUE fails in every bin τ < 0.6 |
+| G0.GUE-local | GUE N ∈ {1600, 3200}, 500 / 250 replicates, central 80%, then the local unfold (§3.1) with σ_u = 50 | K = 5 | As GUE-sc, for τ ≥ max(0.1, f_min); and the bin-wise difference from the semicircle unfold of the same matrices within ±0.03 | A σ_u = 2 unfold (f_min ≈ 0.26) must fail the K_GUE comparison in the bins τ ∈ [0.1, 0.2] |
+| G0.GOE | GOE, as GUE-sc | K = 5 | ±0.04 of K_GOE [SRC 3] | GUE scored against K_GOE fails at τ ∈ [0.1, 0.5] |
+| G0.Poisson | rate-1 Poisson, N = 10⁴, 200 replicates | K = 5 | K·S(f) at frequencies thinned to spacing ≥ W_res over [max(5/T, 0.01), 1]: KS against Gamma(K, 1) with D ≤ 1.63/√n in ≥ 190/200 replicates; and the 99% CI of the mean of S within 1 ± 0.02 | GUE scored the same way fails in ≥ 190/200 |
+| G0.picket | x_k = k, N = 10⁴ | K = 5 | S(m) at m = 1, 2 equals the value computed from the taper weights, (1/K) Σ_j \|Σ_k h_j(k) − λ̂H_j(m)\|² / Σ_k h_j(k)², to 1e−6 relative (even-index sine tapers contribute ≈ 0 at the integers); and S ≤ 1e−3 × S(1) at every grid f at distance ≥ 3W_res from the integers | The peak test on the jittered clock with σ = 0.2 must fail |
+| G0.jitter | x_k = k + ε_k, ε ~ N(0, σ²), σ ∈ {0.05, 0.1, 0.2}, N = 10⁴, 200 replicates | K = 5 | Off-integer bins (≥ 3W_res from the integers): the simultaneous 99% CI within ±0.03 of 1 − e^{−(2πσf)²} [SRC 7]; at the integers m where e^{−(2πσm)²}·S_picket(m) ≥ 100, the peak ratio S(m)/S_picket(m) within ±5% of e^{−(2πσm)²} | The σ = 0.1 data scored against the σ = 0.2 answer must fail |
+| G0.Fibonacci | Fibonacci cut-and-project chain, N = 10⁴ [SRC 6] | K = 5 | The 10 strongest predicted Bragg wave numbers in (0, 2] carry peaks within ±5% of the predicted relative intensities; no peak > 10× background outside the predicted module | A Sturmian chain with a different slope scored against the Fibonacci module must fail |
+| G0.circle | Circle map θ_{n+1} = θ_n + Ω − (κ/2π) sin 2πθ_n, κ = 0.9, Ω at the midpoint of the p/q tongue (found by bisection on the rotation number) for p/q ∈ {1/2, 2/3, 3/5}. Events are the **linearly interpolated** integer crossings of the lift θ (brief amendment), N = 10⁴. | K = 5 | Physical mode (f_base = drive frequency): a line (S > 100× the median of S at grid frequencies ≥ 3W_res from every predicted line) at every multiple of 1/q ≤ 2, and S ≤ 1e−3 × the strongest line at every such grid frequency. Unfolded mode (density p/q): the same with lines at multiples of 1/p. The gate is tagged with its mode. | A p/q prediction scored against p'/q' data must fail |
+| G0.N | — | GPU or NUFFT acceleration (if used) | Equal to the direct sum to 1e−9 relative in S on every G0 frequency set | A float32 accelerator path must fail |
+
+**Sources gate the seal.** A G0 row whose answer carries an UNVERIFIED `[SRC n]` cannot be sealed.
+
+## 10. G1–G4
+
+**G1 — unit invariance.**
+- The same events in s and in ms (×1000) give unfolded-mode outputs (S on the grid, every readout, every
+  verdict) equal to 1e−12 relative.
+- Physical-mode outputs transform exactly: f → f/1000, with S unchanged.
+- **Witness:** the same check on legacy `padic_amplitude_v4` must fail. (It is imported from a pinned scratch
+  archive under the T17-self audit.)
+
+**G2 — nuisance known-negatives.** N and protocol are matched to the real substrates; 1,000 replicates each.
+
+| negative | construction | must NOT happen | attribution required |
+|---|---|---|---|
+| G2.rate | Inhomogeneous Poisson whose rate follows an OSI-like tuning over stimulus conditions (8 orientations, rate ratio up to 10 [S]), trial-structured | Locking above c\*; a class label other than Poisson / REJECT under the PSTH unfold | Rate structure is removed by the PSTH unfold; it lives below f_min under the local unfold |
+| G2.renewal | Gamma renewal (shapes 2, 4) with a refractory dead time of 0.1 mean spacing | Locking; a GUE or GOE label (the nearest confusable: its low-f dip resembles the ramp) | A smooth renewal spectrum, attributed |
+| G2.schedule | Poisson whose rate follows the real pvc-11 and Allen protocol timings (brief A5: timing tables only) | Locking at non-protocol fractions | Protocol lines named in physical mode |
+| G2.hawkes | Exponential-kernel Hawkes, branching ratio 0.5 and 0.8 | Locking; a class label | Broad low-f excess |
+
+- **Pass:** on the **validation** replicates (§8), the false-positive rate of each forbidden outcome is
+  ≤ 0.01, with its 99% Wilson upper bound ≤ 0.02.
+- The worst negative sets c\* (§4.4).
+- **Witness:** the same battery read with legacy `joint_q_profile` / `_classify` must produce a forbidden
+  class label on G2.renewal (expected from the 0b F06 RED).
+
+**G3 — defect regression.**
+- **v1 must show its defects:**
+  - legacy `joint_q_profile`'s ks_gue_med per band is flat across bands **up to truncation** (brief amendment
+    wording), with every band pairwise KS ≤ the α = 0.01 critical value;
+  - legacy `_classify` labels a perfect clock and a jittered clock as a class.
+- **v2 must separate them:** the clock reads LATTICE, GUE reads GUE, and Poisson reads Poisson.
+- v1 is imported from a pinned scratch archive under the T17-self audit.
+
+**G4 — sensitivity.**
+- **Plant locking:** a fraction ε of events is phase-locked to f0 = a/q, for a/q ∈ {1/2, 1/3, 2/5}. Their
+  phase {f0 x} is drawn from a von Mises distribution with κ ∈ {1, 4}; the rest is background. Backgrounds:
+  Poisson, gamma(4) renewal and G2.rate.
+- **Report** the detection probability at c\* against ε ∈ {0, 0.01, 0.02, 0.05, 0.1, 0.2}: the detection
+  curve.
+- **Pass:**
+  - at ε = 0, the FPR ≤ 0.01 (the witness that the threshold holds);
+  - the curve is reported with Wilson intervals;
+  - ε₅₀ (50% detection) is stated per background.
+- There is no minimum-power requirement. G4 characterises; it does not certify locking.
+
+## 11. Where it lives and how it runs
+- **Code:** `ARSv2/engine/`. Modules: `sf.py` (estimator, tapers, phase reduction), `unfold.py`,
+  `farey.py` (grid, Q_max, controls), `contrast.py`, `verdict.py`, `refs.py` (reference formulas with
+  `[SRC]`), `audit.py` (T17-self, refusals, provenance).
+- **Gates:** `ARSv2/gates/`. Results go to `gates/results/<gate>/` with plots, per-chunk JSON and the pinned
+  environment.
+- **Compute:**
+  - workstation CPU and GPU for CUE/GUE replicates;
+  - char for the G2 batteries and the c\* calibration;
+  - memory guards as in §7.
+
+## 12. Amendments
+(none yet)
