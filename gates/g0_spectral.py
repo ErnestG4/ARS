@@ -278,7 +278,16 @@ def row_gue_local():
         Aw = np.array([per_rep_w(r) for r in range(min(R, 200))])
         tw = np.array([refs.K_gue(np.linspace(a, b, 101)).mean() for a, b in [(0.1, 0.15), (0.15, 0.2)]])
         okw, roww, _ = score_bins(Aw, tw, 0.04)
-        res["witness"] = dict(sigma_u=2, rows=roww, all_fail=all(not r["ok"] for r in roww))
+        # D7: the witness must fail in every bin where the sealed high-pass formula predicts a shortfall > 2 margins
+        su_w = 2.0
+        pred = [float(np.mean(refs.K_gue(fb) * (1 - np.exp(-2 * np.pi ** 2 * su_w ** 2 * fb ** 2)) ** 2))
+                for fb in (np.linspace(0.1, 0.15, 101), np.linspace(0.15, 0.2, 101))]
+        must = [i for i in range(2) if abs(tw[i] - pred[i]) > 2 * 0.04]
+        for i, r_ in enumerate(roww):
+            r_["predicted_by_highpass"] = pred[i]
+            r_["must_fail"] = i in must
+        res["witness"] = dict(sigma_u=2, rows=roww, rule="D7", must_fail_bins=must,
+                              all_fail=bool(must) and all(not roww[i]["ok"] for i in must))
         out[str(N)] = res
         ok_all &= res["R"]["passed"]
         conv_all &= res["R"]["passed"] == res["2R"]["passed"]

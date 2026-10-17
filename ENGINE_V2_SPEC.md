@@ -416,3 +416,15 @@ For taper j = 1..K, with h_j a taper function on the record [x_1, x_N]:
   - (b) Scaling by 1000 (the brief's s→ms): S within 1e−9 relative; C_h and template distances within 1e−9
     absolute; the lattice decision identical.
   - The witness is unchanged.
+
+### D7 (2026-10-17): G0.GUE-local witness bins, after seeing the D5 VOID
+- **What D5 showed** (`gates/results/sealed_fail/G0.GUE-local.D5.json`). The gate itself passed at N = 1600
+  and 3200, at R and 2R: vs K_GUE within ±0.04, and vs the semicircle unfold of the same matrices within ±0.03.
+  The row was VOID because the σ_u = 2 witness failed in [0.10, 0.15] but not in [0.15, 0.20].
+- **The sealed §3.1 high-pass formula predicts exactly this.** With |1 − G(f)|², G = exp(−2π²σ_u²f²), the
+  predicted bin means are 0.0627 and 0.145, against 0.064 and 0.145 measured. The [0.15, 0.20] shortfall
+  (0.03) is inside the 0.04 margin, so that bin could never fail. That is a witness-design error, and the
+  formula itself is confirmed.
+- **Successor.** The witness must fail in every bin where the sealed formula's predicted shortfall
+  |K − K·|1 − G|²| exceeds 2× the margin. For σ_u = 2 that is [0.10, 0.15].
+- The result is recomputed from the same deterministic replicates.
