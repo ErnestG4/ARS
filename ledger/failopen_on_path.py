@@ -17,6 +17,13 @@ Every hit is then disposed BY READING, by the session, under this rule (fixed he
              (e.g. n_well, underpowered flag), so the statistic is not silently changed.
   BENIGN     not a failure path (normal control flow, or the value never reaches the statistic).
 Output: ledger/failopen/hits.tsv (mechanical), dispositions in ledger/failopen/DISPOSITIONS.tsv (session).
+
+AMENDMENT 1 (2026-10-16, committed before any reader trace was read): the population is extended to READER-grade
+deps (paths traced by reader agents), with `--all`. A (ref, line) already disposed carries its disposition.
+New hits are disposed by reader agents under the same rule (written to ledger/failopen/DISPOSITIONS_reader.tsv,
+READER grade), and the session re-checks a seeded sample: seed 20261018, k = max(15, ceil(0.15 n)) of the
+reader-disposed hits, agreement on the FAIL_OPEN / COUNTED / BENIGN label, Wilson 95% reported in
+ledger/failopen/AGREEMENT.md. Every FAIL_OPEN a reader reports is re-read by the session regardless of sampling.
 """
 import ast
 import re
@@ -59,15 +66,20 @@ def skip_lines(fn):
 
 def main():
     con = sqlite3.connect(ROOT / "ledger/ledger.db")
+    import sys
+    grade_clause = "" if "--all" in sys.argv else "AND grade != 'READER' "
     refs = sorted({r for (r,) in con.execute(
-        "SELECT ref FROM dep WHERE kind IN ('function','unfolding','script') AND grade != 'READER' AND ref LIKE '%:%'")})
+        "SELECT ref FROM dep WHERE kind IN ('function','unfolding','script') " + grade_clause + "AND ref LIKE '%:%'")})
     outdir = ROOT / "ledger/failopen"
     outdir.mkdir(exist_ok=True)
     rows = ["ref\tline\tpattern\ttext"]
     for ref in refs:
         path, func = ref.split(":", 1)
         src = subprocess.run(["git", "-C", TREE, "show", f"{PIN}:{path}"], capture_output=True, text=True).stdout
-        fn = find_def(ast.parse(src), func)
+        try:
+            fn = find_def(ast.parse(src), func) if src else None
+        except SyntaxError:
+            fn = None
         if fn is None:
             rows.append(f"{ref}\t-\tNOT_FOUND\t")
             continue
@@ -78,7 +90,7 @@ def main():
             hit = [k for k, p in PATS.items() if p.search(text)] + (["SKIP"] if ln in skips else [])
             for k in hit:
                 rows.append(f"{ref}\t{ln}\t{k}\t{text.strip()[:160]}")
-    (outdir / "hits.tsv").write_text("\n".join(rows) + "\n")
+    (outdir / ("hits_all.tsv" if "--all" in sys.argv else "hits.tsv")).write_text("\n".join(rows) + "\n")
     print(len(rows) - 1, "hits over", len(refs), "refs")
 
 
