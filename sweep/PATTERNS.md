@@ -437,6 +437,21 @@ Shared settings:
       seed) was replaced by round(x₁) − 1 − u after the pilot showed it diluted the first-event witness to 2.3.
     - **Limit.** D_P near 1 at small L is resampling, not anchoring: a grid shifted by a fraction of a window is a
       partly new sample. The VOID rule keeps that from reading RED; it does not make the test sensitive there.
+  - **A9.2 (2026-10-18, after the dispositions, before any site test ran).**
+    - **Input size.** P and J are n = 1,600 (was 10,000), the size of G. `universality.number_variance` counts
+      each window with a boolean mask over all events (O(windows × n)); at n = 10,000 its 960 calls per site would
+      take hours. The witness pair runs at n = 1,600 inside `t22.py` before any site and voids the run if it does
+      not split.
+    - **Site parameters.** Window lengths L ∈ {3, 10} (the witness lengths) where a site takes L; a site's own
+      defaults otherwise. Declared per site in `t22.py` SPEC, with every unscored output leaf and its reason
+      (input descriptors that follow the record span; declared height coordinates).
+    - **A5 sites that call the Riemann–von Mangoldt counting function** (`arsrh` phase6 `measure`, phase7
+      `sampled_var`, scout8/9 `varS`) get `exact_N` injected as the identity: the inputs are already unfolded,
+      so the site computes exactly its estimator on u = x − x₀.
+    - **Branch variants.** A SHAPE row on a blob that is not at the pin inherits the pin result only if its
+      enclosing function's AST equals the pin's; otherwise it is UNTESTABLE (branch variant, T22 runs at the pin).
+    - **Import audit** (T17-self rule): a module resolving outside the archive, the stdlib or the venv makes the
+      entry UNTESTABLE.
   - **Ledger.** F22 SHAPE sites at the pinned blob link to claims through `claim_site` (path:enclosing), as tier A
     does. A RED site raises the flag `F22_anchoring` (TEST grade) on every claim it links to, and the claim's
     status becomes flagged. WITHIN_SE, VOID and UNTESTABLE_INLINE SHAPE sites are linked but raise no flag.
