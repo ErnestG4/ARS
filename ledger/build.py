@@ -7,6 +7,7 @@ Sources (all in this repo):
   ledger/traces/*.json                    session traces (grade per row as written)
   ledger/census/*.jsonl                   reader census rows (READER), merged per ledger/census/MERGES.json
   sweep/calibrators/consumers.jsonl       semicircle-radius calibrator consumers (READER)
+  sweep/anchoring/                        F22 anchoring / origin sites and T22 results (ledger/f22_import.py)
 Data dependencies are hashed from the LIVE legacy working tree (gitignored data); a missing file is an error.
 claim_site links a claim to every 0b site whose blob is the pinned blob of a file on the claim's traced path,
 at the traced function (enclosing name), so the link is to the code the claim actually ran at the pin.
@@ -95,6 +96,14 @@ def main():
                     (sid, s["family"], s["path"], s["blob"], s["disposition"], s.get("record"), r, s["test_ref"],
                      s["grade"]))
     sites = sites + tb
+    # F22 anchoring / origin sites (PATTERNS.md A9; ledger/f22_import.py), one per (path, blob, enclosing)
+    import f22_import
+    f22 = f22_import.load(ROOT)
+    for s in f22:
+        cur.execute("INSERT INTO site VALUES (?,?,?,?,?,?,?,?,?)",
+                    (s["id"], s["family"], s["path"], s["blob"], s["disposition"], s.get("record"), s["test_result"],
+                     s["test_ref"], s["grade"]))
+    sites = sites + f22
 
     # --- claims from session traces
     traced = {}
@@ -222,7 +231,8 @@ def main():
                 fired = f"[{s['fired']}] " if s["family"] == "F16" and s.get("fired") else ""
                 con.execute("INSERT OR IGNORE INTO flag VALUES (?,?,?,?,?)",
                             (cid, s["flag"], f"{s['test_ref']}#{s['path']}:{s['blob']}", s["grade"],
-                             f"{fired}[tier B {s['family']}{', ' + s['test_result'] if s.get('test_result') else ''}"
+                             f"{fired}[{'tier B ' if s['family'] != 'F22' else ''}{s['family']}"
+                             f"{', ' + s['test_result'] if s.get('test_result') else ''}"
                              f"{', ' + s['severity'] if s.get('severity') else ''}] " + (s.get("reason") or "")[:300]))
 
     # --- calibrator-radius flags: a consumer script on a claim's dependency list (any grade)
@@ -273,7 +283,8 @@ def main():
     # Any other open claim carrying one of the brief's flags is 'flagged'. Status grade = best grade among the
     # flags that set it. Session-traced claims keep their session status.
     BRIEF = ("joint_q_profile", "rf_physical_time", "global_mean_nonstationary", "calibrator", "calibrator_radius",
-             "F16_fail_open", "tierB_F08", "tierB_F09", "tierB_F13", "tierB_F17_live_tree", "tierB_F17_silent")
+             "F16_fail_open", "tierB_F08", "tierB_F09", "tierB_F13", "tierB_F17_live_tree", "tierB_F17_silent",
+             "F22_anchoring")
     order = {"TEST": 0, "SESSION": 1, "READER": 2}
     for (cid,) in cur.execute("SELECT id FROM claim WHERE status = 'open'").fetchall():
         fl = cur.execute("SELECT flag, grade FROM flag WHERE claim_id = ?", (cid,)).fetchall()
