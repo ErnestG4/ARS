@@ -69,3 +69,38 @@ Filed verbatim:
 **Operational reading:** family F22 (PATTERNS.md A9), legacy sweep in `sweep/anchoring/` (the specarith items are
 handled in the specarith session); ledger flag `F22_anchoring`; gate G1b in ENGINE_V2_SPEC §10 (D9).
 
+
+## 2026-10-18: round 57 (the five untestable Σ² sites; recalibrated offset test)
+
+Filed verbatim:
+
+> The five untestable Σ² sites.
+> Ledger: flag every claim traced through rigidgate and lcap as "F22-suspected (untestable at the frozen
+> commit)". The flag stays until a test clears it.
+> Make them testable: load the imported live-tree modules at their frozen-commit versions inside the test
+> harness, without editing the live tree, then rerun the origin-shift test.
+> Recalibrate the offset test.
+> RED means the maximum shift across offsets exceeds the 99th percentile of that maximum under
+> translation-invariant nulls (Poisson, and CUE with random rotation). Match each site's window length and
+> sample size.
+> Re-grade all 36 testable sites under this rule, including the 7 marginal ones.
+> Record that the witness move to L = 10 was post-hoc, made on synthetic controls only.
+> The G1b requirement to average over phase for L ≤ 3 stays.
+
+**Operational reading:**
+- **Ledger first.** `ledger/f22_suspected.py` raises the flag `F22_suspected` ("F22-suspected (untestable at the
+  frozen commit)", SESSION grade) on every claim with a traced code dependency under `rigidgate/` or `lcap/`,
+  before any new test runs. It is lifted only by the clearing rule in that file, read from the T22 summary: every
+  F22 SHAPE site at the pin under `rigidgate/` or `lcap/` must have a result under the recalibrated rule (A9.4)
+  that is not RED, with a clean frozen-commit import audit.
+- **Frozen imports.** T22 serves every legacy module a site imports from the blobs of the pin `fe9176617e13`
+  (a meta-path finder), whatever directory the site puts on `sys.path`; the import audit checks every loaded
+  legacy module's path and blob sha against the pin and fails closed. The live tree is not read for code and
+  not edited.
+- **Recalibrated rule** (PATTERNS.md A9.4, ENGINE_V2_SPEC D10), committed before the re-grade: the statistic is
+  the per-realization maximum shift over the offsets; the threshold is the larger of the two nulls' 99th
+  percentiles of that maximum (Poisson, CUE with a random rotation per sample), at the site's own window lengths
+  and n = 1,600. All testable sites are re-graded under it, old grade → new grade.
+- **Records.** PATTERNS.md A9.4 and ENGINE_V2_SPEC D10 state that the L = 10 witness move (A9.3) was post hoc,
+  made after seeing the L = 3 void, on synthetic controls only. G1b keeps its requirement that windows of
+  L ≤ 3 average over the phase.
