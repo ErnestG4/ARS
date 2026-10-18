@@ -1,0 +1,289 @@
+[
+ {
+  "module": "rigidgate.gate_probe",
+  "import_error": null,
+  "frozen_audit": "clean",
+  "modules_from_pin": [
+   {
+    "module": "axes",
+    "path": "cross_substrate/axes.py",
+    "blob": "bf93e37d699a4d980d62e51e42f65964d3bae3fe"
+   },
+   {
+    "module": "extractors",
+    "path": "extractors.py",
+    "blob": "7921769519d6773fa5263cfd98b6975152dec068"
+   },
+   {
+    "module": "instrument_confound",
+    "path": "cross_substrate/instrument_confound.py",
+    "blob": "888017a476383326305857c819a506021a082329"
+   },
+   {
+    "module": "longrange_discriminator",
+    "path": "cross_substrate/longrange_discriminator.py",
+    "blob": "e80c28006bd4d032818931487add7e268f8be068"
+   },
+   {
+    "module": "maass_loader",
+    "path": "phase34e/maass_loader.py",
+    "blob": "8eb33fa9d2919f387b0e94678334ea1568b59c3b"
+   },
+   {
+    "module": "phase34e.run_berry_robnik",
+    "path": "phase34e/run_berry_robnik.py",
+    "blob": "a78520ef1974d8d5435e2d50c96bdae4e4b0ad07"
+   },
+   {
+    "module": "phase35a.unfold_rotnum",
+    "path": "phase35a/unfold_rotnum.py",
+    "blob": "845cd23c0641608386f1faf9a5f4c83a31b06346"
+   },
+   {
+    "module": "rigidgate.gate_probe",
+    "path": "rigidgate/gate_probe.py",
+    "blob": "8d5041ecccd59a8e05e6471e38a63227ba8072e5"
+   },
+   {
+    "module": "surrogates",
+    "path": "surrogates.py",
+    "blob": "9f5e054bac88d1258680c8e831c66f95c22c8567"
+   },
+   {
+    "module": "universality",
+    "path": "universality.py",
+    "blob": "fde7af27f480d8ce71c0f9a8e03d8ef9aceaa1fb"
+   }
+  ]
+ },
+ {
+  "module": "lcap.policy_rederive",
+  "import_error": null,
+  "frozen_audit": "clean",
+  "modules_from_pin": [
+   {
+    "module": "axes",
+    "path": "cross_substrate/axes.py",
+    "blob": "bf93e37d699a4d980d62e51e42f65964d3bae3fe"
+   },
+   {
+    "module": "extractors",
+    "path": "extractors.py",
+    "blob": "7921769519d6773fa5263cfd98b6975152dec068"
+   },
+   {
+    "module": "gate_probe",
+    "path": "rigidgate/gate_probe.py",
+    "blob": "8d5041ecccd59a8e05e6471e38a63227ba8072e5"
+   },
+   {
+    "module": "instrument_confound",
+    "path": "cross_substrate/instrument_confound.py",
+    "blob": "888017a476383326305857c819a506021a082329"
+   },
+   {
+    "module": "lcap.policy_rederive",
+    "path": "lcap/policy_rederive.py",
+    "blob": "d34133b760f5dfdb745a3f80a10975b1e0217634"
+   },
+   {
+    "module": "longrange_discriminator",
+    "path": "cross_substrate/longrange_discriminator.py",
+    "blob": "e80c28006bd4d032818931487add7e268f8be068"
+   },
+   {
+    "module": "maass_loader",
+    "path": "phase34e/maass_loader.py",
+    "blob": "8eb33fa9d2919f387b0e94678334ea1568b59c3b"
+   },
+   {
+    "module": "phase34e.run_berry_robnik",
+    "path": "phase34e/run_berry_robnik.py",
+    "blob": "a78520ef1974d8d5435e2d50c96bdae4e4b0ad07"
+   },
+   {
+    "module": "phase35a.unfold_rotnum",
+    "path": "phase35a/unfold_rotnum.py",
+    "blob": "845cd23c0641608386f1faf9a5f4c83a31b06346"
+   },
+   {
+    "module": "policy",
+    "path": "lcap/policy.py",
+    "blob": "7f6ad8ac2caa339833f39bc25062b8e1714f0447"
+   },
+   {
+    "module": "surrogates",
+    "path": "surrogates.py",
+    "blob": "9f5e054bac88d1258680c8e831c66f95c22c8567"
+   },
+   {
+    "module": "universality",
+    "path": "universality.py",
+    "blob": "fde7af27f480d8ce71c0f9a8e03d8ef9aceaa1fb"
+   }
+  ]
+ },
+ {
+  "module": "lcap.policy_rederive60",
+  "import_error": null,
+  "frozen_audit": "clean",
+  "modules_from_pin": [
+   {
+    "module": "axes",
+    "path": "cross_substrate/axes.py",
+    "blob": "bf93e37d699a4d980d62e51e42f65964d3bae3fe"
+   },
+   {
+    "module": "extractors",
+    "path": "extractors.py",
+    "blob": "7921769519d6773fa5263cfd98b6975152dec068"
+   },
+   {
+    "module": "gate_probe",
+    "path": "rigidgate/gate_probe.py",
+    "blob": "8d5041ecccd59a8e05e6471e38a63227ba8072e5"
+   },
+   {
+    "module": "instrument_confound",
+    "path": "cross_substrate/instrument_confound.py",
+    "blob": "888017a476383326305857c819a506021a082329"
+   },
+   {
+    "module": "lcap.policy_rederive60",
+    "path": "lcap/policy_rederive60.py",
+    "blob": "ce1609528bddcfe9ecaae67a5a20dceb34eccc91"
+   },
+   {
+    "module": "longrange_discriminator",
+    "path": "cross_substrate/longrange_discriminator.py",
+    "blob": "e80c28006bd4d032818931487add7e268f8be068"
+   },
+   {
+    "module": "maass_loader",
+    "path": "phase34e/maass_loader.py",
+    "blob": "8eb33fa9d2919f387b0e94678334ea1568b59c3b"
+   },
+   {
+    "module": "phase34e.run_berry_robnik",
+    "path": "phase34e/run_berry_robnik.py",
+    "blob": "a78520ef1974d8d5435e2d50c96bdae4e4b0ad07"
+   },
+   {
+    "module": "phase35a.unfold_rotnum",
+    "path": "phase35a/unfold_rotnum.py",
+    "blob": "845cd23c0641608386f1faf9a5f4c83a31b06346"
+   },
+   {
+    "module": "policy",
+    "path": "lcap/policy.py",
+    "blob": "7f6ad8ac2caa339833f39bc25062b8e1714f0447"
+   },
+   {
+    "module": "surrogates",
+    "path": "surrogates.py",
+    "blob": "9f5e054bac88d1258680c8e831c66f95c22c8567"
+   },
+   {
+    "module": "universality",
+    "path": "universality.py",
+    "blob": "fde7af27f480d8ce71c0f9a8e03d8ef9aceaa1fb"
+   }
+  ]
+ },
+ {
+  "module": "holonomy.transitions",
+  "import_error": null,
+  "frozen_audit": "clean",
+  "modules_from_pin": [
+   {
+    "module": "holonomy.transitions",
+    "path": "holonomy/transitions.py",
+    "blob": "e3afd3c256ce93b1205d251d2dcbe0dcd979956c"
+   },
+   {
+    "module": "observer_b",
+    "path": "bridge/observer_b.py",
+    "blob": "79111f7e88ed423aa8620605bfb7df71f66afa8c"
+   }
+  ]
+ },
+ {
+  "module": "rf_lenses.threadA_wiener_khinchin",
+  "import_error": null,
+  "frozen_audit": [
+   "scanner: /home/combust/fmexplorer/riemann_explorer/scanner.py"
+  ],
+  "modules_from_pin": [
+   {
+    "module": "arithmetic_toolkit",
+    "path": "arithmetic_toolkit.py",
+    "blob": "cd28b4e3d5408119b9b5920de6d7a7a689389252"
+   },
+   {
+    "module": "axes",
+    "path": "cross_substrate/axes.py",
+    "blob": "bf93e37d699a4d980d62e51e42f65964d3bae3fe"
+   },
+   {
+    "module": "cross_substrate.longrange_discriminator",
+    "path": "cross_substrate/longrange_discriminator.py",
+    "blob": "e80c28006bd4d032818931487add7e268f8be068"
+   },
+   {
+    "module": "extractors",
+    "path": "extractors.py",
+    "blob": "7921769519d6773fa5263cfd98b6975152dec068"
+   },
+   {
+    "module": "field_generator",
+    "path": "field_generator.py",
+    "blob": "22f4a5ba8a58580e8aa1d9854b1adcb7a2d38123"
+   },
+   {
+    "module": "instrument_confound",
+    "path": "cross_substrate/instrument_confound.py",
+    "blob": "888017a476383326305857c819a506021a082329"
+   },
+   {
+    "module": "maass_loader",
+    "path": "phase34e/maass_loader.py",
+    "blob": "8eb33fa9d2919f387b0e94678334ea1568b59c3b"
+   },
+   {
+    "module": "phase34e.run_berry_robnik",
+    "path": "phase34e/run_berry_robnik.py",
+    "blob": "a78520ef1974d8d5435e2d50c96bdae4e4b0ad07"
+   },
+   {
+    "module": "phase35a.unfold_rotnum",
+    "path": "phase35a/unfold_rotnum.py",
+    "blob": "845cd23c0641608386f1faf9a5f4c83a31b06346"
+   },
+   {
+    "module": "pll_bank",
+    "path": "pll_bank.py",
+    "blob": "7370c00eb83a0e6eb9c1e933655558461546dcff"
+   },
+   {
+    "module": "rf_lenses.threadA_wiener_khinchin",
+    "path": "rf_lenses/threadA_wiener_khinchin.py",
+    "blob": "d5e4fa76493bd46d5eadc8bb794e18fbf22c62ef"
+   },
+   {
+    "module": "signal_gen",
+    "path": "signal_gen.py",
+    "blob": "34c336a57b772292097b82ab460dbd53859b96be"
+   },
+   {
+    "module": "surrogates",
+    "path": "surrogates.py",
+    "blob": "9f5e054bac88d1258680c8e831c66f95c22c8567"
+   },
+   {
+    "module": "universality",
+    "path": "universality.py",
+    "blob": "fde7af27f480d8ce71c0f9a8e03d8ef9aceaa1fb"
+   }
+  ]
+ }
+]

@@ -254,7 +254,8 @@ For taper j = 1..K, with h_j a taper function on the record [x_1, x_N]:
 - **Witness:** the same check on legacy `padic_amplitude_v4` must fail. (It is imported from a pinned scratch
   archive under the T17-self audit.)
 
-**G1b — origin / translation invariance** (added by D9, Will's round 56; not yet run).
+**G1b — origin / translation invariance** (added by D9, Will's round 56; part (b)'s threshold recalibrated by
+D10, round 57; not yet run).
 - **Requirement.** Outputs must not depend on the grid origin or the window phase unless the dependence is
   declared. A declared dependence names its anchor (first event, a fixed coordinate, an event index) and its cell
   (bin width or window length), and is carried in the output's provenance.
@@ -266,23 +267,34 @@ For taper j = 1..K, with h_j a taper function on the record [x_1, x_N]:
   not a tolerance question.
 - **(b) Any gridded or windowed output** (binned counts, count variance, Fano factor, block sums, per-window
   statistics that re-origin events) is tested by the T22 origin-shift red path (`sweep/anchoring/t22.py`,
-  PATTERNS.md A9–A9.3): the same input with the grid origin moved by u (translation, and a sentinel event that
-  moves a first-event anchor) must give the same output within the output's own SE (SE = sd over 20 replicates;
-  D = median over replicates of max_u |stat(u) − stat(0)| / SE ≤ 1), on a realistic rigid spectrum (GUE bulk,
-  semicircle-unfolded), output by output. An undeclared output with D > 1 fails G1b.
+  PATTERNS.md A9–A9.4): the same input with the grid origin moved by u (translation, and a sentinel event that
+  moves a first-event anchor), on a realistic rigid spectrum (GUE bulk, semicircle-unfolded), output by output.
+  - Statistic: per replicate, the maximum shift m = max_u |stat(u) − stat(0)|; the output's statistic T is the
+    median of m over 20 replicates.
+  - Threshold (D10): θ = the larger of the 99th percentiles of the same m under two translation-invariant nulls,
+    Poisson and CUE with a random rotation per sample (R = 400 each), at the output's own window length(s) and
+    sample size.
+  - An undeclared output with T > θ fails G1b.
+  - Units follow the arm that T22's A9.4 witness selects: the output's own units (arm A), or else each input's
+    replicate SE (arm N).
+  - (Before D10, the A9.3 rule was T / SE ≤ 1, SE = sd over the 20 replicates.)
 - **Witness (must fail).** A jittered lattice x_k = k + 0.3·N(0, 1) counted in integer windows of L = 10 anchored
-  at 0: its count variance moves with u (T22 measured D = 9.97). The same anchored statistic must stay within
-  SE on a stationary control (Poisson; measured D = 0.67), and the same count variance averaged over 64 grid
-  phases must stay within SE on the jittered lattice (measured D = 0.42). A G1b run whose witness does not split
-  is void.
+  at 0 (and, separately, at the first event).
+  - Under D10 its count variance must read RED against the null threshold, and the same count variance averaged
+    over 64 grid phases must not.
+  - The A9.3 measurements were D = 9.97 on the lattice, 0.67 on Poisson and 0.42 for the 64-phase average.
+  - A G1b run whose witness does not split is void.
 - **Calibrator rule.** The calibrator for any windowed statistic must reproduce the real data's anchoring (the
   same grid rule, anchored the same way on each calibrator sample as on the data, e.g. on the sample's own first
   event or its own N̄(t₀)), **or** the estimator must average over the phase (offsets spread uniformly over a full
   cell, or drawn at random). A calibrator that rotates or translates its samples at random while the estimator
   fixes the grid on the data's origin is refused: the calibrator then averages over a phase the data does not,
   and cannot see a phase-locked grid.
-- **Limit (A9.3).** For windows of ≲ 3 mean spacings the per-replicate rule in (b) has a stationary floor of
-  about one SE (measured 1.3–1.5 at L = 3), so such an output cannot pass (b) and must average over the phase.
+- **Limit (A9.3; kept by D10).** For windows of ≲ 3 mean spacings the A9.3 per-replicate rule had a stationary
+  floor of about one SE (measured 1.3–1.5 at L = 3). Such an output must average over the phase; D10 keeps this
+  requirement whatever the recalibrated threshold reads.
+  - The L = 10 at which T22 and this witness run was chosen post hoc. It was picked after the L = 3 witness void,
+    on synthetic controls only (D10).
 
 **G2 — nuisance known-negatives.** N and protocol are matched to the real substrates; 1,000 replicates each.
 
@@ -479,3 +491,20 @@ For taper j = 1..K, with h_j a taper function on the record [x_1, x_N]:
 - The gate text is in §10 (G1b), next to G1. Its part (b) uses the Task 0b F22 red path (T22, PATTERNS.md
   A9–A9.3) unchanged; its witness numbers are T22's measured values at L = 10.
 - §3.3 gains the F22 construction rule.
+
+### D10 (2026-10-18): G1b recalibration and records (Will, round 57; DECISIONS.md)
+- Written before the T22 re-grade ran (PATTERNS.md A9.4). No G1b run exists, so no gate result bears on it.
+- **(b)'s threshold.**
+  - Before: the output's own SE (D ≤ 1).
+  - Now: the larger of two null 99th percentiles of the same per-replicate maximum shift, under Poisson and
+    under CUE with a random rotation per sample. Window length and sample size are matched to the output, with
+    R = 400 per null and a bootstrap 95% interval on the threshold.
+  - Units, in sealed order: the output's own units (arm A) if T22's witness splits under them; otherwise the
+    replicate-SE units (arm N) if it splits there; otherwise the recalibration is void.
+  - Reason: under the A9.3 rule a stationary input already moves by about one SE (the A9.3 floor). A threshold
+    fixed at 1 SE therefore calls resampling a phase dependence, and cannot be met by a correct estimator at short
+    windows.
+- **Post hoc, recorded.** The L = 10 used by T22 and by the G1b witness replaced L ∈ {3, 10} after the L = 3
+  witness void (A9.3). It was chosen on synthetic controls only (jittered lattice, Poisson, GUE), before any
+  legacy site or real data was read.
+- **Kept.** Windows of L ≤ 3 must average over the phase (G1b Limit); the calibrator rule; part (a).

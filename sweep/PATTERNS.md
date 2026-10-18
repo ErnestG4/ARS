@@ -473,3 +473,76 @@ Shared settings:
   - **Ledger.** F22 SHAPE sites at the pinned blob link to claims through `claim_site` (path:enclosing), as tier A
     does. A RED site raises the flag `F22_anchoring` (TEST grade) on every claim it links to, and the claim's
     status becomes flagged. WITHIN_SE, VOID and UNTESTABLE_INLINE SHAPE sites are linked but raise no flag.
+  - **A9.4 (2026-10-18, Will's round 57, DECISIONS.md).** Committed before the re-grade: after the frozen-import
+    probe (imports only, no statistic computed) and before any null pool, witness or site statistic was computed
+    under it.
+    - **Post hoc, recorded.** A9.3's move to L = 10 (the witness pair, and every site that takes L) was post hoc. It
+      was made after seeing the L = 3 witness VOID, and chosen on synthetic controls only: the jittered lattice,
+      Poisson and GUE inputs of the witness pair. No legacy site and no real data had been looked at. The A9.3
+      grades were therefore read at a window length chosen after one look at the controls. G1b's requirement
+      stays: a windowed output with L ≤ 3 must average over the phase (ENGINE_V2_SPEC §10).
+    - **Frozen imports.** `t22.py` installs a meta-path finder (`FrozenFinder`) in every worker. A `sys.path`
+      entry inside the live tree, the archive or the frozen worktree is read *as the pin's tree* at the same
+      relative directory, so a file the pin does not have there does not exist. A module found there is executed
+      from its pin blob (`git cat-file`), with `__file__` at the archive copy. Other entries are searched as usual.
+      The frozen audit fails closed (the entry is UNTESTABLE) unless every loaded module with a file is either
+      in the stdlib, the venv or `sweep/`, or was served by the finder: its file must be the archive copy of the
+      served path, and the file's git blob sha must equal the pin's.
+      - Red path, run once: one appended line in the archive copy of `bridge/observer_b.py` is reported as a sha
+        mismatch.
+      - Probe (`t22/_frozen_probe.json`): `rigidgate.gate_probe`, `lcap.policy_rederive`,
+        `lcap.policy_rederive60` and `holonomy.transitions` import cleanly at the pin (10, 12, 12 and 2 modules
+        from the pin).
+      - `rf_lenses.threadA_wiener_khinchin` does not. The pinned `signal_gen.py` imports `scanner`, which exists
+        only in `$HOME/fmexplorer/riemann_explorer` (not in the commit, not a git repo), so no frozen version
+        exists. Its `rate_variability` def is numpy-only, so it is extracted verbatim from the pinned blob (A5,
+        declared in SPEC before its rerun, as for `_density_cv`).
+    - **Recalibrated RED rule.** Per site, leaf and realization:
+      - m = max over the origin transforms and over the offsets u ∈ {1/8, …, 7/8} (index j = 1 … 7 for T-index)
+        of |stat(u) − stat(0)|. A finite → non-finite flip counts as ∞; a realization whose stat(0) is not
+        finite is excluded.
+      - Site statistic: T = the median of m over the 20 G seeds (the realistic input, unchanged: GUE N = 2,000,
+        semicircle-unfolded, central 1,600).
+      - Nulls, translation-invariant, n = 1,600 at unit density, R = 400 realizations each:
+        - (i) Poisson;
+        - (ii) CUE(1,600) eigenphases (`engine/refs.cue`, Haar via QR with the phase fix), rotated by a uniform
+          random angle per realization and unfolded as x = 1,600 · phase / 2π.
+        Each null is run through the site's own call, with the site's own window lengths (L = 10 or the site's
+        defaults, as SPEC declares) and exempt leaves.
+      - Threshold: θ = max(q99_Poisson, q99_CUE), the larger of the two nulls' 99th percentiles of the same m
+        (linear interpolation between order statistics; an ∞ order statistic at that point makes θ = ∞).
+      - Uncertainty: the 95% interval of θ from 1,000 bootstrap resamples of each null's realizations. A leaf
+        whose T falls inside that interval is annotated MARGIN; its grade still follows the point rule.
+      - **Leaf RED iff T > θ** (a tie is not RED).
+      - A leaf is live if stat(0) is finite in at least 10 of the 20 G seeds and in at least half of each null's
+        realizations (per transform), and θ is finite. Otherwise it is a VOID leaf: it cannot fire.
+      - **Site:** RED if any live leaf is RED; WITHIN_NULL if it has live leaves and none is RED; VOID if no leaf
+        is live; UNTESTABLE on a failed frozen audit; ERROR on an exception.
+      - Comparing the median of 20 realistic replicates with a per-realization 99th percentile keeps the rule
+        conservative across many leaves. If the realistic input behaved like a null, a leaf could read RED only
+        if at least 10 of its 20 m values exceeded the null's 99th percentile.
+    - **Units: two arms, sealed order.** Arm A reads m in the statistic's own units (the literal reading of
+      round 57). Arm N reads m / SE, with SE = the sd of stat(0) over that input's own realizations (20 G seeds;
+      R per null): A9.3's per-replicate D, with its fixed threshold of 1 replaced by the null 99th percentile.
+      - Arm A grades if its witness splits. Otherwise arm N grades if its witness splits. Otherwise the re-grade is
+        VOID: the A9.3 grades stand as filed and the ledger is not changed. Both arms are reported for every site
+        either way.
+      - **Expectation, stated before running** (a hand estimate, not a measurement). For count statistics, arm A's
+        θ is set by Poisson, whose count variance (≈ L) is about 15 times CUE's at L = 10. For the witness, the
+        jittered lattice's anchored count variance at L = 10 moves by about 0.3 (about 0.5 with a lattice point on
+        each window edge, about 0.18 half a spacing off). Poisson resampling over about 160 windows moves it by
+        about 0.7 per offset, so its q99 of m is about 2. So arm A's witness is not expected to split. Arm N puts
+        each input in its own SE units, which makes the floor commensurable across inputs: this is A9.3's stated
+        consequence, a floor calibrated on the controls.
+    - **Witness (per arm), at L = 10.** The realistic input is J (the jittered lattice), against the same two null
+      pools. Both anchored references (zero, first event) must read RED, and the 64-phase average must read
+      WITHIN_NULL. The A9.3 witness is rerun unchanged and must still split (it gates the run as before).
+    - **Re-grade.** Every T22 entry is rerun, the 33 testable entries (36 pin rows) and the five former
+      import-audit failures, in one worker per entry. Each JSON records `A9_3` (the A9.3 rule recomputed from the
+      same evaluations, which must reproduce the committed A9.3 numbers; this is checked and reported), `A9_4`
+      (both arms), the grading arm and the frozen audit. `RESULTS.md` lists old → new per site.
+    - **Ledger.**
+      - A RED under the grading arm raises `F22_anchoring` (TEST) on the linked claims, as before.
+      - WITHIN_NULL is TEST grade and raises no flag.
+      - `F22_suspected` lifts only by the clearing rule in `ledger/f22_suspected.py`: all three rigidgate/lcap
+        SHAPE sites WITHIN_NULL under A9.4, with a clean frozen audit.
