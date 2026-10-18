@@ -1,0 +1,114 @@
+{
+ "result": "RED",
+ "via": "import approximability.panel_A_gate from the archive of fe9176617e13",
+ "worst_live_leaf": "value",
+ "D_G": 1.2642547398765112,
+ "D_P": 0.7988080283431166,
+ "D_J": 1.2766123923176436,
+ "n_live_leaves": 1,
+ "void_leaves": [],
+ "max_D_any_leaf": {
+  "G": 1.2642547398765112,
+  "P": 0.7988080283431166,
+  "J": 1.2766123923176436
+ },
+ "detail": {
+  "G": {
+   "D": 1.2642547398765112,
+   "leaf": "value",
+   "transform": "first",
+   "leaves": {
+    "abs": {
+     "value": {
+      "D": 0.0,
+      "se": 0.00063386750532278,
+      "median_maxdev": 0.0,
+      "mean0": 0.9239875947846541,
+      "nan_flips": 0
+     }
+    },
+    "first": {
+     "value": {
+      "D": 1.2642547398765112,
+      "se": 0.0006812635841070526,
+      "median_maxdev": 0.0008612907153126015,
+      "mean0": 0.9240897708915325,
+      "nan_flips": 0
+     }
+    }
+   }
+  },
+  "P": {
+   "D": 0.7988080283431166,
+   "leaf": "value",
+   "transform": "first",
+   "leaves": {
+    "abs": {
+     "value": {
+      "D": 0.0,
+      "se": 0.001604059822437908,
+      "median_maxdev": 0.0,
+      "mean0": 0.8854737768167469,
+      "nan_flips": 0
+     }
+    },
+    "first": {
+     "value": {
+      "D": 0.7988080283431166,
+      "se": 0.0013949920216954064,
+      "median_maxdev": 0.0011143308264048857,
+      "mean0": 0.8857568914847102,
+      "nan_flips": 0
+     }
+    }
+   }
+  },
+  "J": {
+   "D": 1.2766123923176436,
+   "leaf": "value",
+   "transform": "first",
+   "leaves": {
+    "abs": {
+     "value": {
+      "D": 0.0,
+      "se": 0.0008597249068079461,
+      "median_maxdev": 0.0,
+      "mean0": 0.9236410168165762,
+      "nan_flips": 0
+     }
+    },
+    "first": {
+     "value": {
+      "D": 1.2766123923176436,
+      "se": 0.0007122777732906598,
+      "median_maxdev": 0.0009093026321552733,
+      "mean0": 0.9238842230822112,
+      "nan_flips": 0
+     }
+    }
+   }
+  },
+  "_leaves": {
+   "table": {
+    "value": {
+     "G": 1.2642547398765112,
+     "P": 0.7988080283431166,
+     "J": 1.2766123923176436
+    }
+   },
+   "void": [],
+   "n_live": 1,
+   "worst_live_leaf": "value",
+   "worst_live": {
+    "G": 1.2642547398765112,
+    "P": 0.7988080283431166,
+    "J": 1.2766123923176436
+   }
+  }
+ },
+ "exempt": {},
+ "import_audit": "clean",
+ "key": "approximability.panel_A_gate:box_dim_from_eigs",
+ "rev": "fe9176617e13f422d28e849532be0a61dc8a918b",
+ "seconds": 0.4
+}

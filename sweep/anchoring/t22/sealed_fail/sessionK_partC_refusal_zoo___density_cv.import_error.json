@@ -1,0 +1,8 @@
+{
+ "result": "ERROR",
+ "error": "ModuleNotFoundError: No module named 'nns_stats'",
+ "trace": "Traceback (most recent call last):\n  File \"/home/combust/fmexplorer/ARSv2/sweep/anchoring/t22.py\", line 365, in worker\n    f, via = load_callable(key, sp)\n             ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/combust/fmexplorer/ARSv2/sweep/anchoring/t22.py\", line 348, in load_callable\n    m = importlib.import_module(mod)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/importlib/__init__.py\", line 90, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1387, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1360, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1331, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 935, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 995, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"/tmp/claude-1000/-home-combust-fmexplorer-criticality-tool--claude-worktrees-ph6-xp/a91f0f2e-c26b-4e53-81dc-2feedac9a4b5/scratchpad/arsv2_anchor/legacy_main/sessionK/partC_refusal_zoo.py\", line 16, in <module>\n    import nns_stats as st\nModuleNotFoundError: No module named 'nns_stats'\n",
+ "key": "sessionK.partC_refusal_zoo:_density_cv",
+ "rev": "fe9176617e13f422d28e849532be0a61dc8a918b",
+ "seconds": 0.0
+}

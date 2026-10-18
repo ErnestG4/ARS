@@ -181,7 +181,10 @@ SPEC = {
     "phase22a.ars_classify:unfold_unit_mean_windowed": dict(kind="import", transforms=("index",),
                                                             call=lambda f, x: readouts(f(x))),
     "rf_lenses.threadA_wiener_khinchin:rate_variability": dict(kind="import", call=lambda f, x: f(x)),
-    "sessionK.partC_refusal_zoo:_density_cv": dict(kind="import", call=lambda f, x: f(x)),
+    # import needs sessionK/ on sys.path (ModuleNotFoundError: nns_stats, first run); the def is self-contained,
+    # so it is extracted verbatim (A5), as redpath/sites.py does on ModuleNotFoundError
+    "sessionK.partC_refusal_zoo:_density_cv": dict(kind="A5", rel="sessionK/partC_refusal_zoo.py",
+                                                   call=lambda f, x: f(x)),
     # t_start / t_end are explicit: the grid is fixed at [0, 1600) for every offset, so T-abs moves the data across it
     "phase32b.per_cell_decomposition:per_cell_per_window_p7": dict(kind="import",
                                                                    call=lambda f, x: f(x, 0.0, float(N)),
@@ -333,7 +336,7 @@ def import_audit():
 
 def load_callable(key, sp):
     if sp["kind"] == "A5":
-        _, rel, fn = key.split(":")
+        rel, fn = (sp["rel"], key.split(":")[1]) if "rel" in sp else key.split(":")[1:]
         extra = {"math": math}
         if sp.get("extra") == "exactN":
             from scipy.stats import kurtosis, skew
