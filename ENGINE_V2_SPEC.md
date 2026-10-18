@@ -110,6 +110,8 @@ For taper j = 1..K, with h_j a taper function on the record [x_1, x_N]:
 - **F10:** pooling trains, trials or objects before S.
 - **F12:** stride decimation, caps and positional slicing before any statistic.
 - **F01:** clipping a quantity that can be negative.
+- **F22:** a bin or window grid anchored on the data's own origin and not averaged over the phase, read against a
+  calibrator that randomises the phase (G1b).
 
 ## 4. The arithmetic axis
 
@@ -251,6 +253,36 @@ For taper j = 1..K, with h_j a taper function on the record [x_1, x_N]:
 - Physical-mode outputs transform exactly: f → f/1000, with S unchanged.
 - **Witness:** the same check on legacy `padic_amplitude_v4` must fail. (It is imported from a pinned scratch
   archive under the T17-self audit.)
+
+**G1b — origin / translation invariance** (added by D9, Will's round 56; not yet run).
+- **Requirement.** Outputs must not depend on the grid origin or the window phase unless the dependence is
+  declared. A declared dependence names its anchor (first event, a fixed coordinate, an event index) and its cell
+  (bin width or window length), and is carried in the output's provenance.
+- **(a) Translation.** The same events shifted by u ∈ {0, 1/8, …, 7/8} mean spacings, in unfolded mode, give
+  outputs (S on the grid, every readout, every verdict) equal to the unshifted ones: S within 1e−9 relative;
+  C_h and template distances within 1e−9 absolute; the lattice decision identical (the D6 (b) tolerances; a
+  shift by k/8 is not exact in binary once added to large coordinates). S(f), the contrast and the lattice
+  detector read |Σ_k h(x_k) e^{2πif x_k}|², which a common shift does not change, so a failure here is a defect,
+  not a tolerance question.
+- **(b) Any gridded or windowed output** (binned counts, count variance, Fano factor, block sums, per-window
+  statistics that re-origin events) is tested by the T22 origin-shift red path (`sweep/anchoring/t22.py`,
+  PATTERNS.md A9–A9.3): the same input with the grid origin moved by u (translation, and a sentinel event that
+  moves a first-event anchor) must give the same output within the output's own SE (SE = sd over 20 replicates;
+  D = median over replicates of max_u |stat(u) − stat(0)| / SE ≤ 1), on a realistic rigid spectrum (GUE bulk,
+  semicircle-unfolded), output by output. An undeclared output with D > 1 fails G1b.
+- **Witness (must fail).** A jittered lattice x_k = k + 0.3·N(0, 1) counted in integer windows of L = 10 anchored
+  at 0: its count variance moves with u (T22 measured D = 9.97). The same anchored statistic must stay within
+  SE on a stationary control (Poisson; measured D = 0.67), and the same count variance averaged over 64 grid
+  phases must stay within SE on the jittered lattice (measured D = 0.42). A G1b run whose witness does not split
+  is void.
+- **Calibrator rule.** The calibrator for any windowed statistic must reproduce the real data's anchoring (the
+  same grid rule, anchored the same way on each calibrator sample as on the data, e.g. on the sample's own first
+  event or its own N̄(t₀)), **or** the estimator must average over the phase (offsets spread uniformly over a full
+  cell, or drawn at random). A calibrator that rotates or translates its samples at random while the estimator
+  fixes the grid on the data's origin is refused: the calibrator then averages over a phase the data does not,
+  and cannot see a phase-locked grid.
+- **Limit (A9.3).** For windows of ≲ 3 mean spacings the per-replicate rule in (b) has a stationary floor of
+  about one SE (measured 1.3–1.5 at L = 3), so such an output cannot pass (b) and must average over the phase.
 
 **G2 — nuisance known-negatives.** N and protocol are matched to the real substrates; 1,000 replicates each.
 
@@ -438,3 +470,12 @@ For taper j = 1..K, with h_j a taper function on the record [x_1, x_N]:
   - Predicted: 0.0096 against 0.125, and 0.0372 against 0.175. The D8 text first gave hand estimates of 0.0088 and 0.036; these are the computed values.
   - The code computes this before running and refuses if it does not hold.
   - The rule is otherwise D7's.
+
+### D9 (2026-10-18): G1b, origin / translation invariance (Will, round 56; DECISIONS.md)
+- Added before any G1b run, and no gate result bears on it. Source: the specarith cs4 (B) failure, where a window
+  grid anchored at the data's own origin was phase-locked to the near-lattice of the unfolded zeros and the CUE
+  calibrator, rotating each sample at random, averaged over that phase (count variance vs cos 2πφ of the grid
+  phase, r = −0.99 over 12 files).
+- The gate text is in §10 (G1b), next to G1. Its part (b) uses the Task 0b F22 red path (T22, PATTERNS.md
+  A9–A9.3) unchanged; its witness numbers are T22's measured values at L = 10.
+- §3.3 gains the F22 construction rule.

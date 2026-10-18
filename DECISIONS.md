@@ -52,3 +52,20 @@ Filed verbatim:
 - Scope is F17 only, which is what was proposed. The other unlinked tier-B pairs (F08 2, F13 4, F16 2,
   F09 17) are function-level mismatches, not file-level shapes, and stay under the sealed rule.
 - Then Task 1.
+
+## 2026-10-18: round 56 (grid anchoring)
+
+Filed verbatim:
+
+> Grid-anchoring sibling sweep. Add an "anchoring/origin" defect family to Task 0b. Grep for windowed or gridded
+> statistics whose window origin is tied to the data: specarith Stage 1/2 block pair sums, legacy Σ²/Fano/count
+> statistics, and any floor((x − x0)/L) patterns. Test each with an origin-shift red path: the same data at grid
+> offsets u ∈ [0, 1) must give the same statistic within SE. Failures are flagged in the ledger.
+>
+> Engine v2 spec. Add G1b, an origin/translation-invariance gate: outputs must not depend on the grid origin or
+> the window phase unless declared, in the same way G1 tests units. The calibrator for any windowed statistic
+> must reproduce the real data's anchoring, or the estimator must average over it.
+
+**Operational reading:** family F22 (PATTERNS.md A9), legacy sweep in `sweep/anchoring/` (the specarith items are
+handled in the specarith session); ledger flag `F22_anchoring`; gate G1b in ENGINE_V2_SPEC §10 (D9).
+
