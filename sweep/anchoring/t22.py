@@ -4,12 +4,13 @@ For every SHAPE site at the pinned blob with a callable (dispositions_F22.jsonl,
 run on three inputs (G realistic GUE, P Poisson control, J jittered lattice; 20 seeds, n = 1,600 each) at grid
 offsets u = 0, 1/8, ..., 7/8 under the origin transforms (T-abs translation, T-first sentinel; T-index for an
 index anchor). Score per input: D = median over seeds of max_u |stat(u) - stat(0)| / SE, SE = sd over seeds of
-stat(0) (ddof 1); a multi-output site is scored per numeric leaf and D is the max over leaves.
-  RED        D_G > 1 and D_P <= 1
-  WITHIN_SE  D_G <= 1 and D_P <= 1
-  VOID       D_P > 1
-The witness pair (reference anchored count variance must read D_J > 1 and D_P <= 1; the 64-phase average must read
-D_J <= 1) runs first; if it does not split, every site result is void and the runner stops.
+stat(0) (ddof 1). Per numeric leaf (A9.3; D of a leaf = max over the transforms):
+  a leaf with D_P > 1 is VOID (the shift alone resamples it beyond its SE on the stationary control);
+  RED        some non-void leaf has D_G > 1
+  WITHIN_SE  every non-void leaf has D_G <= 1
+  VOID       no non-void leaf
+The witness pair at L = 10 (A9.3; reference anchored count variance must read D_J > 1 and D_P <= 1; the 64-phase
+average must read D_J <= 1) runs first; if it does not split, every site result is void and the runner stops.
 
 Legacy code runs from a writable `git archive` of the pin (A6), in one subprocess per site, with an import audit
 (T17-self rule): a module whose file resolves outside the archive, the stdlib or the venv makes the entry
@@ -112,7 +113,7 @@ def readouts(pos):
 # ------------------------------------------------------------------------------------------------ the spec
 # kind: 'import' module:function from the archive, or 'A5' relpath:function verbatim from the pinned blob.
 # call(f, x) -> output (any nested numeric structure). exempt: leaf-name substrings not scored, with the reason.
-L2 = (3.0, 10.0)
+L2 = (10.0,)          # A9.3: L = 3 dropped after the A9 witness VOID (Poisson floor > 1 SE at L = 3)
 DESCR = "input descriptor that follows the record span by construction"
 
 
@@ -263,14 +264,35 @@ def summarise(per_tr):
     return best
 
 
+def leaf_table(out):
+    """{leaf: {inp: max over transforms of D}} (None where the leaf was dropped or absent for that input)."""
+    tab = {}
+    for inp, o in out.items():
+        for tr, lv in o["leaves"].items():
+            for nm, r in lv.items():
+                cur = tab.setdefault(nm, {}).get(inp)
+                d = r.get("D")
+                if d is not None and (cur is None or d > cur):
+                    tab[nm][inp] = d
+    return tab
+
+
 def run_site(call, X, transforms, exempt=()):
     out = {}
     for inp in "GPJ":
         per_tr = {tr: score(evaluate(call, X[inp], tr, exempt)) for tr in transforms}
         D, leaf, tr = summarise(per_tr)
         out[inp] = dict(D=D, leaf=leaf, transform=tr, leaves=per_tr)
-    dg, dp = out["G"]["D"], out["P"]["D"]
-    outcome = "VOID" if dp > 1 else ("RED" if dg > 1 else "WITHIN_SE")
+    tab = leaf_table(out)
+    live = {nm: t for nm, t in tab.items() if t.get("P") is not None and t["P"] <= 1 and t.get("G") is not None}
+    void = sorted(set(tab) - set(live))
+    if not live:
+        outcome = "VOID"
+    else:
+        outcome = "RED" if any(t["G"] > 1 for t in live.values()) else "WITHIN_SE"
+    worst = max(live.items(), key=lambda kv: kv[1]["G"]) if live else (None, {})
+    out["_leaves"] = dict(table=tab, void=void, n_live=len(live), worst_live_leaf=worst[0],
+                          worst_live=dict(worst[1]))
     return outcome, out
 
 
@@ -285,7 +307,7 @@ def witness(X):
                 lv = score(evaluate(lambda x: fn(x, L), X[inp], tr))["value"]
                 r[inp] = lv
             res[f"{name}@L{L:g}"] = r
-    for L in L2:
+    for L in L2:                                                       # A9.3: L = 10
         for name in ("anchored_zero", "anchored_first"):
             r = res[f"{name}@L{L:g}"]
             ok &= r["J"]["D"] > 1 and r["P"]["D"] <= 1
@@ -344,7 +366,10 @@ def worker(key):
         outcome, detail = run_site(lambda x: sp["call"](f, x), X, sp.get("transforms", ("abs", "first")),
                                    tuple(sp.get("exempt", {})))
         bad = import_audit()
-        res = dict(result=outcome, via=via, D_G=detail["G"]["D"], D_P=detail["P"]["D"], D_J=detail["J"]["D"],
+        wl = detail["_leaves"]["worst_live"]
+        res = dict(result=outcome, via=via, worst_live_leaf=detail["_leaves"]["worst_live_leaf"],
+                   D_G=wl.get("G"), D_P=wl.get("P"), D_J=wl.get("J"), n_live_leaves=detail["_leaves"]["n_live"],
+                   void_leaves=detail["_leaves"]["void"], max_D_any_leaf={i: detail[i]["D"] for i in "GPJ"},
                    detail=detail, exempt=sp.get("exempt", {}), import_audit=bad or "clean")
         if bad:
             res.update(result="UNTESTABLE", result_before_audit=outcome,

@@ -452,6 +452,24 @@ Shared settings:
       enclosing function's AST equals the pin's; otherwise it is UNTESTABLE (branch variant, T22 runs at the pin).
     - **Import audit** (T17-self rule): a module resolving outside the archive, the stdlib or the venv makes the
       entry UNTESTABLE.
+  - **A9.3 (2026-10-18), after seeing the A9 witness VOID** (`sweep/anchoring/t22/sealed_fail/_witness.A9.json`;
+    no site test had run).
+    - **What was seen** (n = 1,600). At L = 3 the stationary control read D_P = 1.51 (zero anchor) and 1.31
+      (first-event anchor), above 1, so the witness pair did not split. At L = 10 every witness clause held:
+      D_J = 9.97 / 9.71, D_P = 0.67 / 0.74, the 64-phase average D_J = 0.42; D_G = 1.34 / 1.46. The pilot at
+      n = 10,000 had read D_P = 0.93 / 0.80 at L = 3.
+    - **Attribution.** This is the resampling floor A9's Limit bullet describes: an offset of up to 7/8 of a
+      spacing in a window of 3 replaces about a third of each window's content, so for a stationary process
+      max_u |stat(u) − stat(0)| is about one SE by construction. A "within SE" threshold cannot be met by a
+      correct estimator there, at any n.
+    - **Successor.** (i) L = 10 for the witness and for every site that takes L. (ii) The rule is applied per
+      numeric leaf (D of a leaf = its max over the transforms): a leaf whose D_P > 1 is VOID; the site is RED if
+      some non-void leaf has D_G > 1, WITHIN_SE if every non-void leaf has D_G ≤ 1, VOID if no leaf is non-void.
+      A site's fixed short-window outputs (T or L of 1–3 spacings) are therefore VOID leaves, not silent passes.
+    - **Consequence, stated.** T22 cannot test anchoring at windows of ≲ 3 mean spacings, which is the specarith
+      (B) case (L = 3). There, phase dependence has to be shown against a floor calibrated on the control, or by
+      averaging over offsets, not by a per-realization "within SE" rule. The L = 10 witness rows were seen before
+      this amendment was written.
   - **Ledger.** F22 SHAPE sites at the pinned blob link to claims through `claim_site` (path:enclosing), as tier A
     does. A RED site raises the flag `F22_anchoring` (TEST grade) on every claim it links to, and the claim's
     status becomes flagged. WITHIN_SE, VOID and UNTESTABLE_INLINE SHAPE sites are linked but raise no flag.
