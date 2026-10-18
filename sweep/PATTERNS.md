@@ -40,6 +40,7 @@ quantities they act on.
 | F15 | C | 34 | verdict and inference design |
 | F18 | C | 44 | checker and audit tooling |
 | F21 | C | 24 | arc-local or external code |
+| F22 | A | 0 | anchoring / origin: a windowed or gridded statistic whose grid origin is tied to the data (added by A9, round 56) |
 
 - **Tier A:** grep every site, dispose of each hit, and run the family's red-path test at every testable
   site.
@@ -358,3 +359,81 @@ Shared settings:
     to every function / unfolding / script dep in that file at the pinned blob.
   - All other sites keep the A7 path:enclosing rule.
   - Before and after counts are both reported in `sweep/tierB/RESULTS.md`.
+- **A9 — F22, anchoring / origin (2026-10-18, round 56; committed before the F22 search runs and before any
+  F22 site is read or tested).**
+  - **Why.** In specarith cs4, candidate (B) (the third cumulant of zero counts in integer-length windows whose
+    grid starts at the data's own origin) failed. The grid was phase-locked to the near-lattice of the unfolded
+    zeros, while the CUE calibrator rotated every sample at random and so averaged over that phase and could not
+    see it. Across 12 files the count variance tracked cos 2πφ of the grid phase with r = −0.99. Will's round 56
+    (DECISIONS.md) asks for the sibling sweep over the legacy tree. The specarith items themselves (Stage 1/2
+    block pair sums) are handled by the specarith session; F22 hits under `specarith/` are inventoried here and
+    labelled OUT_OF_SCOPE, not disposed.
+  - **Family.** F22, tier A. No classified legacy commit carries the shape, so its `MAP` entry is empty and
+    `family_map.tsv` is unchanged. The nearest record is F04's `absolute_vs_relative_time_origin`
+    (f7e58d6c18: window edges from 0 on times offset by a transient), which is the same object seen from the
+    other side (a grid not aligned with the data). Its file is a recall witness below.
+  - **Shape.** A statistic of event counts or positions on a grid (bins, windows, blocks) whose origin is set by
+    the data or by an arbitrary fixed coordinate, and is not averaged over:
+    - `floor((x − x0)/L)`, `(x − x[0]) // L`, `np.floor(x / L)`, `((x − x0)/L).astype(int)` binning of event times
+      or levels;
+    - `np.histogram` / `np.bincount` with edges from the data minimum or first event, or from 0 to the span;
+    - window or segment loops starting at the first event or index 0 with a fixed stride: counting windows,
+      Σ² / number variance, Fano factor, count statistics, block sums, rate in window.
+    A grid whose origin is drawn at random per window, or averaged over the phase, is FP for the shape. A
+    histogram of spacings or of a non-positional value is FP.
+  - **Universe.** As step 2c, but over the **frozen** tips in `sites.meta.json` (the 0b universe), not the
+    current refs. Search: `sweep/anchoring/f22_search.py` → `sweep/anchoring/sites_F22.tsv`.
+  - **Signatures** (recall-oriented, in the script): S22a `floor(` with a division; S22b `(a − b) //`;
+    S22c an int cast of `(a − b)/…`; S22d `np.bincount(`; S22e `np.histogram(` of a position-named array;
+    S22f `np.arange` / `np.linspace` from a data start (`[0]`, `.min()`, `t0`, `x0`, `start` …); S22g the same
+    from 0 to a data span; S22h `def` names of windowed count statistics (number_variance, sigma2, fano,
+    count_var, counts_in, block_sum, pair_sum …); S22i block reshape-and-reduce; S22j fixed-stride window loops;
+    S22k `searchsorted(… + L)` window counts.
+  - **Recall witness** (the search refuses if any path is missed):
+    - (a) the `.py` file fixed by f7e58d6c18;
+    - (b) every ledger traced `function` dep whose function name is a windowed-count estimator (sigma2,
+      number_variance, fano, variance_in, longrange_stats), taken from `ledger/ledger.db` as it stood before F22.
+    (b) partly overlaps S22h's def names. The output records which signature caught each witness path; the
+    informative ones are those S22h cannot match (`longrange_stats`, `variance_in_arcs`).
+  - **Disposition.** The sealed rule (FP / SHAPE; RED / WITHIN_SE / VOID / UNTESTABLE_INLINE; FIXED_SITE /
+    KNOWN_UNFIXED / MISSED), by the session at the blob. SHAPE also records the anchor: `first` (first event or
+    data min), `zero` (a fixed coordinate such as 0), or `index` (window k starts at event k·m).
+  - **Red-path test T22 (origin shift; sealed numbers).** Code in `sweep/anchoring/t22.py`.
+    - Offsets u ∈ {0, 1/8, …, 7/8}, in units of the input's mean spacing (= 1 for every input below; a site
+      whose grid cell is a declared bin width b is shifted by u·b instead).
+    - Two origin transforms; both run, and the site's deviation is the larger:
+      - T-abs: translation x → x + u (moves the data against a grid fixed in absolute coordinates);
+      - T-first: a sentinel event prepended at round(x₁) − 1 − u (moves a grid anchored on the first event or the
+        data minimum against the data, at a phase that is the same for every replicate).
+      An `index` anchor (block k holds events k·m … (k + 1)·m − 1) is moved by neither. For it the offsets are
+      j = 0 … 7 events, applied by dropping the first j events (T-index), in place of the two transforms.
+    - Inputs, unit mean spacing, 20 seeds each:
+      - **G (realistic):** GUE N = 2,000 (`common.gue_eigs`), semicircle-unfolded, central 80% (1,600 levels): a
+        rigid spectrum, the class of the zeros;
+      - **P (stationary control):** Poisson, n = 10,000;
+      - **J (jittered lattice):** x_k = k + 0.3·N(0, 1), n = 10,000. Reported for every site; it decides only the
+        witness.
+    - Score per input and transform: stat_s(u) for each seed s. SE = sd over seeds of stat_s(0) (ddof 1), the
+      statistic's replicate SE at this n. D = median over seeds of max_u |stat_s(u) − stat_s(0)| / SE. A site
+      with several numeric outputs is scored on each leaf (as the F04 adapter does) and D is the max over leaves;
+      a leaf with SE = 0 and no deviation is skipped; SE = 0 with a deviation reads D = ∞.
+    - **Site outcome:**
+      - **RED** if D_G > 1 and D_P ≤ 1;
+      - **WITHIN_SE** if D_G ≤ 1 and D_P ≤ 1;
+      - **VOID** if D_P > 1: on the stationary control the shift alone moves the statistic beyond its SE (the
+        windows are resampled), so the test cannot attribute a movement to the anchor at the site's parameters.
+    - **Witness pair** (references written in the test, not legacy code), at L = 3 and L = 10:
+      - defective: count variance in integer windows anchored at 0 (and, separately, at the first event) must
+        be RED on J (D_J > 1) and must stay within SE on P (D_P ≤ 1);
+      - correct: the same count variance averaged over 64 grid phases (offsets jL/64) must stay within SE on J.
+      A test whose witness pair does not split is void.
+    - **Pilot disclosure.** The witness pair and the T-first sentinel were piloted on the reference functions
+      only, before this text was written (no site was run): at L = 3 / 10 the anchored references read D_J =
+      39.9 / 25.6 (zero) and 57.7 / 21.8 (first event), D_P = 0.93 / 0.64 and 0.80 / 0.79, D_G = 2.2 / 1.3 and
+      1.8 / 1.5; the 64-phase average read D_J = 0.14 / 0.73. A first sentinel at x₁ − 1 − u (a random phase per
+      seed) was replaced by round(x₁) − 1 − u after the pilot showed it diluted the first-event witness to 2.3.
+    - **Limit.** D_P near 1 at small L is resampling, not anchoring: a grid shifted by a fraction of a window is a
+      partly new sample. The VOID rule keeps that from reading RED; it does not make the test sensitive there.
+  - **Ledger.** F22 SHAPE sites at the pinned blob link to claims through `claim_site` (path:enclosing), as tier A
+    does. A RED site raises the flag `F22_anchoring` (TEST grade) on every claim it links to, and the claim's
+    status becomes flagged. WITHIN_SE, VOID and UNTESTABLE_INLINE SHAPE sites are linked but raise no flag.

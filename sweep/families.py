@@ -52,6 +52,12 @@ FAMILIES = {
     "F20": ("A", "Data completeness and input pinning (missing zeros, close pairs, unpinned globs and seals)"),
     "F21": ("C", "Arc-local or external-code defects with no ARS-wide shape"),
     "F07": ("C", "One-sided calibration, thresholds and sweeps; calibrator realism"),
+    # Added 2026-10-18 (round 56; PATTERNS.md A9), after the step-2 classification. No classified legacy commit
+    # carries it: its source is the specarith cs4 (B) finding (a window grid anchored on the data's own origin,
+    # phase-locked to a near-lattice; the phase-averaging calibrator could not see it). Its MAP entry is empty.
+    "F22": ("A", "Anchoring / origin: a gridded or windowed statistic whose grid origin is tied to the data "
+                 "(floor((x - x0)/L), bins from the first event or data min, fixed-stride windows from index 0), "
+                 "so the output depends on the grid phase; a calibrator that averages over phase cannot see it"),
 }
 
 MAP = {
@@ -148,6 +154,7 @@ MAP = {
               wrong_recursion_operator wrong_convergent_ladder_targets marginal_instead_of_conditional_distribution
               a_tail_vs_lambda_tail symmetric_offset_double_count independent_combs_model_misses_cross_partials
               cross_partial_attributed_to_both_operators""",
+    "F22": "",   # no classifier row (A9): sites come from sweep/anchoring/f22_search.py, not from family_map.tsv
 }
 
 
