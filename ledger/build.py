@@ -8,6 +8,7 @@ Sources (all in this repo):
   ledger/census/*.jsonl                   reader census rows (READER), merged per ledger/census/MERGES.json
   sweep/calibrators/consumers.jsonl       semicircle-radius calibrator consumers (READER)
   sweep/anchoring/                        F22 anchoring / origin sites and T22 results (ledger/f22_import.py)
+  ledger/f22_suspected.py                 round 57 flag F22_suspected on claims traced through rigidgate/, lcap/
 Data dependencies are hashed from the LIVE legacy working tree (gitignored data); a missing file is an error.
 claim_site links a claim to every 0b site whose blob is the pinned blob of a file on the claim's traced path,
 at the traced function (enclosing name), so the link is to the code the claim actually ran at the pin.
@@ -278,13 +279,19 @@ def main():
             if cur.execute("SELECT 1 FROM claim WHERE id=?", (cid,)).fetchone():
                 con.execute("INSERT OR IGNORE INTO flag VALUES (?,?,?,?,?)",
                             (cid, "F16_fail_open", f"{src}#{ref}:{line}", "SESSION", f"[{fired}] " + r["reason"][:300]))
+    # --- round 57 (DECISIONS.md 2026-10-18): F22_suspected on every claim traced through rigidgate/ or lcap/, until
+    # the clearing rule in ledger/f22_suspected.py lifts it
+    import f22_suspected
+    fs_claims, fs_cleared, fs_state = f22_suspected.apply(con, ROOT)
+    print(f"F22_suspected: {len(fs_claims)} claims traced through rigidgate/ or lcap/; "
+          f"{'CLEARED' if fs_cleared else 'raised'}; clearing sites {fs_state}")
     # --- statuses from flags (brief Task 2). Scope rule: a finding-type claim (kind finding / bounded / mechanism /
     # negative) whose verdict rests only on spacing statistics is re-scoped and loses classifier-verdict status.
     # Any other open claim carrying one of the brief's flags is 'flagged'. Status grade = best grade among the
     # flags that set it. Session-traced claims keep their session status.
     BRIEF = ("joint_q_profile", "rf_physical_time", "global_mean_nonstationary", "calibrator", "calibrator_radius",
              "F16_fail_open", "tierB_F08", "tierB_F09", "tierB_F13", "tierB_F17_live_tree", "tierB_F17_silent",
-             "F22_anchoring")
+             "F22_anchoring", "F22_suspected")
     order = {"TEST": 0, "SESSION": 1, "READER": 2}
     for (cid,) in cur.execute("SELECT id FROM claim WHERE status = 'open'").fetchall():
         fl = cur.execute("SELECT flag, grade FROM flag WHERE claim_id = ?", (cid,)).fetchall()
