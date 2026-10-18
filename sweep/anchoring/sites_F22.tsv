@@ -1,0 +1,430 @@
+family	sig	path	line	blob	n_revs	on_pin	text
+F22	S22a_floor_div	approximability/G_insample_seal.py	18	04af88d38bf2	10	1	ai=int(mp.floor(1/y)); a.append(ai); y=1/y-ai
+F22	S22a_floor_div	approximability/fifth_battery.py	24	98b0229767eb	7	0	ai=int(mp.floor(1/y)); a.append(ai); y=1/y-ai
+F22	S22a_floor_div	approximability/fifth_battery.py	24	8cbd52b6451c	9	1	ai=int(mp.floor(1/y)); a.append(ai); y=1/y-ai
+F22	S22a_floor_div	approximability/fifth_battery.py	53	98b0229767eb	7	0	ai=int(mp.floor(1/ypi)); pi_cf.append(ai); ypi=1/ypi-ai
+F22	S22a_floor_div	approximability/fifth_battery.py	53	8cbd52b6451c	9	1	ai=int(mp.floor(1/ypi)); pi_cf.append(ai); ypi=1/ypi-ai
+F22	S22a_floor_div	approximability/fifth_cusp_map.py	27	d1701a7f24d0	7	0	ai=int(mp.floor(1/y)); a.append(ai); y=1/y-ai
+F22	S22a_floor_div	approximability/fifth_cusp_map.py	27	f942dcd138b8	9	1	ai=int(mp.floor(1/y)); a.append(ai); y=1/y-ai
+F22	S22a_floor_div	approximability/fifth_cusp_map.py	94	d1701a7f24d0	7	0	ai=int(mp.floor(1/ypi)); picf.append(ai); ypi=1/ypi-ai
+F22	S22a_floor_div	approximability/fifth_cusp_map.py	94	f942dcd138b8	9	1	ai=int(mp.floor(1/ypi)); picf.append(ai); ypi=1/ypi-ai
+F22	S22a_floor_div	approximability/panel_A_gate.py	97	e0019e7de6c1	7	0	N = np.array([len(np.unique(np.floor(e / s))) for s in sizes])
+F22	S22a_floor_div	approximability/panel_A_gate.py	97	0a039c354fde	9	1	N = np.array([len(np.unique(np.floor(e / s))) for s in sizes])
+F22	S22a_floor_div	approximability/task1_pi_depth5.py	46	d8c8a7bc52ee	7	0	ai = int(mp.floor(1 / y)); y = 1 / y - ai; a.append(ai)
+F22	S22a_floor_div	approximability/task1_pi_depth5.py	46	f9818ce54bd1	9	1	ai = int(mp.floor(1 / y)); y = 1 / y - ai; a.append(ai)
+F22	S22a_floor_div	approximability/task3_d3_windowscaling.py	37	75ae5cbeb217	7	0	ai = int(mp.floor(1 / y)); y = 1 / y - ai; a.append(ai)
+F22	S22a_floor_div	approximability/task3_d3_windowscaling.py	37	a7e9e6023400	9	1	ai = int(mp.floor(1 / y)); y = 1 / y - ai; a.append(ai)
+F22	S22a_floor_div	approximability/thread3_constants.py	107	9b4ec9c1c6f7	7	0	a = int(mp.floor(1 / x))
+F22	S22a_floor_div	approximability/thread3_constants.py	115	21801972085b	9	1	a = int(mp.floor(1 / x))
+F22	S22a_floor_div	arsrh/cubic/gate0_ladder.py	46	6a508f9b4322	9	1	"""floor(n ** (1/k)) for ints, exact."""
+F22	S22a_floor_div	arsrh/cubic/gate0h_injection.py	46	3824b00a4dc1	9	1	a = np.floor(1.0 / (np.power(2.0, V) - 1.0)).astype(np.float64)
+F22	S22a_floor_div	cross_substrate/brocot_asymmetric_horizon.py	31	19ef8f8b3e58	9	1	(ceil(p/2), -floor(p/2)) for (n1, n1') and (-floor(q/2), ceil(q/2)) for
+F22	S22a_floor_div	cross_substrate/brocot_asymmetric_horizon.py	35	19ef8f8b3e58	9	1	n1  =  ceil(p/2),   n1' = -floor(p/2)   ->  n1 - n1'  =  p    [box 1]
+F22	S22a_floor_div	cross_substrate/brocot_asymmetric_horizon.py	36	19ef8f8b3e58	9	1	n2  = -floor(q/2),  n2' =  ceil(q/2)    ->  n2 - n2'  = -q    [box 2]
+F22	S22a_floor_div	cross_substrate/brocot_asymmetric_horizon.py	38	19ef8f8b3e58	9	1	p <= 2B1 gives ceil(p/2) <= B1 and floor(p/2) <= B1, so the first pair fits
+F22	S22a_floor_div	cross_substrate/brocot_asymmetric_horizon.py	112	19ef8f8b3e58	9	1	n1, n1p = -(-p // 2), -(p // 2)          # ceil(p/2), -floor(p/2)
+F22	S22a_floor_div	cross_substrate/brocot_asymmetric_horizon.py	113	19ef8f8b3e58	9	1	n2, n2p = -(q // 2), -(-q // 2)          # -floor(q/2), ceil(q/2)
+F22	S22a_floor_div	cross_substrate/brocot_audible_horizon.py	35	4cc5c977f38d	9	1	(ceil(p/2), -floor(q/2)) and (-floor(p/2), ceil(q/2)); the coincidence is
+F22	S22a_floor_div	cross_substrate/dimension_theory_check.py	52	a23d5acbef6f	16	1	counts = np.array([np.unique(np.floor((e - e[0]) / s)).size for s in sizes], float)
+F22	S22a_floor_div	cross_substrate/hc3_cv2_diagnostic.py	127	59bc2a39b59f	16	1	print(f"  |r̄| / τ-floor(sys)             = {abs(rbar)/tau_sys if tau_sys>0 else float('inf'):.2f}")
+F22	S22a_floor_div	cross_substrate/sturmian_hamiltonian_run.py	78	32a8bb718bfd	7	0	counts = np.array([np.unique(np.floor((e - e[0]) / sz)).size for sz in sizes], float)
+F22	S22a_floor_div	cross_substrate/sturmian_hamiltonian_run.py	78	793affbba9fa	9	1	counts = np.array([np.unique(np.floor((e - e[0]) / sz)).size for sz in sizes], float)
+F22	S22a_floor_div	cross_substrate/sturmian_hamiltonian_run.py	91	793affbba9fa	9	1	counts = np.array([np.unique(np.floor((e - e[0]) / s)).size for s in sizes], float)
+F22	S22a_floor_div	llmspec/peaks.py	43	46e24ddb7a9a	6	1	lo = np.floor((xs - SPARSE_PAD * h - g0) / step).astype(np.int64).clip(0)
+F22	S22a_floor_div	phase22a/h1_functional.py	163	e0d49e10a51f	16	1	idx = np.floor(sp / grat_dur).astype(np.int64)
+F22	S22a_floor_div	phase22a/population_events.py	99	f3a7bda9a5a9	16	1	bin_indices = np.floor(sp / bin_s).astype(np.int64)
+F22	S22a_floor_div	phase22a/population_events.py	109	f3a7bda9a5a9	16	1	bin_indices = np.floor(sp / bin_s).astype(np.int64)
+F22	S22a_floor_div	phase24/run_h2.py	78	bdacac90017c	16	1	bin_idx = np.floor(ev / bin_s).astype(np.int64)
+F22	S22a_floor_div	phase24/run_per_session_h2.py	69	15e8c13d1934	7	0	bin_idx = np.floor(ev / bin_s).astype(np.int64)
+F22	S22a_floor_div	phase24/run_per_session_h2.py	69	b125475d8b77	9	1	bin_idx = np.floor(ev / bin_s).astype(np.int64)
+F22	S22a_floor_div	phase24/run_sensitivity_grid.py	62	93f9759cf5ff	7	0	bin_idx = np.floor(ev / bin_s).astype(np.int64)
+F22	S22a_floor_div	phase24/run_sensitivity_grid.py	62	baeb9a01300e	9	1	bin_idx = np.floor(ev / bin_s).astype(np.int64)
+F22	S22a_floor_div	phase28/analysis1_spatial_scale_neuropixels.py	104	5c7f2ea17ed8	16	1	bin_idx = np.floor((in_block - t0) / bin_s).astype(np.int64)
+F22	S22a_floor_div	phase28/pilot_bins.py	115	6fabd3f32ff3	16	1	bin_idx = np.floor((in_block - t0) / bin_s).astype(np.int64)
+F22	S22a_floor_div	phase30/kuramoto.py	148	95a077b7d527	16	1	last_wrap_count = np.floor(theta / (2 * np.pi)).astype(np.int64)
+F22	S22a_floor_div	phase30/kuramoto.py	180	95a077b7d527	16	1	# Each change in floor(θ/2π) (positive OR negative — Lorentzian tails
+F22	S22a_floor_div	phase30/kuramoto.py	183	95a077b7d527	16	1	cur_wrap = np.floor(theta / (2 * np.pi)).astype(np.int64)
+F22	S22a_floor_div	phase35a/q3_halt_extraction.py	20	008d627beefd	16	1	ΔW1δ(k)=mean_φ δ_φ(k) ; U-floor(k)=std_φ(δ_φ(k))/√n_φ (paired-difference,
+F22	S22a_floor_div	phase36/lanczos_local_measure.py	82	0203d026fa75	16	1	k0 = np.ceil(ph[0] / (2 * np.pi)); k1 = np.floor(ph[-1] / (2 * np.pi))
+F22	S22a_floor_div	phase36/track4_frontend.py	88	57a35d39d336	16	1	k0 = np.ceil(ph[0] / (2 * np.pi)); k1 = np.floor(ph[-1] / (2 * np.pi))
+F22	S22a_floor_div	rf_lenses/threadD_tropical.py	24	75b11740b94a	16	1	ai=int(mp.floor(1/x)); a.append(ai); x=1/x-ai
+F22	S22a_floor_div	ring/stage3_lift.py	130	a9562c2dcb12	1	0	n_true = int(np.floor(abs(psi_u[-1] - psi_u[0]) / (2 * np.pi) + 1e-9))
+F22	S22a_floor_div	run_earthquake_nns.py	146	dfab4701cd42	16	1	tile_lat = (np.floor(lats / 30) * 30).astype(int)
+F22	S22a_floor_div	run_earthquake_nns.py	147	dfab4701cd42	16	1	tile_lon = (np.floor(lons / 30) * 30).astype(int)
+F22	S22a_floor_div	specarith/ph6/c2_build.py	79	8bbb5eedf9c2	2	1	m_hi = math.floor((Phi[-1] - ALPHA) / (2 * math.pi))
+F22	S22a_floor_div	specarith/ph6/candidates.py	55	b34721b64f0a	2	1	k_lo, k_hi = math.ceil((min(phi) - target0) / (2 * math.pi)), math.floor((max(phi) - target0) / (2 * math.pi))
+F22	S22a_floor_div	specarith/ph6/classes.py	52	908e3a8c2df6	4	1	k = math.floor((sq - bp) / two_c)
+F22	S22a_floor_div	specarith/ph6/ph6lib.py	368	7c9e2e2efdbd	4	1	n_lo = math.floor(((cfg.T0 - span * cfg.sigma) * lam - theta) / (2 * math.pi))
+F22	S22a_floor_div	survey/estimators.py	72	dde680fb3eb2	9	1	ix = np.floor((xy[:, 0] - x0) / L).astype(int)
+F22	S22a_floor_div	survey/estimators.py	73	dde680fb3eb2	9	1	iy = np.floor((xy[:, 1] - y0) / L).astype(int)
+F22	S22a_floor_div	survey/tiling.py	53	9d48f66c369f	9	1	dec_lo = np.floor(ran_dec.min() / TILE) * TILE
+F22	S22a_floor_div	survey/tiling.py	63	9d48f66c369f	9	1	ra_lo = np.floor(ran_ra[row].min() / dra) * dra
+F22	S22a_floor_div	tests/test_intermittency.py	68	63f5e4a3609c	16	1	return np.floor(tau_min * (1 - U) ** (-1.0 / (alpha - 1.0))).astype(np.int64)
+F22	S22b_floordiv_offset	approximability/ff_curve.py	10	a905176343fe	9	1	return 1 if pow(a,(p-1)//2,p)==1 else -1
+F22	S22b_floordiv_offset	approximability/ff_curve.py	81	a905176343fe	9	1	e1=s1; e2=(e1*s1 - s2)//2
+F22	S22b_floordiv_offset	criticality_tool/approximability/ff_curve.py	10	b1cbb46a44cb	1	0	return 1 if pow(a,(p-1)//2,p)==1 else -1
+F22	S22b_floordiv_offset	criticality_tool/approximability/ff_curve.py	51	b1cbb46a44cb	1	0	e1=s1; e2=(e1*s1 - s2)//2
+F22	S22b_floordiv_offset	cross_substrate/axes.py	422	09aeba6aad68	7	0	H = horizon or min(2 * lag, (M - 1) // 4)
+F22	S22b_floordiv_offset	cross_substrate/axes.py	522	bf93e37d699a	9	1	H = horizon or min(2 * lag, (M - 1) // 4)
+F22	S22b_floordiv_offset	cross_substrate/brocot_decorrelation_battery.py	484	9f7de7f03265	9	1	floor=0, ceiling=n * N_MANIP * (N_MANIP - 1) // 2,
+F22	S22b_floordiv_offset	cross_substrate/brocot_decorrelation_battery.py	488	9f7de7f03265	9	1	floor=0, ceiling=n * N_MANIP * (N_MANIP - 1) // 2,
+F22	S22b_floordiv_offset	derivflow/modes/m0_manifest.py	76	26fd10c68973	1	0	"bulk_window": "track0_harness.py:110-113 bulk_idx(m): central w = ceil(BULK_FRACTION*m) roots BY ROOT INDEX, slice((m-w)//2, (m-w)//2+w)",
+F22	S22b_floordiv_offset	derivflow/step1_lattice_k1.py	41	a3f32b2cdbbc	9	1	mid = (n - 1) // 2
+F22	S22b_floordiv_offset	derivflow/track0_harness.py	106	363abc4643bc	9	1	i0 = (m - w) // 2
+F22	S22b_floordiv_offset	holonomy/transitions.py	78	e3afd3c256ce	9	1	lo = (n_total - n_W) // 2
+F22	S22b_floordiv_offset	lightcurve_modulated_surrogate.py	48	c4aeebc61c16	16	1	n_bins = max(1, (t_hi - t_lo) // bin_us + 1)
+F22	S22b_floordiv_offset	phase30/kuramoto.py	155	95a077b7d527	16	1	n_r = (n_steps_post + r_downsample - 1) // r_downsample
+F22	S22b_floordiv_offset	phase34d/eisenstein_primes.py	51	35dac1bcf149	16	1	if pow(n, (p - 1) // 2, p) != 1:
+F22	S22b_floordiv_offset	phase34d/eisenstein_primes.py	61	35dac1bcf149	16	1	while pow(z, (p - 1) // 2, p) != p - 1:
+F22	S22b_floordiv_offset	phase34d/eisenstein_primes.py	170	35dac1bcf149	16	1	a2 = (b - s) // 2
+F22	S22b_floordiv_offset	phase34d/gaussian_primes.py	51	08cbe6c0fe22	16	1	if pow(n, (p - 1) // 2, p) != 1:
+F22	S22b_floordiv_offset	phase34d/gaussian_primes.py	63	08cbe6c0fe22	16	1	while pow(z, (p - 1) // 2, p) != p - 1:
+F22	S22b_floordiv_offset	pll_bank.py	350	7370c00eb83a	16	1	blocks = (N_pll + threads_per_block - 1) // threads_per_block
+F22	S22b_floordiv_offset	run_phase21_falsification.py	219	1fef4797cea8	16	1	bin_us = max(1000, int((qpo_hi_us - qpo_lo_us) // 200))
+F22	S22b_floordiv_offset	run_phase4.py	216	91306b05bd99	7	0	nrows = (n_sigs + ncols - 1) // ncols
+F22	S22b_floordiv_offset	run_phase4.py	216	39c5e479477a	9	1	nrows = (n_sigs + ncols - 1) // ncols
+F22	S22b_floordiv_offset	run_phase5.py	319	60528b11e6bc	7	0	nrows = (n_panels + ncols - 1) // ncols
+F22	S22b_floordiv_offset	run_phase5.py	319	4b4fb1fc375d	9	1	nrows = (n_panels + ncols - 1) // ncols
+F22	S22b_floordiv_offset	signal_gen.py	146	4aac731d8e80	7	0	trim = (n_internal - n_points) // 2
+F22	S22b_floordiv_offset	signal_gen.py	146	34c336a57b77	9	1	trim = (n_internal - n_points) // 2
+F22	S22b_floordiv_offset	signal_gen.py	243	4aac731d8e80	7	0	trim = (n_internal - n_points) // 2
+F22	S22b_floordiv_offset	signal_gen.py	243	34c336a57b77	9	1	trim = (n_internal - n_points) // 2
+F22	S22b_floordiv_offset	specarith/cs4/cbe.py	286	09e4a4a33972	1	0	_mod.get_function("grid_psi")(((G + 1 + threads - 1) // threads, n_mat), (threads,),
+F22	S22b_floordiv_offset	specarith/cs4/cbe.py	291	09e4a4a33972	1	0	_mod.get_function("newton")(((N + threads - 1) // threads, n_mat), (threads,),
+F22	S22b_floordiv_offset	specarith/cs4/route_a_read.py	246	a139455d2789	1	0	nb = (n + block - 1) // block
+F22	S22b_floordiv_offset	specarith/ph1/gen_zeros_u.py	48	2d211fd05577	2	1	return [(q, k) for q in primes() for k in range(1, (q - 3) // 2 + 1)]
+F22	S22b_floordiv_offset	specarith/ph2r2/g0b.py	124	25fdd3b94f50	2	1	nblocks = int((x_end - x0) // BLOCK)
+F22	S22b_floordiv_offset	specarith/ph2r2/longbase.py	73	fed22243b365	2	1	i0 = (n - L) // 2
+F22	S22b_floordiv_offset	specarith/ph2s/gue_levels.py	33	6acab47d21fc	2	1	i0 = (n - L) // 2
+F22	S22b_floordiv_offset	specarith/ph6/classes.py	39	908e3a8c2df6	4	1	m = (b * b - D) // 4                 # = a*c (negative)
+F22	S22b_floordiv_offset	specarith/ph6/classes.py	58	908e3a8c2df6	4	1	ap = (bp * bp - D) // (4 * c)
+F22	S22b_floordiv_offset	specarith/ph6/ph6lib.py	521	7c9e2e2efdbd	4	1	i0 = (n_mat - n_levels) // 2
+F22	S22c_int_cast_offset_div	approximability/fifth_ladder.py	52	917aec7881d6	7	0	for b in range(int((lo - e0) / eps), int((hi - e0) / eps) + 1): s.add(b)
+F22	S22c_int_cast_offset_div	approximability/fifth_ladder.py	52	4e78c00c96e8	9	1	for b in range(int((lo - e0) / eps), int((hi - e0) / eps) + 1): s.add(b)
+F22	S22c_int_cast_offset_div	approximability/fifth_lambda16.py	164	3ffbd60441e5	9	1	for b in range(int((lo - e0) / eps), int((hi - e0) / eps) + 1): s.add(b)
+F22	S22c_int_cast_offset_div	approximability/fifth_lambda16_v2.py	106	3a877816f20f	9	1	for b in range(int((lo - e0) / eps), int((hi - e0) / eps) + 1): s.add(b)
+F22	S22c_int_cast_offset_div	approximability/task1_pi_depth5.py	194	d8c8a7bc52ee	7	0	for b in range(int((lo - e0) / eps), int((hi - e0) / eps) + 1): s.add(b)
+F22	S22c_int_cast_offset_div	approximability/task1_pi_depth5.py	194	f9818ce54bd1	9	1	for b in range(int((lo - e0) / eps), int((hi - e0) / eps) + 1): s.add(b)
+F22	S22c_int_cast_offset_div	cross_substrate/allen_hpf.py	101	0d4d18ed3fba	7	0	nb = max(2, int((e - s) / dt)); edges = np.linspace(s, e, nb + 1)
+F22	S22c_int_cast_offset_div	cross_substrate/allen_hpf.py	101	ad30f18aec23	9	1	nb = max(2, int((e - s) / dt)); edges = np.linspace(s, e, nb + 1)
+F22	S22c_int_cast_offset_div	cross_substrate/brocot_decorrelation_battery_v2.py	191	a4885b50641c	9	1	N_BANDS = int((MOD_HI - MOD_LO) / BW)
+F22	S22c_int_cast_offset_div	cross_substrate/brocot_modulation_cue.py	254	df15a52f917f	9	1	ceiling=int((MOD_HI - MOD_LO) / BW),
+F22	S22c_int_cast_offset_div	cross_substrate/buzsaki_port.py	93	d9bd9f897d2b	7	0	nb = max(2, int((e - s) / dt)); edges = np.linspace(s, e, nb + 1)
+F22	S22c_int_cast_offset_div	cross_substrate/buzsaki_port.py	93	ada57346d0b2	9	1	nb = max(2, int((e - s) / dt)); edges = np.linspace(s, e, nb + 1)
+F22	S22c_int_cast_offset_div	cross_substrate/dual_region_port.py	65	1c9362599cef	16	1	nb = max(4, int((t1 - t0) / dt)); edges = np.linspace(t0, t1, nb + 1)
+F22	S22c_int_cast_offset_div	cross_substrate/ibl_port.py	130	6e19c7322bde	7	0	nb = max(4, int((t1 - t0) / DT)); edges = np.linspace(t0, t1, nb + 1)
+F22	S22c_int_cast_offset_div	cross_substrate/ibl_port.py	130	4c0a76332659	9	1	nb = max(4, int((t1 - t0) / DT)); edges = np.linspace(t0, t1, nb + 1)
+F22	S22c_int_cast_offset_div	cross_substrate/population_fingerprint.py	59	accf94aaaaf9	16	1	nb = max(4, int((t1 - t0) / dt))
+F22	S22c_int_cast_offset_div	cross_substrate/population_fingerprint.py	112	accf94aaaaf9	16	1	counts, edges = np.histogram(pooled, bins=max(4, int((pooled[-1] - pooled[0]) / dt)))
+F22	S22c_int_cast_offset_div	cross_substrate/population_ratematch.py	74	2a100ca2de03	16	1	nb = max(4, int((t1 - t0) / DT)); edges = np.linspace(t0, t1, nb + 1)
+F22	S22c_int_cast_offset_div	cross_substrate/population_strat.py	59	73e487d690dd	16	1	nb = max(4, int((t1 - t0) / dt))
+F22	S22c_int_cast_offset_div	llmspec/peaks.py	43	46e24ddb7a9a	6	1	lo = np.floor((xs - SPARSE_PAD * h - g0) / step).astype(np.int64).clip(0)
+F22	S22c_int_cast_offset_div	llmspec/peaks.py	44	46e24ddb7a9a	6	1	hi = np.ceil((xs + SPARSE_PAD * h - g0) / step).astype(np.int64)
+F22	S22c_int_cast_offset_div	phase28/analysis1_spatial_scale_neuropixels.py	104	5c7f2ea17ed8	16	1	bin_idx = np.floor((in_block - t0) / bin_s).astype(np.int64)
+F22	S22c_int_cast_offset_div	phase28/pilot_bins.py	115	6fabd3f32ff3	16	1	bin_idx = np.floor((in_block - t0) / bin_s).astype(np.int64)
+F22	S22c_int_cast_offset_div	run_phase21_falsification.py	219	1fef4797cea8	16	1	bin_us = max(1000, int((qpo_hi_us - qpo_lo_us) // 200))
+F22	S22c_int_cast_offset_div	specarith/ph2r2/g0b.py	124	25fdd3b94f50	2	1	nblocks = int((x_end - x0) // BLOCK)
+F22	S22c_int_cast_offset_div	survey/estimators.py	66	dde680fb3eb2	9	1	nx = max(int((x1 - x0) / L), 1)
+F22	S22c_int_cast_offset_div	survey/estimators.py	67	dde680fb3eb2	9	1	ny = max(int((y1 - y0) / L), 1)
+F22	S22c_int_cast_offset_div	survey/estimators.py	72	dde680fb3eb2	9	1	ix = np.floor((xy[:, 0] - x0) / L).astype(int)
+F22	S22c_int_cast_offset_div	survey/estimators.py	73	dde680fb3eb2	9	1	iy = np.floor((xy[:, 1] - y0) / L).astype(int)
+F22	S22d_bincount	demod_ret1/prior_look/demod_labels_and_ret1_toy.py	57	83623dd7dbe5	1	0	hist = np.bincount((t / DT).astype(int), minlength=int(T / DT) + 1).astype(float) / DT
+F22	S22d_bincount	extractors.py	149	7921769519d6	16	1	counts = np.bincount(bin_idx, minlength=n_bins)
+F22	S22d_bincount	fix_gue_generator.py	283	a86d76c9ed19	7	0	cnts = np.bincount(idx, minlength=nW).astype(np.float64)
+F22	S22d_bincount	fix_gue_generator.py	283	22670983f21d	9	1	cnts = np.bincount(idx, minlength=nW).astype(np.float64)
+F22	S22d_bincount	intermittency.py	217	fdf0ccbc320e	16	1	counts = np.bincount(idx, minlength=nW).astype(np.float64)
+F22	S22d_bincount	intermittency.py	396	fdf0ccbc320e	16	1	counts = np.bincount(idx, minlength=nW).astype(np.float64)
+F22	S22d_bincount	intermittency.py	423	fdf0ccbc320e	16	1	counts = np.bincount(idx, minlength=nW).astype(np.float64)
+F22	S22d_bincount	intermittency.py	551	fdf0ccbc320e	16	1	counts = np.bincount(idx, minlength=nW).astype(np.float64)
+F22	S22d_bincount	llmspec/armb/pdyn_m2.py	163	556bf3eb6d78	2	0	acc += np.bincount(idx[ok], weights=c.ravel()[ok], minlength=nbin); cnt += np.bincount(idx[ok], minlength=nbin)
+F22	S22d_bincount	llmspec/divisor/divisor_freq_control.py	52	6bebf9474fbf	2	0	a = np.load(f, mmap_mode="r"); tot += np.bincount(np.asarray(a).ravel(), minlength=65536); n_tok += a.size
+F22	S22d_bincount	llmspec/stage2_g7.py	312	583de5b95bf4	6	1	print(f"targets: {len(xs)} spectra, mixture K distribution {np.bincount(kk).tolist()} ({time.time()-t:.0f}s)", flush=True)
+F22	S22d_bincount	llmspec/stage2_g7.py	313	583de5b95bf4	6	1	res = {"prereg": __doc__, "n_spectra": len(xs), "N": a.N, "R": a.R, "K_counts": np.bincount(kk).tolist(),
+F22	S22d_bincount	llmspec/stage3_ladder.py	42	f8fb2cfac756	6	1	"K_counts": np.bincount([len(t.w) for t in targets]).tolist(),
+F22	S22d_bincount	phase34a/fast_rf.py	114	99de1b958802	16	1	counts = np.bincount(residues, minlength=q)
+F22	S22d_bincount	run_calibration.py	233	97ce6b6f28f5	7	0	cnts = np.bincount(idx, minlength=nW).astype(np.float64)
+F22	S22d_bincount	run_calibration.py	233	01206e2dec7b	9	1	cnts = np.bincount(idx, minlength=nW).astype(np.float64)
+F22	S22d_bincount	run_controls.py	72	12ec5d95d442	7	0	cnts = np.bincount(idx, minlength=nW).astype(np.float64)
+F22	S22d_bincount	run_controls.py	72	80aa659dd47d	9	1	cnts = np.bincount(idx, minlength=nW).astype(np.float64)
+F22	S22d_bincount	run_controls.py	173	12ec5d95d442	7	0	counts = np.bincount(all_kept, minlength=len(zeta_zeros))
+F22	S22d_bincount	run_controls.py	173	80aa659dd47d	9	1	counts = np.bincount(all_kept, minlength=len(zeta_zeros))
+F22	S22d_bincount	run_decisive.py	132	2341a8f32992	7	0	cnts = np.bincount(idx, minlength=nW).astype(np.float64)
+F22	S22d_bincount	run_decisive.py	132	983944e02324	9	1	cnts = np.bincount(idx, minlength=nW).astype(np.float64)
+F22	S22d_bincount	run_per_pll_nns.py	71	435852dbe900	7	0	cnts = np.bincount(idx, minlength=nW).astype(np.float64)
+F22	S22d_bincount	run_per_pll_nns.py	71	da0aa81795d8	9	1	cnts = np.bincount(idx, minlength=nW).astype(np.float64)
+F22	S22d_bincount	run_phase3.py	103	2ed7ea3bb11f	7	0	counts = np.bincount(idx, minlength=nW).astype(np.float64)
+F22	S22d_bincount	run_phase3.py	103	826099b7079b	9	1	counts = np.bincount(idx, minlength=nW).astype(np.float64)
+F22	S22d_bincount	sessionK/run3_lengthspec.py	76	a1cb2adc9770	9	1	"mean_mult": len(necks) / d3, "max_mult": max(np.bincount(
+F22	S22d_bincount	specarith/cs4/followup_reps.py	45	695db6371af1	1	0	hist += np.bincount(b, minlength=HBINS + 1).astype(np.uint64)
+F22	S22d_bincount	specarith/cs4/followup_reps.py	54	695db6371af1	1	0	counts[L] += np.bincount(per.ravel(), minlength=64)[:64]
+F22	S22d_bincount	specarith/ph1/rfwire.py	90	832f11893aaf	2	1	h = np.bincount(np.asarray(used, dtype=int), minlength=Q_MAX + 1)[2:].astype(float)
+F22	S22d_bincount	specarith/ph2/ph2lib.py	303	46ec61901dfe	2	1	cnt = np.bincount(cell[ok], minlength=nc).astype(float)
+F22	S22d_bincount	specarith/ph2/ph2lib.py	305	46ec61901dfe	2	1	rho = np.bincount(cell[ok], weights=prep["rho"][ok], minlength=nc) / cnt
+F22	S22d_bincount	specarith/ph2/ph2lib.py	306	46ec61901dfe	2	1	phi = np.bincount(cell[ok], weights=prep["phi"][ok], minlength=nc) / cnt
+F22	S22d_bincount	specarith/ph2/ph2lib.py	322	46ec61901dfe	2	1	return np.bincount(cell[ok], weights=w, minlength=comp["n_cells"]).astype(float)
+F22	S22d_bincount	specarith/ph2/ph2lib.py	405	46ec61901dfe	2	1	out[b] = fitter.fit(prep, weights=np.bincount(idx, minlength=n).astype(float))[0]
+F22	S22e_hist_positions	approximability/panel_B_farey.py	59	afbfc604f8d9	7	0	counts = np.histogram(pos, edges)[0]
+F22	S22e_hist_positions	approximability/panel_B_farey.py	59	e297d3a1bea8	9	1	counts = np.histogram(pos, edges)[0]
+F22	S22e_hist_positions	arithmetic_toolkit.py	455	56594f567e55	7	0	counts, _ = np.histogram(t, bins=edges)
+F22	S22e_hist_positions	arithmetic_toolkit.py	468	56594f567e55	7	0	cnts, _ = np.histogram(t, bins=edges)
+F22	S22e_hist_positions	arithmetic_toolkit.py	492	cd28b4e3d540	9	1	counts, _ = np.histogram(t, bins=edges)
+F22	S22e_hist_positions	arithmetic_toolkit.py	505	cd28b4e3d540	9	1	cnts, _ = np.histogram(t, bins=edges)
+F22	S22e_hist_positions	arsrh/scout3_primes_and_systematics.py	64	f563c50ba365	9	1	h, _ = np.histogram(u, bins=nb, range=(0.0, u[-1]))
+F22	S22e_hist_positions	arsrh/scout4_peak_estimator.py	61	5eca00e6db89	9	1	h, _ = np.histogram(u, bins=nb, range=(0.0, u[-1]))
+F22	S22e_hist_positions	arsrh/scout5_precision_and_height.py	52	87e28126e35e	9	1	h, _ = np.histogram(u, bins=nb, range=(0.0, u[-1]))
+F22	S22e_hist_positions	arsrh/solar_surrogate_port.py	77	447578d3658a	9	1	counts, edges = np.histogram(onsets, bins=np.arange(0, T + 2 * DAY, DAY))
+F22	S22e_hist_positions	cross_substrate/allen_avalanche.py	67	24ae370ab91e	7	0	counts, _ = np.histogram(spikes, bins=nb, range=(t0, t1))
+F22	S22e_hist_positions	cross_substrate/allen_avalanche.py	67	ad8ff5ebcf68	9	1	counts, _ = np.histogram(spikes, bins=nb, range=(t0, t1))
+F22	S22e_hist_positions	cross_substrate/buzsaki_placefields.py	57	594318e04dbf	7	0	sc = np.histogram(spk_x, bins=edges)[0]
+F22	S22e_hist_positions	cross_substrate/buzsaki_placefields.py	57	9c780251e372	9	1	sc = np.histogram(spk_x, bins=edges)[0]
+F22	S22e_hist_positions	cross_substrate/buzsaki_selectivity.py	93	ecf8cad2b2e6	7	0	scount, _ = np.histogram(spk_x, bins=edges)
+F22	S22e_hist_positions	cross_substrate/buzsaki_selectivity.py	93	9a5593cc0197	9	1	scount, _ = np.histogram(spk_x, bins=edges)
+F22	S22e_hist_positions	cross_substrate/dual_region_port.py	68	1c9362599cef	16	1	M[:, i] = np.histogram(spk, bins=edges)[0]
+F22	S22e_hist_positions	cross_substrate/hc3_port.py	208	423fae7d81df	7	0	M[:, i] = np.histogram(spk, bins=edges)[0]
+F22	S22e_hist_positions	cross_substrate/hc3_port.py	208	00faf2c176e5	9	1	M[:, i] = np.histogram(spk, bins=edges)[0]
+F22	S22e_hist_positions	cross_substrate/population_fingerprint.py	67	accf94aaaaf9	16	1	M.append(np.histogram(spk, bins=edges)[0])
+F22	S22e_hist_positions	cross_substrate/population_strat.py	67	73e487d690dd	16	1	cols.append(np.histogram(spk, bins=edges)[0])
+F22	S22e_hist_positions	cross_substrate/ret1_rf.py	68	59a71bc7b62f	7	0	cnt = np.histogram(spk, bins=edges)[0].astype(float)         # length N
+F22	S22e_hist_positions	cross_substrate/ret1_rf.py	68	aa0b6fa025ae	9	1	cnt = np.histogram(spk, bins=edges)[0].astype(float)         # length N
+F22	S22e_hist_positions	lightcurve_modulated_surrogate.py	50	c4aeebc61c16	16	1	counts, _ = np.histogram(events_us, bins=edges)
+F22	S22e_hist_positions	phase24/run_h1.py	140	ec55180812ab	16	1	psth += np.histogram(ev, bins=edges)[0]
+F22	S22e_hist_positions	phase34a/run_falsify.py	108	68d2bd98f21a	16	1	counts, _ = np.histogram(pos, bins=edges)
+F22	S22e_hist_positions	phase34a/surrogate.py	63	92519883bada	16	1	counts, _ = np.histogram(pos, bins=edges)
+F22	S22e_hist_positions	rf_lenses/threadA_wiener_khinchin.py	68	de976eb816b0	7	0	counts,_=np.histogram(pos,bins=edges); dens=counts/(span/nblocks)
+F22	S22e_hist_positions	rf_lenses/threadA_wiener_khinchin.py	68	d5e4fa76493b	9	1	counts,_=np.histogram(pos,bins=edges); dens=counts/(span/nblocks)
+F22	S22e_hist_positions	sessionK/partC_refusal_zoo.py	94	674c16963bf9	9	1	counts = np.histogram(x, edges)[0].astype(float)
+F22	S22f_grid_from_data_start	approximability/panel_B_farey.py	58	afbfc604f8d9	7	0	edges = np.linspace(pos[0], pos[-1], 13)
+F22	S22f_grid_from_data_start	approximability/panel_B_farey.py	58	e297d3a1bea8	9	1	edges = np.linspace(pos[0], pos[-1], 13)
+F22	S22f_grid_from_data_start	arithmetic_toolkit.py	454	56594f567e55	7	0	edges = np.linspace(t[0], t[0] + n_bins * T, n_bins + 1)
+F22	S22f_grid_from_data_start	arithmetic_toolkit.py	467	56594f567e55	7	0	edges = np.linspace(t[0], t[0] + n_bins * T_abs, n_bins + 1)
+F22	S22f_grid_from_data_start	arithmetic_toolkit.py	491	cd28b4e3d540	9	1	edges = np.linspace(t[0], t[0] + n_bins * T, n_bins + 1)
+F22	S22f_grid_from_data_start	arithmetic_toolkit.py	504	cd28b4e3d540	9	1	edges = np.linspace(t[0], t[0] + n_bins * T_abs, n_bins + 1)
+F22	S22f_grid_from_data_start	arsrh/phase5c_followups.py	33	7a14783651f6	9	1	xi = np.sort(xi); starts = np.arange(xi[0], xi[-1] - L, step)
+F22	S22f_grid_from_data_start	arsrh/phase5c_followups.py	68	7a14783651f6	9	1	strad += int(np.sum((np.arange(x[0], x[-1] - L, 0.25) > e - L) &
+F22	S22f_grid_from_data_start	arsrh/phase5c_followups.py	69	7a14783651f6	9	1	(np.arange(x[0], x[-1] - L, 0.25) <= e)))
+F22	S22f_grid_from_data_start	arsrh/scout11_prereg_r040.py	88	5f2c367a5105	9	1	lnX = np.exp(np.linspace(ll[0], ll[1], 4))
+F22	S22f_grid_from_data_start	arsrh/scout_zeta_longrange_window.py	62	c3c3772553ac	9	1	grid = np.linspace(blk[0], blk[-1], 200000)
+F22	S22f_grid_from_data_start	arsrh/taskB_diagnostics.py	31	cf9bffdd4425	9	1	grid = np.linspace(blk[0], blk[-1], 400_000)
+F22	S22f_grid_from_data_start	bridge/observer_b.py	244	79111f7e88ed	9	1	pos = np.arange(e[0], e[-1] - L, step)
+F22	S22f_grid_from_data_start	cross_substrate/allen_hpf.py	113	0d4d18ed3fba	7	0	pseudo_edges = np.arange(M.shape[0] + 1) * DT
+F22	S22f_grid_from_data_start	cross_substrate/allen_hpf.py	113	ad30f18aec23	9	1	pseudo_edges = np.arange(M.shape[0] + 1) * DT
+F22	S22f_grid_from_data_start	cross_substrate/axes.py	274	09aeba6aad68	7	0	return np.linspace(e[0], e[-1] - L, n_win)
+F22	S22f_grid_from_data_start	cross_substrate/axes.py	306	09aeba6aad68	7	0	xs = np.linspace(x0, x0 + L, DELTA3_EVAL)
+F22	S22f_grid_from_data_start	cross_substrate/axes.py	374	bf93e37d699a	9	1	return np.linspace(e[0], e[-1] - L, n_win)
+F22	S22f_grid_from_data_start	cross_substrate/axes.py	406	bf93e37d699a	9	1	xs = np.linspace(x0, x0 + L, DELTA3_EVAL)
+F22	S22f_grid_from_data_start	cross_substrate/buzsaki_port.py	105	d9bd9f897d2b	7	0	pseudo_edges = np.arange(M.shape[0] + 1) * DT
+F22	S22f_grid_from_data_start	cross_substrate/buzsaki_port.py	105	ada57346d0b2	9	1	pseudo_edges = np.arange(M.shape[0] + 1) * DT
+F22	S22f_grid_from_data_start	cross_substrate/chialvo_calibrate.py	52	8f63a062b534	16	1	edges = np.linspace(t0, t1, n_subwindows + 1)
+F22	S22f_grid_from_data_start	cross_substrate/dual_region_port.py	65	1c9362599cef	16	1	nb = max(4, int((t1 - t0) / dt)); edges = np.linspace(t0, t1, nb + 1)
+F22	S22f_grid_from_data_start	cross_substrate/dual_region_port.py	74	1c9362599cef	16	1	pseudo_edges = np.arange(M.shape[0] + 1) * DT
+F22	S22f_grid_from_data_start	cross_substrate/hc3_figure.py	42	0cde4d04944d	16	1	xs = np.linspace(bb.min(), bb.max(), 50); cf = np.polyfit(bb, kk, 1)
+F22	S22f_grid_from_data_start	cross_substrate/hc3_figure.py	65	0cde4d04944d	16	1	cf2 = np.polyfit(x, y, 1); xs2 = np.linspace(x.min(), x.max(), 30)
+F22	S22f_grid_from_data_start	cross_substrate/hc3_port.py	235	423fae7d81df	7	0	"sync-event": _sync_events(M, np.arange(M.shape[0] + 1) * DT)}
+F22	S22f_grid_from_data_start	cross_substrate/hc3_port.py	235	00faf2c176e5	9	1	"sync-event": _sync_events(M, np.arange(M.shape[0] + 1) * DT)}
+F22	S22f_grid_from_data_start	cross_substrate/ibl_port.py	130	6e19c7322bde	7	0	nb = max(4, int((t1 - t0) / DT)); edges = np.linspace(t0, t1, nb + 1)
+F22	S22f_grid_from_data_start	cross_substrate/ibl_port.py	130	4c0a76332659	9	1	nb = max(4, int((t1 - t0) / DT)); edges = np.linspace(t0, t1, nb + 1)
+F22	S22f_grid_from_data_start	cross_substrate/longrange_discriminator.py	110	1c9aa862e977	7	0	edges = np.linspace(e[0], e[-1], nb + 1)
+F22	S22f_grid_from_data_start	cross_substrate/longrange_discriminator.py	110	e80c28006bd4	9	1	edges = np.linspace(e[0], e[-1], nb + 1)
+F22	S22f_grid_from_data_start	cross_substrate/population_fingerprint.py	60	accf94aaaaf9	16	1	edges = np.linspace(t0, t1, nb + 1)
+F22	S22f_grid_from_data_start	cross_substrate/population_ratematch.py	74	2a100ca2de03	16	1	nb = max(4, int((t1 - t0) / DT)); edges = np.linspace(t0, t1, nb + 1)
+F22	S22f_grid_from_data_start	cross_substrate/population_strat.py	60	73e487d690dd	16	1	edges = np.linspace(t0, t1, nb + 1)
+F22	S22f_grid_from_data_start	derivflow/track0_harness.py	116	363abc4643bc	9	1	t0 = np.arange(u[0], u[-1] - L, 0.5)
+F22	S22f_grid_from_data_start	derivflow/track0_iid_scaling.py	68	14a5878013ef	9	1	left = np.linspace(x[0] - TAIL_GAPS * mean_gap, x[0], TAIL_PANELS + 1)
+F22	S22f_grid_from_data_start	extractors.py	51	7921769519d6	16	1	t_grid = np.arange(t[0] - pad, t[-1] + pad + dt, dt)
+F22	S22f_grid_from_data_start	fullseq/transitions_1d.py	120	bfd368c91ae6	9	1	pos = np.arange(e[0], e[-1] - L, step)
+F22	S22f_grid_from_data_start	holonomy/predict_p2.py	40	e4f79d1760ca	9	1	edges = np.linspace(x0, x1, N_STRIPS + 1)
+F22	S22f_grid_from_data_start	holonomy/transitions.py	138	e3afd3c256ce	9	1	edges = np.linspace(x0, x1, n_strips + 1)
+F22	S22f_grid_from_data_start	lcap/policy_rederive.py	78	d34133b760f5	9	1	grid = np.exp(np.linspace(x[0], x[-1], 400))
+F22	S22f_grid_from_data_start	lcap/policy_rederive60.py	78	ce1609528bdd	9	1	grid = np.exp(np.linspace(x[0], x[-1], 400))
+F22	S22f_grid_from_data_start	overnight_2026_07_12/run_drport.py	45	2b4de112e47b	9	1	e = np.linspace(spk.min(), spk.max(), nb + 1)
+F22	S22f_grid_from_data_start	phase22b/pass_d_glm_surrogate.py	106	faf0a227dbf8	16	1	centres = np.linspace(nlin[0], nlin[-1], n_basis)
+F22	S22f_grid_from_data_start	phase34a/surrogate.py	102	92519883bada	16	1	edges = np.linspace(real.min(), real.max() + 1, K + 1).astype(np.int64)
+F22	S22f_grid_from_data_start	phase36/track4_frontend.py	52	57a35d39d336	16	1	grid = np.linspace(E.min() - 1, E.max() + 1, 8000)
+F22	S22f_grid_from_data_start	phase38/ladder_burst_reliability.py	38	d53a5aad29a4	9	1	edges = np.linspace(t0, t1, N_WIN + 1)
+F22	S22f_grid_from_data_start	rf_lenses/threadA_wiener_khinchin.py	67	de976eb816b0	7	0	span=pos.max()-pos.min(); edges=np.linspace(pos.min(),pos.max(),nblocks+1)
+F22	S22f_grid_from_data_start	rf_lenses/threadA_wiener_khinchin.py	67	d5e4fa76493b	9	1	span=pos.max()-pos.min(); edges=np.linspace(pos.min(),pos.max(),nblocks+1)
+F22	S22f_grid_from_data_start	ring/stage3_lift.py	192	a9562c2dcb12	1	0	pb = psi_t[(np.arange(X.shape[0]) * stp).clip(0, len(psi_t) - 1)]
+F22	S22f_grid_from_data_start	run_dirichlet_edge.py	123	d88d85998928	7	0	bins = np.linspace(min(g1_real.min(), g1_cplx.min()),
+F22	S22f_grid_from_data_start	run_dirichlet_edge.py	123	7055690499cc	9	1	bins = np.linspace(min(g1_real.min(), g1_cplx.min()),
+F22	S22f_grid_from_data_start	run_dirichlet_edge.py	136	d88d85998928	7	0	bins = np.linspace(min(g1n_real.min(), g1n_cplx.min()),
+F22	S22f_grid_from_data_start	run_dirichlet_edge.py	136	7055690499cc	9	1	bins = np.linspace(min(g1n_real.min(), g1n_cplx.min()),
+F22	S22f_grid_from_data_start	run_dirichlet_edge.py	150	d88d85998928	7	0	bins = np.linspace(min(s12_real.min(), s12_cplx.min()),
+F22	S22f_grid_from_data_start	run_dirichlet_edge.py	150	7055690499cc	9	1	bins = np.linspace(min(s12_real.min(), s12_cplx.min()),
+F22	S22f_grid_from_data_start	run_lmfdb_edge.py	209	0a28ad4424a5	16	1	bins = np.linspace(min(a.min(), b.min()), max(a.max(), b.max()), 18)
+F22	S22f_grid_from_data_start	sessionK/partC_refusal_zoo.py	93	674c16963bf9	9	1	edges = np.linspace(x[0], x[-1], 12)
+F22	S22f_grid_from_data_start	specarith/cs4/route_a_zeta.py	62	b845514d642d	1	0	t = np.linspace(t0, t1, n)
+F22	S22f_grid_from_data_start	specarith/cs4/route_a_zeta.py	62	580bd9912512	1	1	t = np.linspace(t0, t1, n)
+F22	S22f_grid_from_data_start	specarith/ph2r2/checks/a3_drift_removal_check.py	21	cf3b589eeeb4	2	1	grid = np.linspace(g["t0"], g["t1"], 257)
+F22	S22f_grid_from_data_start	specarith/ph2r2/r2run.py	112	5c699e0ac652	2	1	grid = np.linspace(g["t0"], g["t1"], 257)
+F22	S22f_grid_from_data_start	specarith/ph2s/s1lib.py	47	7c8e841805a1	2	1	grid = np.linspace(g["t0"], g["t1"], 257)
+F22	S22f_grid_from_data_start	transition_diagnostic.py	484	ca7358491d39	7	0	edges = np.linspace(t0, t1, n_subwindows + 1)
+F22	S22f_grid_from_data_start	transition_diagnostic.py	492	e4705fdf5318	9	1	edges = np.linspace(t0, t1, n_subwindows + 1)
+F22	S22f_grid_from_data_start	universality.py	150	68caa7dedab1	7	0	positions = np.arange(e[0], e[-1] - L, step)
+F22	S22f_grid_from_data_start	universality.py	158	fde7af27f480	9	1	positions = np.arange(e[0], e[-1] - L, step)
+F22	S22g_grid_from_zero_to_span	approximability/farey_class_certify.py	61	2db478495cdb	9	1	sgrid = np.linspace(0, max(6.0, st[-1]), 4000)
+F22	S22g_grid_from_zero_to_span	arsrh/phase6_r040_run.py	93	c51c7ca81135	9	1	grid = np.linspace(0.0, u[-1], max(16, int(u[-1] * ps)))
+F22	S22g_grid_from_zero_to_span	arsrh/phase7_exact_moments.py	60	8d4b3dee3b78	9	1	grid = np.linspace(0.0, u[-1], max(16, int(u[-1] * ps)))
+F22	S22g_grid_from_zero_to_span	arsrh/scout8_intercept_collision.py	37	387cdf64c777	9	1	g = np.linspace(0.0, u[-1], max(16, int(u[-1] * per_spacing)))
+F22	S22g_grid_from_zero_to_span	arsrh/scout9_audit_the_prediction.py	44	f05e8f8806b8	9	1	g = np.linspace(0.0, u[-1], max(16, int(u[-1] * ps)))
+F22	S22g_grid_from_zero_to_span	arsrh/solar_surrogate_port.py	75	447578d3658a	9	1	grid = np.arange(0, T + DAY, DAY)
+F22	S22g_grid_from_zero_to_span	arsrh/solar_surrogate_port.py	77	447578d3658a	9	1	counts, edges = np.histogram(onsets, bins=np.arange(0, T + 2 * DAY, DAY))
+F22	S22g_grid_from_zero_to_span	cross_substrate/axes.py	74	09aeba6aad68	7	0	grid = np.linspace(0.0, max(grid_max, float(s[-1])), n_grid)
+F22	S22g_grid_from_zero_to_span	cross_substrate/axes.py	76	bf93e37d699a	9	1	grid = np.linspace(0.0, max(grid_max, float(s[-1])), n_grid)
+F22	S22g_grid_from_zero_to_span	cross_substrate/brocot_linear_morph.py	105	6561a76daad8	9	1	arclen = np.interp(np.linspace(0, s[-1], N_WAY), s, grid)
+F22	S22g_grid_from_zero_to_span	cross_substrate/brocot_linear_morph_erb.py	101	25fe87190260	9	1	arclen = np.interp(np.linspace(0, s[-1], N_WAY), s, grid)
+F22	S22g_grid_from_zero_to_span	cross_substrate/e_vs_metallics_visuals.py	198	1e3ec212fd9e	7	0	xs = np.linspace(0, x.max() * 1.05, 30)
+F22	S22g_grid_from_zero_to_span	cross_substrate/e_vs_metallics_visuals.py	198	e16e68a2d249	9	1	xs = np.linspace(0, x.max() * 1.05, 30)
+F22	S22g_grid_from_zero_to_span	cross_substrate/hc3_ec_pillar1.py	58	a8c6cc5f009e	16	1	nb = max(4, int(tmax / DT)); edges = np.linspace(0, tmax, nb + 1)
+F22	S22g_grid_from_zero_to_span	cross_substrate/trace_map_dimension.py	361	7589ed66b299	7	0	xs = np.linspace(0, x.max() * 1.05, 40)
+F22	S22g_grid_from_zero_to_span	cross_substrate/trace_map_dimension.py	373	0a2f8872fa7f	9	1	xs = np.linspace(0, x.max() * 1.05, 40)
+F22	S22g_grid_from_zero_to_span	cross_substrate/trial_psth_unfold.py	45	40d99ae50e8e	7	0	h = np.histogram(rel, bins=np.linspace(0, dur, K + 1))[0].astype(float)
+F22	S22g_grid_from_zero_to_span	cross_substrate/trial_psth_unfold.py	45	fc7026961bd6	9	1	h = np.histogram(rel, bins=np.linspace(0, dur, K + 1))[0].astype(float)
+F22	S22g_grid_from_zero_to_span	fix_gue_generator.py	96	a86d76c9ed19	7	0	grid = np.linspace(0.0, max(float(s.max()), 5.0), 4001)
+F22	S22g_grid_from_zero_to_span	fix_gue_generator.py	96	22670983f21d	9	1	grid = np.linspace(0.0, max(float(s.max()), 5.0), 4001)
+F22	S22g_grid_from_zero_to_span	llmspec/stage3_confounds.py	28	5e4db298cbd2	6	1	ts = np.arange(0, T + 1)
+F22	S22g_grid_from_zero_to_span	phase35a/regated_instrument.py	82	55c59858f73c	16	1	g = np.linspace(0, max(s.max(), 6.0), 6001)
+F22	S22g_grid_from_zero_to_span	phase35a/unfolding_invariance_campaign.py	101	29a7fdc42b31	16	1	g = np.linspace(0, max(s.max(), 6.0), 6001)
+F22	S22g_grid_from_zero_to_span	phase36/lanczos_local_measure.py	96	0203d026fa75	16	1	t = np.arange(0, T, dt)
+F22	S22g_grid_from_zero_to_span	phase36/lanczos_local_measure.py	125	0203d026fa75	16	1	t = np.arange(0, T, dt)
+F22	S22g_grid_from_zero_to_span	phase36/lanczos_local_measure.py	142	0203d026fa75	16	1	t = np.arange(0, T, dt)
+F22	S22g_grid_from_zero_to_span	phase36/track4_frontend.py	79	57a35d39d336	16	1	t = np.arange(0, T, dt)
+F22	S22g_grid_from_zero_to_span	run_fungal_nns.py	298	991bee0db194	16	1	bins = np.arange(0, max(60, isi_min.max()) + 1, 0.5)
+F22	S22g_grid_from_zero_to_span	sessionK/nns_stats.py	126	8ed6d91e1202	9	1	sgrid = np.linspace(0, max(6.0, ss[-1]), 4000)
+F22	S22g_grid_from_zero_to_span	universality.py	61	68caa7dedab1	7	0	grid = np.linspace(0, max(float(s.max()) if s.size else 1.0, 5.0), 4001)
+F22	S22g_grid_from_zero_to_span	universality.py	61	fde7af27f480	9	1	grid = np.linspace(0, max(float(s.max()) if s.size else 1.0, 5.0), 4001)
+F22	S22h_window_stat_defs	approximability/class_probe.py	22	1ecd0731d719	9	1	def sigma2_curve(alpha, n=N):
+F22	S22h_window_stat_defs	approximability/panel_B_cleanroom.py	34	a5c7fd722742	7	0	def sigma2_poisson(L): return L
+F22	S22h_window_stat_defs	approximability/panel_B_cleanroom.py	34	cd60c68d50b6	9	1	def sigma2_poisson(L): return L
+F22	S22h_window_stat_defs	approximability/panel_B_cleanroom.py	35	a5c7fd722742	7	0	def sigma2_gue(L):     return (1.0 / np.pi**2) * (np.log(2 * np.pi * L) + GAMMA + 1.0)
+F22	S22h_window_stat_defs	approximability/panel_B_cleanroom.py	35	cd60c68d50b6	9	1	def sigma2_gue(L):     return (1.0 / np.pi**2) * (np.log(2 * np.pi * L) + GAMMA + 1.0)
+F22	S22h_window_stat_defs	approximability/panel_B_cleanroom.py	54	a5c7fd722742	7	0	def sigma2_curve(positions, unfold_deg=None):
+F22	S22h_window_stat_defs	approximability/panel_B_cleanroom.py	54	cd60c68d50b6	9	1	def sigma2_curve(positions, unfold_deg=None):
+F22	S22h_window_stat_defs	approximability/panel_B_farey.py	69	afbfc604f8d9	7	0	def sigma2_farey(alpha, Q, delta):
+F22	S22h_window_stat_defs	approximability/panel_B_farey.py	69	e297d3a1bea8	9	1	def sigma2_farey(alpha, Q, delta):
+F22	S22h_window_stat_defs	approximability/panel_B_spectral.py	49	d988322305b3	7	0	def spectral_sigma2(alpha, n, seeds=(0.1234, 0.31, 0.53)):
+F22	S22h_window_stat_defs	approximability/panel_B_spectral.py	49	7c2b0acf29a7	9	1	def spectral_sigma2(alpha, n, seeds=(0.1234, 0.31, 0.53)):
+F22	S22h_window_stat_defs	arithmetic_toolkit.py	421	56594f567e55	7	0	def fano_curve(t_k: np.ndarray, n_scales: int = 30,
+F22	S22h_window_stat_defs	arithmetic_toolkit.py	458	cd28b4e3d540	9	1	def fano_curve(t_k: np.ndarray, n_scales: int = 30,
+F22	S22h_window_stat_defs	arsrh/phase3_sigma2.py	18	573c50930b45	9	1	def sigma2(xi, Ls, step=0.25):
+F22	S22h_window_stat_defs	arsrh/phase3b_curvature.py	24	bdd006df7b93	9	1	def sigma2(xi,Ls,step=0.25):
+F22	S22h_window_stat_defs	arsrh/phase5d_maass_gate.py	28	bbc334c75f2c	9	1	def sigma2(xi, Ls, step=0.25):
+F22	S22h_window_stat_defs	arsrh/phase5d_maass_gate.py	43	bbc334c75f2c	9	1	def goe_sigma2(L):
+F22	S22h_window_stat_defs	arsrh/scout_zeta_longrange_window.py	33	c3c3772553ac	9	1	def sigma2(xi, Ls, step=0.25):
+F22	S22h_window_stat_defs	arsrh/taskB_falpha.py	37	1602d121bc36	9	1	def sigma2(xi, Ls, step=0.25):
+F22	S22h_window_stat_defs	arsrh/taskB_falpha.py	66	1602d121bc36	9	1	def form_factor_pairsum(x, alphas):
+F22	S22h_window_stat_defs	bridge/observer_b.py	71	79111f7e88ed	9	1	def sigma2_from_g_1d(g_centers, g_vals, L, lam=1.0):
+F22	S22h_window_stat_defs	bridge/observer_b.py	167	79111f7e88ed	9	1	def sigma2_from_g_2d(g_centers, g_vals, R, lam):
+F22	S22h_window_stat_defs	bridge/observer_b.py	203	79111f7e88ed	9	1	def sigma2_disk_direct(points, window, R_list, n_disks=400, seed=0):
+F22	S22h_window_stat_defs	bridge/observer_b.py	234	79111f7e88ed	9	1	def sigma2_direct_1d(events, L_vals, slide_step=0.1):
+F22	S22h_window_stat_defs	cross_substrate/axes.py	277	09aeba6aad68	7	0	def II1_sigma2_at_L(positions, L: Optional[float] = None) -> Optional[float]:
+F22	S22h_window_stat_defs	cross_substrate/axes.py	377	bf93e37d699a	9	1	def II1_sigma2_at_L(positions, L: Optional[float] = None) -> Optional[float]:
+F22	S22h_window_stat_defs	demod_ret1/prior_look/demod_labels_and_ret1_toy.py	119	83623dd7dbe5	1	0	def sigma2_slope(t, Ls=np.arange(4, 13), n_win=20000, rng=None):
+F22	S22h_window_stat_defs	derivflow/track0_harness.py	114	363abc4643bc	9	1	def sigma2(u, L):
+F22	S22h_window_stat_defs	fix_gue_generator.py	265	a86d76c9ed19	7	0	def per_pll_fano(lock_map, sr):
+F22	S22h_window_stat_defs	fix_gue_generator.py	265	22670983f21d	9	1	def per_pll_fano(lock_map, sr):
+F22	S22h_window_stat_defs	fullseq/transitions_1d.py	115	bfd368c91ae6	9	1	def sigma2(events, L):
+F22	S22h_window_stat_defs	holonomy/predict_p1_absorption.py	65	fd0822aed50d	9	1	def sigma2_gue(s):
+F22	S22h_window_stat_defs	holonomy/transitions.py	98	e3afd3c256ce	9	1	def sigma2_at(events, L_list):
+F22	S22h_window_stat_defs	intermittency.py	179	fdf0ccbc320e	16	1	def fano_factor(
+F22	S22h_window_stat_defs	lcap/policy_rederive.py	46	d34133b760f5	9	1	def sigma2_curves(sampler, n, n_draws, seed0):
+F22	S22h_window_stat_defs	lcap/policy_rederive60.py	46	ce1609528bdd	9	1	def sigma2_curves(sampler, n, n_draws, seed0):
+F22	S22h_window_stat_defs	rigidgate/gate_probe.py	101	8d5041ecccd5	9	1	def sigma2(positions, L, deg=6):
+F22	S22h_window_stat_defs	rigidgate/gate_probe.py	153	8d5041ecccd5	9	1	def sigma2_gue_analytic(L):
+F22	S22h_window_stat_defs	rigidgate/gate_probe.py	158	8d5041ecccd5	9	1	def sigma2_renewal_analytic(L):
+F22	S22h_window_stat_defs	run_phase3.py	87	2ed7ea3bb11f	7	0	def per_pll_fano_at_L1(lock_map, sr):
+F22	S22h_window_stat_defs	run_phase3.py	87	826099b7079b	9	1	def per_pll_fano_at_L1(lock_map, sr):
+F22	S22h_window_stat_defs	run_primes_scaling.py	52	d20f2760af7a	16	1	def fano_scaling_row(t_k, label):
+F22	S22h_window_stat_defs	sessionK/nns_stats.py	10	8ed6d91e1202	9	1	def sigma2_poisson(L):
+F22	S22h_window_stat_defs	sessionK/nns_stats.py	13	8ed6d91e1202	9	1	def sigma2_gue(L):
+F22	S22h_window_stat_defs	sessionK/nns_stats.py	17	8ed6d91e1202	9	1	def sigma2_goe(L):
+F22	S22h_window_stat_defs	sessionK/nns_stats.py	21	8ed6d91e1202	9	1	def sigma2_gse(L):
+F22	S22h_window_stat_defs	sessionK/nns_stats.py	41	8ed6d91e1202	9	1	def number_variance(unf, Ls, n_origins=400):
+F22	S22h_window_stat_defs	specarith/ph2r2/r2prep.py	80	0477509fa1f4	2	1	def pair_sum(levels, u, w, delta):
+F22	S22h_window_stat_defs	tests/test_known_defects.py	149	ecca1edf4929	9	1	def test_windowed_unfold_removes_drift_global_leaves():
+F22	S22h_window_stat_defs	tests/test_known_defects.py	261	ecca1edf4929	9	1	def test_box_dim_windowed_beats_deployed_on_a_set_of_known_dimension():
+F22	S22h_window_stat_defs	universality.py	126	68caa7dedab1	7	0	def number_variance(events: np.ndarray, L_max: float = 20.0,
+F22	S22h_window_stat_defs	universality.py	134	fde7af27f480	9	1	def number_variance(events: np.ndarray, L_max: float = 20.0,
+F22	S22i_block_reshape	khinchin/render.py	350	da456906f837	9	1	dis_r = dis[:n].reshape(-1, red).mean(axis=1)   # rug: keep the density, not a stride
+F22	S22j_stride_window_loop	arsrh/scout2_cap_and_power.py	88	105af07dc83b	9	1	for i in range(0, 200000, W):
+F22	S22j_stride_window_loop	phase22a/ars_classify.py	71	82ea8a494521	9	1	for i in range(0, sp.size, window):
+F22	S22j_stride_window_loop	phase35a/unfold_rotnum.py	48	3f3bc905d70a	7	0	for n in range(1, L):
+F22	S22j_stride_window_loop	phase35a/unfold_rotnum.py	48	845cd23c0641	9	1	for n in range(1, L):
+F22	S22k_searchsorted_window	arsrh/phase3_sigma2.py	22	573c50930b45	9	1	c = np.searchsorted(xi, starts + L) - np.searchsorted(xi, starts)
+F22	S22k_searchsorted_window	arsrh/phase3b_curvature.py	27	bdd006df7b93	9	1	s=np.arange(lo,hi-L,step);c=np.searchsorted(xi,s+L)-np.searchsorted(xi,s);o.append(float(np.var(c)))
+F22	S22k_searchsorted_window	arsrh/phase5c_followups.py	34	7a14783651f6	9	1	return (np.searchsorted(xi, starts + L) - np.searchsorted(xi, starts)).astype(float)
+F22	S22k_searchsorted_window	arsrh/phase5d_maass_gate.py	32	bbc334c75f2c	9	1	c = np.searchsorted(xi, starts + L) - np.searchsorted(xi, starts)
+F22	S22k_searchsorted_window	arsrh/scout_zeta_longrange_window.py	37	c3c3772553ac	9	1	out.append(float(np.var(np.searchsorted(xi, s + L) - np.searchsorted(xi, s))))
+F22	S22k_searchsorted_window	arsrh/taskB_falpha.py	42	1602d121bc36	9	1	c = np.searchsorted(xi, starts + L) - np.searchsorted(xi, starts)
+F22	S22k_searchsorted_window	bridge/observer_b.py	248	79111f7e88ed	9	1	counts = (np.searchsorted(e, pos + L, side="left")
+F22	S22k_searchsorted_window	cross_substrate/axes.py	288	09aeba6aad68	7	0	counts = (np.searchsorted(e, x0 + L, "left")
+F22	S22k_searchsorted_window	cross_substrate/axes.py	388	bf93e37d699a	9	1	counts = (np.searchsorted(e, x0 + L, "left")
+F22	S22k_searchsorted_window	demod_ret1/prior_look/demod_labels_and_ret1_toy.py	124	83623dd7dbe5	1	0	c = np.searchsorted(u, starts + L) - np.searchsorted(u, starts)
+F22	S22k_searchsorted_window	derivflow/track0_harness.py	119	363abc4643bc	9	1	counts = np.searchsorted(u, t0 + L) - np.searchsorted(u, t0)
+F22	S22k_searchsorted_window	fullseq/transitions_1d.py	123	bfd368c91ae6	9	1	c = (np.searchsorted(e, pos + L, "left")
+F22	S22k_searchsorted_window	holonomy/predict_p1_absorption.py	100	fd0822aed50d	9	1	i1 = np.searchsorted(u_grid, pos + L)
+F22	S22k_searchsorted_window	phase34d/run_rw_variance_direct.py	106	44292b7555a3	7	0	- np.searchsorted(angles, lo + L, side='left'))
+F22	S22k_searchsorted_window	phase34d/run_rw_variance_direct.py	106	468075b2e774	9	1	- np.searchsorted(angles, lo + L, side='left'))
+F22	S22k_searchsorted_window	sessionK/nns_stats.py	50	8ed6d91e1202	9	1	counts = np.array([np.searchsorted(unf, o + L) - np.searchsorted(unf, o)
+F22	S22k_searchsorted_window	sessionK/nns_stats.py	69	8ed6d91e1202	9	1	idx1 = np.searchsorted(unf, o + L)
+F22	S22l_window_start_multiple	llmspec/armb/b0_bench.py	139	2567883ba5eb	6	1	lo = i * step_bytes
+F22	S22l_window_start_multiple	phase30/stationarity.py	53	7c53d199bc72	16	1	t0 = w * win_dur
+F22	S22l_window_start_multiple	phase31b/allen_per_window_padic.py	73	aa9faa177f2e	16	1	t0 = w * win_dur
+F22	S22l_window_start_multiple	phase31b/allen_per_window_remaining6.py	84	85250c1701fb	16	1	t0 = w * win_dur
+F22	S22l_window_start_multiple	phase31b/allen_per_window_sst_replication.py	67	90792dea2718	16	1	t0 = w * win_dur
+F22	S22l_window_start_multiple	phase31b/h2_per_window_surrogate.py	92	19cb101daab3	16	1	t0 = w * win_dur
+F22	S22l_window_start_multiple	phase31b/kuramoto_per_window_padic.py	77	3e1e3ef88dce	16	1	t_w0 = w * win_dur
+F22	S22l_window_start_multiple	phase31b/monkey1_spont_10window_p7.py	56	d2ff092b337b	16	1	t0 = w * win_dur
+F22	S22l_window_start_multiple	phase31b/p7_per_window_stationarity.py	100	3af0b574a9b6	16	1	t0 = w * win_dur
+F22	S22l_window_start_multiple	phase31b/pvc11_per_window_padic_all.py	103	36372a138108	16	1	t0 = w * win_dur
+F22	S22l_window_start_multiple	phase32b/per_cell_decomposition.py	162	c605ca404619	16	1	t0 = w * win_dur
+F22	S22l_window_start_multiple	phase38/reliability_ledger.py	125	37b784c3e7ad	9	1	m = (sp_cat >= w * win_dur) & (sp_cat < (w + 1) * win_dur)
+F22	S22m_window_mask	arsrh/taskB_diagnostics2.py	73	b03e7f64ddad	9	1	return np.array([v[(a >= lo) & (a < hi)].mean() for lo, hi in zip(edges[:-1], edges[1:])])
+F22	S22m_window_mask	bridge/dpp_python.py	58	629a9459f3e1	9	1	m = (g_emp_r >= lo) & (g_emp_r <= hi)
+F22	S22m_window_mask	bridge/run_bridge_b.py	107	605693146b27	9	1	band_lam.append(np.sum((rr >= edges[i]) & (rr < edges[i+1])) / a_band)
+F22	S22m_window_mask	bulk_recovery.py	148	b35145457162	9	1	beta_per_q_nonclamped = np.where((rep_arr >= _lo) & (rep_arr <= _hi), beta_per_q, np.nan)
+F22	S22m_window_mask	comb/exact_offsets.py	64	072fb85b0b02	9	1	return (n >= norm_lo) & (n <= norm_hi) & (th >= t1) & (th <= t2)
+F22	S22m_window_mask	cross_substrate/buzsaki_thetagamma.py	150	e287b4b55835	7	0	spk = spk[(spk >= t0) & (spk < tend)]
+F22	S22m_window_mask	cross_substrate/buzsaki_thetagamma.py	150	d723b94591e6	9	1	spk = spk[(spk >= t0) & (spk < tend)]
+F22	S22m_window_mask	cross_substrate/chialvo_calibrate.py	55	8f63a062b534	16	1	mask = (events >= edges[i]) & (events < edges[i + 1])
+F22	S22m_window_mask	cross_substrate/e_vs_metallics_visuals.py	244	1e3ec212fd9e	7	0	ib |= (Egrid >= lo) & (Egrid <= hi)
+F22	S22m_window_mask	cross_substrate/e_vs_metallics_visuals.py	244	e16e68a2d249	9	1	ib |= (Egrid >= lo) & (Egrid <= hi)
+F22	S22m_window_mask	cross_substrate/phase2b_arith.py	86	3998838b789c	16	1	cluster = sc[(sc >= lo) & (sc <= hi)]
+F22	S22m_window_mask	holonomy/invariance_demo.py	56	a7de237c636b	9	1	w = (u >= lo) & (u <= hi)
+F22	S22m_window_mask	holonomy/p1_degree_diagnostic.py	65	0aeef54d53d1	9	1	w = (u >= lo) & (u <= hi)
+F22	S22m_window_mask	holonomy/p1_finite_n_arm.py	64	9dcd9a187672	9	1	w = (u >= lo) & (u <= hi)
+F22	S22m_window_mask	holonomy/p1_residual_scaling.py	65	d0fee2d926f2	9	1	w = (u >= lo) & (u <= hi)
+F22	S22m_window_mask	holonomy/p1_straddle_centroid.py	46	69ad236ba8cb	9	1	w = (u >= lo) & (u <= hi)
+F22	S22m_window_mask	holonomy/p1_straddle_law.py	64	0b9d2504b849	9	1	w = (u >= lo) & (u <= hi)
+F22	S22m_window_mask	holonomy/predict_p1.py	65	6737f4fb922d	9	1	win = (u_full >= lo) & (u_full <= hi)
+F22	S22m_window_mask	holonomy/predict_p1_absorption.py	113	fd0822aed50d	9	1	win_mask = (u >= lo) & (u <= hi)
+F22	S22m_window_mask	holonomy/ridge_stageA.py	57	6be347365568	9	1	w = (u >= lo) & (u <= hi)
+F22	S22m_window_mask	holonomy/run_p1_absorption_test.py	126	56945dac1078	9	1	win = (u_full >= lo) & (u_full <= hi)
+F22	S22m_window_mask	llmspec/peaks.py	79	46e24ddb7a9a	6	1	mass = int(((x >= edges[j]) & (x < edges[j + 1])).sum())
+F22	S22m_window_mask	llmspec/stage3_analyze.py	187	25dec5cd0913	6	1	lab[(asc_rank >= lo) & (asc_rank < hi)] = b
+F22	S22m_window_mask	phase23/run_phase23_targeted.py	161	228ee67a3a86	16	1	mask = (events_us >= sub_start) & (events_us < sub_start + sub_us)
+F22	S22m_window_mask	phase24/loader.py	102	8a68e7b5d3c4	7	0	return sp[(sp >= start_s) & (sp < end_s)]
+F22	S22m_window_mask	phase24/loader.py	102	3657114d22a2	9	1	return sp[(sp >= start_s) & (sp < end_s)]
+F22	S22m_window_mask	phase26/energy_binning.py	138	f856033c6798	16	1	mask = (events_pha >= pha_lo) & (events_pha <= pha_hi)
+F22	S22m_window_mask	phase31b/kuramoto_per_window_padic.py	79	3e1e3ef88dce	16	1	win_events = agg_events[(agg_events >= t_w0) & (agg_events < t_w1)] - t_w0
+F22	S22m_window_mask	phase32b/per_cell_decomposition.py	158	c605ca404619	16	1	sp = spike_times[(spike_times >= t_start) & (spike_times < t_end)] - t_start
+F22	S22m_window_mask	phase32b/per_cell_decomposition.py	348	c605ca404619	16	1	m = (sp_all >= cstart) & (sp_all < cstart + cdur)
+F22	S22m_window_mask	phase34a/run_falsify.py	201	68d2bd98f21a	16	1	sub = positions[(positions >= w_lo) & (positions < w_hi)]
+F22	S22m_window_mask	phase34b/run_survey.py	261	60502ebba8d7	16	1	sub = positions[(positions >= w_lo) & (positions < w_hi)]
+F22	S22m_window_mask	phase34c/survey_engine.py	234	d5e9a28b1379	16	1	sub = unfolded[(unfolded >= edges[w]) & (unfolded < edges[w + 1])]
+F22	S22m_window_mask	phase34c/zeros_loaders.py	42	d96493c6ec8b	16	1	return zeros[(zeros >= lo) & (zeros < hi)]
+F22	S22m_window_mask	phase35a/unfold_rotnum.py	91	845cd23c0641	9	1	d = d[(d >= lo) & (d <= hi)]
+F22	S22m_window_mask	phase38/ladder_burst_reliability.py	41	d53a5aad29a4	9	1	seg = spikes[(spikes >= edges[w]) & (spikes < edges[w + 1])]
+F22	S22m_window_mask	ring/stage3e_msd.py	107	8bbb132b6598	1	0	sel = (LAGS >= lag_lo) & (LAGS <= lag_hi)
+F22	S22m_window_mask	run_controls.py	184	12ec5d95d442	7	0	band = (zeta_zeros >= lo) & (zeta_zeros < hi)
+F22	S22m_window_mask	run_controls.py	184	80aa659dd47d	9	1	band = (zeta_zeros >= lo) & (zeta_zeros < hi)
+F22	S22m_window_mask	run_earthquake_nns.py	128	dfab4701cd42	16	1	mask = (mags >= lo) & (mags < hi)
+F22	S22m_window_mask	run_phase21_classification.py	121	2fa2469b331c	16	1	mask = (times >= sub_start) & (times < sub_start + sub_us)
+F22	S22m_window_mask	sessionK/consolidate.py	23	efe31514fd10	9	1	m = (rs >= lo) & (rs < hi); rr = rstat(rs[m])
+F22	S22m_window_mask	specarith/cs4/cbe.py	179	09e4a4a33972	1	0	new = np.where((new >= lo) & (new <= hi) & ~stall, new, 0.5 * (lo + hi))   # inclusive: a converged step may round onto lo/hi
+F22	S22m_window_mask	specarith/cs4/diag_wincov_edge.py	28	3320835065ef	2	1	m = (rl >= lo) & (rl < lo + 2000)
+F22	S22m_window_mask	specarith/ph6/tests61.py	67	145d5369cb75	2	1	return z[(z >= t_lo) & (z <= t_hi)]
+F22	S22m_window_mask	survey/survey_io.py	28	05223ee1f0a1	9	1	m = (z >= zlo) & (z < zhi)
+F22	S22m_window_mask	transition_diagnostic.py	487	ca7358491d39	7	0	mask = (events >= edges[i]) & (events < edges[i + 1])
+F22	S22m_window_mask	transition_diagnostic.py	495	e4705fdf5318	9	1	mask = (events >= edges[i]) & (events < edges[i + 1])
+F22	S22m_window_mask	universality.py	155	68caa7dedab1	7	0	np.sum((e >= t0) & (e < t0 + L)) for t0 in positions
+F22	S22m_window_mask	universality.py	163	fde7af27f480	9	1	np.sum((e >= t0) & (e < t0 + L)) for t0 in positions

@@ -389,6 +389,9 @@ Shared settings:
     from 0 to a data span; S22h `def` names of windowed count statistics (number_variance, sigma2, fano,
     count_var, counts_in, block_sum, pair_sum …); S22i block reshape-and-reduce; S22j fixed-stride window loops;
     S22k `searchsorted(… + L)` window counts.
+    **A9.1** (after the first search, before any disposition): S22a–k missed recall witness (a); its windows are
+    `t_w0 = w * win_dur` plus a boolean mask. Added, none removed: S22l a window start that is an index times a
+    width; S22m a boolean window mask `(x >= lo) & (x < hi)`.
   - **Recall witness** (the search refuses if any path is missed):
     - (a) the `.py` file fixed by f7e58d6c18;
     - (b) every ledger traced `function` dep whose function name is a windowed-count estimator (sigma2,

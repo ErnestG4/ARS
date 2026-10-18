@@ -53,6 +53,13 @@ SIGS_F22 = {
     "S22j_stride_window_loop": r"for\s+\w+\s+in\s+range\(\s*(0\s*,\s*)?[^)\n]*,\s*(L|W|w|win\w*|step\w*|stride\w*|"
                                r"block\w*|width\w*|hop\w*)\s*\)",
     "S22k_searchsorted_window": r"searchsorted\([^)\n]*\+\s*(L|W|w|win\w*|width\w*|ell|length\w*|Lw|L_\w+)\b",
+    # A9.1 (2026-10-18, after the first search, before any disposition): S22a-k missed recall witness (a),
+    # phase31b/kuramoto_per_window_padic.py, whose windows are `t_w0 = w * win_dur` plus a boolean mask. Signatures
+    # are only ADDED; the witness must now be met.
+    "S22l_window_start_multiple": r"=\s*\(?\s*(w|k|i|j|b|idx|iw|win\w*|seg\w*|blk|block\w*)\s*\)?\s*\*\s*"
+                                  r"(\w*win\w*|\w*dur\w*|\w*width\w*|L|W|step\w*|block\w*|seg\w*|hop\w*)\b",
+    "S22m_window_mask": r"\(\s*[\w\.]+\s*>=\s*[\w\.\[\]]*(w0|_lo|lo\b|start|left|edge|\ba\b|t0)[\w\.\[\]]*\s*\)\s*&\s*"
+                        r"\(\s*[\w\.]+\s*<\s*[^)\n]*(w1|_hi|hi\b|end|right|edge|\+)",
 }
 WITNESS_NAME = re.compile(r"sigma2|number_variance|fano|variance_in|longrange_stats", re.I)
 

@@ -1,0 +1,83 @@
+{
+ "n_hits": 429,
+ "n_hits_on_pin": 333,
+ "n_paths": 202,
+ "n_paths_specarith": 20,
+ "n_revs": 16,
+ "per_signature": {
+  "S22a_floor_div": 61,
+  "S22b_floordiv_offset": 39,
+  "S22c_int_cast_offset_div": 29,
+  "S22d_bincount": 35,
+  "S22e_hist_positions": 30,
+  "S22f_grid_from_data_start": 68,
+  "S22g_grid_from_zero_to_span": 31,
+  "S22h_window_stat_defs": 52,
+  "S22i_block_reshape": 1,
+  "S22j_stride_window_loop": 4,
+  "S22k_searchsorted_window": 17,
+  "S22l_window_start_multiple": 12,
+  "S22m_window_mask": 50
+ },
+ "recall_witness": {
+  "a_record_f7e58d6c18": [
+   "phase31b/kuramoto_per_window_padic.py"
+  ],
+  "b_ledger_windowed_estimators": [
+   "bridge/observer_b.py",
+   "cross_substrate/axes.py",
+   "cross_substrate/longrange_discriminator.py",
+   "fullseq/transitions_1d.py",
+   "holonomy/predict_p1_absorption.py",
+   "lcap/policy_rederive60.py",
+   "phase34d/run_rw_variance_direct.py",
+   "rigidgate/gate_probe.py"
+  ]
+ },
+ "recall_witness_caught_by": {
+  "bridge/observer_b.py": [
+   "S22f_grid_from_data_start",
+   "S22h_window_stat_defs",
+   "S22k_searchsorted_window"
+  ],
+  "cross_substrate/axes.py": [
+   "S22b_floordiv_offset",
+   "S22f_grid_from_data_start",
+   "S22g_grid_from_zero_to_span",
+   "S22h_window_stat_defs",
+   "S22k_searchsorted_window"
+  ],
+  "cross_substrate/longrange_discriminator.py": [
+   "S22f_grid_from_data_start"
+  ],
+  "fullseq/transitions_1d.py": [
+   "S22f_grid_from_data_start",
+   "S22h_window_stat_defs",
+   "S22k_searchsorted_window"
+  ],
+  "holonomy/predict_p1_absorption.py": [
+   "S22h_window_stat_defs",
+   "S22k_searchsorted_window",
+   "S22m_window_mask"
+  ],
+  "lcap/policy_rederive60.py": [
+   "S22f_grid_from_data_start",
+   "S22h_window_stat_defs"
+  ],
+  "phase31b/kuramoto_per_window_padic.py": [
+   "S22l_window_start_multiple",
+   "S22m_window_mask"
+  ],
+  "phase34d/run_rw_variance_direct.py": [
+   "S22k_searchsorted_window"
+  ],
+  "rigidgate/gate_probe.py": [
+   "S22h_window_stat_defs"
+  ]
+ },
+ "recall_witness_missed": {
+  "a_record_f7e58d6c18": [],
+  "b_ledger_windowed_estimators": []
+ },
+ "universe": "sweep/sites.meta.json tips (frozen 0b universe)"
+}
