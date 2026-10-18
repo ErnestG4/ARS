@@ -538,7 +538,8 @@ Shared settings:
       pools. Both anchored references (zero, first event) must read RED, and the 64-phase average must read
       WITHIN_NULL. The A9.3 witness is rerun unchanged and must still split (it gates the run as before).
     - **Re-grade.** Every T22 entry is rerun, the 33 testable entries (36 pin rows) and the five former
-      import-audit failures, in one worker per entry. Each JSON records `A9_3` (the A9.3 rule recomputed from the
+      import-audit failures, in one worker per entry. [Count corrected after the run, by counting `t22/`: 34
+      testable entries plus 5, so 39 in all. The rule is unchanged.] Each JSON records `A9_3` (the A9.3 rule recomputed from the
       same evaluations, which must reproduce the committed A9.3 numbers; this is checked and reported), `A9_4`
       (both arms), the grading arm and the frozen audit. `RESULTS.md` lists old → new per site.
     - **Ledger.**

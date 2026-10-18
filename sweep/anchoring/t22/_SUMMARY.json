@@ -56,90 +56,302 @@
   "why": "as fifth_ladder.box_dim"
  },
  "F22:approximability/panel_A_gate.py:0a039c354fde#box_dim_from_eigs": {
-  "D_G": 1.2642547398765112,
-  "D_J": 1.2766123923176436,
-  "D_P": 0.7988080283431166,
+  "A9_3": {
+   "D_G": 1.2642547398765112,
+   "D_J": 1.2766123923176436,
+   "D_P": 0.7988080283431166,
+   "n_live_leaves": 1,
+   "worst_live_leaf": "value"
+  },
+  "T": 1.2642547398765112,
   "anchor": "first",
+  "arms": {
+   "A": {
+    "T": 0.0008612907153126015,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 0.0018953471483014637,
+    "q99_P0": 0.0028418477790331676,
+    "ratio": 0.3030741905555629,
+    "result": "WITHIN_NULL",
+    "theta": 0.0028418477790331676,
+    "theta_ci95": [
+     0.0025023540611564038,
+     0.0031422139089438694
+    ],
+    "worst_leaf": "value"
+   },
+   "N": {
+    "T": 1.2642547398765112,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 3.2111602868391724,
+    "q99_P0": 1.744405505910512,
+    "ratio": 0.39370651943411694,
+    "result": "WITHIN_NULL",
+    "theta": 3.2111602868391724,
+    "theta_ci95": [
+     2.7153008496260806,
+     3.437026514528983
+    ],
+    "worst_leaf": "value"
+   }
+  },
   "blob": "0a039c354fde",
   "enclosing": "box_dim_from_eigs",
+  "error": null,
+  "frac_G_above": 0.0,
+  "frozen_audit": true,
+  "grading_arm": "N",
   "import_audit": "clean",
   "key": "approximability.panel_A_gate:box_dim_from_eigs",
+  "margin": false,
+  "margin_any_leaf": false,
   "n_live_leaves": 1,
+  "n_red_leaves": 0,
   "on_main": true,
   "path": "approximability/panel_A_gate.py",
+  "q99_C0": 3.2111602868391724,
+  "q99_P0": 1.744405505910512,
+  "ratio": 0.39370651943411694,
   "record": "MISSED",
-  "result": "RED",
+  "result": "WITHIN_NULL",
+  "result_A9_3": "RED",
   "result_before_audit": null,
+  "rule": "A9.4-N",
   "test_ref": "sweep/anchoring/t22/approximability_panel_A_gate__box_dim_from_eigs.json",
+  "theta": 3.2111602868391724,
+  "theta_ci95": [
+   2.7153008496260806,
+   3.437026514528983
+  ],
   "via": "import approximability.panel_A_gate from the archive of fe9176617e13",
-  "void_leaves": [],
   "why": null,
-  "worst_live_leaf": "value"
+  "worst_leaf": "value"
  },
  "F22:approximability/panel_A_gate.py:e0019e7de6c1#box_dim_from_eigs": {
-  "D_G": 1.2642547398765112,
-  "D_J": 1.2766123923176436,
-  "D_P": 0.7988080283431166,
+  "A9_3": {
+   "D_G": 1.2642547398765112,
+   "D_J": 1.2766123923176436,
+   "D_P": 0.7988080283431166,
+   "n_live_leaves": 1,
+   "worst_live_leaf": "value"
+  },
+  "T": 1.2642547398765112,
   "anchor": "first",
+  "arms": {
+   "A": {
+    "T": 0.0008612907153126015,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 0.0018953471483014637,
+    "q99_P0": 0.0028418477790331676,
+    "ratio": 0.3030741905555629,
+    "result": "WITHIN_NULL",
+    "theta": 0.0028418477790331676,
+    "theta_ci95": [
+     0.0025023540611564038,
+     0.0031422139089438694
+    ],
+    "worst_leaf": "value"
+   },
+   "N": {
+    "T": 1.2642547398765112,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 3.2111602868391724,
+    "q99_P0": 1.744405505910512,
+    "ratio": 0.39370651943411694,
+    "result": "WITHIN_NULL",
+    "theta": 3.2111602868391724,
+    "theta_ci95": [
+     2.7153008496260806,
+     3.437026514528983
+    ],
+    "worst_leaf": "value"
+   }
+  },
   "blob": "e0019e7de6c1",
   "enclosing": "box_dim_from_eigs",
+  "error": null,
+  "frac_G_above": 0.0,
+  "frozen_audit": true,
+  "grading_arm": "N",
   "import_audit": "clean",
   "inherited_from": "approximability/panel_A_gate.py:0a039c354fde",
   "key": "approximability.panel_A_gate:box_dim_from_eigs",
+  "margin": false,
+  "margin_any_leaf": false,
   "n_live_leaves": 1,
+  "n_red_leaves": 0,
   "on_main": false,
   "path": "approximability/panel_A_gate.py",
+  "q99_C0": 3.2111602868391724,
+  "q99_P0": 1.744405505910512,
+  "ratio": 0.39370651943411694,
   "record": "MISSED",
-  "result": "RED",
+  "result": "WITHIN_NULL",
+  "result_A9_3": "RED",
   "result_before_audit": null,
+  "rule": "A9.4-N",
   "test_ref": "sweep/anchoring/t22/approximability_panel_A_gate__box_dim_from_eigs.json",
+  "theta": 3.2111602868391724,
+  "theta_ci95": [
+   2.7153008496260806,
+   3.437026514528983
+  ],
   "via": "import approximability.panel_A_gate from the archive of fe9176617e13",
-  "void_leaves": [],
   "why": null,
-  "worst_live_leaf": "value"
+  "worst_leaf": "value"
  },
  "F22:approximability/panel_B_cleanroom.py:a5c7fd722742#sigma2_curve": {
-  "D_G": 1.7790152619470971,
-  "D_J": 1.694037527743062,
-  "D_P": 0.5953324768935657,
+  "A9_3": {
+   "D_G": 1.7790152619470971,
+   "D_J": 1.694037527743062,
+   "D_P": 0.5953324768935657,
+   "n_live_leaves": 8,
+   "worst_live_leaf": "value[3]"
+  },
+  "T": 1.7790152619470971,
   "anchor": "first",
+  "arms": {
+   "A": {
+    "T": 0.047775689223057693,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 0.10630375939849626,
+    "q99_P0": 0.30790363408521315,
+    "ratio": 0.1551644213781369,
+    "result": "WITHIN_NULL",
+    "theta": 0.30790363408521315,
+    "theta_ci95": [
+     0.2705009398496243,
+     0.3723370927318297
+    ],
+    "worst_leaf": "value[0]"
+   },
+   "N": {
+    "T": 1.7790152619470971,
+    "frac_G_above": 0.05,
+    "margin": false,
+    "q99_C0": 3.723708147356348,
+    "q99_P0": 1.7206616666116639,
+    "ratio": 0.47775367766405424,
+    "result": "WITHIN_NULL",
+    "theta": 3.723708147356348,
+    "theta_ci95": [
+     3.3869004798745768,
+     4.107535616129358
+    ],
+    "worst_leaf": "value[3]"
+   }
+  },
   "blob": "a5c7fd722742",
   "enclosing": "sigma2_curve",
+  "error": null,
+  "frac_G_above": 0.05,
+  "frozen_audit": true,
+  "grading_arm": "N",
   "import_audit": "clean",
   "inherited_from": "approximability/panel_B_cleanroom.py:cd60c68d50b6",
   "key": "approximability.panel_B_cleanroom:sigma2_curve",
+  "margin": false,
+  "margin_any_leaf": false,
   "n_live_leaves": 8,
+  "n_red_leaves": 0,
   "on_main": false,
   "path": "approximability/panel_B_cleanroom.py",
+  "q99_C0": 3.723708147356348,
+  "q99_P0": 1.7206616666116639,
+  "ratio": 0.47775367766405424,
   "record": "MISSED",
-  "result": "RED",
+  "result": "WITHIN_NULL",
+  "result_A9_3": "RED",
   "result_before_audit": null,
+  "rule": "A9.4-N",
   "test_ref": "sweep/anchoring/t22/approximability_panel_B_cleanroom__sigma2_curve.json",
+  "theta": 3.723708147356348,
+  "theta_ci95": [
+   3.3869004798745768,
+   4.107535616129358
+  ],
   "via": "import approximability.panel_B_cleanroom from the archive of fe9176617e13",
-  "void_leaves": [],
   "why": null,
-  "worst_live_leaf": "value[3]"
+  "worst_leaf": "value[3]"
  },
  "F22:approximability/panel_B_cleanroom.py:cd60c68d50b6#sigma2_curve": {
-  "D_G": 1.7790152619470971,
-  "D_J": 1.694037527743062,
-  "D_P": 0.5953324768935657,
+  "A9_3": {
+   "D_G": 1.7790152619470971,
+   "D_J": 1.694037527743062,
+   "D_P": 0.5953324768935657,
+   "n_live_leaves": 8,
+   "worst_live_leaf": "value[3]"
+  },
+  "T": 1.7790152619470971,
   "anchor": "first",
+  "arms": {
+   "A": {
+    "T": 0.047775689223057693,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 0.10630375939849626,
+    "q99_P0": 0.30790363408521315,
+    "ratio": 0.1551644213781369,
+    "result": "WITHIN_NULL",
+    "theta": 0.30790363408521315,
+    "theta_ci95": [
+     0.2705009398496243,
+     0.3723370927318297
+    ],
+    "worst_leaf": "value[0]"
+   },
+   "N": {
+    "T": 1.7790152619470971,
+    "frac_G_above": 0.05,
+    "margin": false,
+    "q99_C0": 3.723708147356348,
+    "q99_P0": 1.7206616666116639,
+    "ratio": 0.47775367766405424,
+    "result": "WITHIN_NULL",
+    "theta": 3.723708147356348,
+    "theta_ci95": [
+     3.3869004798745768,
+     4.107535616129358
+    ],
+    "worst_leaf": "value[3]"
+   }
+  },
   "blob": "cd60c68d50b6",
   "enclosing": "sigma2_curve",
+  "error": null,
+  "frac_G_above": 0.05,
+  "frozen_audit": true,
+  "grading_arm": "N",
   "import_audit": "clean",
   "key": "approximability.panel_B_cleanroom:sigma2_curve",
+  "margin": false,
+  "margin_any_leaf": false,
   "n_live_leaves": 8,
+  "n_red_leaves": 0,
   "on_main": true,
   "path": "approximability/panel_B_cleanroom.py",
+  "q99_C0": 3.723708147356348,
+  "q99_P0": 1.7206616666116639,
+  "ratio": 0.47775367766405424,
   "record": "MISSED",
-  "result": "RED",
+  "result": "WITHIN_NULL",
+  "result_A9_3": "RED",
   "result_before_audit": null,
+  "rule": "A9.4-N",
   "test_ref": "sweep/anchoring/t22/approximability_panel_B_cleanroom__sigma2_curve.json",
+  "theta": 3.723708147356348,
+  "theta_ci95": [
+   3.3869004798745768,
+   4.107535616129358
+  ],
   "via": "import approximability.panel_B_cleanroom from the archive of fe9176617e13",
-  "void_leaves": [],
   "why": null,
-  "worst_live_leaf": "value[3]"
+  "worst_leaf": "value[3]"
  },
  "F22:approximability/panel_B_farey.py:afbfc604f8d9#sigma2_farey": {
   "anchor": "first",
@@ -154,26 +366,79 @@
   "why": "inherits axes.II1_sigma2_at_L; no event input (builds Farey values from alpha, Q, delta)"
  },
  "F22:approximability/panel_B_farey.py:afbfc604f8d9#window_gate": {
-  "D_G": 1.0370508386251804,
-  "D_J": 1.1463397632705519,
-  "D_P": 0.09875329731865205,
+  "A9_3": {
+   "D_G": 1.0370508386251804,
+   "D_J": 1.1463397632705519,
+   "D_P": 0.09875329731865205,
+   "n_live_leaves": 2,
+   "worst_live_leaf": "dens_cv"
+  },
+  "T": 0.008924233762646977,
   "anchor": "first",
+  "arms": {
+   "A": {
+    "T": 0.0014423004349293223,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 0.001761444244736614,
+    "q99_P0": 0.006070234296320347,
+    "ratio": 0.2376021030693355,
+    "result": "WITHIN_NULL",
+    "theta": 0.006070234296320347,
+    "theta_ci95": [
+     0.005673393032201506,
+     0.006559570770402701
+    ],
+    "worst_leaf": "max_gap_ratio"
+   },
+   "N": {
+    "T": 0.008924233762646977,
+    "frac_G_above": 0.15,
+    "margin": true,
+    "q99_C0": 0.00936133033907341,
+    "q99_P0": 0.005474949685439696,
+    "ratio": 0.9533082841226073,
+    "result": "WITHIN_NULL",
+    "theta": 0.00936133033907341,
+    "theta_ci95": [
+     0.008785087629239671,
+     0.01001674947541442
+    ],
+    "worst_leaf": "max_gap_ratio"
+   }
+  },
   "blob": "afbfc604f8d9",
   "enclosing": "window_gate",
+  "error": null,
+  "frac_G_above": 0.15,
+  "frozen_audit": true,
+  "grading_arm": "N",
   "import_audit": "clean",
   "inherited_from": "approximability/panel_B_farey.py:e297d3a1bea8",
   "key": "approximability.panel_B_farey:window_gate",
+  "margin": true,
+  "margin_any_leaf": true,
   "n_live_leaves": 2,
+  "n_red_leaves": 0,
   "on_main": false,
   "path": "approximability/panel_B_farey.py",
+  "q99_C0": 0.00936133033907341,
+  "q99_P0": 0.005474949685439696,
+  "ratio": 0.9533082841226073,
   "record": "MISSED",
-  "result": "RED",
+  "result": "WITHIN_NULL",
+  "result_A9_3": "RED",
   "result_before_audit": null,
+  "rule": "A9.4-N",
   "test_ref": "sweep/anchoring/t22/approximability_panel_B_farey__window_gate.json",
+  "theta": 0.00936133033907341,
+  "theta_ci95": [
+   0.008785087629239671,
+   0.01001674947541442
+  ],
   "via": "import approximability.panel_B_farey from the archive of fe9176617e13",
-  "void_leaves": [],
   "why": null,
-  "worst_live_leaf": "dens_cv"
+  "worst_leaf": "max_gap_ratio"
  },
  "F22:approximability/panel_B_farey.py:e297d3a1bea8#sigma2_farey": {
   "anchor": "first",
@@ -187,25 +452,78 @@
   "why": "inherits axes.II1_sigma2_at_L; no event input (builds Farey values from alpha, Q, delta)"
  },
  "F22:approximability/panel_B_farey.py:e297d3a1bea8#window_gate": {
-  "D_G": 1.0370508386251804,
-  "D_J": 1.1463397632705519,
-  "D_P": 0.09875329731865205,
+  "A9_3": {
+   "D_G": 1.0370508386251804,
+   "D_J": 1.1463397632705519,
+   "D_P": 0.09875329731865205,
+   "n_live_leaves": 2,
+   "worst_live_leaf": "dens_cv"
+  },
+  "T": 0.008924233762646977,
   "anchor": "first",
+  "arms": {
+   "A": {
+    "T": 0.0014423004349293223,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 0.001761444244736614,
+    "q99_P0": 0.006070234296320347,
+    "ratio": 0.2376021030693355,
+    "result": "WITHIN_NULL",
+    "theta": 0.006070234296320347,
+    "theta_ci95": [
+     0.005673393032201506,
+     0.006559570770402701
+    ],
+    "worst_leaf": "max_gap_ratio"
+   },
+   "N": {
+    "T": 0.008924233762646977,
+    "frac_G_above": 0.15,
+    "margin": true,
+    "q99_C0": 0.00936133033907341,
+    "q99_P0": 0.005474949685439696,
+    "ratio": 0.9533082841226073,
+    "result": "WITHIN_NULL",
+    "theta": 0.00936133033907341,
+    "theta_ci95": [
+     0.008785087629239671,
+     0.01001674947541442
+    ],
+    "worst_leaf": "max_gap_ratio"
+   }
+  },
   "blob": "e297d3a1bea8",
   "enclosing": "window_gate",
+  "error": null,
+  "frac_G_above": 0.15,
+  "frozen_audit": true,
+  "grading_arm": "N",
   "import_audit": "clean",
   "key": "approximability.panel_B_farey:window_gate",
+  "margin": true,
+  "margin_any_leaf": true,
   "n_live_leaves": 2,
+  "n_red_leaves": 0,
   "on_main": true,
   "path": "approximability/panel_B_farey.py",
+  "q99_C0": 0.00936133033907341,
+  "q99_P0": 0.005474949685439696,
+  "ratio": 0.9533082841226073,
   "record": "MISSED",
-  "result": "RED",
+  "result": "WITHIN_NULL",
+  "result_A9_3": "RED",
   "result_before_audit": null,
+  "rule": "A9.4-N",
   "test_ref": "sweep/anchoring/t22/approximability_panel_B_farey__window_gate.json",
+  "theta": 0.00936133033907341,
+  "theta_ci95": [
+   0.008785087629239671,
+   0.01001674947541442
+  ],
   "via": "import approximability.panel_B_farey from the archive of fe9176617e13",
-  "void_leaves": [],
   "why": null,
-  "worst_live_leaf": "dens_cv"
+  "worst_leaf": "max_gap_ratio"
  },
  "F22:approximability/panel_B_spectral.py:7c2b0acf29a7#spectral_sigma2": {
   "anchor": "first",
@@ -254,224 +572,746 @@
   "why": "as fifth_ladder.box_dim, nested in a driver function"
  },
  "F22:arithmetic_toolkit.py:56594f567e55#_F_at": {
-  "D_G": 1.4977803004363284,
-  "D_J": 1.900982699382261,
-  "D_P": 0.21551372493187365,
+  "A9_3": {
+   "D_G": 1.4977803004363284,
+   "D_J": 1.900982699382261,
+   "D_P": 0.21551372493187365,
+   "n_live_leaves": 2,
+   "worst_live_leaf": "F_at_20"
+  },
+  "T": 1.4977803004363284,
   "anchor": "first",
+  "arms": {
+   "A": {
+    "T": 0.02552812996704304,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 0.05376250000000001,
+    "q99_P0": 0.08498618062448458,
+    "ratio": 0.3003797767997161,
+    "result": "WITHIN_NULL",
+    "theta": 0.08498618062448458,
+    "theta_ci95": [
+     0.08062579404492483,
+     0.10368519675203003
+    ],
+    "worst_leaf": "F_at_1"
+   },
+   "N": {
+    "T": 1.4977803004363284,
+    "frac_G_above": 0.05,
+    "margin": false,
+    "q99_C0": 2.9211481482058717,
+    "q99_P0": 1.034917335816185,
+    "ratio": 0.512736850185515,
+    "result": "WITHIN_NULL",
+    "theta": 2.9211481482058717,
+    "theta_ci95": [
+     2.63469324887509,
+     3.355962922619005
+    ],
+    "worst_leaf": "F_at_20"
+   }
+  },
   "blob": "56594f567e55",
   "enclosing": "_F_at",
+  "error": null,
+  "frac_G_above": 0.05,
+  "frozen_audit": true,
+  "grading_arm": "N",
   "import_audit": "clean",
   "inherited_from": "arithmetic_toolkit.py:cd28b4e3d540",
   "key": "arithmetic_toolkit:fano_curve",
-  "n_live_leaves": 2,
+  "margin": false,
+  "margin_any_leaf": false,
+  "n_live_leaves": 3,
+  "n_red_leaves": 0,
   "on_main": false,
   "path": "arithmetic_toolkit.py",
+  "q99_C0": 2.9211481482058717,
+  "q99_P0": 1.034917335816185,
+  "ratio": 0.512736850185515,
   "record": "MISSED",
-  "result": "RED",
+  "result": "WITHIN_NULL",
+  "result_A9_3": "RED",
   "result_before_audit": null,
+  "rule": "A9.4-N",
   "test_ref": "sweep/anchoring/t22/arithmetic_toolkit__fano_curve.json",
-  "via": "import arithmetic_toolkit from the archive of fe9176617e13",
-  "void_leaves": [
-   "F_at_1"
+  "theta": 2.9211481482058717,
+  "theta_ci95": [
+   2.63469324887509,
+   3.355962922619005
   ],
+  "via": "import arithmetic_toolkit from the archive of fe9176617e13",
   "why": null,
-  "worst_live_leaf": "F_at_20"
+  "worst_leaf": "F_at_20"
  },
  "F22:arithmetic_toolkit.py:56594f567e55#fano_curve": {
-  "D_G": 1.4977803004363284,
-  "D_J": 1.900982699382261,
-  "D_P": 0.21551372493187365,
+  "A9_3": {
+   "D_G": 1.4977803004363284,
+   "D_J": 1.900982699382261,
+   "D_P": 0.21551372493187365,
+   "n_live_leaves": 2,
+   "worst_live_leaf": "F_at_20"
+  },
+  "T": 1.4977803004363284,
   "anchor": "first",
+  "arms": {
+   "A": {
+    "T": 0.02552812996704304,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 0.05376250000000001,
+    "q99_P0": 0.08498618062448458,
+    "ratio": 0.3003797767997161,
+    "result": "WITHIN_NULL",
+    "theta": 0.08498618062448458,
+    "theta_ci95": [
+     0.08062579404492483,
+     0.10368519675203003
+    ],
+    "worst_leaf": "F_at_1"
+   },
+   "N": {
+    "T": 1.4977803004363284,
+    "frac_G_above": 0.05,
+    "margin": false,
+    "q99_C0": 2.9211481482058717,
+    "q99_P0": 1.034917335816185,
+    "ratio": 0.512736850185515,
+    "result": "WITHIN_NULL",
+    "theta": 2.9211481482058717,
+    "theta_ci95": [
+     2.63469324887509,
+     3.355962922619005
+    ],
+    "worst_leaf": "F_at_20"
+   }
+  },
   "blob": "56594f567e55",
   "enclosing": "fano_curve",
+  "error": null,
+  "frac_G_above": 0.05,
+  "frozen_audit": true,
+  "grading_arm": "N",
   "import_audit": "clean",
   "inherited_from": "arithmetic_toolkit.py:cd28b4e3d540",
   "key": "arithmetic_toolkit:fano_curve",
-  "n_live_leaves": 2,
+  "margin": false,
+  "margin_any_leaf": false,
+  "n_live_leaves": 3,
+  "n_red_leaves": 0,
   "on_main": false,
   "path": "arithmetic_toolkit.py",
+  "q99_C0": 2.9211481482058717,
+  "q99_P0": 1.034917335816185,
+  "ratio": 0.512736850185515,
   "record": "MISSED",
-  "result": "RED",
+  "result": "WITHIN_NULL",
+  "result_A9_3": "RED",
   "result_before_audit": null,
+  "rule": "A9.4-N",
   "test_ref": "sweep/anchoring/t22/arithmetic_toolkit__fano_curve.json",
-  "via": "import arithmetic_toolkit from the archive of fe9176617e13",
-  "void_leaves": [
-   "F_at_1"
+  "theta": 2.9211481482058717,
+  "theta_ci95": [
+   2.63469324887509,
+   3.355962922619005
   ],
+  "via": "import arithmetic_toolkit from the archive of fe9176617e13",
   "why": null,
-  "worst_live_leaf": "F_at_20"
+  "worst_leaf": "F_at_20"
  },
  "F22:arithmetic_toolkit.py:cd28b4e3d540#_F_at": {
-  "D_G": 1.4977803004363284,
-  "D_J": 1.900982699382261,
-  "D_P": 0.21551372493187365,
+  "A9_3": {
+   "D_G": 1.4977803004363284,
+   "D_J": 1.900982699382261,
+   "D_P": 0.21551372493187365,
+   "n_live_leaves": 2,
+   "worst_live_leaf": "F_at_20"
+  },
+  "T": 1.4977803004363284,
   "anchor": "first",
+  "arms": {
+   "A": {
+    "T": 0.02552812996704304,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 0.05376250000000001,
+    "q99_P0": 0.08498618062448458,
+    "ratio": 0.3003797767997161,
+    "result": "WITHIN_NULL",
+    "theta": 0.08498618062448458,
+    "theta_ci95": [
+     0.08062579404492483,
+     0.10368519675203003
+    ],
+    "worst_leaf": "F_at_1"
+   },
+   "N": {
+    "T": 1.4977803004363284,
+    "frac_G_above": 0.05,
+    "margin": false,
+    "q99_C0": 2.9211481482058717,
+    "q99_P0": 1.034917335816185,
+    "ratio": 0.512736850185515,
+    "result": "WITHIN_NULL",
+    "theta": 2.9211481482058717,
+    "theta_ci95": [
+     2.63469324887509,
+     3.355962922619005
+    ],
+    "worst_leaf": "F_at_20"
+   }
+  },
   "blob": "cd28b4e3d540",
   "enclosing": "_F_at",
+  "error": null,
+  "frac_G_above": 0.05,
+  "frozen_audit": true,
+  "grading_arm": "N",
   "import_audit": "clean",
   "key": "arithmetic_toolkit:fano_curve",
-  "n_live_leaves": 2,
+  "margin": false,
+  "margin_any_leaf": false,
+  "n_live_leaves": 3,
+  "n_red_leaves": 0,
   "on_main": true,
   "path": "arithmetic_toolkit.py",
+  "q99_C0": 2.9211481482058717,
+  "q99_P0": 1.034917335816185,
+  "ratio": 0.512736850185515,
   "record": "MISSED",
-  "result": "RED",
+  "result": "WITHIN_NULL",
+  "result_A9_3": "RED",
   "result_before_audit": null,
+  "rule": "A9.4-N",
   "test_ref": "sweep/anchoring/t22/arithmetic_toolkit__fano_curve.json",
-  "via": "import arithmetic_toolkit from the archive of fe9176617e13",
-  "void_leaves": [
-   "F_at_1"
+  "theta": 2.9211481482058717,
+  "theta_ci95": [
+   2.63469324887509,
+   3.355962922619005
   ],
+  "via": "import arithmetic_toolkit from the archive of fe9176617e13",
   "why": null,
-  "worst_live_leaf": "F_at_20"
+  "worst_leaf": "F_at_20"
  },
  "F22:arithmetic_toolkit.py:cd28b4e3d540#fano_curve": {
-  "D_G": 1.4977803004363284,
-  "D_J": 1.900982699382261,
-  "D_P": 0.21551372493187365,
+  "A9_3": {
+   "D_G": 1.4977803004363284,
+   "D_J": 1.900982699382261,
+   "D_P": 0.21551372493187365,
+   "n_live_leaves": 2,
+   "worst_live_leaf": "F_at_20"
+  },
+  "T": 1.4977803004363284,
   "anchor": "first",
+  "arms": {
+   "A": {
+    "T": 0.02552812996704304,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 0.05376250000000001,
+    "q99_P0": 0.08498618062448458,
+    "ratio": 0.3003797767997161,
+    "result": "WITHIN_NULL",
+    "theta": 0.08498618062448458,
+    "theta_ci95": [
+     0.08062579404492483,
+     0.10368519675203003
+    ],
+    "worst_leaf": "F_at_1"
+   },
+   "N": {
+    "T": 1.4977803004363284,
+    "frac_G_above": 0.05,
+    "margin": false,
+    "q99_C0": 2.9211481482058717,
+    "q99_P0": 1.034917335816185,
+    "ratio": 0.512736850185515,
+    "result": "WITHIN_NULL",
+    "theta": 2.9211481482058717,
+    "theta_ci95": [
+     2.63469324887509,
+     3.355962922619005
+    ],
+    "worst_leaf": "F_at_20"
+   }
+  },
   "blob": "cd28b4e3d540",
   "enclosing": "fano_curve",
+  "error": null,
+  "frac_G_above": 0.05,
+  "frozen_audit": true,
+  "grading_arm": "N",
   "import_audit": "clean",
   "key": "arithmetic_toolkit:fano_curve",
-  "n_live_leaves": 2,
+  "margin": false,
+  "margin_any_leaf": false,
+  "n_live_leaves": 3,
+  "n_red_leaves": 0,
   "on_main": true,
   "path": "arithmetic_toolkit.py",
+  "q99_C0": 2.9211481482058717,
+  "q99_P0": 1.034917335816185,
+  "ratio": 0.512736850185515,
   "record": "MISSED",
-  "result": "RED",
+  "result": "WITHIN_NULL",
+  "result_A9_3": "RED",
   "result_before_audit": null,
+  "rule": "A9.4-N",
   "test_ref": "sweep/anchoring/t22/arithmetic_toolkit__fano_curve.json",
-  "via": "import arithmetic_toolkit from the archive of fe9176617e13",
-  "void_leaves": [
-   "F_at_1"
+  "theta": 2.9211481482058717,
+  "theta_ci95": [
+   2.63469324887509,
+   3.355962922619005
   ],
+  "via": "import arithmetic_toolkit from the archive of fe9176617e13",
   "why": null,
-  "worst_live_leaf": "F_at_20"
+  "worst_leaf": "F_at_20"
  },
  "F22:arsrh/phase3_sigma2.py:573c50930b45#sigma2": {
-  "D_G": 0.20089873847671408,
-  "D_J": 0.3087455333783163,
-  "D_P": 0.02007658220273666,
+  "A9_3": {
+   "D_G": 0.20089873847671408,
+   "D_J": 0.3087455333783163,
+   "D_P": 0.02007658220273666,
+   "n_live_leaves": 1,
+   "worst_live_leaf": "value"
+  },
+  "T": 0.20089873847671408,
   "anchor": "first",
+  "arms": {
+   "A": {
+    "T": 0.004840429298515914,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 0.018021850428948584,
+    "q99_P0": 0.06711060124171522,
+    "ratio": 0.0721261501008153,
+    "result": "WITHIN_NULL",
+    "theta": 0.06711060124171522,
+    "theta_ci95": [
+     0.062364432449251495,
+     0.07543570742119066
+    ],
+    "worst_leaf": "value"
+   },
+   "N": {
+    "T": 0.20089873847671408,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 0.787409136871464,
+    "q99_P0": 0.07235112805691893,
+    "ratio": 0.255138947555175,
+    "result": "WITHIN_NULL",
+    "theta": 0.787409136871464,
+    "theta_ci95": [
+     0.6898246523909951,
+     0.9259241385620872
+    ],
+    "worst_leaf": "value"
+   }
+  },
   "blob": "573c50930b45",
   "enclosing": "sigma2",
+  "error": null,
+  "frac_G_above": 0.0,
+  "frozen_audit": true,
+  "grading_arm": "N",
   "import_audit": "clean",
   "key": "A5:arsrh/phase3_sigma2.py:sigma2",
+  "margin": false,
+  "margin_any_leaf": false,
   "n_live_leaves": 1,
+  "n_red_leaves": 0,
   "on_main": true,
   "path": "arsrh/phase3_sigma2.py",
+  "q99_C0": 0.787409136871464,
+  "q99_P0": 0.07235112805691893,
+  "ratio": 0.255138947555175,
   "record": "MISSED",
-  "result": "WITHIN_SE",
+  "result": "WITHIN_NULL",
+  "result_A9_3": "WITHIN_SE",
   "result_before_audit": null,
+  "rule": "A9.4-N",
   "test_ref": "sweep/anchoring/t22/A5__arsrh_phase3_sigma2_py__sigma2.json",
+  "theta": 0.787409136871464,
+  "theta_ci95": [
+   0.6898246523909951,
+   0.9259241385620872
+  ],
   "via": "A5 verbatim def from fe9176617e13:arsrh/phase3_sigma2.py (file sha256 e37578e322d7a787)",
-  "void_leaves": [],
   "why": null,
-  "worst_live_leaf": "value"
+  "worst_leaf": "value"
  },
  "F22:arsrh/phase3b_curvature.py:bdd006df7b93#sigma2": {
-  "D_G": 0.20089873847671408,
-  "D_J": 0.3087455333783163,
-  "D_P": 0.02007658220273666,
+  "A9_3": {
+   "D_G": 0.20089873847671408,
+   "D_J": 0.3087455333783163,
+   "D_P": 0.02007658220273666,
+   "n_live_leaves": 1,
+   "worst_live_leaf": "value"
+  },
+  "T": 0.20089873847671408,
   "anchor": "first",
+  "arms": {
+   "A": {
+    "T": 0.004840429298515914,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 0.018021850428948584,
+    "q99_P0": 0.06711060124171522,
+    "ratio": 0.0721261501008153,
+    "result": "WITHIN_NULL",
+    "theta": 0.06711060124171522,
+    "theta_ci95": [
+     0.062364432449251495,
+     0.07543570742119066
+    ],
+    "worst_leaf": "value"
+   },
+   "N": {
+    "T": 0.20089873847671408,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 0.787409136871464,
+    "q99_P0": 0.07235112805691893,
+    "ratio": 0.255138947555175,
+    "result": "WITHIN_NULL",
+    "theta": 0.787409136871464,
+    "theta_ci95": [
+     0.6898246523909951,
+     0.9259241385620872
+    ],
+    "worst_leaf": "value"
+   }
+  },
   "blob": "bdd006df7b93",
   "enclosing": "sigma2",
+  "error": null,
+  "frac_G_above": 0.0,
+  "frozen_audit": true,
+  "grading_arm": "N",
   "import_audit": "clean",
   "key": "A5:arsrh/phase3b_curvature.py:sigma2",
+  "margin": false,
+  "margin_any_leaf": false,
   "n_live_leaves": 1,
+  "n_red_leaves": 0,
   "on_main": true,
   "path": "arsrh/phase3b_curvature.py",
+  "q99_C0": 0.787409136871464,
+  "q99_P0": 0.07235112805691893,
+  "ratio": 0.255138947555175,
   "record": "MISSED",
-  "result": "WITHIN_SE",
+  "result": "WITHIN_NULL",
+  "result_A9_3": "WITHIN_SE",
   "result_before_audit": null,
+  "rule": "A9.4-N",
   "test_ref": "sweep/anchoring/t22/A5__arsrh_phase3b_curvature_py__sigma2.json",
+  "theta": 0.787409136871464,
+  "theta_ci95": [
+   0.6898246523909951,
+   0.9259241385620872
+  ],
   "via": "A5 verbatim def from fe9176617e13:arsrh/phase3b_curvature.py (file sha256 cc97b09683c4f758)",
-  "void_leaves": [],
   "why": null,
-  "worst_live_leaf": "value"
+  "worst_leaf": "value"
  },
  "F22:arsrh/phase5c_followups.py:7a14783651f6#counts": {
-  "D_G": 0.20089873847671408,
-  "D_J": 0.3087455333783163,
-  "D_P": 0.02007658220273666,
+  "A9_3": {
+   "D_G": 0.20089873847671408,
+   "D_J": 0.3087455333783163,
+   "D_P": 0.02007658220273666,
+   "n_live_leaves": 2,
+   "worst_live_leaf": "L10.var"
+  },
+  "T": 0.20089873847671408,
   "anchor": "first",
+  "arms": {
+   "A": {
+    "T": 0.0006282385741744889,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 0.0017282528572126487,
+    "q99_P0": 0.004512557747963725,
+    "ratio": 0.13922006304694476,
+    "result": "WITHIN_NULL",
+    "theta": 0.004512557747963725,
+    "theta_ci95": [
+     0.003656258534666853,
+     0.004731857896826952
+    ],
+    "worst_leaf": "L10.mean"
+   },
+   "N": {
+    "T": 0.20089873847671408,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 0.787409136871464,
+    "q99_P0": 0.07235112805691893,
+    "ratio": 0.255138947555175,
+    "result": "WITHIN_NULL",
+    "theta": 0.787409136871464,
+    "theta_ci95": [
+     0.7033538910206214,
+     0.9366040458888718
+    ],
+    "worst_leaf": "L10.var"
+   }
+  },
   "blob": "7a14783651f6",
   "enclosing": "counts",
+  "error": null,
+  "frac_G_above": 0.0,
+  "frozen_audit": true,
+  "grading_arm": "N",
   "import_audit": "clean",
   "key": "A5:arsrh/phase5c_followups.py:counts",
+  "margin": false,
+  "margin_any_leaf": false,
   "n_live_leaves": 2,
+  "n_red_leaves": 0,
   "on_main": true,
   "path": "arsrh/phase5c_followups.py",
+  "q99_C0": 0.787409136871464,
+  "q99_P0": 0.07235112805691893,
+  "ratio": 0.255138947555175,
   "record": "MISSED",
-  "result": "WITHIN_SE",
+  "result": "WITHIN_NULL",
+  "result_A9_3": "WITHIN_SE",
   "result_before_audit": null,
+  "rule": "A9.4-N",
   "test_ref": "sweep/anchoring/t22/A5__arsrh_phase5c_followups_py__counts.json",
+  "theta": 0.787409136871464,
+  "theta_ci95": [
+   0.7033538910206214,
+   0.9366040458888718
+  ],
   "via": "A5 verbatim def from fe9176617e13:arsrh/phase5c_followups.py (file sha256 43a8f29519aeb44b)",
-  "void_leaves": [],
   "why": null,
-  "worst_live_leaf": "L10.var"
+  "worst_leaf": "L10.var"
  },
  "F22:arsrh/phase5d_maass_gate.py:bbc334c75f2c#sigma2": {
-  "D_G": 0.20089873847671408,
-  "D_J": 0.3087455333783163,
-  "D_P": 0.02007658220273666,
+  "A9_3": {
+   "D_G": 0.20089873847671408,
+   "D_J": 0.3087455333783163,
+   "D_P": 0.02007658220273666,
+   "n_live_leaves": 1,
+   "worst_live_leaf": "value"
+  },
+  "T": 0.20089873847671408,
   "anchor": "first",
+  "arms": {
+   "A": {
+    "T": 0.004840429298515914,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 0.018021850428948584,
+    "q99_P0": 0.06711060124171522,
+    "ratio": 0.0721261501008153,
+    "result": "WITHIN_NULL",
+    "theta": 0.06711060124171522,
+    "theta_ci95": [
+     0.062364432449251495,
+     0.07543570742119066
+    ],
+    "worst_leaf": "value"
+   },
+   "N": {
+    "T": 0.20089873847671408,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 0.787409136871464,
+    "q99_P0": 0.07235112805691893,
+    "ratio": 0.255138947555175,
+    "result": "WITHIN_NULL",
+    "theta": 0.787409136871464,
+    "theta_ci95": [
+     0.6898246523909951,
+     0.9259241385620872
+    ],
+    "worst_leaf": "value"
+   }
+  },
   "blob": "bbc334c75f2c",
   "enclosing": "sigma2",
+  "error": null,
+  "frac_G_above": 0.0,
+  "frozen_audit": true,
+  "grading_arm": "N",
   "import_audit": "clean",
   "key": "A5:arsrh/phase5d_maass_gate.py:sigma2",
+  "margin": false,
+  "margin_any_leaf": false,
   "n_live_leaves": 1,
+  "n_red_leaves": 0,
   "on_main": true,
   "path": "arsrh/phase5d_maass_gate.py",
+  "q99_C0": 0.787409136871464,
+  "q99_P0": 0.07235112805691893,
+  "ratio": 0.255138947555175,
   "record": "MISSED",
-  "result": "WITHIN_SE",
+  "result": "WITHIN_NULL",
+  "result_A9_3": "WITHIN_SE",
   "result_before_audit": null,
+  "rule": "A9.4-N",
   "test_ref": "sweep/anchoring/t22/A5__arsrh_phase5d_maass_gate_py__sigma2.json",
+  "theta": 0.787409136871464,
+  "theta_ci95": [
+   0.6898246523909951,
+   0.9259241385620872
+  ],
   "via": "A5 verbatim def from fe9176617e13:arsrh/phase5d_maass_gate.py (file sha256 5b382c8dc1a0b920)",
-  "void_leaves": [],
   "why": null,
-  "worst_live_leaf": "value"
+  "worst_leaf": "value"
  },
  "F22:arsrh/phase6_r040_run.py:c51c7ca81135#measure": {
-  "D_G": 0.008173711642514533,
-  "D_J": 0.2595270685911142,
-  "D_P": 0.0009883310275904103,
+  "A9_3": {
+   "D_G": 0.008173711642514533,
+   "D_J": 0.2595270685911142,
+   "D_P": 0.0009883310275904103,
+   "n_live_leaves": 3,
+   "worst_live_leaf": "value[2]"
+  },
+  "T": 0.003147511662096979,
   "anchor": "first",
+  "arms": {
+   "A": {
+    "T": 0.0007164945194600113,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 0.021284838465637126,
+    "q99_P0": 0.00605068547464763,
+    "ratio": 0.033662201412368774,
+    "result": "WITHIN_NULL",
+    "theta": 0.021284838465637126,
+    "theta_ci95": [
+     0.017474244865759082,
+     0.028738071061955694
+    ],
+    "worst_leaf": "value[1]"
+   },
+   "N": {
+    "T": 0.003147511662096979,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 0.04323345923046182,
+    "q99_P0": 0.005816068673986655,
+    "ratio": 0.07280267917768832,
+    "result": "WITHIN_NULL",
+    "theta": 0.04323345923046182,
+    "theta_ci95": [
+     0.03649405787747193,
+     0.056345831782355874
+    ],
+    "worst_leaf": "value[0]"
+   }
+  },
   "blob": "c51c7ca81135",
   "enclosing": "measure",
+  "error": null,
+  "frac_G_above": 0.0,
+  "frozen_audit": true,
+  "grading_arm": "N",
   "import_audit": "clean",
   "key": "A5:arsrh/phase6_r040_run.py:measure",
+  "margin": false,
+  "margin_any_leaf": false,
   "n_live_leaves": 3,
+  "n_red_leaves": 0,
   "on_main": true,
   "path": "arsrh/phase6_r040_run.py",
+  "q99_C0": 0.04323345923046182,
+  "q99_P0": 0.005816068673986655,
+  "ratio": 0.07280267917768832,
   "record": "MISSED",
-  "result": "WITHIN_SE",
+  "result": "WITHIN_NULL",
+  "result_A9_3": "WITHIN_SE",
   "result_before_audit": null,
+  "rule": "A9.4-N",
   "test_ref": "sweep/anchoring/t22/A5__arsrh_phase6_r040_run_py__measure.json",
+  "theta": 0.04323345923046182,
+  "theta_ci95": [
+   0.03649405787747193,
+   0.056345831782355874
+  ],
   "via": "A5 verbatim def from fe9176617e13:arsrh/phase6_r040_run.py (file sha256 a0eb3171685ed55d)",
-  "void_leaves": [],
   "why": null,
-  "worst_live_leaf": "value[2]"
+  "worst_leaf": "value[0]"
  },
  "F22:arsrh/phase7_exact_moments.py:8d4b3dee3b78#sampled_var": {
-  "D_G": 0.0031475116620969788,
-  "D_J": 0.1670190291708966,
-  "D_P": 0.0004549846663390828,
+  "A9_3": {
+   "D_G": 0.0031475116620969788,
+   "D_J": 0.1670190291708966,
+   "D_P": 0.0004549846663390828,
+   "n_live_leaves": 1,
+   "worst_live_leaf": "value"
+  },
+  "T": 0.003147511662096979,
   "anchor": "first",
+  "arms": {
+   "A": {
+    "T": 0.00019903101123205924,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 0.002907235765675452,
+    "q99_P0": 1.331971425845564,
+    "ratio": 0.00014942588659941418,
+    "result": "WITHIN_NULL",
+    "theta": 1.331971425845564,
+    "theta_ci95": [
+     1.0104665089348217,
+     2.137869097443172
+    ],
+    "worst_leaf": "value"
+   },
+   "N": {
+    "T": 0.003147511662096979,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 0.04323345923046182,
+    "q99_P0": 0.005816068673986655,
+    "ratio": 0.07280267917768832,
+    "result": "WITHIN_NULL",
+    "theta": 0.04323345923046182,
+    "theta_ci95": [
+     0.03656248708956665,
+     0.05698098255910704
+    ],
+    "worst_leaf": "value"
+   }
+  },
   "blob": "8d4b3dee3b78",
   "enclosing": "sampled_var",
+  "error": null,
+  "frac_G_above": 0.0,
+  "frozen_audit": true,
+  "grading_arm": "N",
   "import_audit": "clean",
   "key": "A5:arsrh/phase7_exact_moments.py:sampled_var",
+  "margin": false,
+  "margin_any_leaf": false,
   "n_live_leaves": 1,
+  "n_red_leaves": 0,
   "on_main": true,
   "path": "arsrh/phase7_exact_moments.py",
+  "q99_C0": 0.04323345923046182,
+  "q99_P0": 0.005816068673986655,
+  "ratio": 0.07280267917768832,
   "record": "MISSED",
-  "result": "WITHIN_SE",
+  "result": "WITHIN_NULL",
+  "result_A9_3": "WITHIN_SE",
   "result_before_audit": null,
+  "rule": "A9.4-N",
   "test_ref": "sweep/anchoring/t22/A5__arsrh_phase7_exact_moments_py__sampled_var.json",
+  "theta": 0.04323345923046182,
+  "theta_ci95": [
+   0.03656248708956665,
+   0.05698098255910704
+  ],
   "via": "A5 verbatim def from fe9176617e13:arsrh/phase7_exact_moments.py (file sha256 9c0f1ce0aa48a650)",
-  "void_leaves": [],
   "why": null,
-  "worst_live_leaf": "value"
+  "worst_leaf": "value"
  },
  "F22:arsrh/scout3_primes_and_systematics.py:f563c50ba365#<module>": {
   "anchor": "first",
@@ -507,67 +1347,226 @@
   "why": "as scout3; the function builds its blocks from the zero list it loads"
  },
  "F22:arsrh/scout8_intercept_collision.py:387cdf64c777#varS": {
-  "D_G": 0.0031475116620969788,
-  "D_J": 0.1670190291708966,
-  "D_P": 0.0004549846663390828,
+  "A9_3": {
+   "D_G": 0.0031475116620969788,
+   "D_J": 0.1670190291708966,
+   "D_P": 0.0004549846663390828,
+   "n_live_leaves": 1,
+   "worst_live_leaf": "varS"
+  },
+  "T": 0.003147511662096979,
   "anchor": "first",
+  "arms": {
+   "A": {
+    "T": 0.00019903101123205924,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 0.002907235765675452,
+    "q99_P0": 1.331971425845564,
+    "ratio": 0.00014942588659941418,
+    "result": "WITHIN_NULL",
+    "theta": 1.331971425845564,
+    "theta_ci95": [
+     1.0095083920286165,
+     2.137869097443172
+    ],
+    "worst_leaf": "varS"
+   },
+   "N": {
+    "T": 0.003147511662096979,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 0.04323345923046182,
+    "q99_P0": 0.005816068673986655,
+    "ratio": 0.07280267917768832,
+    "result": "WITHIN_NULL",
+    "theta": 0.04323345923046182,
+    "theta_ci95": [
+     0.03703134150282701,
+     0.05441721198648878
+    ],
+    "worst_leaf": "varS"
+   }
+  },
   "blob": "387cdf64c777",
   "enclosing": "varS",
+  "error": null,
+  "frac_G_above": 0.0,
+  "frozen_audit": true,
+  "grading_arm": "N",
   "import_audit": "clean",
   "key": "A5:arsrh/scout8_intercept_collision.py:varS",
+  "margin": false,
+  "margin_any_leaf": false,
   "n_live_leaves": 1,
+  "n_red_leaves": 0,
   "on_main": true,
   "path": "arsrh/scout8_intercept_collision.py",
+  "q99_C0": 0.04323345923046182,
+  "q99_P0": 0.005816068673986655,
+  "ratio": 0.07280267917768832,
   "record": "MISSED",
-  "result": "WITHIN_SE",
+  "result": "WITHIN_NULL",
+  "result_A9_3": "WITHIN_SE",
   "result_before_audit": null,
+  "rule": "A9.4-N",
   "test_ref": "sweep/anchoring/t22/A5__arsrh_scout8_intercept_collision_py__varS.json",
+  "theta": 0.04323345923046182,
+  "theta_ci95": [
+   0.03703134150282701,
+   0.05441721198648878
+  ],
   "via": "A5 verbatim def from fe9176617e13:arsrh/scout8_intercept_collision.py (file sha256 f62f72a09407f839)",
-  "void_leaves": [],
   "why": null,
-  "worst_live_leaf": "varS"
+  "worst_leaf": "varS"
  },
  "F22:arsrh/scout9_audit_the_prediction.py:f05e8f8806b8#varS": {
-  "D_G": 0.0031475116620969788,
-  "D_J": 0.1670190291708966,
-  "D_P": 0.0004549846663390828,
+  "A9_3": {
+   "D_G": 0.0031475116620969788,
+   "D_J": 0.1670190291708966,
+   "D_P": 0.0004549846663390828,
+   "n_live_leaves": 1,
+   "worst_live_leaf": "varS"
+  },
+  "T": 0.003147511662096979,
   "anchor": "first",
+  "arms": {
+   "A": {
+    "T": 0.00019903101123205924,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 0.002907235765675452,
+    "q99_P0": 1.331971425845564,
+    "ratio": 0.00014942588659941418,
+    "result": "WITHIN_NULL",
+    "theta": 1.331971425845564,
+    "theta_ci95": [
+     1.0095083920286165,
+     2.137869097443172
+    ],
+    "worst_leaf": "varS"
+   },
+   "N": {
+    "T": 0.003147511662096979,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 0.04323345923046182,
+    "q99_P0": 0.005816068673986655,
+    "ratio": 0.07280267917768832,
+    "result": "WITHIN_NULL",
+    "theta": 0.04323345923046182,
+    "theta_ci95": [
+     0.03703134150282701,
+     0.05441721198648878
+    ],
+    "worst_leaf": "varS"
+   }
+  },
   "blob": "f05e8f8806b8",
   "enclosing": "varS",
+  "error": null,
+  "frac_G_above": 0.0,
+  "frozen_audit": true,
+  "grading_arm": "N",
   "import_audit": "clean",
   "key": "A5:arsrh/scout9_audit_the_prediction.py:varS",
+  "margin": false,
+  "margin_any_leaf": false,
   "n_live_leaves": 1,
+  "n_red_leaves": 0,
   "on_main": true,
   "path": "arsrh/scout9_audit_the_prediction.py",
+  "q99_C0": 0.04323345923046182,
+  "q99_P0": 0.005816068673986655,
+  "ratio": 0.07280267917768832,
   "record": "MISSED",
-  "result": "WITHIN_SE",
+  "result": "WITHIN_NULL",
+  "result_A9_3": "WITHIN_SE",
   "result_before_audit": null,
+  "rule": "A9.4-N",
   "test_ref": "sweep/anchoring/t22/A5__arsrh_scout9_audit_the_prediction_py__varS.json",
+  "theta": 0.04323345923046182,
+  "theta_ci95": [
+   0.03703134150282701,
+   0.05441721198648878
+  ],
   "via": "A5 verbatim def from fe9176617e13:arsrh/scout9_audit_the_prediction.py (file sha256 53f8b07da1404ad2)",
-  "void_leaves": [],
   "why": null,
-  "worst_live_leaf": "varS"
+  "worst_leaf": "varS"
  },
  "F22:arsrh/scout_zeta_longrange_window.py:c3c3772553ac#sigma2": {
-  "D_G": 0.20089873847671408,
-  "D_J": 0.3087455333783163,
-  "D_P": 0.02007658220273666,
+  "A9_3": {
+   "D_G": 0.20089873847671408,
+   "D_J": 0.3087455333783163,
+   "D_P": 0.02007658220273666,
+   "n_live_leaves": 1,
+   "worst_live_leaf": "value"
+  },
+  "T": 0.20089873847671408,
   "anchor": "first",
+  "arms": {
+   "A": {
+    "T": 0.004840429298515914,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 0.018021850428948584,
+    "q99_P0": 0.06711060124171522,
+    "ratio": 0.0721261501008153,
+    "result": "WITHIN_NULL",
+    "theta": 0.06711060124171522,
+    "theta_ci95": [
+     0.062364432449251495,
+     0.07543570742119066
+    ],
+    "worst_leaf": "value"
+   },
+   "N": {
+    "T": 0.20089873847671408,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 0.787409136871464,
+    "q99_P0": 0.07235112805691893,
+    "ratio": 0.255138947555175,
+    "result": "WITHIN_NULL",
+    "theta": 0.787409136871464,
+    "theta_ci95": [
+     0.6898246523909951,
+     0.9259241385620872
+    ],
+    "worst_leaf": "value"
+   }
+  },
   "blob": "c3c3772553ac",
   "enclosing": "sigma2",
+  "error": null,
+  "frac_G_above": 0.0,
+  "frozen_audit": true,
+  "grading_arm": "N",
   "import_audit": "clean",
   "key": "A5:arsrh/scout_zeta_longrange_window.py:sigma2",
+  "margin": false,
+  "margin_any_leaf": false,
   "n_live_leaves": 1,
+  "n_red_leaves": 0,
   "on_main": true,
   "path": "arsrh/scout_zeta_longrange_window.py",
+  "q99_C0": 0.787409136871464,
+  "q99_P0": 0.07235112805691893,
+  "ratio": 0.255138947555175,
   "record": "MISSED",
-  "result": "WITHIN_SE",
+  "result": "WITHIN_NULL",
+  "result_A9_3": "WITHIN_SE",
   "result_before_audit": null,
+  "rule": "A9.4-N",
   "test_ref": "sweep/anchoring/t22/A5__arsrh_scout_zeta_longrange_window_py__sigma2.json",
+  "theta": 0.787409136871464,
+  "theta_ci95": [
+   0.6898246523909951,
+   0.9259241385620872
+  ],
   "via": "A5 verbatim def from fe9176617e13:arsrh/scout_zeta_longrange_window.py (file sha256 3e2699c03312d7f0)",
-  "void_leaves": [],
   "why": null,
-  "worst_live_leaf": "value"
+  "worst_leaf": "value"
  },
  "F22:arsrh/solar_surrogate_port.py:447578d3658a#rate_envelope": {
   "anchor": "zero",
@@ -581,89 +1580,301 @@
   "why": "daily count bins from t = 0 then Gaussian smoothing; returns a rate curve whose length follows the span; consumer is the surrogate generator"
  },
  "F22:arsrh/taskB_falpha.py:1602d121bc36#sigma2": {
-  "D_G": 0.20089873847671408,
-  "D_J": 0.3087455333783163,
-  "D_P": 0.02007658220273666,
+  "A9_3": {
+   "D_G": 0.20089873847671408,
+   "D_J": 0.3087455333783163,
+   "D_P": 0.02007658220273666,
+   "n_live_leaves": 1,
+   "worst_live_leaf": "value"
+  },
+  "T": 0.20089873847671408,
   "anchor": "first",
+  "arms": {
+   "A": {
+    "T": 0.004840429298515914,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 0.018021850428948584,
+    "q99_P0": 0.06711060124171522,
+    "ratio": 0.0721261501008153,
+    "result": "WITHIN_NULL",
+    "theta": 0.06711060124171522,
+    "theta_ci95": [
+     0.062364432449251495,
+     0.07543570742119066
+    ],
+    "worst_leaf": "value"
+   },
+   "N": {
+    "T": 0.20089873847671408,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 0.787409136871464,
+    "q99_P0": 0.07235112805691893,
+    "ratio": 0.255138947555175,
+    "result": "WITHIN_NULL",
+    "theta": 0.787409136871464,
+    "theta_ci95": [
+     0.6898246523909951,
+     0.9259241385620872
+    ],
+    "worst_leaf": "value"
+   }
+  },
   "blob": "1602d121bc36",
   "enclosing": "sigma2",
+  "error": null,
+  "frac_G_above": 0.0,
+  "frozen_audit": true,
+  "grading_arm": "N",
   "import_audit": "clean",
   "key": "A5:arsrh/taskB_falpha.py:sigma2",
+  "margin": false,
+  "margin_any_leaf": false,
   "n_live_leaves": 1,
+  "n_red_leaves": 0,
   "on_main": true,
   "path": "arsrh/taskB_falpha.py",
+  "q99_C0": 0.787409136871464,
+  "q99_P0": 0.07235112805691893,
+  "ratio": 0.255138947555175,
   "record": "MISSED",
-  "result": "WITHIN_SE",
+  "result": "WITHIN_NULL",
+  "result_A9_3": "WITHIN_SE",
   "result_before_audit": null,
+  "rule": "A9.4-N",
   "test_ref": "sweep/anchoring/t22/A5__arsrh_taskB_falpha_py__sigma2.json",
+  "theta": 0.787409136871464,
+  "theta_ci95": [
+   0.6898246523909951,
+   0.9259241385620872
+  ],
   "via": "A5 verbatim def from fe9176617e13:arsrh/taskB_falpha.py (file sha256 4e07eb57e43ae88f)",
-  "void_leaves": [],
   "why": null,
-  "worst_live_leaf": "value"
+  "worst_leaf": "value"
  },
  "F22:bridge/observer_b.py:79111f7e88ed#sigma2_direct_1d": {
-  "D_G": 1.0960704262623508,
-  "D_J": 29.701669090932093,
-  "D_P": 0.1842214889559009,
+  "A9_3": {
+   "D_G": 1.0960704262623508,
+   "D_J": 29.701669090932093,
+   "D_P": 0.1842214889559009,
+   "n_live_leaves": 1,
+   "worst_live_leaf": "value"
+  },
+  "T": 1.0960704262623508,
   "anchor": "first",
+  "arms": {
+   "A": {
+    "T": 0.03617812761148165,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 0.07741934380500447,
+    "q99_P0": 0.30981006060844135,
+    "ratio": 0.11677518651405573,
+    "result": "WITHIN_NULL",
+    "theta": 0.30981006060844135,
+    "theta_ci95": [
+     0.28381539657215527,
+     0.34975091767531374
+    ],
+    "worst_leaf": "value"
+   },
+   "N": {
+    "T": 1.0960704262623508,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 2.6724314977318,
+    "q99_P0": 0.33423732245550813,
+    "ratio": 0.41013976492667065,
+    "result": "WITHIN_NULL",
+    "theta": 2.6724314977318,
+    "theta_ci95": [
+     2.495818609968002,
+     3.095563105402116
+    ],
+    "worst_leaf": "value"
+   }
+  },
   "blob": "79111f7e88ed",
   "enclosing": "sigma2_direct_1d",
+  "error": null,
+  "frac_G_above": 0.0,
+  "frozen_audit": true,
+  "grading_arm": "N",
   "import_audit": "clean",
   "key": "bridge.observer_b:sigma2_direct_1d",
+  "margin": false,
+  "margin_any_leaf": false,
   "n_live_leaves": 1,
+  "n_red_leaves": 0,
   "on_main": true,
   "path": "bridge/observer_b.py",
+  "q99_C0": 2.6724314977318,
+  "q99_P0": 0.33423732245550813,
+  "ratio": 0.41013976492667065,
   "record": "MISSED",
-  "result": "RED",
+  "result": "WITHIN_NULL",
+  "result_A9_3": "RED",
   "result_before_audit": null,
+  "rule": "A9.4-N",
   "test_ref": "sweep/anchoring/t22/bridge_observer_b__sigma2_direct_1d.json",
+  "theta": 2.6724314977318,
+  "theta_ci95": [
+   2.495818609968002,
+   3.095563105402116
+  ],
   "via": "import bridge.observer_b from the archive of fe9176617e13",
-  "void_leaves": [],
   "why": null,
-  "worst_live_leaf": "value"
+  "worst_leaf": "value"
  },
  "F22:cross_substrate/allen_avalanche.py:24ae370ab91e#_avalanches": {
-  "D_G": 1.4204328239829693,
-  "D_J": 1.9618633784262063,
-  "D_P": 0.8806067991258852,
+  "A9_3": {
+   "D_G": 1.4204328239829693,
+   "D_J": 1.9618633784262063,
+   "D_P": 0.8806067991258852,
+   "n_live_leaves": 4,
+   "worst_live_leaf": "sizes.var"
+  },
+  "T": 1.41059572604228,
   "anchor": "first",
+  "arms": {
+   "A": {
+    "T": 4.464995297775351,
+    "frac_G_above": 0.05,
+    "margin": false,
+    "q99_C0": 9.45573730414375,
+    "q99_P0": 1.807668987690572,
+    "ratio": 0.4721995920739755,
+    "result": "WITHIN_NULL",
+    "theta": 9.45573730414375,
+    "theta_ci95": [
+     8.854337010080007,
+     10.357445827930452
+    ],
+    "worst_leaf": "durations.var"
+   },
+   "N": {
+    "T": 1.41059572604228,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 3.548213801693984,
+    "q99_P0": 2.60466979505921,
+    "ratio": 0.39755093826894955,
+    "result": "WITHIN_NULL",
+    "theta": 3.548213801693984,
+    "theta_ci95": [
+     3.228301466086691,
+     3.9507640416720373
+    ],
+    "worst_leaf": "durations.var"
+   }
+  },
   "blob": "24ae370ab91e",
   "enclosing": "_avalanches",
+  "error": null,
+  "frac_G_above": 0.0,
+  "frozen_audit": true,
+  "grading_arm": "N",
   "import_audit": "clean",
   "inherited_from": "cross_substrate/allen_avalanche.py:ad8ff5ebcf68",
   "key": "cross_substrate.allen_avalanche:_avalanches",
+  "margin": false,
+  "margin_any_leaf": false,
   "n_live_leaves": 4,
+  "n_red_leaves": 0,
   "on_main": false,
   "path": "cross_substrate/allen_avalanche.py",
+  "q99_C0": 3.548213801693984,
+  "q99_P0": 2.60466979505921,
+  "ratio": 0.39755093826894955,
   "record": "MISSED",
-  "result": "RED",
+  "result": "WITHIN_NULL",
+  "result_A9_3": "RED",
   "result_before_audit": null,
+  "rule": "A9.4-N",
   "test_ref": "sweep/anchoring/t22/cross_substrate_allen_avalanche___avalanches.json",
+  "theta": 3.548213801693984,
+  "theta_ci95": [
+   3.228301466086691,
+   3.9507640416720373
+  ],
   "via": "import cross_substrate.allen_avalanche from the archive of fe9176617e13",
-  "void_leaves": [],
   "why": null,
-  "worst_live_leaf": "sizes.var"
+  "worst_leaf": "durations.var"
  },
  "F22:cross_substrate/allen_avalanche.py:ad8ff5ebcf68#_avalanches": {
-  "D_G": 1.4204328239829693,
-  "D_J": 1.9618633784262063,
-  "D_P": 0.8806067991258852,
+  "A9_3": {
+   "D_G": 1.4204328239829693,
+   "D_J": 1.9618633784262063,
+   "D_P": 0.8806067991258852,
+   "n_live_leaves": 4,
+   "worst_live_leaf": "sizes.var"
+  },
+  "T": 1.41059572604228,
   "anchor": "first",
+  "arms": {
+   "A": {
+    "T": 4.464995297775351,
+    "frac_G_above": 0.05,
+    "margin": false,
+    "q99_C0": 9.45573730414375,
+    "q99_P0": 1.807668987690572,
+    "ratio": 0.4721995920739755,
+    "result": "WITHIN_NULL",
+    "theta": 9.45573730414375,
+    "theta_ci95": [
+     8.854337010080007,
+     10.357445827930452
+    ],
+    "worst_leaf": "durations.var"
+   },
+   "N": {
+    "T": 1.41059572604228,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 3.548213801693984,
+    "q99_P0": 2.60466979505921,
+    "ratio": 0.39755093826894955,
+    "result": "WITHIN_NULL",
+    "theta": 3.548213801693984,
+    "theta_ci95": [
+     3.228301466086691,
+     3.9507640416720373
+    ],
+    "worst_leaf": "durations.var"
+   }
+  },
   "blob": "ad8ff5ebcf68",
   "enclosing": "_avalanches",
+  "error": null,
+  "frac_G_above": 0.0,
+  "frozen_audit": true,
+  "grading_arm": "N",
   "import_audit": "clean",
   "key": "cross_substrate.allen_avalanche:_avalanches",
+  "margin": false,
+  "margin_any_leaf": false,
   "n_live_leaves": 4,
+  "n_red_leaves": 0,
   "on_main": true,
   "path": "cross_substrate/allen_avalanche.py",
+  "q99_C0": 3.548213801693984,
+  "q99_P0": 2.60466979505921,
+  "ratio": 0.39755093826894955,
   "record": "MISSED",
-  "result": "RED",
+  "result": "WITHIN_NULL",
+  "result_A9_3": "RED",
   "result_before_audit": null,
+  "rule": "A9.4-N",
   "test_ref": "sweep/anchoring/t22/cross_substrate_allen_avalanche___avalanches.json",
+  "theta": 3.548213801693984,
+  "theta_ci95": [
+   3.228301466086691,
+   3.9507640416720373
+  ],
   "via": "import cross_substrate.allen_avalanche from the archive of fe9176617e13",
-  "void_leaves": [],
   "why": null,
-  "worst_live_leaf": "sizes.var"
+  "worst_leaf": "durations.var"
  },
  "F22:cross_substrate/allen_hpf.py:0d4d18ed3fba#_multi_matrix": {
   "anchor": "zero",
@@ -689,133 +1900,451 @@
   "why": "population count matrix binned from an interval start at a fixed bin; T22's sealed inputs are single sequences and the statistic (corr-eig, sync events) is computed downstream"
  },
  "F22:cross_substrate/axes.py:09aeba6aad68#II1_sigma2_at_L": {
-  "D_G": 1.292751636047788,
-  "D_J": 1.9594292245172291,
-  "D_P": 0.46071361509755265,
+  "A9_3": {
+   "D_G": 1.292751636047788,
+   "D_J": 1.9594292245172291,
+   "D_P": 0.46071361509755265,
+   "n_live_leaves": 1,
+   "worst_live_leaf": "L10"
+  },
+  "T": 1.292751636047788,
   "anchor": "first",
+  "arms": {
+   "A": {
+    "T": 0.1015036621288114,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 0.31146723986943686,
+    "q99_P0": 1.3712753732271585,
+    "ratio": 0.07402135567412164,
+    "result": "WITHIN_NULL",
+    "theta": 1.3712753732271585,
+    "theta_ci95": [
+     1.179101111228579,
+     1.4355849889624697
+    ],
+    "worst_leaf": "L10"
+   },
+   "N": {
+    "T": 1.292751636047788,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 4.3136114264409695,
+    "q99_P0": 1.1897941150225935,
+    "ratio": 0.2996912582630092,
+    "result": "WITHIN_NULL",
+    "theta": 4.3136114264409695,
+    "theta_ci95": [
+     3.5718991964482774,
+     4.795026987959946
+    ],
+    "worst_leaf": "L10"
+   }
+  },
   "blob": "09aeba6aad68",
   "enclosing": "II1_sigma2_at_L",
+  "error": null,
+  "frac_G_above": 0.0,
+  "frozen_audit": true,
+  "grading_arm": "N",
   "import_audit": "clean",
   "inherited_from": "cross_substrate/axes.py:bf93e37d699a",
   "key": "cross_substrate.axes:II1_sigma2_at_L",
+  "margin": false,
+  "margin_any_leaf": false,
   "n_live_leaves": 1,
+  "n_red_leaves": 0,
   "on_main": false,
   "path": "cross_substrate/axes.py",
+  "q99_C0": 4.3136114264409695,
+  "q99_P0": 1.1897941150225935,
+  "ratio": 0.2996912582630092,
   "record": "MISSED",
-  "result": "RED",
+  "result": "WITHIN_NULL",
+  "result_A9_3": "RED",
   "result_before_audit": null,
+  "rule": "A9.4-N",
   "test_ref": "sweep/anchoring/t22/cross_substrate_axes__II1_sigma2_at_L.json",
+  "theta": 4.3136114264409695,
+  "theta_ci95": [
+   3.5718991964482774,
+   4.795026987959946
+  ],
   "via": "import cross_substrate.axes from the archive of fe9176617e13",
-  "void_leaves": [],
   "why": null,
-  "worst_live_leaf": "L10"
+  "worst_leaf": "L10"
  },
  "F22:cross_substrate/axes.py:09aeba6aad68#II2_delta3_at_L": {
-  "D_G": 0.5461606744286547,
-  "D_J": 0.665149325041756,
-  "D_P": 0.23305674471907967,
+  "A9_3": {
+   "D_G": 0.5461606744286547,
+   "D_J": 0.665149325041756,
+   "D_P": 0.23305674471907967,
+   "n_live_leaves": 1,
+   "worst_live_leaf": "L10"
+  },
+  "T": 0.5461606744286547,
   "anchor": "first",
+  "arms": {
+   "A": {
+    "T": 0.0023565494970515383,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 0.006136431321194847,
+    "q99_P0": 0.043908945667813705,
+    "ratio": 0.05366900665025407,
+    "result": "WITHIN_NULL",
+    "theta": 0.043908945667813705,
+    "theta_ci95": [
+     0.02762881061318639,
+     0.04942216613551609
+    ],
+    "worst_leaf": "L10"
+   },
+   "N": {
+    "T": 0.5461606744286547,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 1.495748017092703,
+    "q99_P0": 1.1522097871370955,
+    "ratio": 0.3651421684584489,
+    "result": "WITHIN_NULL",
+    "theta": 1.495748017092703,
+    "theta_ci95": [
+     1.3705296418398647,
+     1.6384247967021286
+    ],
+    "worst_leaf": "L10"
+   }
+  },
   "blob": "09aeba6aad68",
   "enclosing": "II2_delta3_at_L",
+  "error": null,
+  "frac_G_above": 0.0,
+  "frozen_audit": true,
+  "grading_arm": "N",
   "import_audit": "clean",
   "inherited_from": "cross_substrate/axes.py:bf93e37d699a",
   "key": "cross_substrate.axes:II2_delta3_at_L",
+  "margin": false,
+  "margin_any_leaf": false,
   "n_live_leaves": 1,
+  "n_red_leaves": 0,
   "on_main": false,
   "path": "cross_substrate/axes.py",
+  "q99_C0": 1.495748017092703,
+  "q99_P0": 1.1522097871370955,
+  "ratio": 0.3651421684584489,
   "record": "MISSED",
-  "result": "WITHIN_SE",
+  "result": "WITHIN_NULL",
+  "result_A9_3": "WITHIN_SE",
   "result_before_audit": null,
+  "rule": "A9.4-N",
   "test_ref": "sweep/anchoring/t22/cross_substrate_axes__II2_delta3_at_L.json",
+  "theta": 1.495748017092703,
+  "theta_ci95": [
+   1.3705296418398647,
+   1.6384247967021286
+  ],
   "via": "import cross_substrate.axes from the archive of fe9176617e13",
-  "void_leaves": [],
   "why": null,
-  "worst_live_leaf": "L10"
+  "worst_leaf": "L10"
  },
  "F22:cross_substrate/axes.py:09aeba6aad68#_window_starts": {
-  "D_G": 1.292751636047788,
-  "D_J": 1.9594292245172291,
-  "D_P": 0.46071361509755265,
+  "A9_3": {
+   "D_G": 1.292751636047788,
+   "D_J": 1.9594292245172291,
+   "D_P": 0.46071361509755265,
+   "n_live_leaves": 1,
+   "worst_live_leaf": "L10"
+  },
+  "T": 1.292751636047788,
   "anchor": "first",
+  "arms": {
+   "A": {
+    "T": 0.1015036621288114,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 0.31146723986943686,
+    "q99_P0": 1.3712753732271585,
+    "ratio": 0.07402135567412164,
+    "result": "WITHIN_NULL",
+    "theta": 1.3712753732271585,
+    "theta_ci95": [
+     1.179101111228579,
+     1.4355849889624697
+    ],
+    "worst_leaf": "L10"
+   },
+   "N": {
+    "T": 1.292751636047788,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 4.3136114264409695,
+    "q99_P0": 1.1897941150225935,
+    "ratio": 0.2996912582630092,
+    "result": "WITHIN_NULL",
+    "theta": 4.3136114264409695,
+    "theta_ci95": [
+     3.5718991964482774,
+     4.795026987959946
+    ],
+    "worst_leaf": "L10"
+   }
+  },
   "blob": "09aeba6aad68",
   "enclosing": "_window_starts",
+  "error": null,
+  "frac_G_above": 0.0,
+  "frozen_audit": true,
+  "grading_arm": "N",
   "import_audit": "clean",
   "inherited_from": "cross_substrate/axes.py:bf93e37d699a",
   "key": "cross_substrate.axes:II1_sigma2_at_L",
+  "margin": false,
+  "margin_any_leaf": false,
   "n_live_leaves": 1,
+  "n_red_leaves": 0,
   "on_main": false,
   "path": "cross_substrate/axes.py",
+  "q99_C0": 4.3136114264409695,
+  "q99_P0": 1.1897941150225935,
+  "ratio": 0.2996912582630092,
   "record": "MISSED",
-  "result": "RED",
+  "result": "WITHIN_NULL",
+  "result_A9_3": "RED",
   "result_before_audit": null,
+  "rule": "A9.4-N",
   "test_ref": "sweep/anchoring/t22/cross_substrate_axes__II1_sigma2_at_L.json",
+  "theta": 4.3136114264409695,
+  "theta_ci95": [
+   3.5718991964482774,
+   4.795026987959946
+  ],
   "via": "import cross_substrate.axes from the archive of fe9176617e13",
-  "void_leaves": [],
   "why": null,
-  "worst_live_leaf": "L10"
+  "worst_leaf": "L10"
  },
  "F22:cross_substrate/axes.py:bf93e37d699a#II1_sigma2_at_L": {
-  "D_G": 1.292751636047788,
-  "D_J": 1.9594292245172291,
-  "D_P": 0.46071361509755265,
+  "A9_3": {
+   "D_G": 1.292751636047788,
+   "D_J": 1.9594292245172291,
+   "D_P": 0.46071361509755265,
+   "n_live_leaves": 1,
+   "worst_live_leaf": "L10"
+  },
+  "T": 1.292751636047788,
   "anchor": "first",
+  "arms": {
+   "A": {
+    "T": 0.1015036621288114,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 0.31146723986943686,
+    "q99_P0": 1.3712753732271585,
+    "ratio": 0.07402135567412164,
+    "result": "WITHIN_NULL",
+    "theta": 1.3712753732271585,
+    "theta_ci95": [
+     1.179101111228579,
+     1.4355849889624697
+    ],
+    "worst_leaf": "L10"
+   },
+   "N": {
+    "T": 1.292751636047788,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 4.3136114264409695,
+    "q99_P0": 1.1897941150225935,
+    "ratio": 0.2996912582630092,
+    "result": "WITHIN_NULL",
+    "theta": 4.3136114264409695,
+    "theta_ci95": [
+     3.5718991964482774,
+     4.795026987959946
+    ],
+    "worst_leaf": "L10"
+   }
+  },
   "blob": "bf93e37d699a",
   "enclosing": "II1_sigma2_at_L",
+  "error": null,
+  "frac_G_above": 0.0,
+  "frozen_audit": true,
+  "grading_arm": "N",
   "import_audit": "clean",
   "key": "cross_substrate.axes:II1_sigma2_at_L",
+  "margin": false,
+  "margin_any_leaf": false,
   "n_live_leaves": 1,
+  "n_red_leaves": 0,
   "on_main": true,
   "path": "cross_substrate/axes.py",
+  "q99_C0": 4.3136114264409695,
+  "q99_P0": 1.1897941150225935,
+  "ratio": 0.2996912582630092,
   "record": "MISSED",
-  "result": "RED",
+  "result": "WITHIN_NULL",
+  "result_A9_3": "RED",
   "result_before_audit": null,
+  "rule": "A9.4-N",
   "test_ref": "sweep/anchoring/t22/cross_substrate_axes__II1_sigma2_at_L.json",
+  "theta": 4.3136114264409695,
+  "theta_ci95": [
+   3.5718991964482774,
+   4.795026987959946
+  ],
   "via": "import cross_substrate.axes from the archive of fe9176617e13",
-  "void_leaves": [],
   "why": null,
-  "worst_live_leaf": "L10"
+  "worst_leaf": "L10"
  },
  "F22:cross_substrate/axes.py:bf93e37d699a#II2_delta3_at_L": {
-  "D_G": 0.5461606744286547,
-  "D_J": 0.665149325041756,
-  "D_P": 0.23305674471907967,
+  "A9_3": {
+   "D_G": 0.5461606744286547,
+   "D_J": 0.665149325041756,
+   "D_P": 0.23305674471907967,
+   "n_live_leaves": 1,
+   "worst_live_leaf": "L10"
+  },
+  "T": 0.5461606744286547,
   "anchor": "first",
+  "arms": {
+   "A": {
+    "T": 0.0023565494970515383,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 0.006136431321194847,
+    "q99_P0": 0.043908945667813705,
+    "ratio": 0.05366900665025407,
+    "result": "WITHIN_NULL",
+    "theta": 0.043908945667813705,
+    "theta_ci95": [
+     0.02762881061318639,
+     0.04942216613551609
+    ],
+    "worst_leaf": "L10"
+   },
+   "N": {
+    "T": 0.5461606744286547,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 1.495748017092703,
+    "q99_P0": 1.1522097871370955,
+    "ratio": 0.3651421684584489,
+    "result": "WITHIN_NULL",
+    "theta": 1.495748017092703,
+    "theta_ci95": [
+     1.3705296418398647,
+     1.6384247967021286
+    ],
+    "worst_leaf": "L10"
+   }
+  },
   "blob": "bf93e37d699a",
   "enclosing": "II2_delta3_at_L",
+  "error": null,
+  "frac_G_above": 0.0,
+  "frozen_audit": true,
+  "grading_arm": "N",
   "import_audit": "clean",
   "key": "cross_substrate.axes:II2_delta3_at_L",
+  "margin": false,
+  "margin_any_leaf": false,
   "n_live_leaves": 1,
+  "n_red_leaves": 0,
   "on_main": true,
   "path": "cross_substrate/axes.py",
+  "q99_C0": 1.495748017092703,
+  "q99_P0": 1.1522097871370955,
+  "ratio": 0.3651421684584489,
   "record": "MISSED",
-  "result": "WITHIN_SE",
+  "result": "WITHIN_NULL",
+  "result_A9_3": "WITHIN_SE",
   "result_before_audit": null,
+  "rule": "A9.4-N",
   "test_ref": "sweep/anchoring/t22/cross_substrate_axes__II2_delta3_at_L.json",
+  "theta": 1.495748017092703,
+  "theta_ci95": [
+   1.3705296418398647,
+   1.6384247967021286
+  ],
   "via": "import cross_substrate.axes from the archive of fe9176617e13",
-  "void_leaves": [],
   "why": null,
-  "worst_live_leaf": "L10"
+  "worst_leaf": "L10"
  },
  "F22:cross_substrate/axes.py:bf93e37d699a#_window_starts": {
-  "D_G": 1.292751636047788,
-  "D_J": 1.9594292245172291,
-  "D_P": 0.46071361509755265,
+  "A9_3": {
+   "D_G": 1.292751636047788,
+   "D_J": 1.9594292245172291,
+   "D_P": 0.46071361509755265,
+   "n_live_leaves": 1,
+   "worst_live_leaf": "L10"
+  },
+  "T": 1.292751636047788,
   "anchor": "first",
+  "arms": {
+   "A": {
+    "T": 0.1015036621288114,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 0.31146723986943686,
+    "q99_P0": 1.3712753732271585,
+    "ratio": 0.07402135567412164,
+    "result": "WITHIN_NULL",
+    "theta": 1.3712753732271585,
+    "theta_ci95": [
+     1.179101111228579,
+     1.4355849889624697
+    ],
+    "worst_leaf": "L10"
+   },
+   "N": {
+    "T": 1.292751636047788,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 4.3136114264409695,
+    "q99_P0": 1.1897941150225935,
+    "ratio": 0.2996912582630092,
+    "result": "WITHIN_NULL",
+    "theta": 4.3136114264409695,
+    "theta_ci95": [
+     3.5718991964482774,
+     4.795026987959946
+    ],
+    "worst_leaf": "L10"
+   }
+  },
   "blob": "bf93e37d699a",
   "enclosing": "_window_starts",
+  "error": null,
+  "frac_G_above": 0.0,
+  "frozen_audit": true,
+  "grading_arm": "N",
   "import_audit": "clean",
   "key": "cross_substrate.axes:II1_sigma2_at_L",
+  "margin": false,
+  "margin_any_leaf": false,
   "n_live_leaves": 1,
+  "n_red_leaves": 0,
   "on_main": true,
   "path": "cross_substrate/axes.py",
+  "q99_C0": 4.3136114264409695,
+  "q99_P0": 1.1897941150225935,
+  "ratio": 0.2996912582630092,
   "record": "MISSED",
-  "result": "RED",
+  "result": "WITHIN_NULL",
+  "result_A9_3": "RED",
   "result_before_audit": null,
+  "rule": "A9.4-N",
   "test_ref": "sweep/anchoring/t22/cross_substrate_axes__II1_sigma2_at_L.json",
+  "theta": 4.3136114264409695,
+  "theta_ci95": [
+   3.5718991964482774,
+   4.795026987959946
+  ],
   "via": "import cross_substrate.axes from the archive of fe9176617e13",
-  "void_leaves": [],
   "why": null,
-  "worst_live_leaf": "L10"
+  "worst_leaf": "L10"
  },
  "F22:cross_substrate/buzsaki_port.py:ada57346d0b2#_multi_matrix": {
   "anchor": "zero",
@@ -841,34 +2370,78 @@
   "why": "population count matrix binned from an interval start at a fixed bin; T22's sealed inputs are single sequences and the statistic (corr-eig, sync events) is computed downstream"
  },
  "F22:cross_substrate/dimension_theory_check.py:a23d5acbef6f#box_counts": {
-  "D_G": 1.2170294473089591,
-  "D_J": 1.3001505524648802,
-  "D_P": 0.904546055956405,
+  "A9_3": {
+   "D_G": 1.2170294473089591,
+   "D_J": 1.3001505524648802,
+   "D_P": 0.904546055956405,
+   "n_live_leaves": 10,
+   "worst_live_leaf": "value[9]"
+  },
+  "T": 2.3361955600491875,
   "anchor": "first",
+  "arms": {
+   "A": {
+    "T": 15.5,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 40.0,
+    "q99_P0": 33.02999999999997,
+    "ratio": 0.3875,
+    "result": "WITHIN_NULL",
+    "theta": 40.0,
+    "theta_ci95": [
+     37.00999999999999,
+     46.0
+    ],
+    "worst_leaf": "value[10]"
+   },
+   "N": {
+    "T": 2.3361955600491875,
+    "frac_G_above": 0.15,
+    "margin": false,
+    "q99_C0": 3.7106506412439817,
+    "q99_P0": 2.635724794113423,
+    "ratio": 0.6295918926137403,
+    "result": "WITHIN_NULL",
+    "theta": 3.7106506412439817,
+    "theta_ci95": [
+     3.162742940720242,
+     4.160461144646339
+    ],
+    "worst_leaf": "value[11]"
+   }
+  },
   "blob": "a23d5acbef6f",
   "enclosing": "box_counts",
+  "error": null,
+  "frac_G_above": 0.15,
+  "frozen_audit": true,
+  "grading_arm": "N",
   "import_audit": "clean",
   "key": "cross_substrate.dimension_theory_check:box_counts",
-  "n_live_leaves": 10,
+  "margin": false,
+  "margin_any_leaf": true,
+  "n_live_leaves": 18,
+  "n_red_leaves": 0,
   "on_main": true,
   "path": "cross_substrate/dimension_theory_check.py",
+  "q99_C0": 3.7106506412439817,
+  "q99_P0": 2.635724794113423,
+  "ratio": 0.6295918926137403,
   "record": "MISSED",
-  "result": "RED",
+  "result": "WITHIN_NULL",
+  "result_A9_3": "RED",
   "result_before_audit": null,
+  "rule": "A9.4-N",
   "test_ref": "sweep/anchoring/t22/cross_substrate_dimension_theory_check__box_counts.json",
-  "via": "import cross_substrate.dimension_theory_check from the archive of fe9176617e13",
-  "void_leaves": [
-   "value[10]",
-   "value[11]",
-   "value[12]",
-   "value[13]",
-   "value[14]",
-   "value[15]",
-   "value[16]",
-   "value[17]"
+  "theta": 3.7106506412439817,
+  "theta_ci95": [
+   3.162742940720242,
+   4.160461144646339
   ],
+  "via": "import cross_substrate.dimension_theory_check from the archive of fe9176617e13",
   "why": null,
-  "worst_live_leaf": "value[9]"
+  "worst_leaf": "value[11]"
  },
  "F22:cross_substrate/dual_region_port.py:1c9362599cef#_matrix": {
   "anchor": "zero",
@@ -939,71 +2512,227 @@
   "why": "population count matrix binned from an interval start at a fixed bin; T22's sealed inputs are single sequences and the statistic (corr-eig, sync events) is computed downstream"
  },
  "F22:cross_substrate/longrange_discriminator.py:1c9aa862e977#rate_aware_unfold": {
-  "D_G": 0.16397139970797378,
-  "D_J": 0.5186790211513683,
-  "D_P": 0.024803633752613827,
+  "A9_3": {
+   "D_G": 0.16397139970797378,
+   "D_J": 0.5186790211513683,
+   "D_P": 0.024803633752613827,
+   "n_live_leaves": 3,
+   "worst_live_leaf": "s2ev10"
+  },
+  "T": 0.029908426747510368,
   "anchor": "first",
+  "arms": {
+   "A": {
+    "T": 0.00023626187408809507,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 0.0003417730922403128,
+    "q99_P0": 0.00034124472840036275,
+    "ratio": 0.69128284072747,
+    "result": "WITHIN_NULL",
+    "theta": 0.0003417730922403128,
+    "theta_ci95": [
+     0.00033791213873757275,
+     0.00036193481206214795
+    ],
+    "worst_leaf": "rtilde"
+   },
+   "N": {
+    "T": 0.029908426747510368,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 0.04785757334909473,
+    "q99_P0": 0.04332418071526574,
+    "ratio": 0.6249465790784001,
+    "result": "WITHIN_NULL",
+    "theta": 0.04785757334909473,
+    "theta_ci95": [
+     0.043909181769186796,
+     0.05250219274779261
+    ],
+    "worst_leaf": "rtilde"
+   }
+  },
   "blob": "1c9aa862e977",
   "enclosing": "rate_aware_unfold",
+  "error": null,
+  "frac_G_above": 0.0,
+  "frozen_audit": true,
+  "grading_arm": "N",
   "import_audit": "clean",
   "inherited_from": "cross_substrate/longrange_discriminator.py:e80c28006bd4",
   "key": "cross_substrate.longrange_discriminator:rate_aware_unfold",
+  "margin": false,
+  "margin_any_leaf": false,
   "n_live_leaves": 3,
+  "n_red_leaves": 0,
   "on_main": false,
   "path": "cross_substrate/longrange_discriminator.py",
+  "q99_C0": 0.04785757334909473,
+  "q99_P0": 0.04332418071526574,
+  "ratio": 0.6249465790784001,
   "record": "MISSED",
-  "result": "WITHIN_SE",
+  "result": "WITHIN_NULL",
+  "result_A9_3": "WITHIN_SE",
   "result_before_audit": null,
+  "rule": "A9.4-N",
   "test_ref": "sweep/anchoring/t22/cross_substrate_longrange_discriminator__rate_aware_unfold.json",
+  "theta": 0.04785757334909473,
+  "theta_ci95": [
+   0.043909181769186796,
+   0.05250219274779261
+  ],
   "via": "import cross_substrate.longrange_discriminator from the archive of fe9176617e13",
-  "void_leaves": [],
   "why": null,
-  "worst_live_leaf": "s2ev10"
+  "worst_leaf": "rtilde"
  },
  "F22:cross_substrate/longrange_discriminator.py:e80c28006bd4#rate_aware_unfold": {
-  "D_G": 0.16397139970797378,
-  "D_J": 0.5186790211513683,
-  "D_P": 0.024803633752613827,
+  "A9_3": {
+   "D_G": 0.16397139970797378,
+   "D_J": 0.5186790211513683,
+   "D_P": 0.024803633752613827,
+   "n_live_leaves": 3,
+   "worst_live_leaf": "s2ev10"
+  },
+  "T": 0.029908426747510368,
   "anchor": "first",
+  "arms": {
+   "A": {
+    "T": 0.00023626187408809507,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 0.0003417730922403128,
+    "q99_P0": 0.00034124472840036275,
+    "ratio": 0.69128284072747,
+    "result": "WITHIN_NULL",
+    "theta": 0.0003417730922403128,
+    "theta_ci95": [
+     0.00033791213873757275,
+     0.00036193481206214795
+    ],
+    "worst_leaf": "rtilde"
+   },
+   "N": {
+    "T": 0.029908426747510368,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 0.04785757334909473,
+    "q99_P0": 0.04332418071526574,
+    "ratio": 0.6249465790784001,
+    "result": "WITHIN_NULL",
+    "theta": 0.04785757334909473,
+    "theta_ci95": [
+     0.043909181769186796,
+     0.05250219274779261
+    ],
+    "worst_leaf": "rtilde"
+   }
+  },
   "blob": "e80c28006bd4",
   "enclosing": "rate_aware_unfold",
+  "error": null,
+  "frac_G_above": 0.0,
+  "frozen_audit": true,
+  "grading_arm": "N",
   "import_audit": "clean",
   "key": "cross_substrate.longrange_discriminator:rate_aware_unfold",
+  "margin": false,
+  "margin_any_leaf": false,
   "n_live_leaves": 3,
+  "n_red_leaves": 0,
   "on_main": true,
   "path": "cross_substrate/longrange_discriminator.py",
+  "q99_C0": 0.04785757334909473,
+  "q99_P0": 0.04332418071526574,
+  "ratio": 0.6249465790784001,
   "record": "MISSED",
-  "result": "WITHIN_SE",
+  "result": "WITHIN_NULL",
+  "result_A9_3": "WITHIN_SE",
   "result_before_audit": null,
+  "rule": "A9.4-N",
   "test_ref": "sweep/anchoring/t22/cross_substrate_longrange_discriminator__rate_aware_unfold.json",
+  "theta": 0.04785757334909473,
+  "theta_ci95": [
+   0.043909181769186796,
+   0.05250219274779261
+  ],
   "via": "import cross_substrate.longrange_discriminator from the archive of fe9176617e13",
-  "void_leaves": [],
   "why": null,
-  "worst_live_leaf": "s2ev10"
+  "worst_leaf": "rtilde"
  },
  "F22:cross_substrate/population_fingerprint.py:accf94aaaaf9#_avalanche_onsets": {
-  "D_G": 1.7710368492253907,
-  "D_J": 2.0233315048177083,
-  "D_P": 0.967441006878951,
+  "A9_3": {
+   "D_G": 1.7710368492253907,
+   "D_J": 2.0233315048177083,
+   "D_P": 0.967441006878951,
+   "n_live_leaves": 1,
+   "worst_live_leaf": "cv"
+  },
+  "T": 1.771036849225391,
   "anchor": "first",
+  "arms": {
+   "A": {
+    "T": 0.07007606283233775,
+    "frac_G_above": 0.1,
+    "margin": false,
+    "q99_C0": 0.14896577579998663,
+    "q99_P0": 0.08873193412086672,
+    "ratio": 0.4704171978832741,
+    "result": "WITHIN_NULL",
+    "theta": 0.14896577579998663,
+    "theta_ci95": [
+     0.1371402711462079,
+     0.15908725538112012
+    ],
+    "worst_leaf": "cv"
+   },
+   "N": {
+    "T": 1.771036849225391,
+    "frac_G_above": 0.1,
+    "margin": false,
+    "q99_C0": 3.627651108643144,
+    "q99_P0": 3.1785061675023436,
+    "ratio": 0.488204845555783,
+    "result": "WITHIN_NULL",
+    "theta": 3.627651108643144,
+    "theta_ci95": [
+     3.3659693387752525,
+     4.057728566894158
+    ],
+    "worst_leaf": "cv"
+   }
+  },
   "blob": "accf94aaaaf9",
   "enclosing": "_avalanche_onsets",
+  "error": null,
+  "frac_G_above": 0.1,
+  "frozen_audit": true,
+  "grading_arm": "N",
   "import_audit": "clean",
   "key": "cross_substrate.population_fingerprint:_avalanche_onsets",
-  "n_live_leaves": 1,
+  "margin": false,
+  "margin_any_leaf": false,
+  "n_live_leaves": 3,
+  "n_red_leaves": 0,
   "on_main": true,
   "path": "cross_substrate/population_fingerprint.py",
+  "q99_C0": 3.627651108643144,
+  "q99_P0": 3.1785061675023436,
+  "ratio": 0.488204845555783,
   "record": "MISSED",
-  "result": "RED",
+  "result": "WITHIN_NULL",
+  "result_A9_3": "RED",
   "result_before_audit": null,
+  "rule": "A9.4-N",
   "test_ref": "sweep/anchoring/t22/cross_substrate_population_fingerprint___avalanche_onsets.json",
-  "via": "import cross_substrate.population_fingerprint from the archive of fe9176617e13",
-  "void_leaves": [
-   "rtilde",
-   "s2ev10"
+  "theta": 3.627651108643144,
+  "theta_ci95": [
+   3.3659693387752525,
+   4.057728566894158
   ],
+  "via": "import cross_substrate.population_fingerprint from the archive of fe9176617e13",
   "why": null,
-  "worst_live_leaf": "cv"
+  "worst_leaf": "cv"
  },
  "F22:cross_substrate/population_fingerprint.py:accf94aaaaf9#_pop_spike_matrix": {
   "anchor": "zero",
@@ -1039,77 +2768,227 @@
   "why": "population count matrix binned from an interval start at a fixed bin; T22's sealed inputs are single sequences and the statistic (corr-eig, sync events) is computed downstream"
  },
  "F22:cross_substrate/sturmian_hamiltonian_run.py:32a8bb718bfd#box_dim": {
-  "D_G": 1.074122223281843,
-  "D_J": 1.2481798238044006,
-  "D_P": 0.9872614715359456,
+  "A9_3": {
+   "D_G": 1.074122223281843,
+   "D_J": 1.2481798238044006,
+   "D_P": 0.9872614715359456,
+   "n_live_leaves": 1,
+   "worst_live_leaf": "value"
+  },
+  "T": 1.074122223281843,
   "anchor": "first",
+  "arms": {
+   "A": {
+    "T": 0.0006880043438639016,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 0.0017739444406861082,
+    "q99_P0": 0.002745290813136993,
+    "ratio": 0.25061255462321375,
+    "result": "WITHIN_NULL",
+    "theta": 0.002745290813136993,
+    "theta_ci95": [
+     0.0025051672435901936,
+     0.0029963626293622037
+    ],
+    "worst_leaf": "value"
+   },
+   "N": {
+    "T": 1.074122223281843,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 3.4187853086333506,
+    "q99_P0": 1.9892472976573266,
+    "ratio": 0.3141824146048002,
+    "result": "WITHIN_NULL",
+    "theta": 3.4187853086333506,
+    "theta_ci95": [
+     2.98279818016538,
+     4.0382215369178756
+    ],
+    "worst_leaf": "value"
+   }
+  },
   "blob": "32a8bb718bfd",
   "enclosing": "box_dim",
+  "error": null,
+  "frac_G_above": 0.0,
+  "frozen_audit": true,
+  "grading_arm": "N",
   "import_audit": "clean",
   "inherited_from": "cross_substrate/sturmian_hamiltonian_run.py:793affbba9fa",
   "key": "cross_substrate.sturmian_hamiltonian_run:box_dim",
+  "margin": false,
+  "margin_any_leaf": false,
   "n_live_leaves": 1,
+  "n_red_leaves": 0,
   "on_main": false,
   "path": "cross_substrate/sturmian_hamiltonian_run.py",
+  "q99_C0": 3.4187853086333506,
+  "q99_P0": 1.9892472976573266,
+  "ratio": 0.3141824146048002,
   "record": "MISSED",
-  "result": "RED",
+  "result": "WITHIN_NULL",
+  "result_A9_3": "RED",
   "result_before_audit": null,
+  "rule": "A9.4-N",
   "test_ref": "sweep/anchoring/t22/cross_substrate_sturmian_hamiltonian_run__box_dim.json",
+  "theta": 3.4187853086333506,
+  "theta_ci95": [
+   2.98279818016538,
+   4.0382215369178756
+  ],
   "via": "import cross_substrate.sturmian_hamiltonian_run from the archive of fe9176617e13",
-  "void_leaves": [],
   "why": null,
-  "worst_live_leaf": "value"
+  "worst_leaf": "value"
  },
  "F22:cross_substrate/sturmian_hamiltonian_run.py:793affbba9fa#box_counts": {
-  "D_G": 1.2170294473089591,
-  "D_J": 1.3001505524648802,
-  "D_P": 0.904546055956405,
+  "A9_3": {
+   "D_G": 1.2170294473089591,
+   "D_J": 1.3001505524648802,
+   "D_P": 0.904546055956405,
+   "n_live_leaves": 10,
+   "worst_live_leaf": "value[9]"
+  },
+  "T": 2.3361955600491875,
   "anchor": "first",
+  "arms": {
+   "A": {
+    "T": 15.5,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 40.0,
+    "q99_P0": 33.02999999999997,
+    "ratio": 0.3875,
+    "result": "WITHIN_NULL",
+    "theta": 40.0,
+    "theta_ci95": [
+     37.00999999999999,
+     46.0
+    ],
+    "worst_leaf": "value[10]"
+   },
+   "N": {
+    "T": 2.3361955600491875,
+    "frac_G_above": 0.15,
+    "margin": false,
+    "q99_C0": 3.7106506412439817,
+    "q99_P0": 2.635724794113423,
+    "ratio": 0.6295918926137403,
+    "result": "WITHIN_NULL",
+    "theta": 3.7106506412439817,
+    "theta_ci95": [
+     3.162742940720242,
+     4.160461144646339
+    ],
+    "worst_leaf": "value[11]"
+   }
+  },
   "blob": "793affbba9fa",
   "enclosing": "box_counts",
+  "error": null,
+  "frac_G_above": 0.15,
+  "frozen_audit": true,
+  "grading_arm": "N",
   "import_audit": "clean",
   "key": "cross_substrate.sturmian_hamiltonian_run:box_counts",
-  "n_live_leaves": 10,
+  "margin": false,
+  "margin_any_leaf": true,
+  "n_live_leaves": 18,
+  "n_red_leaves": 0,
   "on_main": true,
   "path": "cross_substrate/sturmian_hamiltonian_run.py",
+  "q99_C0": 3.7106506412439817,
+  "q99_P0": 2.635724794113423,
+  "ratio": 0.6295918926137403,
   "record": "MISSED",
-  "result": "RED",
+  "result": "WITHIN_NULL",
+  "result_A9_3": "RED",
   "result_before_audit": null,
+  "rule": "A9.4-N",
   "test_ref": "sweep/anchoring/t22/cross_substrate_sturmian_hamiltonian_run__box_counts.json",
-  "via": "import cross_substrate.sturmian_hamiltonian_run from the archive of fe9176617e13",
-  "void_leaves": [
-   "value[10]",
-   "value[11]",
-   "value[12]",
-   "value[13]",
-   "value[14]",
-   "value[15]",
-   "value[16]",
-   "value[17]"
+  "theta": 3.7106506412439817,
+  "theta_ci95": [
+   3.162742940720242,
+   4.160461144646339
   ],
+  "via": "import cross_substrate.sturmian_hamiltonian_run from the archive of fe9176617e13",
   "why": null,
-  "worst_live_leaf": "value[9]"
+  "worst_leaf": "value[11]"
  },
  "F22:cross_substrate/sturmian_hamiltonian_run.py:793affbba9fa#box_dim": {
-  "D_G": 1.074122223281843,
-  "D_J": 1.2481798238044006,
-  "D_P": 0.9872614715359456,
+  "A9_3": {
+   "D_G": 1.074122223281843,
+   "D_J": 1.2481798238044006,
+   "D_P": 0.9872614715359456,
+   "n_live_leaves": 1,
+   "worst_live_leaf": "value"
+  },
+  "T": 1.074122223281843,
   "anchor": "first",
+  "arms": {
+   "A": {
+    "T": 0.0006880043438639016,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 0.0017739444406861082,
+    "q99_P0": 0.002745290813136993,
+    "ratio": 0.25061255462321375,
+    "result": "WITHIN_NULL",
+    "theta": 0.002745290813136993,
+    "theta_ci95": [
+     0.0025051672435901936,
+     0.0029963626293622037
+    ],
+    "worst_leaf": "value"
+   },
+   "N": {
+    "T": 1.074122223281843,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 3.4187853086333506,
+    "q99_P0": 1.9892472976573266,
+    "ratio": 0.3141824146048002,
+    "result": "WITHIN_NULL",
+    "theta": 3.4187853086333506,
+    "theta_ci95": [
+     2.98279818016538,
+     4.0382215369178756
+    ],
+    "worst_leaf": "value"
+   }
+  },
   "blob": "793affbba9fa",
   "enclosing": "box_dim",
+  "error": null,
+  "frac_G_above": 0.0,
+  "frozen_audit": true,
+  "grading_arm": "N",
   "import_audit": "clean",
   "key": "cross_substrate.sturmian_hamiltonian_run:box_dim",
+  "margin": false,
+  "margin_any_leaf": false,
   "n_live_leaves": 1,
+  "n_red_leaves": 0,
   "on_main": true,
   "path": "cross_substrate/sturmian_hamiltonian_run.py",
+  "q99_C0": 3.4187853086333506,
+  "q99_P0": 1.9892472976573266,
+  "ratio": 0.3141824146048002,
   "record": "MISSED",
-  "result": "RED",
+  "result": "WITHIN_NULL",
+  "result_A9_3": "RED",
   "result_before_audit": null,
+  "rule": "A9.4-N",
   "test_ref": "sweep/anchoring/t22/cross_substrate_sturmian_hamiltonian_run__box_dim.json",
+  "theta": 3.4187853086333506,
+  "theta_ci95": [
+   2.98279818016538,
+   4.0382215369178756
+  ],
   "via": "import cross_substrate.sturmian_hamiltonian_run from the archive of fe9176617e13",
-  "void_leaves": [],
   "why": null,
-  "worst_live_leaf": "value"
+  "worst_leaf": "value"
  },
  "F22:demod_ret1/prior_look/demod_labels_and_ret1_toy.py:83623dd7dbe5#demod": {
   "anchor": "zero",
@@ -1123,49 +3002,152 @@
   "why": "bincount(t/DT) from t = 0 then smoothing (rate for an unfold); branch-only blob, T22 runs at the pin"
  },
  "F22:derivflow/track0_harness.py:363abc4643bc#sigma2": {
-  "D_G": 0.541580538623677,
-  "D_J": 1.3593795674742646,
-  "D_P": 0.08120425527679971,
+  "A9_3": {
+   "D_G": 0.541580538623677,
+   "D_J": 1.3593795674742646,
+   "D_P": 0.08120425527679971,
+   "n_live_leaves": 1,
+   "worst_live_leaf": "L10"
+  },
+  "T": 0.541580538623677,
   "anchor": "first",
+  "arms": {
+   "A": {
+    "T": 0.015557034422723992,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 0.04012864273338917,
+    "q99_P0": 0.14401533503765546,
+    "ratio": 0.10802345749260882,
+    "result": "WITHIN_NULL",
+    "theta": 0.14401533503765546,
+    "theta_ci95": [
+     0.1321438088086716,
+     0.17983340531302794
+    ],
+    "worst_leaf": "L10"
+   },
+   "N": {
+    "T": 0.541580538623677,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 1.6653152454758915,
+    "q99_P0": 0.15530623087450052,
+    "ratio": 0.32521202222520423,
+    "result": "WITHIN_NULL",
+    "theta": 1.6653152454758915,
+    "theta_ci95": [
+     1.4042578940809765,
+     1.8232651022902888
+    ],
+    "worst_leaf": "L10"
+   }
+  },
   "blob": "363abc4643bc",
   "enclosing": "sigma2",
+  "error": null,
+  "frac_G_above": 0.0,
+  "frozen_audit": true,
+  "grading_arm": "N",
   "import_audit": "clean",
   "key": "derivflow.track0_harness:sigma2",
+  "margin": false,
+  "margin_any_leaf": false,
   "n_live_leaves": 1,
+  "n_red_leaves": 0,
   "on_main": true,
   "path": "derivflow/track0_harness.py",
+  "q99_C0": 1.6653152454758915,
+  "q99_P0": 0.15530623087450052,
+  "ratio": 0.32521202222520423,
   "record": "MISSED",
-  "result": "WITHIN_SE",
+  "result": "WITHIN_NULL",
+  "result_A9_3": "WITHIN_SE",
   "result_before_audit": null,
+  "rule": "A9.4-N",
   "test_ref": "sweep/anchoring/t22/derivflow_track0_harness__sigma2.json",
+  "theta": 1.6653152454758915,
+  "theta_ci95": [
+   1.4042578940809765,
+   1.8232651022902888
+  ],
   "via": "import derivflow.track0_harness from the archive of fe9176617e13",
-  "void_leaves": [],
   "why": null,
-  "worst_live_leaf": "L10"
+  "worst_leaf": "L10"
  },
  "F22:extractors.py:7921769519d6#extract_modular_bin_events": {
-  "D_G": 1.5308305678795375,
-  "D_J": 26.094781587676238,
-  "D_P": 0.9713323865393144,
+  "A9_3": {
+   "D_G": 1.5308305678795375,
+   "D_J": 26.094781587676238,
+   "D_P": 0.9713323865393144,
+   "n_live_leaves": 1,
+   "worst_live_leaf": "rtilde"
+  },
+  "T": 2.0406850696314125,
   "anchor": "first",
+  "arms": {
+   "A": {
+    "T": 0.015628902134487144,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 0.03644566691564093,
+    "q99_P0": 0.03081993963466786,
+    "ratio": 0.4288274425232121,
+    "result": "WITHIN_NULL",
+    "theta": 0.03644566691564093,
+    "theta_ci95": [
+     0.030716661652899886,
+     0.04107698796104575
+    ],
+    "worst_leaf": "rtilde"
+   },
+   "N": {
+    "T": 2.0406850696314125,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 4.22143278098709,
+    "q99_P0": 2.978172335406826,
+    "ratio": 0.4834105327514519,
+    "result": "WITHIN_NULL",
+    "theta": 4.22143278098709,
+    "theta_ci95": [
+     3.757932331568191,
+     4.483140452680324
+    ],
+    "worst_leaf": "s2ev10"
+   }
+  },
   "blob": "7921769519d6",
   "enclosing": "extract_modular_bin_events",
+  "error": null,
+  "frac_G_above": 0.0,
+  "frozen_audit": true,
+  "grading_arm": "N",
   "import_audit": "clean",
   "key": "extractors:extract_modular_bin_events",
-  "n_live_leaves": 1,
+  "margin": false,
+  "margin_any_leaf": false,
+  "n_live_leaves": 3,
+  "n_red_leaves": 0,
   "on_main": true,
   "path": "extractors.py",
+  "q99_C0": 4.22143278098709,
+  "q99_P0": 2.978172335406826,
+  "ratio": 0.4834105327514519,
   "record": "MISSED",
-  "result": "RED",
+  "result": "WITHIN_NULL",
+  "result_A9_3": "RED",
   "result_before_audit": null,
+  "rule": "A9.4-N",
   "test_ref": "sweep/anchoring/t22/extractors__extract_modular_bin_events.json",
-  "via": "import extractors from the archive of fe9176617e13",
-  "void_leaves": [
-   "cv",
-   "s2ev10"
+  "theta": 4.22143278098709,
+  "theta_ci95": [
+   3.757932331568191,
+   4.483140452680324
   ],
+  "via": "import extractors from the archive of fe9176617e13",
   "why": null,
-  "worst_live_leaf": "rtilde"
+  "worst_leaf": "s2ev10"
  },
  "F22:fix_gue_generator.py:22670983f21d#per_pll_fano": {
   "anchor": "zero",
@@ -1191,48 +3173,152 @@
   "why": "Fano factor of PLL lock onsets in disjoint windows from sample 0; needs a PLL lock map from a driver run"
  },
  "F22:fullseq/transitions_1d.py:bfd368c91ae6#sigma2": {
-  "D_G": 1.0960704262623508,
-  "D_J": 29.701669090932093,
-  "D_P": 0.1842214889559009,
+  "A9_3": {
+   "D_G": 1.0960704262623508,
+   "D_J": 29.701669090932093,
+   "D_P": 0.1842214889559009,
+   "n_live_leaves": 1,
+   "worst_live_leaf": "L10"
+  },
+  "T": 1.0960704262623508,
   "anchor": "first",
+  "arms": {
+   "A": {
+    "T": 0.03617812761148165,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 0.07741934380500447,
+    "q99_P0": 0.30981006060844135,
+    "ratio": 0.11677518651405573,
+    "result": "WITHIN_NULL",
+    "theta": 0.30981006060844135,
+    "theta_ci95": [
+     0.28383308543808156,
+     0.34975091767531374
+    ],
+    "worst_leaf": "L10"
+   },
+   "N": {
+    "T": 1.0960704262623508,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 2.6724314977318,
+    "q99_P0": 0.33423732245550813,
+    "ratio": 0.41013976492667065,
+    "result": "WITHIN_NULL",
+    "theta": 2.6724314977318,
+    "theta_ci95": [
+     2.5020767443033347,
+     3.0862209025990803
+    ],
+    "worst_leaf": "L10"
+   }
+  },
   "blob": "bfd368c91ae6",
   "enclosing": "sigma2",
+  "error": null,
+  "frac_G_above": 0.0,
+  "frozen_audit": true,
+  "grading_arm": "N",
   "import_audit": "clean",
   "key": "fullseq.transitions_1d:sigma2",
+  "margin": false,
+  "margin_any_leaf": false,
   "n_live_leaves": 1,
+  "n_red_leaves": 0,
   "on_main": true,
   "path": "fullseq/transitions_1d.py",
+  "q99_C0": 2.6724314977318,
+  "q99_P0": 0.33423732245550813,
+  "ratio": 0.41013976492667065,
   "record": "MISSED",
-  "result": "RED",
+  "result": "WITHIN_NULL",
+  "result_A9_3": "RED",
   "result_before_audit": null,
+  "rule": "A9.4-N",
   "test_ref": "sweep/anchoring/t22/fullseq_transitions_1d__sigma2.json",
+  "theta": 2.6724314977318,
+  "theta_ci95": [
+   2.5020767443033347,
+   3.0862209025990803
+  ],
   "via": "import fullseq.transitions_1d from the archive of fe9176617e13",
-  "void_leaves": [],
   "why": null,
-  "worst_live_leaf": "L10"
+  "worst_leaf": "L10"
  },
  "F22:holonomy/transitions.py:e3afd3c256ce#sigma2_at": {
-  "D_G": 1.0960704262623508,
-  "D_J": 29.701669090932093,
-  "D_P": 0.1842214889559009,
+  "A9_3": {
+   "D_G": 1.0960704262623508,
+   "D_J": 29.701669090932093,
+   "D_P": 0.1842214889559009,
+   "n_live_leaves": 1,
+   "worst_live_leaf": "value"
+  },
+  "T": 1.0960704262623508,
   "anchor": "first",
+  "arms": {
+   "A": {
+    "T": 0.03617812761148165,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 0.07741934380500447,
+    "q99_P0": 0.30981006060844135,
+    "ratio": 0.11677518651405573,
+    "result": "WITHIN_NULL",
+    "theta": 0.30981006060844135,
+    "theta_ci95": [
+     0.28381539657215527,
+     0.34975091767531374
+    ],
+    "worst_leaf": "value"
+   },
+   "N": {
+    "T": 1.0960704262623508,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 2.6724314977318,
+    "q99_P0": 0.33423732245550813,
+    "ratio": 0.41013976492667065,
+    "result": "WITHIN_NULL",
+    "theta": 2.6724314977318,
+    "theta_ci95": [
+     2.495818609968002,
+     3.095563105402116
+    ],
+    "worst_leaf": "value"
+   }
+  },
   "blob": "e3afd3c256ce",
   "enclosing": "sigma2_at",
-  "import_audit": [
-   "observer_b: /home/combust/fmexplorer/criticality_tool/bridge/observer_b.py"
-  ],
+  "error": null,
+  "frac_G_above": 0.0,
+  "frozen_audit": true,
+  "grading_arm": "N",
+  "import_audit": "clean",
   "key": "holonomy.transitions:sigma2_at",
+  "margin": false,
+  "margin_any_leaf": false,
   "n_live_leaves": 1,
+  "n_red_leaves": 0,
   "on_main": true,
   "path": "holonomy/transitions.py",
+  "q99_C0": 2.6724314977318,
+  "q99_P0": 0.33423732245550813,
+  "ratio": 0.41013976492667065,
   "record": "MISSED",
-  "result": "UNTESTABLE",
-  "result_before_audit": "RED",
+  "result": "WITHIN_NULL",
+  "result_A9_3": "RED",
+  "result_before_audit": null,
+  "rule": "A9.4-N",
   "test_ref": "sweep/anchoring/t22/holonomy_transitions__sigma2_at.json",
+  "theta": 2.6724314977318,
+  "theta_ci95": [
+   2.495818609968002,
+   3.095563105402116
+  ],
   "via": "import holonomy.transitions from the archive of fe9176617e13",
-  "void_leaves": [],
-  "why": "import audit: modules resolved outside the archive / stdlib / venv (T17-self rule)",
-  "worst_live_leaf": "value"
+  "why": null,
+  "worst_leaf": "value"
  },
  "F22:intermittency.py:fdf0ccbc320e#analyze_lock_map": {
   "anchor": "zero",
@@ -1246,29 +3332,78 @@
   "why": "Fano factor of PLL lock onsets in disjoint windows from sample 0; needs a PLL lock map from a driver run"
  },
  "F22:intermittency.py:fdf0ccbc320e#fano_factor": {
-  "D_G": 1.4610249635088295,
-  "D_J": 1.9591793788175291,
-  "D_P": 0.02944652253827825,
+  "A9_3": {
+   "D_G": 1.4610249635088295,
+   "D_J": 1.9591793788175291,
+   "D_P": 0.02944652253827825,
+   "n_live_leaves": 6,
+   "worst_live_leaf": "mean_count[2]"
+  },
+  "T": 2.188463184568903,
   "anchor": "zero",
+  "arms": {
+   "A": {
+    "T": 0.025757344541185778,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 0.06196641928859701,
+    "q99_P0": 0.09707186149104277,
+    "ratio": 0.2653430576641668,
+    "result": "WITHIN_NULL",
+    "theta": 0.09707186149104277,
+    "theta_ci95": [
+     0.08817734579381571,
+     0.11027796860213201
+    ],
+    "worst_leaf": "F[0]"
+   },
+   "N": {
+    "T": 2.188463184568903,
+    "frac_G_above": 0.05,
+    "margin": false,
+    "q99_C0": 3.7207347662419203,
+    "q99_P0": 2.3792840210249238,
+    "ratio": 0.5881803788931,
+    "result": "WITHIN_NULL",
+    "theta": 3.7207347662419203,
+    "theta_ci95": [
+     3.205338650967315,
+     4.048465412188899
+    ],
+    "worst_leaf": "F[1]"
+   }
+  },
   "blob": "fdf0ccbc320e",
   "enclosing": "fano_factor",
+  "error": null,
+  "frac_G_above": 0.05,
+  "frozen_audit": true,
+  "grading_arm": "N",
   "import_audit": "clean",
   "key": "intermittency:fano_factor",
-  "n_live_leaves": 6,
+  "margin": false,
+  "margin_any_leaf": false,
+  "n_live_leaves": 9,
+  "n_red_leaves": 0,
   "on_main": true,
   "path": "intermittency.py",
+  "q99_C0": 3.7207347662419203,
+  "q99_P0": 2.3792840210249238,
+  "ratio": 0.5881803788931,
   "record": "MISSED",
-  "result": "RED",
+  "result": "WITHIN_NULL",
+  "result_A9_3": "RED",
   "result_before_audit": null,
+  "rule": "A9.4-N",
   "test_ref": "sweep/anchoring/t22/intermittency__fano_factor.json",
-  "via": "import intermittency from the archive of fe9176617e13",
-  "void_leaves": [
-   "F[0]",
-   "F[1]",
-   "var_count[1]"
+  "theta": 3.7207347662419203,
+  "theta_ci95": [
+   3.205338650967315,
+   4.048465412188899
   ],
+  "via": "import intermittency from the archive of fe9176617e13",
   "why": null,
-  "worst_live_leaf": "mean_count[2]"
+  "worst_leaf": "F[1]"
  },
  "F22:intermittency.py:fdf0ccbc320e#fast_sweep_summary": {
   "anchor": "zero",
@@ -1282,70 +3417,152 @@
   "why": "Fano factor of PLL lock onsets in disjoint windows from sample 0; needs a PLL lock map from a driver run"
  },
  "F22:lcap/policy_rederive.py:d34133b760f5#sigma2_curves": {
-  "D_G": 1.5164448119175098,
-  "D_J": 1.3458239023991716,
-  "D_P": 0.6407124359266652,
+  "A9_3": {
+   "D_G": 1.5164448119175098,
+   "D_J": 1.3458239023991716,
+   "D_P": 0.6407124359266652,
+   "n_live_leaves": 8,
+   "worst_live_leaf": "value[2]"
+  },
+  "T": 1.3143883564090189,
   "anchor": "first",
+  "arms": {
+   "A": {
+    "T": 0.05123746867167908,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 0.1010983082706766,
+    "q99_P0": 0.4368773809523816,
+    "ratio": 0.11728112029966554,
+    "result": "WITHIN_NULL",
+    "theta": 0.4368773809523816,
+    "theta_ci95": [
+     0.3666158521303247,
+     0.468170426065162
+    ],
+    "worst_leaf": "value[0]"
+   },
+   "N": {
+    "T": 1.3143883564090189,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 3.093375646381544,
+    "q99_P0": 1.928845860769443,
+    "ratio": 0.42490421683720053,
+    "result": "WITHIN_NULL",
+    "theta": 3.093375646381544,
+    "theta_ci95": [
+     2.880217407218325,
+     3.8337952430608073
+    ],
+    "worst_leaf": "value[0]"
+   }
+  },
   "blob": "d34133b760f5",
   "enclosing": "sigma2_curves",
-  "import_audit": [
-   "universality: /home/combust/fmexplorer/criticality_tool/universality.py",
-   "phase35a.unfold_rotnum: /home/combust/fmexplorer/criticality_tool/phase35a/unfold_rotnum.py",
-   "maass_loader: /home/combust/fmexplorer/criticality_tool/phase34e/maass_loader.py",
-   "phase34e.run_berry_robnik: /home/combust/fmexplorer/criticality_tool/phase34e/run_berry_robnik.py",
-   "axes: /home/combust/fmexplorer/criticality_tool/cross_substrate/axes.py",
-   "instrument_confound: /home/combust/fmexplorer/criticality_tool/cross_substrate/instrument_confound.py",
-   "extractors: /home/combust/fmexplorer/criticality_tool/extractors.py",
-   "surrogates: /home/combust/fmexplorer/criticality_tool/surrogates.py",
-   "longrange_discriminator: /home/combust/fmexplorer/criticality_tool/cross_substrate/longrange_discriminator.py",
-   "gate_probe: /home/combust/fmexplorer/criticality_tool/rigidgate/gate_probe.py",
-   "policy: /home/combust/fmexplorer/criticality_tool/lcap/policy.py"
-  ],
+  "error": null,
+  "frac_G_above": 0.0,
+  "frozen_audit": true,
+  "grading_arm": "N",
+  "import_audit": "clean",
   "key": "lcap.policy_rederive:sigma2_curves",
+  "margin": false,
+  "margin_any_leaf": false,
   "n_live_leaves": 8,
+  "n_red_leaves": 0,
   "on_main": true,
   "path": "lcap/policy_rederive.py",
+  "q99_C0": 3.093375646381544,
+  "q99_P0": 1.928845860769443,
+  "ratio": 0.42490421683720053,
   "record": "MISSED",
-  "result": "UNTESTABLE",
-  "result_before_audit": "RED",
+  "result": "WITHIN_NULL",
+  "result_A9_3": "RED",
+  "result_before_audit": null,
+  "rule": "A9.4-N",
   "test_ref": "sweep/anchoring/t22/lcap_policy_rederive__sigma2_curves.json",
+  "theta": 3.093375646381544,
+  "theta_ci95": [
+   2.880217407218325,
+   3.8337952430608073
+  ],
   "via": "import lcap.policy_rederive from the archive of fe9176617e13",
-  "void_leaves": [],
-  "why": "import audit: modules resolved outside the archive / stdlib / venv (T17-self rule)",
-  "worst_live_leaf": "value[2]"
+  "why": null,
+  "worst_leaf": "value[0]"
  },
  "F22:lcap/policy_rederive60.py:ce1609528bdd#sigma2_curves": {
-  "D_G": 1.5164448119175098,
-  "D_J": 1.3458239023991716,
-  "D_P": 0.6407124359266652,
+  "A9_3": {
+   "D_G": 1.5164448119175098,
+   "D_J": 1.3458239023991716,
+   "D_P": 0.6407124359266652,
+   "n_live_leaves": 8,
+   "worst_live_leaf": "value[2]"
+  },
+  "T": 1.3143883564090189,
   "anchor": "first",
+  "arms": {
+   "A": {
+    "T": 0.05123746867167908,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 0.1010983082706766,
+    "q99_P0": 0.4368773809523816,
+    "ratio": 0.11728112029966554,
+    "result": "WITHIN_NULL",
+    "theta": 0.4368773809523816,
+    "theta_ci95": [
+     0.3666158521303247,
+     0.468170426065162
+    ],
+    "worst_leaf": "value[0]"
+   },
+   "N": {
+    "T": 1.3143883564090189,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 3.093375646381544,
+    "q99_P0": 1.928845860769443,
+    "ratio": 0.42490421683720053,
+    "result": "WITHIN_NULL",
+    "theta": 3.093375646381544,
+    "theta_ci95": [
+     2.880217407218325,
+     3.8337952430608073
+    ],
+    "worst_leaf": "value[0]"
+   }
+  },
   "blob": "ce1609528bdd",
   "enclosing": "sigma2_curves",
-  "import_audit": [
-   "universality: /home/combust/fmexplorer/criticality_tool/universality.py",
-   "phase35a.unfold_rotnum: /home/combust/fmexplorer/criticality_tool/phase35a/unfold_rotnum.py",
-   "maass_loader: /home/combust/fmexplorer/criticality_tool/phase34e/maass_loader.py",
-   "phase34e.run_berry_robnik: /home/combust/fmexplorer/criticality_tool/phase34e/run_berry_robnik.py",
-   "axes: /home/combust/fmexplorer/criticality_tool/cross_substrate/axes.py",
-   "instrument_confound: /home/combust/fmexplorer/criticality_tool/cross_substrate/instrument_confound.py",
-   "extractors: /home/combust/fmexplorer/criticality_tool/extractors.py",
-   "surrogates: /home/combust/fmexplorer/criticality_tool/surrogates.py",
-   "longrange_discriminator: /home/combust/fmexplorer/criticality_tool/cross_substrate/longrange_discriminator.py",
-   "gate_probe: /home/combust/fmexplorer/criticality_tool/rigidgate/gate_probe.py",
-   "policy: /home/combust/fmexplorer/criticality_tool/lcap/policy.py"
-  ],
+  "error": null,
+  "frac_G_above": 0.0,
+  "frozen_audit": true,
+  "grading_arm": "N",
+  "import_audit": "clean",
   "key": "lcap.policy_rederive60:sigma2_curves",
+  "margin": false,
+  "margin_any_leaf": false,
   "n_live_leaves": 8,
+  "n_red_leaves": 0,
   "on_main": true,
   "path": "lcap/policy_rederive60.py",
+  "q99_C0": 3.093375646381544,
+  "q99_P0": 1.928845860769443,
+  "ratio": 0.42490421683720053,
   "record": "MISSED",
-  "result": "UNTESTABLE",
-  "result_before_audit": "RED",
+  "result": "WITHIN_NULL",
+  "result_A9_3": "RED",
+  "result_before_audit": null,
+  "rule": "A9.4-N",
   "test_ref": "sweep/anchoring/t22/lcap_policy_rederive60__sigma2_curves.json",
+  "theta": 3.093375646381544,
+  "theta_ci95": [
+   2.880217407218325,
+   3.8337952430608073
+  ],
   "via": "import lcap.policy_rederive60 from the archive of fe9176617e13",
-  "void_leaves": [],
-  "why": "import audit: modules resolved outside the archive / stdlib / venv (T17-self rule)",
-  "worst_live_leaf": "value[2]"
+  "why": null,
+  "worst_leaf": "value[0]"
  },
  "F22:lightcurve_modulated_surrogate.py:c4aeebc61c16#empirical_lightcurve": {
   "anchor": "first",
@@ -1359,25 +3576,78 @@
   "why": "count bins from int(min) at bin_us then smoothing; returns a lightcurve whose length follows the span; consumer is the surrogate generator"
  },
  "F22:phase22a/ars_classify.py:82ea8a494521#unfold_unit_mean_windowed": {
-  "D_G": 0.3994076391733295,
-  "D_J": 0.4862449265004729,
-  "D_P": 0.18155854827020268,
+  "A9_3": {
+   "D_G": 0.3994076391733295,
+   "D_J": 0.4862449265004729,
+   "D_P": 0.18155854827020268,
+   "n_live_leaves": 3,
+   "worst_live_leaf": "s2ev10"
+  },
+  "T": 0.3994076391733295,
   "anchor": "index",
+  "arms": {
+   "A": {
+    "T": 0.0004007198787711608,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 0.0011594351618730541,
+    "q99_P0": 0.0012966148699216481,
+    "ratio": 0.309050812285822,
+    "result": "WITHIN_NULL",
+    "theta": 0.0012966148699216481,
+    "theta_ci95": [
+     0.0012313650781525243,
+     0.0015701892576513443
+    ],
+    "worst_leaf": "rtilde"
+   },
+   "N": {
+    "T": 0.3994076391733295,
+    "frac_G_above": 0.05,
+    "margin": false,
+    "q99_C0": 0.7423136978427429,
+    "q99_P0": 0.3662396434221836,
+    "ratio": 0.5380577515059447,
+    "result": "WITHIN_NULL",
+    "theta": 0.7423136978427429,
+    "theta_ci95": [
+     0.626834719160603,
+     0.8681584719272755
+    ],
+    "worst_leaf": "s2ev10"
+   }
+  },
   "blob": "82ea8a494521",
   "enclosing": "unfold_unit_mean_windowed",
+  "error": null,
+  "frac_G_above": 0.05,
+  "frozen_audit": true,
+  "grading_arm": "N",
   "import_audit": "clean",
   "key": "phase22a.ars_classify:unfold_unit_mean_windowed",
+  "margin": false,
+  "margin_any_leaf": false,
   "n_live_leaves": 3,
+  "n_red_leaves": 0,
   "on_main": true,
   "path": "phase22a/ars_classify.py",
+  "q99_C0": 0.7423136978427429,
+  "q99_P0": 0.3662396434221836,
+  "ratio": 0.5380577515059447,
   "record": "MISSED",
-  "result": "WITHIN_SE",
+  "result": "WITHIN_NULL",
+  "result_A9_3": "WITHIN_SE",
   "result_before_audit": null,
+  "rule": "A9.4-N",
   "test_ref": "sweep/anchoring/t22/phase22a_ars_classify__unfold_unit_mean_windowed.json",
+  "theta": 0.7423136978427429,
+  "theta_ci95": [
+   0.626834719160603,
+   0.8681584719272755
+  ],
   "via": "import phase22a.ars_classify from the archive of fe9176617e13",
-  "void_leaves": [],
   "why": null,
-  "worst_live_leaf": "s2ev10"
+  "worst_leaf": "s2ev10"
  },
  "F22:phase28/analysis1_spatial_scale_neuropixels.py:5c7f2ea17ed8#per_unit_binned_spikes": {
   "anchor": "zero",
@@ -1490,25 +3760,78 @@
   "why": "windows w*win_dur from the recording origin, events re-origined to each window start and read by p-adic v4 (a residue statistic); driver needs recording data"
  },
  "F22:phase32b/per_cell_decomposition.py:c605ca404619#per_cell_per_window_p7": {
-  "D_G": 2.016927874324294,
-  "D_J": 0.5795250270465951,
-  "D_P": 0.6144431799761506,
+  "A9_3": {
+   "D_G": 2.016927874324294,
+   "D_J": 0.5795250270465951,
+   "D_P": 0.6144431799761506,
+   "n_live_leaves": 7,
+   "worst_live_leaf": "per_window_z[0]"
+  },
+  "T": 1.3419939892930135,
   "anchor": "zero",
+  "arms": {
+   "A": {
+    "T": 0.2,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 0.4,
+    "q99_P0": 0.4,
+    "ratio": 0.5,
+    "result": "WITHIN_NULL",
+    "theta": 0.4,
+    "theta_ci95": [
+     0.4,
+     0.4
+    ],
+    "worst_leaf": "frac_z_gt2"
+   },
+   "N": {
+    "T": 1.3419939892930135,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 2.947574702633996,
+    "q99_P0": 2.4291306380966917,
+    "ratio": 0.45528752438192255,
+    "result": "WITHIN_NULL",
+    "theta": 2.947574702633996,
+    "theta_ci95": [
+     2.702174083457911,
+     3.222494885145407
+    ],
+    "worst_leaf": "frac_z_gt2"
+   }
+  },
   "blob": "c605ca404619",
   "enclosing": "per_cell_per_window_p7",
+  "error": null,
+  "frac_G_above": 0.0,
+  "frozen_audit": true,
+  "grading_arm": "N",
   "import_audit": "clean",
   "key": "phase32b.per_cell_decomposition:per_cell_per_window_p7",
+  "margin": false,
+  "margin_any_leaf": false,
   "n_live_leaves": 7,
+  "n_red_leaves": 0,
   "on_main": true,
   "path": "phase32b/per_cell_decomposition.py",
+  "q99_C0": 2.947574702633996,
+  "q99_P0": 2.4291306380966917,
+  "ratio": 0.45528752438192255,
   "record": "MISSED",
-  "result": "RED",
+  "result": "WITHIN_NULL",
+  "result_A9_3": "RED",
   "result_before_audit": null,
+  "rule": "A9.4-N",
   "test_ref": "sweep/anchoring/t22/phase32b_per_cell_decomposition__per_cell_per_window_p7.json",
+  "theta": 2.947574702633996,
+  "theta_ci95": [
+   2.702174083457911,
+   3.222494885145407
+  ],
   "via": "import phase32b.per_cell_decomposition from the archive of fe9176617e13",
-  "void_leaves": [],
   "why": null,
-  "worst_live_leaf": "per_window_z[0]"
+  "worst_leaf": "frac_z_gt2"
  },
  "F22:phase38/reliability_ledger.py:37b784c3e7ad#_cell": {
   "anchor": "zero",
@@ -1522,82 +3845,227 @@
   "why": "windows w*win_dur from the recording origin, events re-origined to each window start and read by p-adic v4 (a residue statistic); driver needs recording data"
  },
  "F22:rf_lenses/threadA_wiener_khinchin.py:d5e4fa76493b#rate_variability": {
-  "D_G": 1.277321252203736,
-  "D_J": 2.115999276005702,
-  "D_P": 0.21583605590009047,
+  "A9_3": {
+   "D_G": 1.277321252203736,
+   "D_J": 2.115999276005702,
+   "D_P": 0.21583605590009047,
+   "n_live_leaves": 1,
+   "worst_live_leaf": "value"
+  },
+  "T": 1.2773212522037363,
   "anchor": "first",
+  "arms": {
+   "A": {
+    "T": 0.0029225141112333135,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 0.009100300281607712,
+    "q99_P0": 0.011888403390245115,
+    "ratio": 0.24582898269008496,
+    "result": "WITHIN_NULL",
+    "theta": 0.011888403390245115,
+    "theta_ci95": [
+     0.00996758504586299,
+     0.013969223016544574
+    ],
+    "worst_leaf": "value"
+   },
+   "N": {
+    "T": 1.2773212522037363,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 2.9232858138336812,
+    "q99_P0": 0.6757149995697077,
+    "ratio": 0.43694709773473034,
+    "result": "WITHIN_NULL",
+    "theta": 2.9232858138336812,
+    "theta_ci95": [
+     2.552718374594099,
+     3.1523535657707686
+    ],
+    "worst_leaf": "value"
+   }
+  },
   "blob": "d5e4fa76493b",
   "enclosing": "rate_variability",
-  "import_audit": [
-   "scanner: /home/combust/fmexplorer/riemann_explorer/scanner.py"
-  ],
+  "error": null,
+  "frac_G_above": 0.0,
+  "frozen_audit": true,
+  "grading_arm": "N",
+  "import_audit": "clean",
   "key": "rf_lenses.threadA_wiener_khinchin:rate_variability",
+  "margin": false,
+  "margin_any_leaf": false,
   "n_live_leaves": 1,
+  "n_red_leaves": 0,
   "on_main": true,
   "path": "rf_lenses/threadA_wiener_khinchin.py",
+  "q99_C0": 2.9232858138336812,
+  "q99_P0": 0.6757149995697077,
+  "ratio": 0.43694709773473034,
   "record": "MISSED",
-  "result": "UNTESTABLE",
-  "result_before_audit": "RED",
+  "result": "WITHIN_NULL",
+  "result_A9_3": "RED",
+  "result_before_audit": null,
+  "rule": "A9.4-N",
   "test_ref": "sweep/anchoring/t22/rf_lenses_threadA_wiener_khinchin__rate_variability.json",
-  "via": "import rf_lenses.threadA_wiener_khinchin from the archive of fe9176617e13",
-  "void_leaves": [],
-  "why": "import audit: modules resolved outside the archive / stdlib / venv (T17-self rule)",
-  "worst_live_leaf": "value"
+  "theta": 2.9232858138336812,
+  "theta_ci95": [
+   2.552718374594099,
+   3.1523535657707686
+  ],
+  "via": "A5 verbatim def from fe9176617e13:rf_lenses/threadA_wiener_khinchin.py (file sha256 0cf5a0f27781c856)",
+  "why": null,
+  "worst_leaf": "value"
  },
  "F22:rf_lenses/threadA_wiener_khinchin.py:de976eb816b0#rate_variability": {
-  "D_G": 1.277321252203736,
-  "D_J": 2.115999276005702,
-  "D_P": 0.21583605590009047,
+  "A9_3": {
+   "D_G": 1.277321252203736,
+   "D_J": 2.115999276005702,
+   "D_P": 0.21583605590009047,
+   "n_live_leaves": 1,
+   "worst_live_leaf": "value"
+  },
+  "T": 1.2773212522037363,
   "anchor": "first",
+  "arms": {
+   "A": {
+    "T": 0.0029225141112333135,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 0.009100300281607712,
+    "q99_P0": 0.011888403390245115,
+    "ratio": 0.24582898269008496,
+    "result": "WITHIN_NULL",
+    "theta": 0.011888403390245115,
+    "theta_ci95": [
+     0.00996758504586299,
+     0.013969223016544574
+    ],
+    "worst_leaf": "value"
+   },
+   "N": {
+    "T": 1.2773212522037363,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 2.9232858138336812,
+    "q99_P0": 0.6757149995697077,
+    "ratio": 0.43694709773473034,
+    "result": "WITHIN_NULL",
+    "theta": 2.9232858138336812,
+    "theta_ci95": [
+     2.552718374594099,
+     3.1523535657707686
+    ],
+    "worst_leaf": "value"
+   }
+  },
   "blob": "de976eb816b0",
   "enclosing": "rate_variability",
-  "import_audit": [
-   "scanner: /home/combust/fmexplorer/riemann_explorer/scanner.py"
-  ],
+  "error": null,
+  "frac_G_above": 0.0,
+  "frozen_audit": true,
+  "grading_arm": "N",
+  "import_audit": "clean",
   "inherited_from": "rf_lenses/threadA_wiener_khinchin.py:d5e4fa76493b",
   "key": "rf_lenses.threadA_wiener_khinchin:rate_variability",
+  "margin": false,
+  "margin_any_leaf": false,
   "n_live_leaves": 1,
+  "n_red_leaves": 0,
   "on_main": false,
   "path": "rf_lenses/threadA_wiener_khinchin.py",
+  "q99_C0": 2.9232858138336812,
+  "q99_P0": 0.6757149995697077,
+  "ratio": 0.43694709773473034,
   "record": "MISSED",
-  "result": "UNTESTABLE",
-  "result_before_audit": "RED",
+  "result": "WITHIN_NULL",
+  "result_A9_3": "RED",
+  "result_before_audit": null,
+  "rule": "A9.4-N",
   "test_ref": "sweep/anchoring/t22/rf_lenses_threadA_wiener_khinchin__rate_variability.json",
-  "via": "import rf_lenses.threadA_wiener_khinchin from the archive of fe9176617e13",
-  "void_leaves": [],
-  "why": "import audit: modules resolved outside the archive / stdlib / venv (T17-self rule)",
-  "worst_live_leaf": "value"
+  "theta": 2.9232858138336812,
+  "theta_ci95": [
+   2.552718374594099,
+   3.1523535657707686
+  ],
+  "via": "A5 verbatim def from fe9176617e13:rf_lenses/threadA_wiener_khinchin.py (file sha256 0cf5a0f27781c856)",
+  "why": null,
+  "worst_leaf": "value"
  },
  "F22:rigidgate/gate_probe.py:8d5041ecccd5#sigma2": {
-  "D_G": 1.303063681371538,
-  "D_J": 1.9341852667552244,
-  "D_P": 0.5383653778207804,
+  "A9_3": {
+   "D_G": 1.303063681371538,
+   "D_J": 1.9341852667552244,
+   "D_P": 0.5383653778207804,
+   "n_live_leaves": 1,
+   "worst_live_leaf": "L10"
+  },
+  "T": 1.3030636813715382,
   "anchor": "first",
+  "arms": {
+   "A": {
+    "T": 0.09213015484435955,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 0.2482334209059787,
+    "q99_P0": 1.4169513893220171,
+    "ratio": 0.06501998271686793,
+    "result": "WITHIN_NULL",
+    "theta": 1.4169513893220171,
+    "theta_ci95": [
+     1.2470249183982176,
+     1.98598362855609
+    ],
+    "worst_leaf": "L10"
+   },
+   "N": {
+    "T": 1.3030636813715382,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 3.3084097052315626,
+    "q99_P0": 1.276994357963743,
+    "ratio": 0.3938640608238495,
+    "result": "WITHIN_NULL",
+    "theta": 3.3084097052315626,
+    "theta_ci95": [
+     2.957383492786871,
+     3.716705660306371
+    ],
+    "worst_leaf": "L10"
+   }
+  },
   "blob": "8d5041ecccd5",
   "enclosing": "sigma2",
-  "import_audit": [
-   "universality: /home/combust/fmexplorer/criticality_tool/universality.py",
-   "phase35a.unfold_rotnum: /home/combust/fmexplorer/criticality_tool/phase35a/unfold_rotnum.py",
-   "maass_loader: /home/combust/fmexplorer/criticality_tool/phase34e/maass_loader.py",
-   "phase34e.run_berry_robnik: /home/combust/fmexplorer/criticality_tool/phase34e/run_berry_robnik.py",
-   "axes: /home/combust/fmexplorer/criticality_tool/cross_substrate/axes.py",
-   "instrument_confound: /home/combust/fmexplorer/criticality_tool/cross_substrate/instrument_confound.py",
-   "extractors: /home/combust/fmexplorer/criticality_tool/extractors.py",
-   "surrogates: /home/combust/fmexplorer/criticality_tool/surrogates.py",
-   "longrange_discriminator: /home/combust/fmexplorer/criticality_tool/cross_substrate/longrange_discriminator.py"
-  ],
+  "error": null,
+  "frac_G_above": 0.0,
+  "frozen_audit": true,
+  "grading_arm": "N",
+  "import_audit": "clean",
   "key": "rigidgate.gate_probe:sigma2",
+  "margin": false,
+  "margin_any_leaf": false,
   "n_live_leaves": 1,
+  "n_red_leaves": 0,
   "on_main": true,
   "path": "rigidgate/gate_probe.py",
+  "q99_C0": 3.3084097052315626,
+  "q99_P0": 1.276994357963743,
+  "ratio": 0.3938640608238495,
   "record": "MISSED",
-  "result": "UNTESTABLE",
-  "result_before_audit": "RED",
+  "result": "WITHIN_NULL",
+  "result_A9_3": "RED",
+  "result_before_audit": null,
+  "rule": "A9.4-N",
   "test_ref": "sweep/anchoring/t22/rigidgate_gate_probe__sigma2.json",
+  "theta": 3.3084097052315626,
+  "theta_ci95": [
+   2.957383492786871,
+   3.716705660306371
+  ],
   "via": "import rigidgate.gate_probe from the archive of fe9176617e13",
-  "void_leaves": [],
-  "why": "import audit: modules resolved outside the archive / stdlib / venv (T17-self rule)",
-  "worst_live_leaf": "L10"
+  "why": null,
+  "worst_leaf": "L10"
  },
  "F22:run_calibration.py:01206e2dec7b#per_pll_stats": {
   "anchor": "zero",
@@ -1715,90 +4183,300 @@
   "why": "Fano factor of PLL lock onsets in disjoint windows from sample 0; needs a PLL lock map from a driver run"
  },
  "F22:run_primes_scaling.py:d20f2760af7a#fano_scaling_row": {
-  "D_G": 1.4977803004363284,
-  "D_J": 1.900982699382261,
-  "D_P": 0.21551372493187365,
+  "A9_3": {
+   "D_G": 1.4977803004363284,
+   "D_J": 1.900982699382261,
+   "D_P": 0.21551372493187365,
+   "n_live_leaves": 2,
+   "worst_live_leaf": "F20"
+  },
+  "T": 1.4977803004363284,
   "anchor": "first",
+  "arms": {
+   "A": {
+    "T": 0.02552812996704304,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 0.05376250000000001,
+    "q99_P0": 0.08498618062448458,
+    "ratio": 0.3003797767997161,
+    "result": "WITHIN_NULL",
+    "theta": 0.08498618062448458,
+    "theta_ci95": [
+     0.08061839892076111,
+     0.10368519675203003
+    ],
+    "worst_leaf": "F1"
+   },
+   "N": {
+    "T": 1.4977803004363284,
+    "frac_G_above": 0.05,
+    "margin": false,
+    "q99_C0": 2.9211481482058717,
+    "q99_P0": 1.034917335816185,
+    "ratio": 0.512736850185515,
+    "result": "WITHIN_NULL",
+    "theta": 2.9211481482058717,
+    "theta_ci95": [
+     2.6359078026797156,
+     3.3294598946509706
+    ],
+    "worst_leaf": "F20"
+   }
+  },
   "blob": "d20f2760af7a",
   "enclosing": "fano_scaling_row",
+  "error": null,
+  "frac_G_above": 0.05,
+  "frozen_audit": true,
+  "grading_arm": "N",
   "import_audit": "clean",
   "key": "A5:run_primes_scaling.py:fano_scaling_row",
-  "n_live_leaves": 2,
+  "margin": false,
+  "margin_any_leaf": false,
+  "n_live_leaves": 3,
+  "n_red_leaves": 0,
   "on_main": true,
   "path": "run_primes_scaling.py",
+  "q99_C0": 2.9211481482058717,
+  "q99_P0": 1.034917335816185,
+  "ratio": 0.512736850185515,
   "record": "MISSED",
-  "result": "RED",
+  "result": "WITHIN_NULL",
+  "result_A9_3": "RED",
   "result_before_audit": null,
+  "rule": "A9.4-N",
   "test_ref": "sweep/anchoring/t22/A5__run_primes_scaling_py__fano_scaling_row.json",
-  "via": "A5 verbatim def from fe9176617e13:run_primes_scaling.py (file sha256 f187895f775626b0)",
-  "void_leaves": [
-   "F1"
+  "theta": 2.9211481482058717,
+  "theta_ci95": [
+   2.6359078026797156,
+   3.3294598946509706
   ],
+  "via": "A5 verbatim def from fe9176617e13:run_primes_scaling.py (file sha256 f187895f775626b0)",
   "why": null,
-  "worst_live_leaf": "F20"
+  "worst_leaf": "F20"
  },
  "F22:sessionK/nns_stats.py:8ed6d91e1202#delta3": {
-  "D_G": 0.18140105179372099,
-  "D_J": 0.32072226667034087,
-  "D_P": 0.15074274691186954,
+  "A9_3": {
+   "D_G": 0.18140105179372099,
+   "D_J": 0.32072226667034087,
+   "D_P": 0.15074274691186954,
+   "n_live_leaves": 1,
+   "worst_live_leaf": "value"
+  },
+  "T": 0.18140105179372099,
   "anchor": "first",
+  "arms": {
+   "A": {
+    "T": 0.0006269401361493482,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 0.0023902672842095857,
+    "q99_P0": 0.021220083105194996,
+    "ratio": 0.029544659794280625,
+    "result": "WITHIN_NULL",
+    "theta": 0.021220083105194996,
+    "theta_ci95": [
+     0.018311474230471594,
+     0.022629707883721206
+    ],
+    "worst_leaf": "value"
+   },
+   "N": {
+    "T": 0.18140105179372099,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 0.6169835711970378,
+    "q99_P0": 0.5989540677419464,
+    "ratio": 0.2940127748325236,
+    "result": "WITHIN_NULL",
+    "theta": 0.6169835711970378,
+    "theta_ci95": [
+     0.5721466492169104,
+     0.6980474337767055
+    ],
+    "worst_leaf": "value"
+   }
+  },
   "blob": "8ed6d91e1202",
   "enclosing": "delta3",
+  "error": null,
+  "frac_G_above": 0.0,
+  "frozen_audit": true,
+  "grading_arm": "N",
   "import_audit": "clean",
   "key": "sessionK.nns_stats:delta3",
+  "margin": false,
+  "margin_any_leaf": false,
   "n_live_leaves": 1,
+  "n_red_leaves": 0,
   "on_main": true,
   "path": "sessionK/nns_stats.py",
+  "q99_C0": 0.6169835711970378,
+  "q99_P0": 0.5989540677419464,
+  "ratio": 0.2940127748325236,
   "record": "MISSED",
-  "result": "WITHIN_SE",
+  "result": "WITHIN_NULL",
+  "result_A9_3": "WITHIN_SE",
   "result_before_audit": null,
+  "rule": "A9.4-N",
   "test_ref": "sweep/anchoring/t22/sessionK_nns_stats__delta3.json",
+  "theta": 0.6169835711970378,
+  "theta_ci95": [
+   0.5721466492169104,
+   0.6980474337767055
+  ],
   "via": "import sessionK.nns_stats from the archive of fe9176617e13",
-  "void_leaves": [],
   "why": null,
-  "worst_live_leaf": "value"
+  "worst_leaf": "value"
  },
  "F22:sessionK/nns_stats.py:8ed6d91e1202#number_variance": {
-  "D_G": 1.5288046141750937,
-  "D_J": 1.8758841376239168,
-  "D_P": 0.39706754968621966,
+  "A9_3": {
+   "D_G": 1.5288046141750937,
+   "D_J": 1.8758841376239168,
+   "D_P": 0.39706754968621966,
+   "n_live_leaves": 1,
+   "worst_live_leaf": "value"
+  },
+  "T": 1.5288046141750935,
   "anchor": "first",
+  "arms": {
+   "A": {
+    "T": 0.05451127819548873,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 0.12204179197994962,
+    "q99_P0": 0.7092867794486208,
+    "ratio": 0.07685365042030563,
+    "result": "WITHIN_NULL",
+    "theta": 0.7092867794486208,
+    "theta_ci95": [
+     0.6158583959899732,
+     0.7379448621553877
+    ],
+    "worst_leaf": "value"
+   },
+   "N": {
+    "T": 1.5288046141750935,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 3.1066356977449425,
+    "q99_P0": 0.7428777657692812,
+    "ratio": 0.4921093951520703,
+    "result": "WITHIN_NULL",
+    "theta": 3.1066356977449425,
+    "theta_ci95": [
+     2.836326626023956,
+     3.46422316454129
+    ],
+    "worst_leaf": "value"
+   }
+  },
   "blob": "8ed6d91e1202",
   "enclosing": "number_variance",
+  "error": null,
+  "frac_G_above": 0.0,
+  "frozen_audit": true,
+  "grading_arm": "N",
   "import_audit": "clean",
   "key": "sessionK.nns_stats:number_variance",
+  "margin": false,
+  "margin_any_leaf": false,
   "n_live_leaves": 1,
+  "n_red_leaves": 0,
   "on_main": true,
   "path": "sessionK/nns_stats.py",
+  "q99_C0": 3.1066356977449425,
+  "q99_P0": 0.7428777657692812,
+  "ratio": 0.4921093951520703,
   "record": "MISSED",
-  "result": "RED",
+  "result": "WITHIN_NULL",
+  "result_A9_3": "RED",
   "result_before_audit": null,
+  "rule": "A9.4-N",
   "test_ref": "sweep/anchoring/t22/sessionK_nns_stats__number_variance.json",
+  "theta": 3.1066356977449425,
+  "theta_ci95": [
+   2.836326626023956,
+   3.46422316454129
+  ],
   "via": "import sessionK.nns_stats from the archive of fe9176617e13",
-  "void_leaves": [],
   "why": null,
-  "worst_live_leaf": "value"
+  "worst_leaf": "value"
  },
  "F22:sessionK/partC_refusal_zoo.py:674c16963bf9#_density_cv": {
-  "D_G": 0.9665844237300273,
-  "D_J": 1.2081977365845313,
-  "D_P": 0.0972512780508336,
+  "A9_3": {
+   "D_G": 0.9665844237300273,
+   "D_J": 1.2081977365845313,
+   "D_P": 0.0972512780508336,
+   "n_live_leaves": 1,
+   "worst_live_leaf": "value"
+  },
+  "T": 0.9665844237300274,
   "anchor": "first",
+  "arms": {
+   "A": {
+    "T": 0.0016516976562320593,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 0.004059534542646634,
+    "q99_P0": 0.005853905109069532,
+    "ratio": 0.2821531311932376,
+    "result": "WITHIN_NULL",
+    "theta": 0.005853905109069532,
+    "theta_ci95": [
+     0.005103743289995872,
+     0.007690901499670416
+    ],
+    "worst_leaf": "value"
+   },
+   "N": {
+    "T": 0.9665844237300274,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 2.604881604882278,
+    "q99_P0": 0.3355571085331362,
+    "ratio": 0.37106654748468315,
+    "result": "WITHIN_NULL",
+    "theta": 2.604881604882278,
+    "theta_ci95": [
+     2.447546772356484,
+     3.0125013752460617
+    ],
+    "worst_leaf": "value"
+   }
+  },
   "blob": "674c16963bf9",
   "enclosing": "_density_cv",
+  "error": null,
+  "frac_G_above": 0.0,
+  "frozen_audit": true,
+  "grading_arm": "N",
   "import_audit": "clean",
   "key": "sessionK.partC_refusal_zoo:_density_cv",
+  "margin": false,
+  "margin_any_leaf": false,
   "n_live_leaves": 1,
+  "n_red_leaves": 0,
   "on_main": true,
   "path": "sessionK/partC_refusal_zoo.py",
+  "q99_C0": 2.604881604882278,
+  "q99_P0": 0.3355571085331362,
+  "ratio": 0.37106654748468315,
   "record": "MISSED",
-  "result": "WITHIN_SE",
+  "result": "WITHIN_NULL",
+  "result_A9_3": "WITHIN_SE",
   "result_before_audit": null,
+  "rule": "A9.4-N",
   "test_ref": "sweep/anchoring/t22/sessionK_partC_refusal_zoo___density_cv.json",
+  "theta": 2.604881604882278,
+  "theta_ci95": [
+   2.447546772356484,
+   3.0125013752460617
+  ],
   "via": "A5 verbatim def from fe9176617e13:sessionK/partC_refusal_zoo.py (file sha256 dc63a55c23cf6ca0)",
-  "void_leaves": [],
   "why": null,
-  "worst_live_leaf": "value"
+  "worst_leaf": "value"
  },
  "F22:survey/estimators.py:dde680fb3eb2#cells_F": {
   "anchor": "zero",
@@ -1823,50 +4501,152 @@
   "why": "nested in cells_F; as cells_F"
  },
  "F22:universality.py:68caa7dedab1#number_variance": {
-  "D_G": 1.9407031295117005,
-  "D_J": 1.9300060980444869,
-  "D_P": 0.874089574952468,
+  "A9_3": {
+   "D_G": 1.9407031295117005,
+   "D_J": 1.9300060980444869,
+   "D_P": 0.874089574952468,
+   "n_live_leaves": 199,
+   "worst_live_leaf": "sigma2[2]"
+  },
+  "T": 1.5270205758483526,
   "anchor": "first",
+  "arms": {
+   "A": {
+    "T": 0.025111718648466147,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 0.06129880925265401,
+    "q99_P0": 0.09879855643807339,
+    "ratio": 0.25417090647681767,
+    "result": "WITHIN_NULL",
+    "theta": 0.09879855643807339,
+    "theta_ci95": [
+     0.08944520621024092,
+     0.11118051217988767
+    ],
+    "worst_leaf": "sigma2[1]"
+   },
+   "N": {
+    "T": 1.5270205758483526,
+    "frac_G_above": 0.05,
+    "margin": false,
+    "q99_C0": 2.742650516168923,
+    "q99_P0": 1.21313714093803,
+    "ratio": 0.5567681944330897,
+    "result": "WITHIN_NULL",
+    "theta": 2.742650516168923,
+    "theta_ci95": [
+     2.5171578545022903,
+     2.950466501510605
+    ],
+    "worst_leaf": "sigma2[4]"
+   }
+  },
   "blob": "68caa7dedab1",
   "enclosing": "number_variance",
+  "error": null,
+  "frac_G_above": 0.05,
+  "frozen_audit": true,
+  "grading_arm": "N",
   "import_audit": "clean",
   "inherited_from": "universality.py:fde7af27f480",
   "key": "universality:number_variance",
-  "n_live_leaves": 199,
+  "margin": false,
+  "margin_any_leaf": true,
+  "n_live_leaves": 200,
+  "n_red_leaves": 0,
   "on_main": false,
   "path": "universality.py",
+  "q99_C0": 2.742650516168923,
+  "q99_P0": 1.21313714093803,
+  "ratio": 0.5567681944330897,
   "record": "MISSED",
-  "result": "RED",
+  "result": "WITHIN_NULL",
+  "result_A9_3": "RED",
   "result_before_audit": null,
+  "rule": "A9.4-N",
   "test_ref": "sweep/anchoring/t22/universality__number_variance.json",
-  "via": "import universality from the archive of fe9176617e13",
-  "void_leaves": [
-   "sigma2[0]"
+  "theta": 2.742650516168923,
+  "theta_ci95": [
+   2.5171578545022903,
+   2.950466501510605
   ],
+  "via": "import universality from the archive of fe9176617e13",
   "why": null,
-  "worst_live_leaf": "sigma2[2]"
+  "worst_leaf": "sigma2[4]"
  },
  "F22:universality.py:fde7af27f480#number_variance": {
-  "D_G": 1.9407031295117005,
-  "D_J": 1.9300060980444869,
-  "D_P": 0.874089574952468,
+  "A9_3": {
+   "D_G": 1.9407031295117005,
+   "D_J": 1.9300060980444869,
+   "D_P": 0.874089574952468,
+   "n_live_leaves": 199,
+   "worst_live_leaf": "sigma2[2]"
+  },
+  "T": 1.5270205758483526,
   "anchor": "first",
+  "arms": {
+   "A": {
+    "T": 0.025111718648466147,
+    "frac_G_above": 0.0,
+    "margin": false,
+    "q99_C0": 0.06129880925265401,
+    "q99_P0": 0.09879855643807339,
+    "ratio": 0.25417090647681767,
+    "result": "WITHIN_NULL",
+    "theta": 0.09879855643807339,
+    "theta_ci95": [
+     0.08944520621024092,
+     0.11118051217988767
+    ],
+    "worst_leaf": "sigma2[1]"
+   },
+   "N": {
+    "T": 1.5270205758483526,
+    "frac_G_above": 0.05,
+    "margin": false,
+    "q99_C0": 2.742650516168923,
+    "q99_P0": 1.21313714093803,
+    "ratio": 0.5567681944330897,
+    "result": "WITHIN_NULL",
+    "theta": 2.742650516168923,
+    "theta_ci95": [
+     2.5171578545022903,
+     2.950466501510605
+    ],
+    "worst_leaf": "sigma2[4]"
+   }
+  },
   "blob": "fde7af27f480",
   "enclosing": "number_variance",
+  "error": null,
+  "frac_G_above": 0.05,
+  "frozen_audit": true,
+  "grading_arm": "N",
   "import_audit": "clean",
   "key": "universality:number_variance",
-  "n_live_leaves": 199,
+  "margin": false,
+  "margin_any_leaf": true,
+  "n_live_leaves": 200,
+  "n_red_leaves": 0,
   "on_main": true,
   "path": "universality.py",
+  "q99_C0": 2.742650516168923,
+  "q99_P0": 1.21313714093803,
+  "ratio": 0.5567681944330897,
   "record": "MISSED",
-  "result": "RED",
+  "result": "WITHIN_NULL",
+  "result_A9_3": "RED",
   "result_before_audit": null,
+  "rule": "A9.4-N",
   "test_ref": "sweep/anchoring/t22/universality__number_variance.json",
-  "via": "import universality from the archive of fe9176617e13",
-  "void_leaves": [
-   "sigma2[0]"
+  "theta": 2.742650516168923,
+  "theta_ci95": [
+   2.5171578545022903,
+   2.950466501510605
   ],
+  "via": "import universality from the archive of fe9176617e13",
   "why": null,
-  "worst_live_leaf": "sigma2[2]"
+  "worst_leaf": "sigma2[4]"
  }
 }
