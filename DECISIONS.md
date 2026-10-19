@@ -255,3 +255,70 @@ from a round 60.
      - there is no power at any non-integer L;
      - L = 1 is VOID below n = 12,800;
      - several integer L are unpowered at n = 1,600 (for example 1, 40, 50, 70, 100).
+
+## 2026-10-19: round 62 (audit-incomplete sibling search; D12 narrowed)
+
+Filed verbatim (the whole round):
+
+> Round 62:
+>
+> RIGIDGATE_RATE_ANNOTATIONS gets audit-incomplete, because the flag is about provenance, not windowing. Sibling search: scan the producing scripts of every ledger claim for live-tree path manipulation before import, and mark each hit audit-incomplete. Report the count.
+> Narrow D12’s scope:
+> Phase averaging by construction is required for position-anchored windows.
+> Index-anchored blocks are exempt, because no lattice mismatch is possible when every block holds exactly k events. They must pass an origin-shift check on the starting index wherever the positive control has power.
+> Record the reason in ENGINE_V2_SPEC.md.
+> Corrected (B): after Will pushes the branch and tag, verify that GitHub matches → stamp → attested and verified on two explorers → tell Will to download F6.
+
+The corrected (B) item is the specarith session's. It is filed and handled in the specarith decision log
+(`criticality_tool` `8ff23ddd`) and is not applied here.
+
+**Operational reading** (order = commit order; no compute: static reads of pinned blobs and two ledger rebuilds):
+1. **RIGIDGATE_RATE_ANNOTATIONS gets `audit_incomplete`.** This resolves the question left open in round 61. The
+   reason recorded is provenance, not windowing. At the pin, `rigidgate/annotate_rates.py` sets
+   `ROOT = "/home/combust/fmexplorer/criticality_tool"` (the live tree), puts it on `sys.path` and then imports
+   `boundary_rate` from it. The claim has no FROZEN_GENERATOR row, and none is needed: the flag concerns which
+   code ran, not a window.
+2. **Sibling search** (`ledger/live_tree_scan.py`, applied by `ledger/build.py`).
+   - **Scope.** Every ledger claim (240), not only the round-59 scope.
+   - **Producing scripts.** The distinct `.py` / `.R` files in each claim's code dependency rows (kinds script,
+     function, statistic, calibrator, threshold, unfolding). Census rows "cited by the document (not traced)" are
+     included and labelled as cited, following round 61's cited-only reading.
+   - **How each file is read.** Each file is read as its pinned blob (`git show <rev>:<path>` in
+     `ARS_legacy_main`; every rev is the pin `fe9176617e13`). The live files are never read.
+   - **What counts as a hit.** A path manipulation whose path resolves outside the frozen archive, followed by an
+     import. Paths are resolved statically: through string constants, and through name bindings at the nearest
+     binding before the use, including `for` loops over path tuples. The patterns are:
+     - (P1) `sys.path.insert` / `append` / `extend` of a path in the live legacy tree;
+     - (P2) the same for another working tree outside the legacy repo (`$HOME/fmexplorer/brocot`,
+       `~/fmexplorer/riemann_explorer`), which no pin covers;
+     - (P3) `site.addsitedir`;
+     - (P4) `PYTHONPATH` set through `os.environ`, `putenv` or a subprocess env;
+     - (P5) `os.chdir` into such a path, then an import;
+     - (P6) loading a file from such a path: importlib `spec_from_file_location` / `SourceFileLoader`,
+       `runpy.run_path`, or `exec(open(…))`;
+     - (P7) in R, `source()` / `.libPaths()` / `library(lib.loc=)` of such a path.
+   - **What does not count, with each case counted and listed.** A path derived from the script's own location
+     (`__file__`, which follows the script into whatever tree runs it). A relative path or `os.getcwd()`. A live
+     path with no import after it.
+   - **Each hit claim gets `audit_incomplete`** (SESSION, on top of any F22 flag; not a brief flag, so no status
+     changes). The evidence lists script, line and pattern. The eight claims marked in round 61 keep their round-61
+     row and gain a round-62 scan row.
+   - **Fails closed.** A claim whose producing scripts cannot be resolved is not passed silently. It gets the flag
+     `live_tree_scan_incomplete` (SESSION, "scan incomplete") in two cases:
+     - it has no producing script in the ledger;
+     - one of its dependency refs does not resolve to a blob at the pin (a bare basename, or a path outside the
+       legacy repo).
+   - **Limit, stated.** The scan reads the claims' own dependency files, not their import closure. A driver that
+     imports a module which itself puts the live tree on `sys.path` is found only if that module is a dependency
+     row of the claim. This is listed for Will.
+3. **ENGINE_V2_SPEC D13 narrows D12** (round 62).
+   - Phase averaging by construction is required for position-anchored windows.
+   - Index-anchored blocks are exempt. No lattice mismatch is possible when every block holds exactly k events.
+   - They must pass an origin-shift check on the starting index wherever the positive control has power.
+   - D12's conservative reading for index-anchored windows (an average over the starting index) is superseded by
+     round 62.
+   - **How "the positive control has power" is read for a start-index shift.** Round 59's power map is in position
+     units: integer windows of L mean spacings, origin moved by u ∈ [0, 1) of a spacing, on zeta zeros. It does not
+     cover a shift of the starting index of k-event blocks. No mapping from (n, L) to (n, k) is assumed. Until a
+     positive control for start-index shifts is defined, the index-anchored check has no demonstrated power at any
+     (n, k), and its result is reported as unpowered (D11, D12), not as a pass. This is listed for Will.
