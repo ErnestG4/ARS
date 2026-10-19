@@ -12,6 +12,7 @@ Sources (all in this repo):
   sweep/anchoring/r59/tags.json           round-59 lattice-sensitive tags on F22 SHAPE sites (table site_tag)
   sweep/anchoring/r59/clearing_summary.json  round 61: F22_superseded_task3 (ledger/f22_suspected.apply_r61)
   sweep/anchoring/r59/inventory.jsonl     round 61: audit_incomplete (ledger/f22_suspected.apply_audit_incomplete)
+  pinned blobs in ARS_legacy_main         round 62: audit_incomplete / live_tree_scan_incomplete (ledger/live_tree_scan.py)
 Data dependencies are hashed from the LIVE legacy working tree (gitignored data); a missing file is an error.
 claim_site links a claim to every 0b site whose blob is the pinned blob of a file on the claim's traced path,
 at the traced function (enclosing name), so the link is to the code the claim actually ran at the pin.
@@ -308,8 +309,17 @@ def main():
     r61_kept, r61_class = f22_suspected.apply_r61(con, ROOT, fs_claims)
     print(f"F22_superseded_task3: {len(r61_kept)} kept + {len(r61_class)} with no rerun row")
     ai, ai_left = f22_suspected.apply_audit_incomplete(con, ROOT, PIN, LEGACY_TREE)
-    print(f"audit_incomplete: {len(ai)} claims; live-tree rigidgate/lcap claims with no generator row, left "
-          f"unmarked (question for Will): {ai_left}")
+    print(f"audit_incomplete (round 61): {len(ai)} claims; live-tree rigidgate/lcap claims with no generator row "
+          f"(round 62 marks them below): {ai_left}")
+    # --- round 62 (DECISIONS.md 2026-10-19): audit_incomplete on every claim whose producing scripts put a path
+    # outside the frozen archive on the import path before importing (static scan of the pinned blobs,
+    # ledger/live_tree_scan.py); live_tree_scan_incomplete where the scan cannot complete. Not brief flags.
+    import live_tree_scan
+    r62_hit, r62_files, r62_claims = live_tree_scan.apply(con, LEGACY_TREE)
+    r62_inc = [c for c, v in r62_claims.items() if v["n_scripts"] == 0 or v["unresolved_refs"]]
+    print(f"live-tree scan: {sum(v['resolved'] for v in r62_files.values())} of {len(r62_files)} scripts read at "
+          f"the pin; {sum(1 for v in r62_files.values() if v['hits'])} scripts hit; {len(r62_hit)} claims marked "
+          f"audit_incomplete; {len(r62_inc)} claims scan incomplete")
     # --- statuses from flags (brief Task 2). Scope rule: a finding-type claim (kind finding / bounded / mechanism /
     # negative) whose verdict rests only on spacing statistics is re-scoped and loses classifier-verdict status.
     # Any other open claim carrying one of the brief's flags is 'flagged'. Status grade = best grade among the
