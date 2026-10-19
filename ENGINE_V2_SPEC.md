@@ -114,6 +114,8 @@ For taper j = 1..K, with h_j a taper function on the record [x_1, x_N]:
   calibrator that randomises the phase (G1b).
 - **F22, by default (D11):** any lattice-sensitive shape (positional cells anchored at the data's origin or a fixed
   coordinate) without phase averaging, at any window length, whatever its calibrator.
+- **F22, by construction (D12):** any windowed or gridded statistic without phase averaging built in, lattice-sensitive
+  or not. A G1b (b) result does not stand in for the averaging.
 
 ## 4. The arithmetic axis
 
@@ -258,7 +260,12 @@ For taper j = 1..K, with h_j a taper function on the record [x_1, x_N]:
 
 **G1b — origin / translation invariance** (added by D9, Will's round 56; part (b)'s threshold recalibrated by
 D10, round 57; applied by default to every lattice-sensitive shape at every window length, arm N units, and a
-powered-control requirement on (b), by D11, round 59; not yet run).
+powered-control requirement on (b), by D11, round 59; every windowed statistic phase-averaged by construction,
+with (b) a check read only where the positive control is powered, by D12, round 61; not yet run).
+- **By construction (D12).** Every windowed or gridded output is phase-averaged by construction (offsets spread
+  uniformly over a full cell, or a random origin per window or per call). Neither a declared dependence nor a
+  pass of (b) replaces the averaging. (b) checks the averaging and is read only at an (n, L) where the A9.5
+  positive control is powered (round 59's power map, D12); elsewhere its result is reported as unpowered.
 - **Requirement.** Outputs must not depend on the grid origin or the window phase unless the dependence is
   declared. A declared dependence names its anchor (first event, a fixed coordinate, an event index) and its cell
   (bin width or window length), and is carried in the output's provenance.
@@ -533,3 +540,70 @@ powered-control requirement on (b), by D11, round 59; not yet run).
   output's sample size and window length (A9.5: integer windows anchored at the first unfolded zeta zero; its
   jittered-lattice witness RED and its 64-phase average not). A WITHIN_NULL at a (n, L) without a powered control
   is reported as unpowered, not as a pass.
+
+### D12 (2026-10-19): G1b amended, phase averaging by construction; the offset test is a check where powered (Will, round 61; DECISIONS.md)
+- **When written.** This amendment was written after round 59's positive control and reruns (PATTERNS.md A9.5,
+  A9.5a; `sweep/anchoring/RESULTS_R59.md`). It was written before any G1b run: no G1b result exists, and no gate
+  result bears on it. The power map below is the round-59 control's result, read from
+  `sweep/anchoring/r59/control/*.json`. It is not a gate result.
+- **Every windowed statistic is phase-averaged by construction.** This covers any windowed or gridded output
+  engine v2 computes: binned counts, count variance, Fano factor, Δ3, block sums, and per-window statistics that
+  re-origin events.
+  - The output must average over the grid phase: offsets spread uniformly over a full cell, or a random origin per
+    window or per call. This extends D11 from the lattice-sensitive shapes to every windowed statistic.
+  - A fixed sub-cell stride is not phase averaging (D11).
+  - A declared dependence (G1b Requirement) does not replace the averaging for a windowed output.
+  - A pass of G1b (b) does not replace it either.
+  - **Reading, listed for Will.** A window anchored on the event index has no positional origin (round 61:
+    phase22a's index anchor is not F22). D12's wording still covers every windowed statistic. The conservative
+    reading is applied: such an output also averages over its starting index within a block (block k·m + j,
+    j = 0 … m − 1).
+- **G1b (b), the origin-shift test, is a check, not the gate.** It checks that the averaging is in place, and it
+  is read only at an (n, L) where the positive control (A9.5) is powered at the output's own sample size and window
+  length. Powered means all three hold there:
+  - the control reads RED: count variance of integer windows anchored at the first unfolded zeta zero, under the
+    A9.4 rule with arm N;
+  - its jittered-lattice witness reads RED;
+  - its 64-phase average reads WITHIN_NULL.
+- **Reading the check.**
+  - Where it has power, T > θ fails G1b. That means a defect in the averaging.
+  - At an (n, L) outside the map below, the control is run at that (n, L) before the check is read.
+  - Where it has no power, the result is reported as unpowered. It is neither a pass nor evidence of invariance.
+  - D11's powered-control requirement on (b) is kept, and it now covers every windowed statistic.
+- **Reason: round 59's power map.** The offset test cannot certify origin invariance at small n. So invariance
+  has to be built in.
+  - There is no power at n ≤ 50.
+  - At n = 1,600 there is power only at L = 2, 3, 5, 6, 8, 10, 12, 20, 30 and 31. It is not powered at L = 1,
+    40, 50, 70 or 100.
+  - There is no power at any non-integer L: 0 of the 96 non-integer points tested.
+  - At L = 1 the control is VOID below n = 12,800. The 64-phase average itself reads RED there, and under A9.5 a
+    failed witness voids the control.
+
+  The table lists, for each n, the window lengths that are powered and the ones that were tested but are not
+  powered. The letters give the reason:
+  - c: the control is not RED;
+  - w: the jittered-lattice witness is not RED;
+  - a: the 64-phase average is not WITHIN_NULL;
+  - v: a result is VOID (for example, a window longer than the stretch).
+
+  Positive control at n, S = 20 zeta stretches (`odlyzko_zeros6.txt`, N̄-unfolded), R = 400 per null (200 at
+  n = 25,600, 100 at n = 51,200).
+
+<!-- generated by sweep/anchoring/r61_powermap.py from 190 files in r59/control/ -->
+| n | tested | powered at L | tested, not powered: L (reason) |
+|---|---|---|---|
+| 25 | 3 | none | 1 (a), 5 (cw), 20 (v) |
+| 50 | 3 | none | 1 (a), 5 (cw), 20 (cw) |
+| 100 | 5 | 2 | 1 (a), 5 (w), 8 (cw), 20 (cw) |
+| 200 | 17 | 2, 3, 5, 8 | 1 (a), 5.6 (cw), 6 (w), 6.86 (cw), 7.42 (cwa), 7.8 (cw), 12 (cw), 17.48 (cw), 20 (cw), 30 (w), 40 (w), 50 (cw), 70 (cw) |
+| 400 | 23 | 2, 5, 8 | 0.243 (cwa), 0.269 (cwa), 0.271 (cwa), 1 (a), 6.83 (cw), 7.022 (cw), 7.42 (cw), 8.41 (cwa), 8.439 (cw), 10 (w), 10.92 (cw), 13.88 (cw), 15.34 (cw), 17.48 (cw), 20 (cw), 40 (cw), 50 (cw), 110.686 (cw), 304 (v), 349 (v) |
+| 800 | 43 | 2, 3, 5, 6, 8, 10, 12, 24, 31 | 0.0026 (cw), 0.25 (cwa), 0.623 (cw), 1 (a), 6.83 (cw), 6.86 (cw), 7.42 (cw), 14.986 (cw), 16.667 (cw), 17.24 (cw), 17.48 (cw), 20 (c), 20.86 (cw), 21.8 (cw), 22.81 (cw), 23.12 (cw), 26.06 (cw), 26.34 (cw), 30 (c), 30.24 (cw), 30.38 (cw), 30.72 (cw), 30.82 (cw), 32.12 (cw), 33.1 (cw), 33.333 (cw), 40 (cw), 50 (cw), 66.667 (cw), 70 (cw), 100 (cw), 110.686 (cw), 121.552 (cw), 1355.12 (v) |
+| 1,600 | 32 | 2, 3, 5, 6, 8, 10, 12, 20, 30, 31 | 0.0377 (cwa), 0.25 (cw), 1 (a), 5.99226 (cw), 6.83 (cw), 6.86 (cw), 14.986 (cw), 22.81 (cw), 30.24 (cw), 30.38 (cw), 30.72 (cw), 30.82 (cw), 32.12 (cw), 33.1 (cw), 40 (c), 50 (c), 70 (c), 100 (cw), 110.686 (cw), 121.552 (cw), 999.5 (v), 1355.12 (v) |
+| 3,200 | 11 | 2, 5, 10, 20 | 0.0193 (cwa), 1 (a), 14.986 (cw), 22.81 (cw), 50 (c), 121.552 (cw), 1355.12 (cwa) |
+| 6,400 | 12 | 2, 5, 20, 50 | 1 (a), 14.986 (cw), 22.81 (cw), 49.176 (cw), 99 (c), 121.552 (cw), 1355.12 (cwa), 4874.5 (v) |
+| 12,800 | 11 | 1, 2, 5, 20, 50, 99 | 22.81 (cw), 49.176 (cw), 52.422 (cw), 1355.12 (cwa), 2710.01 (cwa) |
+| 25,600 | 17 | 1, 2, 5, 20, 50, 99 | 0.002787 (a), 5.5 (cw), 17.499 (cw), 20.695 (cw), 22.81 (cw), 24.999 (cw), 49.176 (cw), 52.422 (cw), 1355.12 (cwa), 2710.01 (ca), 18640.5 (v) |
+| 51,200 | 13 | 1, 2, 5, 10, 20, 50 | 0.0035 (a), 0.00353 (a), 22.81 (cw), 52.422 (cw), 1355.12 (cwa), 2710.01 (ca), 49999.5 (v) |
+
+(Generator: `python3 -I sweep/anchoring/r61_powermap.py`.) Powered at a non-integer L: 0 of 96 non-integer points.
+L = 1: n = 25 not powered (a); n = 50 not powered (a); n = 100 not powered (a); n = 200 not powered (a); n = 400 not powered (a); n = 800 not powered (a); n = 1,600 not powered (a); n = 3,200 not powered (a); n = 6,400 not powered (a); n = 12,800 powered; n = 25,600 powered; n = 51,200 powered.
