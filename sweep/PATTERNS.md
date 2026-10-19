@@ -547,3 +547,178 @@ Shared settings:
       - WITHIN_NULL is TEST grade and raises no flag.
       - `F22_suspected` lifts only by the clearing rule in `ledger/f22_suspected.py`: all three rigidgate/lcap
         SHAPE sites WITHIN_NULL under A9.4, with a clean frozen audit.
+  - **A9.5 (2026-10-18, Will's round 59, DECISIONS.md).** Committed before any step-2 ledger change, before the
+    inventory and before any statistic of the reruns or the positive control is computed. It fixes the rules of
+    steps 2–5 (DECISIONS.md round 59, operational reading).
+    - **Arm N grades (accepted by Will).** It supersedes round 57's literal "raw units" wording (A9.4's arm A, "the
+      literal reading of round 57"). It was registered in A9.4 (`087c0e7`, "committed before the re-grade and before
+      any null, witness or site statistic is computed under it"), in sealed order: "Arm A grades if its witness
+      splits. Otherwise arm N grades if its witness splits. Otherwise the re-grade is VOID". A9.4 also stated, before
+      running, that arm A was expected to be blind on count statistics: "For count statistics, arm A's θ is set by
+      Poisson, whose count variance (≈ L) is about 15 times CUE's at L = 10 … So arm A's witness is not expected to
+      split." Measured: arm A did not split (0.31 / 0.33 against 1.70 / 1.55), arm N did (`c5dfb1e`).
+    - **What round 57 cleared, and what it did not.** A9.4 graded each site on one realistic input (GUE N = 2,000,
+      semicircle-unfolded, central 1,600), at n = 1,600 and L = 10 (or the site's defaults). That shows that GUE at
+      n = 1,600 does not lock. It does not cover the inputs and sample sizes the claims used, and no real input
+      known to lock has been shown to fire the test. Unfolded zeta zeros are a near-lattice (x_n ≈ n + const −
+      S(γ_n), S of sd ≈ 0.3–0.45), so integer windows anchored at a data-tied origin can lock to it, as in the
+      specarith (B) case (k2, k3 of L = 3 counts against cos 2πφ: r = −0.99 / −0.88). A rotated-CUE null averages
+      over that phase. The round-57 clearance (`dcaaa43`) therefore does not count as clearing anything.
+    - **Step 2, ledger (before any new test).**
+      - **Scope.** `sweep/anchoring/r59_scope.py` → `r59/scope.json`. A claim depends on one of the 39 T22 entries
+        if (a) LINK: it has a `claim_site` link to an F22 site carrying that entry's result (a pin row, or a branch
+        row that inherited it); or (b) TRACED: one of its code dependency rows (kind script, function, statistic,
+        calibrator, threshold or unfolding; any grade) reaches the entry's function in the static reference closure
+        over the pinned tree; or (c) CITED: as (b), but reached only through census rows "cited by the document (not
+        traced)". The closure over-includes rather than misses. It collects every name and attribute a function
+        loads, including in its nested defs. It resolves same-file defs, `from M import f`, `alias.f` and
+        `self.f`/`cls.f`; a class name stands for all its methods. A module resolves to the importer's directory or
+        the root, and failing both to every pinned file with that basename. A script-level dep starts from the
+        whole file. CITED is included (the conservative reading; listed for Will).
+      - **F22_suspected is raised again** (SESSION) on every claim in the scope, on the nine rigidgate/lcap claims
+        (round-57 rule, unchanged), and on the six claims whose `F22_anchoring` was lifted in `dcaaa43`. Effect
+        text: "F22-suspected (round 59): the round-57 clearance (GUE, n = 1,600) does not cover the inputs and
+        sample sizes this claim used, and no positive control has shown power there". The round-57 clearing rule
+        in `ledger/f22_suspected.py` is replaced by the per-claim rule of step 5, read from
+        `sweep/anchoring/r59/clearing.json`. Until that file exists, no claim clears.
+      - **Lattice-sensitive tag.** A new ledger table `site_tag(site_id, tag, rule, note)` holds it. The structural
+        rule is applied to all 111 F22 SHAPE groups (`r59_tags.py`, from each group's source at its blob and its
+        disposition). The tag text is exactly "lattice-sensitive: locks on rigid input". A group is tagged iff
+        all three hold:
+        - (i) its cells are positional: the anchor is `first` or `zero` (a coordinate cell, bin or window), not
+          `index`;
+        - (ii) its output, as the function returns it, is computed from those cells. This covers counts per cell,
+          moments of counts (Σ², Δ3, Fano, k3), box counts, density CV over bins, per-window statistics of
+          re-origined events, binned rate curves or count matrices, and bin-quantized or re-origined event lists;
+        - (iii) the enclosing function, and the functions it inherits its grid from, contains no average over
+          grid offsets that spans a full cell (an explicit loop over offsets, or a random origin per window or
+          per call).
+        A sliding window with a fixed sub-spacing stride (0.25 or 0.5 spacing from the first event) or a
+        data-dependent `linspace` stride is not counted as such an average. It covers a few phases or a
+        stride-dependent set of them, not a declared average over the cell, so it stays tagged. The stride is
+        written in `note` (a reading for Will). An `index`-anchored group (block k holds events k·m …) has no
+        positional phase to lock to and is not tagged; its note says so (a reading for Will).
+      - **Task 3 trace obligation.** This is a ledger flag `F22_task3_trace` (SESSION; evidence: the inventory row)
+        on every claim that, per the step-3 inventory, ran a tagged shape on a rigid input. It is added in a
+        separate ledger commit after the inventory commit, because the inventory is not done when step 2 is
+        committed. It is a work item, not a defect finding, so it is not in the brief flag list and does not set a
+        status. The claim's status is already flagged by `F22_suspected` (a reading for Will).
+      - **Rebuild.** `ledger/build.py` is run twice. The two SQL dumps must be identical. The diff against the
+        previous build (`dcaaa43`) is reported by table.
+    - **Step 3, inventory and rerun plan (no statistic computed).**
+      `sweep/anchoring/INVENTORY_R59.md` and `r59/inventory.jsonl` hold one row per (entry, dependent claim,
+      input). Fields:
+      - the producing script and function, and the input's source (data file with sha256, or generator with its
+        arguments);
+      - n: the number of events in one call of the site, as the claim called it. A claim that calls the site at
+        many n records each distinct n, or the full range with the values it takes;
+      - the window lengths or bin widths at the call, in the input's units and in mean spacings;
+      - the unfolding or preprocessing between the source and the site;
+      - the rigidity class;
+      - the evidence (file:line at the pin, read in `/home/combust/fmexplorer/ARS_legacy_main` at `fe91766`,
+        read-only) and the grade. A subagent read is READER; a row the session re-read is SESSION.
+      - **Rigidity classes:**
+        - `ZETA`: zeros of ζ or of any L-function;
+        - `RMT`: GUE, GOE, CUE, COE, β-ensemble or other random-matrix calibrators or surrogates;
+        - `LATTICE`: clocks, periodic trains, jittered lattices;
+        - `CHAIN`: metallic-mean or Fibonacci chains and Sturmian sequences;
+        - `SUBPOISSON:<reason>`: any other input known to be sub-Poissonian, listed with its reason (Farey
+          fractions, quasicrystals, spectra of quasi-periodic operators, ...);
+        - `NONRIGID:<reason>`: an input with a recorded reason it has no lattice to lock to (Poisson
+          surrogates; data the legacy record measured as super-Poissonian, with that record cited);
+        - `UNCLEAR`: an unclear case. It is classed rigid.
+      - **Rerun required** iff the class is rigid (`ZETA`, `RMT`, `LATTICE`, `CHAIN`, `SUBPOISSON`, `UNCLEAR`)
+        or n > 6,400 ("much larger than 1,600": twice √n). A rigid input is rerun at its own n whatever n is.
+      - **Cells.** The plan has one cell per (entry, input source, n, window-length set). A claim calling the
+        site at many n is binned by factor 2 (bin [b, 2b), b = 100·2^k). In each bin the site cell runs at the
+        largest n and the positive control at the smallest, and both are required. (Sensitivity grows with n, so
+        the site is tested where it is most sensitive and the control where it is least.)
+      - **How each cell's input is produced:**
+        - (a) Generated input: 20 seeds (0–19) through the claim's own generator and preprocessing, imported
+          from the pin by `FrozenFinder` (A9.4) under the frozen audit. A generator that is deterministic at the
+          claim's n (a chain, a lattice without jitter, Farey) is treated like real data under (b), with
+          consecutive stretches of one longer run.
+        - (b) Real data, zeta zeros included: disjoint consecutive stretches of n events from the same
+          already-read source, up to 20, the claim's own stretch first, then the following stretches (then the
+          preceding ones). Fewer than 5 stretches means the cell is VOID (cannot clear).
+        - Zeta zeros enter the site in the form the claim passed them. If the claim's own unfolding is a frozen
+          import, it is applied. Otherwise the zeros are unfolded by the smooth Riemann–von Mangoldt
+          N̄(t) = (t/2π) log(t/2πe) + 7/8 + 1/(48πt), and the cell is marked DEVIATION, which does not count as
+          coverage.
+        - Offsets u are in units of the input's own mean spacing b (A9: a site whose cell is a declared width is
+          shifted by u·b). The nulls are drawn at the same n and scaled to the same b. Window lengths are as the
+          claim used them.
+    - **Step 4, reruns and the positive control (arm N of A9.4, unchanged except as stated).**
+      - **Rule per cell and leaf.**
+        - Per realization, m = max over the origin transforms (T-abs and T-first; T-index for an `index`
+          anchor) and over the offsets u ∈ {1/8, …, 7/8} of |stat(u) − stat(0)|, divided by SE, the sd of stat(0)
+          over that input's own realizations.
+        - T = the median of m over the realistic realizations (S = 20 seeds, or the 5–20 stretches).
+        - θ = max(q99 Poisson, q99 CUE), with the 95% interval from 1,000 bootstrap resamples; a leaf whose T lies
+          inside that interval is annotated MARGIN.
+        - Leaf RED iff T > θ.
+        - A leaf is live if stat(0) is finite in at least max(5, ⌈S/2⌉) realistic realizations and in at least half
+          of each null's, and θ is finite.
+        - Site: RED if any live leaf is RED, WITHIN_NULL if it has live leaves and none is RED, VOID if no leaf is
+          live; UNTESTABLE on a failed frozen audit; ERROR on an exception.
+      - **Nulls matched to the cell's n.** Both nulls are translation-invariant in distribution and are run
+        through the site's own call, window lengths and exempt leaves.
+        - Poisson: n events, unit rate.
+        - CUE, n ≤ 2,048 (the switch point): an exact draw, `engine/refs.cue(n)`, rotated by a uniform angle per
+          realization and unfolded as x = n·phase/2π. An exact draw costs 6.6 s at n = 2,048 and 24 s at 3,200
+          (timed on this workstation, no statistic computed).
+        - CUE, n > 2,048: concatenated independent blocks, N0 = 2,048. Block k is an exact rotated CUE(N0) on
+          [0, N0), placed at [k·N0, (k + 1)·N0). The whole sequence is shifted by −v (v uniform in [0, N0)), and
+          the first n events at or after 0 are kept. ⌈n/N0⌉ + 2 blocks are drawn.
+        - The n = 1,600 cells reuse A9.4's pools (same generator, seeds and tags; regenerated identically if
+          missing).
+        - R = 400 realizations per null, unless the costed pilot forces less. The pilot times 3 calls of the site
+          on one Poisson realization at the cell's n; the values are discarded unread. Projected cell cost =
+          16·(S + 2R)·t_call, in CPU time. If the projection exceeds 48 CPU-hours at R = 400, R = 200 is used; if
+          it exceeds that at 200, R = 100; if still above, the cell is UNRUN (cost) and its flags stay. The pilot
+          times and the chosen R are written to `r59/pilot.json` before the cell runs.
+      - **Positive control** (`r59_control.py`).
+        - Statistic (the grading leaf): the count variance of integer windows of length L, anchored at the first
+          unfolded zero (A9's `ref_anchored_first`, transform T-first), at each cell's n and each of its window
+          lengths, and also at n = 1,600 with L = 3 and L = 10 (to learn whether round 57 had power at all).
+        - Reported, not grading: the third cumulant k3 of the same counts, and the count variance anchored at 0
+          in N̄ coordinates (transform T-abs).
+        - Input: zeta zeros unfolded by the smooth N̄(t) above, in disjoint consecutive stretches of n zeros from
+          the start of an already-read file. A ZETA cell uses its own source (the claim's stretches). Every other
+          cell uses `criticality_tool/data/odlyzko_zeros6.txt` (the first 2,001,052 zeros, read by the legacy
+          arsrh phases; sha256 2ef7b752c2f17405222e670a61098250c8e4e09047f823f41e2b41a7b378e7c6). Up to 20
+          stretches; fewer than 5 means the control is VOID at that n. Files are read with `python -I` as data;
+          nothing is downloaded, and nothing in specarith F6 (`specarith/ph2r2/FRESH_SET_F6.md`) is touched.
+        - Nulls and rule: as for the cells, at the same n.
+        - **Control witnesses**, each at the same (n, L):
+          - (i) a jittered lattice x_k = k + 0.3·N(0, 1) of n events, 20 seeds, through the same anchored
+            statistic and rule, must read RED;
+          - (ii) the 64-phase average of the control (origin x₀ + jL/64, j = 0 … 63) on the same zeta stretches
+            must read WITHIN_NULL.
+          If either fails, the control at that (n, L) is VOID.
+        - The frozen-import audit is red-pathed again before the reruns. One line is appended to an archive copy;
+          the audit must report a sha mismatch, and the copy is then restored.
+        - **Powered at (n, L)** iff the control reads RED and both witnesses hold. Where it is not, the test has no
+          demonstrated power at that (n, L), and the flags on claims there stay.
+    - **Step 5, clearing rule (per claim; `r59/clearing.json`, read by `ledger/f22_suspected.py`).** A claim's
+      `F22_suspected` lifts only if all three hold:
+      - every inventory row of the claim that requires a rerun (rigid, or n > 6,400) has its cell run at its n and
+        at every window length, not VOID, UNRUN, DEVIATION or ERROR;
+      - the control is powered at each of those (n, L);
+      - the site reads WITHIN_NULL in each of those cells.
+      - A claim with no row that requires a rerun is not lifted ("by input class alone"); it is listed for Will.
+      - A claim with an inventory row of unknown n or unknown input is not lifted.
+      - A RED cell raises `F22_anchoring` (TEST) on every claim with a row in that cell.
+      - The nine rigidgate/lcap claims and the six formerly `F22_anchoring` claims clear by the same rule
+        through their inventory rows.
+    - **Compute.** The workstation and char only, never spot. Workstation workers are sized from MemAvailable,
+      leaving ≥ 25% free, each under an RLIMIT_AS cap, with chunked resumable checkpoints and `nohup`. On char:
+      at most 2 CPU workers at nice 19, no GPU, in scratch `~/tmp/claude/arsv2_r59/`. Results are copied into
+      `sweep/anchoring/r59/`.
+    - **Readings for Will** (the conservative choice is applied in each case; flags stay):
+      - CITED claims are in the scope.
+      - A sub-spacing or `linspace` stride is not a phase average.
+      - The `index` anchor is not tagged.
+      - `F22_task3_trace` is not a brief flag.
+      - Claims with no rigid or large-n input are not lifted.
+      - A zeta cell whose unfolding cannot be reproduced from frozen code does not count.

@@ -112,6 +112,8 @@ For taper j = 1..K, with h_j a taper function on the record [x_1, x_N]:
 - **F01:** clipping a quantity that can be negative.
 - **F22:** a bin or window grid anchored on the data's own origin and not averaged over the phase, read against a
   calibrator that randomises the phase (G1b).
+- **F22, by default (D11):** any lattice-sensitive shape (positional cells anchored at the data's origin or a fixed
+  coordinate) without phase averaging, at any window length, whatever its calibrator.
 
 ## 4. The arithmetic axis
 
@@ -255,7 +257,8 @@ For taper j = 1..K, with h_j a taper function on the record [x_1, x_N]:
   archive under the T17-self audit.)
 
 **G1b — origin / translation invariance** (added by D9, Will's round 56; part (b)'s threshold recalibrated by
-D10, round 57; not yet run).
+D10, round 57; applied by default to every lattice-sensitive shape at every window length, arm N units, and a
+powered-control requirement on (b), by D11, round 59; not yet run).
 - **Requirement.** Outputs must not depend on the grid origin or the window phase unless the dependence is
   declared. A declared dependence names its anchor (first event, a fixed coordinate, an event index) and its cell
   (bin width or window length), and is carried in the output's provenance.
@@ -508,3 +511,25 @@ D10, round 57; not yet run).
   witness void (A9.3). It was chosen on synthetic controls only (jittered lattice, Poisson, GUE), before any
   legacy site or real data was read.
 - **Kept.** Windows of L ≤ 3 must average over the phase (G1b Limit); the calibrator rule; part (a).
+
+### D11 (2026-10-18): G1b by default; arm N (Will, round 59; DECISIONS.md)
+- Written before any round-59 ledger change, inventory, rerun or control statistic (PATTERNS.md A9.5). No G1b run
+  exists, so no gate result bears on it.
+- **G1b applies by default.** A lattice-sensitive shape enters engine v2 only with phase averaging, at every
+  window length, not only L ≤ 3. A lattice-sensitive shape is a windowed or gridded statistic whose cells are
+  positional and anchored at the data's origin or a fixed coordinate (the A9.5 tag: "lattice-sensitive: locks on
+  rigid input"). Phase averaging means offsets spread uniformly over a full cell, or a random origin per window or
+  per call. A fixed sub-cell stride is not phase averaging.
+  - Such an output may not instead be "declared" (G1b Requirement) and carried with a fixed anchor, and passing
+    G1b (b) does not exempt it.
+  - The G1b Limit (L ≤ 3 must average) is subsumed.
+  - The calibrator rule still holds for any statistic engine v2 computes. The "reproduce the data's anchoring"
+    branch is no longer enough for a lattice-sensitive shape: it must average.
+- **Arm N grades (b).** Will accepted arm N (round 59): each input's replicate-SE units. It supersedes round 57's
+  literal "raw units" wording, which A9.4 carried as arm A. Arm N was registered in A9.4 (`087c0e7`) before any
+  null, witness or site statistic was computed. A9.4 stated before the run that arm A was expected to be blind on
+  count statistics, because Poisson sets its threshold. G1b (b)'s units are therefore arm N's, with no arm order.
+- **(b) needs power at the output's (n, L).** A G1b (b) pass counts only where a positive control is RED at the
+  output's sample size and window length (A9.5: integer windows anchored at the first unfolded zeta zero; its
+  jittered-lattice witness RED and its 64-phase average not). A WITHIN_NULL at a (n, L) without a powered control
+  is reported as unpowered, not as a pass.
