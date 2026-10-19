@@ -104,3 +104,54 @@ Filed verbatim:
 - **Records.** PATTERNS.md A9.4 and ENGINE_V2_SPEC D10 state that the L = 10 witness move (A9.3) was post hoc,
   made after seeing the L = 3 void, on synthetic controls only. G1b keeps its requirement that windows of
   L ≤ 3 average over the phase.
+
+
+## 2026-10-18: round 59 (arm N accepted; coverage of the F22 clearance; lattice-sensitive shapes)
+
+Filed verbatim:
+
+> Accept arm N. Record that it supersedes the literal "raw units" wording, that it was registered before running,
+> and that arm A was predicted to be blind on count statistics.
+> Before the F22 flags count as cleared:
+> For each of the 39 entries, list the inputs and sample sizes the dependent claims actually used, and whether any
+> of those inputs is rigid: zeta zeros, GUE/GOE calibrators, clocks or jittered lattices, metallic or Fibonacci
+> chains.
+> Wherever a claim used rigid input, or n much larger than 1,600, rerun the offset test on that input at that n,
+> with the nulls matched to that n.
+> Add a real positive control: a Σ² or windowed-count statistic with an integer grid on an already-read zeta-zero
+> stretch. It is known to lock (as with (B)), so the test must fire there. If it can't fire at the relevant n, the
+> test has no power at that n and the flags stay.
+> Ledger. The F22 flags stay "suspected" for any claim whose rigid, large-n inputs haven't been tested. Lift them
+> only for claims whose actual inputs were covered. In the ledger, tag each of the lattice-sensitive shapes with
+> "lattice-sensitive: locks on rigid input". Any claim that ran them on rigid data gets traced in Task 3.
+> In the engine v2 spec, those shapes don't get carried into the new engine without phase averaging. That's G1b
+> applied by default.
+
+**Operational reading** (order = commit order; nothing in steps 4–5 is computed before steps 1–3 are committed):
+1. **Records.** PATTERNS.md A9.5 and ENGINE_V2_SPEC D11: arm N grades. It supersedes round 57's literal "raw units"
+   wording; it was registered in A9.4 (087c0e7) before any null, witness or site statistic was computed; and A9.4
+   stated before running that arm A was expected to be blind on count statistics (Poisson sets its threshold).
+2. **Ledger before any new test.** The round-57 clearance (dcaaa43) does not count as cleared. `F22_suspected` is
+   raised again on every claim that depends on one of the 39 entries (claim_site links, traced dependencies, and the
+   nine rigidgate/lcap claims) and on the six claims whose `F22_anchoring` was lifted, until the clearing rule below
+   is met. Every F22 SHAPE site whose output is a windowed or gridded statistic not averaged over the phase is
+   tagged "lattice-sensitive: locks on rigid input" (a structural rule from the source, committed with the tags).
+   Every claim that ran a tagged shape on rigid input gets a Task 3 trace obligation.
+3. **Inventory, then the rerun plan (no compute).** For each of the 39 entries: the dependent claims, the inputs
+   and sample sizes they actually used (from the claims' own scripts and records at the pin), and a rigidity class.
+   The rigid classes are zeta zeros; GUE/GOE (and other β-ensemble or CUE/COE) calibrators; clocks or jittered
+   lattices; and metallic or Fibonacci chains. Any other input known to be sub-Poissonian (Farey, Sturmian,
+   quasicrystal) is listed with its reason. An unclear case is classed rigid. "n much larger than 1,600" is
+   declared as n > 6,400, which doubles √n. A rigid input is rerun at its own n whatever n is. The plan lists the
+   rerun cells (site, input, n, window lengths).
+4. **Positive control and reruns** under the A9.4 rule with arm N, nulls matched to each cell's n.
+   - The positive control is the count variance of integer windows anchored at the first unfolded zero, at each
+     cell's n and window lengths, on an already-read zeta stretch. Nothing unread is touched.
+   - The control must read RED at an (n, L) for the test to count as powered there. Where it does not, the flags
+     on claims at that (n, L) stay.
+5. **Clearing rule.** A claim's `F22_suspected` lifts only if every rigid or large-n input it used was rerun at its
+   n, the positive control is RED at that (n, L), and the site reads WITHIN_NULL. A RED raises `F22_anchoring`.
+   Lifting by input class alone (no rigid input and n ≤ 6,400, so nothing for a lattice to lock to) is not done;
+   it is listed for Will.
+6. **ENGINE_V2_SPEC D11: G1b by default.** A lattice-sensitive shape enters engine v2 only with phase averaging, at
+   every window length, not only L ≤ 3.
