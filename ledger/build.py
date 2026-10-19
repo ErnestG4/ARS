@@ -10,6 +10,8 @@ Sources (all in this repo):
   sweep/anchoring/                        F22 anchoring / origin sites and T22 results (ledger/f22_import.py)
   ledger/f22_suspected.py                 F22_suspected (rounds 57, 59) over sweep/anchoring/r59/scope.json
   sweep/anchoring/r59/tags.json           round-59 lattice-sensitive tags on F22 SHAPE sites (table site_tag)
+  sweep/anchoring/r59/clearing_summary.json  round 61: F22_superseded_task3 (ledger/f22_suspected.apply_r61)
+  sweep/anchoring/r59/inventory.jsonl     round 61: audit_incomplete (ledger/f22_suspected.apply_audit_incomplete)
 Data dependencies are hashed from the LIVE legacy working tree (gitignored data); a missing file is an error.
 claim_site links a claim to every 0b site whose blob is the pinned blob of a file on the claim's traced path,
 at the traced function (enclosing name), so the link is to the code the claim actually ran at the pin.
@@ -300,6 +302,14 @@ def main():
           f"F22_anchoring raised by round-59 cells on {len(fs_raised)}")
     t3 = f22_suspected.apply_task3(con, ROOT)
     print(f"F22_task3_trace: {len(t3)} claims ran a lattice-sensitive shape on rigid input (Task 3 obligation)")
+    # --- round 61 (DECISIONS.md 2026-10-19): Will's disposition of the round-59 tally (F22_superseded_task3 on the
+    # 101 kept + 11 not lifted by class; F22_suspected stays) and audit_incomplete on the claims whose rigidgate/lcap
+    # generators imported from the live tree. Neither is a brief flag: no status changes.
+    r61_kept, r61_class = f22_suspected.apply_r61(con, ROOT, fs_claims)
+    print(f"F22_superseded_task3: {len(r61_kept)} kept + {len(r61_class)} with no rerun row")
+    ai, ai_left = f22_suspected.apply_audit_incomplete(con, ROOT, PIN, LEGACY_TREE)
+    print(f"audit_incomplete: {len(ai)} claims; live-tree rigidgate/lcap claims with no generator row, left "
+          f"unmarked (question for Will): {ai_left}")
     # --- statuses from flags (brief Task 2). Scope rule: a finding-type claim (kind finding / bounded / mechanism /
     # negative) whose verdict rests only on spacing statistics is re-scoped and loses classifier-verdict status.
     # Any other open claim carrying one of the brief's flags is 'flagged'. Status grade = best grade among the

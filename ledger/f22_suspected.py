@@ -13,6 +13,10 @@ sweep/anchoring/r59/clearing.json exists and records "lift": true for it (every 
 at its n and every window length; the positive control powered there; the site WITHIN_NULL). No file, no entry,
 or anything else: the flag stays (fail closed). A cell that read RED raises F22_anchoring (TEST) on the claims in
 clearing.json's "raise_anchoring" list, with the cell as evidence.
+Round 61 (DECISIONS.md 2026-10-19; no further compute). apply_r61 marks every round-59 scope claim (101 kept, 11 not
+lifted by input class) "superseded by Task 3 (engine v2, G1b)" (flag F22_superseded_task3) while F22_suspected stays;
+apply_audit_incomplete marks "audit-incomplete" the claims whose rigidgate/lcap generators imported from the live
+tree (flag audit_incomplete). Neither is a brief flag.
 """
 import json
 from pathlib import Path
@@ -114,3 +118,107 @@ def apply_task3(con, root):
                     (cid, TASK3, "sweep/anchoring/r59/inventory.jsonl#" + ",".join(r["row_id"] for r in rs)[:400],
                      "SESSION", eff[:900]))
     return sorted(per)
+
+
+R61 = "F22_superseded_task3"
+R61_EFFECT = ("superseded by Task 3 (engine v2, G1b) (Will, round 61; DECISIONS.md 2026-10-19): F22_suspected stays "
+              "and is not cleared; no further compute; no claim's status depends on clearing it")
+R61_COUNTS = {"kept": 101, "not_lifted_by_class": 11}     # the round-61 ruling names these counts
+
+
+def apply_r61(con, root, scope_ids):
+    """Round 61 (DECISIONS.md 2026-10-19): Will's disposition of the round-59 tally. Every claim in
+    sweep/anchoring/r59/clearing_summary.json's 'kept' (101) and 'not_lifted_by_class' (11) lists keeps F22_suspected
+    and gets the flag F22_superseded_task3 (SESSION). Not a brief flag: no status changes. Fails closed if the counts
+    differ from the ruling's, the lists overlap, their union is not the round-59 scope, a name is not a ledger claim,
+    or a name does not carry F22_suspected."""
+    sm = json.load(open(Path(root) / "sweep/anchoring/r59/clearing_summary.json"))
+    lists = {k: list(sm[k]) for k in R61_COUNTS}
+    for k, n in R61_COUNTS.items():
+        if len(lists[k]) != n or len(set(lists[k])) != n:
+            raise ValueError(f"round 61: clearing_summary '{k}' has {len(lists[k])} names, the ruling says {n}")
+    if sm.get("lifted"):
+        raise ValueError(f"round 61: clearing_summary lists lifted claims {sm['lifted']}; the ruling assumes none")
+    a, b = set(lists["kept"]), set(lists["not_lifted_by_class"])
+    if a & b:
+        raise ValueError(f"round 61: names in both lists: {sorted(a & b)}")
+    if (a | b) != set(scope_ids):
+        raise ValueError(f"round 61: lists differ from the round-59 scope: {sorted((a | b) ^ set(scope_ids))}")
+    cur = con.cursor()
+    for cid in sorted(a | b):
+        if not cur.execute("SELECT 1 FROM claim WHERE id = ?", (cid,)).fetchone():
+            raise ValueError(f"round 61: {cid} is not a ledger claim")
+        if not cur.execute("SELECT 1 FROM flag WHERE claim_id = ? AND flag = ?", (cid, FLAG)).fetchone():
+            raise ValueError(f"round 61: {cid} does not carry {FLAG}")
+        k = "kept" if cid in a else "not_lifted_by_class"
+        why = ("round-59 clearing: kept suspected (unrun or unpowered cells)" if k == "kept" else
+               "round-59 clearing: no inventory row needs a rerun; one of the 11 listed by name in round 61")
+        con.execute("INSERT INTO flag VALUES (?,?,?,?,?)",
+                    (cid, R61, f"DECISIONS.md#2026-10-19-round-61; sweep/anchoring/r59/clearing_summary.json#{k}",
+                     "SESSION", f"{R61_EFFECT}; {why}"))
+    return sorted(a), sorted(b)
+
+
+AUDIT = "audit_incomplete"
+LIVE_ROOT = "/home/combust/fmexplorer/criticality_tool"
+
+
+def live_tree_imports(path, pin, legacy_tree):
+    """(ROOT line numbers, sys.path.insert line numbers) of a pinned file that sets ROOT to the live tree; fails closed
+    if the blob cannot be read."""
+    import re
+    import subprocess
+    p = subprocess.run(["git", "-C", legacy_tree, "show", f"{pin}:{path}"], capture_output=True, text=True)
+    if p.returncode != 0:
+        raise ValueError(f"audit_incomplete: cannot read {path} at the pin")
+    src = p.stdout.split("\n")
+    root = [i + 1 for i, l in enumerate(src) if re.match(r"\s*ROOT\s*=\s*[\"']%s[\"']" % re.escape(LIVE_ROOT), l)]
+    ins = [i + 1 for i, l in enumerate(src) if "sys.path.insert" in l]
+    return root, ins
+
+
+def apply_audit_incomplete(con, root, pin, legacy_tree):
+    """Round 61 (DECISIONS.md 2026-10-19): the rigidgate generators' live-tree imports are 'audit-incomplete', on top
+    of F22_suspected. Flag audit_incomplete (SESSION) on every claim that (i) has a traced code dependency (the
+    round-57 rule, nine()) on a rigidgate/ or lcap/ script that at the pin sets ROOT to the live tree and inserts
+    it on sys.path, and (ii) has a FROZEN_GENERATOR row on its run path in the round-59 inventory. The code those
+    claims ran was the live checkout at run time, not necessarily the pin, so the frozen-commit import audit cannot
+    certify it. Not a brief flag: no status changes. Returns (marked, live-tree claims left unmarked)."""
+    cur = con.cursor()
+    inv = [json.loads(l) for l in open(Path(root) / "sweep/anchoring/r59/inventory.jsonl")]
+    marked, unmarked = [], []
+    for cid, refs in sorted(nine(cur).items()):
+        live = {}
+        for f in sorted({r.split(":")[0] for r in refs}):
+            rl, il = live_tree_imports(f, pin, legacy_tree)
+            if rl and il:
+                live[f] = (rl, il)
+        if not live:
+            continue
+        gen = [r["row_id"] for r in inv if r["claim"] == cid and not r["not_on_path"]
+               and r["producer"] == "FROZEN_GENERATOR"]
+        if not gen:
+            unmarked.append(cid)
+            continue
+        if not cur.execute("SELECT 1 FROM flag WHERE claim_id = ? AND flag = ?", (cid, FLAG)).fetchone():
+            raise ValueError(f"audit_incomplete: {cid} does not carry {FLAG}")
+        where = "; ".join(f"{f} (ROOT line {','.join(map(str, rl))}, sys.path.insert line {','.join(map(str, il))})"
+                          for f, (rl, il) in live.items())
+        eff = (f"audit-incomplete (Will, round 61; DECISIONS.md 2026-10-19), on top of F22_suspected: at the pin "
+               f"{where} set ROOT = {LIVE_ROOT} (the live tree) and insert it on sys.path before importing, so the code "
+               f"that produced the banked numbers was the live checkout at run time, not necessarily the pin; the "
+               f"frozen-commit import audit cannot certify what ran. {len(gen)} FROZEN_GENERATOR inventory row(s) on "
+               f"the run path")
+        ev, k = [], 0
+        for g in gen:                       # whole row ids only, then a count of the rest
+            if len(",".join(ev + [g])) > 380:
+                break
+            ev.append(g)
+            k += 1
+        ev = ",".join(ev) + (f",+{len(gen) - k} more" if k < len(gen) else "")
+        con.execute("INSERT INTO flag VALUES (?,?,?,?,?)",
+                    (cid, AUDIT, "sweep/anchoring/r59/inventory.jsonl#" + ev, "SESSION", eff[:900]))
+        marked.append(cid)
+    if not marked:
+        raise ValueError("audit_incomplete: no claim marked; the rule found nothing (check the pin and the inventory)")
+    return marked, unmarked
