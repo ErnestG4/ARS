@@ -1,0 +1,1391 @@
+{
+ "batch": "B4",
+ "claims": [
+  {
+   "id": "ALLEN_PERCELL_COHERE_POP_FRAGMENT",
+   "text": "**Per-cell fingerprints cohere; population-level observables fragment.** Across the Allen cell population (8,462 cells \u00d7 7 areas), per-cell fingerprints behave as one \"visual cortex\" substrate and H1 (OSI \u2194 `ks_gue`) generalises beyond V1 to all visual areas and LGN. \u2026 so aggregation, not biology, sets the class and there is no single \"population fingerprint\" (`cross_substrate/population_fingerprint.py`). Avalanche near-criticality is orthogonal to per-cell class.",
+   "source": "README.md:634",
+   "legacy_status": "\"These are **exploratory charting results \u2014 progress-log, with verdicts adjudicated separately; they are not folded into the validated set above.**\" (README.md:614)",
+   "verdict_statistic": "[code, reader] (a) per-cell: Spearman rho(OSI, I.5q) per area on drifting gratings (allen_depth_analysis.py:h1_across_areas), I.5q = classify ks_gue_med per (cell, stimulus) train. (b) population: four aggregates of one session (corr-matrix bulk eigenvalues, avalanche onsets, sync upcrossings, rate peaks) fingerprinted with I.5q/I.5/W1/Brody/Sigma2 and compared to calibration anchors. No verdict label in code. | [stated] correlation-matrix eigenspectrum GUE-like, avalanche onsets intermediate, synchrony-event times Poisson-like",
+   "ledger_status": "re-scoped",
+   "entries": {
+    "arithmetic_toolkit:fano_curve": {
+     "site": [
+      "arithmetic_toolkit.py",
+      "fano_curve"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "function arithmetic_toolkit.py:joint_q_profile",
+      "function phase22a/ars_classify.py:classify",
+      "script cross_substrate/allen_depth.py",
+      "script cross_substrate/population_fingerprint.py"
+     ]
+    },
+    "cross_substrate.allen_avalanche:_avalanches": {
+     "site": [
+      "cross_substrate/allen_avalanche.py",
+      "_avalanches"
+     ],
+     "how": [
+      "LINK",
+      "TRACED"
+     ],
+     "refs": [
+      "F22:cross_substrate/allen_avalanche.py:ad8ff5ebcf68#_avalanches",
+      "script cross_substrate/allen_avalanche.py"
+     ]
+    },
+    "cross_substrate.axes:II1_sigma2_at_L": {
+     "site": [
+      "cross_substrate/axes.py",
+      "II1_sigma2_at_L"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "function cross_substrate/population_fingerprint.py:_fp",
+      "script cross_substrate/population_fingerprint.py"
+     ]
+    },
+    "cross_substrate.axes:II2_delta3_at_L": {
+     "site": [
+      "cross_substrate/axes.py",
+      "II2_delta3_at_L"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "function cross_substrate/population_fingerprint.py:_fp",
+      "script cross_substrate/population_fingerprint.py"
+     ]
+    },
+    "cross_substrate.population_fingerprint:_avalanche_onsets": {
+     "site": [
+      "cross_substrate/population_fingerprint.py",
+      "_avalanche_onsets"
+     ],
+     "how": [
+      "LINK",
+      "TRACED"
+     ],
+     "refs": [
+      "F22:cross_substrate/population_fingerprint.py:accf94aaaaf9#_avalanche_onsets",
+      "function cross_substrate/population_fingerprint.py:_avalanche_onsets",
+      "script cross_substrate/population_fingerprint.py"
+     ]
+    }
+   },
+   "deps": [
+    {
+     "kind": "function",
+     "ref": "arithmetic_toolkit.py:_classify",
+     "note": "ks_u = sup|F_emp - nns_cdf_gue|",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "arithmetic_toolkit.py:joint_q_profile",
+     "note": "q_max=30; passage t*a/q - 1 then sp/sp.mean(), pooled per q",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "arithmetic_toolkit.py:joint_quadrant_diagnostic",
+     "note": "quadrant labels (cuts 0.10/0.55)",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "arithmetic_toolkit.py:pair_correlation_full",
+     "note": "repulsion_integral -> rep_int_q",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "cross_substrate/allen_depth_analysis.py:cross_area",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "cross_substrate/allen_depth_analysis.py:h1_across_areas",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "cross_substrate/population_fingerprint.py:_avalanche_onsets",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "cross_substrate/population_fingerprint.py:_corr_eig",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "cross_substrate/population_fingerprint.py:_fp",
+     "note": "canonical_spacings fingerprint",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "cross_substrate/population_fingerprint.py:_sync_events",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "phase22a/ars_classify.py:classify",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "cross_substrate/allen_avalanche.py",
+     "note": "avalanche orthogonality",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "cross_substrate/allen_depth.py",
+     "note": "per (cell, stimulus) classify + unfold_unit_mean",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "cross_substrate/allen_depth_analysis.py",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "cross_substrate/population_fingerprint.py",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "unfolding",
+     "ref": "cross_substrate/axes.py:canonical_spacings",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "unfolding",
+     "ref": "phase22a/ars_classify.py:unfold_unit_mean",
+     "note": "GLOBAL mean spacing, stride decimation to cap 1500",
+     "grade": "READER"
+    }
+   ]
+  },
+  {
+   "id": "AM_FIB",
+   "text": "The almost-Mathieu operator and the Fibonacci Hamiltonian are empirically the same operator family up to an approximability-dependent reparametrization.",
+   "source": "README.md:620; README.md:620",
+   "legacy_status": "exploratory charting results \u2014 progress-log (README); load-bearing among them",
+   "verdict_statistic": "fingerprint match over a coupling sweep: Family I (spacing distances) on canonical_spacings(poly_unfold(eigs, deg 12)), Family II (\u03a3\u00b2, \u0394\u2083, K) on poly_unfold(eigs), and box_dim on raw eigenvalues",
+   "ledger_status": "flagged",
+   "entries": {
+    "cross_substrate.axes:II1_sigma2_at_L": {
+     "site": [
+      "cross_substrate/axes.py",
+      "II1_sigma2_at_L"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "script cross_substrate/am_confluence.py:_fingerprint"
+     ]
+    },
+    "cross_substrate.axes:II2_delta3_at_L": {
+     "site": [
+      "cross_substrate/axes.py",
+      "II2_delta3_at_L"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "script cross_substrate/am_confluence.py:_fingerprint"
+     ]
+    },
+    "cross_substrate.sturmian_hamiltonian_run:box_dim": {
+     "site": [
+      "cross_substrate/sturmian_hamiltonian_run.py",
+      "box_dim"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "script cross_substrate/am_confluence.py:_fingerprint"
+     ]
+    }
+   },
+   "deps": [
+    {
+     "kind": "function",
+     "ref": "phase35a/unfold_rotnum.py:am_eigs",
+     "note": "AM tridiagonal eigenvalues, \u03b8 golden",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "script",
+     "ref": "cross_substrate/am_confluence.py:_fingerprint",
+     "note": "poly_unfold(ev) per \u03c6; canonical_spacings; FAMILY_I pooled; compute_family_II per \u03c6; box_dim raw",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "unfolding",
+     "ref": "cross_substrate/sturmian_hamiltonian_run.py:poly_unfold",
+     "note": "deg-12 staircase fit",
+     "grade": "SESSION"
+    }
+   ]
+  },
+  {
+   "id": "ARITH_POOLED_LONGRANGE_MARGINAL_ONLY",
+   "text": "long-range is MARGINAL_ONLY \u2014 pooling Poissonizes the long-range statistic (the arithmetic twin of the neural no-pooling rule).",
+   "source": "EPISTEMIC_STATE.md:1947; RESULTS.md:10643",
+   "legacy_status": "MARGINAL_ONLY",
+   "verdict_statistic": "[code, reader] For LMFDB EC pooled and Dirichlet pooled spacings: ks_gue < 0.06 (GUE-marginal) while longrange_verdict (Sigma^2 at L=50 vs memoized GUE and Poisson reference ensembles, z-scored) returns INTERMEDIATE / POISSON_INDEP / SUPER_POISSON -> upshot 'DOWNGRADE -> marginal-only'. | [stated] long-range statistic (\u03a3\u00b2/\u0394\u2083 implied, not stated)",
+   "ledger_status": "flagged",
+   "entries": {
+    "cross_substrate.axes:II1_sigma2_at_L": {
+     "site": [
+      "cross_substrate/axes.py",
+      "II1_sigma2_at_L"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "function cross_substrate/longrange_audit.py:_row",
+      "function cross_substrate/longrange_discriminator.py:_reference_ensembles",
+      "function cross_substrate/longrange_discriminator.py:longrange_verdict",
+      "script cross_substrate/longrange_audit.py:main",
+      "statistic cross_substrate/axes.py:II1_sigma2_at_L"
+     ]
+    },
+    "cross_substrate.axes:II2_delta3_at_L": {
+     "site": [
+      "cross_substrate/axes.py",
+      "II2_delta3_at_L"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "function cross_substrate/longrange_audit.py:_row",
+      "function cross_substrate/longrange_discriminator.py:_reference_ensembles",
+      "function cross_substrate/longrange_discriminator.py:longrange_verdict",
+      "script cross_substrate/longrange_audit.py:main",
+      "statistic cross_substrate/axes.py:II2_delta3_at_L"
+     ]
+    },
+    "cross_substrate.longrange_discriminator:rate_aware_unfold": {
+     "site": [
+      "cross_substrate/longrange_discriminator.py",
+      "rate_aware_unfold"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "function cross_substrate/longrange_audit.py:_row",
+      "function cross_substrate/longrange_discriminator.py:_reference_ensembles",
+      "function cross_substrate/longrange_discriminator.py:longrange_verdict",
+      "script cross_substrate/longrange_audit.py:main"
+     ]
+    }
+   },
+   "deps": [
+    {
+     "kind": "function",
+     "ref": "cross_substrate/instrument_confound.py:gue_positions",
+     "note": "Dumitriu-Edelman beta=2 tridiagonal + semicircle unfold (own sampler, not signal_gen)",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "cross_substrate/longrange_audit.py:_row",
+     "note": "ks_gue marginal + long-range verdict -> upshot; sigma2 > L guard",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "cross_substrate/longrange_discriminator.py:_reference_ensembles",
+     "note": "GUE and Poisson poles at matched n, L",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "cross_substrate/longrange_discriminator.py:ks_gue",
+     "note": "NNS marginal",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "cross_substrate/longrange_discriminator.py:longrange_verdict",
+     "note": "Sigma^2 primary, Delta_3 cross-check; |z| rules",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "run_phase18_finding_validation.py:load_dirichlet_pooled",
+     "note": "pooled Dirichlet spacings",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "run_phase18_finding_validation.py:load_lmfdb_pooled",
+     "note": "pooled EC L-function spacings",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "cross_substrate/longrange_audit.py:main",
+     "note": "controls + banked arithmetic claims",
+     "grade": "READER"
+    },
+    {
+     "kind": "statistic",
+     "ref": "cross_substrate/axes.py:II1_sigma2_at_L",
+     "note": "number variance",
+     "grade": "READER"
+    },
+    {
+     "kind": "statistic",
+     "ref": "cross_substrate/axes.py:II2_delta3_at_L",
+     "note": "spectral rigidity",
+     "grade": "READER"
+    }
+   ]
+  },
+  {
+   "id": "BROCOT_SETTLED_N343_MORE_DATA",
+   "text": "[Resolution, 2026-08-19 (`967fd6d`): **BROCOT SETTLED \u2014 n=343 needs MORE DATA, not a different statistic**; the only admissible cell measured anywhere is n=2000/L=5, and the n=343 rows are not rescuable by re-analysis (n \u2265 2000 is reachable only by raising FM index, which is the program's own independent variable and non-monotone in depth). Also LC-ADD-1: under the n-dependent cap the brocot/golden rows *are* outside their validity window \u2014 reversing the earlier \"unmoved rows\" reading.]",
+   "source": "EPISTEMIC_STATE.md:2226",
+   "legacy_status": "BROCOT SETTLED",
+   "verdict_statistic": "[code, reader] Admissibility table of lcap/policy_rederive60.json (only n=2000/L=5 admissible; n=343 inadmissible at every L) plus LC-ADD-1 n-dependent discrimination cap from lcap/policy_n_dependence.py. | [stated] only admissible cell n=2000/L=5",
+   "ledger_status": "flagged",
+   "entries": {
+    "cross_substrate.axes:II1_sigma2_at_L": {
+     "site": [
+      "cross_substrate/axes.py",
+      "II1_sigma2_at_L"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "function lcap/policy_n_dependence.py:discrimination_L_at",
+      "script lcap/policy_n_dependence.py:main",
+      "script lcap/policy_rederive60.py:main"
+     ]
+    },
+    "cross_substrate.axes:II2_delta3_at_L": {
+     "site": [
+      "cross_substrate/axes.py",
+      "II2_delta3_at_L"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "function lcap/policy_n_dependence.py:discrimination_L_at",
+      "script lcap/policy_n_dependence.py:main",
+      "script lcap/policy_rederive60.py:main"
+     ]
+    },
+    "cross_substrate.longrange_discriminator:rate_aware_unfold": {
+     "site": [
+      "cross_substrate/longrange_discriminator.py",
+      "rate_aware_unfold"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "function lcap/policy_n_dependence.py:discrimination_L_at",
+      "script lcap/policy_n_dependence.py:main",
+      "script lcap/policy_rederive60.py:main"
+     ]
+    },
+    "lcap.policy_rederive60:sigma2_curves": {
+     "site": [
+      "lcap/policy_rederive60.py",
+      "sigma2_curves"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "script lcap/policy_rederive60.py:main"
+     ]
+    },
+    "rigidgate.gate_probe:sigma2": {
+     "site": [
+      "rigidgate/gate_probe.py",
+      "sigma2"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "function lcap/policy_n_dependence.py:discrimination_L_at",
+      "script lcap/policy_n_dependence.py:main",
+      "script lcap/policy_rederive60.py:main"
+     ]
+    }
+   },
+   "deps": [
+    {
+     "kind": "data",
+     "ref": "rigidgate/delta3_n2000_confirm.json",
+     "note": "Delta_3 alternative rejected (no generator at pin)",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "lcap/policy_n_dependence.py:discrimination_L_at",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "lcap/policy_n_dependence.py:main",
+     "note": "LC-ADD-1: discrimination cap at substrate's own n",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "lcap/policy_rederive60.py:main",
+     "note": "admissible cells",
+     "grade": "READER"
+    }
+   ]
+  },
+  {
+   "id": "DELTA3_GROWTH_FIX_NOT_CANDIDATE",
+   "text": "Two growth-based fixes measured and rejected; \u2026 NOT a candidate instrument \u2014 FP(GOE) = 14/14 = 1.00 on both levers at n = 343/1200/2000; a growth test cannot separate GUE from GOE because logarithmic growth is what they share]**",
+   "source": "EPISTEMIC_STATE.md:2167; EPISTEMIC_STATE.md:2293",
+   "legacy_status": "closed FINAL",
+   "verdict_statistic": "[code, reader] FP(GOE) = fraction of 14 GOE draws whose Delta_3 increment (short and long lever) passes the GUE-derived growth threshold (14/14 = 1.00) at n=343/1200 (delta3_short_lever.py) and n=2000 (delta3_n2000_confirm.json). | [stated] FP(GOE) = 14/14 = 1.00 on \u0394\u2083 growth test",
+   "ledger_status": "flagged",
+   "entries": {
+    "cross_substrate.axes:II1_sigma2_at_L": {
+     "site": [
+      "cross_substrate/axes.py",
+      "II1_sigma2_at_L"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "function rigidgate/delta3_short_lever.py:d3_pair",
+      "function rigidgate/delta3_short_lever.py:sample",
+      "function rigidgate/gate_probe.py:delta3",
+      "script rigidgate/delta3_short_lever.py:main"
+     ]
+    },
+    "cross_substrate.axes:II2_delta3_at_L": {
+     "site": [
+      "cross_substrate/axes.py",
+      "II2_delta3_at_L"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "function rigidgate/delta3_short_lever.py:d3_pair",
+      "function rigidgate/delta3_short_lever.py:sample",
+      "function rigidgate/gate_probe.py:delta3",
+      "script rigidgate/delta3_short_lever.py:main"
+     ]
+    },
+    "cross_substrate.longrange_discriminator:rate_aware_unfold": {
+     "site": [
+      "cross_substrate/longrange_discriminator.py",
+      "rate_aware_unfold"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "function rigidgate/delta3_short_lever.py:d3_pair",
+      "function rigidgate/delta3_short_lever.py:sample",
+      "function rigidgate/gate_probe.py:delta3",
+      "script rigidgate/delta3_short_lever.py:main"
+     ]
+    }
+   },
+   "deps": [
+    {
+     "kind": "data",
+     "ref": "rigidgate/delta3_n2000_confirm.json",
+     "note": "n=2000 FP_goe 1.0 k=14 n=14 both levers; NO writer at the pin",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "lcap/policy.py:goe_positions",
+     "note": "real-symmetric GOE + semicircle unfold",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "rigidgate/delta3_short_lever.py:d3_pair",
+     "note": "Delta_3 at two L (lever)",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "rigidgate/delta3_short_lever.py:sample",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "rigidgate/gate_probe.py:delta3",
+     "note": "longrange_stats delta3 under deg-6 lens",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "rigidgate/proposed_rule.py:delta3_growth_diagnostic",
+     "note": "growth z (reported, not gated)",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "rigidgate/delta3_short_lever.py:main",
+     "note": "COMMITTED GENERATOR of delta3_short_lever.json (N_GRID; long/short levers, FN, SNR, FP_goe)",
+     "grade": "READER"
+    }
+   ]
+  },
+  {
+   "id": "ESTIMAND_PER_REALIZATION_POLICY",
+   "text": "**Per-realization estimand policy (rescoped from a cap fix).** \u2026 The deployed *judges* were fine \u2014 the mismatch lived one level up, in what certifies them. \u2026 Both repaired: `pole_sep` now rejects on the per-realization arm alone with the ensemble ratio demoted to a diagnostic (it was a **live latent defect**",
+   "source": "EPISTEMIC_STATE.md:2205; EPISTEMIC_STATE.md:2207",
+   "legacy_status": "live latent defect (repaired)",
+   "verdict_statistic": "[code, reader] Lens-deployment rejection now on the per-realization arm (decoy_false_rigid) alone; pole_sep = mean Sigma^2_Poisson / mean Sigma^2_GUE (ratio of ensemble means) demoted to diagnostic. Fitter certification: per-realization sd across 12 seeds <= gap_to_nearest/5 and not railed. | [stated] per-realization arm vs ratio of ensemble means",
+   "ledger_status": "open",
+   "entries": {
+    "cross_substrate.axes:II1_sigma2_at_L": {
+     "site": [
+      "cross_substrate/axes.py",
+      "II1_sigma2_at_L"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "function cross_substrate/longrange_discriminator.py:validate_rate_unfold"
+     ]
+    },
+    "cross_substrate.axes:II2_delta3_at_L": {
+     "site": [
+      "cross_substrate/axes.py",
+      "II2_delta3_at_L"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "function cross_substrate/longrange_discriminator.py:validate_rate_unfold"
+     ]
+    },
+    "cross_substrate.longrange_discriminator:rate_aware_unfold": {
+     "site": [
+      "cross_substrate/longrange_discriminator.py",
+      "rate_aware_unfold"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "function cross_substrate/longrange_discriminator.py:validate_rate_unfold"
+     ]
+    }
+   },
+   "deps": [
+    {
+     "kind": "data",
+     "ref": "lcap/ESTIMAND_CENSUS.md",
+     "note": "Instances 1 and 2",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "cross_substrate/longrange_discriminator.py:validate_rate_unfold",
+     "note": "pole_sep at :412, sep_collapsed :414, demotion note :418-427 [checked in trace sample]",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "function",
+     "ref": "cross_substrate/validate_fitters.py:_nearest_gap",
+     "note": " [checked in trace sample]",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "function",
+     "ref": "cross_substrate/validate_fitters.py:reliability_arm",
+     "note": "per-realization arm [checked in trace sample]",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "script",
+     "ref": "cross_substrate/validate_fitters.py:main",
+     "note": " [checked in trace sample]",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "script",
+     "ref": "validate_fitters.py",
+     "note": "cited by the document (not traced) [checked in trace sample]",
+     "grade": "SESSION"
+    }
+   ]
+  },
+  {
+   "id": "FM_BOUNDED_FITTER_RAIL",
+   "text": "**Bounded fitters rail and return a constant.** pvc-11's Brody-q coordinate returned the identical positive constant for 1,152 of 1,159 cells \u2014 wrong sign and wrong magnitude; after repair pvc-11 is clustered in 99.4% of cells with median q = \u22120.373. Distinct-value ratio is the diagnostic: an optimizer floor gives few distinct values, real concentration gives many. (`cross_substrate/PROGRESS_REPORT.md`.)",
+   "source": "README.md:744",
+   "legacy_status": "\"Four further failure modes were characterised in the 2026-08 audit arcs\" (README.md:731)",
+   "verdict_statistic": "[code, reader] (a) rail count = number of pvc-11 cells whose bounded Brody MLE I.8_brody_q (q in [0,1]) equals the rail constant 6.610696135189609e-05, read from cross_substrate/coordinates/pvc-11.jsonl: 1152 of 1159 (pinned as an exact invariant in verify_pvc11_retention.py arm D); (b) repaired: unbounded Brody MLE I8_brody_q_unbounded on [-1,4] over diff(sort(unfold_unit_mean(concatenated_spikes))), frac(q<0) = 0.994, median -0.373 (run_c2_pvc11.py). The distinct-value-ratio diagnostic is railed.py / bounded_census tooling. | [stated] identical positive constant for 1,152 of 1,159 cells; after repair clustered in 99.4% of cells, median q = \u22120.373",
+   "ledger_status": "flagged",
+   "entries": {
+    "cross_substrate.axes:II1_sigma2_at_L": {
+     "site": [
+      "cross_substrate/axes.py",
+      "II1_sigma2_at_L"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "function cross_substrate/phase2b_recompute.py:_matched_axes",
+      "script cross_substrate/phase2b_recompute.py:recompute_pvc11"
+     ]
+    },
+    "cross_substrate.axes:II2_delta3_at_L": {
+     "site": [
+      "cross_substrate/axes.py",
+      "II2_delta3_at_L"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "function cross_substrate/phase2b_recompute.py:_matched_axes",
+      "script cross_substrate/phase2b_recompute.py:recompute_pvc11"
+     ]
+    }
+   },
+   "deps": [
+    {
+     "kind": "data",
+     "ref": "c2_acceptance/c2_pvc11_summary.json",
+     "note": "frac_negative 0.99396, median -0.3728",
+     "grade": "READER"
+    },
+    {
+     "kind": "data",
+     "ref": "c2_acceptance/pvc11_bounded_baseline.json",
+     "note": "pinned bounded baseline (sha in verifier)",
+     "grade": "READER"
+    },
+    {
+     "kind": "data",
+     "ref": "cross_substrate/coordinates/pvc-11.jsonl",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "cross_substrate/axes.py:I8_brody_q",
+     "note": "bounded MLE q in [0,1] (the railing fitter) [checked in trace sample]",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "function",
+     "ref": "cross_substrate/axes.py:I8_brody_q_unbounded",
+     "note": "repair: MLE on [-1,4] [checked in trace sample]",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "function",
+     "ref": "cross_substrate/axes.py:compute_family_I",
+     "note": " [checked in trace sample]",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "function",
+     "ref": "cross_substrate/phase2b_recompute.py:_matched_axes",
+     "note": "compute_family_I / compute_family_II [checked in trace sample]",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "function",
+     "ref": "phase22a/loader.py:Recording.concatenated_spikes",
+     "note": "conditions x trials stitched [checked in trace sample]",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "function",
+     "ref": "railed.py:brody_q",
+     "note": "rail status of I.8_brody_q with its unbounded twin [checked in trace sample]",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "script",
+     "ref": "bounded_census/measure_rails.py",
+     "note": "rail census (distinct-value diagnostic) [checked in trace sample]",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "script",
+     "ref": "c2_acceptance/run_c2_pvc11.py:main",
+     "note": "repaired coordinate; summary c2_acceptance/c2_pvc11_summary.json [checked in trace sample]",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "script",
+     "ref": "c2_acceptance/verify_pvc11_retention.py",
+     "note": "arm D: EXPECT_RAILED = 1152 at RAIL = 6.6107e-05 [checked in trace sample]",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "script",
+     "ref": "cross_substrate/phase2b_recompute.py:recompute_pvc11",
+     "note": "writes coordinates/pvc-11.jsonl axes from unfold_unit_mean(recording.concatenated_spikes(u)) [checked in trace sample]",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "unfolding",
+     "ref": "phase22a/ars_classify.py:unfold_unit_mean",
+     "note": "global mean, stride cap 1500 [checked in trace sample]",
+     "grade": "SESSION"
+    }
+   ]
+  },
+  {
+   "id": "FM_ONESIDED_THRESHOLD_FAR_SIDE",
+   "text": "**One-sided thresholds admit the far side.** RIGID_GUE meant \"not floppier than GUE\", so a perfect clock earned the GUE pole at z = \u22125.09. Fixed by the RIGID_GUE / HYPER_RIGID split. A threshold calibrated from one side has an unmeasured error rate on the other. (`rigidgate/RESULTS_RIGIDGATE.md`.)",
+   "source": "README.md:739",
+   "legacy_status": "\"Four further failure modes were characterised in the 2026-08 audit arcs\" (README.md:731)",
+   "verdict_statistic": "[code, reader] deployed_cell: RIGID_GUE iff Sigma2(L) <= GUE ensemble mean + 2.5 sd, z = (Sigma2 - mean)/sd; a perfect clock (positions arange(n)) has Sigma2 = 0 -> z = -5.09 -> RIGID_GUE (gate_measured.json); the fix rigid_cell adds HYPER_RIGID below mean - 2.5 sd. | [stated] perfect clock earned the GUE pole at z = \u22125.09",
+   "ledger_status": "flagged",
+   "entries": {
+    "cross_substrate.axes:II1_sigma2_at_L": {
+     "site": [
+      "cross_substrate/axes.py",
+      "II1_sigma2_at_L"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "function cross_substrate/longrange_discriminator.py:_reference_ensembles",
+      "function rigidgate/gate_probe.py:bands",
+      "function rigidgate/gate_probe.py:sigma2",
+      "script rigidgate/kag_gate.py",
+      "script rigidgate/run_gate.py"
+     ]
+    },
+    "cross_substrate.axes:II2_delta3_at_L": {
+     "site": [
+      "cross_substrate/axes.py",
+      "II2_delta3_at_L"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "function cross_substrate/longrange_discriminator.py:_reference_ensembles",
+      "function rigidgate/gate_probe.py:bands",
+      "function rigidgate/gate_probe.py:sigma2",
+      "script rigidgate/kag_gate.py",
+      "script rigidgate/run_gate.py"
+     ]
+    },
+    "cross_substrate.longrange_discriminator:rate_aware_unfold": {
+     "site": [
+      "cross_substrate/longrange_discriminator.py",
+      "rate_aware_unfold"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "function cross_substrate/longrange_discriminator.py:_reference_ensembles",
+      "function rigidgate/gate_probe.py:bands",
+      "function rigidgate/gate_probe.py:sigma2",
+      "script rigidgate/kag_gate.py",
+      "script rigidgate/run_gate.py"
+     ]
+    },
+    "rigidgate.gate_probe:sigma2": {
+     "site": [
+      "rigidgate/gate_probe.py",
+      "sigma2"
+     ],
+     "how": [
+      "LINK",
+      "TRACED"
+     ],
+     "refs": [
+      "F22:rigidgate/gate_probe.py:8d5041ecccd5#sigma2",
+      "function rigidgate/gate_probe.py:sigma2",
+      "script rigidgate/kag_gate.py",
+      "script rigidgate/run_gate.py"
+     ]
+    }
+   },
+   "deps": [
+    {
+     "kind": "data",
+     "ref": "rigidgate/gate_measured.json",
+     "note": "clock z -5.0917",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "cross_substrate/instrument_confound.py:gue_positions",
+     "note": "own DE beta=2 tridiagonal, semicircle unfold",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "cross_substrate/longrange_discriminator.py:_reference_ensembles",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "rigidgate/gate_probe.py:bands",
+     "note": "finite-N GUE / Poisson bands",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "rigidgate/gate_probe.py:sigma2",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "rigidgate/proposed_rule.py:deployed_cell",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "rigidgate/proposed_rule.py:rigid_cell",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "rigidgate/kag_gate.py",
+     "note": "HYPER_RIGID arm can fire",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "rigidgate/run_gate.py",
+     "note": "writes rigidgate/gate_measured.json",
+     "grade": "READER"
+    }
+   ]
+  },
+  {
+   "id": "HOLONOMY_OP1_SURROGATE_UNFOLD",
+   "text": "OP1 surrogate\u2194unfold = real non-commutation (\u0394\u03a3\u00b2(20)=+1.15\u00b10.23, z 4.9). \u2026 *Post-banking audit (Will, seal ADD-1..5): the \u00a72-owed materiality pass had been omitted; run late, it came back NOT clean at the RIGID_GUE gate (margin 1.4\u00d7|\u0394| < k=3) \u2014 the original bare-order ruling was a load-bearing coin flip \u2026 \u2192 ruling revised to the MATCHED_LENS invariant (surrogate and data pass the identical unfold apparatus), RULED_CONSISTENT-with-leg-run;",
+   "source": "EPISTEMIC_STATE.md:2129",
+   "legacy_status": "RULED_CONSISTENT-with-leg-run (MATCHED_LENS)",
+   "verdict_statistic": "[code, reader] OP1: paired Delta Sigma^2(20) = Sigma^2(surrogate(unfold(x))) - Sigma^2(unfold(surrogate(x))) on trended GUE at dial 1.0 (+1.15 +- 0.23, z 4.9). Materiality: renewal-arm min Sigma^2 vs RIGID_GUE boundary (gue_mean + 2.5 sd) through longrange_discriminator (margin 1.4x|Delta| < k=3). Correctness: z of lensed renewal data vs matched-lens vs unlensed null bands (z -0.04 vs -0.32). | [stated] \u0394\u03a3\u00b2(20)=+1.15\u00b10.23, z 4.9; z \u22120.32 vs \u22120.04",
+   "ledger_status": "flagged",
+   "entries": {
+    "bridge.observer_b:sigma2_direct_1d": {
+     "site": [
+      "bridge/observer_b.py",
+      "sigma2_direct_1d"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "script holonomy/run_opt.py:op1",
+      "statistic holonomy/transitions.py:sigma2_at"
+     ]
+    },
+    "cross_substrate.axes:II1_sigma2_at_L": {
+     "site": [
+      "cross_substrate/axes.py",
+      "II1_sigma2_at_L"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "function cross_substrate/longrange_discriminator.py:_reference_ensembles",
+      "function cross_substrate/longrange_discriminator.py:longrange_stats",
+      "script holonomy/op1_correctness.py:main",
+      "script holonomy/op1_materiality.py:main"
+     ]
+    },
+    "cross_substrate.axes:II2_delta3_at_L": {
+     "site": [
+      "cross_substrate/axes.py",
+      "II2_delta3_at_L"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "function cross_substrate/longrange_discriminator.py:_reference_ensembles",
+      "function cross_substrate/longrange_discriminator.py:longrange_stats",
+      "script holonomy/op1_correctness.py:main",
+      "script holonomy/op1_materiality.py:main"
+     ]
+    },
+    "cross_substrate.longrange_discriminator:rate_aware_unfold": {
+     "site": [
+      "cross_substrate/longrange_discriminator.py",
+      "rate_aware_unfold"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "function cross_substrate/longrange_discriminator.py:_reference_ensembles",
+      "function cross_substrate/longrange_discriminator.py:longrange_stats",
+      "script holonomy/op1_correctness.py:main",
+      "script holonomy/op1_materiality.py:main"
+     ]
+    },
+    "holonomy.transitions:sigma2_at": {
+     "site": [
+      "holonomy/transitions.py",
+      "sigma2_at"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "script holonomy/run_opt.py:op1",
+      "statistic holonomy/transitions.py:sigma2_at"
+     ]
+    }
+   },
+   "deps": [
+    {
+     "kind": "function",
+     "ref": "cross_substrate/longrange_discriminator.py:_reference_ensembles",
+     "note": "GUE/Poisson reference bands (instrument_confound.gue_positions, Dumitriu-Edelman beta=2 tridiagonal) [checked in trace sample]",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "function",
+     "ref": "cross_substrate/longrange_discriminator.py:longrange_stats",
+     "note": "Sigma^2 under deg-6 unfold lens [checked in trace sample]",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "function",
+     "ref": "cross_substrate/longrange_discriminator.py:wigner_renewal",
+     "note": "renewal decoy [checked in trace sample]",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "function",
+     "ref": "holonomy/transitions.py:gen_trended_set",
+     "note": "substrate [checked in trace sample]",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "script",
+     "ref": "holonomy/canonical.py",
+     "note": "cited by the document (not traced) [checked in trace sample]",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "script",
+     "ref": "holonomy/op1_correctness.py:main",
+     "note": "COMMITTED GENERATOR of op1_correctness.json; matched vs mixed lens z [checked in trace sample]",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "script",
+     "ref": "holonomy/op1_materiality.py:main",
+     "note": "COMMITTED GENERATOR of op1_materiality.json; margin through the consumer module [checked in trace sample]",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "script",
+     "ref": "holonomy/run_opt.py:op1",
+     "note": "COMMITTED GENERATOR of holonomy/opt_measured.json (OP1 leg) [checked in trace sample]",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "script",
+     "ref": "holonomy/verify_holonomy.py",
+     "note": "cited by the document (not traced) [checked in trace sample]",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "statistic",
+     "ref": "holonomy/transitions.py:sigma2_at",
+     "note": "Sigma^2(L) [checked in trace sample]",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "threshold",
+     "ref": "holonomy/canonical.py:assert_canonical",
+     "note": "registry ruling MATCHED_LENS / UNDER_RESOLVED",
+     "grade": "READER"
+    },
+    {
+     "kind": "unfolding",
+     "ref": "holonomy/transitions.py:unfold_poly",
+     "note": "lens [checked in trace sample]",
+     "grade": "SESSION"
+    }
+   ]
+  },
+  {
+   "id": "IC_ARC_APPARATUS_BUILT",
+   "text": "**What the arc built** (`cross_substrate/`): apparatus subtraction (`instrument_confound.py` \u2014 dead-time, thinning, sort-merge, three-zone bracket); the long-range discriminator (`longrange_discriminator.py` \u2014 \u03a3\u00b2(L)/\u0394\u2083(L) with the Wigner-renewal decoy); the trial-PSTH external-rate unfold (`trial_psth_unfold.py`, decoy-battery-gated); the RF decoy battery (`rf_decoy_battery.py`); and the combined-quadrant marginal test (`quadrant_marginal_test.py`).",
+   "source": "EPISTEMIC_STATE.md:1897; EPISTEMIC_STATE.md:1914",
+   "legacy_status": "unlabelled",
+   "verdict_statistic": "[code, reader] None: inventory of tools built. | [stated] none stated",
+   "ledger_status": "open",
+   "entries": {
+    "arithmetic_toolkit:fano_curve": {
+     "site": [
+      "arithmetic_toolkit.py",
+      "fano_curve"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "script cross_substrate/quadrant_marginal_test.py:main",
+      "script cross_substrate/rf_decoy_battery.py"
+     ]
+    },
+    "cross_substrate.axes:II1_sigma2_at_L": {
+     "site": [
+      "cross_substrate/axes.py",
+      "II1_sigma2_at_L"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "function cross_substrate/longrange_discriminator.py:longrange_verdict",
+      "function cross_substrate/trial_psth_unfold.py:decoy_battery"
+     ]
+    },
+    "cross_substrate.axes:II2_delta3_at_L": {
+     "site": [
+      "cross_substrate/axes.py",
+      "II2_delta3_at_L"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "function cross_substrate/longrange_discriminator.py:longrange_verdict",
+      "function cross_substrate/trial_psth_unfold.py:decoy_battery"
+     ]
+    },
+    "cross_substrate.longrange_discriminator:rate_aware_unfold": {
+     "site": [
+      "cross_substrate/longrange_discriminator.py",
+      "rate_aware_unfold"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "function cross_substrate/longrange_discriminator.py:longrange_verdict",
+      "function cross_substrate/trial_psth_unfold.py:decoy_battery"
+     ]
+    }
+   },
+   "deps": [
+    {
+     "kind": "function",
+     "ref": "cross_substrate/instrument_confound.py:apparatus_bracket",
+     "note": "three-zone bracket",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "cross_substrate/instrument_confound.py:apply_deadtime",
+     "note": "apparatus subtraction: dead time",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "cross_substrate/instrument_confound.py:random_thin",
+     "note": "thinning",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "cross_substrate/longrange_discriminator.py:longrange_verdict",
+     "note": "Sigma^2(L)/Delta_3(L) between GUE and Poisson poles",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "cross_substrate/longrange_discriminator.py:wigner_renewal",
+     "note": "Wigner-renewal decoy",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "cross_substrate/trial_psth_unfold.py:decoy_battery",
+     "note": "pre-deployment gate",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "cross_substrate/trial_psth_unfold.py:psth_unfold",
+     "note": "leave-one-out condition-PSTH external-rate unfold",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "cross_substrate/quadrant_marginal_test.py:main",
+     "note": "combined-quadrant marginal test",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "cross_substrate/rf_decoy_battery.py",
+     "note": "RF decoy battery",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "instrument_confound.py",
+     "note": "cited by the document (not traced)",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "longrange_discriminator.py",
+     "note": "cited by the document (not traced)",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "quadrant_marginal_test.py",
+     "note": "cited by the document (not traced)",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "rf_decoy_battery.py",
+     "note": "cited by the document (not traced)",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "trial_psth_unfold.py",
+     "note": "cited by the document (not traced)",
+     "grade": "READER"
+    }
+   ]
+  },
+  {
+   "id": "IC_CROSS_DOMAIN_ENVELOPE",
+   "text": "**Cross-domain envelope (unchanged, reaffirmed).** ARS reads event-level timing, so any pre-aggregated published product is structurally incompatible (NANOGrav folded TOAs, CERN post-trigger NanoAOD, single- molecule post-state-detection) \u2014 \u00a77.ter.19 generalised. Earthquakes/solar flares are good calibrators (clustering recovered; declustering moves it Poisson-ward in the known direction).",
+   "source": "EPISTEMIC_STATE.md:1968",
+   "legacy_status": "unchanged, reaffirmed",
+   "verdict_statistic": "[code, reader] None stated: envelope restatement. | [stated] none stated",
+   "ledger_status": "open",
+   "entries": {
+    "cross_substrate.axes:II1_sigma2_at_L": {
+     "site": [
+      "cross_substrate/axes.py",
+      "II1_sigma2_at_L"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "script cross_substrate/comcat_port.py"
+     ]
+    },
+    "cross_substrate.axes:II2_delta3_at_L": {
+     "site": [
+      "cross_substrate/axes.py",
+      "II2_delta3_at_L"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "script cross_substrate/comcat_port.py"
+     ]
+    }
+   },
+   "deps": [
+    {
+     "kind": "script",
+     "ref": "cross_substrate/comcat_port.py",
+     "note": "earthquake declustering read (pointer only, not traced)",
+     "grade": "READER"
+    }
+   ]
+  },
+  {
+   "id": "IC_H1_STRUCTURAL_READING_WALKED_BACK",
+   "text": "The structural reading is walked back: trial-PSTH external-rate unfold collapses OSI\u2194\u03a3\u00b2(clustering) +0.135\u2192\u22120.077 (null) \u2014 the OSI-graded clustering was stimulus-driven rate-stepping. All cells are intrinsically clustered (96/100 survive stimulus removal) but uniformly across OSI; selectivity is not a clustering determinant and selective cells are not a special class.",
+   "source": "EPISTEMIC_STATE.md:1961; RESULTS.md:10675 [this source: not standing]",
+   "legacy_status": "walked back",
+   "verdict_statistic": "[code, reader] Spearman rho(OSI, Sigma^2) across Allen V1 units before (smooth-poly deg-6 unfold of gratings trains: +0.135) and after the leave-one-out trial-PSTH external-rate unfold (-0.077); '96/100 survive' = count of units whose post-PSTH longrange_verdict is SUPER_POISSON; high-OSI tertile mix. | [stated] OSI\u2194\u03a3\u00b2(clustering) +0.135\u2192\u22120.077 after trial-PSTH unfold; 96/100 survive stimulus removal",
+   "ledger_status": "flagged",
+   "entries": {
+    "cross_substrate.axes:II1_sigma2_at_L": {
+     "site": [
+      "cross_substrate/axes.py",
+      "II1_sigma2_at_L"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "function cross_substrate/longrange_allen_audit.py:collect",
+      "function cross_substrate/longrange_discriminator.py:longrange_verdict",
+      "function cross_substrate/trial_psth_unfold.py:decoy_battery",
+      "script cross_substrate/longrange_allen_audit.py:main",
+      "script cross_substrate/longrange_allen_psth_audit.py:main",
+      "statistic cross_substrate/axes.py:II1_sigma2_at_L"
+     ]
+    },
+    "cross_substrate.axes:II2_delta3_at_L": {
+     "site": [
+      "cross_substrate/axes.py",
+      "II2_delta3_at_L"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "function cross_substrate/longrange_allen_audit.py:collect",
+      "function cross_substrate/longrange_discriminator.py:longrange_verdict",
+      "function cross_substrate/trial_psth_unfold.py:decoy_battery",
+      "script cross_substrate/longrange_allen_audit.py:main",
+      "script cross_substrate/longrange_allen_psth_audit.py:main"
+     ]
+    },
+    "cross_substrate.longrange_discriminator:rate_aware_unfold": {
+     "site": [
+      "cross_substrate/longrange_discriminator.py",
+      "rate_aware_unfold"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "function cross_substrate/longrange_allen_audit.py:collect",
+      "function cross_substrate/longrange_discriminator.py:longrange_verdict",
+      "function cross_substrate/trial_psth_unfold.py:decoy_battery",
+      "script cross_substrate/longrange_allen_audit.py:main",
+      "script cross_substrate/longrange_allen_psth_audit.py:main"
+     ]
+    }
+   },
+   "deps": [
+    {
+     "kind": "data",
+     "ref": "cross_substrate/longrange_allen_cells.parquet",
+     "note": "pre-unfold verdicts",
+     "grade": "READER"
+    },
+    {
+     "kind": "data",
+     "ref": "data/phase24_results/h1_allen_comparison.parquet",
+     "note": "per-unit OSI",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "cross_substrate/allen_osi_gap.py:gratings_train",
+     "note": "per-unit drifting-gratings spike train",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "cross_substrate/longrange_allen_audit.py:collect",
+     "note": "gratings trains, longrange_verdict with unfold_deg=6",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "cross_substrate/longrange_allen_psth_audit.py:unit_presentations",
+     "note": "per-unit per-presentation relative spike times by (orientation, TF) condition",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "cross_substrate/longrange_discriminator.py:longrange_verdict",
+     "note": "L=50, n_seeds=12, ref_n=1500, unfold_deg=None post-PSTH",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "cross_substrate/trial_psth_unfold.py:decoy_battery",
+     "note": "gate (no false RIGID)",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "cross_substrate/longrange_allen_audit.py:main",
+     "note": "pre-unfold run; writes cross_substrate/longrange_allen_cells.parquet; Spearman(OSI, sigma2) = +0.135",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "cross_substrate/longrange_allen_psth_audit.py:main",
+     "note": "post-PSTH verdicts, joins pre-unfold parquet, Spearman(OSI, sigma2_psth)",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "trial_psth_unfold.py",
+     "note": "cited by the document (not traced)",
+     "grade": "READER"
+    },
+    {
+     "kind": "statistic",
+     "ref": "cross_substrate/axes.py:II1_sigma2_at_L",
+     "note": "Sigma^2(L)",
+     "grade": "READER"
+    },
+    {
+     "kind": "unfolding",
+     "ref": "cross_substrate/trial_psth_unfold.py:psth_unfold",
+     "note": "LOO condition PSTH -> expected-count time; unit mean",
+     "grade": "READER"
+    }
+   ]
+  }
+ ]
+}

@@ -722,3 +722,29 @@ Shared settings:
       - `F22_task3_trace` is not a brief flag.
       - Claims with no rigid or large-n input are not lifted.
       - A zeta cell whose unfolding cannot be reproduced from frozen code does not count.
+  - **A9.5a (2026-10-18, with the inventory and plan; before any statistic of step 4).** The inventory has 942 rows
+    over 112 claims. Rerunning all of it is beyond one pass: 1,569 cells, most of them pipeline-derived
+    (`t_synth` per q band, neural data). These operational rules are fixed before any control or rerun statistic
+    is computed. The CUE(2,048) pool blocks began generating after step 2. They are random-matrix draws, not a
+    statistic.
+    - **Control n = the bin's lower edge b**, not the bin's smallest n. b ≤ every n in the bin, and the control's
+      power grows with n, so this is the conservative side. It also lets the controls share one null pool per b.
+      The site cell still runs at the bin's largest n.
+    - **Null generation is costed.** This pass has a pool of at most 4,800 exact CUE(2,048) blocks. A cell or
+      control at n > 2,048 uses R = 400, 200 or 100, the largest with R·(⌈n/2,048⌉ + 2) ≤ 4,800. If none fits, it
+      is UNRUN (cost) in this pass (n ≳ 94,000) and its claims keep the flag.
+    - **Same source.** `zeros_2000.npy` and `data/odlyzko_zeros1.txt` hold the same zeros as the head of
+      `data/odlyzko_zeros6.txt` (checked: the first 2,000 agree to 5e−10 and exactly). They are therefore one
+      already-read source, and a cell's further stretches continue in `odlyzko_zeros6.txt` after the claim's own.
+    - **The claim's own unfolding.** A definition extracted verbatim from the claim's pinned blob (A5, as T22
+      does) counts as the claim's own form, as a frozen import would.
+    - **This pass.**
+      - It runs the control at every planned (b, L) with an R, plus n = 1,600 at L = 3 and 10.
+      - It runs the ZETA cells whose input is a legacy zero file passed straight to the site
+        (`producer = ZETA_FILE`). Identical runs are deduplicated: same entry, file, stretch, n, unfolding and
+        windows.
+      - Every other cell (FROZEN_GENERATOR, PIPELINE_TSYNTH, PIPELINE_DATA) is planned and NOT_RUN in this pass.
+        Its claims keep `F22_suspected` under step 5.
+    - **Rows.** A row whose site is not on the claim's run path (`NOT_ON_PATH`: the reader found the dependency
+      but the claim's driver never calls it) needs no rerun; it neither blocks nor helps a lift. A row with
+      unknown n blocks the lift (A9.5).

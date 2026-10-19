@@ -1,0 +1,2152 @@
+{
+ "batch": "B6",
+ "claims": [
+  {
+   "id": "BRIDGE_B2B3_GAUSSIAN_PRIME_WEDGE",
+   "text": "**B2/B3 triangulation (Gaussian-prime wedge): AGREEMENT, scale-qualified \u2014 one fact, two clauses, both required in any quotation.** (i) Poisson-class **at spacing scale** (coarse-grained, bins \u2265 lattice pitch, r \u2273 2: \u2026 (ii) **Below spacing scale** the pcf is **by construction** a lattice comb \u2026 Filed as observable-binding capability, not a class claim.",
+   "source": "EPISTEMIC_STATE.md:2033",
+   "legacy_status": "AGREEMENT, scale-qualified",
+   "verdict_statistic": "[code, reader] B2: in-house minimum-contrast fits of DPP families and Thomas to the border-corrected pcf of Gaussian primes in the sealed annular wedge, contrast vs Poisson (best DPP beats Poisson by 2.3% for r >~ 2; Thomas degenerates); B3: pcf at sub-spacing r reads the lattice comb, e.g. g(sqrt 2) = 3.07, g(sqrt 10) = 3.66. | [stated] best DPP beats Poisson by 2.3% only (r \u2273 2); Thomas degenerates; pcf comb g(\u221a2)=3.07, g(\u221a10)=3.66",
+   "ledger_status": "flagged",
+   "entries": {
+    "bridge.observer_b:sigma2_direct_1d": {
+     "site": [
+      "bridge/observer_b.py",
+      "sigma2_direct_1d"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "function bridge/observer_b.py:WedgeWindow"
+     ]
+    }
+   },
+   "deps": [
+    {
+     "kind": "data",
+     "ref": "bridge/bridge_b_measured.json",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "bridge/dpp_python.py:fit_all",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "bridge/dpp_python.py:fit_thomas",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "bridge/gaussian_prime_annulus.py:build",
+     "note": "Gaussian primes in the sealed wedge (R1, R2, T1, T2)",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "bridge/observer_b.py:WedgeWindow",
+     "note": "wedge window geometry (class)",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "bridge/observer_b.py:pcf_2d",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "bridge/patch_b2_addenda.py",
+     "note": "B2 addenda (comb readings; pointer only)",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "bridge/run_bridge_b.py",
+     "note": "B2 section: WedgeWindow, pcf_2d, fit_all, contrast; spatstat on a theta-subwindow",
+     "grade": "READER"
+    },
+    {
+     "kind": "statistic",
+     "ref": "bridge/dpp_python.py:contrast",
+     "note": "uniform minimum-contrast D",
+     "grade": "READER"
+    }
+   ]
+  },
+  {
+   "id": "BRIDGE_FIX2_TWIN_SPATIAL",
+   "text": "**The FIX-2 twin fires on demand in the spatial dialect:** wrong-intensity K_inhom on a 4.7\u00d7-gradient synthetic manufactures +14% clustering while the correct lens sits at \u00b11\u20132% (3-seed replicate); at thin-window (2%) variation the lens choice is provably immaterial \u2014 the quantitative safety margin behind TOOLKIT \u00a711.2 option 2.",
+   "source": "EPISTEMIC_STATE.md:2047",
+   "legacy_status": "unlabelled",
+   "verdict_statistic": "[code, reader] Inhomogeneous K (K_inhom) on a 4.7x-gradient synthetic point process (exact thinning-theorem sampler), with the wrong (flat) vs correct intensity lens: relative K excess +14% (wrong) vs +-1-2% (correct), 3 seeds. | [stated] K_inhom wrong-intensity +14% clustering vs \u00b11\u20132% (3-seed replicate)",
+   "ledger_status": "flagged",
+   "entries": {
+    "bridge.observer_b:sigma2_direct_1d": {
+     "site": [
+      "bridge/observer_b.py",
+      "sigma2_direct_1d"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "function bridge/observer_b.py:WedgeWindow"
+     ]
+    }
+   },
+   "deps": [
+    {
+     "kind": "function",
+     "ref": "bridge/observer_b.py:WedgeWindow",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "bridge/fix2_replicates.py",
+     "note": "committed generator of B2's fix2_powered_replicates (3 seeds)",
+     "grade": "READER"
+    },
+    {
+     "kind": "statistic",
+     "ref": "bridge/observer_b.py:k_2d",
+     "note": "homogeneous K",
+     "grade": "READER"
+    },
+    {
+     "kind": "statistic",
+     "ref": "bridge/observer_b.py:k_inhom",
+     "note": "inhomogeneous K with an intensity function",
+     "grade": "READER"
+    }
+   ]
+  },
+  {
+   "id": "BRIDGE_GLUING_IDENTITY_SNR_LAW",
+   "text": "**The gluing identity (\u03a3\u00b2 from pcf) has a measured SNR law** \u2014 amplifies pcf baseline offset by ~(\u03bb|B|)\u00b2/Var, i.e. worst exactly where rigidity/hyperuniformity is strongest (TOOLKIT \u00a711.3). Gate it small-window only; large-window disagreement is the law, not a defect.",
+   "source": "EPISTEMIC_STATE.md:2030",
+   "legacy_status": "unlabelled",
+   "verdict_statistic": "[code, reader] Measured disagreement between Sigma^2 from the gluing identity (integral of pcf) and direct Sigma^2 on Ginibre (2-D) and GUE (1-D) at growing window size; the mechanism stated in the generator docstring: g-hat noise amplified by ~(lambda pi R^2)^2 / Var N(R) (1-D: ~L^2/Sigma^2(L)). Used to derive the sealed small-window-only gate tolerances. | [stated] pcf baseline-offset amplification ~(\u03bb|B|)\u00b2/Var",
+   "ledger_status": "flagged",
+   "entries": {
+    "bridge.observer_b:sigma2_direct_1d": {
+     "site": [
+      "bridge/observer_b.py",
+      "sigma2_direct_1d"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "script bridge/pilot2_gluing.py"
+     ]
+    }
+   },
+   "deps": [
+    {
+     "kind": "data",
+     "ref": "bridge/pilot2_gluing.json",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "bridge/bank_gue_pcf_anchor.py:gue_levels",
+     "note": "GUE levels for the 1-D arm",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "bridge/bank_gue_pcf_anchor.py:semicircle_unfold",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "bridge/observer_b.py:pcf_2d",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "bridge/observer_b.py:sigma2_disk_direct",
+     "note": "direct disk-count variance",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "bridge/observer_b.py:sigma2_from_g_2d",
+     "note": "gluing identity 2-D",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "bridge/pilot2_gluing.py",
+     "note": "amended G-A3 pilot, pre-seal tolerance derivation; writes bridge/pilot2_gluing.json",
+     "grade": "READER"
+    }
+   ]
+  },
+  {
+   "id": "BRIDGE_TRANSITIONS_GLUE",
+   "text": "No new science claims (binding anti-claim); \u2026 **The transitions glue.** Zeta window read identically through both dialects (\u27e8r\u0303\u27e9 0.611 / KS_GUE 0.019 home-side; pcf on the sine-kernel curve to 0.064 spatial-side, sealed tol 0.091). Our estimators and spatstat agree to \u22641.1% on K; our DPP fitter and spatstat `dppm` agree to 3 decimals on the Ginibre KAG. \u2026 New calibrator capability: true Ginibre sampler (`bridge/ginibre_sampler.py`, KAG-passed)",
+   "source": "EPISTEMIC_STATE.md:2014; EPISTEMIC_STATE.md:2024",
+   "legacy_status": "unlabelled",
+   "verdict_statistic": "[code, reader] Zeta window (odlyzko_zeros1, Riemann-von Mangoldt unfold) through both dialects: home side r-tilde and compute_nns KS_GUE; spatial side max |g_hat(r) - (1 - sinc^2)| over r in [0.25, 5] from the in-house 1-D pcf, gated against the sealed tolerance G_A2_gue_pcf (0.091). Estimator agreement with spatstat (K <= 1.1%) and DPP fitter vs spatstat dppm on the Ginibre KAG are cross-check comparisons; Ginibre sampler passes its own known-answer gate (intensity, radius). | [stated] \u27e8r\u0303\u27e9 0.611 / KS_GUE 0.019; pcf on sine-kernel curve to 0.064 (sealed tol 0.091); K agreement \u22641.1%; dppm KAG 3 decimals",
+   "ledger_status": "flagged",
+   "entries": {
+    "bridge.observer_b:sigma2_direct_1d": {
+     "site": [
+      "bridge/observer_b.py",
+      "sigma2_direct_1d"
+     ],
+     "how": [
+      "LINK",
+      "TRACED"
+     ],
+     "refs": [
+      "F22:bridge/observer_b.py:79111f7e88ed#sigma2_direct_1d",
+      "function bridge/observer_b.py:sigma2_direct_1d",
+      "script bridge/run_bridge_a.py"
+     ]
+    },
+    "universality:number_variance": {
+     "site": [
+      "universality.py",
+      "number_variance"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "script bridge/run_bridge_a.py"
+     ]
+    }
+   },
+   "deps": [
+    {
+     "kind": "calibrator",
+     "ref": "bridge/ginibre_sampler.py:kag",
+     "note": "Ginibre known-answer gate",
+     "grade": "READER"
+    },
+    {
+     "kind": "data",
+     "ref": "bridge/bridge_a_measured.json",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "data",
+     "ref": "bridge/bridge_b_measured.json",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "data",
+     "ref": "bridge/gue_pcf_anchor.json",
+     "note": "banked GUE pcf anchor (bridge/bank_gue_pcf_anchor.py)",
+     "grade": "READER"
+    },
+    {
+     "kind": "data",
+     "ref": "bridge/prereg_sealed.json",
+     "note": "sealed tolerances",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "bridge/dpp_python.py:fit_all",
+     "note": "minimum-contrast DPP / Thomas fits",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "bridge/ginibre_sampler.py:sample_ginibre",
+     "note": "unscaled complex Ginibre eigenvalues",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "bridge/observer_b.py:sigma2_direct_1d",
+     "note": "direct Sigma^2",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "bridge/observer_b.py:sigma2_from_g_1d",
+     "note": "gluing identity Sigma^2 from pcf",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "bridge/run_bridge_a.py:rtilde",
+     "note": "<r-tilde> adjacent-gap ratio",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "bridge/run_bridge_b.py:spatstat_fits",
+     "note": "calls bridge/dppm_fit.R",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "universality.py:compute_nns",
+     "note": "home-dialect KS_GUE / KS_Poisson",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "bridge/ginibre_sampler.py",
+     "note": "cited by the document (not traced)",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "bridge/run_bridge_a.py",
+     "note": "BRIDGE-A gate run (module-level); tolerances from bridge/prereg_sealed.json; writes bridge/bridge_a_measured.json",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "bridge/run_bridge_b.py",
+     "note": "B1 Ginibre KAG: in-house DPP fits vs spatstat dppm (spatstat_fits via Rscript)",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "bridge/spatstat_xcheck.R",
+     "note": "K / g cross-check (writes bridge/xout_*_K.csv)",
+     "grade": "READER"
+    },
+    {
+     "kind": "statistic",
+     "ref": "bridge/observer_b.py:k_1d",
+     "note": "1-D Ripley K",
+     "grade": "READER"
+    },
+    {
+     "kind": "statistic",
+     "ref": "bridge/observer_b.py:pcf_1d",
+     "note": "border-corrected 1-D pair correlation",
+     "grade": "READER"
+    },
+    {
+     "kind": "unfolding",
+     "ref": "arsrh/phase1_zeta_crossover.py:unfold_zeta",
+     "note": "the one transition on the zeta path",
+     "grade": "READER"
+    }
+   ]
+  },
+  {
+   "id": "FM_PAIRWISE_HOLONOMY_NOT_BOUND",
+   "text": "**Pairwise holonomy tables are not a conservative bound.** Exhaustive out-of-sample testing over all 59 admissible orderings falsified sub-additivity: the pairwise sum can *underestimate* composed transition holonomy by up to 6.9\u00d7, concentrated where UNFOLD follows POOL (a saturation regime). (`fullseq/RESULTS_FULLSEQ.md`.)",
+   "source": "README.md:750",
+   "legacy_status": "\"Four further failure modes were characterised in the 2026-08 audit arcs\" (README.md:731)",
+   "verdict_statistic": "[code, reader] per admissible ordering o of the five transitions (T1 window, T2 unfold, T3 thin, T4 rescale, T5 pool): H(o) = mean over draws of [Sigma2(apply_sequence(o)) - Sigma2(reference order)] minus the sum of pairwise-transposition deltas; z = H / sem. Sub-additivity falsified: 12/52 out-of-sample multi-inversion orderings H <= 0, 10 with z < -3. The '6.9x' is measured/predicted for ordering T1T4T3T5T2 (-3.2116 / -0.4653 = 6.90, z = -14.6), computed from subadditivity.json rows, not by the script. | [stated] underestimate composed transition holonomy by up to 6.9\u00d7",
+   "ledger_status": "flagged",
+   "entries": {
+    "fullseq.transitions_1d:sigma2": {
+     "site": [
+      "fullseq/transitions_1d.py",
+      "sigma2"
+     ],
+     "how": [
+      "LINK",
+      "TRACED"
+     ],
+     "refs": [
+      "F22:fullseq/transitions_1d.py:bfd368c91ae6#sigma2",
+      "function fullseq/transitions_1d.py:sigma2",
+      "script fullseq/subadditivity_test.py:main"
+     ]
+    }
+   },
+   "deps": [
+    {
+     "kind": "data",
+     "ref": "fullseq/subadditivity.json",
+     "note": "rows, P1/P2/P3",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "fullseq/subadditivity_test.py:gue_unfolded",
+     "note": "test substrate: complex GUE matrix, semicircle-CDF unfold",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "fullseq/subadditivity_test.py:inversions",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "fullseq/transitions_1d.py:admissible",
+     "note": "59 admissible orderings",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "fullseq/transitions_1d.py:apply_sequence",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "fullseq/transitions_1d.py:sigma2",
+     "note": "Sigma2(L_STAT)",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "fullseq/transitions_1d.py:t1_window",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "fullseq/transitions_1d.py:t2_unfold",
+     "note": "deg-6",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "fullseq/transitions_1d.py:t3_thin",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "fullseq/transitions_1d.py:t4_rescale",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "fullseq/transitions_1d.py:t5_pool",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "fullseq/subadditivity_test.py:main",
+     "note": "writes fullseq/subadditivity.json",
+     "grade": "READER"
+    }
+   ]
+  },
+  {
+   "id": "FULLSEQ_HIGHER_ORDER_MEASURED",
+   "text": "**Full-sequence holonomy \u2014 HIGHER_ORDER_MEASURED (`fullseq/`).** 1-D dialect, length 5, kill criterion sealed with named targets before S0. The criterion did not fire (\u0394_max = 2.32\u03c3 vs 0.201\u03c3). \u2026 The first-order predictor is exact for single transpositions by construction and **breaks at multi-inversion orderings** (H up to +0.785 at z = 10.0), with H growing faster than linearly in inversion count \u2014 a BCH-shaped result.",
+   "source": "EPISTEMIC_STATE.md:2233",
+   "legacy_status": "HIGHER_ORDER_MEASURED",
+   "verdict_statistic": "[code, reader] S2: per admissible ordering, Delta(sigma) = mean over seeds of Sigma^2(L_STAT) after the ordering minus after the reference ordering; S1: H = measured Delta - first-order sum of pairwise commutators (H up to +0.785, z 10.0); S3 kill: Delta_max / sd(reference Sigma^2) vs sealed threshold (2.32 sigma vs 0.201). | [stated] H up to +0.785 at z = 10.0; \u0394_max 2.32\u03c3 vs kill 0.201\u03c3",
+   "ledger_status": "flagged",
+   "entries": {
+    "fullseq.transitions_1d:sigma2": {
+     "site": [
+      "fullseq/transitions_1d.py",
+      "sigma2"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "script fullseq/run_fullseq.py",
+      "statistic fullseq/transitions_1d.py:sigma2"
+     ]
+    }
+   },
+   "deps": [
+    {
+     "kind": "function",
+     "ref": "fullseq/run_fullseq.py:dials",
+     "note": "S0 dial propagation",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "fullseq/run_fullseq.py:gue_unfolded",
+     "note": "own complex GUE + semicircle unfold",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "fullseq/run_fullseq.py:substrate",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "fullseq/transitions_1d.py:apply_sequence",
+     "note": "T1 window, T2 unfold, T3 thin, T4 rescale, T5 pool",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "fullseq/transitions_1d.py:rtilde",
+     "note": "control",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "fullseq/transitions_1d.py:t5_pool",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "fullseq/run_fullseq.py",
+     "note": "COMMITTED GENERATOR of fullseq/fullseq_measured.json (module-level S0-S4)",
+     "grade": "READER"
+    },
+    {
+     "kind": "statistic",
+     "ref": "fullseq/transitions_1d.py:sigma2",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "threshold",
+     "ref": "fullseq/prereg_sealed.json",
+     "note": "kill_criterion.threshold_sigma (fullseq/seal_prereg.py)",
+     "grade": "READER"
+    },
+    {
+     "kind": "unfolding",
+     "ref": "fullseq/transitions_1d.py:t2_unfold",
+     "note": "deg-6 polynomial",
+     "grade": "READER"
+    }
+   ]
+  },
+  {
+   "id": "FULLSEQ_SATURATION_MECHANISM",
+   "text": "The mechanism is clean: all 10 super-additive orderings place UNFOLD last or second-to-last and their measured \u0394 is pinned at \u2248 \u22123.20, a **saturation signature**",
+   "source": "EPISTEMIC_STATE.md:2245",
+   "legacy_status": "unlabelled",
+   "verdict_statistic": "[code, reader] Over the exhaustive admissible orderings: orderings with significant H < 0 (super-additive) and their UNFOLD (T2) slot; measured Delta of those orderings (~ -3.20). | [stated] measured \u0394 pinned \u2248 \u22123.20",
+   "ledger_status": "flagged",
+   "entries": {
+    "fullseq.transitions_1d:sigma2": {
+     "site": [
+      "fullseq/transitions_1d.py",
+      "sigma2"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "script fullseq/regime_law.py:main",
+      "script fullseq/subadditivity_test.py:main",
+      "statistic fullseq/transitions_1d.py:sigma2"
+     ]
+    }
+   },
+   "deps": [
+    {
+     "kind": "function",
+     "ref": "fullseq/subadditivity_test.py:inversions",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "fullseq/transitions_1d.py:apply_sequence",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "fullseq/regime_law.py:main",
+     "note": "post-hoc two-regime law built on the mechanism (docstring states 'UNFOLD last or second-to-last ... pinned at ~ -3.20')",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "fullseq/subadditivity_test.py:main",
+     "note": "COMMITTED GENERATOR of fullseq/subadditivity.json (H per ordering, all 52+ orderings)",
+     "grade": "READER"
+    },
+    {
+     "kind": "statistic",
+     "ref": "fullseq/transitions_1d.py:sigma2",
+     "note": "",
+     "grade": "READER"
+    }
+   ]
+  },
+  {
+   "id": "FULLSEQ_UNFOLD_AFTER_POOL_RISK",
+   "text": "what does replicate at a different n with fresh seeds is a **structural risk factor** \u2014 UNFOLD-after-POOL gives 55%/50% super-additive across two runs against 13% otherwise. Usable output: a warning about which orderings the pairwise sum cannot be trusted for, not a corrected law.",
+   "source": "EPISTEMIC_STATE.md:2262",
+   "legacy_status": "structural risk factor",
+   "verdict_statistic": "[code, reader] Fraction of orderings with H <= 0 among those with T2 (UNFOLD) after T5 (POOL) vs before: 55%/50% vs 13% across run 1 (n=1600) and run 2 (n=2400, fresh seeds). | [stated] UNFOLD-after-POOL 55%/50% super-additive vs 13% otherwise",
+   "ledger_status": "flagged",
+   "entries": {
+    "fullseq.transitions_1d:sigma2": {
+     "site": [
+      "fullseq/transitions_1d.py",
+      "sigma2"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "function fullseq/regime_law.py:measure",
+      "script fullseq/regime_law.py:main",
+      "script fullseq/subadditivity_test.py:main"
+     ]
+    }
+   },
+   "deps": [
+    {
+     "kind": "function",
+     "ref": "fullseq/regime_law.py:measure",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "fullseq/regime_law.py:main",
+     "note": "run 1 (n=1600 seeds 0-23) and run 2 (n=2400 seeds 700-723) via measure()",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "fullseq/subadditivity_test.py:main",
+     "note": "per-ordering H",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "fullseq/verify_fullseq.py",
+     "note": "checker recomputes the after/before H<=0 fractions from subadditivity.json (lines 76-84) and asserts after > 2x before",
+     "grade": "READER"
+    }
+   ]
+  },
+  {
+   "id": "HOLONOMY_ADD7_ATTRIBUTION_REFUTED",
+   "text": "**3. P1 absorption term derived and tested (holonomy ADD-7).** Parameter-free derivation, correct sign, magnitude 0.003\u20130.027 \u2014 and **the seal's registered attribution is refuted**: the term is ~80\u00d7 too small for the residual it was supposed to explain, and its own falsifier (dial-independence) fails.",
+   "source": "EPISTEMIC_STATE.md:2184",
+   "legacy_status": "refuted (the seal's registered attribution)",
+   "verdict_statistic": "[code, reader] T1 in-sample mean |z| (trend vs trend+absorption) over 15 cells; T2 dial-flatness chi^2 of trend-only residuals at fixed L (122.5/4 dof); T3 OOS mean |z| at dials 1.5, 3.0. Absorption term A_O(L) magnitude 0.003-0.027 vs residual +0.224. | [stated] absorption term magnitude 0.003\u20130.027, ~80\u00d7 too small; dial-independence falsifier fails",
+   "ledger_status": "flagged",
+   "entries": {
+    "bridge.observer_b:sigma2_direct_1d": {
+     "site": [
+      "bridge/observer_b.py",
+      "sigma2_direct_1d"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "script holonomy/run_p1_absorption_test.py",
+      "statistic holonomy/transitions.py:sigma2_at"
+     ]
+    },
+    "holonomy.transitions:sigma2_at": {
+     "site": [
+      "holonomy/transitions.py",
+      "sigma2_at"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "script holonomy/run_p1_absorption_test.py",
+      "statistic holonomy/transitions.py:sigma2_at"
+     ]
+    }
+   },
+   "deps": [
+    {
+     "kind": "function",
+     "ref": "holonomy/predict_p1_absorption.py:absorption",
+     "note": "A_O(L) from LS projector",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "holonomy/predict_p1_absorption.py:projector_rows",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "holonomy/predict_p1_absorption.py:sigma2_gue",
+     "note": "analytic GUE number variance for C(u,u')",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "holonomy/transitions.py:p1_apply",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "holonomy/predict_p1_absorption.py:main",
+     "note": "COMMITTED GENERATOR of p1_absorption.json (parameter-free derivation)",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "holonomy/run_p1_absorption_test.py",
+     "note": "COMMITTED GENERATOR of p1_absorption_test.json (module-level T1/T2/T3)",
+     "grade": "READER"
+    },
+    {
+     "kind": "statistic",
+     "ref": "holonomy/transitions.py:sigma2_at",
+     "note": "",
+     "grade": "READER"
+    }
+   ]
+  },
+  {
+   "id": "HOLONOMY_ADD7_UNDER_ORDERED_ESTIMATOR",
+   "text": "**[Closed 2026-08-19: ADD-7 CLOSES with verdict `UNDER_ORDERED_ESTIMATOR` (`holonomy/COMMUTATOR_TABLE.md:332`) \u2014 deg 5 is the only failing degree; across deg 7\u201315 the measured \u0394 spans a factor 403 with every residual within 3 sem. \u2026 the continuum form was re-graded RIDGE_PREDICTIVE / SLOPE_RESOLVED, OFFSET_UNRESOLVED \u2014 sealed predictions for two held-out degrees both hit; slope 1/2, offset open.]**",
+   "source": "EPISTEMIC_STATE.md:2188; EPISTEMIC_STATE.md:2308",
+   "legacy_status": "UNDER_ORDERED_ESTIMATOR; RIDGE_PREDICTIVE / SLOPE_RESOLVED, OFFSET_UNRESOLVED",
+   "verdict_statistic": "[code, reader] Per polynomial degree (5..15) at dial 2.0: residual = measured Delta Sigma^2 - continuum prediction; verdict UNDER_ORDERED_ESTIMATOR when deg 5 alone fails and all higher-degree residuals are within 3 sem; ridge stage B: held-out deg 7/11 ridge centroids vs sealed stage-A predictions. | [stated] measured \u0394 across deg 7\u201315 spans factor 403, residuals within 3 sem; two held-out degree predictions hit",
+   "ledger_status": "flagged",
+   "entries": {
+    "bridge.observer_b:sigma2_direct_1d": {
+     "site": [
+      "bridge/observer_b.py",
+      "sigma2_direct_1d"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "function holonomy/ridge_stageA.py:measure",
+      "script holonomy/p1_degree_diagnostic.py:main",
+      "script holonomy/ridge_stageA.py:main",
+      "script holonomy/ridge_stageB.py:main"
+     ]
+    },
+    "holonomy.transitions:sigma2_at": {
+     "site": [
+      "holonomy/transitions.py",
+      "sigma2_at"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "function holonomy/ridge_stageA.py:measure",
+      "script holonomy/p1_degree_diagnostic.py:main",
+      "script holonomy/ridge_stageA.py:main",
+      "script holonomy/ridge_stageB.py:main"
+     ]
+    }
+   },
+   "deps": [
+    {
+     "kind": "data",
+     "ref": "holonomy/p1_straddle_law.json",
+     "note": "failure surface 3 deg x 10 dials (holonomy/p1_straddle_law.py:main)",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "holonomy/condfit.py:fit_eval",
+     "note": "conditioned polyfit (repair of np.polyfit Vandermonde ill-conditioning)",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "holonomy/p1_degree_diagnostic.py:predict",
+     "note": "continuum prediction per degree",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "holonomy/ridge_stageA.py:measure",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "holonomy/transitions.py:gen_gue_unfolded",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "holonomy/transitions.py:p1_apply",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "holonomy/p1_degree_diagnostic.py:main",
+     "note": "COMMITTED GENERATOR of p1_degree_diagnostic.json; verdict string at p1_degree_diagnostic.py:125, 3-sem test at :116",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "holonomy/ridge_stageA.py:main",
+     "note": "seals ridge(deg) predictions for deg 7/11",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "holonomy/ridge_stageB.py:main",
+     "note": "held-out degree test",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "invariance.py",
+     "note": "cited by the document (not traced)",
+     "grade": "READER"
+    }
+   ]
+  },
+  {
+   "id": "HOLONOMY_CENSUS_KAG",
+   "text": "Census: 53/53, coverage 1.000 vs 0.9 floor, committed denominator; C4 window\u2194project registered-unmeasured. KAG: nulls non-vacuous at 1.5e-16; one inert red construction caught and replaced inside the legal window (rank-window invariance \u2014 labeled in-code).",
+   "source": "EPISTEMIC_STATE.md:2143",
+   "legacy_status": "unlabelled",
+   "verdict_statistic": "[code, reader] Census: coverage = classified/enumerated over committed symbol list (53/53 = 1.000 vs 0.9 floor). KAG: worst relative Delta over exact-commutation nulls (1.5e-16 vs FP_TOL 1e-12). | [stated] census 53/53 coverage 1.000; KAG nulls non-vacuous at 1.5e-16",
+   "ledger_status": "flagged",
+   "entries": {
+    "bridge.observer_b:sigma2_direct_1d": {
+     "site": [
+      "bridge/observer_b.py",
+      "sigma2_direct_1d"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "function holonomy/kag_holonomy.py:null_1d",
+      "function holonomy/kag_holonomy.py:null_2d",
+      "function holonomy/kag_holonomy.py:null_survey_dialect",
+      "function holonomy/kag_holonomy.py:red_p1",
+      "script holonomy/kag_holonomy.py:main",
+      "threshold holonomy/kag_holonomy.py"
+     ]
+    },
+    "holonomy.transitions:sigma2_at": {
+     "site": [
+      "holonomy/transitions.py",
+      "sigma2_at"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "function holonomy/kag_holonomy.py:null_1d",
+      "function holonomy/kag_holonomy.py:null_2d",
+      "function holonomy/kag_holonomy.py:null_survey_dialect",
+      "function holonomy/kag_holonomy.py:red_p1",
+      "script holonomy/kag_holonomy.py:main",
+      "threshold holonomy/kag_holonomy.py"
+     ]
+    }
+   },
+   "deps": [
+    {
+     "kind": "function",
+     "ref": "holonomy/kag_holonomy.py:null_1d",
+     "note": "exact-commutation null",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "holonomy/kag_holonomy.py:null_2d",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "holonomy/kag_holonomy.py:null_survey_dialect",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "holonomy/kag_holonomy.py:red_p1",
+     "note": "red demo (first construction inert under rank windowing, replaced)",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "holonomy/ownership_map.py:verify_enum",
+     "note": "each symbol must exist at its cited line",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "holonomy/canonical.py",
+     "note": "cited by the document (not traced)",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "holonomy/kag_holonomy.py:main",
+     "note": "COMMITTED GENERATOR of kag_measured.json; worst rel delta at kag_holonomy.py:243",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "holonomy/ownership_map.py:main",
+     "note": "COMMITTED GENERATOR of ownership_map.json; coverage at ownership_map.py:215",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "holonomy/verify_holonomy.py",
+     "note": "cited by the document (not traced)",
+     "grade": "READER"
+    },
+    {
+     "kind": "threshold",
+     "ref": "holonomy/kag_holonomy.py",
+     "note": "FP_TOL = 1e-12 (line 33)",
+     "grade": "READER"
+    }
+   ]
+  },
+  {
+   "id": "HOLONOMY_P1_LAW_OOS_CONFIRMED",
+   "text": "Independently, the sealed P1 law is **confirmed out-of-sample** at two new dial values (6/6, |z|\u22641.51)",
+   "source": "EPISTEMIC_STATE.md:2196",
+   "legacy_status": "confirmed out-of-sample",
+   "verdict_statistic": "[code, reader] T3: per cell at dials 1.5 and 3.0 (fresh seeds), z of measured Delta Sigma^2 vs sealed trend-only P1 prediction (6/6 |z| <= 1.51). | [stated] 6/6 cells |z|\u22641.51 at two new dial values",
+   "ledger_status": "flagged",
+   "entries": {
+    "bridge.observer_b:sigma2_direct_1d": {
+     "site": [
+      "bridge/observer_b.py",
+      "sigma2_direct_1d"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "script holonomy/run_p1_absorption_test.py",
+      "statistic holonomy/transitions.py:sigma2_at"
+     ]
+    },
+    "holonomy.transitions:sigma2_at": {
+     "site": [
+      "holonomy/transitions.py",
+      "sigma2_at"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "script holonomy/run_p1_absorption_test.py",
+      "statistic holonomy/transitions.py:sigma2_at"
+     ]
+    }
+   },
+   "deps": [
+    {
+     "kind": "data",
+     "ref": "holonomy/p1_absorption_test.json",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "holonomy/predict_p1.py:predict",
+     "note": "sealed continuum prediction",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "holonomy/transitions.py:gen_trended_set",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "holonomy/run_p1_absorption_test.py",
+     "note": "T3 out-of-sample block (OOS = [1.5, 3.0], line 106)",
+     "grade": "READER"
+    },
+    {
+     "kind": "statistic",
+     "ref": "holonomy/transitions.py:sigma2_at",
+     "note": "",
+     "grade": "READER"
+    }
+   ]
+  },
+  {
+   "id": "HOLONOMY_P1_UNFOLD_WINDOW",
+   "text": "**P1 unfold\u2194window: ORDER_RULING_REQUIRED.** \u2026 Sealed continuum law confirmed in 14/15 cells \u2026 Ruled window-then-unfold (RULED_CORRECT; bias 0.09 vs 4.85 at the resonance). Affected banked zeta NNS rows re-derived under both orders: identical class calls (\u0394KS ~5e-14),",
+   "source": "EPISTEMIC_STATE.md:2109",
+   "legacy_status": "ORDER_RULING_REQUIRED; RULED_CORRECT",
+   "verdict_statistic": "[code, reader] Family-wise z of mean Delta Sigma^2(L) = Sigma^2(unfold_then_window) - Sigma^2(window_then_unfold) per (dial, L) cell on trended GUE (a=0.25, deg 5, 24 seeds) vs sealed continuum prediction (14/15 within z_fam); correctness ruling = mean |Sigma^2 - Sigma^2(truth-unfolded window)| per order (bias 0.09 vs 4.85 at dial 1.0/L20); zeta leg = compute_nns KS (poisson/goe/gue) under both orders on zeros_2000.npy (Delta KS ~5e-14). | [stated] continuum law 14/15 cells; bias 0.09 vs 4.85; \u0394KS ~5e-14",
+   "ledger_status": "flagged",
+   "entries": {
+    "bridge.observer_b:sigma2_direct_1d": {
+     "site": [
+      "bridge/observer_b.py",
+      "sigma2_direct_1d"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "function holonomy/run_p1.py:synth_leg",
+      "function holonomy/run_p1.py:zeta_leg",
+      "script holonomy/run_p1.py:main",
+      "statistic holonomy/transitions.py:sigma2_at"
+     ]
+    },
+    "holonomy.transitions:sigma2_at": {
+     "site": [
+      "holonomy/transitions.py",
+      "sigma2_at"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "function holonomy/run_p1.py:synth_leg",
+      "function holonomy/run_p1.py:zeta_leg",
+      "script holonomy/run_p1.py:main",
+      "statistic holonomy/transitions.py:sigma2_at"
+     ]
+    }
+   },
+   "deps": [
+    {
+     "kind": "data",
+     "ref": "holonomy/p1_measured.json",
+     "note": "measured cells",
+     "grade": "READER"
+    },
+    {
+     "kind": "data",
+     "ref": "holonomy/p1_prediction.json",
+     "note": "sealed continuum prediction (holonomy/predict_p1.py:predict)",
+     "grade": "READER"
+    },
+    {
+     "kind": "data",
+     "ref": "zeros_2000.npy",
+     "note": "zeta leg input",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "holonomy/run_p1.py:synth_leg",
+     "note": "per seed: gen_trended_set -> p1_apply both orders -> sigma2_at; bias vs truth window; rtilde control; nns_ks_gue secondary",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "holonomy/run_p1.py:zeta_leg",
+     "note": "RvM smooth count + per-set renorm (s.mean()) both orders; compute_nns KS banked for materiality",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "holonomy/transitions.py:gen_gue_unfolded",
+     "note": "own complex-Gaussian GUE + analytic semicircle CDF (not signal_gen)",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "holonomy/transitions.py:gen_trended_set",
+     "note": "GUE truth-unfolded then warped by rho(x)=1+a sin(2pi x/ell)",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "holonomy/transitions.py:p1_apply",
+     "note": "central n_W ranks; unfold on full vs on window",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "holonomy/transitions.py:rtilde",
+     "note": "<r~> control (halt tripwire)",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "universality.py:compute_nns",
+     "note": "zeta-leg NNS class calls (gue/gue)",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "holonomy/canonical.py",
+     "note": "cited by the document (not traced)",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "holonomy/resolve_arc.py:main",
+     "note": "lattice_h.resolve_pair -> arc_verdicts.json P1 ORDER_RULING_REQUIRED",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "holonomy/run_p1.py:main",
+     "note": "COMMITTED GENERATOR of holonomy/p1_measured.json",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "holonomy/verify_holonomy.py",
+     "note": "cited by the document (not traced)",
+     "grade": "READER"
+    },
+    {
+     "kind": "statistic",
+     "ref": "holonomy/transitions.py:sigma2_at",
+     "note": "bridge/observer_b.sigma2_direct_1d",
+     "grade": "READER"
+    },
+    {
+     "kind": "threshold",
+     "ref": "holonomy/run_p1.py:z_fam",
+     "note": "Bonferroni on two-sided k-sigma, sealed k_arc",
+     "grade": "READER"
+    },
+    {
+     "kind": "unfolding",
+     "ref": "holonomy/transitions.py:unfold_poly",
+     "note": "polyfit(x, 1..n, deg) -> polyval; the transition under test",
+     "grade": "READER"
+    }
+   ]
+  },
+  {
+   "id": "INVARIANCE_DUAL_GRID_GUARD",
+   "text": "The dual-grid guard (`invariance.py`) validated both sides: sensitivity 1/1, specificity 1/1.",
+   "source": "EPISTEMIC_STATE.md:2312",
+   "legacy_status": "unlabelled",
+   "verdict_statistic": "[code, reader] dual_grid_statistic on the deg-13 ridge centroid over GRID_A (skips dial 5.0) vs GRID_B: fires with the raw ill-conditioned polyfit prediction (sensitivity 1/1), stays quiet with the conditioned prediction (specificity 1/1). | [stated] sensitivity 1/1, specificity 1/1",
+   "ledger_status": "flagged",
+   "entries": {
+    "bridge.observer_b:sigma2_direct_1d": {
+     "site": [
+      "bridge/observer_b.py",
+      "sigma2_direct_1d"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "function holonomy/invariance_demo.py:measure_row",
+      "script holonomy/invariance_demo.py:main"
+     ]
+    },
+    "holonomy.transitions:sigma2_at": {
+     "site": [
+      "holonomy/transitions.py",
+      "sigma2_at"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "function holonomy/invariance_demo.py:measure_row",
+      "script holonomy/invariance_demo.py:main"
+     ]
+    }
+   },
+   "deps": [
+    {
+     "kind": "function",
+     "ref": "holonomy/condfit.py:fit_eval",
+     "note": "conditioned fit [checked in trace sample]",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "function",
+     "ref": "holonomy/invariance_demo.py:centroid",
+     "note": " [checked in trace sample]",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "function",
+     "ref": "holonomy/invariance_demo.py:measure_row",
+     "note": " [checked in trace sample]",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "function",
+     "ref": "holonomy/invariance_demo.py:pred",
+     "note": "raw vs conditioned [checked in trace sample]",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "function",
+     "ref": "invariance.py:dual_grid_statistic",
+     "note": "the guard [checked in trace sample]",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "script",
+     "ref": "holonomy/invariance_demo.py:main",
+     "note": "COMMITTED GENERATOR of holonomy/invariance_demo.json [checked in trace sample]",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "script",
+     "ref": "invariance.py",
+     "note": "cited by the document (not traced) [checked in trace sample]",
+     "grade": "SESSION"
+    }
+   ]
+  },
+  {
+   "id": "R3_ARTIFACT_BASELINES",
+   "text": "**08-23, R3 artifact baselines: CAPTURED AND DISCRIMINATING; the module stratum is blind to numerical drift. Nothing migrated.** Def stratum 16/16 captured; 95 applicable attacks, 92 detected, \u2026 Serialiser sensitivity: `%.17g` detects 16/16; `%.9g` and coarser 0/16;",
+   "source": "EPISTEMIC_STATE.md:2369",
+   "legacy_status": "CAPTURED AND DISCRIMINATING",
+   "verdict_statistic": "[code, reader] Def stratum: per site, mutants (guard flip/boundary, label flip, key drop, argmin swap, statistic_perturb) rebuilt through the shipped builder and observed on 55 sealed inputs; detected/applicable = 92/95. Serialiser: sites whose statistic_perturb is visible at %.17g (16/16) vs %.9g (0/16). Module stratum statistic_perturb 5/10. | [stated] 92/95 attacks detected; %.17g 16/16; statistic_perturb 5/10 in module scripts",
+   "ledger_status": "open",
+   "entries": {
+    "universality:number_variance": {
+     "site": [
+      "universality.py",
+      "number_variance"
+     ],
+     "how": [
+      "CITED"
+     ],
+     "refs": [
+      "script universality.py:129"
+     ]
+    }
+   },
+   "deps": [
+    {
+     "kind": "data",
+     "ref": "overnight_2026_08_23/inputs.json",
+     "note": "overnight_2026_08_23/make_inputs.py",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "overnight_2026_08_23/mutate_def_baselines.py:m_statistic_perturb",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "overnight_2026_08_23/mutate_def_baselines.py:observe",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "overnight_2026_08_23/serialiser_sensitivity.py:render",
+     "note": "precision rendering",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "overnight_2026_08_23/capture_def_baselines.py",
+     "note": "baselines_def.json",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "overnight_2026_08_23/capture_module_baselines.py",
+     "note": "baselines_module.json",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "overnight_2026_08_23/mutate_def_baselines.py:main",
+     "note": "COMMITTED GENERATOR of mutations_def.json",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "overnight_2026_08_23/mutate_module_baselines.py",
+     "note": "mutations_module.json",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "overnight_2026_08_23/serialiser_sensitivity.py",
+     "note": "COMMITTED GENERATOR of serialiser_sensitivity.json",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "overnight_2026_08_23/site_verdicts.py",
+     "note": "one verdict per decision site",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "universality.py:129",
+     "note": "cited by the document (not traced)",
+     "grade": "READER"
+    }
+   ]
+  },
+  {
+   "id": "CROSS_ENGINE_BOTH_ORTHOGONAL",
+   "text": "Verdict: BOTH_ORTHOGONAL \u2014 per-window p=7 and rep_med are both novel substrate-systematic axes outside the Williamson FA decomposition AND outside the standard per-cell tuning properties.",
+   "source": "EPISTEMIC_STATE.md:502; EPISTEMIC_STATE.md:513; EPISTEMIC_STATE.md:521; EPISTEMIC_STATE.md:535",
+   "legacy_status": "SUPERSEDED 2026-07-12 (Phase 38 reliability ledger), folded in 2026-08-31 \u2026 WITHDRAWN-PENDING-RERUN",
+   "verdict_statistic": "R\u00b2 of per-window p=7 mean z, rep_med, ks_gue_med regressed on Williamson FA loadings (condition-matched FA, 200 ms bins, sqrt-stabilised, CV up to 8 factors) and on raw per-cell properties",
+   "ledger_status": "withdrawn",
+   "entries": {
+    "phase32b.per_cell_decomposition:per_cell_per_window_p7": {
+     "site": [
+      "phase32b/per_cell_decomposition.py",
+      "per_cell_per_window_p7"
+     ],
+     "how": [
+      "CITED"
+     ],
+     "refs": [
+      "script phase32b/per_cell_decomposition.py:173"
+     ]
+    }
+   },
+   "deps": [
+    {
+     "kind": "script",
+     "ref": "phase32b/per_cell_decomposition.py:173",
+     "note": "cited by the document (not traced)",
+     "grade": "READER"
+    }
+   ]
+  },
+  {
+   "id": "DERIVFLOW_TAU_UNSAFE_USE_KSTAR",
+   "text": "**In derivflow**, the same shape twice: \u2026 On k*, a level crossing, the reading reversed (1.009 / 1.042 against a 1.5 bar). \u2026 The census that followed found k* orders monotonically in **4 of 5** conditionings where \u03c4 reports it in 1 \u2014 and that \u03c4 is unsafe *within* a uniformly-F3 cell too, so \"check the forms match\" is necessary and not sufficient. No verdict moved; PROSE now quotes k*.",
+   "source": "EPISTEMIC_STATE.md:2510",
+   "legacy_status": "unlabelled",
+   "verdict_statistic": "[code, reader] (a) slowest-bin k* (fitted curve crossing KSTAR_LEVEL=1e-2) ratio K_COND=2 / K_COND=1 from the banked per-bin fits: iid 13.631/13.510 = 1.009, gue 7.039/6.754 = 1.042 vs C2's 1.5 bar (C2 itself, a cross-form tau ratio, MISSED at 1.897 and stays missed). (b) census: k* strictly decreasing across bins in 4 of 5 conditionings; tau ordering in 1 of those 4. No verdict moves. | [stated] k* (level crossing) vs \u03c4 ratio; 1.009 / 1.042 vs 1.5 bar; 4 of 5 vs 1",
+   "ledger_status": "flagged",
+   "entries": {
+    "derivflow.track0_harness:sigma2": {
+     "site": [
+      "derivflow/track0_harness.py",
+      "sigma2"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "threshold derivflow/science_rate_question.py:KSTAR_LEVEL"
+     ]
+    }
+   },
+   "deps": [
+    {
+     "kind": "function",
+     "ref": "derivflow/free_conv.py:F_empirical",
+     "note": "empirical seed CDF [checked in trace sample]",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "function",
+     "ref": "derivflow/gue_isoconfig_adapted.py:run_arm",
+     "note": " [checked in trace sample]",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "function",
+     "ref": "derivflow/gue_isoconfig_kstar_amendment.py:arm",
+     "note": " [checked in trace sample]",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "function",
+     "ref": "derivflow/gue_isoconfig_kstar_amendment.py:kstar",
+     "note": "level crossing per form [checked in trace sample]",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "function",
+     "ref": "derivflow/science_rate_question.py:fit_ladder",
+     "note": "AICc selection among F1/F2/F3 (form selected per bin) [checked in trace sample]",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "function",
+     "ref": "derivflow/step2_env_decomposition.py:per_root_ratios",
+     "note": "per-root r = min/max adjacent unfolded gaps, binned by environment [checked in trace sample]",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "function",
+     "ref": "derivflow/tau_vs_kstar_census.py:arm_kstar",
+     "note": " [checked in trace sample]",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "function",
+     "ref": "derivflow/tau_vs_kstar_census.py:strictly_decreasing",
+     "note": " [checked in trace sample]",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "function",
+     "ref": "derivflow/track0_harness.py:bulk_idx",
+     "note": "central bulk window [checked in trace sample]",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "function",
+     "ref": "derivflow/track0_harness.py:diff_step",
+     "note": "polynomial differentiation step (root flow) [checked in trace sample]",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "script",
+     "ref": "derivflow/gue_isoconfig_adapted.py",
+     "note": "sealed cell; writes gue_isoconfig_adapted.json (C2 miss) [checked in trace sample]",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "script",
+     "ref": "derivflow/gue_isoconfig_kstar_amendment.py",
+     "note": "post-hoc; writes gue_isoconfig_kstar_amendment.json [checked in trace sample]",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "script",
+     "ref": "derivflow/tau_vs_kstar_census.py",
+     "note": "post-hoc census; writes tau_vs_kstar_census.json [checked in trace sample]",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "statistic",
+     "ref": "derivflow/track0_harness.py:rtilde",
+     "note": "mean adjacent-gap ratio min/max [checked in trace sample]",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "threshold",
+     "ref": "derivflow/science_rate_question.py:KSTAR_LEVEL",
+     "note": "1e-2",
+     "grade": "READER"
+    },
+    {
+     "kind": "unfolding",
+     "ref": "derivflow/track0_iid_scaling.py:reference_cdf",
+     "note": "free-convolution reference CDF of the seed at s=k/n [checked in trace sample]",
+     "grade": "SESSION"
+    }
+   ]
+  },
+  {
+   "id": "FM_SIGNIFICANCE_IS_WINDOW_DIAGNOSTIC",
+   "text": "**A significance that is a window diagnostic.** z(\u03b2) for the seed-class separation swung 15\u2013109\u00d7 across 15 defensible fit windows and was unstable in n under the sealed rule; the k\\* separation moved 6\u20138%. A shape parameter's z is a property of the window rule; compare at the level crossing. (`derivflow/RECERT_CORRECTIONS.md`, paper \u00a74.)",
+   "source": "README.md:759",
+   "legacy_status": "\"Three more from the 2026-09 derivflow re-certification, each now a construction-time guard\" (README.md:756)",
+   "verdict_statistic": "[code, reader] over 15 window rules (k_lo in 1..5 x upper edge {sealed threshold, k<=11, k<=16}) at n in {1024, 2048, 4096}: swing = max/min of z(beta) for the iid-vs-GUE seed-class F3 fit difference (covariance errors: 108.9x / 15.1x / 95.6x; bootstrap 98.3x / 11.4x / 42.9x) and spread = (max-min)/mean of |k*_iid - k*_gue| (6.3% / 7.8% / 6.1%); stage 3b bars C1 spread <= 0.25, C2 swing >= 3.0. | [stated] z(\u03b2) swung 15\u2013109\u00d7 across 15 fit windows; k* separation moved 6\u20138%",
+   "ledger_status": "flagged",
+   "entries": {
+    "derivflow.track0_harness:sigma2": {
+     "site": [
+      "derivflow/track0_harness.py",
+      "sigma2"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "function derivflow/stage3c_window_surface_alln.py:_one",
+      "script derivflow/stage3c_window_surface_alln.py"
+     ]
+    }
+   },
+   "deps": [
+    {
+     "kind": "function",
+     "ref": "derivflow/stage3c_window_surface_alln.py:_one",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "derivflow/stage3c_window_surface_alln.py:fit_f3",
+     "note": "F3 fit (k/tau)^beta",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "derivflow/stage3c_window_surface_alln.py:kstar_of",
+     "note": "level crossing k*",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "derivflow/stage3c_window_surface_alln.py:mask",
+     "note": "window rule",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "derivflow/paper/verify_paper_numbers.py",
+     "note": "checks the paper table numerals against banked JSON",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "derivflow/stage3b_window_surface.py",
+     "note": "sealed C1/C2/C3 criteria at n=4096; writes stage3b_window_surface.json",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "derivflow/stage3c_window_surface_alln.py",
+     "note": "all-n surface; writes derivflow/stage3c_window_surface_alln.json",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "derivflow/stage3d_error_model.py",
+     "note": "covariance vs bootstrap z",
+     "grade": "READER"
+    },
+    {
+     "kind": "threshold",
+     "ref": "derivflow/stage3b_window_surface.py",
+     "note": "C1 <= 0.25, C2 >= 3.0, C3 <= 0.75",
+     "grade": "READER"
+    }
+   ]
+  },
+  {
+   "id": "KSTAR_CONSTRAINED_EIGENVECTOR_SEPARATION",
+   "text": "Eliminating \u03c4 through the level crossing gives F3 in (\u03bb,\u03b2,k\\*) with corr(\u03b2,k\\*) = 0.32 / 0.52; the arc's \"compare at the level crossing\" rule was identifying the well-conditioned coordinate all along. Along the constrained eigenvector the classes separate at z = 50.9 (Mahalanobis 54.7); the marginals understated it.",
+   "source": "EPISTEMIC_STATE.md:2566",
+   "legacy_status": "unlabelled",
+   "verdict_statistic": "[code, reader] stage3e reparam: F3 refit in (lambda, beta, k*) gives corr(beta,k*) 0.316 (iid) / 0.522 (gue); eigen: class difference projected on the constrained eigenvector of the pooled (tau,beta) covariance, z = 50.94; Mahalanobis z = 54.70 (marginals z_tau 20.4, z_beta 9.31). | [stated] z = 50.9 (Mahalanobis 54.7) along constrained eigenvector; corr(\u03b2,k*) = 0.32 / 0.52",
+   "ledger_status": "re-scoped",
+   "entries": {
+    "derivflow.track0_harness:sigma2": {
+     "site": [
+      "derivflow/track0_harness.py",
+      "sigma2"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "function derivflow/science_rate_question.py:one_flow"
+     ]
+    }
+   },
+   "deps": [
+    {
+     "kind": "function",
+     "ref": "derivflow/free_conv.py:F_empirical",
+     "note": "empirical seed CDF",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "derivflow/science_rate_question.py:gue_seed",
+     "note": "own DE beta=2 tridiagonal seed (not signal_gen)",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "derivflow/science_rate_question.py:one_flow",
+     "note": "repeated diff_step; records 1-<r~> on the bulk per k",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "derivflow/stage3e_identifiability.py:fit_kstar",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "derivflow/stage3e_identifiability.py:fit_native",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "derivflow/stage3e_identifiability.py:kstar_from_native",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "derivflow/track0_harness.py:bulk_idx",
+     "note": "central bulk window",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "derivflow/track0_harness.py:diff_step",
+     "note": "polynomial differentiation step (root flow)",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "verdictlattice.py:compose",
+     "note": "verdict head",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "derivflow/stage3e_identifiability.py",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "statistic",
+     "ref": "derivflow/track0_harness.py:rtilde",
+     "note": "mean adjacent-gap ratio min/max",
+     "grade": "READER"
+    },
+    {
+     "kind": "unfolding",
+     "ref": "derivflow/track0_iid_scaling.py:reference_cdf",
+     "note": "free-convolution reference CDF of the seed at s=k/n",
+     "grade": "READER"
+    }
+   ]
+  },
+  {
+   "id": "RATE_SEED_DEPENDENT_SURVIVES_KSTAR",
+   "text": "**The verdict survives; the number it led with does not.** Across 15 defensible fit windows, both edges varied, the k\\* separation moves 6\u20138% at every n and clears 5\u03c3 under every rule.",
+   "source": "EPISTEMIC_STATE.md:2554",
+   "legacy_status": "RATE-SEED-DEPENDENT (verdict survives)",
+   "verdict_statistic": "[code, reader] SEPARATION_ROBUST_AND_SIGNIFICANCE_WINDOW_DEPENDENT_AT_EVERY_N (stage3c compose): C1 worst-over-n (max-min)/mean of |k*_iid - k*_gue| across 15 window rules (5 k_lo x 3 upper rules) = 0.0625/0.0780/0.0614 at n=1024/2048/4096 (bar <= 0.25). '5 sigma' = per-cell z_kstar = sep / bootstrap se (min 16.9 over 45 cells); not a bar. Fits are F3 on the 16-replicate mean 1-<r~> ladder. | [stated] k* separation moves 6\u20138%, clears 5\u03c3 under all 15 window rules",
+   "ledger_status": "re-scoped",
+   "entries": {
+    "derivflow.track0_harness:sigma2": {
+     "site": [
+      "derivflow/track0_harness.py",
+      "sigma2"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "function derivflow/science_rate_question.py:one_flow",
+      "function derivflow/stage3c_window_surface_alln.py:_one",
+      "script derivflow/stage3c_window_surface_alln.py"
+     ]
+    }
+   },
+   "deps": [
+    {
+     "kind": "data",
+     "ref": "derivflow/science_dense_grid.json",
+     "note": "the sealed science bank",
+     "grade": "READER"
+    },
+    {
+     "kind": "data",
+     "ref": "derivflow/stage3_commensurable_window.json",
+     "note": "banked n=4096 per-replicate curves",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "derivflow/free_conv.py:F_empirical",
+     "note": "empirical seed CDF",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "derivflow/science_rate_question.py:gue_seed",
+     "note": "own DE beta=2 tridiagonal seed (not signal_gen)",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "derivflow/science_rate_question.py:one_flow",
+     "note": "repeated diff_step; records 1-<r~> on the bulk per k",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "derivflow/stage3c_window_surface_alln.py:_one",
+     "note": "recovers flows at n=1024, 2048",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "derivflow/stage3c_window_surface_alln.py:fit_f3",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "derivflow/stage3c_window_surface_alln.py:kstar_of",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "derivflow/stage3c_window_surface_alln.py:mask",
+     "note": "window rule",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "derivflow/track0_harness.py:bulk_idx",
+     "note": "central bulk window",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "derivflow/track0_harness.py:diff_step",
+     "note": "polynomial differentiation step (root flow)",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "verdictlattice.py:compose",
+     "note": "verdict head",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "derivflow/stage3b_window_surface.py",
+     "note": "n=4096 surface, reproduced (P3)",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "derivflow/stage3c_window_surface_alln.py",
+     "note": "writes stage3c_window_surface_alln.json",
+     "grade": "READER"
+    },
+    {
+     "kind": "statistic",
+     "ref": "derivflow/track0_harness.py:rtilde",
+     "note": "mean adjacent-gap ratio min/max",
+     "grade": "READER"
+    },
+    {
+     "kind": "threshold",
+     "ref": "reachable.py:Bar.score",
+     "note": "bar scoring",
+     "grade": "READER"
+    },
+    {
+     "kind": "unfolding",
+     "ref": "derivflow/track0_iid_scaling.py:reference_cdf",
+     "note": "free-convolution reference CDF of the seed at s=k/n",
+     "grade": "READER"
+    }
+   ]
+  },
+  {
+   "id": "TAU_OVERPARAM_F3_WRONG_IID",
+   "text": "**\u03c4 is the over-parameterization, and F3 is wrong as a function for iid.** Native corr(\u03c4,\u03b2) is 0.982 / 0.994 at the sealed window and *rises* with range on exact synthetic data (0.992 \u2192 0.997 across 22 decades) \u2014 intrinsic to (k/\u03c4)^\u03b2. \u2026 GLS with the across-k replicate covariance makes iid's \u03c7\u00b2/dof *worse* (11.4 \u2192 5.7 vs OLS 3.76) while GUE moves toward 1: the misspecification is in the parameterization, not the weighting.",
+   "source": "EPISTEMIC_STATE.md:2563",
+   "legacy_status": "unlabelled",
+   "verdict_statistic": "[code, reader] TAU_IS_THE_OVERPARAMETERIZATION (stage3e compose): native F3 fit corr(tau,beta) from the covariance = 0.982 (iid) / 0.994 (gue) at the sealed window; synthetic exact-F3 corr 0.992 -> 0.997 over 1.6 -> 22.5 decades; GLS chi2/dof with across-k replicate covariance (shrink 0.05..0.4) iid 11.4 -> 5.7 vs OLS 3.76. | [stated] corr(\u03c4,\u03b2) 0.982 / 0.994 (rising 0.992 \u2192 0.997); GLS \u03c7\u00b2/dof 11.4 \u2192 5.7 vs OLS 3.76",
+   "ledger_status": "re-scoped",
+   "entries": {
+    "derivflow.track0_harness:sigma2": {
+     "site": [
+      "derivflow/track0_harness.py",
+      "sigma2"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "function derivflow/science_rate_question.py:one_flow"
+     ]
+    }
+   },
+   "deps": [
+    {
+     "kind": "data",
+     "ref": "derivflow/stage3_commensurable_window.json",
+     "note": "banked curves",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "derivflow/free_conv.py:F_empirical",
+     "note": "empirical seed CDF",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "derivflow/science_rate_question.py:gue_seed",
+     "note": "own DE beta=2 tridiagonal seed (not signal_gen)",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "derivflow/science_rate_question.py:one_flow",
+     "note": "repeated diff_step; records 1-<r~> on the bulk per k",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "derivflow/stage3e_identifiability.py:f3k",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "derivflow/stage3e_identifiability.py:fit_kstar",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "derivflow/stage3e_identifiability.py:fit_native",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "derivflow/track0_harness.py:bulk_idx",
+     "note": "central bulk window",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "derivflow/track0_harness.py:diff_step",
+     "note": "polynomial differentiation step (root flow)",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "errormodel.py:degeneracy_of",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "verdictlattice.py:compose",
+     "note": "verdict head",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "derivflow/stage3e_identifiability.py",
+     "note": "writes stage3e_identifiability.json",
+     "grade": "READER"
+    },
+    {
+     "kind": "statistic",
+     "ref": "derivflow/track0_harness.py:rtilde",
+     "note": "mean adjacent-gap ratio min/max",
+     "grade": "READER"
+    },
+    {
+     "kind": "threshold",
+     "ref": "reachable.py:Bar.score",
+     "note": "bar scoring",
+     "grade": "READER"
+    },
+    {
+     "kind": "unfolding",
+     "ref": "derivflow/track0_iid_scaling.py:reference_cdf",
+     "note": "free-convolution reference CDF of the seed at s=k/n",
+     "grade": "READER"
+    }
+   ]
+  },
+  {
+   "id": "V1_PUB_FRAMING_TWO_INDEPENDENT_FINDINGS",
+   "text": "The publication framing is **two independent findings, each on a novel axis** \u2014 substrate differs on at least three FA-independent axes (H1 OSI-ks_gue_med, F1/F0-rep_med, per-window p=7), with the first captured by per-cell tuning properties on Allen, and the second and third novel at per-cell resolution.",
+   "source": "EPISTEMIC_STATE.md:1657",
+   "legacy_status": "unlabelled",
+   "verdict_statistic": "[code, reader] Rests on three axes and their FA-independence: H1 = Spearman partial rho(ks_gue_med, OSI | rate) (see named H1 trace); F1/F0-rep_med and per-window p=7 = per-cell R^2 of each on Williamson FA loadings and on raw per-cell properties (Allen, n = 465), labelled ORTHOGONAL if R^2 < R2_ORTHOGONAL_CEIL, giving BOTH_ORTHOGONAL; plus the session-aggregate INDEPENDENT_AXES rho. | [stated] H1 OSI-ks_gue_med, F1/F0-rep_med, per-window p=7 (FA-independence)",
+   "ledger_status": "flagged",
+   "entries": {
+    "arithmetic_toolkit:fano_curve": {
+     "site": [
+      "arithmetic_toolkit.py",
+      "fano_curve"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "function phase22a/ars_classify.py:classify"
+     ]
+    },
+    "phase32b.per_cell_decomposition:per_cell_per_window_p7": {
+     "site": [
+      "phase32b/per_cell_decomposition.py",
+      "per_cell_per_window_p7"
+     ],
+     "how": [
+      "LINK",
+      "TRACED"
+     ],
+     "refs": [
+      "F22:phase32b/per_cell_decomposition.py:c605ca404619#per_cell_per_window_p7",
+      "function phase32b/per_cell_decomposition.py:per_cell_per_window_p7",
+      "script phase32b/per_cell_decomposition.py:main"
+     ]
+    }
+   },
+   "deps": [
+    {
+     "kind": "function",
+     "ref": "arithmetic_toolkit.py:padic_amplitude_v4",
+     "note": "p=7",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "phase22a/ars_classify.py:classify",
+     "note": "rep_med / ks_gue_med per unit",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "phase32b/per_cell_decomposition.py:cv_fa_dim",
+     "note": "n_factors selection",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "phase32b/per_cell_decomposition.py:fit_session_fa",
+     "note": "200 ms counts, sqrt(x+0.5), FactorAnalysis with CV-selected n_factors",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "phase32b/per_cell_decomposition.py:per_cell_per_window_p7",
+     "note": "per-cell per-window padic v4 z(p=7) vs uniform surrogates",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "phase27/analysis2_ars_vs_fa.py",
+     "note": "Phase 27 FA protocol and the pvc-11 SUBSUMED(ks_gue_med)/ORTHOGONAL(rep_med) pattern (pointer only)",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "phase32b/cross_engine_correlation.py:main",
+     "note": "session-aggregate INDEPENDENT_AXES",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "phase32b/per_cell_decomposition.py:main",
+     "note": "per-cell regression; writes data/phase32b_results/per_cell_decomposition_verdict.json; BOTH_ORTHOGONAL",
+     "grade": "READER"
+    },
+    {
+     "kind": "statistic",
+     "ref": "phase32b/per_cell_decomposition.py:r2_with_bootstrap",
+     "note": "R^2 with bootstrap",
+     "grade": "READER"
+    },
+    {
+     "kind": "threshold",
+     "ref": "phase32b/per_cell_decomposition.py:classify_r2",
+     "note": "ORTHOGONAL / PARTIAL / SUBSUMED cuts",
+     "grade": "READER"
+    }
+   ]
+  },
+  {
+   "id": "V1_SIDE_CLOSURE_STATUS",
+   "text": "The V1 substrate-side has reached closure on what bounded-effort public data permits. \u2026 **Closed (this consolidation window):** Phase 28 spatial-scale at <300 \u00b5m on Allen NP (SPATIAL-SCALE-DEPENDENT, \u2026 **Outstanding at the bounded-effort level:** the substrate-vs-state confound (species \u00d7 awake-vs-anesthetised) for the cross-substrate p=7 asymmetry,",
+   "source": "EPISTEMIC_STATE.md:1737; EPISTEMIC_STATE.md:1746",
+   "legacy_status": "Closed (this consolidation window); DATA_PATHWAY_BOUNDED",
+   "verdict_statistic": "[code, reader] None new: roll-up restating SPATIAL-SCALE-DEPENDENT, PER_WINDOW_SUBSTRATE_CONSISTENT, INDEPENDENT_AXES, BOTH_ORTHOGONAL, DATA_PATHWAY_BOUNDED. | [stated] none new (restates SPATIAL-SCALE-DEPENDENT, PER_WINDOW_SUBSTRATE_CONSISTENT, INDEPENDENT_AXES, BOTH_ORTHOGONAL, DATA_PATHWAY_BOUNDED)",
+   "ledger_status": "flagged",
+   "entries": {
+    "arithmetic_toolkit:fano_curve": {
+     "site": [
+      "arithmetic_toolkit.py",
+      "fano_curve"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "script phase28/analysis1_spatial_scale_neuropixels.py"
+     ]
+    },
+    "phase32b.per_cell_decomposition:per_cell_per_window_p7": {
+     "site": [
+      "phase32b/per_cell_decomposition.py",
+      "per_cell_per_window_p7"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "script phase32b/per_cell_decomposition.py:main"
+     ]
+    }
+   },
+   "deps": [
+    {
+     "kind": "script",
+     "ref": "phase28/analysis1_spatial_scale_neuropixels.py",
+     "note": "Phase 28 spatial-scale <300 um on Allen NP (pointer only; not traced)",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "phase32a/extract_natural_movie_comparison.py:main",
+     "note": "PER_WINDOW_SUBSTRATE_CONSISTENT (see P32A_STIMULUS_CONTENT_RULED_OUT)",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "phase32b/cross_engine_correlation.py:main",
+     "note": "INDEPENDENT_AXES (see P32B_SESSION_INDEPENDENT_AXES)",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "phase32b/per_cell_decomposition.py:main",
+     "note": "BOTH_ORTHOGONAL (WITHDRAWN-PENDING-RERUN)",
+     "grade": "READER"
+    }
+   ]
+  },
+  {
+   "id": "ZBETA_WINDOW_DIAGNOSTIC_NOT_RESULT",
+   "text": "z(\u03b2) \u2014 the number the paper led with \u2014 swings 15\u2013109\u00d7 over the same rules and is unstable in n under the sealed rule (3.80 / 3.11 / 9.31 at n=1024/2048/4096). It is a diagnostic of the window rule, not a result. Section 4 of the paper now leads with the separation; the significances are reported as a window diagnostic with one footnote kept: z(\u03c4) and z(\u03b2) are marginals of *one* elongated constraint, not two pieces of evidence.",
+   "source": "EPISTEMIC_STATE.md:2556",
+   "legacy_status": "a diagnostic of the window rule, not a result",
+   "verdict_statistic": "[code, reader] Same stage3c cell: per-n z(beta) = |beta_iid - beta_gue| / hypot(cov se) at the sealed rule (k_lo=1, sealed_1e-3) = 3.80 / 3.11 / 9.31; swing = max/min z(beta) over the 15 rules = 108.9 / 15.1 / 95.6 (C2: swing >= 3x at all 3 n). The covariance-based se is curve_fit absolute_sigma=True. | [stated] z(\u03b2) 3.80 / 3.11 / 9.31 at n=1024/2048/4096; swings 15\u2013109\u00d7",
+   "ledger_status": "re-scoped",
+   "entries": {
+    "derivflow.track0_harness:sigma2": {
+     "site": [
+      "derivflow/track0_harness.py",
+      "sigma2"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "function derivflow/science_rate_question.py:one_flow",
+      "script derivflow/stage3c_window_surface_alln.py",
+      "script derivflow/zbeta_correlated_error.py"
+     ]
+    }
+   },
+   "deps": [
+    {
+     "kind": "function",
+     "ref": "derivflow/free_conv.py:F_empirical",
+     "note": "empirical seed CDF",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "derivflow/science_rate_question.py:gue_seed",
+     "note": "own DE beta=2 tridiagonal seed (not signal_gen)",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "derivflow/science_rate_question.py:one_flow",
+     "note": "repeated diff_step; records 1-<r~> on the bulk per k",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "derivflow/stage3c_window_surface_alln.py:fit_f3",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "derivflow/stage3c_window_surface_alln.py:mask",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "derivflow/track0_harness.py:bulk_idx",
+     "note": "central bulk window",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "derivflow/track0_harness.py:diff_step",
+     "note": "polynomial differentiation step (root flow)",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "verdictlattice.py:compose",
+     "note": "verdict head",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "derivflow/stage3c_window_surface_alln.py",
+     "note": "per_n sealed_zbeta, swing",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "derivflow/stage3d_error_model.py",
+     "note": "same surface under a bootstrap error model (WINDOW_SWING_SURVIVES_THE_CORRECT_ERROR_MODEL)",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "derivflow/stage3e_identifiability.py",
+     "note": "z(tau), z(beta) as marginals of one constraint (eigen)",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "derivflow/zbeta_correlated_error.py",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "statistic",
+     "ref": "derivflow/track0_harness.py:rtilde",
+     "note": "mean adjacent-gap ratio min/max",
+     "grade": "READER"
+    },
+    {
+     "kind": "threshold",
+     "ref": "reachable.py:Bar.score",
+     "note": "bar scoring",
+     "grade": "READER"
+    },
+    {
+     "kind": "unfolding",
+     "ref": "derivflow/track0_iid_scaling.py:reference_cdf",
+     "note": "free-convolution reference CDF of the seed at s=k/n",
+     "grade": "READER"
+    }
+   ]
+  }
+ ]
+}

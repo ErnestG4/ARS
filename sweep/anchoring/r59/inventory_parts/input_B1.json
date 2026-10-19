@@ -1,0 +1,1856 @@
+{
+ "batch": "B1",
+ "claims": [
+  {
+   "id": "ALLEN_PHASE24_REPLICATION",
+   "text": "cross-species cross-state replication of the Phase 22a H1 OSI \u2194 ks_gue_med headline at meta-fixed \u03c1 = +0.363 \u2026 F1/F0 \u2194 rep_med shows substrate-systematic sign- flip across all 12 sessions and all Cre lines (meta-fix \u22120.183 vs pvc-11 +0.388, I\u00b2 = 29%) \u2014 bounded substrate observation, not noise. \u2026 the substrate-rate-regime hypothesis is falsified, and the Phase 22a H2 claim is bounded to anesthetised macaque V1 + specific stimulus + specific recording. (\u00a77.ter.34.)",
+   "source": "RESULTS.md:10532",
+   "legacy_status": "bounded substrate observation, not noise (F1/F0 sign-flip); H2 bounded",
+   "verdict_statistic": "[code, reader] per session (12): Spearman partial rho of {ks_gue_med, rep_med} vs {OSI, DSI, F1/F0}; meta-analysis by Fisher z with weights n-3 (fixed and random effects, I^2): H1 fixed rho = +0.363, I^2 = 43%; F1/F0 fixed -0.183, I^2 = 29%; H2: per-session surrogate survival counted PASS under default and rate-matched configs (3/12, 1/8). | [stated] H1 meta-fixed \u03c1 = +0.363 (all 12 positive, 10 of 12 significant; I\u00b2 = 43%); DSI +0.269 vs pvc-11 +0.223; F1/F0 meta-fix \u22120.183 vs pvc-11 +0.388, I\u00b2 = 29%; H2 3/12 PASS default, 1/8 PASS rate-matched",
+   "ledger_status": "re-scoped",
+   "entries": {
+    "arithmetic_toolkit:fano_curve": {
+     "site": [
+      "arithmetic_toolkit.py",
+      "fano_curve"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "function arithmetic_toolkit.py:joint_q_profile",
+      "function phase22a/ars_classify.py:classify",
+      "function phase24/run_h1.py:_classify_one",
+      "function phase24/run_per_session_h1.py:process_session",
+      "script phase24/run_per_session_h1.py:main",
+      "script phase24/run_per_session_h2.py:main",
+      "script phase24/run_sensitivity_grid.py:main"
+     ]
+    }
+   },
+   "deps": [
+    {
+     "kind": "function",
+     "ref": "arithmetic_toolkit.py:joint_q_profile",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "phase22a/ars_classify.py:classify",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "phase22b/pass_a_recording_blocked.py:fisher_z",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "phase22b/pass_a_recording_blocked.py:meta_analyse",
+     "note": "Fisher-z fixed/random, I^2",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "phase24/loader.py:AllenRecording.concatenated_spikes_drifting",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "phase24/run_h1.py:_classify_one",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "phase24/run_h1.py:_partial_spearman",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "phase24/run_per_session_h1.py:process_session",
+     "note": "concatenated_spikes_drifting -> _classify_one; _partial_spearman",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "phase24/run_meta_analysis.py:main",
+     "note": "writes h1_meta_overall / by_cre / by_rate_quartile parquets",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "phase24/run_per_session_h1.py:main",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "phase24/run_per_session_h2.py:main",
+     "note": "H2 per session",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "phase24/run_sensitivity_grid.py:main",
+     "note": "rate-matched configs",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "phase24/run_verdicts.py:main",
+     "note": "PASS counts",
+     "grade": "READER"
+    },
+    {
+     "kind": "unfolding",
+     "ref": "phase22a/ars_classify.py:unfold_unit_mean",
+     "note": "",
+     "grade": "READER"
+    }
+   ]
+  },
+  {
+   "id": "ALLEN_SINGLE_SESSION_TRIAGE",
+   "text": "the Phase 22a interface configuration applied to Allen session 732592105 \u2026 replicates the H1 OSI \u2194 ks_gue_med headline in direction at ~58% of pvc-11 magnitude (partial \u03c1 = +0.417, p < 1e-4, n=91); the F1/F0 \u2194 rep_med second-order finding shows opposite-sign correlation (Allen \u22120.222 vs pvc-11 +0.388); the H2 natural_movie_one finding does NOT replicate \u2026 Triage findings; see Phase 24 (Full) for multi-session resolution. (\u00a77.ter.33.)",
+   "source": "RESULTS.md:10520",
+   "legacy_status": "Triage findings",
+   "verdict_statistic": "[code, reader] session 732592105: Spearman partial rho(ks_gue_med, OSI | z) over units = +0.417 (n=91), p via t with n-3 df; same for rho(rep_med, F1/F0) = -0.222; H2: rep_med of ars_classify.classify on population events (natural_movie_one) = 0.700, quadrant BR_artifact, vs pvc-11 TR 0.250. ks_gue_med / rep_med from classify on concatenated_spikes_drifting (all directions, gap 0). | [stated] partial \u03c1 = +0.417, p < 1e-4, n=91 (~58% of pvc-11); F1/F0 Allen \u22120.222 vs pvc-11 +0.388; H2 BR_artifact rep_med 0.700 vs pvc-11 TR rep_med 0.250",
+   "ledger_status": "re-scoped",
+   "entries": {
+    "arithmetic_toolkit:fano_curve": {
+     "site": [
+      "arithmetic_toolkit.py",
+      "fano_curve"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "function arithmetic_toolkit.py:joint_q_profile",
+      "function phase22a/ars_classify.py:classify",
+      "function phase24/run_h1.py:_classify_one",
+      "script phase24/run_h1.py:main",
+      "script phase24/run_h2.py:main"
+     ]
+    }
+   },
+   "deps": [
+    {
+     "kind": "function",
+     "ref": "arithmetic_toolkit.py:joint_q_profile",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "arithmetic_toolkit.py:joint_quadrant_diagnostic",
+     "note": "BR_artifact = rep >= 0.55 and ks_gue_q >= 0.10",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "phase22a/ars_classify.py:classify",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "phase24/loader.py:AllenRecording.concatenated_spikes_drifting",
+     "note": "presentations stitched end to end, gap_sec=0",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "phase24/loader.py:load_session",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "phase24/run_h1.py:_classify_one",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "phase24/run_h1.py:_partial_spearman",
+     "note": "partial on the control column; t-test n-3 df",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "phase24/run_h1.py:f1_f0_at_preferred",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "phase24/run_h1.py:osi_dsi",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "phase24/run_h1.py:per_direction_rate",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "phase24/run_h2.py:chunks_natural_movie_one",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "phase24/run_h2.py:extract_events_synchronous",
+     "note": "5 ms bins, k co-active",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "phase24/run_h1.py:main",
+     "note": "SESSION_ID = 732592105",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "phase24/run_h2.py:main",
+     "note": "population events + rate_matched_poisson / cell_shuffle surrogates",
+     "grade": "READER"
+    },
+    {
+     "kind": "unfolding",
+     "ref": "phase22a/ars_classify.py:unfold_unit_mean",
+     "note": "",
+     "grade": "READER"
+    }
+   ]
+  },
+  {
+   "id": "BAND_INVARIANCE_7TER10",
+   "text": "Any p-adic profile engine with the architecture `{filter Farey rationals \u2192 analytical-passage \u2192 unit-mean-normalised NNS \u2192 KS}` is invariant under linear time scaling and **cannot** detect prime-base asymmetry on stationary signals. Three engine versions (v1, v2, v3) failed acceptance for this structural reason before v4 \u2014 which abandons unit-mean normalisation and routes through the RF engine on indicator functions \u2014 passed.",
+   "source": "EPISTEMIC_STATE.md:839; EPISTEMIC_STATE.md:86",
+   "legacy_status": "\u00a77.ter.10 band-invariance proposition; Preamble: \"This is a proved theorem about the deployed engine's reach, not a benchmark result.\" (EPISTEMIC_STATE.md:90-91)",
+   "verdict_statistic": "[code, reader] none (architecture theorem). The invariance is visible in code: joint_q_profile's per-(a,q) passage spacings are divided by their own mean (arithmetic_toolkit.py:774), cancelling f_pll; v4 acceptance is run_padic_v4.py (ratio > 1.5 on Poisson + period-7 injection). | [stated] unit-mean-normalised NNS \u2192 KS (invariance under linear time scaling)",
+   "ledger_status": "open",
+   "entries": {
+    "arithmetic_toolkit:fano_curve": {
+     "site": [
+      "arithmetic_toolkit.py",
+      "fano_curve"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "function arithmetic_toolkit.py:joint_q_profile"
+     ]
+    }
+   },
+   "deps": [
+    {
+     "kind": "function",
+     "ref": "arithmetic_toolkit.py:_analytical_passage",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "arithmetic_toolkit.py:joint_q_profile",
+     "note": "sp / sp.mean() per band",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "arithmetic_toolkit.py:padic_per_band",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "arithmetic_toolkit.py:padic_profile",
+     "note": "pre-v4 profile engine",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "run_padic_v3.py",
+     "note": "v3 acceptance (failed)",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "run_padic_v4.py",
+     "note": "v4 acceptance",
+     "grade": "READER"
+    }
+   ]
+  },
+  {
+   "id": "BINANCE_BTC_RANDOM",
+   "text": "Binance BTCUSDT trade timing (one trading day): essentially random (BL quadrant). (\u00a77.ter.14.)",
+   "source": "RESULTS.md:10274; README.md:574",
+   "legacy_status": "essentially random (BL quadrant)",
+   "verdict_statistic": "[code, reader] modal quadrant over well-powered q-bands (q<=200) of joint_quadrant_diagnostic on joint_q_profile of one day of BTCUSDT trade times in SECONDS (secs - secs[0]), stride-subsampled to 2000: BL (92.5%, rep_int_q median 0.018). BL = rep_int_q < 0.10 and no RF spike.",
+   "ledger_status": "re-scoped",
+   "entries": {
+    "arithmetic_toolkit:fano_curve": {
+     "site": [
+      "arithmetic_toolkit.py",
+      "fano_curve"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "function arithmetic_toolkit.py:joint_q_profile",
+      "script run_phase15_cross_signal.py:main"
+     ]
+    }
+   },
+   "deps": [
+    {
+     "kind": "data",
+     "ref": "data/binance/spot/daily/trades/BTCUSDT/BTCUSDT-trades-2024-01-01.csv",
+     "note": "input",
+     "grade": "READER"
+    },
+    {
+     "kind": "data",
+     "ref": "data/phase15_cross_signal_joint.parquet",
+     "note": "output rows",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "arithmetic_toolkit.py:_classify",
+     "note": "ks_gue_q",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "arithmetic_toolkit.py:joint_q_profile",
+     "note": "q_max=200, min_events_per_q=30; RF normalize=False on the seconds grid; passage t*a/q-1 bands with sp/sp.mean()",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "arithmetic_toolkit.py:joint_quadrant_diagnostic",
+     "note": "BL/TR/BR/TL by rep_int 0.10/0.55 and RF spike factor 5",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "arithmetic_toolkit.py:pair_correlation_full",
+     "note": "rep_int_q on cumsum(pooled spacings)",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "arithmetic_toolkit.py:ramanujan_fourier",
+     "note": "indicator mode, 1 bin per second",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "run_phase15_cross_signal.py:_subsample",
+     "note": "stride t[::step] to 2000 events",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "run_phase15_cross_signal.py:load_binance",
+     "note": "first day file 2024-01-01; times in seconds from first trade; no unfolding",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "run_phase15_cross_signal.py:main",
+     "note": "Tier 5 cross-signal loop; writes data/phase15_cross_signal_joint.parquet",
+     "grade": "READER"
+    },
+    {
+     "kind": "threshold",
+     "ref": "arithmetic_toolkit.py:joint_quadrant_diagnostic",
+     "note": "rep_int_low=0.10",
+     "grade": "READER"
+    }
+   ]
+  },
+  {
+   "id": "CROSSDOMAIN_PULSAR_33A",
+   "text": "The verdict: **STRUCTURAL_MISMATCH at the published-product level.** \u2026 In both modes, ARS produces strong \"signal\" against rate-matched Poisson, but the signal sources are identifiable as apparatus structure (radio-backend grid; telescope-scheduling cadence) rather than substrate physics. \u2026 **ARS's compatibility envelope is determined by the published-product layer, not by the recording-resolution layer.**",
+   "source": "EPISTEMIC_STATE.md:977; EPISTEMIC_STATE.md:985; EPISTEMIC_STATE.md:1020",
+   "legacy_status": "STRUCTURAL_MISMATCH at the published-product level",
+   "verdict_statistic": "[code, reader] Direct statistics on unit-mean-normalised TOA spacings (CV, mass<0.3, median spacing, KS to GUE/Poisson) and their z vs 10 uniform rate-matched surrogates, Mode A raw TOAs / Mode B epoch-collapsed (eps 3600 s). STRUCTURAL_MISMATCH and 'apparatus structure' are prose readings; no code emits them. | [stated] CV, mass<0.3, median normalized spacing, z_KS (Mode A raw TOAs); CV, KS_Poisson z (Mode B epoch-collapsed); direct-statistics, no full Farey decomposition",
+   "ledger_status": "flagged",
+   "entries": {
+    "arithmetic_toolkit:fano_curve": {
+     "site": [
+      "arithmetic_toolkit.py",
+      "fano_curve"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "script phase33a/pilot_ars_runs.py"
+     ]
+    }
+   },
+   "deps": [
+    {
+     "kind": "function",
+     "ref": "phase33a/pilot_direct_stats.py:epoch_collapse",
+     "note": "Mode B",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "phase33a/pilot_direct_stats.py:ks_distance",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "phase33a/pilot_direct_stats.py:normalize_unit_mean",
+     "note": "iei / iei.mean() over the whole TOA set",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "phase33a/pilot_direct_stats.py:rep_int",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "phase33a/pilot_direct_stats.py:run_one",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "phase33a/pilot_direct_stats.py:stats_for",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "phase33a/pilot_ars_runs.py",
+     "note": "the full-engine pilot (joint_q_profile + padic v4) the claim says was not the basis",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "phase33a/pilot_direct_stats.py",
+     "note": "",
+     "grade": "READER"
+    }
+   ]
+  },
+  {
+   "id": "CROSS_ENGINE_INDEP_AXES",
+   "text": "On Allen: **\u03c1 = \u22120.086, p = 0.872** (n = 6 sessions with per-window p-adic), robust across four scoring variants (|\u03c1| \u2264 0.093 all four). \u2026 **Verdict on Allen: INDEPENDENT_AXES.** Sessions that contribute most to the F1/F0 \u2194 rep_med negative-direction Allen finding are **not** preferentially the same sessions that contribute most to the per-window p=7 Allen finding. \u2026 **Verdict on pvc-11: UNDERPOWERED at the per-recording level.**",
+   "source": "EPISTEMIC_STATE.md:467; EPISTEMIC_STATE.md:479; EPISTEMIC_STATE.md:489; EPISTEMIC_STATE.md:496",
+   "legacy_status": "INDEPENDENT_AXES (Allen); UNDERPOWERED at the per-recording level (pvc-11); Mechanism status: ruled-out-as-SHARED_AXIS on Allen; pvc-11 underpowered.",
+   "verdict_statistic": "[code, reader] assign_verdict on cross-session Spearman rho(f1f0_repmed_rho, p7_score): Allen n=6 sessions, f1f0_repmed_rho = within-session Spearman(f1_f0_pref, rep_med) over units (drifting_pooled), p7_score = mean per-window z(p=7) over 5 natural_movie_one windows (padic v4, q_max=200, rate-matched uniform surrogate); INDEPENDENT_AXES if |rho| < 0.2. pvc-11: same with full-recording p=7 z, n=3. | [stated] cross-session Spearman \u03c1 between within-session F1/F0 \u2194 rep_med \u03c1 and per-session p=7 score; Pearson r",
+   "ledger_status": "flagged",
+   "entries": {
+    "arithmetic_toolkit:fano_curve": {
+     "site": [
+      "arithmetic_toolkit.py",
+      "fano_curve"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "function arithmetic_toolkit.py:joint_q_profile",
+      "function phase22a/ars_classify.py:classify",
+      "function phase24/run_h1.py:_classify_one",
+      "script phase22a/h1_per_unit_ars.py",
+      "script phase24/run_per_session_h1.py"
+     ]
+    }
+   },
+   "deps": [
+    {
+     "kind": "data",
+     "ref": "data/phase24_results/per_session_h1_ars.parquet",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "data",
+     "ref": "data/phase31b_results/allen_per_window_padic_combined.parquet",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "data",
+     "ref": "data/phase32b_results/cross_engine_verdict.json",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "arithmetic_toolkit.py:_classify",
+     "note": "ks_u = sup|F_emp - nns_cdf_gue|",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "arithmetic_toolkit.py:joint_q_profile",
+     "note": "q_max=30; passage t*a/q - 1 then sp/sp.mean() per (a,q), pooled per q",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "arithmetic_toolkit.py:joint_quadrant_diagnostic",
+     "note": "quadrant labels (cuts 0.10/0.55); well = not underpowered",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "arithmetic_toolkit.py:padic_amplitude_v4",
+     "note": "per-prime sum of |a_q| over pure powers, normalised_per_q",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "arithmetic_toolkit.py:pair_correlation_full",
+     "note": "repulsion_integral -> rep_int_q",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "arithmetic_toolkit.py:ramanujan_fourier",
+     "note": "normalize=False: indicator on floor(t - t.min()) bins",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "phase22a/ars_classify.py:classify",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "phase22a/population_events.py:extract_events",
+     "note": "population events, timestamps in SECONDS",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "phase24/loader.py:AllenRecording.concatenated_spikes_drifting",
+     "note": "all drifting-grating presentations stitched, gap_sec=0",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "phase24/run_h1.py:_classify_one",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "phase24/run_h1.py:f1_f0_at_preferred",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "phase32b/cross_engine_correlation.py:allen_per_session_scores",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "phase32b/cross_engine_correlation.py:assign_verdict",
+     "note": "|rho| thresholds 0.2 / 0.5",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "phase32b/cross_engine_correlation.py:pvc11_per_recording_scores",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "phase22a/h1_per_unit_ars.py",
+     "note": "pvc-11 per-unit rep_med (h1_classifications.parquet)",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "phase24/run_per_session_h1.py",
+     "note": "writes data/phase24_results/per_session_h1_ars.parquet (Allen rep_med)",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "phase31b/allen_per_window_padic.py",
+     "note": "per-window padic on Allen population events",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "phase31b/allen_per_window_sst_replication.py",
+     "note": "writes allen_per_window_padic_combined.parquet (6 sessions)",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "phase31b/monkey12_gratings_qmax200.py",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "phase31b/pvc11_all_qmax200.py",
+     "note": "pvc-11 full-recording p=7 z",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "phase32b/cross_engine_correlation.py",
+     "note": "writes data/phase32b_results/cross_engine_verdict.json",
+     "grade": "READER"
+    },
+    {
+     "kind": "unfolding",
+     "ref": "phase22a/ars_classify.py:unfold_unit_mean",
+     "note": "GLOBAL mean spacing, stride decimation to cap 1500",
+     "grade": "READER"
+    }
+   ]
+  },
+  {
+   "id": "DSI_KSGUE",
+   "text": "direction selectivity index (DSI) correlates with `ks_gue_med`, replicating in the same direction across substrates with *stronger* Allen magnitude: Allen meta-fixed +0.269 vs pvc-11 +0.223.",
+   "source": "EPISTEMIC_STATE.md:299; EPISTEMIC_STATE.md:299; EPISTEMIC_STATE.md:318; README.md:545",
+   "legacy_status": "Locked findings with multiple disciplines verified ('SURVIVES_STRATIFIED, monkey2 underpowered')",
+   "verdict_statistic": "Spearman (partial) \u03c1(ks_gue_med, DSI); same ks_gue_med as H1",
+   "ledger_status": "re-scoped",
+   "entries": {
+    "arithmetic_toolkit:fano_curve": {
+     "site": [
+      "arithmetic_toolkit.py",
+      "fano_curve"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "function arithmetic_toolkit.py:joint_q_profile",
+      "script phase22a/h1_per_unit_ars.py:_classify_one"
+     ]
+    }
+   },
+   "deps": [
+    {
+     "kind": "data",
+     "ref": "data/phase22a_results/h1_classifications.parquet",
+     "note": "per-unit ks_gue_med | sha256 cb088ce71dcd52d097d45026c68566752577c98e2263b699aa3089405051ad68 (live tree, hashed at build)",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "data",
+     "ref": "data/phase22a_results/h1_functional.parquet",
+     "note": "per-unit OSI/DSI/F1F0 | sha256 8df1037415999fbfd5ecadda605c5616c150d156bf9674c7854109c8cd84a2db (live tree, hashed at build)",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "engine",
+     "ref": "E2 (t*f - 1, no selection) via joint_q_profile",
+     "note": "Task 0 lineage",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "function",
+     "ref": "arithmetic_toolkit.py:_classify",
+     "note": "ks_u = sup|F_emp - nns_cdf_gue| (analytic Wigner surmise, not a calibrator)",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "function",
+     "ref": "arithmetic_toolkit.py:joint_q_profile",
+     "note": "q_max=30, fc_ref=1; passage = t*a/q - 1 then sp/sp.mean() -> band collapse",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "function",
+     "ref": "arithmetic_toolkit.py:joint_quadrant_diagnostic",
+     "note": "well = not underpowered; ks_gue_med = median ks_gue_q",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "function",
+     "ref": "arithmetic_toolkit.py:pair_correlation_full",
+     "note": "rep_int (not H1's statistic; listed because classify computes it on the same path)",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "function",
+     "ref": "phase22a/loader.py:Recording.concatenated_spikes",
+     "note": "trials stitched end-to-end with gap_sec=0.0 (default): every trial boundary contributes one artificial spacing",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "script",
+     "ref": "phase22a/h1_crossval.py:partial_corr_table",
+     "note": "descriptor 'dsi'",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "script",
+     "ref": "phase22a/h1_per_unit_ars.py:_classify_one",
+     "note": "per unit: rec.concatenated_spikes(unit) (all conditions \u00d7 trials, condition-major) -> classify",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "statistic",
+     "ref": "KS(global-mean-normalised ISI marginal, GUE surmise), median over identical bands",
+     "note": "",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "unfolding",
+     "ref": "phase22a/ars_classify.py:unfold_unit_mean",
+     "note": "GLOBAL mean ISI, then stride decimation to cap 1500 spacings",
+     "grade": "SESSION"
+    }
+   ]
+  },
+  {
+   "id": "ESTIMAND_CENSUS_CLOSED",
+   "text": "**Estimand census closed.** All 12 previously-unexamined directories scanned with an AST detector that was **self-tested on known positives first \u2014 it found 1 of 2, so the census is an explicit lower bound.** \u2026 Repo-wide: 4 confirmed instances, 2 repaired, 2 proposed-with-recipe (both in sealed runners, so left uninstalled), none in a deployed judge.",
+   "source": "EPISTEMIC_STATE.md:2268",
+   "legacy_status": "Estimand census closed",
+   "verdict_statistic": "[code, reader] none (census of code sites; detector self-test 1 of 2) | [stated] AST detector self-test 1 of 2; 8 candidates classified",
+   "ledger_status": "flagged",
+   "entries": {
+    "arithmetic_toolkit:fano_curve": {
+     "site": [
+      "arithmetic_toolkit.py",
+      "fano_curve"
+     ],
+     "how": [
+      "CITED"
+     ],
+     "refs": [
+      "script run_phase17_limits.py",
+      "script run_phase17_pure_recovery.py"
+     ]
+    }
+   },
+   "deps": [
+    {
+     "kind": "data",
+     "ref": "lcap/ESTIMAND_CENSUS.md",
+     "note": "census record; per-site judgments",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "run_phase17_limits.py",
+     "note": "cited by the document (not traced)",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "run_phase17_pure_recovery.py",
+     "note": "cited by the document (not traced)",
+     "grade": "READER"
+    }
+   ]
+  },
+  {
+   "id": "F1F0_REPMED",
+   "text": "the modulation index F1/F0 \u2026 correlates with `rep_med` (repulsion integral median) in **opposite directions** across the two substrates \u2026 The substrate-systematic sign flip \u2026 SURVIVES at 4.70\u03c3 (repaired, signed)",
+   "source": "EPISTEMIC_STATE.md:169; EPISTEMIC_STATE.md:169; EPISTEMIC_STATE.md:171; EPISTEMIC_STATE.md:180; EPISTEMIC_STATE.md:195; README.md:525; RESULTS.md:10667",
+   "legacy_status": "LOCKED (re-verified 2026-07-28/29 on the signed axis; Allen-arm-plus-contrast)",
+   "verdict_statistic": "Fisher z of \u0394\u03c1 between substrates, \u03c1 = Spearman(rep_med_signed, F1/F0). rep_med_signed = median over bands of repulsion_integral_signed from pair_correlation_full on t_synth = cumsum(pooled band spacings). Under band collapse a band pools \u03c6(q) near-copies of one spacing sequence end to end, so the pair correlation is of a concatenated, repeated spacing sequence.",
+   "ledger_status": "re-scoped",
+   "entries": {
+    "arithmetic_toolkit:fano_curve": {
+     "site": [
+      "arithmetic_toolkit.py",
+      "fano_curve"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "function arithmetic_toolkit.py:joint_q_profile",
+      "function phase22a/ars_classify.py:classify",
+      "script phase22a/h1_per_unit_ars.py:_classify_one"
+     ]
+    }
+   },
+   "deps": [
+    {
+     "kind": "data",
+     "ref": "data/phase22a_results/h1_classifications.parquet",
+     "note": "per-unit ks_gue_med | sha256 cb088ce71dcd52d097d45026c68566752577c98e2263b699aa3089405051ad68 (live tree, hashed at build)",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "data",
+     "ref": "data/phase22a_results/h1_functional.parquet",
+     "note": "per-unit OSI/DSI/F1F0 | sha256 8df1037415999fbfd5ecadda605c5616c150d156bf9674c7854109c8cd84a2db (live tree, hashed at build)",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "engine",
+     "ref": "E2 (t*f - 1, no selection) via joint_q_profile",
+     "note": "Task 0 lineage",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "function",
+     "ref": "arithmetic_toolkit.py:_classify",
+     "note": "ks_u = sup|F_emp - nns_cdf_gue| (analytic Wigner surmise, not a calibrator)",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "function",
+     "ref": "arithmetic_toolkit.py:joint_q_profile",
+     "note": "t_synth = np.cumsum(pooled_sp); pair_correlation_full(t_synth, r_max=5, n_bins=50); repulsion_integral(_signed)",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "function",
+     "ref": "arithmetic_toolkit.py:joint_quadrant_diagnostic",
+     "note": "well = not underpowered; ks_gue_med = median ks_gue_q",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "function",
+     "ref": "arithmetic_toolkit.py:pair_correlation_full",
+     "note": "rep_int (not H1's statistic; listed because classify computes it on the same path)",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "function",
+     "ref": "phase22a/ars_classify.py:classify",
+     "note": "rep_med (clipped) and rep_med_signed (R-173)",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "function",
+     "ref": "phase22a/loader.py:Recording.concatenated_spikes",
+     "note": "trials stitched end-to-end with gap_sec=0.0 (default): every trial boundary contributes one artificial spacing",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "script",
+     "ref": "phase22a/h1_crossval.py:partial_corr_table",
+     "note": "Spearman partial on mean_rate; p via t with n-3 df (underflows to 0.00e+00 in the findings table)",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "script",
+     "ref": "phase22a/h1_per_unit_ars.py:_classify_one",
+     "note": "per unit: rec.concatenated_spikes(unit) (all conditions \u00d7 trials, condition-major) -> classify",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "statistic",
+     "ref": "KS(global-mean-normalised ISI marginal, GUE surmise), median over identical bands",
+     "note": "",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "unfolding",
+     "ref": "phase22a/ars_classify.py:unfold_unit_mean",
+     "note": "GLOBAL mean ISI, then stride decimation to cap 1500 spacings",
+     "grade": "SESSION"
+    }
+   ]
+  },
+  {
+   "id": "FM_FINDPEAKS_AUTOCORR_RHYTHM",
+   "text": "find_peaks autocorrelation rhythm (\u00a77.ter.19) `scipy.signal.find_peaks(prominence=0.3)` applied to autocorrelated continuous traces produces quasi-uniformly-spaced events at the autocorrelation length of the input, regardless of the input's underlying dynamics. \u2026 Diagnosis: layer-depth sweep on a transformer (Phase 11 panel) showed the classifying signature (rep_int_q = 0.900, mass<0.3 = 0) was already present at the embedding output, before any decoder block had fired.",
+   "source": "RESULTS.md:10690; README.md:687",
+   "legacy_status": "Failure modes diagnosed during development",
+   "verdict_statistic": "[code, reader] per layer of Qwen 2.5 3B on NATURAL_TEXT: rep_int (pair_correlation_full on the raw find_peaks token positions, not a per-q statistic), mass03 and KS from full_analysis on find_peaks(prominence=0.3) of the layer's residual-norm trace; rep_int = 0.900 at layer 0 (embedding) and all layers. Prose says rep_int_q; code computes direct rep_int. | [stated] rep_int_q = 0.900, mass<0.3 = 0 at the embedding output",
+   "ledger_status": "open",
+   "entries": {
+    "arithmetic_toolkit:fano_curve": {
+     "site": [
+      "arithmetic_toolkit.py",
+      "fano_curve"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "function arithmetic_toolkit.py:full_analysis",
+      "script run_phase13_layer_sweep.py:main"
+     ]
+    }
+   },
+   "deps": [
+    {
+     "kind": "data",
+     "ref": "data/phase13_layer_sweep.json",
+     "note": "per-layer table",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "arithmetic_toolkit.py:_direct_nns",
+     "note": "mass03, KS on sp/sp.mean()",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "arithmetic_toolkit.py:full_analysis",
+     "note": "q_max=8, ramanujan_q_max=200",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "arithmetic_toolkit.py:pair_correlation_full",
+     "note": "repulsion_integral on raw token positions (mean spacing in tokens, not unit)",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "llm_cascade.py:extract_cascade",
+     "note": "not used here (script runs its own forward pass); NATURAL_TEXT imported from llm_cascade",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "run_phase13_layer_sweep.py:main",
+     "note": "writes data/phase13_layer_sweep.json; find_peaks(norms_i, prominence=0.3) with fallback prominence at lines 98-101",
+     "grade": "READER"
+    }
+   ]
+  },
+  {
+   "id": "FM_INTEGER_SPACING_CONFOUND",
+   "text": "**Integer-spacing structural confound.** When the underlying t_k is integer-valued and dense, the minimum normalised spacing is bounded above zero by arithmetic, and mass<0.3 = 0 occurs for structural rather than dynamical reasons. The diagnosis flag in `joint_q_profile` reports this when detectable.",
+   "source": "README.md:711",
+   "legacy_status": "\"The toolkit has been characterised to fail in these specific ways.\" (README.md:685)",
+   "verdict_statistic": "[code, reader] mass_lt_0_3_q from _classify on pooled normalised spacings; the claimed 'diagnosis flag in joint_q_profile' is not present in joint_q_profile at the pin (its output columns have no integer-spacing flag). | [stated] mass<0.3 = 0",
+   "ledger_status": "flagged",
+   "entries": {
+    "arithmetic_toolkit:fano_curve": {
+     "site": [
+      "arithmetic_toolkit.py",
+      "fano_curve"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "function arithmetic_toolkit.py:joint_q_profile",
+      "script diagnose_phase17_sigma_saturation.py"
+     ]
+    }
+   },
+   "deps": [
+    {
+     "kind": "function",
+     "ref": "arithmetic_toolkit.py:_classify",
+     "note": "mass03",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "arithmetic_toolkit.py:joint_q_profile",
+     "note": "returns mass_lt_0_3_q; no integer-support diagnostic",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "diagnose_phase17_sigma_saturation.py",
+     "note": "random-integer-support demonstration block",
+     "grade": "READER"
+    }
+   ]
+  },
+  {
+   "id": "FM_REPINT_RESOLUTION_COLLAPSE",
+   "text": "Metric-resolution collapse for \u03c3\u0302 recovery (\u00a77.ter.22 amendment) The repulsion integral (`rep_int_q`) is empirically a signal-level scalar on continuous synthetic uniform_jitter inputs. \u2026 For inputs extracted from continuous traces via peak detection, the position reflects the extractor's gap distribution. \u2026 Diagnosis: direct inspection of joint_q_profile output on synthetic uniform_jitter signals showed std(rep_int_q across q) \u2248 10\u207b\u2074",
+   "source": "RESULTS.md:10702",
+   "legacy_status": "Failure modes diagnosed during development",
+   "verdict_statistic": "[code, reader] std over q = 1..30 of rep_int_q from joint_q_profile(q_max=30) on field_generator uniform_jitter signals (sigma in {0.05,0.10,0.15,0.20}, n=1000, seed 0): ~1e-4. | [stated] std(rep_int_q across q) \u2248 10\u207b\u2074",
+   "ledger_status": "flagged",
+   "entries": {
+    "arithmetic_toolkit:fano_curve": {
+     "site": [
+      "arithmetic_toolkit.py",
+      "fano_curve"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "function arithmetic_toolkit.py:joint_q_profile",
+      "script diagnose_phase17_sigma_saturation.py"
+     ]
+    }
+   },
+   "deps": [
+    {
+     "kind": "calibrator",
+     "ref": "bulk_recovery.py:recover_uniform_jitter_sigma",
+     "note": "the sigma inversion whose resolution collapses",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "arithmetic_toolkit.py:joint_q_profile",
+     "note": "per-band passage pooling (band collapse is the mechanism)",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "arithmetic_toolkit.py:pair_correlation_full",
+     "note": "rep_int on cumsum(pooled spacings)",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "field_generator.py:_gen_uniform_jitter",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "field_generator.py:generate",
+     "note": "uniform_jitter",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "diagnose_phase17_sigma_saturation.py",
+     "note": "Phase 17 sigma saturation diagnostic (findings in its docstring)",
+     "grade": "READER"
+    }
+   ]
+  },
+  {
+   "id": "FM_REPINT_SIGNAL_LEVEL_SCALAR",
+   "text": "**rep_int_q is a signal-level scalar on stationary inputs.** On continuous synthetic uniform_jitter inputs, the per-q variation in rep_int_q is at floating-point noise level (std ~10\u207b\u2074). The joint plane is effectively 1D for inputs in the BR_artifact regime; the Ramanujan-Fourier amplitude axis carries the discriminative information when periodic structure is present. (\u00a77.ter.22 amendment.)",
+   "source": "README.md:698",
+   "legacy_status": "\"The toolkit has been characterised to fail in these specific ways.\" (README.md:685)",
+   "verdict_statistic": "[code, reader] std across well-powered q (1..30) of joint_q_profile rep_int_q on field_generator uniform_jitter (sigma 0.05-0.20, n=1000, seed 0): ~1e-4 (printed by report()). | [stated] std ~10\u207b\u2074",
+   "ledger_status": "flagged",
+   "entries": {
+    "arithmetic_toolkit:fano_curve": {
+     "site": [
+      "arithmetic_toolkit.py",
+      "fano_curve"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "function arithmetic_toolkit.py:joint_q_profile",
+      "function diagnose_phase17_sigma_saturation.py:report",
+      "script diagnose_phase17_sigma_saturation.py"
+     ]
+    }
+   },
+   "deps": [
+    {
+     "kind": "function",
+     "ref": "arithmetic_toolkit.py:joint_q_profile",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "arithmetic_toolkit.py:pair_correlation_full",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "diagnose_phase17_sigma_saturation.py:report",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "field_generator.py:generate",
+     "note": "uniform_jitter class",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "diagnose_phase17_sigma_saturation.py",
+     "note": "",
+     "grade": "READER"
+    }
+   ]
+  },
+  {
+   "id": "FM_SAMPLE_SIZE_BY_CLASS",
+   "text": "**Sample-size requirements vary by class.** Wigner-class \u03b2\u0302 recovery requires n_events \u2265 1000 for \u2265 80% CI coverage; other classes require n_events \u2265 200. (\u00a77.ter.23 Tier 3.)",
+   "source": "README.md:708",
+   "legacy_status": "\"The toolkit has been characterised to fail in these specific ways.\" (README.md:685)",
+   "verdict_statistic": "[code, reader] CI coverage (truth inside recover_fn's CI) per class x n_events in {200,500,1000,2000,5000}, N_SEEDS = 3 per cell (run_phase17_limits.py:33); Wigner beta via recover_wigner_beta = linear interpolation of rep_med on hardcoded Phase 15 calibrator anchors. | [stated] n_events \u2265 1000 for \u2265 80% CI coverage (Wigner); n_events \u2265 200 (others)",
+   "ledger_status": "flagged",
+   "entries": {
+    "arithmetic_toolkit:fano_curve": {
+     "site": [
+      "arithmetic_toolkit.py",
+      "fano_curve"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "function arithmetic_toolkit.py:joint_q_profile",
+      "script run_phase17_limits.py"
+     ]
+    }
+   },
+   "deps": [
+    {
+     "kind": "calibrator",
+     "ref": "field_generator.py:_gen_wigner_beta",
+     "note": "signal_gen.make_beta_ensemble_eigenvalues",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "arithmetic_toolkit.py:joint_q_profile",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "bulk_recovery.py:recover_periodic_q",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "bulk_recovery.py:recover_poisson_rate",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "bulk_recovery.py:recover_uniform_jitter_sigma",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "bulk_recovery.py:recover_wigner_beta",
+     "note": "rep_anchor 0.311/0.368/0.430 for beta 1/2/4 (Phase 15 medians)",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "field_generator.py:generate",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "run_phase17_limits.py",
+     "note": "writes data/phase17_recovery_limits.parquet",
+     "grade": "READER"
+    }
+   ]
+  },
+  {
+   "id": "FM_SIGMAHAT_GAP_POSITION",
+   "text": "**\u03c3\u0302 recovery describes the gap distribution position.** For signals that are point processes by construction, \u03c3\u0302 describes their gap distribution. For signals extracted from continuous traces via peak detection, \u03c3\u0302 describes the extractor's gap distribution.",
+   "source": "README.md:704",
+   "legacy_status": "\"The toolkit has been characterised to fail in these specific ways.\" (README.md:685)",
+   "verdict_statistic": "[code, reader] none (interpretive statement about what sigma-hat describes)",
+   "ledger_status": "open",
+   "entries": {
+    "arithmetic_toolkit:fano_curve": {
+     "site": [
+      "arithmetic_toolkit.py",
+      "fano_curve"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "script diagnose_phase17_sigma_saturation.py"
+     ]
+    }
+   },
+   "deps": [
+    {
+     "kind": "script",
+     "ref": "diagnose_phase17_sigma_saturation.py",
+     "note": "the sigma-hat saturation diagnostic behind it",
+     "grade": "READER"
+    }
+   ]
+  },
+  {
+   "id": "FM_THRESHOLD_UPCROSSING_TR",
+   "text": "Threshold-upcrossing TR induction (Finding F, \u00a77.ter.23) Threshold-style event extractors applied to iid exponential noise produce rep_int_q \u2248 0.34, which falls in the TR (Wigner-class) quadrant of the diagnostic. TR readings from threshold-style extractors must therefore be cross-checked by applying the same extractor to noise of equivalent statistical character. \u2026 Diagnosis: induction-on-Poisson test (Phase 16 Tier 1 paradigm) applied to layer_kl_divergence and attention_sink_events",
+   "source": "RESULTS.md:10721; README.md:692",
+   "legacy_status": "Failure modes diagnosed during development",
+   "verdict_statistic": "[code, reader] median over well-powered bands of rep_int_q from joint_q_profile(raw up-crossing indices) for moving-mean + k*sd up-crossings of iid exponential (and Poisson) noise, 5 seeds; ~0.34, i.e. inside the TR band [0.10, 0.55) of joint_quadrant_diagnostic. | [stated] rep_int_q \u2248 0.34",
+   "ledger_status": "flagged",
+   "entries": {
+    "arithmetic_toolkit:fano_curve": {
+     "site": [
+      "arithmetic_toolkit.py",
+      "fano_curve"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "function arithmetic_toolkit.py:joint_q_profile",
+      "function run_phase17_threshold_induction.py:measure",
+      "script run_phase17_threshold_induction.py:main"
+     ]
+    }
+   },
+   "deps": [
+    {
+     "kind": "data",
+     "ref": "data/phase17_threshold_induction.parquet",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "arithmetic_toolkit.py:joint_q_profile",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "arithmetic_toolkit.py:joint_quadrant_diagnostic",
+     "note": "TR = 0.10 <= rep < 0.55",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "llm_extractors.py:extract_attention_sink_events",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "llm_extractors.py:extract_layer_kl_divergence_events",
+     "note": "LLM-side extractor being falsified",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "run_phase17_threshold_induction.py:_moving_mean_std",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "run_phase17_threshold_induction.py:argmax_jump_events",
+     "note": "attention_target_jumps control",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "run_phase17_threshold_induction.py:measure",
+     "note": "joint_q_profile -> median rep_int_q; joint_quadrant_diagnostic -> primary",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "run_phase17_threshold_induction.py:threshold_upcross_events",
+     "note": "replicates layer_kl_divergence_events / attention_sink_events",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "run_phase17_threshold_induction.py:main",
+     "note": "writes data/phase17_threshold_induction.parquet",
+     "grade": "READER"
+    }
+   ]
+  },
+  {
+   "id": "FUNGAL_INTRINSIC_CLUSTERING",
+   "text": "Adamatzky fungal mycelium spike pool, 1,470 events: super-Poissonian classification, mass<0.3 = 0.654. (\u00a77.ter.5.) **Clustering INTRINSIC, confirmed against a correctly-constructed measure-preserving null (ARS-RH \u00a73a port, `arsrh/FUNGAL_PORT_FINDINGS.md`).** \u2026 null mass03 = 0.245 \u00b1 0.010, observed 0.654 \u2192 **z = 40** (unreachable). \u2026 \u26a0 The clip pathology (near-zero-*negative* rep pinned to 0.000 \u2192 read CLUSTERED) is **confirmed and unfixed \u2014 DORMANT**",
+   "source": "RESULTS.md:10220; README.md:571",
+   "legacy_status": "Clustering INTRINSIC, confirmed against a correctly-constructed measure-preserving null; clip pathology confirmed and unfixed \u2014 DORMANT",
+   "verdict_statistic": "[code, reader] (a) mass03 = fraction < 0.3 of the concatenation of per-unit (sp / per-unit mean) spacings over the 35 units with >= 20 spikes (n = 1470) = 0.654; (b) z = (0.654 - mean) / sd of the same statistic over B = 500 per-unit floored-Poisson nulls matched on count and duration (fungal_surrogate_port.py); (c) count of BL q-band rows with rep_int_q exactly 0 from joint_q_profile + joint_quadrant_diagnostic: real 194/194 (from data/phase15_cross_signal_joint.parquet), nulls 0/2307 over B = 12 (fungal_real_detector.py). | [stated] mass<0.3 = 0.654; null mass03 = 0.245 \u00b1 0.010; z = 40; 194/194 BL q-band rows exact-0 on real, 0/2307 across B=12 nulls",
+   "ledger_status": "re-scoped",
+   "entries": {
+    "arithmetic_toolkit:fano_curve": {
+     "site": [
+      "arithmetic_toolkit.py",
+      "fano_curve"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "function arithmetic_toolkit.py:joint_q_profile",
+      "function arsrh/fungal_real_detector.py:deployed_detector",
+      "script arsrh/fungal_real_detector.py:main"
+     ]
+    }
+   },
+   "deps": [
+    {
+     "kind": "data",
+     "ref": "arsrh/fungal_real_detector_measured.json",
+     "note": "null exact-0 totals",
+     "grade": "READER"
+    },
+    {
+     "kind": "data",
+     "ref": "arsrh/fungal_surrogate_port_measured.json",
+     "note": "null mass03 0.2451 +/- 0.0101, z",
+     "grade": "READER"
+    },
+    {
+     "kind": "data",
+     "ref": "data/fungal_results.json",
+     "note": "per-unit counts/durations and pooled_direct (n=1470 anchor)",
+     "grade": "READER"
+    },
+    {
+     "kind": "data",
+     "ref": "data/phase15_cross_signal_joint.parquet",
+     "note": "real fungal q-band rows (194 BL exact-0)",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "arithmetic_toolkit.py:joint_q_profile",
+     "note": "q_max=200 passage-band pooling; rep_int_q",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "arithmetic_toolkit.py:joint_quadrant_diagnostic",
+     "note": "BL = rep_int_q < 0.10 and no RF spike",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "arithmetic_toolkit.py:pair_correlation_full",
+     "note": "rep_int (clipped at 0) on t_synth = cumsum(pooled band spacings)",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "arsrh/fungal_real_detector.py:deployed_detector",
+     "note": "exact-0 count among well-powered BL rows (|rep_int_q| < 1e-12)",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "arsrh/fungal_real_detector.py:make_null",
+     "note": "per-unit floored Poisson -> isi/isi.mean() -> concat -> cumsum -> _subsample",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "arsrh/fungal_surrogate_port.py:floored_poisson_unit",
+     "note": "null unit: Poisson at unit's count/duration with 120 s floor",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "arsrh/fungal_surrogate_port.py:i_rep_clipped",
+     "note": "I_rep via pair_correlation_full (the reconstruction half)",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "arsrh/fungal_surrogate_port.py:normspacings",
+     "note": "per-unit sp/sp.mean() for the null",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "run_fungal_nns.py:classify",
+     "note": "mass03 = (pooled < 0.3).mean(); KS argmin label",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "run_fungal_nns.py:detect_spikes",
+     "note": "rolling-median baseline, threshold sigma in {3,4,6}, min ISI 120 s",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "run_fungal_nns.py:load_fungal_csv",
+     "note": "raw recordings",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "run_phase15_cross_signal.py:_subsample",
+     "note": "stride subsample to N_TARGET=2000",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "arsrh/fungal_real_detector.py:main",
+     "note": "B=12 corrected nulls through the deployed detector; real 194/194 is a printed constant from commit 9ad46d6 (line 92), not computed here",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "arsrh/fungal_surrogate_port.py:main",
+     "note": "z of mass03 against B=500 per-unit floored-Poisson null; FUNGAL_MASS03 hardcoded = 0.654421768707483 (line 47) from data/fungal_results.json",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "run_fungal_nns.py",
+     "note": "spike detection + pooled direct NNS (lines 247-257); writes data/fungal_results.json",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "run_phase15_cross_signal.py:load_fungal_pool",
+     "note": "real fungal for the deployed detector: per-unit isi/isi.mean() concat -> cumsum -> _subsample",
+     "grade": "READER"
+    },
+    {
+     "kind": "threshold",
+     "ref": "arithmetic_toolkit.py:joint_quadrant_diagnostic",
+     "note": "rep_int_low = 0.10 (Phase 15 quadrant cut) defines BL",
+     "grade": "READER"
+    },
+    {
+     "kind": "unfolding",
+     "ref": "run_fungal_nns.py",
+     "note": "per-unit sp / sp.mean() (one mean per unit over a 60-360 h recording), then concatenated (lines 250-253)",
+     "grade": "READER"
+    }
+   ]
+  },
+  {
+   "id": "GAUSS_EISENSTEIN_RW_VARIANCE",
+   "text": "Gaussian prime angles (Z[i], \u03b8_\u03c0 \u2208 [0, \u03c0/2)) and Eisenstein prime angles (Z[\u03c9], \u03b8_\u03c0 \u2208 [0, \u03c0/3)), prime ideals of norm \u2264 10\u2077 \u2026 **X-rate scan amendment** at X \u2208 {10\u2076, 10\u2077, 10\u2078} resolves this: deficit closes monotonically with X \u2026 **BL in 20/20 seeds on both substrates** at X = 10\u2076 \u2026 **Gaussian RW_SHAPE_CONFIRMED + FINITE_X_CORRECTION_RATE_CONSISTENT_WITH_CHEN_2019_NLO; Eisenstein FIRST_MEASUREMENT_REPLICATES_GAUSSIAN_FINITE_X_BEHAVIOR",
+   "source": "RESULTS.md:10033",
+   "legacy_status": "Gaussian RW_SHAPE_CONFIRMED + FINITE_X_CORRECTION_RATE_CONSISTENT_WITH_CHEN_2019_NLO; Eisenstein FIRST_MEASUREMENT_REPLICATES_GAUSSIAN_FINITE_X_BEHAVIOR",
+   "verdict_statistic": "[code, reader] ratio sigma2_emp(K,X) / (N/K), with sigma2_emp = sliding-window variance of arc counts (variance_in_arcs, n_grid 5000, circular sector), compared with the Rudnick-Waxman prediction min(1, 2 beta), beta = log K / log N; bootstrap (sub-sampling) error bars; X-rate scan fits the deficit vs log X at X in {1e6,1e7,1e8} (14/16 cells correct sign). 'BL in 20/20 seeds' = modal quadrant of ars_classify.classify on 20 80%-subsamples (Hecke uniform unfold) at X=1e6. | [stated] \u03c3\u00b2/(N/K) within 1\u03c3 of RW Conjecture 1.2 (\u03b2 < 0.5); saturation 0.78\u20130.91 at X = 10\u2077 (3\u20137\u03c3 deficit); X = 10\u2078 \u03b2 = 0.65 Eisenstein 1.000 \u00b1 0.022, Gaussian 0.984 \u00b1 0.025; 14/16 X-rate fit cells correct sign; NNS BL in 20/20 seeds, rep_med Gaussian 0.070 \u00b1 0.016, Eisenstein 0.066 \u00b1 0.014 (0.21\u03c3 Welch); RF CV = 0.644 (Gaussian q=3), 0.995 (Eisenstein q=8)",
+   "ledger_status": "flagged",
+   "entries": {
+    "arithmetic_toolkit:fano_curve": {
+     "site": [
+      "arithmetic_toolkit.py",
+      "fano_curve"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "function arithmetic_toolkit.py:joint_q_profile",
+      "function phase22a/ars_classify.py:classify",
+      "function phase34d/run_amendments.py:seed_replicate_nns",
+      "script phase34d/run_amendments.py:main",
+      "script phase34d/run_prepilot_ars.py"
+     ]
+    }
+   },
+   "deps": [
+    {
+     "kind": "function",
+     "ref": "arithmetic_toolkit.py:joint_q_profile",
+     "note": "BL leg",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "phase22a/ars_classify.py:classify",
+     "note": "BL leg",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "phase34d/circular_sampler.py:circular_unit_mean_spacings",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "phase34d/eisenstein_primes.py:eisenstein_prime_angles",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "phase34d/gaussian_primes.py:gaussian_prime_angles",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "phase34d/run_amendments.py:bootstrap_variance",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "phase34d/run_amendments.py:seed_replicate_nns",
+     "note": "classify on Hecke-unfolded subsamples",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "phase34d/run_rw_variance_direct.py:variance_in_arcs",
+     "note": "RW 2019 eq. (1.2)",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "phase34d/run_x_rate_scan.py:fit_deficit_vs_log_x",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "phase34d/run_x_rate_scan.py:k_for_beta",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "phase34d/run_x_rate_scan.py:run_substrate_x_scan",
+     "note": "",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "phase34d/run_amendments.py:main",
+     "note": "bootstrap variance + 20-seed NNS replicate; writes rw_variance_bootstrap.json, nns_seed_replicates.json",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "phase34d/run_prepilot_ars.py",
+     "note": "ARS-side orthogonal channels vs CUE surrogate (circular_sampler)",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "phase34d/run_rw_variance_direct.py",
+     "note": "writes data/phase34d_results/rw_variance_direct.json",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "phase34d/run_x_rate_scan.py:main",
+     "note": "X in {1e6,1e7,1e8}",
+     "grade": "READER"
+    }
+   ]
+  },
+  {
+   "id": "H1",
+   "text": "per-unit orientation selectivity index (OSI) of V1 single units correlates with `ks_gue_med`, the global NNS engine output on the recording. \u2026 pvc-11 \u2026 partial \u03c1 = +0.720 (n=210 \u2026, controlling for mean firing rate); Allen \u2026 meta-fixed \u03c1 = +0.363 across 12 sessions",
+   "source": "EPISTEMIC_STATE.md:106; EPISTEMIC_STATE.md:157 (marginal-vs-class downgrade); EPISTEMIC_STATE.md:106; EPISTEMIC_STATE.md:157; EPISTEMIC_STATE.md:1960; README.md:516; RESULTS.md:10658",
+   "legacy_status": "Locked findings with multiple disciplines verified; structural reading downgraded 2026-06-05 to 'selectivity \u2194 a marginal-spacing gradient'",
+   "verdict_statistic": "Spearman partial \u03c1(ks_gue_med, OSI | mean_rate); ks_gue_med = median over well-powered q \u2264 30 of KS(pooled band spacings, GUE Wigner surmise). Under band collapse every band is the same global-mean-normalised ISI set (minus the first ~q/a events), pooled \u03c6(q)-fold, so ks_gue_med \u2248 one KS distance of the global-mean-normalised ISI marginal to the GUE surmise.",
+   "ledger_status": "re-scoped",
+   "entries": {
+    "arithmetic_toolkit:fano_curve": {
+     "site": [
+      "arithmetic_toolkit.py",
+      "fano_curve"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "function arithmetic_toolkit.py:joint_q_profile",
+      "script phase22a/h1_per_unit_ars.py:_classify_one"
+     ]
+    }
+   },
+   "deps": [
+    {
+     "kind": "data",
+     "ref": "data/phase22a_results/h1_classifications.parquet",
+     "note": "per-unit ks_gue_med | sha256 cb088ce71dcd52d097d45026c68566752577c98e2263b699aa3089405051ad68 (live tree, hashed at build)",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "data",
+     "ref": "data/phase22a_results/h1_functional.parquet",
+     "note": "per-unit OSI/DSI/F1F0 | sha256 8df1037415999fbfd5ecadda605c5616c150d156bf9674c7854109c8cd84a2db (live tree, hashed at build)",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "engine",
+     "ref": "E2 (t*f - 1, no selection) via joint_q_profile",
+     "note": "Task 0 lineage",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "function",
+     "ref": "arithmetic_toolkit.py:_classify",
+     "note": "ks_u = sup|F_emp - nns_cdf_gue| (analytic Wigner surmise, not a calibrator)",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "function",
+     "ref": "arithmetic_toolkit.py:joint_q_profile",
+     "note": "q_max=30, fc_ref=1; passage = t*a/q - 1 then sp/sp.mean() -> band collapse",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "function",
+     "ref": "arithmetic_toolkit.py:joint_quadrant_diagnostic",
+     "note": "well = not underpowered; ks_gue_med = median ks_gue_q",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "function",
+     "ref": "arithmetic_toolkit.py:pair_correlation_full",
+     "note": "rep_int (not H1's statistic; listed because classify computes it on the same path)",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "function",
+     "ref": "phase22a/loader.py:Recording.concatenated_spikes",
+     "note": "trials stitched end-to-end with gap_sec=0.0 (default): every trial boundary contributes one artificial spacing",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "script",
+     "ref": "phase22a/h1_crossval.py:partial_corr_table",
+     "note": "Spearman partial on mean_rate; p via t with n-3 df (underflows to 0.00e+00 in the findings table)",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "script",
+     "ref": "phase22a/h1_per_unit_ars.py:_classify_one",
+     "note": "per unit: rec.concatenated_spikes(unit) (all conditions \u00d7 trials, condition-major) -> classify",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "statistic",
+     "ref": "KS(global-mean-normalised ISI marginal, GUE surmise), median over identical bands",
+     "note": "",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "unfolding",
+     "ref": "phase22a/ars_classify.py:unfold_unit_mean",
+     "note": "GLOBAL mean ISI, then stride decimation to cap 1500 spacings",
+     "grade": "SESSION"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "text": "on specific pvc-11 recordings, population-event NNS structure on (q=30) Farey-band passages survives the required conjunction of Aitchison-null surrogates \u2026 at all q-bands \u2026 full-sequence surrogate at 30/30 q-bands and 7 surrogate seeds",
+   "source": "EPISTEMIC_STATE.md:233; EPISTEMIC_STATE.md:233; EPISTEMIC_STATE.md:235; EPISTEMIC_STATE.md:241; EPISTEMIC_STATE.md:247; EPISTEMIC_STATE.md:273; README.md:536; RESULTS.md:10667",
+   "legacy_status": "Locked findings with multiple disciplines verified; INSTRUMENT-EXPOSED 2026-07-28 (R-180), direction CONSERVATIVE (R-183)",
+   "verdict_statistic": "per band: rep_int_q(real) > 95th percentile of 7 surrogate seeds; counted over 30 bands. Events = 5 ms bin centres with \u2265 k_thresh co-active units (a lattice). Under band collapse the 30 bands are one test counted 30 times.",
+   "ledger_status": "re-scoped",
+   "entries": {
+    "arithmetic_toolkit:fano_curve": {
+     "site": [
+      "arithmetic_toolkit.py",
+      "fano_curve"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "function arithmetic_toolkit.py:joint_q_profile",
+      "function phase22a/ars_classify.py:classify",
+      "script phase22b/pass_e_tighten_seeds.py:main"
+     ]
+    }
+   },
+   "deps": [
+    {
+     "kind": "data",
+     "ref": "data/phase22a_results/h2_population_classifications.parquet",
+     "note": "real rep_int_per_q | sha256 cbe03298154c907a177a00ffc606c750f9985152b97e8da7359ec71a9d2698ea (live tree, hashed at build)",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "data",
+     "ref": "data/phase22b_results/pass_e_survival.parquet",
+     "note": "n_q_rep_survives | sha256 3f45cc4675b33f2cd67905231a40c633aa841909921691e067f54a85e21ec50a (live tree, hashed at build)",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "function",
+     "ref": "arithmetic_toolkit.py:joint_q_profile",
+     "note": "q_max=30 (via classify)",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "function",
+     "ref": "arithmetic_toolkit.py:joint_quadrant_diagnostic",
+     "note": "quadrants_per_q, used by n_q_quad_diff / n_q_both",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "function",
+     "ref": "arithmetic_toolkit.py:pair_correlation_full",
+     "note": "repulsion_integral (clipped) on t_synth (via joint_q_profile)",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "function",
+     "ref": "phase22a/ars_classify.py:classify",
+     "note": "unfold_unit_mean -> joint_q_profile",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "function",
+     "ref": "phase22a/population_events.py:extract_events",
+     "note": "(bin_idx + 0.5) * bin_s: event times on the 5 ms lattice",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "script",
+     "ref": "phase22b/pass_e_tighten_seeds.py:main",
+     "note": "N_SEEDS=7, Q_MAX=30, survival = real_rep > nanpercentile(sur_reps, 95)",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "statistic",
+     "ref": "rep_int_q (clipped) vs surrogate 95th pct, \u00d730 identical bands",
+     "note": "",
+     "grade": "SESSION"
+    },
+    {
+     "kind": "unfolding",
+     "ref": "phase22a/ars_classify.py:unfold_unit_mean",
+     "note": "global mean + stride cap 1500 (via classify)",
+     "grade": "SESSION"
+    }
+   ]
+  },
+  {
+   "id": "IC_QUADRANT_ORDER_BLIND",
+   "text": "Confirmed on the deployed quadrant itself \u2014 an order-scramble surrogate (same gap multiset, order destroyed) reproduces 0.87\u20131.00 of per-q quadrant labels on every real substrate (zeta, primes, Allen V1, solar); the quadrant is **order-blind by construction** \u2026 the RF `a_q` leg is marginal-dominated, fires on 0\u201320% of bands",
+   "source": "EPISTEMIC_STATE.md:1927",
+   "legacy_status": "order-blind by construction",
+   "verdict_statistic": "[code, reader] Per substrate: median over N_SCR order-scramble surrogates (ISI multiset permuted, re-cumsummed) of the fraction of jointly non-ambiguous q-bands whose joint_quadrant_diagnostic label equals the original's; >= 0.80 -> MARGINAL_ENCODABLE. Also rf_spike_frac = fraction of q-bands with an RF spike (the '0-20% of bands'). | [stated] order-scramble surrogate reproduces 0.87\u20131.00 of per-q quadrant labels",
+   "ledger_status": "flagged",
+   "entries": {
+    "arithmetic_toolkit:fano_curve": {
+     "site": [
+      "arithmetic_toolkit.py",
+      "fano_curve"
+     ],
+     "how": [
+      "TRACED"
+     ],
+     "refs": [
+      "function arithmetic_toolkit.py:joint_q_profile",
+      "function cross_substrate/quadrant_marginal_test.py:assess",
+      "function cross_substrate/quadrant_marginal_test.py:quadrants_of",
+      "script cross_substrate/quadrant_marginal_test.py:main"
+     ]
+    }
+   },
+   "deps": [
+    {
+     "kind": "function",
+     "ref": "arithmetic_toolkit.py:joint_q_profile",
+     "note": "q_max=Q_MAX",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "cross_substrate/quadrant_marginal_test.py:assess",
+     "note": "scramble agreement, rf_spike fraction, rep-vs-ks rho",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "cross_substrate/quadrant_marginal_test.py:load_allen_units",
+     "note": "20 Allen units, drifting-gratings interval, spike times in SECONDS, first 3000",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "cross_substrate/quadrant_marginal_test.py:load_primes",
+     "note": "first 3000 primes, RAW integers (no unfold)",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "cross_substrate/quadrant_marginal_test.py:load_solar",
+     "note": "flare peak times in SECONDS, first 3000",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "cross_substrate/quadrant_marginal_test.py:load_zeta",
+     "note": "first 2000 zeros1, RvM unfold",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "cross_substrate/quadrant_marginal_test.py:order_scramble",
+     "note": "marginal-preserving surrogate",
+     "grade": "READER"
+    },
+    {
+     "kind": "function",
+     "ref": "cross_substrate/quadrant_marginal_test.py:quadrants_of",
+     "note": "joint_q_profile + joint_quadrant_diagnostic on the RAW input times",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "cross_substrate/quadrant_marginal_test.py:main",
+     "note": "anchors + real substrates",
+     "grade": "READER"
+    },
+    {
+     "kind": "script",
+     "ref": "quadrant_marginal_test.py",
+     "note": "cited by the document (not traced)",
+     "grade": "READER"
+    },
+    {
+     "kind": "statistic",
+     "ref": "cross_substrate/quadrant_marginal_test.py:agreement",
+     "note": "label agreement fraction",
+     "grade": "READER"
+    },
+    {
+     "kind": "threshold",
+     "ref": "arithmetic_toolkit.py:joint_quadrant_diagnostic",
+     "note": "the labels compared",
+     "grade": "READER"
+    },
+    {
+     "kind": "threshold",
+     "ref": "cross_substrate/quadrant_marginal_test.py:verdict",
+     "note": ">= 0.80 MARGINAL_ENCODABLE, <= 0.50 CARRIES_NONMARGINAL",
+     "grade": "READER"
+    }
+   ]
+  }
+ ]
+}
