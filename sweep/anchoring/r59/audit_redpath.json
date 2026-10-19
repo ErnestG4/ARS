@@ -1,0 +1,24 @@
+{
+ "tampered": {
+  "module": "bridge.observer_b",
+  "import_error": null,
+  "frozen_audit": [
+   "bridge.observer_b: /tmp/claude-1000/-home-combust-fmexplorer-criticality-tool--claude-worktrees-ph6-xp/a91f0f2e-c26b-4e53-81dc-2feedac9a4b5/scratchpad/arsv2_r57/legacy_main/bridge/observer_b.py (served ('bridge/observer_b.py', '79111f7e88ed423aa8620605bfb7df71f66afa8c'), pin 79111f7e88ed423aa8620605bfb7df71f66afa8c, file 29e1a88ae319d6a3af7ad547059664980915ac52)"
+  ],
+  "modules_from_pin": []
+ },
+ "restored": {
+  "module": "bridge.observer_b",
+  "import_error": null,
+  "frozen_audit": "clean",
+  "modules_from_pin": [
+   {
+    "module": "bridge.observer_b",
+    "path": "bridge/observer_b.py",
+    "blob": "79111f7e88ed423aa8620605bfb7df71f66afa8c"
+   }
+  ]
+ },
+ "fails_closed_on_tamper": true,
+ "clean_after_restore": true
+}

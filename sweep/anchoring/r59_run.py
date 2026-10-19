@@ -88,11 +88,18 @@ def pool_block(i):
     d = SCR / "cue2048"
     d.mkdir(parents=True, exist_ok=True)
     p = d / f"b{i:06d}.npy"
-    if p.exists():
-        return np.load(p)
+    for attempt in range(6):
+        if not p.exists():
+            break
+        try:
+            return np.load(p)
+        except (ValueError, OSError, EOFError):        # a block another worker is still writing
+            time.sleep(5)
     from engine import refs
     th, _ = refs.cue(N0, C.rng(i, "r59blk"))
-    np.save(p, th)
+    tmp = p.with_suffix(f".tmp{os.getpid()}.npy")
+    np.save(tmp, th)
+    os.replace(tmp, p)
     return th
 
 
@@ -183,6 +190,10 @@ def run_rule(call, X, transforms, exempt=(), real="Z"):
 
 
 # ------------------------------------------------------------------------------------------ the control
+def _f(v):
+    return "-" if v is None else f"{v:.3g}"
+
+
 def counts_first(x, L):
     k = np.floor((x - x[0]) / L).astype(np.int64)
     return np.bincount(k)[:-1]
@@ -210,7 +221,7 @@ def jittered(n, seeds=range(20)):
                      for s in seeds])
 
 
-def control(n, Ls):
+def control(n, Ls, R=R_NULL):
     """Positive control + witnesses at n for each L -> r59/control/n{n}_L{L}.json."""
     d = OUT / "control"
     d.mkdir(parents=True, exist_ok=True)
@@ -226,7 +237,7 @@ def control(n, Ls):
                        why=f"{S} disjoint stretches of {n} zeros in odlyzko_zeros6 (< {S_MIN})")
             p.write_text(json.dumps(out, indent=1) + "\n")
             continue
-        X = dict(Z=Z, **nulls(n))
+        X = dict(Z=Z, **nulls(n, R))
         ctl, ctl_leaf = run_rule(lambda x: T.ref_anchored_first(x, L), X, ("first",))
         k3, k3_leaf = run_rule(lambda x: k3_first(x, L), X, ("first",))
         zer, zer_leaf = run_rule(lambda x: T.ref_anchored_zero(x, L), X, ("abs",))
@@ -241,10 +252,9 @@ def control(n, Ls):
                    reported_k3=k3, reported_zero_anchor=zer,
                    leaves=dict(control=ctl_leaf, k3=k3_leaf, zero=zer_leaf, lattice=wj_leaf, phase_avg=wa_leaf))
         p.write_text(json.dumps(out, indent=1, default=float) + "\n")
-        print(f"control n={n} L={L:g} S={S}: control {ctl['result']} T={ctl['T']:.3g} theta={ctl['theta']:.3g}; "
-              f"lattice {wj['result']} ({wj['T']:.3g}/{wj['theta']:.3g}); phase-avg {wa['result']} "
-              f"({wa['T']:.3g}/{wa['theta']:.3g}); k3 {k3['result']}; zero-anchor {zer['result']} -> "
-              f"powered={out['powered']}", flush=True)
+        g = lambda r: f"{r['result']} ({_f(r.get('T'))}/{_f(r.get('theta'))})"
+        print(f"control n={n} L={L:g} S={S}: control {g(ctl)}; lattice {g(wj)}; phase-avg {g(wa)}; k3 {k3['result']}; "
+              f"zero-anchor {zer['result']} -> powered={out['powered']}", flush=True)
 
 
 # ------------------------------------------------------------------------------------- audit red path
@@ -299,7 +309,9 @@ def unfolders():
     def high(z):
         f, _ = C.load_def(P18, "load_zeta_high", dict(np=_NpShim(z), os=os, DATA="", _unfold_zeta_zeros=rvm))
         return f(z.size)
-    return dict(rvm=rvm, high=high), sha
+    from importlib import import_module
+    p34c = import_module("phase34c.unfolding").zeta_unfold          # frozen import (numpy only)
+    return dict(rvm=rvm, high=high, p34c=p34c), sha
 
 
 def zcell_spec(c):
@@ -309,16 +321,22 @@ def zcell_spec(c):
         return None, f"UNRUN (cost): n = {c['n_site']} needs more than the pool of 4,800 CUE(2,048) blocks at R = 100"
     if "order A" in pre or "central 1000" in pre or "unfold_zeta(gam)" in pre:
         return None, "NOT_RUN: the claim's own ordering / windowing pipeline is not reproduced in this pass"
-    if "load_zeta_high" in pre or "positive spacings / their mean" in pre:
+    if "zeta_unfolded" in pre and "unfold_zeta(gam)" not in pre:
+        unf = "rvm"
+    elif "theta(gamma)" in pre or "zeta_unfold:" in pre:
+        unf = "p34c"
+    elif "load_zeta_high" in pre or "positive spacings / their mean" in pre:
         unf = "high"
     elif "log(max" in pre or "log(max(" in pre or "RvM" in pre or "Riemann-von Mangoldt" in pre or "rvm" in pre:
         unf = "rvm"
     else:
         return None, "NOT_RUN: unfolding not identified"
     e = c["entry"]
-    degs = (3, 6, 10, 15) if ("3, 6, 10, 15" in pre or "3/10/15" in pre or "{6, 3, 6, 10, 15}" in pre) else (6,)
-    return dict(entry=e, unfold=unf, n=c["n_site"], Ls=c["windows"], degs=degs,
-                lens_before_site=e.startswith("cross_substrate.axes")), None
+    sweep = "3, 6, 10, 15" in pre or "3/10/15" in pre or "{6, 3, 6, 10, 15}" in pre
+    degs = (3, 6, 10, 15) if (sweep or e == "rigidgate.gate_probe:sigma2") else (6,)   # gate cells: every lens
+    lens = e.startswith("cross_substrate.axes") and any(k in pre for k in ("unfold_empirical", "deg-6", "deg=6",
+                                                                          "deg 6", "longrange_stats"))
+    return dict(entry=e, unfold=unf, n=c["n_site"], Ls=c["windows"], degs=degs, lens_before_site=lens), None
 
 
 def run_key(sp):
@@ -326,7 +344,9 @@ def run_key(sp):
 
 
 def zcell(cell_ids):
-    """Run ZETA_FILE plan cells (deduplicated by run spec) under the frozen finder; one JSON per run key."""
+    """Run ZETA_FILE plan cells under the frozen finder. A cell is split into runs (one per lens degree when the
+    claim feeds the site a deg-d unfolded input for several d); runs are deduplicated by spec (run_<key>.json).
+    Cell result: RED if any run is RED; WITHIN_NULL only if every run is; else the first non-WITHIN_NULL result."""
     finder = T.frozen_env()
     T.cap_memory(float(os.environ.get("R59_MEM_GB", "6")))
     plan = {c["cell"]: c for c in map(json.loads, open(OUT / "plan.jsonl"))}
@@ -340,48 +360,87 @@ def zcell(cell_ids):
             (d / f"{cid}.json").write_text(json.dumps(dict(cell=cid, result=why.split(":")[0], why=why,
                                                            claims=c["claims"]), indent=1) + "\n")
             continue
-        rk = run_key(sp)
-        rp = d / f"run_{rk}.json"
-        if not rp.exists():
-            t0 = time.time()
-            key = sp["entry"]
-            f, via = T.load_callable(key, T.SPEC[key])
-            z = load_zeros(ZEROS6, SHA6)
-            n = sp["n"]
-            S = min(S_MAX, z.size // n)
-            X = np.array([np.sort(unf[sp["unfold"]](z[j * n:(j + 1) * n])) for j in range(S)])
-            pn = SCR / f"nulls_n{n}_R{c['R_site']}.npz"
-            if n != T.N and not pn.exists():
-                raise SystemExit(f"REFUSED: null pools at n = {n} not built (run `nulls {n}` first)")
-            Xn = nulls(n, c["R_site"])
-            ex = tuple(T.SPEC[key].get("exempt", {}))
-            if key == "rigidgate.gate_probe:sigma2":
-                call = lambda x: {f"L{L:g}_deg{dg}": f(x, L, deg=dg) for L in sp["Ls"] for dg in sp["degs"]}
-            elif sp["lens_before_site"]:
-                from importlib import import_module
-                ue = import_module("cross_substrate.longrange_discriminator").unfold_empirical
-                X = np.array([np.sort(ue(x, 6)) for x in X])          # the site's input, as the claim made it
-                call = lambda x: {f"L{L:g}": f(x, L) for L in sp["Ls"]}
-            elif key == "arithmetic_toolkit:fano_curve":
-                call = lambda x: f(x)
-            else:
-                raise SystemExit(f"REFUSED: no call for {key}")
-            res, leaf = run_rule(call, dict(Z=X, P0=Xn["P0"], C0=Xn["C0"]), ("abs", "first"), ex)
-            bad, loaded = T.frozen_audit(finder)
-            out = dict(run=rk, spec=sp, via=via, unfold_def=f"{P18} (pin; sha256 {unf_sha[:16]})", S=S,
-                       R=int(Xn["P0"].shape[0]), stretches=f"odlyzko_zeros6 [j*n, (j+1)*n), j < {S} (j = 0 is the "
-                       f"claim's own stretch)", result=res["result"] if not bad else "UNTESTABLE", site=res,
-                       leaves=leaf, frozen_audit=bad or "clean", modules_from_pin=loaded,
-                       seconds=round(time.time() - t0, 1))
-            if sp["lens_before_site"]:
-                out["nulls_note"] = ("site input = unfold_empirical(deg 6) of the stretch, as in the claim; the "
-                                     "nulls (unit density, translation-invariant) enter the site directly")
-            rp.write_text(json.dumps(out, indent=1, default=float) + "\n")
-            print(f"run {rk} {key} n={n} L={sp['Ls']} unfold={sp['unfold']}: {out['result']} "
-                  f"T={res['T']} theta={res['theta']} ({out['seconds']}s)", flush=True)
-        r = json.loads(rp.read_text())
-        (d / f"{cid}.json").write_text(json.dumps(dict(cell=cid, result=r["result"], run=rk, claims=c["claims"],
-                                                       n=sp["n"], Ls=sp["Ls"]), indent=1) + "\n")
+        subs = [dict(sp, degs=(dg,)) for dg in sp["degs"]] if sp["lens_before_site"] else [sp]
+        results = []
+        for ss in subs:
+            rk = run_key(ss)
+            rp = d / f"run_{rk}.json"
+            if not rp.exists():
+                rp.write_text(json.dumps(one_run(ss, rk, c["R_site"], finder, unf, unf_sha), indent=1,
+                                         default=float) + "\n")
+            results.append((rk, json.loads(rp.read_text())["result"]))
+        rs = [r for _, r in results]
+        res = "RED" if "RED" in rs else ("WITHIN_NULL" if all(r == "WITHIN_NULL" for r in rs)
+                                         else next(r for r in rs if r != "WITHIN_NULL"))
+        (d / f"{cid}.json").write_text(json.dumps(dict(cell=cid, result=res, runs=dict(results), claims=c["claims"],
+                                                       entry=c["entry"], n=sp["n"], Ls=sp["Ls"],
+                                                       degs=list(sp["degs"])), indent=1) + "\n")
+        print(f"cell {cid} {c['entry']} n={sp['n']} L={sp['Ls']}: {res} {dict(results)}", flush=True)
+
+
+def one_run(sp, rk, R, finder, unf, unf_sha):
+    t0 = time.time()
+    key = sp["entry"]
+    f, via = T.load_callable(key, T.SPEC[key])
+    z = load_zeros(ZEROS6, SHA6)
+    n = sp["n"]
+    S = min(S_MAX, z.size // n)
+    X = np.array([np.sort(unf[sp["unfold"]](z[j * n:(j + 1) * n])) for j in range(S)])
+    pn = SCR / f"nulls_n{n}_R{R}.npz"
+    if n != T.N and not pn.exists():
+        raise SystemExit(f"REFUSED: null pools at n = {n} not built (run `nulls {n}` first)")
+    Xn = nulls(n, R)
+    ex = tuple(T.SPEC[key].get("exempt", {}))
+    lens = None
+    if key == "rigidgate.gate_probe:sigma2":
+        call = lambda x: {f"L{L:g}_deg{dg}": f(x, L, deg=dg) for L in sp["Ls"] for dg in sp["degs"]}
+    elif sp["lens_before_site"]:
+        from importlib import import_module
+        ue = import_module("cross_substrate.longrange_discriminator").unfold_empirical
+        lens = sp["degs"][0]
+        X = np.array([np.sort(ue(x, lens)) for x in X])           # the site's input, as the claim made it
+        call = lambda x: {f"L{L:g}": f(x, L) for L in sp["Ls"]}
+    elif key.startswith("cross_substrate.axes"):
+        call = lambda x: {f"L{L:g}": f(x, L) for L in sp["Ls"]}
+    elif key == "arithmetic_toolkit:fano_curve":
+        call = lambda x: f(x)
+    else:
+        raise SystemExit(f"REFUSED: no call for {key}")
+    res, leaf = run_rule(call, dict(Z=X, P0=Xn["P0"], C0=Xn["C0"]), ("abs", "first"), ex)
+    bad, loaded = T.frozen_audit(finder)
+    src = {"rvm": f"{P18}:_unfold_zeta_zeros (verbatim from the pin; file sha256 {unf_sha[:16]})",
+           "high": f"{P18}:load_zeta_high (verbatim from the pin, its loadtxt fed the stretch)",
+           "p34c": "phase34c.unfolding.zeta_unfold (frozen import)"}[sp["unfold"]]
+    out = dict(run=rk, spec=sp, via=via, unfold=src, S=S, R=int(Xn["P0"].shape[0]),
+               stretches=f"odlyzko_zeros6 [j*n, (j+1)*n), j < {S} (j = 0 is the claim's own stretch)",
+               result=res["result"] if not bad else "UNTESTABLE", site=res, leaves=leaf,
+               frozen_audit=bad or "clean", modules_from_pin=loaded, seconds=round(time.time() - t0, 1))
+    if lens is not None:
+        out["lens"] = (f"site input = unfold_empirical(deg {lens}) of the stretch, as in the claim; the nulls (unit "
+                       "density, translation-invariant) enter the site directly")
+    print(f"run {rk} {key} n={n} L={sp['Ls']} unfold={sp['unfold']} degs={sp['degs']}: {out['result']} "
+          f"T={_f(res['T'])} theta={_f(res['theta'])} ({out['seconds']}s)", flush=True)
+    return out
+
+
+def controls_all(only=None):
+    """Every planned control point (r59/controls.json) whose R is defined, small n first; for n > N0 it waits until
+    the pool holds the blocks the nulls need (pool workers fill it), then builds the nulls and runs the control."""
+    ctl = json.load(open(OUT / "controls.json"))
+    for ns in sorted(ctl, key=int):
+        n, v = int(ns), ctl[ns]
+        if v["R"] is None or (only and n not in only):
+            continue
+        if n > N0:
+            need = v["R"] * blocks_per(n)
+            while not all((SCR / "cue2048" / f"b{i:06d}.npy").exists() for i in range(need)):
+                time.sleep(60)
+        elif n != T.N:
+            while not (SCR / f"nulls_n{n}_R{v['R']}.npz").exists():
+                time.sleep(60)
+        if n != T.N:
+            nulls(n, v["R"])
+        control(n, v["L"], v["R"])
 
 
 def main():
@@ -399,6 +458,9 @@ def main():
     elif cmd == "control":
         T.cap_memory(float(os.environ.get("R59_MEM_GB", "6")))
         control(int(sys.argv[2]), [float(v) for v in sys.argv[3].split(",")])
+    elif cmd == "controls-all":
+        T.cap_memory(float(os.environ.get("R59_MEM_GB", "6")))
+        controls_all([int(v) for v in sys.argv[2].split(",")] if len(sys.argv) > 2 else None)
     elif cmd == "zcell":
         zcell(sys.argv[2].split(","))
     elif cmd == "redpath-audit":
