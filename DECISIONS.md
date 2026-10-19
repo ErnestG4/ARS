@@ -155,3 +155,103 @@ Filed verbatim:
    it is listed for Will.
 6. **ENGINE_V2_SPEC D11: G1b by default.** A lattice-sensitive shape enters engine v2 only with phase averaging, at
    every window length, not only L ≤ 3.
+
+## 2026-10-19: round 61 (round-59 dispositions; G1b amendment)
+
+Filed verbatim:
+
+> ARSv2 round 59 dispositions.
+> No further compute.
+> All 101 claims stay F22-suspected, marked “superseded by Task 3 (engine v2, G1b)”. The 11 claims with no rerun row get the same disposition and are listed by name.
+> Cited-only claims are in scope.
+> Phase22a’s index anchor stays untagged: anchoring to the event index doesn’t depend on a position origin.
+> The rigidgate generators’ live-tree imports are marked “audit-incomplete”.
+> Engine v2 spec, an amendment to G1b. Every windowed statistic is phase-averaged by construction. The origin-shift test is a check only where the positive control shows power at the statistic’s (n, L). Record round 59’s power map as the reason.
+
+Will's review note, filed with round 61 (verbatim, the ARSv2 part):
+
+> ARSv2 round 59 dispositions (the same as round 60, now applied to the final tally):
+>
+> Unrun cells: narrow the scope, no more compute. All 101 claims stay F22-suspected, marked “superseded by Task 3 (engine v2, G1b)”. No claim’s status depends on clearing the flag.
+> The 11 claims with no rerun row: the same disposition, listed by name.
+> Readings:
+> Cited-only claims count as in scope; that’s the conservative reading.
+> Leave phase22a’s index anchor untagged. Blocks anchored to the event index don’t depend on any position origin, so F22 doesn’t apply.
+> Mark the rigidgate generators’ live-tree imports “audit-incomplete” on top of the F22 flag.
+>
+> A lesson for engine v2, from the positive control. The offset test has no power at n = 1,600 at several window lengths, and none at all at non-integer L. So at small n, origin invariance can’t be tested in; it has to be built in. G1b should require phase averaging by construction for every windowed statistic, and use the test only as a check where it has power.
+
+**Note on "round 60".** The review calls these dispositions "the same as round 60". No round 60 is filed in this
+log or in the specarith decision log (`criticality_tool` `specarith/ph2/PH2_DECISIONS_2026-10-07.md`, where round 61
+is filed in `e74d3798`), and this session has no record of one. Round 61 is applied as written. Nothing is taken
+from a round 60.
+
+**Operational reading** (order = commit order):
+1. **No compute.** No cell, control, null pool or statistic is run or rerun. The 1,866 NOT_RUN cells of round 59
+   stay NOT_RUN. `r59/clearing.json` and `RESULTS_R59.md` are unchanged, and `r59_clear.py` is not run again. The
+   only things run are two ledger rebuilds and small scripts that read committed files.
+2. **Disposition of the 112 round-59 scope claims (ledger).** All 112 keep `F22_suspected` with its round-59
+   reason. These are the 101 `kept` and the 11 `not_lifted_by_class` of `sweep/anchoring/r59/clearing_summary.json`.
+   - A new ledger flag `F22_superseded_task3` (SESSION) records Will's disposition, with effect text beginning
+     "superseded by Task 3 (engine v2, G1b)". Its evidence is this entry and `clearing_summary.json`.
+   - It is not a brief flag, so no claim's status, status reason or status grade changes. "No claim's status
+     depends on clearing the flag": `F22_suspected` already sets the status of every one of the 112, and it is
+     not cleared.
+   - `ledger/f22_suspected.py` applies it and fails closed in each of these cases:
+     - the lists do not have 101 and 11 names;
+     - the lists overlap;
+     - their union is not the round-59 scope;
+     - a name is not a ledger claim;
+     - a name does not carry `F22_suspected`.
+   - **The 11 with no rerun row** get the same disposition. By name: BAND_INVARIANCE_7TER10,
+     BRIDGE_B2B3_GAUSSIAN_PRIME_WEDGE, BRIDGE_FIX2_TWIN_SPATIAL, DERIVFLOW_TAU_UNSAFE_USE_KSTAR,
+     ESTIMAND_CENSUS_CLOSED, FM_BOUNDED_FITTER_RAIL, LIOUVILLE_NULL_ORTHO, PHASE25_GLM_FIT_CEILING,
+     PREAMBLE_PLL_BANK_UNUSED, R3_ARTIFACT_BASELINES, RIGIDGATE_RATE_ANNOTATIONS.
+3. **Readings (A9.5 "Readings for Will").**
+   - **Cited-only claims are in scope.** This ratifies A9.5 step 2 (c) as applied. Three claims are in the
+     round-59 scope through CITED references only (`r59/scope.json`), and they stay in it with the same
+     disposition:
+     - CROSS_ENGINE_BOTH_ORTHOGONAL (`phase32b.per_cell_decomposition:per_cell_per_window_p7`);
+     - ESTIMAND_CENSUS_CLOSED (`arithmetic_toolkit:fano_curve`);
+     - R3_ARTIFACT_BASELINES (`universality:number_variance`).
+   - **Phase22a's index anchor stays untagged.** The group `F22:phase22a/ars_classify.py:82ea8a494521#unfold_unit_mean_windowed`
+     (block k holds events k·m … (k+1)·m − 1) keeps no "lattice-sensitive" tag. Blocks anchored to the event
+     index do not depend on any position origin, so F22 does not apply. The ledger does not change: `site_tag`
+     never carried it.
+   - **Audit-incomplete.** The rigidgate and lcap generator and driver scripts at the pin set
+     `ROOT = "/home/combust/fmexplorer/criticality_tool"` (the live tree) and insert paths under it on `sys.path`
+     before they import `gate_probe`, `policy`, `proposed_rule`, `longrange_discriminator`, `instrument_confound`
+     and the rest. So the code that produced the banked numbers was the live checkout at run time, not
+     necessarily the pin. The round-57 frozen-import audit checks only what T22 loads now (the pin's blobs), so it
+     cannot certify what ran then.
+     - A ledger flag `audit_incomplete` (SESSION; "audit-incomplete", on top of `F22_suspected`) goes on every
+       claim that meets both conditions:
+       - (i) it has a traced code dependency on a `rigidgate/` or `lcap/` script that does this at the pin (the
+         round-57 rule, checked against the pin's blob);
+       - (ii) its round-59 inventory has a FROZEN_GENERATOR row on its run path.
+     - That gives eight claims: BROCOT_SETTLED_N343_MORE_DATA, DELTA3_GROWTH_FIX_NOT_CANDIDATE,
+       FM_ONESIDED_THRESHOLD_FAR_SIDE, LCAP_CAPS_FP_BINDING, RECON_ZETA_HYPER_RIGID, RIGIDGATE_CHARACTERIZED,
+       RIGIDGATE_ONE_SIDED_CLOCK_EARNS_RIGID_GUE, SINGLE_L_SIGMA2_NOT_ADVERSARY_PROOF.
+     - The round-59 inventory reader recorded this on the B4 rows (BROCOT, DELTA3, FM_ONESIDED: "Generators
+       insert ROOT=… paths (live tree) for gate_probe/policy/longrange_discriminator imports"). The same imports
+       are in the drivers of the other five (`rigidgate/run_gate.py`, `kag_gate.py`, `lcap/policy_rederive60.py`,
+       `policy.py`, `run_lcap.py`, `validity.py`, `zoo_validate.py`, through `rigidgate/gate_probe.py`).
+     - Not a brief flag; no status change.
+     - **Question for Will (left unmarked).** RIGIDGATE_RATE_ANNOTATIONS is one of the nine
+       rigidgate/lcap claims. Its script `rigidgate/annotate_rates.py` also inserts the live tree on `sys.path`
+       (it imports `boundary_rate`). But it generates no input to a T22 site: its one inventory row is not on the
+       run path. Should "the rigidgate generators" include it?
+   - Readings round 61 does not address stay as applied in A9.5:
+     - a sub-spacing or `linspace` stride is not a phase average;
+     - `F22_task3_trace` is not a brief flag;
+     - a zeta cell whose unfolding cannot be reproduced from frozen code does not count.
+4. **ENGINE_V2_SPEC D12 (amends G1b).**
+   - Every windowed or gridded statistic engine v2 computes is phase-averaged by construction, not only the
+     lattice-sensitive shapes of D11.
+   - The origin-shift test (G1b (b)) is a check only at the (n, L) where the round-59 positive control is
+     powered. It is not a gate for admitting a statistic.
+   - The reason is round 59's power map, recorded as a table in D12 and computed from `sweep/anchoring/r59/control/*.json`:
+     - there is no power at n ≤ 50;
+     - there is no power at any non-integer L;
+     - L = 1 is VOID below n = 12,800;
+     - several integer L are unpowered at n = 1,600 (for example 1, 40, 50, 70, 100).
