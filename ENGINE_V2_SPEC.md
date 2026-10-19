@@ -114,8 +114,9 @@ For taper j = 1..K, with h_j a taper function on the record [x_1, x_N]:
   calibrator that randomises the phase (G1b).
 - **F22, by default (D11):** any lattice-sensitive shape (positional cells anchored at the data's origin or a fixed
   coordinate) without phase averaging, at any window length, whatever its calibrator.
-- **F22, by construction (D12):** any windowed or gridded statistic without phase averaging built in, lattice-sensitive
-  or not. A G1b (b) result does not stand in for the averaging.
+- **F22, by construction (D12, narrowed by D13):** any position-anchored windowed or gridded statistic without phase
+  averaging built in, lattice-sensitive or not. A G1b (b) result does not stand in for the averaging. Blocks of
+  exactly k consecutive events (index-anchored) are exempt; they take the start-index check of D13.
 
 ## 4. The arithmetic axis
 
@@ -261,11 +262,18 @@ For taper j = 1..K, with h_j a taper function on the record [x_1, x_N]:
 **G1b — origin / translation invariance** (added by D9, Will's round 56; part (b)'s threshold recalibrated by
 D10, round 57; applied by default to every lattice-sensitive shape at every window length, arm N units, and a
 powered-control requirement on (b), by D11, round 59; every windowed statistic phase-averaged by construction,
-with (b) a check read only where the positive control is powered, by D12, round 61; not yet run).
-- **By construction (D12).** Every windowed or gridded output is phase-averaged by construction (offsets spread
-  uniformly over a full cell, or a random origin per window or per call). Neither a declared dependence nor a
-  pass of (b) replaces the averaging. (b) checks the averaging and is read only at an (n, L) where the A9.5
-  positive control is powered (round 59's power map, D12); elsewhere its result is reported as unpowered.
+with (b) a check read only where the positive control is powered, by D12, round 61; D12 narrowed to
+position-anchored windows, with index-anchored blocks exempt and checked on the starting index, by D13, round 62;
+not yet run).
+- **By construction (D12, narrowed by D13).** Every position-anchored windowed or gridded output is phase-averaged
+  by construction (offsets spread uniformly over a full cell, or a random origin per window or per call). Neither a
+  declared dependence nor a pass of (b) replaces the averaging. (b) checks the averaging and is read only at an
+  (n, L) where the A9.5 positive control is powered (round 59's power map, D12); elsewhere its result is reported
+  as unpowered.
+- **Index-anchored blocks (D13).** A block of exactly k consecutive events (block m holds events m·k + j …
+  (m + 1)·k − 1 + j) is exempt from phase averaging. It must pass an origin-shift check on the starting index j
+  wherever the positive control has power. No positive control for a start-index shift exists yet, so that check
+  reads unpowered for now (D13).
 - **Requirement.** Outputs must not depend on the grid origin or the window phase unless the dependence is
   declared. A declared dependence names its anchor (first event, a fixed coordinate, an event index) and its cell
   (bin width or window length), and is carried in the output's provenance.
@@ -554,10 +562,10 @@ with (b) a check read only where the positive control is powered, by D12, round 
   - A fixed sub-cell stride is not phase averaging (D11).
   - A declared dependence (G1b Requirement) does not replace the averaging for a windowed output.
   - A pass of G1b (b) does not replace it either.
-  - **Reading, listed for Will.** A window anchored on the event index has no positional origin (round 61:
-    phase22a's index anchor is not F22). D12's wording still covers every windowed statistic. The conservative
-    reading is applied: such an output also averages over its starting index within a block (block k·m + j,
-    j = 0 … m − 1).
+  - **Reading (round 61), superseded by round 62 (D13).** As first written, D12 applied a conservative reading to
+    windows anchored on the event index: they also averaged over their starting index within a block. Round 62
+    replaces that reading. Index-anchored blocks are exempt from phase averaging and take a start-index check
+    instead (D13). D12 now covers position-anchored windows only.
 - **G1b (b), the origin-shift test, is a check, not the gate.** It checks that the averaging is in place, and it
   is read only at an (n, L) where the positive control (A9.5) is powered at the output's own sample size and window
   length. Powered means all three hold there:
@@ -607,3 +615,40 @@ with (b) a check read only where the positive control is powered, by D12, round 
 
 (Generator: `python3 -I sweep/anchoring/r61_powermap.py`.) Powered at a non-integer L: 0 of 96 non-integer points.
 L = 1: n = 25 not powered (a); n = 50 not powered (a); n = 100 not powered (a); n = 200 not powered (a); n = 400 not powered (a); n = 800 not powered (a); n = 1,600 not powered (a); n = 3,200 not powered (a); n = 6,400 not powered (a); n = 12,800 powered; n = 25,600 powered; n = 51,200 powered.
+
+### D13 (2026-10-19): D12 narrowed to position-anchored windows; index-anchored blocks exempt, with a start-index check (Will, round 62; DECISIONS.md)
+- **When written.** This was written after D12 and after round 59's control. It was written before any G1b run: no
+  gate result bears on it.
+- **Scope of D12, narrowed.** Phase averaging by construction is required for position-anchored windows. These are
+  cells defined in the coordinate, with a width in position units (bins or windows of length L anchored at the
+  first event, at a fixed coordinate or at 0). D12's averaging rule, its check-only reading of G1b (b) and its
+  power map stand for them unchanged.
+- **Index-anchored blocks are exempt.** These are blocks of exactly k consecutive events (block m holds events
+  m·k + j … (m + 1)·k − 1 + j).
+  - **Reason (Will, round 62):** no lattice mismatch is possible when every block holds exactly k events.
+  - A positional cell locks to a near-lattice because its count depends on where its edges fall between the
+    lattice points. That is the phase the round-59 control detects.
+  - A block that holds exactly k events by definition has no edge falling between events, so the count cannot
+    lock. This is the same reason round 61 left phase22a's index anchor untagged.
+  - The only origin left is the starting index j ∈ {0, …, k − 1}.
+- **The check on the starting index.** An index-anchored block statistic must pass an origin-shift check on the
+  starting index wherever the positive control has power.
+  - **Reading:** the check is the A9.4 rule with arm N units and the starting index as the offset. The same input
+    is read at j = 0 … k − 1, the per-replicate maximum is taken over j of |stat(j) − stat(0)|, and θ comes from
+    the Poisson and rotated-CUE nulls at the same n and k. This is A9.5's T-index transform.
+- **How "the positive control has power" is read for it: not settled; open for Will.**
+  - Round 59's power map is in position units. Its control is integer windows of L mean spacings, origin moved by
+    u ∈ [0, 1) of a spacing, on N̄-unfolded zeta zeros.
+  - It does not cover a shift of the starting index of k-event blocks. Its control statistic, a count in a
+    positional window, is not an index-anchored block statistic.
+  - No mapping from its (n, L) to an (n, k) is assumed here.
+  - Until a positive control for start-index shifts is defined and shown powered, the start-index check has no
+    demonstrated power at any (n, k). Defining it means a known input that the start index is known to move, with
+    witnesses like A9.5's.
+  - Its result is therefore reported as unpowered (D11, D12): neither a pass nor a failure.
+  - The consequence, stated plainly: until that control exists, an index-anchored block enters engine v2 under
+    the exemption with no check that has shown power. Whether that is acceptable, or which control to use, is
+    Will's call.
+- **D12's round-61 reading is superseded.** D12 as first written applied a conservative reading that
+  index-anchored windows average over their starting index. That reading is replaced by this amendment, and
+  D12's text says so.
