@@ -1,0 +1,200 @@
+{
+ "n": 400,
+ "L": 349.0,
+ "S": 20,
+ "R": 400,
+ "source": "/home/combust/fmexplorer/criticality_tool/data/odlyzko_zeros6.txt (sha256 2ef7b752c2f17405), stretches [j*n, (j+1)*n) for j < 20, N-bar unfolded",
+ "seconds": 292.7,
+ "powered": false,
+ "witnesses_hold": false,
+ "control": {
+  "result": "WITHIN_NULL",
+  "n_live_leaves": 1,
+  "red_leaves": [],
+  "worst_leaf": "value",
+  "T": 0.0,
+  "theta": 0.0,
+  "q99_P0": 0.0,
+  "q99_C0": 0.0,
+  "theta_ci95": [
+   0.0,
+   0.0
+  ],
+  "margin": true,
+  "ratio": 0.0,
+  "S": 20
+ },
+ "witness_lattice": {
+  "result": "WITHIN_NULL",
+  "n_live_leaves": 1,
+  "red_leaves": [],
+  "worst_leaf": "value",
+  "T": 0.0,
+  "theta": 0.0,
+  "q99_P0": 0.0,
+  "q99_C0": 0.0,
+  "theta_ci95": [
+   0.0,
+   0.0
+  ],
+  "margin": true,
+  "ratio": 0.0,
+  "S": 20
+ },
+ "witness_phase_avg": {
+  "result": "VOID",
+  "n_live_leaves": 0,
+  "red_leaves": [],
+  "worst_leaf": null,
+  "T": null,
+  "theta": null,
+  "q99_P0": null,
+  "q99_C0": null,
+  "theta_ci95": null,
+  "margin": null,
+  "ratio": null,
+  "S": null
+ },
+ "reported_k3": {
+  "result": "VOID",
+  "n_live_leaves": 0,
+  "red_leaves": [],
+  "worst_leaf": null,
+  "T": null,
+  "theta": null,
+  "q99_P0": null,
+  "q99_C0": null,
+  "theta_ci95": null,
+  "margin": null,
+  "ratio": null,
+  "S": null
+ },
+ "reported_zero_anchor": {
+  "result": "VOID",
+  "n_live_leaves": 0,
+  "red_leaves": [],
+  "worst_leaf": null,
+  "T": null,
+  "theta": null,
+  "q99_P0": null,
+  "q99_C0": null,
+  "theta_ci95": null,
+  "margin": null,
+  "ratio": null,
+  "S": null
+ },
+ "leaves": {
+  "control": {
+   "value": {
+    "T": 0.0,
+    "theta": 0.0,
+    "q99_P0": 0.0,
+    "q99_C0": 0.0,
+    "transforms": [
+     "first"
+    ],
+    "S": 20,
+    "n_null": {
+     "P0": 397,
+     "C0": 400
+    },
+    "m_realistic": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "live": true,
+    "red": false,
+    "theta_ci95": [
+     0.0,
+     0.0
+    ],
+    "margin": true,
+    "ratio": 0.0,
+    "frac_realistic_above": 0.0
+   }
+  },
+  "k3": {
+   "value": {
+    "live": false,
+    "note": "stat(0) finite in < 10 realistic realizations or < 50% of a null's"
+   }
+  },
+  "zero": {
+   "value": {
+    "live": false,
+    "note": "stat(0) finite in < 10 realistic realizations or < 50% of a null's"
+   }
+  },
+  "lattice": {
+   "value": {
+    "T": 0.0,
+    "theta": 0.0,
+    "q99_P0": 0.0,
+    "q99_C0": 0.0,
+    "transforms": [
+     "first"
+    ],
+    "S": 20,
+    "n_null": {
+     "P0": 397,
+     "C0": 400
+    },
+    "m_realistic": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "live": true,
+    "red": false,
+    "theta_ci95": [
+     0.0,
+     0.0
+    ],
+    "margin": true,
+    "ratio": 0.0,
+    "frac_realistic_above": 0.0
+   }
+  },
+  "phase_avg": {
+   "value": {
+    "live": false,
+    "note": "stat(0) finite in < 10 realistic realizations or < 50% of a null's"
+   }
+  }
+ }
+}

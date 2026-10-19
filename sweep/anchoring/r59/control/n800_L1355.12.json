@@ -1,0 +1,112 @@
+{
+ "n": 800,
+ "L": 1355.119,
+ "S": 20,
+ "R": 400,
+ "source": "/home/combust/fmexplorer/criticality_tool/data/odlyzko_zeros6.txt (sha256 2ef7b752c2f17405), stretches [j*n, (j+1)*n) for j < 20, N-bar unfolded",
+ "seconds": 1121.1,
+ "powered": false,
+ "witnesses_hold": false,
+ "control": {
+  "result": "VOID",
+  "n_live_leaves": 0,
+  "red_leaves": [],
+  "worst_leaf": null,
+  "T": null,
+  "theta": null,
+  "q99_P0": null,
+  "q99_C0": null,
+  "theta_ci95": null,
+  "margin": null,
+  "ratio": null,
+  "S": null
+ },
+ "witness_lattice": {
+  "result": "VOID",
+  "n_live_leaves": 0,
+  "red_leaves": [],
+  "worst_leaf": null,
+  "T": null,
+  "theta": null,
+  "q99_P0": null,
+  "q99_C0": null,
+  "theta_ci95": null,
+  "margin": null,
+  "ratio": null,
+  "S": null
+ },
+ "witness_phase_avg": {
+  "result": "VOID",
+  "n_live_leaves": 0,
+  "red_leaves": [],
+  "worst_leaf": null,
+  "T": null,
+  "theta": null,
+  "q99_P0": null,
+  "q99_C0": null,
+  "theta_ci95": null,
+  "margin": null,
+  "ratio": null,
+  "S": null
+ },
+ "reported_k3": {
+  "result": "VOID",
+  "n_live_leaves": 0,
+  "red_leaves": [],
+  "worst_leaf": null,
+  "T": null,
+  "theta": null,
+  "q99_P0": null,
+  "q99_C0": null,
+  "theta_ci95": null,
+  "margin": null,
+  "ratio": null,
+  "S": null
+ },
+ "reported_zero_anchor": {
+  "result": "VOID",
+  "n_live_leaves": 0,
+  "red_leaves": [],
+  "worst_leaf": null,
+  "T": null,
+  "theta": null,
+  "q99_P0": null,
+  "q99_C0": null,
+  "theta_ci95": null,
+  "margin": null,
+  "ratio": null,
+  "S": null
+ },
+ "leaves": {
+  "control": {
+   "value": {
+    "live": false,
+    "note": "stat(0) finite in < 10 realistic realizations or < 50% of a null's"
+   }
+  },
+  "k3": {
+   "value": {
+    "live": false,
+    "note": "stat(0) finite in < 10 realistic realizations or < 50% of a null's"
+   }
+  },
+  "zero": {
+   "value": {
+    "live": false,
+    "note": "stat(0) finite in < 10 realistic realizations or < 50% of a null's"
+   }
+  },
+  "lattice": {
+   "value": {
+    "live": false,
+    "note": "stat(0) finite in < 10 realistic realizations or < 50% of a null's"
+   }
+  },
+  "phase_avg": {
+   "value": {
+    "live": false,
+    "note": "stat(0) finite in < 10 realistic realizations or < 50% of a null's"
+   }
+  }
+ }
+}

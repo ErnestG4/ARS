@@ -1,0 +1,146 @@
+{
+ "run": "15840e1bd8",
+ "spec": {
+  "entry": "cross_substrate.axes:II1_sigma2_at_L",
+  "unfold": "rvm",
+  "n": 2000,
+  "Ls": [
+   40.0
+  ],
+  "degs": [
+   6
+  ],
+  "lens_before_site": true
+ },
+ "via": "import cross_substrate.axes from the archive of fe9176617e13",
+ "unfold": "run_phase18_finding_validation.py:_unfold_zeta_zeros (verbatim from the pin; file sha256 bac05a9ecc044879)",
+ "S": 20,
+ "R": 400,
+ "stretches": "odlyzko_zeros6 [j*n, (j+1)*n), j < 20 (j = 0 is the claim's own stretch)",
+ "result": "WITHIN_NULL",
+ "site": {
+  "result": "WITHIN_NULL",
+  "n_live_leaves": 1,
+  "red_leaves": [],
+  "worst_leaf": "L40",
+  "T": 1.92277932556985,
+  "theta": 3.7906818277059067,
+  "q99_P0": 0.6408443854151427,
+  "q99_C0": 3.7906818277059067,
+  "theta_ci95": [
+   3.4494561496502,
+   4.106054470037457
+  ],
+  "margin": false,
+  "ratio": 0.5072383842707004,
+  "S": 20
+ },
+ "leaves": {
+  "L40": {
+   "T": 1.92277932556985,
+   "theta": 3.7906818277059067,
+   "q99_P0": 0.6408443854151427,
+   "q99_C0": 3.7906818277059067,
+   "transforms": [
+    "abs",
+    "first"
+   ],
+   "S": 20,
+   "n_null": {
+    "P0": 400,
+    "C0": 400
+   },
+   "m_realistic": [
+    1.7336072039645938,
+    2.5580588384233263,
+    3.255807503374058,
+    1.5881987821336871,
+    1.927014522322206,
+    2.1345391631876756,
+    1.852898579155968,
+    1.2705590257069495,
+    2.770524542166543,
+    1.976425151099699,
+    1.3669097518230615,
+    1.6146687618359161,
+    1.711019487952027,
+    2.2146549684197523,
+    1.918544128817494,
+    2.0558350902063838,
+    2.611704663953175,
+    0.4676363080726953,
+    1.4865540600771312,
+    2.5580588384233267
+   ],
+   "live": true,
+   "red": false,
+   "theta_ci95": [
+    3.4494561496502,
+    4.106054470037457
+   ],
+   "margin": false,
+   "ratio": 0.5072383842707004,
+   "frac_realistic_above": 0.0
+  }
+ },
+ "frozen_audit": "clean",
+ "modules_from_pin": [
+  {
+   "module": "axes",
+   "path": "cross_substrate/axes.py",
+   "blob": "bf93e37d699a4d980d62e51e42f65964d3bae3fe"
+  },
+  {
+   "module": "cross_substrate.axes",
+   "path": "cross_substrate/axes.py",
+   "blob": "bf93e37d699a4d980d62e51e42f65964d3bae3fe"
+  },
+  {
+   "module": "cross_substrate.longrange_discriminator",
+   "path": "cross_substrate/longrange_discriminator.py",
+   "blob": "e80c28006bd4d032818931487add7e268f8be068"
+  },
+  {
+   "module": "extractors",
+   "path": "extractors.py",
+   "blob": "7921769519d6773fa5263cfd98b6975152dec068"
+  },
+  {
+   "module": "instrument_confound",
+   "path": "cross_substrate/instrument_confound.py",
+   "blob": "888017a476383326305857c819a506021a082329"
+  },
+  {
+   "module": "maass_loader",
+   "path": "phase34e/maass_loader.py",
+   "blob": "8eb33fa9d2919f387b0e94678334ea1568b59c3b"
+  },
+  {
+   "module": "phase34c.unfolding",
+   "path": "phase34c/unfolding.py",
+   "blob": "d1fb2827a963098f9137d2e1aed3d611ec3d08da"
+  },
+  {
+   "module": "phase34e.run_berry_robnik",
+   "path": "phase34e/run_berry_robnik.py",
+   "blob": "a78520ef1974d8d5435e2d50c96bdae4e4b0ad07"
+  },
+  {
+   "module": "phase35a.unfold_rotnum",
+   "path": "phase35a/unfold_rotnum.py",
+   "blob": "845cd23c0641608386f1faf9a5f4c83a31b06346"
+  },
+  {
+   "module": "surrogates",
+   "path": "surrogates.py",
+   "blob": "9f5e054bac88d1258680c8e831c66f95c22c8567"
+  },
+  {
+   "module": "universality",
+   "path": "universality.py",
+   "blob": "fde7af27f480d8ce71c0f9a8e03d8ef9aceaa1fb"
+  }
+ ],
+ "seconds": 1.4,
+ "lens": "site input = unfold_empirical(deg 6) of the stretch, as in the claim; the nulls (unit density, translation-invariant) enter the site directly"
+}

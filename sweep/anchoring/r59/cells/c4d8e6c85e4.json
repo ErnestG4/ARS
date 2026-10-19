@@ -1,0 +1,21 @@
+{
+ "cell": "c4d8e6c85e4",
+ "result": "WITHIN_NULL",
+ "runs": {
+  "39bcc6ceac": "WITHIN_NULL"
+ },
+ "claims": [
+  "RECON_ZETA_HYPER_RIGID"
+ ],
+ "entry": "rigidgate.gate_probe:sigma2",
+ "n": 2000,
+ "Ls": [
+  5.992264919348891
+ ],
+ "degs": [
+  3,
+  6,
+  10,
+  15
+ ]
+}

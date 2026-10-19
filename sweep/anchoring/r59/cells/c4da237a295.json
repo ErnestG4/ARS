@@ -1,0 +1,18 @@
+{
+ "cell": "c4da237a295",
+ "result": "WITHIN_NULL",
+ "runs": {
+  "f3519aa8d3": "WITHIN_NULL"
+ },
+ "claims": [
+  "ARITH_POOLED_LONGRANGE_MARGINAL_ONLY"
+ ],
+ "entry": "cross_substrate.axes:II1_sigma2_at_L",
+ "n": 4000,
+ "Ls": [
+  50.0
+ ],
+ "degs": [
+  6
+ ]
+}

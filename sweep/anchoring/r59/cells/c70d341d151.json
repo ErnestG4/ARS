@@ -1,0 +1,21 @@
+{
+ "cell": "c70d341d151",
+ "result": "WITHIN_NULL",
+ "runs": {
+  "60fb535676": "WITHIN_NULL"
+ },
+ "claims": [
+  "FM_ONESIDED_THRESHOLD_FAR_SIDE"
+ ],
+ "entry": "rigidgate.gate_probe:sigma2",
+ "n": 2000,
+ "Ls": [
+  40.0
+ ],
+ "degs": [
+  3,
+  6,
+  10,
+  15
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "cell": "c67fbe82533",
+ "result": "WITHIN_NULL",
+ "runs": {
+  "df086167be": "WITHIN_NULL"
+ },
+ "claims": [
+  "ARITH_POOLED_LONGRANGE_MARGINAL_ONLY"
+ ],
+ "entry": "cross_substrate.axes:II2_delta3_at_L",
+ "n": 4000,
+ "Ls": [
+  50.0
+ ],
+ "degs": [
+  6
+ ]
+}

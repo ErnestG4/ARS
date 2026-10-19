@@ -1,0 +1,24 @@
+{
+ "cell": "c40964155b4",
+ "result": "WITHIN_NULL",
+ "runs": {
+  "a09e4c025c": "WITHIN_NULL",
+  "5218521ed8": "WITHIN_NULL",
+  "5e651ad3ea": "WITHIN_NULL",
+  "7556a73ccf": "WITHIN_NULL"
+ },
+ "claims": [
+  "FM_ONESIDED_THRESHOLD_FAR_SIDE"
+ ],
+ "entry": "cross_substrate.axes:II2_delta3_at_L",
+ "n": 2000,
+ "Ls": [
+  40.0
+ ],
+ "degs": [
+  3,
+  6,
+  10,
+  15
+ ]
+}

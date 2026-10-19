@@ -1,0 +1,23 @@
+{
+ "cell": "ca2ec01032b",
+ "result": "WITHIN_NULL",
+ "runs": {
+  "60fb535676": "WITHIN_NULL"
+ },
+ "claims": [
+  "RIGIDGATE_CHARACTERIZED",
+  "RIGIDGATE_ONE_SIDED_CLOCK_EARNS_RIGID_GUE",
+  "SINGLE_L_SIGMA2_NOT_ADVERSARY_PROOF"
+ ],
+ "entry": "rigidgate.gate_probe:sigma2",
+ "n": 2000,
+ "Ls": [
+  40.0
+ ],
+ "degs": [
+  3,
+  6,
+  10,
+  15
+ ]
+}

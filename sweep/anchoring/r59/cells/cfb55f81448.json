@@ -1,0 +1,19 @@
+{
+ "cell": "cfb55f81448",
+ "result": "WITHIN_NULL",
+ "runs": {
+  "f3519aa8d3": "WITHIN_NULL"
+ },
+ "claims": [
+  "NET_POOLED_LONGRANGE_CAVEAT",
+  "RECON_PRINCIPLE_MARGINAL_NOT_CLASS"
+ ],
+ "entry": "cross_substrate.axes:II1_sigma2_at_L",
+ "n": 4000,
+ "Ls": [
+  50.0
+ ],
+ "degs": [
+  6
+ ]
+}

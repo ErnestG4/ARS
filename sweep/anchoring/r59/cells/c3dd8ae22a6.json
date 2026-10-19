@@ -1,0 +1,20 @@
+{
+ "cell": "c3dd8ae22a6",
+ "result": "WITHIN_NULL",
+ "runs": {
+  "15840e1bd8": "WITHIN_NULL"
+ },
+ "claims": [
+  "RIGIDGATE_CHARACTERIZED",
+  "RIGIDGATE_ONE_SIDED_CLOCK_EARNS_RIGID_GUE",
+  "SINGLE_L_SIGMA2_NOT_ADVERSARY_PROOF"
+ ],
+ "entry": "cross_substrate.axes:II1_sigma2_at_L",
+ "n": 2000,
+ "Ls": [
+  40.0
+ ],
+ "degs": [
+  6
+ ]
+}

@@ -1,0 +1,156 @@
+{
+ "run": "f1c795a1f3",
+ "spec": {
+  "entry": "cross_substrate.axes:II2_delta3_at_L",
+  "unfold": "rvm",
+  "n": 2000,
+  "Ls": [
+   5.992264919348891
+  ],
+  "degs": [
+   10
+  ],
+  "lens_before_site": true
+ },
+ "via": "import cross_substrate.axes from the archive of fe9176617e13",
+ "unfold": "run_phase18_finding_validation.py:_unfold_zeta_zeros (verbatim from the pin; file sha256 bac05a9ecc044879)",
+ "S": 20,
+ "R": 400,
+ "stretches": "odlyzko_zeros6 [j*n, (j+1)*n), j < 20 (j = 0 is the claim's own stretch)",
+ "result": "WITHIN_NULL",
+ "site": {
+  "result": "WITHIN_NULL",
+  "n_live_leaves": 1,
+  "red_leaves": [],
+  "worst_leaf": "L5.99226",
+  "T": 0.7605147763544696,
+  "theta": 1.4836312811783887,
+  "q99_P0": 1.1736195066364727,
+  "q99_C0": 1.4836312811783887,
+  "theta_ci95": [
+   1.2536243592854353,
+   1.6478546867007027
+  ],
+  "margin": false,
+  "ratio": 0.5126036273314643,
+  "S": 20
+ },
+ "leaves": {
+  "L5.99226": {
+   "T": 0.7605147763544696,
+   "theta": 1.4836312811783887,
+   "q99_P0": 1.1736195066364727,
+   "q99_C0": 1.4836312811783887,
+   "transforms": [
+    "abs",
+    "first"
+   ],
+   "S": 20,
+   "n_null": {
+    "P0": 400,
+    "C0": 400
+   },
+   "m_realistic": [
+    0.9355991114416783,
+    0.8506946777892554,
+    1.2344921990718989,
+    0.675849163703615,
+    0.622202159966812,
+    0.890359950063788,
+    0.4774237482757702,
+    0.3873072246478601,
+    0.6068336717590598,
+    0.8121895131556938,
+    0.5208681845183105,
+    0.6083228403238751,
+    0.8442259444408751,
+    0.6568660419890072,
+    1.0877161763602878,
+    1.4130832994798488,
+    1.020820853841063,
+    0.7088400395532455,
+    1.0591270709269478,
+    0.5126702024429577
+   ],
+   "live": true,
+   "red": false,
+   "theta_ci95": [
+    1.2536243592854353,
+    1.6478546867007027
+   ],
+   "margin": false,
+   "ratio": 0.5126036273314643,
+   "frac_realistic_above": 0.0
+  }
+ },
+ "frozen_audit": "clean",
+ "modules_from_pin": [
+  {
+   "module": "axes",
+   "path": "cross_substrate/axes.py",
+   "blob": "bf93e37d699a4d980d62e51e42f65964d3bae3fe"
+  },
+  {
+   "module": "cross_substrate.axes",
+   "path": "cross_substrate/axes.py",
+   "blob": "bf93e37d699a4d980d62e51e42f65964d3bae3fe"
+  },
+  {
+   "module": "cross_substrate.longrange_discriminator",
+   "path": "cross_substrate/longrange_discriminator.py",
+   "blob": "e80c28006bd4d032818931487add7e268f8be068"
+  },
+  {
+   "module": "extractors",
+   "path": "extractors.py",
+   "blob": "7921769519d6773fa5263cfd98b6975152dec068"
+  },
+  {
+   "module": "instrument_confound",
+   "path": "cross_substrate/instrument_confound.py",
+   "blob": "888017a476383326305857c819a506021a082329"
+  },
+  {
+   "module": "longrange_discriminator",
+   "path": "cross_substrate/longrange_discriminator.py",
+   "blob": "e80c28006bd4d032818931487add7e268f8be068"
+  },
+  {
+   "module": "maass_loader",
+   "path": "phase34e/maass_loader.py",
+   "blob": "8eb33fa9d2919f387b0e94678334ea1568b59c3b"
+  },
+  {
+   "module": "phase34c.unfolding",
+   "path": "phase34c/unfolding.py",
+   "blob": "d1fb2827a963098f9137d2e1aed3d611ec3d08da"
+  },
+  {
+   "module": "phase34e.run_berry_robnik",
+   "path": "phase34e/run_berry_robnik.py",
+   "blob": "a78520ef1974d8d5435e2d50c96bdae4e4b0ad07"
+  },
+  {
+   "module": "phase35a.unfold_rotnum",
+   "path": "phase35a/unfold_rotnum.py",
+   "blob": "845cd23c0641608386f1faf9a5f4c83a31b06346"
+  },
+  {
+   "module": "rigidgate.gate_probe",
+   "path": "rigidgate/gate_probe.py",
+   "blob": "8d5041ecccd59a8e05e6471e38a63227ba8072e5"
+  },
+  {
+   "module": "surrogates",
+   "path": "surrogates.py",
+   "blob": "9f5e054bac88d1258680c8e831c66f95c22c8567"
+  },
+  {
+   "module": "universality",
+   "path": "universality.py",
+   "blob": "fde7af27f480d8ce71c0f9a8e03d8ef9aceaa1fb"
+  }
+ ],
+ "seconds": 251.9,
+ "lens": "site input = unfold_empirical(deg 10) of the stretch, as in the claim; the nulls (unit density, translation-invariant) enter the site directly"
+}

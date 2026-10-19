@@ -1,0 +1,18 @@
+{
+ "cell": "c70aa5bc64b",
+ "result": "WITHIN_NULL",
+ "runs": {
+  "b09b1d8aac": "WITHIN_NULL"
+ },
+ "claims": [
+  "XSUB_FINGERPRINTS"
+ ],
+ "entry": "cross_substrate.axes:II1_sigma2_at_L",
+ "n": 10000,
+ "Ls": [
+  50.0
+ ],
+ "degs": [
+  6
+ ]
+}

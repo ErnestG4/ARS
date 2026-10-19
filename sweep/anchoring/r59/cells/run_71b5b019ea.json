@@ -1,0 +1,261 @@
+{
+ "run": "71b5b019ea",
+ "spec": {
+  "entry": "arithmetic_toolkit:fano_curve",
+  "unfold": "rvm",
+  "n": 2000,
+  "Ls": [
+   1.0,
+   2.0,
+   5.0,
+   20.0,
+   999.5
+  ],
+  "degs": [
+   6
+  ],
+  "lens_before_site": false
+ },
+ "via": "import arithmetic_toolkit from the archive of fe9176617e13",
+ "unfold": "run_phase18_finding_validation.py:_unfold_zeta_zeros (verbatim from the pin; file sha256 bac05a9ecc044879)",
+ "S": 20,
+ "R": 400,
+ "stretches": "odlyzko_zeros6 [j*n, (j+1)*n), j < 20 (j = 0 is the claim's own stretch)",
+ "result": "WITHIN_NULL",
+ "site": {
+  "result": "WITHIN_NULL",
+  "n_live_leaves": 3,
+  "red_leaves": [],
+  "worst_leaf": "F_at_5",
+  "T": 2.135964769783897,
+  "theta": 3.3670807497411652,
+  "q99_P0": 1.7379042827901867,
+  "q99_C0": 3.3670807497411652,
+  "theta_ci95": [
+   2.922529565568496,
+   3.9163975117153966
+  ],
+  "margin": false,
+  "ratio": 0.6343669571773987,
+  "S": 20
+ },
+ "leaves": {
+  "F_at_1": {
+   "T": 2.1944541448136503,
+   "theta": 3.594980738683808,
+   "q99_P0": 2.4840162225228113,
+   "q99_C0": 3.594980738683808,
+   "transforms": [
+    "abs",
+    "first"
+   ],
+   "S": 20,
+   "n_null": {
+    "P0": 400,
+    "C0": 400
+   },
+   "m_realistic": [
+    3.37333090937923,
+    3.707709505795852,
+    3.554449347466705,
+    1.8739558107366823,
+    1.0216235007717616,
+    2.7592955049910883,
+    2.353362425289612,
+    3.080849548664577,
+    2.5391316093473733,
+    0.9014019116205944,
+    0.7206454388674076,
+    1.6284366914701502,
+    0.36562361163639795,
+    2.7432066510630015,
+    2.0165304677312115,
+    1.9450771592560145,
+    2.8045298575319237,
+    2.0355458643376885,
+    0.6335975760395104,
+    2.920534814160542
+   ],
+   "live": true,
+   "red": false,
+   "theta_ci95": [
+    3.3409414556186987,
+    4.212012056916858
+   ],
+   "margin": false,
+   "ratio": 0.610421669635171,
+   "frac_realistic_above": 0.05
+  },
+  "F_at_20": {
+   "T": 1.7629676290776257,
+   "theta": 3.035136566862349,
+   "q99_P0": 0.9282723445257215,
+   "q99_C0": 3.035136566862349,
+   "transforms": [
+    "abs",
+    "first"
+   ],
+   "S": 20,
+   "n_null": {
+    "P0": 400,
+    "C0": 400
+   },
+   "m_realistic": [
+    2.246184757009519,
+    2.0599715177955717,
+    2.1864844801074668,
+    1.2347842242431155,
+    2.2736982533574643,
+    0.9878273793944928,
+    1.1961638463480224,
+    1.7286979139403613,
+    0.9074915694111589,
+    0.8290640623198395,
+    1.9756547587889828,
+    2.046687443428466,
+    0.6972636479208711,
+    1.8195106809778758,
+    1.1643212509706353,
+    1.7972373442148903,
+    1.3203585127535393,
+    1.8037952453966002,
+    2.1715249539177477,
+    1.3083101632475527
+   ],
+   "live": true,
+   "red": false,
+   "theta_ci95": [
+    2.5490936190140703,
+    3.287749840877934
+   ],
+   "margin": false,
+   "ratio": 0.580852818395628,
+   "frac_realistic_above": 0.0
+  },
+  "F_at_5": {
+   "T": 2.135964769783897,
+   "theta": 3.3670807497411652,
+   "q99_P0": 1.7379042827901867,
+   "q99_C0": 3.3670807497411652,
+   "transforms": [
+    "abs",
+    "first"
+   ],
+   "S": 20,
+   "n_null": {
+    "P0": 400,
+    "C0": 400
+   },
+   "m_realistic": [
+    2.383507567940306,
+    3.14195129259421,
+    3.1830171434127785,
+    1.7088653396583513,
+    0.9484879980388038,
+    2.5261487629732167,
+    2.022781360763043,
+    2.7490442420590875,
+    2.326902410423064,
+    0.5339548111830377,
+    0.668686437257615,
+    1.634566846629729,
+    0.6836685080573498,
+    2.459224255718861,
+    1.6499211543684835,
+    2.249148178804751,
+    2.757312044290845,
+    1.0577947678484168,
+    1.1167096986750875,
+    2.9947387676641384
+   ],
+   "live": true,
+   "red": false,
+   "theta_ci95": [
+    2.922529565568496,
+    3.9163975117153966
+   ],
+   "margin": false,
+   "ratio": 0.6343669571773987,
+   "frac_realistic_above": 0.0
+  }
+ },
+ "frozen_audit": "clean",
+ "modules_from_pin": [
+  {
+   "module": "arithmetic_toolkit",
+   "path": "arithmetic_toolkit.py",
+   "blob": "cd28b4e3d5408119b9b5920de6d7a7a689389252"
+  },
+  {
+   "module": "axes",
+   "path": "cross_substrate/axes.py",
+   "blob": "bf93e37d699a4d980d62e51e42f65964d3bae3fe"
+  },
+  {
+   "module": "cross_substrate.axes",
+   "path": "cross_substrate/axes.py",
+   "blob": "bf93e37d699a4d980d62e51e42f65964d3bae3fe"
+  },
+  {
+   "module": "cross_substrate.longrange_discriminator",
+   "path": "cross_substrate/longrange_discriminator.py",
+   "blob": "e80c28006bd4d032818931487add7e268f8be068"
+  },
+  {
+   "module": "extractors",
+   "path": "extractors.py",
+   "blob": "7921769519d6773fa5263cfd98b6975152dec068"
+  },
+  {
+   "module": "instrument_confound",
+   "path": "cross_substrate/instrument_confound.py",
+   "blob": "888017a476383326305857c819a506021a082329"
+  },
+  {
+   "module": "longrange_discriminator",
+   "path": "cross_substrate/longrange_discriminator.py",
+   "blob": "e80c28006bd4d032818931487add7e268f8be068"
+  },
+  {
+   "module": "maass_loader",
+   "path": "phase34e/maass_loader.py",
+   "blob": "8eb33fa9d2919f387b0e94678334ea1568b59c3b"
+  },
+  {
+   "module": "phase34c.unfolding",
+   "path": "phase34c/unfolding.py",
+   "blob": "d1fb2827a963098f9137d2e1aed3d611ec3d08da"
+  },
+  {
+   "module": "phase34e.run_berry_robnik",
+   "path": "phase34e/run_berry_robnik.py",
+   "blob": "a78520ef1974d8d5435e2d50c96bdae4e4b0ad07"
+  },
+  {
+   "module": "phase35a.unfold_rotnum",
+   "path": "phase35a/unfold_rotnum.py",
+   "blob": "845cd23c0641608386f1faf9a5f4c83a31b06346"
+  },
+  {
+   "module": "pll_bank",
+   "path": "pll_bank.py",
+   "blob": "7370c00eb83a0e6eb9c1e933655558461546dcff"
+  },
+  {
+   "module": "rigidgate.gate_probe",
+   "path": "rigidgate/gate_probe.py",
+   "blob": "8d5041ecccd59a8e05e6471e38a63227ba8072e5"
+  },
+  {
+   "module": "surrogates",
+   "path": "surrogates.py",
+   "blob": "9f5e054bac88d1258680c8e831c66f95c22c8567"
+  },
+  {
+   "module": "universality",
+   "path": "universality.py",
+   "blob": "fde7af27f480d8ce71c0f9a8e03d8ef9aceaa1fb"
+  }
+ ],
+ "seconds": 31.1
+}
