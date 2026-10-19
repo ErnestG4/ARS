@@ -8,7 +8,8 @@ Sources (all in this repo):
   ledger/census/*.jsonl                   reader census rows (READER), merged per ledger/census/MERGES.json
   sweep/calibrators/consumers.jsonl       semicircle-radius calibrator consumers (READER)
   sweep/anchoring/                        F22 anchoring / origin sites and T22 results (ledger/f22_import.py)
-  ledger/f22_suspected.py                 round 57 flag F22_suspected on claims traced through rigidgate/, lcap/
+  ledger/f22_suspected.py                 F22_suspected (rounds 57, 59) over sweep/anchoring/r59/scope.json
+  sweep/anchoring/r59/tags.json           round-59 lattice-sensitive tags on F22 SHAPE sites (table site_tag)
 Data dependencies are hashed from the LIVE legacy working tree (gitignored data); a missing file is an error.
 claim_site links a claim to every 0b site whose blob is the pinned blob of a file on the claim's traced path,
 at the traced function (enclosing name), so the link is to the code the claim actually ran at the pin.
@@ -105,6 +106,17 @@ def main():
                     (s["id"], s["family"], s["path"], s["blob"], s["disposition"], s.get("record"), s["test_result"],
                      s["test_ref"], s["grade"]))
     sites = sites + f22
+    # round 59 (PATTERNS.md A9.5): structural tags on the F22 SHAPE groups (sweep/anchoring/r59_tags.py)
+    tags = json.load(open(ROOT / "sweep/anchoring/r59/tags.json"))
+    f22_ids = {s["id"] for s in f22 if s["disposition"] == "SHAPE"}
+    if set(tags) != f22_ids:
+        raise ValueError(f"r59 tags do not cover the F22 SHAPE sites exactly: {sorted(set(tags) ^ f22_ids)[:5]}")
+    for sid, t in sorted(tags.items()):
+        if t["tagged"]:
+            cur.execute("INSERT INTO site_tag VALUES (?,?,?,?)",
+                        (sid, t["tag"], "A9.5 structural rule: (i) positional anchor '%s'; (ii) output from the cells "
+                         "(%s); (iii) no full-cell offset average" % (t["anchor"], t["evidence"][:200]),
+                         t["note"] or None))
 
     # --- claims from session traces
     traced = {}
@@ -279,12 +291,13 @@ def main():
             if cur.execute("SELECT 1 FROM claim WHERE id=?", (cid,)).fetchone():
                 con.execute("INSERT OR IGNORE INTO flag VALUES (?,?,?,?,?)",
                             (cid, "F16_fail_open", f"{src}#{ref}:{line}", "SESSION", f"[{fired}] " + r["reason"][:300]))
-    # --- round 57 (DECISIONS.md 2026-10-18): F22_suspected on every claim traced through rigidgate/ or lcap/, until
-    # the clearing rule in ledger/f22_suspected.py lifts it
+    # --- rounds 57 and 59 (DECISIONS.md 2026-10-18; PATTERNS.md A9.5): F22_suspected on every claim in the round-59
+    # scope (the 39 T22 entries' dependents, the rigidgate/lcap claims, the six formerly F22_anchoring claims) until
+    # the per-claim clearing rule in ledger/f22_suspected.py lifts it
     import f22_suspected
-    fs_claims, fs_cleared, fs_state = f22_suspected.apply(con, ROOT)
-    print(f"F22_suspected: {len(fs_claims)} claims traced through rigidgate/ or lcap/; "
-          f"{'CLEARED' if fs_cleared else 'raised'}; clearing sites {fs_state}")
+    fs_claims, fs_lifted, fs_raised = f22_suspected.apply(con, ROOT)
+    print(f"F22_suspected: {len(fs_claims)} claims in the round-59 scope; lifted {len(fs_lifted)}; "
+          f"F22_anchoring raised by round-59 cells on {len(fs_raised)}")
     # --- statuses from flags (brief Task 2). Scope rule: a finding-type claim (kind finding / bounded / mechanism /
     # negative) whose verdict rests only on spacing statistics is re-scoped and loses classifier-verdict status.
     # Any other open claim carrying one of the brief's flags is 'flagged'. Status grade = best grade among the

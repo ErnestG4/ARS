@@ -72,3 +72,13 @@ BEGIN SELECT RAISE(ABORT, 'cannot clear a claim supported only by READER-grade e
 CREATE TRIGGER no_insert_cleared BEFORE INSERT ON claim
 WHEN NEW.status = 'cleared'
 BEGIN SELECT RAISE(ABORT, 'insert claims as open; clear them by UPDATE after their dependencies exist'); END;
+
+-- Round 59 (PATTERNS.md A9.5): structural tags on sites, e.g. 'lattice-sensitive: locks on rigid input' on F22
+-- SHAPE groups whose positional cells are anchored at the data's origin and not averaged over a full cell.
+CREATE TABLE site_tag (
+  site_id  TEXT NOT NULL REFERENCES site(id),
+  tag      TEXT NOT NULL,
+  rule     TEXT NOT NULL,                     -- the structural rule and its clauses as applied
+  note     TEXT,                              -- stride / anchor detail; readings for Will
+  PRIMARY KEY (site_id, tag)
+);

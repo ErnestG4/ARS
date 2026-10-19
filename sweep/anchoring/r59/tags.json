@@ -1,0 +1,2016 @@
+{
+ "F22:approximability/class_probe.py:1ecd0731d719#sigma2_curve": {
+  "anchor": "first",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [22]: inherits axes.II1_sigma2_at_L; no event input (builds a Sturmian spectrum from alpha)",
+  "note": "",
+  "on_main": true,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "UNTESTABLE"
+ },
+ "F22:approximability/fifth_ladder.py:4e78c00c96e8#box_dim": {
+  "anchor": "first",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [52]: box counting int((lo - e0)/eps) anchored at e0; input is spectral bands (intervals), not events",
+  "note": "",
+  "on_main": true,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "UNTESTABLE"
+ },
+ "F22:approximability/fifth_ladder.py:917aec7881d6#box_dim": {
+  "anchor": "first",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [52]: box counting int((lo - e0)/eps) anchored at e0; input is spectral bands (intervals), not events",
+  "note": "",
+  "on_main": false,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "UNTESTABLE"
+ },
+ "F22:approximability/fifth_lambda16.py:3ffbd60441e5#box_dim": {
+  "anchor": "first",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [164]: as fifth_ladder.box_dim",
+  "note": "",
+  "on_main": true,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "UNTESTABLE"
+ },
+ "F22:approximability/fifth_lambda16_v2.py:3a877816f20f#box_dim": {
+  "anchor": "first",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [106]: as fifth_ladder.box_dim",
+  "note": "",
+  "on_main": true,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "UNTESTABLE"
+ },
+ "F22:approximability/panel_A_gate.py:0a039c354fde#box_dim_from_eigs": {
+  "anchor": "first",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [97]: box counting floor(e/s) after e = (e - e[0])/span",
+  "note": "",
+  "on_main": true,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "approximability.panel_A_gate:box_dim_from_eigs"
+ },
+ "F22:approximability/panel_A_gate.py:e0019e7de6c1#box_dim_from_eigs": {
+  "anchor": "first",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [97]: box counting floor(e/s) after e = (e - e[0])/span",
+  "note": "",
+  "on_main": false,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "approximability.panel_A_gate:box_dim_from_eigs"
+ },
+ "F22:approximability/panel_B_cleanroom.py:a5c7fd722742#sigma2_curve": {
+  "anchor": "first",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [54]: inherits axes.II1_sigma2_at_L (windows from e[0])",
+  "note": "",
+  "on_main": false,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "approximability.panel_B_cleanroom:sigma2_curve"
+ },
+ "F22:approximability/panel_B_cleanroom.py:cd60c68d50b6#sigma2_curve": {
+  "anchor": "first",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [54]: inherits axes.II1_sigma2_at_L (windows from e[0])",
+  "note": "",
+  "on_main": true,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "approximability.panel_B_cleanroom:sigma2_curve"
+ },
+ "F22:approximability/panel_B_farey.py:afbfc604f8d9#sigma2_farey": {
+  "anchor": "first",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [69]: inherits axes.II1_sigma2_at_L; no event input (builds Farey values from alpha, Q, delta)",
+  "note": "",
+  "on_main": false,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "UNTESTABLE"
+ },
+ "F22:approximability/panel_B_farey.py:afbfc604f8d9#window_gate": {
+  "anchor": "first",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [58, 59]: density CV over 12 bins from pos[0] to pos[-1]",
+  "note": "",
+  "on_main": false,
+  "scan_hits": [
+   "uniform"
+  ],
+  "scan_lines": [
+   "the RMT-calibrated \u03a3\u00b2 transfers? Fail if a single gap dominates (cusp pathology) or density is grossly non-uniform.\"\"\"",
+   "# dens_cv is the SMOOTHNESS criterion (uniform local density \u2192 BCZ \u03a3\u00b2 transfers). A single large gap from the"
+  ],
+  "scan_review": "'uniform' is docstring / comment text (uniform local density)",
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "approximability.panel_B_farey:window_gate"
+ },
+ "F22:approximability/panel_B_farey.py:e297d3a1bea8#sigma2_farey": {
+  "anchor": "first",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [69]: inherits axes.II1_sigma2_at_L; no event input (builds Farey values from alpha, Q, delta)",
+  "note": "",
+  "on_main": true,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "UNTESTABLE"
+ },
+ "F22:approximability/panel_B_farey.py:e297d3a1bea8#window_gate": {
+  "anchor": "first",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [58, 59]: density CV over 12 bins from pos[0] to pos[-1]",
+  "note": "",
+  "on_main": true,
+  "scan_hits": [
+   "uniform"
+  ],
+  "scan_lines": [
+   "the RMT-calibrated \u03a3\u00b2 transfers? Fail if a single gap dominates (cusp pathology) or density is grossly non-uniform.\"\"\"",
+   "# dens_cv is the SMOOTHNESS criterion (uniform local density \u2192 BCZ \u03a3\u00b2 transfers). A single large gap from the"
+  ],
+  "scan_review": "'uniform' is docstring / comment text (uniform local density)",
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "approximability.panel_B_farey:window_gate"
+ },
+ "F22:approximability/panel_B_spectral.py:7c2b0acf29a7#spectral_sigma2": {
+  "anchor": "first",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [49]: inherits axes.II1_sigma2_at_L; no event input",
+  "note": "",
+  "on_main": true,
+  "scan_hits": [
+   "phase"
+  ],
+  "scan_lines": [
+   "\"\"\"\u03a3\u00b2(L) of the unfolded \u03b1-Hamiltonian spectrum, averaged over phase \u03c6 (reduces phason noise).\"\"\""
+  ],
+  "scan_review": "averages over the Hamiltonian's phason phi (three different spectra), not over the grid origin; each spectrum's windows start at its first level (axes)",
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "UNTESTABLE"
+ },
+ "F22:approximability/panel_B_spectral.py:d988322305b3#spectral_sigma2": {
+  "anchor": "first",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [49]: inherits axes.II1_sigma2_at_L; no event input",
+  "note": "",
+  "on_main": false,
+  "scan_hits": [
+   "phase"
+  ],
+  "scan_lines": [
+   "\"\"\"\u03a3\u00b2(L) of the unfolded \u03b1-Hamiltonian spectrum, averaged over phase \u03c6 (reduces phason noise).\"\"\""
+  ],
+  "scan_review": "averages over the Hamiltonian's phason phi (three different spectra), not over the grid origin; each spectrum's windows start at its first level (axes)",
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "UNTESTABLE"
+ },
+ "F22:approximability/task1_pi_depth5.py:d8c8a7bc52ee#box_dim": {
+  "anchor": "first",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [194]: as fifth_ladder.box_dim, nested in a driver function",
+  "note": "",
+  "on_main": false,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "UNTESTABLE_INLINE"
+ },
+ "F22:approximability/task1_pi_depth5.py:f9818ce54bd1#box_dim": {
+  "anchor": "first",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [194]: as fifth_ladder.box_dim, nested in a driver function",
+  "note": "",
+  "on_main": true,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "UNTESTABLE_INLINE"
+ },
+ "F22:arithmetic_toolkit.py:56594f567e55#_F_at": {
+  "anchor": "first",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [467, 468]: nested in fano_curve: F at T = 1, 5, 20 mean spacings, edges from t[0]",
+  "note": "",
+  "on_main": false,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "arithmetic_toolkit:fano_curve"
+ },
+ "F22:arithmetic_toolkit.py:56594f567e55#fano_curve": {
+  "anchor": "first",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [421, 454, 455]: histogram edges linspace(t[0], t[0] + n_bins*T) (Fano factor F(T))",
+  "note": "",
+  "on_main": false,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "arithmetic_toolkit:fano_curve"
+ },
+ "F22:arithmetic_toolkit.py:cd28b4e3d540#_F_at": {
+  "anchor": "first",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [504, 505]: nested in fano_curve: F at T = 1, 5, 20 mean spacings, edges from t[0]",
+  "note": "",
+  "on_main": true,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "arithmetic_toolkit:fano_curve"
+ },
+ "F22:arithmetic_toolkit.py:cd28b4e3d540#fano_curve": {
+  "anchor": "first",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [458, 491, 492]: histogram edges linspace(t[0], t[0] + n_bins*T) (Fano factor F(T))",
+  "note": "",
+  "on_main": true,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "arithmetic_toolkit:fano_curve"
+ },
+ "F22:arsrh/phase3_sigma2.py:573c50930b45#sigma2": {
+  "anchor": "first",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [18, 22]: window starts arange(x[0], x[-1] - L, 0.25)",
+  "note": "sliding windows at a fixed stride of 0.25 spacing from the first event (4 phases, not a full-cell average)",
+  "on_main": true,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "A5:arsrh/phase3_sigma2.py:sigma2"
+ },
+ "F22:arsrh/phase3b_curvature.py:bdd006df7b93#sigma2": {
+  "anchor": "first",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [24, 27]: window starts arange(x[0], x[-1] - L, 0.25)",
+  "note": "sliding windows at a fixed stride of 0.25 spacing from the first event (4 phases, not a full-cell average)",
+  "on_main": true,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "A5:arsrh/phase3b_curvature.py:sigma2"
+ },
+ "F22:arsrh/phase5c_followups.py:7a14783651f6#counts": {
+  "anchor": "first",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [33, 34]: window starts arange(x[0], x[-1] - L, 0.25); returns the counts",
+  "note": "sliding windows at a fixed stride of 0.25 spacing from the first event (4 phases, not a full-cell average)",
+  "on_main": true,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "A5:arsrh/phase5c_followups.py:counts"
+ },
+ "F22:arsrh/phase5d_maass_gate.py:bbc334c75f2c#sigma2": {
+  "anchor": "first",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [28, 32]: window starts arange(x[0], x[-1] - L, 0.25)",
+  "note": "sliding windows at a fixed stride of 0.25 spacing from the first event (4 phases, not a full-cell average)",
+  "on_main": true,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "A5:arsrh/phase5d_maass_gate.py:sigma2"
+ },
+ "F22:arsrh/phase6_r040_run.py:c51c7ca81135#measure": {
+  "anchor": "first",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [93]: S(x) = N(x) - x sampled on linspace(0, u[-1]) at 8 per spacing, u = N(g) - N(g[0])",
+  "note": "S(x) sampled on a fixed grid from the first unfolded zero at 8 points per spacing (8 phases of one origin)",
+  "on_main": true,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "A5:arsrh/phase6_r040_run.py:measure"
+ },
+ "F22:arsrh/phase7_exact_moments.py:8d4b3dee3b78#sampled_var": {
+  "anchor": "first",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [60]: as phase6 measure (the OLD estimator)",
+  "note": "S(x) sampled on a fixed grid from the first unfolded zero at 8 points per spacing (8 phases of one origin)",
+  "on_main": true,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "A5:arsrh/phase7_exact_moments.py:sampled_var"
+ },
+ "F22:arsrh/scout3_primes_and_systematics.py:f563c50ba365#<module>": {
+  "anchor": "first",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [64]: count histogram on range (0, u[-1]) at BPU bins per spacing, then a periodogram; module-level loop over zero blocks",
+  "note": "",
+  "on_main": true,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "UNTESTABLE_INLINE"
+ },
+ "F22:arsrh/scout4_peak_estimator.py:5eca00e6db89#<module>": {
+  "anchor": "first",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [61]: as scout3",
+  "note": "",
+  "on_main": true,
+  "scan_hits": [
+   "phase",
+   "random"
+  ],
+  "scan_lines": [
+   "A point sample of a sharp peak is attenuated by random sub-bin phase, which is a"
+  ],
+  "scan_review": "comment text about sub-bin phase attenuation of a periodogram peak; the count histogram is anchored at 0 on u",
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "UNTESTABLE_INLINE"
+ },
+ "F22:arsrh/scout5_precision_and_height.py:87e28126e35e#build": {
+  "anchor": "first",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [52]: as scout3; the function builds its blocks from the zero list it loads",
+  "note": "",
+  "on_main": true,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "UNTESTABLE_INLINE"
+ },
+ "F22:arsrh/scout8_intercept_collision.py:387cdf64c777#varS": {
+  "anchor": "first",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [37]: as phase6 measure, per_spacing grid",
+  "note": "S(x) sampled on a fixed grid from the first unfolded zero at 8 points per spacing (8 phases of one origin)",
+  "on_main": true,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "A5:arsrh/scout8_intercept_collision.py:varS"
+ },
+ "F22:arsrh/scout9_audit_the_prediction.py:f05e8f8806b8#varS": {
+  "anchor": "first",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [44]: as phase6 measure",
+  "note": "S(x) sampled on a fixed grid from the first unfolded zero at 8 points per spacing (8 phases of one origin)",
+  "on_main": true,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "A5:arsrh/scout9_audit_the_prediction.py:varS"
+ },
+ "F22:arsrh/scout_zeta_longrange_window.py:c3c3772553ac#sigma2": {
+  "anchor": "first",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [33, 37]: window starts arange(x[0], x[-1] - L, 0.25)",
+  "note": "sliding windows at a fixed stride of 0.25 spacing from the first event (4 phases, not a full-cell average)",
+  "on_main": true,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "A5:arsrh/scout_zeta_longrange_window.py:sigma2"
+ },
+ "F22:arsrh/solar_surrogate_port.py:447578d3658a#rate_envelope": {
+  "anchor": "zero",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [75, 77]: daily count bins from t = 0 then Gaussian smoothing; returns a rate curve whose length follows the span; consumer is the surrogate generator",
+  "note": "",
+  "on_main": true,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "UNTESTABLE"
+ },
+ "F22:arsrh/taskB_falpha.py:1602d121bc36#sigma2": {
+  "anchor": "first",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [37, 42]: window starts arange(x[0], x[-1] - L, 0.25) (verbatim Phase-3 copy)",
+  "note": "sliding windows at a fixed stride of 0.25 spacing from the first event (4 phases, not a full-cell average)",
+  "on_main": true,
+  "scan_hits": [
+   "phase"
+  ],
+  "scan_lines": [
+   "\"\"\"Phase-3 number variance, verbatim (same estimator, for comparability).\"\"\""
+  ],
+  "scan_review": "'Phase-3' in the docstring (the project phase)",
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "A5:arsrh/taskB_falpha.py:sigma2"
+ },
+ "F22:bridge/observer_b.py:79111f7e88ed#sigma2_direct_1d": {
+  "anchor": "first",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [234, 244, 248]: window starts arange(e[0], e[-1] - L, max(0.1 L, 1)): unit stride from the first event for L <= 10",
+  "note": "sliding windows at stride max(0.1 L, 1): unit stride from the first event for L <= 10 (one phase)",
+  "on_main": true,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "bridge.observer_b:sigma2_direct_1d"
+ },
+ "F22:cross_substrate/allen_avalanche.py:24ae370ab91e#_avalanches": {
+  "anchor": "first",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [67]: bins of width dt from the first spike; avalanches = runs of non-empty bins",
+  "note": "",
+  "on_main": false,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "cross_substrate.allen_avalanche:_avalanches"
+ },
+ "F22:cross_substrate/allen_avalanche.py:ad8ff5ebcf68#_avalanches": {
+  "anchor": "first",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [67]: bins of width dt from the first spike; avalanches = runs of non-empty bins",
+  "note": "",
+  "on_main": true,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "cross_substrate.allen_avalanche:_avalanches"
+ },
+ "F22:cross_substrate/allen_hpf.py:0d4d18ed3fba#_multi_matrix": {
+  "anchor": "zero",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [101]: population count matrix binned from an interval start at a fixed bin; T22's sealed inputs are single sequences and the statistic (corr-eig, sync events) is computed downstream",
+  "note": "",
+  "on_main": false,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "UNTESTABLE"
+ },
+ "F22:cross_substrate/allen_hpf.py:ad30f18aec23#_multi_matrix": {
+  "anchor": "zero",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [101]: population count matrix binned from an interval start at a fixed bin; T22's sealed inputs are single sequences and the statistic (corr-eig, sync events) is computed downstream",
+  "note": "",
+  "on_main": true,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "UNTESTABLE"
+ },
+ "F22:cross_substrate/axes.py:09aeba6aad68#II1_sigma2_at_L": {
+  "anchor": "first",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [277, 288]: counts in [x0, x0 + L) at _window_starts",
+  "note": "",
+  "on_main": false,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "cross_substrate.axes:II1_sigma2_at_L"
+ },
+ "F22:cross_substrate/axes.py:09aeba6aad68#II2_delta3_at_L": {
+  "anchor": "first",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [306]: Delta3 over windows at _window_starts",
+  "note": "",
+  "on_main": false,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "cross_substrate.axes:II2_delta3_at_L"
+ },
+ "F22:cross_substrate/axes.py:09aeba6aad68#_window_starts": {
+  "anchor": "first",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [274]: window starts linspace(e[0], e[-1] - L, n_win); tested through II1_sigma2_at_L",
+  "note": "window starts on a linspace between data ends: a data-dependent stride (phase set depends on the span)",
+  "on_main": false,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "cross_substrate.axes:II1_sigma2_at_L"
+ },
+ "F22:cross_substrate/axes.py:bf93e37d699a#II1_sigma2_at_L": {
+  "anchor": "first",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [377, 388]: counts in [x0, x0 + L) at _window_starts",
+  "note": "",
+  "on_main": true,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "cross_substrate.axes:II1_sigma2_at_L"
+ },
+ "F22:cross_substrate/axes.py:bf93e37d699a#II2_delta3_at_L": {
+  "anchor": "first",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [406]: Delta3 over windows at _window_starts",
+  "note": "",
+  "on_main": true,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "cross_substrate.axes:II2_delta3_at_L"
+ },
+ "F22:cross_substrate/axes.py:bf93e37d699a#_window_starts": {
+  "anchor": "first",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [374]: window starts linspace(e[0], e[-1] - L, n_win); tested through II1_sigma2_at_L",
+  "note": "window starts on a linspace between data ends: a data-dependent stride (phase set depends on the span)",
+  "on_main": true,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "cross_substrate.axes:II1_sigma2_at_L"
+ },
+ "F22:cross_substrate/buzsaki_port.py:ada57346d0b2#_multi_matrix": {
+  "anchor": "zero",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [93]: population count matrix binned from an interval start at a fixed bin; T22's sealed inputs are single sequences and the statistic (corr-eig, sync events) is computed downstream",
+  "note": "",
+  "on_main": true,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "UNTESTABLE"
+ },
+ "F22:cross_substrate/buzsaki_port.py:d9bd9f897d2b#_multi_matrix": {
+  "anchor": "zero",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [93]: population count matrix binned from an interval start at a fixed bin; T22's sealed inputs are single sequences and the statistic (corr-eig, sync events) is computed downstream",
+  "note": "",
+  "on_main": false,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "UNTESTABLE"
+ },
+ "F22:cross_substrate/dimension_theory_check.py:a23d5acbef6f#box_counts": {
+  "anchor": "first",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [52]: box counting floor((e - e[0])/s), s = span/2^k",
+  "note": "",
+  "on_main": true,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "cross_substrate.dimension_theory_check:box_counts"
+ },
+ "F22:cross_substrate/dual_region_port.py:1c9362599cef#_matrix": {
+  "anchor": "zero",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [65, 68]: population count matrix binned from an interval start at a fixed bin; T22's sealed inputs are single sequences and the statistic (corr-eig, sync events) is computed downstream",
+  "note": "",
+  "on_main": true,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "UNTESTABLE"
+ },
+ "F22:cross_substrate/hc3_ec_pillar1.py:a8c6cc5f009e#pooled_corr_eig": {
+  "anchor": "zero",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [58]: population count matrix binned from an interval start at a fixed bin; T22's sealed inputs are single sequences and the statistic (corr-eig, sync events) is computed downstream",
+  "note": "",
+  "on_main": true,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "UNTESTABLE"
+ },
+ "F22:cross_substrate/hc3_port.py:00faf2c176e5#_matrix": {
+  "anchor": "zero",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [208]: population count matrix binned from an interval start at a fixed bin; T22's sealed inputs are single sequences and the statistic (corr-eig, sync events) is computed downstream",
+  "note": "",
+  "on_main": true,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "UNTESTABLE"
+ },
+ "F22:cross_substrate/hc3_port.py:423fae7d81df#_matrix": {
+  "anchor": "zero",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [208]: population count matrix binned from an interval start at a fixed bin; T22's sealed inputs are single sequences and the statistic (corr-eig, sync events) is computed downstream",
+  "note": "",
+  "on_main": false,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "UNTESTABLE"
+ },
+ "F22:cross_substrate/ibl_port.py:4c0a76332659#_task": {
+  "anchor": "zero",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [130]: population count matrix binned from an interval start at a fixed bin; T22's sealed inputs are single sequences and the statistic (corr-eig, sync events) is computed downstream",
+  "note": "",
+  "on_main": true,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "UNTESTABLE"
+ },
+ "F22:cross_substrate/ibl_port.py:6e19c7322bde#_task": {
+  "anchor": "zero",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [130]: population count matrix binned from an interval start at a fixed bin; T22's sealed inputs are single sequences and the statistic (corr-eig, sync events) is computed downstream",
+  "note": "",
+  "on_main": false,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "UNTESTABLE"
+ },
+ "F22:cross_substrate/longrange_discriminator.py:1c9aa862e977#rate_aware_unfold": {
+  "anchor": "first",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [110]: count histogram from e[0] at 4 bins per spacing, Gaussian-smoothed rate, time-rescaling unfold",
+  "note": "",
+  "on_main": false,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "cross_substrate.longrange_discriminator:rate_aware_unfold"
+ },
+ "F22:cross_substrate/longrange_discriminator.py:e80c28006bd4#rate_aware_unfold": {
+  "anchor": "first",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [110]: count histogram from e[0] at 4 bins per spacing, Gaussian-smoothed rate, time-rescaling unfold",
+  "note": "",
+  "on_main": true,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "cross_substrate.longrange_discriminator:rate_aware_unfold"
+ },
+ "F22:cross_substrate/population_fingerprint.py:accf94aaaaf9#_avalanche_onsets": {
+  "anchor": "first",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [112]: histogram bins of width dt over [min, max]; onsets of active runs",
+  "note": "",
+  "on_main": true,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "cross_substrate.population_fingerprint:_avalanche_onsets"
+ },
+ "F22:cross_substrate/population_fingerprint.py:accf94aaaaf9#_pop_spike_matrix": {
+  "anchor": "zero",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [59, 60, 67]: population count matrix binned from an interval start at a fixed bin; T22's sealed inputs are single sequences and the statistic (corr-eig, sync events) is computed downstream",
+  "note": "",
+  "on_main": true,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "UNTESTABLE"
+ },
+ "F22:cross_substrate/population_ratematch.py:2a100ca2de03#_corr_q": {
+  "anchor": "zero",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [74]: population count matrix binned from an interval start at a fixed bin; T22's sealed inputs are single sequences and the statistic (corr-eig, sync events) is computed downstream",
+  "note": "",
+  "on_main": true,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "UNTESTABLE"
+ },
+ "F22:cross_substrate/population_strat.py:73e487d690dd#_block_matrix": {
+  "anchor": "zero",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [59, 60, 67]: population count matrix binned from an interval start at a fixed bin; T22's sealed inputs are single sequences and the statistic (corr-eig, sync events) is computed downstream",
+  "note": "",
+  "on_main": true,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "UNTESTABLE"
+ },
+ "F22:cross_substrate/sturmian_hamiltonian_run.py:32a8bb718bfd#box_dim": {
+  "anchor": "first",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [78]: box counting floor((e - e[0])/sz), sz = span/2^k",
+  "note": "",
+  "on_main": false,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "cross_substrate.sturmian_hamiltonian_run:box_dim"
+ },
+ "F22:cross_substrate/sturmian_hamiltonian_run.py:793affbba9fa#box_counts": {
+  "anchor": "first",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [91]: as box_dim",
+  "note": "",
+  "on_main": true,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "cross_substrate.sturmian_hamiltonian_run:box_counts"
+ },
+ "F22:cross_substrate/sturmian_hamiltonian_run.py:793affbba9fa#box_dim": {
+  "anchor": "first",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [78]: box counting floor((e - e[0])/sz), sz = span/2^k",
+  "note": "",
+  "on_main": true,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "cross_substrate.sturmian_hamiltonian_run:box_dim"
+ },
+ "F22:demod_ret1/prior_look/demod_labels_and_ret1_toy.py:83623dd7dbe5#demod": {
+  "anchor": "zero",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [57]: bincount(t/DT) from t = 0 then smoothing (rate for an unfold); branch-only blob, T22 runs at the pin",
+  "note": "",
+  "on_main": false,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "UNTESTABLE"
+ },
+ "F22:derivflow/track0_harness.py:363abc4643bc#sigma2": {
+  "anchor": "first",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [114, 116, 119]: window starts arange(u[0], u[-1] - L, 0.5)",
+  "note": "sliding windows at a fixed stride of 0.5 spacing from the first event (2 phases, not a full-cell average)",
+  "on_main": true,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "derivflow.track0_harness:sigma2"
+ },
+ "F22:extractors.py:7921769519d6#extract_modular_bin_events": {
+  "anchor": "first",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [149]: 1-unit bins floor(t - t.min()); returns occupied bin indices as events",
+  "note": "",
+  "on_main": true,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "extractors:extract_modular_bin_events"
+ },
+ "F22:fix_gue_generator.py:22670983f21d#per_pll_fano": {
+  "anchor": "zero",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [265, 283]: Fano factor of PLL lock onsets in disjoint windows from sample 0; needs a PLL lock map from a driver run",
+  "note": "",
+  "on_main": true,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "UNTESTABLE_INLINE"
+ },
+ "F22:fix_gue_generator.py:a86d76c9ed19#per_pll_fano": {
+  "anchor": "zero",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [265, 283]: Fano factor of PLL lock onsets in disjoint windows from sample 0; needs a PLL lock map from a driver run",
+  "note": "",
+  "on_main": false,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "UNTESTABLE_INLINE"
+ },
+ "F22:fullseq/transitions_1d.py:bfd368c91ae6#sigma2": {
+  "anchor": "first",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [115, 120, 123]: window starts arange(e[0], e[-1] - L, max(0.1 L, 1))",
+  "note": "sliding windows at stride max(0.1 L, 1): unit stride from the first event for L <= 10 (one phase)",
+  "on_main": true,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "fullseq.transitions_1d:sigma2"
+ },
+ "F22:holonomy/transitions.py:e3afd3c256ce#sigma2_at": {
+  "anchor": "first",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [98]: delegates to bridge.observer_b.sigma2_direct_1d",
+  "note": "",
+  "on_main": true,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "holonomy.transitions:sigma2_at"
+ },
+ "F22:intermittency.py:fdf0ccbc320e#analyze_lock_map": {
+  "anchor": "zero",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [551]: Fano factor of PLL lock onsets in disjoint windows from sample 0; needs a PLL lock map from a driver run",
+  "note": "",
+  "on_main": true,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "UNTESTABLE_INLINE"
+ },
+ "F22:intermittency.py:fdf0ccbc320e#fano_factor": {
+  "anchor": "zero",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [179, 217]: disjoint windows events // T from sample 0",
+  "note": "",
+  "on_main": true,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "intermittency:fano_factor"
+ },
+ "F22:intermittency.py:fdf0ccbc320e#fast_sweep_summary": {
+  "anchor": "zero",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [396, 423]: Fano factor of PLL lock onsets in disjoint windows from sample 0; needs a PLL lock map from a driver run",
+  "note": "",
+  "on_main": true,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "UNTESTABLE_INLINE"
+ },
+ "F22:lcap/policy_rederive.py:d34133b760f5#sigma2_curves": {
+  "anchor": "first",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [46]: inherits rigidgate.gate_probe.sigma2 -> axes.II1_sigma2_at_L",
+  "note": "",
+  "on_main": true,
+  "scan_hits": [
+   "random"
+  ],
+  "scan_lines": [
+   "pts = sampler(n, np.random.default_rng(seed0 + k))"
+  ],
+  "scan_review": "rng seeds the input sampler (realizations), not the grid origin",
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "lcap.policy_rederive:sigma2_curves"
+ },
+ "F22:lcap/policy_rederive60.py:ce1609528bdd#sigma2_curves": {
+  "anchor": "first",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [46]: inherits rigidgate.gate_probe.sigma2 -> axes.II1_sigma2_at_L",
+  "note": "",
+  "on_main": true,
+  "scan_hits": [
+   "random"
+  ],
+  "scan_lines": [
+   "pts = sampler(n, np.random.default_rng(seed0 + k))"
+  ],
+  "scan_review": "rng seeds the input sampler (realizations), not the grid origin",
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "lcap.policy_rederive60:sigma2_curves"
+ },
+ "F22:lightcurve_modulated_surrogate.py:c4aeebc61c16#empirical_lightcurve": {
+  "anchor": "first",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [48, 50]: count bins from int(min) at bin_us then smoothing; returns a lightcurve whose length follows the span; consumer is the surrogate generator",
+  "note": "",
+  "on_main": true,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "UNTESTABLE"
+ },
+ "F22:phase22a/ars_classify.py:82ea8a494521#unfold_unit_mean_windowed": {
+  "anchor": "index",
+  "clauses": {
+   "i_positional": false,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [71]: blocks of `window` spacings from index 0, each divided by its own mean",
+  "note": "index anchor: block k holds events k*m ... (k+1)*m - 1; the cells are event-index blocks with no positional phase, so there is no lattice phase to lock to (not tagged; a reading for Will)",
+  "on_main": true,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": null,
+  "tagged": false,
+  "test": "phase22a.ars_classify:unfold_unit_mean_windowed"
+ },
+ "F22:phase28/analysis1_spatial_scale_neuropixels.py:5c7f2ea17ed8#per_unit_binned_spikes": {
+  "anchor": "zero",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [104]: population count matrix binned from an interval start at a fixed bin; T22's sealed inputs are single sequences and the statistic (corr-eig, sync events) is computed downstream",
+  "note": "",
+  "on_main": true,
+  "scan_hits": [
+   "offset"
+  ],
+  "scan_lines": [
+   "offset = 0",
+   "np.add.at(mat[ui], bin_idx + offset, 1)",
+   "offset += nb"
+  ],
+  "scan_review": "'offset' is a column offset when stacking per-trial bin blocks into one matrix, not a grid shift",
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "UNTESTABLE"
+ },
+ "F22:phase28/pilot_bins.py:6fabd3f32ff3#main": {
+  "anchor": "zero",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [115]: population count matrix binned from an interval start at a fixed bin; T22's sealed inputs are single sequences and the statistic (corr-eig, sync events) is computed downstream",
+  "note": "",
+  "on_main": true,
+  "scan_hits": [
+   "offset",
+   "phase"
+  ],
+  "scan_lines": [
+   "print(f\"Phase 28 pilot \u2014 spatial-bin event-rate distribution on session \"",
+   "# Use natural_movie_one as the stimulus context (matches Phase 24 H2)",
+   "offset = 0",
+   "np.add.at(mat[ui], bin_idx + offset, 1)",
+   "offset += nb",
+   "# Phase 22a convention: k=5 fixed for awake mouse low-synchrony",
+   "# regime; Phase 27's 0.5*N was tuned for pvc-11 anaesthetised"
+  ],
+  "scan_review": "column offset when stacking bin blocks; 'Phase' in print text",
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "UNTESTABLE"
+ },
+ "F22:phase31b/allen_per_window_padic.py:aa9faa177f2e#analyze": {
+  "anchor": "zero",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [73]: windows w*win_dur from the recording origin, events re-origined to each window start and read by p-adic v4 (a residue statistic); driver needs recording data",
+  "note": "",
+  "on_main": true,
+  "scan_hits": [
+   "random",
+   "rng",
+   "uniform"
+  ],
+  "scan_lines": [
+   "rng = np.random.default_rng(seed + 12345)",
+   "sur = np.sort(rng.uniform(0, win_dur, size=win_events.size))"
+  ],
+  "scan_review": "rng.uniform draws within-window surrogate events (a null for the per-window statistic), not a grid origin",
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "UNTESTABLE_INLINE"
+ },
+ "F22:phase31b/allen_per_window_remaining6.py:85250c1701fb#analyze": {
+  "anchor": "zero",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [84]: windows w*win_dur from the recording origin, events re-origined to each window start and read by p-adic v4 (a residue statistic); driver needs recording data",
+  "note": "",
+  "on_main": true,
+  "scan_hits": [
+   "random",
+   "rng",
+   "uniform"
+  ],
+  "scan_lines": [
+   "rng = np.random.default_rng(seed + 12345)",
+   "sur = np.sort(rng.uniform(0, win_dur, size=win_events.size))"
+  ],
+  "scan_review": "rng.uniform draws within-window surrogate events (a null for the per-window statistic), not a grid origin",
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "UNTESTABLE_INLINE"
+ },
+ "F22:phase31b/allen_per_window_sst_replication.py:90792dea2718#analyze": {
+  "anchor": "zero",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [67]: windows w*win_dur from the recording origin, events re-origined to each window start and read by p-adic v4 (a residue statistic); driver needs recording data",
+  "note": "",
+  "on_main": true,
+  "scan_hits": [
+   "random",
+   "rng",
+   "uniform"
+  ],
+  "scan_lines": [
+   "rng = np.random.default_rng(seed + 12345)",
+   "sur = np.sort(rng.uniform(0, win_dur, size=win_events.size))"
+  ],
+  "scan_review": "rng.uniform draws within-window surrogate events (a null for the per-window statistic), not a grid origin",
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "UNTESTABLE_INLINE"
+ },
+ "F22:phase31b/h2_per_window_surrogate.py:19cb101daab3#slice_events_into_windows": {
+  "anchor": "zero",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [92]: returns the re-origined window lists; the residue statistic is computed by the driver",
+  "note": "",
+  "on_main": true,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "UNTESTABLE"
+ },
+ "F22:phase31b/kuramoto_per_window_padic.py:3e1e3ef88dce#main": {
+  "anchor": "zero",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [77, 79]: windows w*win_dur from the recording origin, events re-origined to each window start and read by p-adic v4 (a residue statistic); driver needs recording data",
+  "note": "",
+  "on_main": true,
+  "scan_hits": [
+   "phase",
+   "random",
+   "rng",
+   "uniform"
+  ],
+  "scan_lines": [
+   "print(\"Phase 31b \u2014 Kuramoto per-window p-adic v4 @ q_max=200\")",
+   "rng = np.random.default_rng(seed + 12345)",
+   "sur = np.sort(rng.uniform(0, win_dur, size=win_events.size))"
+  ],
+  "scan_review": "rng.uniform draws within-window surrogate events (a null for the per-window statistic), not a grid origin",
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "UNTESTABLE_INLINE"
+ },
+ "F22:phase31b/monkey1_spont_10window_p7.py:d2ff092b337b#main": {
+  "anchor": "zero",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [56]: windows w*win_dur from the recording origin, events re-origined to each window start and read by p-adic v4 (a residue statistic); driver needs recording data",
+  "note": "",
+  "on_main": true,
+  "scan_hits": [
+   "random",
+   "rng",
+   "uniform"
+  ],
+  "scan_lines": [
+   "rng = np.random.default_rng(seed + 12345)",
+   "sur = np.sort(rng.uniform(0, win_dur, size=win_events.size))"
+  ],
+  "scan_review": "rng.uniform draws within-window surrogate events (a null for the per-window statistic), not a grid origin",
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "UNTESTABLE_INLINE"
+ },
+ "F22:phase31b/p7_per_window_stationarity.py:3af0b574a9b6#main": {
+  "anchor": "zero",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [100]: windows w*win_dur from the recording origin, events re-origined to each window start and read by p-adic v4 (a residue statistic); driver needs recording data",
+  "note": "",
+  "on_main": true,
+  "scan_hits": [
+   "phase"
+  ],
+  "scan_lines": [
+   "print(\"Phase 31b \u2014 p=7 per-window stationarity\")"
+  ],
+  "scan_review": "'Phase 31b' in print text",
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "UNTESTABLE_INLINE"
+ },
+ "F22:phase31b/pvc11_per_window_padic_all.py:36372a138108#main": {
+  "anchor": "zero",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [103]: windows w*win_dur from the recording origin, events re-origined to each window start and read by p-adic v4 (a residue statistic); driver needs recording data",
+  "note": "",
+  "on_main": true,
+  "scan_hits": [
+   "phase",
+   "random",
+   "rng",
+   "uniform"
+  ],
+  "scan_lines": [
+   "print(\"Phase 31b \u2014 pvc-11 all-recordings per-window p-adic v4 @ q_max=200\")",
+   "rng = np.random.default_rng(seed + 12345)",
+   "sur = np.sort(rng.uniform(0, win_dur, size=win_events.size))"
+  ],
+  "scan_review": "rng.uniform draws within-window surrogate events (a null for the per-window statistic), not a grid origin",
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "UNTESTABLE_INLINE"
+ },
+ "F22:phase32b/per_cell_decomposition.py:c605ca404619#per_cell_per_window_p7": {
+  "anchor": "zero",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [158, 162]: windows w*win_dur from t_start, events re-origined, p-adic v4 z(p = 7) per window",
+  "note": "",
+  "on_main": true,
+  "scan_hits": [
+   "random",
+   "rng",
+   "uniform"
+  ],
+  "scan_lines": [
+   "surrogates (uniform on [0, win_dur) with same event count).",
+   "rng = np.random.default_rng(seed + 98765)",
+   "sur = np.sort(rng.uniform(0, win_dur, size=n))"
+  ],
+  "scan_review": "rng.uniform draws within-window surrogate events (a null for the per-window statistic), not a grid origin",
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "phase32b.per_cell_decomposition:per_cell_per_window_p7"
+ },
+ "F22:phase38/reliability_ledger.py:37b784c3e7ad#_cell": {
+  "anchor": "zero",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [125]: windows w*win_dur from the recording origin, events re-origined to each window start and read by p-adic v4 (a residue statistic); driver needs recording data",
+  "note": "",
+  "on_main": true,
+  "scan_hits": [
+   "random",
+   "rng",
+   "uniform"
+  ],
+  "scan_lines": [
+   "rng = np.random.default_rng(20260709 + cell_idx)",
+   "sur = np.array([p7_of(np.sort(rng.uniform(0, win_dur, ev.size))) for _ in range(N_SURR)])"
+  ],
+  "scan_review": "rng.uniform draws within-window surrogate events (a null for the per-window statistic), not a grid origin",
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "UNTESTABLE_INLINE"
+ },
+ "F22:rf_lenses/threadA_wiener_khinchin.py:d5e4fa76493b#rate_variability": {
+  "anchor": "first",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [67, 68]: density CV over 50 blocks from pos.min() to pos.max()",
+  "note": "",
+  "on_main": true,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "rf_lenses.threadA_wiener_khinchin:rate_variability"
+ },
+ "F22:rf_lenses/threadA_wiener_khinchin.py:de976eb816b0#rate_variability": {
+  "anchor": "first",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [67, 68]: density CV over 50 blocks from pos.min() to pos.max()",
+  "note": "",
+  "on_main": false,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "rf_lenses.threadA_wiener_khinchin:rate_variability"
+ },
+ "F22:rigidgate/gate_probe.py:8d5041ecccd5#sigma2": {
+  "anchor": "first",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [101]: longrange_stats -> axes.II1_sigma2_at_L after a degree-6 unfold",
+  "note": "",
+  "on_main": true,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "rigidgate.gate_probe:sigma2"
+ },
+ "F22:run_calibration.py:01206e2dec7b#per_pll_stats": {
+  "anchor": "zero",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [233]: Fano factor of PLL lock onsets in disjoint windows from sample 0; needs a PLL lock map from a driver run",
+  "note": "",
+  "on_main": true,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "UNTESTABLE_INLINE"
+ },
+ "F22:run_calibration.py:97ce6b6f28f5#per_pll_stats": {
+  "anchor": "zero",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [233]: Fano factor of PLL lock onsets in disjoint windows from sample 0; needs a PLL lock map from a driver run",
+  "note": "",
+  "on_main": false,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "UNTESTABLE_INLINE"
+ },
+ "F22:run_controls.py:12ec5d95d442#per_pll_nns": {
+  "anchor": "zero",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [72]: Fano factor of PLL lock onsets in disjoint windows from sample 0; needs a PLL lock map from a driver run",
+  "note": "",
+  "on_main": false,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "UNTESTABLE_INLINE"
+ },
+ "F22:run_controls.py:80aa659dd47d#per_pll_nns": {
+  "anchor": "zero",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [72]: Fano factor of PLL lock onsets in disjoint windows from sample 0; needs a PLL lock map from a driver run",
+  "note": "",
+  "on_main": true,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "UNTESTABLE_INLINE"
+ },
+ "F22:run_decisive.py:2341a8f32992#per_pll_stats": {
+  "anchor": "zero",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [132]: Fano factor of PLL lock onsets in disjoint windows from sample 0; needs a PLL lock map from a driver run",
+  "note": "",
+  "on_main": false,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "UNTESTABLE_INLINE"
+ },
+ "F22:run_decisive.py:983944e02324#per_pll_stats": {
+  "anchor": "zero",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [132]: Fano factor of PLL lock onsets in disjoint windows from sample 0; needs a PLL lock map from a driver run",
+  "note": "",
+  "on_main": true,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "UNTESTABLE_INLINE"
+ },
+ "F22:run_per_pll_nns.py:435852dbe900#per_pll_nns": {
+  "anchor": "zero",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [71]: Fano factor of PLL lock onsets in disjoint windows from sample 0; needs a PLL lock map from a driver run",
+  "note": "",
+  "on_main": false,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "UNTESTABLE_INLINE"
+ },
+ "F22:run_per_pll_nns.py:da0aa81795d8#per_pll_nns": {
+  "anchor": "zero",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [71]: Fano factor of PLL lock onsets in disjoint windows from sample 0; needs a PLL lock map from a driver run",
+  "note": "",
+  "on_main": true,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "UNTESTABLE_INLINE"
+ },
+ "F22:run_phase3.py:2ed7ea3bb11f#per_pll_fano_at_L1": {
+  "anchor": "zero",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [87, 103]: Fano factor of PLL lock onsets in disjoint windows from sample 0; needs a PLL lock map from a driver run",
+  "note": "",
+  "on_main": false,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "UNTESTABLE_INLINE"
+ },
+ "F22:run_phase3.py:826099b7079b#per_pll_fano_at_L1": {
+  "anchor": "zero",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [87, 103]: Fano factor of PLL lock onsets in disjoint windows from sample 0; needs a PLL lock map from a driver run",
+  "note": "",
+  "on_main": true,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "UNTESTABLE_INLINE"
+ },
+ "F22:run_primes_scaling.py:d20f2760af7a#fano_scaling_row": {
+  "anchor": "first",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [52]: inherits arithmetic_toolkit.fano_curve",
+  "note": "",
+  "on_main": true,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "A5:run_primes_scaling.py:fano_scaling_row"
+ },
+ "F22:sessionK/nns_stats.py:8ed6d91e1202#delta3": {
+  "anchor": "first",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [69]: origins linspace(lo, hi - L, 200) from the first level",
+  "note": "window starts on a linspace between data ends: a data-dependent stride (phase set depends on the span)",
+  "on_main": true,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "sessionK.nns_stats:delta3"
+ },
+ "F22:sessionK/nns_stats.py:8ed6d91e1202#number_variance": {
+  "anchor": "first",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [41, 50]: origins linspace(lo, hi - L, 400) from the first level",
+  "note": "window starts on a linspace between data ends: a data-dependent stride (phase set depends on the span)",
+  "on_main": true,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "sessionK.nns_stats:number_variance"
+ },
+ "F22:sessionK/partC_refusal_zoo.py:674c16963bf9#_density_cv": {
+  "anchor": "first",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [93, 94]: density CV over 11 bins from x[0] to x[-1]",
+  "note": "",
+  "on_main": true,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "sessionK.partC_refusal_zoo:_density_cv"
+ },
+ "F22:survey/estimators.py:dde680fb3eb2#cells_F": {
+  "anchor": "zero",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [66, 67]: 2-D counts-in-cells grid from the extent corner; T22's sealed inputs are 1-D",
+  "note": "",
+  "on_main": true,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "UNTESTABLE"
+ },
+ "F22:survey/estimators.py:dde680fb3eb2#grid_mass": {
+  "anchor": "zero",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [72, 73]: nested in cells_F; as cells_F",
+  "note": "",
+  "on_main": true,
+  "scan_hits": [],
+  "scan_lines": [],
+  "scan_review": null,
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "UNTESTABLE"
+ },
+ "F22:universality.py:68caa7dedab1#number_variance": {
+  "anchor": "first",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [126, 150, 155]: window starts arange(e[0], e[-1] - L, max(0.1 L, 1)): unit stride from the first event for L <= 10",
+  "note": "sliding windows at stride max(0.1 L, 1): unit stride from the first event for L <= 10 (one phase)",
+  "on_main": false,
+  "scan_hits": [
+   "random"
+  ],
+  "scan_lines": [
+   "number variance \u2014 Mehta, Random Matrices 3rd ed. \u00a716):",
+   "# \u03c0\u00b2/8 correction.  (Mehta, Random Matrices 3rd ed. \u00a716.)"
+  ],
+  "scan_review": "'Random Matrices' in a literature citation",
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "universality:number_variance"
+ },
+ "F22:universality.py:fde7af27f480#number_variance": {
+  "anchor": "first",
+  "clauses": {
+   "i_positional": true,
+   "ii_output_from_cells": true,
+   "iii_no_full_cell_average": true
+  },
+  "evidence": "dispositions_F22.jsonl shape_lines [134, 158, 163]: window starts arange(e[0], e[-1] - L, max(0.1 L, 1)): unit stride from the first event for L <= 10",
+  "note": "sliding windows at stride max(0.1 L, 1): unit stride from the first event for L <= 10 (one phase)",
+  "on_main": true,
+  "scan_hits": [
+   "random"
+  ],
+  "scan_lines": [
+   "number variance \u2014 Mehta, Random Matrices 3rd ed. \u00a716):",
+   "# \u03c0\u00b2/8 correction.  (Mehta, Random Matrices 3rd ed. \u00a716.)"
+  ],
+  "scan_review": "'Random Matrices' in a literature citation",
+  "tag": "lattice-sensitive: locks on rigid input",
+  "tagged": true,
+  "test": "universality:number_variance"
+ }
+}

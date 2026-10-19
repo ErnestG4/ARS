@@ -1,0 +1,2803 @@
+{
+ "about": "Round 59 scope (PATTERNS.md A9.5, step 2): which ledger claims depend on which of the 39 T22 entries.",
+ "claims": {
+  "ALLEN_PERCELL_COHERE_POP_FRAGMENT": {
+   "arithmetic_toolkit:fano_curve": [
+    "TRACED"
+   ],
+   "cross_substrate.allen_avalanche:_avalanches": [
+    "LINK",
+    "TRACED"
+   ],
+   "cross_substrate.axes:II1_sigma2_at_L": [
+    "TRACED"
+   ],
+   "cross_substrate.axes:II2_delta3_at_L": [
+    "TRACED"
+   ],
+   "cross_substrate.population_fingerprint:_avalanche_onsets": [
+    "LINK",
+    "TRACED"
+   ]
+  },
+  "ALLEN_PHASE24_REPLICATION": {
+   "arithmetic_toolkit:fano_curve": [
+    "TRACED"
+   ]
+  },
+  "ALLEN_SINGLE_SESSION_TRIAGE": {
+   "arithmetic_toolkit:fano_curve": [
+    "TRACED"
+   ]
+  },
+  "AM_FIB": {
+   "cross_substrate.axes:II1_sigma2_at_L": [
+    "TRACED"
+   ],
+   "cross_substrate.axes:II2_delta3_at_L": [
+    "TRACED"
+   ],
+   "cross_substrate.sturmian_hamiltonian_run:box_dim": [
+    "TRACED"
+   ]
+  },
+  "ARITH_POOLED_LONGRANGE_MARGINAL_ONLY": {
+   "cross_substrate.axes:II1_sigma2_at_L": [
+    "TRACED"
+   ],
+   "cross_substrate.axes:II2_delta3_at_L": [
+    "TRACED"
+   ],
+   "cross_substrate.longrange_discriminator:rate_aware_unfold": [
+    "TRACED"
+   ]
+  },
+  "BAND_INVARIANCE_7TER10": {
+   "arithmetic_toolkit:fano_curve": [
+    "TRACED"
+   ]
+  },
+  "BINANCE_BTC_RANDOM": {
+   "arithmetic_toolkit:fano_curve": [
+    "TRACED"
+   ]
+  },
+  "BRIDGE_B2B3_GAUSSIAN_PRIME_WEDGE": {
+   "bridge.observer_b:sigma2_direct_1d": [
+    "TRACED"
+   ]
+  },
+  "BRIDGE_FIX2_TWIN_SPATIAL": {
+   "bridge.observer_b:sigma2_direct_1d": [
+    "TRACED"
+   ]
+  },
+  "BRIDGE_GLUING_IDENTITY_SNR_LAW": {
+   "bridge.observer_b:sigma2_direct_1d": [
+    "TRACED"
+   ]
+  },
+  "BRIDGE_TRANSITIONS_GLUE": {
+   "bridge.observer_b:sigma2_direct_1d": [
+    "LINK",
+    "TRACED"
+   ],
+   "universality:number_variance": [
+    "TRACED"
+   ]
+  },
+  "BROCOT_SETTLED_N343_MORE_DATA": {
+   "cross_substrate.axes:II1_sigma2_at_L": [
+    "TRACED"
+   ],
+   "cross_substrate.axes:II2_delta3_at_L": [
+    "TRACED"
+   ],
+   "cross_substrate.longrange_discriminator:rate_aware_unfold": [
+    "TRACED"
+   ],
+   "lcap.policy_rederive60:sigma2_curves": [
+    "TRACED"
+   ],
+   "rigidgate.gate_probe:sigma2": [
+    "TRACED"
+   ]
+  },
+  "CROSSDOMAIN_PULSAR_33A": {
+   "arithmetic_toolkit:fano_curve": [
+    "TRACED"
+   ]
+  },
+  "CROSS_ENGINE_BOTH_ORTHOGONAL": {
+   "phase32b.per_cell_decomposition:per_cell_per_window_p7": [
+    "CITED"
+   ]
+  },
+  "CROSS_ENGINE_INDEP_AXES": {
+   "arithmetic_toolkit:fano_curve": [
+    "TRACED"
+   ]
+  },
+  "DELTA3_GROWTH_FIX_NOT_CANDIDATE": {
+   "cross_substrate.axes:II1_sigma2_at_L": [
+    "TRACED"
+   ],
+   "cross_substrate.axes:II2_delta3_at_L": [
+    "TRACED"
+   ],
+   "cross_substrate.longrange_discriminator:rate_aware_unfold": [
+    "TRACED"
+   ]
+  },
+  "DERIVFLOW_TAU_UNSAFE_USE_KSTAR": {
+   "derivflow.track0_harness:sigma2": [
+    "TRACED"
+   ]
+  },
+  "DSI_KSGUE": {
+   "arithmetic_toolkit:fano_curve": [
+    "TRACED"
+   ]
+  },
+  "ESTIMAND_CENSUS_CLOSED": {
+   "arithmetic_toolkit:fano_curve": [
+    "CITED"
+   ]
+  },
+  "ESTIMAND_PER_REALIZATION_POLICY": {
+   "cross_substrate.axes:II1_sigma2_at_L": [
+    "TRACED"
+   ],
+   "cross_substrate.axes:II2_delta3_at_L": [
+    "TRACED"
+   ],
+   "cross_substrate.longrange_discriminator:rate_aware_unfold": [
+    "TRACED"
+   ]
+  },
+  "F1F0_REPMED": {
+   "arithmetic_toolkit:fano_curve": [
+    "TRACED"
+   ]
+  },
+  "FM_BOUNDED_FITTER_RAIL": {
+   "cross_substrate.axes:II1_sigma2_at_L": [
+    "TRACED"
+   ],
+   "cross_substrate.axes:II2_delta3_at_L": [
+    "TRACED"
+   ]
+  },
+  "FM_FINDPEAKS_AUTOCORR_RHYTHM": {
+   "arithmetic_toolkit:fano_curve": [
+    "TRACED"
+   ]
+  },
+  "FM_INTEGER_SPACING_CONFOUND": {
+   "arithmetic_toolkit:fano_curve": [
+    "TRACED"
+   ]
+  },
+  "FM_ONESIDED_THRESHOLD_FAR_SIDE": {
+   "cross_substrate.axes:II1_sigma2_at_L": [
+    "TRACED"
+   ],
+   "cross_substrate.axes:II2_delta3_at_L": [
+    "TRACED"
+   ],
+   "cross_substrate.longrange_discriminator:rate_aware_unfold": [
+    "TRACED"
+   ],
+   "rigidgate.gate_probe:sigma2": [
+    "LINK",
+    "TRACED"
+   ]
+  },
+  "FM_PAIRWISE_HOLONOMY_NOT_BOUND": {
+   "fullseq.transitions_1d:sigma2": [
+    "LINK",
+    "TRACED"
+   ]
+  },
+  "FM_REPINT_RESOLUTION_COLLAPSE": {
+   "arithmetic_toolkit:fano_curve": [
+    "TRACED"
+   ]
+  },
+  "FM_REPINT_SIGNAL_LEVEL_SCALAR": {
+   "arithmetic_toolkit:fano_curve": [
+    "TRACED"
+   ]
+  },
+  "FM_SAMPLE_SIZE_BY_CLASS": {
+   "arithmetic_toolkit:fano_curve": [
+    "TRACED"
+   ]
+  },
+  "FM_SIGMAHAT_GAP_POSITION": {
+   "arithmetic_toolkit:fano_curve": [
+    "TRACED"
+   ]
+  },
+  "FM_SIGNIFICANCE_IS_WINDOW_DIAGNOSTIC": {
+   "derivflow.track0_harness:sigma2": [
+    "TRACED"
+   ]
+  },
+  "FM_THRESHOLD_UPCROSSING_TR": {
+   "arithmetic_toolkit:fano_curve": [
+    "TRACED"
+   ]
+  },
+  "FULLSEQ_HIGHER_ORDER_MEASURED": {
+   "fullseq.transitions_1d:sigma2": [
+    "TRACED"
+   ]
+  },
+  "FULLSEQ_SATURATION_MECHANISM": {
+   "fullseq.transitions_1d:sigma2": [
+    "TRACED"
+   ]
+  },
+  "FULLSEQ_UNFOLD_AFTER_POOL_RISK": {
+   "fullseq.transitions_1d:sigma2": [
+    "TRACED"
+   ]
+  },
+  "FUNGAL_INTRINSIC_CLUSTERING": {
+   "arithmetic_toolkit:fano_curve": [
+    "TRACED"
+   ]
+  },
+  "GAUSS_EISENSTEIN_RW_VARIANCE": {
+   "arithmetic_toolkit:fano_curve": [
+    "TRACED"
+   ]
+  },
+  "H1": {
+   "arithmetic_toolkit:fano_curve": [
+    "TRACED"
+   ]
+  },
+  "H2": {
+   "arithmetic_toolkit:fano_curve": [
+    "TRACED"
+   ]
+  },
+  "HOLONOMY_ADD7_ATTRIBUTION_REFUTED": {
+   "bridge.observer_b:sigma2_direct_1d": [
+    "TRACED"
+   ],
+   "holonomy.transitions:sigma2_at": [
+    "TRACED"
+   ]
+  },
+  "HOLONOMY_ADD7_UNDER_ORDERED_ESTIMATOR": {
+   "bridge.observer_b:sigma2_direct_1d": [
+    "TRACED"
+   ],
+   "holonomy.transitions:sigma2_at": [
+    "TRACED"
+   ]
+  },
+  "HOLONOMY_CENSUS_KAG": {
+   "bridge.observer_b:sigma2_direct_1d": [
+    "TRACED"
+   ],
+   "holonomy.transitions:sigma2_at": [
+    "TRACED"
+   ]
+  },
+  "HOLONOMY_OP1_SURROGATE_UNFOLD": {
+   "bridge.observer_b:sigma2_direct_1d": [
+    "TRACED"
+   ],
+   "cross_substrate.axes:II1_sigma2_at_L": [
+    "TRACED"
+   ],
+   "cross_substrate.axes:II2_delta3_at_L": [
+    "TRACED"
+   ],
+   "cross_substrate.longrange_discriminator:rate_aware_unfold": [
+    "TRACED"
+   ],
+   "holonomy.transitions:sigma2_at": [
+    "TRACED"
+   ]
+  },
+  "HOLONOMY_P1_LAW_OOS_CONFIRMED": {
+   "bridge.observer_b:sigma2_direct_1d": [
+    "TRACED"
+   ],
+   "holonomy.transitions:sigma2_at": [
+    "TRACED"
+   ]
+  },
+  "HOLONOMY_P1_UNFOLD_WINDOW": {
+   "bridge.observer_b:sigma2_direct_1d": [
+    "TRACED"
+   ],
+   "holonomy.transitions:sigma2_at": [
+    "TRACED"
+   ]
+  },
+  "IC_ARC_APPARATUS_BUILT": {
+   "arithmetic_toolkit:fano_curve": [
+    "TRACED"
+   ],
+   "cross_substrate.axes:II1_sigma2_at_L": [
+    "TRACED"
+   ],
+   "cross_substrate.axes:II2_delta3_at_L": [
+    "TRACED"
+   ],
+   "cross_substrate.longrange_discriminator:rate_aware_unfold": [
+    "TRACED"
+   ]
+  },
+  "IC_CROSS_DOMAIN_ENVELOPE": {
+   "cross_substrate.axes:II1_sigma2_at_L": [
+    "TRACED"
+   ],
+   "cross_substrate.axes:II2_delta3_at_L": [
+    "TRACED"
+   ]
+  },
+  "IC_H1_STRUCTURAL_READING_WALKED_BACK": {
+   "cross_substrate.axes:II1_sigma2_at_L": [
+    "TRACED"
+   ],
+   "cross_substrate.axes:II2_delta3_at_L": [
+    "TRACED"
+   ],
+   "cross_substrate.longrange_discriminator:rate_aware_unfold": [
+    "TRACED"
+   ]
+  },
+  "IC_QUADRANT_ORDER_BLIND": {
+   "arithmetic_toolkit:fano_curve": [
+    "TRACED"
+   ]
+  },
+  "IC_RF_AQ_MARGINAL_DOMINATED": {
+   "arithmetic_toolkit:fano_curve": [
+    "TRACED"
+   ]
+  },
+  "INVARIANCE_DUAL_GRID_GUARD": {
+   "bridge.observer_b:sigma2_direct_1d": [
+    "TRACED"
+   ],
+   "holonomy.transitions:sigma2_at": [
+    "TRACED"
+   ]
+  },
+  "KSGUEMED_UNBIASED_PROXY": {
+   "arithmetic_toolkit:fano_curve": [
+    "TRACED"
+   ],
+   "cross_substrate.axes:II1_sigma2_at_L": [
+    "TRACED"
+   ],
+   "cross_substrate.axes:II2_delta3_at_L": [
+    "TRACED"
+   ]
+  },
+  "KSTAR_CONSTRAINED_EIGENVECTOR_SEPARATION": {
+   "derivflow.track0_harness:sigma2": [
+    "TRACED"
+   ]
+  },
+  "KURAMOTO_KAXIS_IEI": {
+   "arithmetic_toolkit:fano_curve": [
+    "TRACED"
+   ]
+  },
+  "LCAP_AQ_FLOOR_ONE_SIDED": {
+   "arithmetic_toolkit:fano_curve": [
+    "TRACED"
+   ]
+  },
+  "LCAP_CAPS_FP_BINDING": {
+   "cross_substrate.axes:II1_sigma2_at_L": [
+    "TRACED"
+   ],
+   "cross_substrate.axes:II2_delta3_at_L": [
+    "TRACED"
+   ],
+   "cross_substrate.longrange_discriminator:rate_aware_unfold": [
+    "TRACED"
+   ],
+   "lcap.policy_rederive60:sigma2_curves": [
+    "LINK",
+    "TRACED"
+   ],
+   "rigidgate.gate_probe:sigma2": [
+    "TRACED"
+   ]
+  },
+  "LFN_ZEROS_NULL_BEYOND_RMT": {
+   "arithmetic_toolkit:fano_curve": [
+    "TRACED"
+   ]
+  },
+  "LIOUVILLE_NULL_ORTHO": {
+   "arithmetic_toolkit:fano_curve": [
+    "TRACED"
+   ]
+  },
+  "LLM_ATTN_TARGET_JUMPS_ARCH_DESCRIPTOR": {
+   "arithmetic_toolkit:fano_curve": [
+    "TRACED"
+   ]
+  },
+  "MERTENS_NULL_ORTHO": {
+   "arithmetic_toolkit:fano_curve": [
+    "TRACED"
+   ]
+  },
+  "NANOGRAV_STRUCTURAL_MISMATCH": {
+   "arithmetic_toolkit:fano_curve": [
+    "TRACED"
+   ]
+  },
+  "NET_DURABLE_METHOD_GAIN": {
+   "cross_substrate.axes:II1_sigma2_at_L": [
+    "TRACED"
+   ],
+   "cross_substrate.axes:II2_delta3_at_L": [
+    "TRACED"
+   ],
+   "cross_substrate.longrange_discriminator:rate_aware_unfold": [
+    "LINK",
+    "TRACED"
+   ]
+  },
+  "NET_POOLED_LONGRANGE_CAVEAT": {
+   "cross_substrate.axes:II1_sigma2_at_L": [
+    "TRACED"
+   ],
+   "cross_substrate.axes:II2_delta3_at_L": [
+    "TRACED"
+   ],
+   "cross_substrate.longrange_discriminator:rate_aware_unfold": [
+    "TRACED"
+   ]
+  },
+  "NONSTATIONARY_RATE_CAPABILITY_UNCERTAIN": {
+   "arithmetic_toolkit:fano_curve": [
+    "TRACED"
+   ]
+  },
+  "NT_INSTRUMENT_VALIDATION": {
+   "arithmetic_toolkit:fano_curve": [
+    "TRACED"
+   ]
+  },
+  "P32B_SESSION_INDEPENDENT_AXES": {
+   "arithmetic_toolkit:fano_curve": [
+    "TRACED"
+   ]
+  },
+  "P34AD_ARITH_ORTHOGONAL_SURVEY": {
+   "arithmetic_toolkit:fano_curve": [
+    "TRACED"
+   ]
+  },
+  "P34E_SARNAK_ANOMALY_REPLICATED": {
+   "arithmetic_toolkit:fano_curve": [
+    "TRACED"
+   ]
+  },
+  "P34FG_E_BIANCHI_PIPELINES": {
+   "arithmetic_toolkit:fano_curve": [
+    "TRACED"
+   ]
+  },
+  "P36_TRACK0_REGRESSION_PASS": {
+   "arithmetic_toolkit:fano_curve": [
+    "TRACED"
+   ]
+  },
+  "P36_TRACK11_CHIALVO": {
+   "arithmetic_toolkit:fano_curve": [
+    "TRACED"
+   ]
+  },
+  "P36_TRACK14_KANEKO_GCM": {
+   "arithmetic_toolkit:fano_curve": [
+    "TRACED"
+   ]
+  },
+  "P36_TRACK4_CLOSED": {
+   "arithmetic_toolkit:fano_curve": [
+    "TRACED"
+   ]
+  },
+  "P36_TRACK4_CONTINUOUS_FRONTEND": {
+   "arithmetic_toolkit:fano_curve": [
+    "TRACED"
+   ]
+  },
+  "P36_TRACK4_F1_ALPHA_INTRINSIC": {
+   "arithmetic_toolkit:fano_curve": [
+    "TRACED"
+   ]
+  },
+  "P36_TRACK4_F1_HILBERT": {
+   "arithmetic_toolkit:fano_curve": [
+    "TRACED"
+   ]
+  },
+  "P36_TRACK4_F2_KDE": {
+   "arithmetic_toolkit:fano_curve": [
+    "TRACED"
+   ]
+  },
+  "P36_UNIFYING_TAXONOMY": {
+   "arithmetic_toolkit:fano_curve": [
+    "TRACED"
+   ]
+  },
+  "PERWINDOW_DISCIPLINE": {
+   "arithmetic_toolkit:fano_curve": [
+    "TRACED"
+   ]
+  },
+  "PHASE20_BGP_POC": {
+   "arithmetic_toolkit:fano_curve": [
+    "TRACED"
+   ]
+  },
+  "PHASE21_23_26_GRB_POC": {
+   "arithmetic_toolkit:fano_curve": [
+    "TRACED"
+   ]
+  },
+  "PHASE25_GLM_FIT_CEILING": {
+   "arithmetic_toolkit:fano_curve": [
+    "TRACED"
+   ]
+  },
+  "PHASE28_H2_NOT_LOCAL": {
+   "arithmetic_toolkit:fano_curve": [
+    "TRACED"
+   ]
+  },
+  "PHASE30_KURAMOTO_NO_MECHANISM": {
+   "arithmetic_toolkit:fano_curve": [
+    "TRACED"
+   ]
+  },
+  "PHYSBIO_FIRSTPASS_CLASSIFICATIONS": {
+   "arithmetic_toolkit:fano_curve": [
+    "TRACED"
+   ]
+  },
+  "PLANAT_SCOPE": {
+   "arithmetic_toolkit:fano_curve": [
+    "TRACED"
+   ]
+  },
+  "PREAMBLE_PLL_BANK_UNUSED": {
+   "arithmetic_toolkit:fano_curve": [
+    "LINK",
+    "TRACED"
+   ]
+  },
+  "PRIMES_SIGMA_HAT": {
+   "arithmetic_toolkit:fano_curve": [
+    "TRACED"
+   ]
+  },
+  "PVC11_V1_ARS_SUITE": {
+   "arithmetic_toolkit:fano_curve": [
+    "TRACED"
+   ]
+  },
+  "QMAX200_REQUIRED": {
+   "arithmetic_toolkit:fano_curve": [
+    "TRACED"
+   ]
+  },
+  "QPO_909HZ": {
+   "arithmetic_toolkit:fano_curve": [
+    "TRACED"
+   ]
+  },
+  "R3_ARTIFACT_BASELINES": {
+   "universality:number_variance": [
+    "CITED"
+   ]
+  },
+  "RATEMATCH_DKS_RESIDUAL_LOWRATE": {
+   "arithmetic_toolkit:fano_curve": [
+    "TRACED"
+   ]
+  },
+  "RATE_SEED_DEPENDENT_SURVIVES_KSTAR": {
+   "derivflow.track0_harness:sigma2": [
+    "TRACED"
+   ]
+  },
+  "RATE_STRATIFIED_DISCIPLINE": {
+   "arithmetic_toolkit:fano_curve": [
+    "TRACED"
+   ]
+  },
+  "RECON_NEURAL_PERUNIT_MARGINAL": {
+   "arithmetic_toolkit:fano_curve": [
+    "TRACED"
+   ],
+   "cross_substrate.axes:II1_sigma2_at_L": [
+    "TRACED"
+   ],
+   "cross_substrate.axes:II2_delta3_at_L": [
+    "TRACED"
+   ],
+   "cross_substrate.longrange_discriminator:rate_aware_unfold": [
+    "TRACED"
+   ]
+  },
+  "RECON_PRINCIPLE_MARGINAL_NOT_CLASS": {
+   "arithmetic_toolkit:fano_curve": [
+    "TRACED"
+   ],
+   "cross_substrate.axes:II1_sigma2_at_L": [
+    "LINK",
+    "TRACED"
+   ],
+   "cross_substrate.axes:II2_delta3_at_L": [
+    "LINK",
+    "TRACED"
+   ],
+   "cross_substrate.longrange_discriminator:rate_aware_unfold": [
+    "TRACED"
+   ]
+  },
+  "RECON_ZETA_HYPER_RIGID": {
+   "cross_substrate.axes:II1_sigma2_at_L": [
+    "TRACED"
+   ],
+   "cross_substrate.axes:II2_delta3_at_L": [
+    "TRACED"
+   ],
+   "cross_substrate.longrange_discriminator:rate_aware_unfold": [
+    "TRACED"
+   ],
+   "rigidgate.gate_probe:sigma2": [
+    "LINK",
+    "TRACED"
+   ]
+  },
+  "RIGIDGATE_CHARACTERIZED": {
+   "cross_substrate.axes:II1_sigma2_at_L": [
+    "TRACED"
+   ],
+   "cross_substrate.axes:II2_delta3_at_L": [
+    "TRACED"
+   ],
+   "cross_substrate.longrange_discriminator:rate_aware_unfold": [
+    "TRACED"
+   ],
+   "rigidgate.gate_probe:sigma2": [
+    "TRACED"
+   ]
+  },
+  "RIGIDGATE_ONE_SIDED_CLOCK_EARNS_RIGID_GUE": {
+   "cross_substrate.axes:II1_sigma2_at_L": [
+    "TRACED"
+   ],
+   "cross_substrate.axes:II2_delta3_at_L": [
+    "TRACED"
+   ],
+   "cross_substrate.longrange_discriminator:rate_aware_unfold": [
+    "TRACED"
+   ],
+   "rigidgate.gate_probe:sigma2": [
+    "TRACED"
+   ]
+  },
+  "SINGLE_L_SIGMA2_NOT_ADVERSARY_PROOF": {
+   "cross_substrate.axes:II1_sigma2_at_L": [
+    "TRACED"
+   ],
+   "cross_substrate.axes:II2_delta3_at_L": [
+    "TRACED"
+   ],
+   "cross_substrate.longrange_discriminator:rate_aware_unfold": [
+    "TRACED"
+   ],
+   "rigidgate.gate_probe:sigma2": [
+    "TRACED"
+   ]
+  },
+  "SOLAR_INTRINSIC_RESIDUAL": {
+   "arithmetic_toolkit:fano_curve": [
+    "TRACED"
+   ]
+  },
+  "SYNTH_8CLASS_KNN": {
+   "arithmetic_toolkit:fano_curve": [
+    "TRACED"
+   ]
+  },
+  "SYNTH_PURE_CLASS_RECOVERY": {
+   "arithmetic_toolkit:fano_curve": [
+    "TRACED"
+   ]
+  },
+  "TAU_OVERPARAM_F3_WRONG_IID": {
+   "derivflow.track0_harness:sigma2": [
+    "TRACED"
+   ]
+  },
+  "TWO_ENGINE_ARCH": {
+   "arithmetic_toolkit:fano_curve": [
+    "TRACED"
+   ]
+  },
+  "V1_PUB_FRAMING_TWO_INDEPENDENT_FINDINGS": {
+   "arithmetic_toolkit:fano_curve": [
+    "TRACED"
+   ],
+   "phase32b.per_cell_decomposition:per_cell_per_window_p7": [
+    "LINK",
+    "TRACED"
+   ]
+  },
+  "V1_SIDE_CLOSURE_STATUS": {
+   "arithmetic_toolkit:fano_curve": [
+    "TRACED"
+   ],
+   "phase32b.per_cell_decomposition:per_cell_per_window_p7": [
+    "TRACED"
+   ]
+  },
+  "XSUB_FINGERPRINTS": {
+   "cross_substrate.axes:II1_sigma2_at_L": [
+    "TRACED"
+   ],
+   "cross_substrate.axes:II2_delta3_at_L": [
+    "TRACED"
+   ]
+  },
+  "ZBETA_WINDOW_DIAGNOSTIC_NOT_RESULT": {
+   "derivflow.track0_harness:sigma2": [
+    "TRACED"
+   ]
+  },
+  "ZETA_2000_GUE": {
+   "arithmetic_toolkit:fano_curve": [
+    "TRACED"
+   ]
+  }
+ },
+ "entries": {
+  "A5:arsrh/phase3_sigma2.py:sigma2": {},
+  "A5:arsrh/phase3b_curvature.py:sigma2": {},
+  "A5:arsrh/phase5c_followups.py:counts": {},
+  "A5:arsrh/phase5d_maass_gate.py:sigma2": {},
+  "A5:arsrh/phase6_r040_run.py:measure": {},
+  "A5:arsrh/phase7_exact_moments.py:sampled_var": {},
+  "A5:arsrh/scout8_intercept_collision.py:varS": {},
+  "A5:arsrh/scout9_audit_the_prediction.py:varS": {},
+  "A5:arsrh/scout_zeta_longrange_window.py:sigma2": {},
+  "A5:arsrh/taskB_falpha.py:sigma2": {},
+  "A5:run_primes_scaling.py:fano_scaling_row": {},
+  "approximability.panel_A_gate:box_dim_from_eigs": {},
+  "approximability.panel_B_cleanroom:sigma2_curve": {},
+  "approximability.panel_B_farey:window_gate": {},
+  "arithmetic_toolkit:fano_curve": {
+   "ALLEN_PERCELL_COHERE_POP_FRAGMENT": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function arithmetic_toolkit.py:joint_q_profile",
+     "function phase22a/ars_classify.py:classify",
+     "script cross_substrate/allen_depth.py",
+     "script cross_substrate/population_fingerprint.py"
+    ]
+   },
+   "ALLEN_PHASE24_REPLICATION": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function arithmetic_toolkit.py:joint_q_profile",
+     "function phase22a/ars_classify.py:classify",
+     "function phase24/run_h1.py:_classify_one",
+     "function phase24/run_per_session_h1.py:process_session",
+     "script phase24/run_per_session_h1.py:main",
+     "script phase24/run_per_session_h2.py:main",
+     "script phase24/run_sensitivity_grid.py:main"
+    ]
+   },
+   "ALLEN_SINGLE_SESSION_TRIAGE": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function arithmetic_toolkit.py:joint_q_profile",
+     "function phase22a/ars_classify.py:classify",
+     "function phase24/run_h1.py:_classify_one",
+     "script phase24/run_h1.py:main",
+     "script phase24/run_h2.py:main"
+    ]
+   },
+   "BAND_INVARIANCE_7TER10": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function arithmetic_toolkit.py:joint_q_profile"
+    ]
+   },
+   "BINANCE_BTC_RANDOM": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function arithmetic_toolkit.py:joint_q_profile",
+     "script run_phase15_cross_signal.py:main"
+    ]
+   },
+   "CROSSDOMAIN_PULSAR_33A": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "script phase33a/pilot_ars_runs.py"
+    ]
+   },
+   "CROSS_ENGINE_INDEP_AXES": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function arithmetic_toolkit.py:joint_q_profile",
+     "function phase22a/ars_classify.py:classify",
+     "function phase24/run_h1.py:_classify_one",
+     "script phase22a/h1_per_unit_ars.py",
+     "script phase24/run_per_session_h1.py"
+    ]
+   },
+   "DSI_KSGUE": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function arithmetic_toolkit.py:joint_q_profile",
+     "script phase22a/h1_per_unit_ars.py:_classify_one"
+    ]
+   },
+   "ESTIMAND_CENSUS_CLOSED": {
+    "how": [
+     "CITED"
+    ],
+    "refs": [
+     "script run_phase17_limits.py",
+     "script run_phase17_pure_recovery.py"
+    ]
+   },
+   "F1F0_REPMED": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function arithmetic_toolkit.py:joint_q_profile",
+     "function phase22a/ars_classify.py:classify",
+     "script phase22a/h1_per_unit_ars.py:_classify_one"
+    ]
+   },
+   "FM_FINDPEAKS_AUTOCORR_RHYTHM": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function arithmetic_toolkit.py:full_analysis",
+     "script run_phase13_layer_sweep.py:main"
+    ]
+   },
+   "FM_INTEGER_SPACING_CONFOUND": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function arithmetic_toolkit.py:joint_q_profile",
+     "script diagnose_phase17_sigma_saturation.py"
+    ]
+   },
+   "FM_REPINT_RESOLUTION_COLLAPSE": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function arithmetic_toolkit.py:joint_q_profile",
+     "script diagnose_phase17_sigma_saturation.py"
+    ]
+   },
+   "FM_REPINT_SIGNAL_LEVEL_SCALAR": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function arithmetic_toolkit.py:joint_q_profile",
+     "function diagnose_phase17_sigma_saturation.py:report",
+     "script diagnose_phase17_sigma_saturation.py"
+    ]
+   },
+   "FM_SAMPLE_SIZE_BY_CLASS": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function arithmetic_toolkit.py:joint_q_profile",
+     "script run_phase17_limits.py"
+    ]
+   },
+   "FM_SIGMAHAT_GAP_POSITION": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "script diagnose_phase17_sigma_saturation.py"
+    ]
+   },
+   "FM_THRESHOLD_UPCROSSING_TR": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function arithmetic_toolkit.py:joint_q_profile",
+     "function run_phase17_threshold_induction.py:measure",
+     "script run_phase17_threshold_induction.py:main"
+    ]
+   },
+   "FUNGAL_INTRINSIC_CLUSTERING": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function arithmetic_toolkit.py:joint_q_profile",
+     "function arsrh/fungal_real_detector.py:deployed_detector",
+     "script arsrh/fungal_real_detector.py:main"
+    ]
+   },
+   "GAUSS_EISENSTEIN_RW_VARIANCE": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function arithmetic_toolkit.py:joint_q_profile",
+     "function phase22a/ars_classify.py:classify",
+     "function phase34d/run_amendments.py:seed_replicate_nns",
+     "script phase34d/run_amendments.py:main",
+     "script phase34d/run_prepilot_ars.py"
+    ]
+   },
+   "H1": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function arithmetic_toolkit.py:joint_q_profile",
+     "script phase22a/h1_per_unit_ars.py:_classify_one"
+    ]
+   },
+   "H2": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function arithmetic_toolkit.py:joint_q_profile",
+     "function phase22a/ars_classify.py:classify",
+     "script phase22b/pass_e_tighten_seeds.py:main"
+    ]
+   },
+   "IC_ARC_APPARATUS_BUILT": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "script cross_substrate/quadrant_marginal_test.py:main",
+     "script cross_substrate/rf_decoy_battery.py"
+    ]
+   },
+   "IC_QUADRANT_ORDER_BLIND": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function arithmetic_toolkit.py:joint_q_profile",
+     "function cross_substrate/quadrant_marginal_test.py:assess",
+     "function cross_substrate/quadrant_marginal_test.py:quadrants_of",
+     "script cross_substrate/quadrant_marginal_test.py:main"
+    ]
+   },
+   "IC_RF_AQ_MARGINAL_DOMINATED": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function arithmetic_toolkit.py:joint_q_profile",
+     "function cross_substrate/rf_decoy_battery.py:aq_profile",
+     "function cross_substrate/rf_decoy_battery.py:calibrate_floor",
+     "function cross_substrate/rf_decoy_battery.py:run_apparatus_gate",
+     "function cross_substrate/rf_decoy_battery.py:run_ground_truth_and_decoy",
+     "script cross_substrate/aq_floor_sweep.py:main",
+     "script cross_substrate/rf_decoy_battery.py"
+    ]
+   },
+   "KSGUEMED_UNBIASED_PROXY": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function arithmetic_toolkit.py:joint_q_profile",
+     "function phase22a/ars_classify.py:classify"
+    ]
+   },
+   "KURAMOTO_KAXIS_IEI": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function arithmetic_toolkit.py:joint_q_profile",
+     "function phase22a/ars_classify.py:classify",
+     "function phase30/analysis1_K_sweep.py:_classify_one",
+     "script phase30/analysis1_K_sweep.py"
+    ]
+   },
+   "LCAP_AQ_FLOOR_ONE_SIDED": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "calibrator cross_substrate/rf_decoy_battery.py:calibrate_floor",
+     "function arithmetic_toolkit.py:joint_q_profile",
+     "function cross_substrate/aq_floor_sweep.py:detection_rate",
+     "function cross_substrate/rf_decoy_battery.py:aq_profile",
+     "function cross_substrate/rf_decoy_battery.py:run_ground_truth_and_decoy",
+     "script cross_substrate/aq_floor_sweep.py:main"
+    ]
+   },
+   "LFN_ZEROS_NULL_BEYOND_RMT": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function arithmetic_toolkit.py:joint_q_profile",
+     "function phase22a/ars_classify.py:classify",
+     "function phase34c/survey_engine.py:nns_reproduction",
+     "function phase34c/survey_engine.py:run_panel",
+     "script phase34c/run_prepilot.py:main",
+     "script phase34c/run_surveys.py:main",
+     "script phase34c/run_surveys_ec_only.py:main"
+    ]
+   },
+   "LIOUVILLE_NULL_ORTHO": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "script phase34b/run_nns_classify.py:main"
+    ]
+   },
+   "LLM_ATTN_TARGET_JUMPS_ARCH_DESCRIPTOR": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function arithmetic_toolkit.py:joint_q_profile",
+     "function run_phase17_extractor_arch_matrix.py:run_architecture_extractors",
+     "script run_phase17_extractor_arch_matrix.py:main"
+    ]
+   },
+   "MERTENS_NULL_ORTHO": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function arithmetic_toolkit.py:joint_q_profile",
+     "function phase22a/ars_classify.py:classify",
+     "function phase34a/run_nns_classify.py:classify_subset",
+     "script phase34a/run_nns_classify.py:main"
+    ]
+   },
+   "NANOGRAV_STRUCTURAL_MISMATCH": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "script phase33a/pilot_ars_runs.py"
+    ]
+   },
+   "NONSTATIONARY_RATE_CAPABILITY_UNCERTAIN": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function arithmetic_toolkit.py:joint_q_profile",
+     "function phase23/run_phase23_targeted.py:classify_subwindow",
+     "function phase23/run_phase23_targeted.py:trajectory_classify",
+     "function phase26/per_cell_surrogate.py:per_cell_surrogate",
+     "script phase26/per_cell_classify.py:main",
+     "script phase26/per_cell_surrogate.py:main"
+    ]
+   },
+   "NT_INSTRUMENT_VALIDATION": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function arithmetic_toolkit.py:joint_q_profile",
+     "script run_phase15_cross_signal.py:main",
+     "script run_phase17_real_signal_recovery.py:main"
+    ]
+   },
+   "P32B_SESSION_INDEPENDENT_AXES": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function arithmetic_toolkit.py:joint_q_profile",
+     "function phase22a/ars_classify.py:classify",
+     "function phase24/run_h1.py:_classify_one",
+     "script phase24/run_per_session_h1.py:process_session"
+    ]
+   },
+   "P34AD_ARITH_ORTHOGONAL_SURVEY": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function arithmetic_toolkit.py:joint_q_profile",
+     "function phase22a/ars_classify.py:classify",
+     "function phase34c/survey_engine.py:nns_reproduction",
+     "function phase34c/survey_engine.py:run_panel",
+     "function phase34d/run_amendments.py:seed_replicate_nns",
+     "script phase34c/run_surveys.py:main",
+     "script phase34d/run_amendments.py:main"
+    ]
+   },
+   "P34E_SARNAK_ANOMALY_REPLICATED": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "calibrator phase34f/run_pipeline_validation.py:validate",
+     "function arithmetic_toolkit.py:joint_q_profile",
+     "function phase22a/ars_classify.py:classify",
+     "function phase34e/run_nns_classification.py:run_level",
+     "script phase34e/run_nns_classification.py:main"
+    ]
+   },
+   "P34FG_E_BIANCHI_PIPELINES": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function phase22a/ars_classify.py:classify",
+     "function phase34f/run_pipeline_validation.py:validate",
+     "script phase34f/run_pipeline_validation.py:main",
+     "script phase34f/run_pipeline_validation_e.py:main"
+    ]
+   },
+   "P36_TRACK0_REGRESSION_PASS": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function arithmetic_toolkit.py:joint_q_profile",
+     "function phase35a/run_35b_diagnostic.py:cell_row",
+     "function phase36/track0_regression.py:item1_ids_leg",
+     "function phase36/track0_regression.py:item2_zoo_gap",
+     "function phase36/track0_regression.py:item3_nfp",
+     "script phase36/track0_regression.py:main"
+    ]
+   },
+   "P36_TRACK11_CHIALVO": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function arithmetic_toolkit.py:joint_q_profile",
+     "function cross_substrate/chialvo_calibrate.py:chialvo_trajectory",
+     "function cross_substrate/chialvo_calibrate.py:run_detection",
+     "function cross_substrate/chialvo_calibrate.py:run_nfp",
+     "script cross_substrate/chialvo_calibrate.py:main"
+    ]
+   },
+   "P36_TRACK14_KANEKO_GCM": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function arithmetic_toolkit.py:joint_q_profile",
+     "function phase36/kaneko_gcm.py:instrument",
+     "function phase36/kaneko_gcm.py:snapshot_fingerprint",
+     "script phase36/kaneko_gcm.py"
+    ]
+   },
+   "P36_TRACK4_CLOSED": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "script phase36/track4_frontend.py:main"
+    ]
+   },
+   "P36_TRACK4_CONTINUOUS_FRONTEND": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function phase36/track4_frontend.py:f1_readout",
+     "function phase36/track4_frontend.py:f1_run",
+     "script phase36/track4_frontend.py:main"
+    ]
+   },
+   "P36_TRACK4_F1_ALPHA_INTRINSIC": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "script phase36/track4_frontend.py:f1_run"
+    ]
+   },
+   "P36_TRACK4_F1_HILBERT": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function phase36/track4_frontend.py:f1_readout",
+     "function phase36/track4_frontend.py:f1_run",
+     "script phase36/track4_frontend.py:main"
+    ]
+   },
+   "P36_TRACK4_F2_KDE": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "script phase36/track4_frontend.py:main"
+    ]
+   },
+   "P36_UNIFYING_TAXONOMY": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function phase36/kaneko_gcm.py:snapshot_fingerprint",
+     "script phase36/kaneko_gcm.py",
+     "script phase36/kuramoto_clustering_recheck.py",
+     "script phase36/track4_frontend.py:main"
+    ]
+   },
+   "PERWINDOW_DISCIPLINE": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "script phase31b/h2_per_window_surrogate.py"
+    ]
+   },
+   "PHASE20_BGP_POC": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "script run_phase20_classification.py:main"
+    ]
+   },
+   "PHASE21_23_26_GRB_POC": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "script phase26/run_phase26.py"
+    ]
+   },
+   "PHASE25_GLM_FIT_CEILING": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "script phase25/run_phase25.py"
+    ]
+   },
+   "PHASE28_H2_NOT_LOCAL": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function arithmetic_toolkit.py:joint_q_profile",
+     "function phase22a/ars_classify.py:classify",
+     "script phase27/analysis3_spatial_scale.py",
+     "script phase28/analysis1_spatial_scale_neuropixels.py"
+    ]
+   },
+   "PHASE30_KURAMOTO_NO_MECHANISM": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function arithmetic_toolkit.py:joint_q_profile",
+     "function phase22a/ars_classify.py:classify",
+     "function phase22a/h2_population.py:_classify_recording",
+     "script phase22a/h2_population.py",
+     "script phase30/analysis1_K_sweep.py",
+     "script phase30/analysis2_Ksigma_phase_space.py",
+     "script phase36/falsification_calibrator.py",
+     "script phase36/kuramoto_snapshot_repulsion.py"
+    ]
+   },
+   "PHYSBIO_FIRSTPASS_CLASSIFICATIONS": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function arithmetic_toolkit.py:full_analysis",
+     "function arithmetic_toolkit.py:joint_q_profile",
+     "script run_phase13_solar.py",
+     "script run_phase15_cross_signal.py:main",
+     "script run_phase9.py"
+    ]
+   },
+   "PLANAT_SCOPE": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "script run_phase12_planat.py"
+    ]
+   },
+   "PREAMBLE_PLL_BANK_UNUSED": {
+    "how": [
+     "LINK",
+     "TRACED"
+    ],
+    "refs": [
+     "F22:arithmetic_toolkit.py:cd28b4e3d540#_F_at",
+     "F22:arithmetic_toolkit.py:cd28b4e3d540#fano_curve",
+     "function arithmetic_toolkit.py:joint_q_profile",
+     "script arithmetic_toolkit.py"
+    ]
+   },
+   "PRIMES_SIGMA_HAT": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function arithmetic_toolkit.py:joint_q_profile",
+     "script run_phase17_real_signal_recovery.py:main"
+    ]
+   },
+   "PVC11_V1_ARS_SUITE": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function arithmetic_toolkit.py:joint_q_profile",
+     "function phase22a/ars_classify.py:classify",
+     "function phase22a/h1_per_unit_ars.py:_classify_one",
+     "script phase22a/h1_per_unit_ars.py:main",
+     "script phase22a/h2_population.py",
+     "script phase22b/pass_e_tighten_seeds.py:main"
+    ]
+   },
+   "QMAX200_REQUIRED": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function arithmetic_toolkit.py:joint_q_profile"
+    ]
+   },
+   "QPO_909HZ": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function arithmetic_toolkit.py:joint_q_profile"
+    ]
+   },
+   "RATEMATCH_DKS_RESIDUAL_LOWRATE": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function arithmetic_toolkit.py:joint_q_profile",
+     "function phase22a/ars_classify.py:classify",
+     "script phase30/analysis2_Ksigma_phase_space.py"
+    ]
+   },
+   "RATE_STRATIFIED_DISCIPLINE": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function arithmetic_toolkit.py:joint_q_profile",
+     "function phase22a/ars_classify.py:classify",
+     "script phase22a/h1_per_unit_ars.py"
+    ]
+   },
+   "RECON_NEURAL_PERUNIT_MARGINAL": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function arithmetic_toolkit.py:joint_q_profile",
+     "function phase22a/ars_classify.py:classify",
+     "function phase22a/h1_per_unit_ars.py:_classify_one",
+     "script phase22a/h1_per_unit_ars.py:main"
+    ]
+   },
+   "RECON_PRINCIPLE_MARGINAL_NOT_CLASS": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function arithmetic_toolkit.py:joint_q_profile",
+     "function cross_substrate/quadrant_marginal_test.py:quadrants_of",
+     "script cross_substrate/quadrant_marginal_test.py:assess",
+     "script cross_substrate/rf_decoy_battery.py"
+    ]
+   },
+   "SOLAR_INTRINSIC_RESIDUAL": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function arithmetic_toolkit.py:joint_q_profile"
+    ]
+   },
+   "SYNTH_8CLASS_KNN": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function arithmetic_toolkit.py:joint_q_profile",
+     "script run_phase15_calibrators.py:main",
+     "threshold run_phase15_calibrators.py:main"
+    ]
+   },
+   "SYNTH_PURE_CLASS_RECOVERY": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function arithmetic_toolkit.py:joint_q_profile",
+     "script run_phase17_limits.py:main",
+     "script run_phase17_pure_recovery.py:main",
+     "threshold run_phase17_pure_recovery.py:main"
+    ]
+   },
+   "TWO_ENGINE_ARCH": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function arithmetic_toolkit.py:joint_q_profile",
+     "script phase31b/sensitivity.py"
+    ]
+   },
+   "V1_PUB_FRAMING_TWO_INDEPENDENT_FINDINGS": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function phase22a/ars_classify.py:classify"
+    ]
+   },
+   "V1_SIDE_CLOSURE_STATUS": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "script phase28/analysis1_spatial_scale_neuropixels.py"
+    ]
+   },
+   "ZETA_2000_GUE": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function arithmetic_toolkit.py:full_analysis",
+     "function arithmetic_toolkit.py:joint_q_profile",
+     "script run_phase15_cross_signal.py:main",
+     "script run_phase9.py",
+     "script run_phase9_extended.py"
+    ]
+   }
+  },
+  "bridge.observer_b:sigma2_direct_1d": {
+   "BRIDGE_B2B3_GAUSSIAN_PRIME_WEDGE": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function bridge/observer_b.py:WedgeWindow"
+    ]
+   },
+   "BRIDGE_FIX2_TWIN_SPATIAL": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function bridge/observer_b.py:WedgeWindow"
+    ]
+   },
+   "BRIDGE_GLUING_IDENTITY_SNR_LAW": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "script bridge/pilot2_gluing.py"
+    ]
+   },
+   "BRIDGE_TRANSITIONS_GLUE": {
+    "how": [
+     "LINK",
+     "TRACED"
+    ],
+    "refs": [
+     "F22:bridge/observer_b.py:79111f7e88ed#sigma2_direct_1d",
+     "function bridge/observer_b.py:sigma2_direct_1d",
+     "script bridge/run_bridge_a.py"
+    ]
+   },
+   "HOLONOMY_ADD7_ATTRIBUTION_REFUTED": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "script holonomy/run_p1_absorption_test.py",
+     "statistic holonomy/transitions.py:sigma2_at"
+    ]
+   },
+   "HOLONOMY_ADD7_UNDER_ORDERED_ESTIMATOR": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function holonomy/ridge_stageA.py:measure",
+     "script holonomy/p1_degree_diagnostic.py:main",
+     "script holonomy/ridge_stageA.py:main",
+     "script holonomy/ridge_stageB.py:main"
+    ]
+   },
+   "HOLONOMY_CENSUS_KAG": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function holonomy/kag_holonomy.py:null_1d",
+     "function holonomy/kag_holonomy.py:null_2d",
+     "function holonomy/kag_holonomy.py:null_survey_dialect",
+     "function holonomy/kag_holonomy.py:red_p1",
+     "script holonomy/kag_holonomy.py:main",
+     "threshold holonomy/kag_holonomy.py"
+    ]
+   },
+   "HOLONOMY_OP1_SURROGATE_UNFOLD": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "script holonomy/run_opt.py:op1",
+     "statistic holonomy/transitions.py:sigma2_at"
+    ]
+   },
+   "HOLONOMY_P1_LAW_OOS_CONFIRMED": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "script holonomy/run_p1_absorption_test.py",
+     "statistic holonomy/transitions.py:sigma2_at"
+    ]
+   },
+   "HOLONOMY_P1_UNFOLD_WINDOW": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function holonomy/run_p1.py:synth_leg",
+     "function holonomy/run_p1.py:zeta_leg",
+     "script holonomy/run_p1.py:main",
+     "statistic holonomy/transitions.py:sigma2_at"
+    ]
+   },
+   "INVARIANCE_DUAL_GRID_GUARD": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function holonomy/invariance_demo.py:measure_row",
+     "script holonomy/invariance_demo.py:main"
+    ]
+   }
+  },
+  "cross_substrate.allen_avalanche:_avalanches": {
+   "ALLEN_PERCELL_COHERE_POP_FRAGMENT": {
+    "how": [
+     "LINK",
+     "TRACED"
+    ],
+    "refs": [
+     "F22:cross_substrate/allen_avalanche.py:ad8ff5ebcf68#_avalanches",
+     "script cross_substrate/allen_avalanche.py"
+    ]
+   }
+  },
+  "cross_substrate.axes:II1_sigma2_at_L": {
+   "ALLEN_PERCELL_COHERE_POP_FRAGMENT": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function cross_substrate/population_fingerprint.py:_fp",
+     "script cross_substrate/population_fingerprint.py"
+    ]
+   },
+   "AM_FIB": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "script cross_substrate/am_confluence.py:_fingerprint"
+    ]
+   },
+   "ARITH_POOLED_LONGRANGE_MARGINAL_ONLY": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function cross_substrate/longrange_audit.py:_row",
+     "function cross_substrate/longrange_discriminator.py:_reference_ensembles",
+     "function cross_substrate/longrange_discriminator.py:longrange_verdict",
+     "script cross_substrate/longrange_audit.py:main",
+     "statistic cross_substrate/axes.py:II1_sigma2_at_L"
+    ]
+   },
+   "BROCOT_SETTLED_N343_MORE_DATA": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function lcap/policy_n_dependence.py:discrimination_L_at",
+     "script lcap/policy_n_dependence.py:main",
+     "script lcap/policy_rederive60.py:main"
+    ]
+   },
+   "DELTA3_GROWTH_FIX_NOT_CANDIDATE": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function rigidgate/delta3_short_lever.py:d3_pair",
+     "function rigidgate/delta3_short_lever.py:sample",
+     "function rigidgate/gate_probe.py:delta3",
+     "script rigidgate/delta3_short_lever.py:main"
+    ]
+   },
+   "ESTIMAND_PER_REALIZATION_POLICY": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function cross_substrate/longrange_discriminator.py:validate_rate_unfold"
+    ]
+   },
+   "FM_BOUNDED_FITTER_RAIL": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function cross_substrate/phase2b_recompute.py:_matched_axes",
+     "script cross_substrate/phase2b_recompute.py:recompute_pvc11"
+    ]
+   },
+   "FM_ONESIDED_THRESHOLD_FAR_SIDE": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function cross_substrate/longrange_discriminator.py:_reference_ensembles",
+     "function rigidgate/gate_probe.py:bands",
+     "function rigidgate/gate_probe.py:sigma2",
+     "script rigidgate/kag_gate.py",
+     "script rigidgate/run_gate.py"
+    ]
+   },
+   "HOLONOMY_OP1_SURROGATE_UNFOLD": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function cross_substrate/longrange_discriminator.py:_reference_ensembles",
+     "function cross_substrate/longrange_discriminator.py:longrange_stats",
+     "script holonomy/op1_correctness.py:main",
+     "script holonomy/op1_materiality.py:main"
+    ]
+   },
+   "IC_ARC_APPARATUS_BUILT": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function cross_substrate/longrange_discriminator.py:longrange_verdict",
+     "function cross_substrate/trial_psth_unfold.py:decoy_battery"
+    ]
+   },
+   "IC_CROSS_DOMAIN_ENVELOPE": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "script cross_substrate/comcat_port.py"
+    ]
+   },
+   "IC_H1_STRUCTURAL_READING_WALKED_BACK": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function cross_substrate/longrange_allen_audit.py:collect",
+     "function cross_substrate/longrange_discriminator.py:longrange_verdict",
+     "function cross_substrate/trial_psth_unfold.py:decoy_battery",
+     "script cross_substrate/longrange_allen_audit.py:main",
+     "script cross_substrate/longrange_allen_psth_audit.py:main",
+     "statistic cross_substrate/axes.py:II1_sigma2_at_L"
+    ]
+   },
+   "KSGUEMED_UNBIASED_PROXY": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "script cross_substrate/phase2b_recompute.py"
+    ]
+   },
+   "LCAP_CAPS_FP_BINDING": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function lcap/policy_rederive60.py:sigma2_curves",
+     "script lcap/policy_rederive60.py:main",
+     "statistic rigidgate/gate_probe.py:sigma2"
+    ]
+   },
+   "NET_DURABLE_METHOD_GAIN": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "script cross_substrate/longrange_discriminator.py",
+     "script cross_substrate/trial_psth_unfold.py"
+    ]
+   },
+   "NET_POOLED_LONGRANGE_CAVEAT": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "script cross_substrate/longrange_audit.py:main"
+    ]
+   },
+   "RECON_NEURAL_PERUNIT_MARGINAL": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function cross_substrate/longrange_allen_audit.py:collect",
+     "function cross_substrate/longrange_discriminator.py:longrange_verdict",
+     "function cross_substrate/longrange_discriminator.py:unfolding_sensitivity",
+     "script cross_substrate/longrange_allen_audit.py:main",
+     "script cross_substrate/longrange_neural_audit.py:main"
+    ]
+   },
+   "RECON_PRINCIPLE_MARGINAL_NOT_CLASS": {
+    "how": [
+     "LINK",
+     "TRACED"
+    ],
+    "refs": [
+     "F22:cross_substrate/axes.py:bf93e37d699a#II1_sigma2_at_L",
+     "function cross_substrate/axes.py:II1_sigma2_at_L",
+     "function cross_substrate/longrange_discriminator.py:_reference_ensembles",
+     "function cross_substrate/longrange_discriminator.py:longrange_verdict",
+     "script cross_substrate/longrange_audit.py:main",
+     "script cross_substrate/longrange_discriminator.py:validate"
+    ]
+   },
+   "RECON_ZETA_HYPER_RIGID": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function cross_substrate/longrange_discriminator.py:longrange_stats",
+     "function rigidgate/gate_probe.py:bands",
+     "function rigidgate/gate_probe.py:sigma2",
+     "script lcap/policy.py:main",
+     "script lcap/run_lcap.py",
+     "script lcap/validity.py:main",
+     "script lcap/zoo_validate.py"
+    ]
+   },
+   "RIGIDGATE_CHARACTERIZED": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function cross_substrate/longrange_discriminator.py:_reference_ensembles",
+     "function rigidgate/gate_probe.py:bands",
+     "function rigidgate/gate_probe.py:decoy_sample",
+     "script rigidgate/run_gate.py",
+     "statistic rigidgate/gate_probe.py:sigma2"
+    ]
+   },
+   "RIGIDGATE_ONE_SIDED_CLOCK_EARNS_RIGID_GUE": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function cross_substrate/longrange_discriminator.py:longrange_verdict",
+     "function rigidgate/gate_probe.py:bands",
+     "script rigidgate/kag_gate.py:main",
+     "script rigidgate/run_gate.py",
+     "statistic rigidgate/gate_probe.py:sigma2"
+    ]
+   },
+   "SINGLE_L_SIGMA2_NOT_ADVERSARY_PROOF": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "script rigidgate/run_gate.py",
+     "statistic rigidgate/gate_probe.py:sigma2"
+    ]
+   },
+   "XSUB_FINGERPRINTS": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function cross_substrate/axes.py:compute_family_II"
+    ]
+   }
+  },
+  "cross_substrate.axes:II2_delta3_at_L": {
+   "ALLEN_PERCELL_COHERE_POP_FRAGMENT": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function cross_substrate/population_fingerprint.py:_fp",
+     "script cross_substrate/population_fingerprint.py"
+    ]
+   },
+   "AM_FIB": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "script cross_substrate/am_confluence.py:_fingerprint"
+    ]
+   },
+   "ARITH_POOLED_LONGRANGE_MARGINAL_ONLY": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function cross_substrate/longrange_audit.py:_row",
+     "function cross_substrate/longrange_discriminator.py:_reference_ensembles",
+     "function cross_substrate/longrange_discriminator.py:longrange_verdict",
+     "script cross_substrate/longrange_audit.py:main",
+     "statistic cross_substrate/axes.py:II2_delta3_at_L"
+    ]
+   },
+   "BROCOT_SETTLED_N343_MORE_DATA": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function lcap/policy_n_dependence.py:discrimination_L_at",
+     "script lcap/policy_n_dependence.py:main",
+     "script lcap/policy_rederive60.py:main"
+    ]
+   },
+   "DELTA3_GROWTH_FIX_NOT_CANDIDATE": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function rigidgate/delta3_short_lever.py:d3_pair",
+     "function rigidgate/delta3_short_lever.py:sample",
+     "function rigidgate/gate_probe.py:delta3",
+     "script rigidgate/delta3_short_lever.py:main"
+    ]
+   },
+   "ESTIMAND_PER_REALIZATION_POLICY": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function cross_substrate/longrange_discriminator.py:validate_rate_unfold"
+    ]
+   },
+   "FM_BOUNDED_FITTER_RAIL": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function cross_substrate/phase2b_recompute.py:_matched_axes",
+     "script cross_substrate/phase2b_recompute.py:recompute_pvc11"
+    ]
+   },
+   "FM_ONESIDED_THRESHOLD_FAR_SIDE": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function cross_substrate/longrange_discriminator.py:_reference_ensembles",
+     "function rigidgate/gate_probe.py:bands",
+     "function rigidgate/gate_probe.py:sigma2",
+     "script rigidgate/kag_gate.py",
+     "script rigidgate/run_gate.py"
+    ]
+   },
+   "HOLONOMY_OP1_SURROGATE_UNFOLD": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function cross_substrate/longrange_discriminator.py:_reference_ensembles",
+     "function cross_substrate/longrange_discriminator.py:longrange_stats",
+     "script holonomy/op1_correctness.py:main",
+     "script holonomy/op1_materiality.py:main"
+    ]
+   },
+   "IC_ARC_APPARATUS_BUILT": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function cross_substrate/longrange_discriminator.py:longrange_verdict",
+     "function cross_substrate/trial_psth_unfold.py:decoy_battery"
+    ]
+   },
+   "IC_CROSS_DOMAIN_ENVELOPE": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "script cross_substrate/comcat_port.py"
+    ]
+   },
+   "IC_H1_STRUCTURAL_READING_WALKED_BACK": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function cross_substrate/longrange_allen_audit.py:collect",
+     "function cross_substrate/longrange_discriminator.py:longrange_verdict",
+     "function cross_substrate/trial_psth_unfold.py:decoy_battery",
+     "script cross_substrate/longrange_allen_audit.py:main",
+     "script cross_substrate/longrange_allen_psth_audit.py:main"
+    ]
+   },
+   "KSGUEMED_UNBIASED_PROXY": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "script cross_substrate/phase2b_recompute.py"
+    ]
+   },
+   "LCAP_CAPS_FP_BINDING": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function lcap/policy_rederive60.py:sigma2_curves",
+     "script lcap/policy_rederive60.py:main",
+     "statistic rigidgate/gate_probe.py:sigma2"
+    ]
+   },
+   "NET_DURABLE_METHOD_GAIN": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "script cross_substrate/longrange_discriminator.py",
+     "script cross_substrate/trial_psth_unfold.py"
+    ]
+   },
+   "NET_POOLED_LONGRANGE_CAVEAT": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "script cross_substrate/longrange_audit.py:main"
+    ]
+   },
+   "RECON_NEURAL_PERUNIT_MARGINAL": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function cross_substrate/longrange_allen_audit.py:collect",
+     "function cross_substrate/longrange_discriminator.py:longrange_verdict",
+     "function cross_substrate/longrange_discriminator.py:unfolding_sensitivity",
+     "script cross_substrate/longrange_allen_audit.py:main",
+     "script cross_substrate/longrange_neural_audit.py:main"
+    ]
+   },
+   "RECON_PRINCIPLE_MARGINAL_NOT_CLASS": {
+    "how": [
+     "LINK",
+     "TRACED"
+    ],
+    "refs": [
+     "F22:cross_substrate/axes.py:bf93e37d699a#II2_delta3_at_L",
+     "function cross_substrate/axes.py:II2_delta3_at_L",
+     "function cross_substrate/longrange_discriminator.py:_reference_ensembles",
+     "function cross_substrate/longrange_discriminator.py:longrange_verdict",
+     "script cross_substrate/longrange_audit.py:main",
+     "script cross_substrate/longrange_discriminator.py:validate"
+    ]
+   },
+   "RECON_ZETA_HYPER_RIGID": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function cross_substrate/longrange_discriminator.py:longrange_stats",
+     "function rigidgate/gate_probe.py:bands",
+     "function rigidgate/gate_probe.py:sigma2",
+     "script lcap/policy.py:main",
+     "script lcap/run_lcap.py",
+     "script lcap/validity.py:main",
+     "script lcap/zoo_validate.py"
+    ]
+   },
+   "RIGIDGATE_CHARACTERIZED": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function cross_substrate/longrange_discriminator.py:_reference_ensembles",
+     "function rigidgate/gate_probe.py:bands",
+     "function rigidgate/gate_probe.py:decoy_sample",
+     "script rigidgate/run_gate.py",
+     "statistic rigidgate/gate_probe.py:sigma2"
+    ]
+   },
+   "RIGIDGATE_ONE_SIDED_CLOCK_EARNS_RIGID_GUE": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function cross_substrate/longrange_discriminator.py:longrange_verdict",
+     "function rigidgate/gate_probe.py:bands",
+     "script rigidgate/kag_gate.py:main",
+     "script rigidgate/run_gate.py",
+     "statistic rigidgate/gate_probe.py:sigma2"
+    ]
+   },
+   "SINGLE_L_SIGMA2_NOT_ADVERSARY_PROOF": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "script rigidgate/run_gate.py",
+     "statistic rigidgate/gate_probe.py:sigma2"
+    ]
+   },
+   "XSUB_FINGERPRINTS": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function cross_substrate/axes.py:compute_family_II"
+    ]
+   }
+  },
+  "cross_substrate.dimension_theory_check:box_counts": {},
+  "cross_substrate.longrange_discriminator:rate_aware_unfold": {
+   "ARITH_POOLED_LONGRANGE_MARGINAL_ONLY": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function cross_substrate/longrange_audit.py:_row",
+     "function cross_substrate/longrange_discriminator.py:_reference_ensembles",
+     "function cross_substrate/longrange_discriminator.py:longrange_verdict",
+     "script cross_substrate/longrange_audit.py:main"
+    ]
+   },
+   "BROCOT_SETTLED_N343_MORE_DATA": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function lcap/policy_n_dependence.py:discrimination_L_at",
+     "script lcap/policy_n_dependence.py:main",
+     "script lcap/policy_rederive60.py:main"
+    ]
+   },
+   "DELTA3_GROWTH_FIX_NOT_CANDIDATE": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function rigidgate/delta3_short_lever.py:d3_pair",
+     "function rigidgate/delta3_short_lever.py:sample",
+     "function rigidgate/gate_probe.py:delta3",
+     "script rigidgate/delta3_short_lever.py:main"
+    ]
+   },
+   "ESTIMAND_PER_REALIZATION_POLICY": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function cross_substrate/longrange_discriminator.py:validate_rate_unfold"
+    ]
+   },
+   "FM_ONESIDED_THRESHOLD_FAR_SIDE": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function cross_substrate/longrange_discriminator.py:_reference_ensembles",
+     "function rigidgate/gate_probe.py:bands",
+     "function rigidgate/gate_probe.py:sigma2",
+     "script rigidgate/kag_gate.py",
+     "script rigidgate/run_gate.py"
+    ]
+   },
+   "HOLONOMY_OP1_SURROGATE_UNFOLD": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function cross_substrate/longrange_discriminator.py:_reference_ensembles",
+     "function cross_substrate/longrange_discriminator.py:longrange_stats",
+     "script holonomy/op1_correctness.py:main",
+     "script holonomy/op1_materiality.py:main"
+    ]
+   },
+   "IC_ARC_APPARATUS_BUILT": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function cross_substrate/longrange_discriminator.py:longrange_verdict",
+     "function cross_substrate/trial_psth_unfold.py:decoy_battery"
+    ]
+   },
+   "IC_H1_STRUCTURAL_READING_WALKED_BACK": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function cross_substrate/longrange_allen_audit.py:collect",
+     "function cross_substrate/longrange_discriminator.py:longrange_verdict",
+     "function cross_substrate/trial_psth_unfold.py:decoy_battery",
+     "script cross_substrate/longrange_allen_audit.py:main",
+     "script cross_substrate/longrange_allen_psth_audit.py:main"
+    ]
+   },
+   "LCAP_CAPS_FP_BINDING": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function lcap/policy_rederive60.py:sigma2_curves",
+     "script lcap/policy_rederive60.py:main",
+     "statistic rigidgate/gate_probe.py:sigma2"
+    ]
+   },
+   "NET_DURABLE_METHOD_GAIN": {
+    "how": [
+     "LINK",
+     "TRACED"
+    ],
+    "refs": [
+     "F22:cross_substrate/longrange_discriminator.py:e80c28006bd4#rate_aware_unfold",
+     "script cross_substrate/longrange_discriminator.py",
+     "script cross_substrate/trial_psth_unfold.py"
+    ]
+   },
+   "NET_POOLED_LONGRANGE_CAVEAT": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "script cross_substrate/longrange_audit.py:main"
+    ]
+   },
+   "RECON_NEURAL_PERUNIT_MARGINAL": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function cross_substrate/longrange_allen_audit.py:collect",
+     "function cross_substrate/longrange_discriminator.py:longrange_verdict",
+     "function cross_substrate/longrange_discriminator.py:unfolding_sensitivity",
+     "script cross_substrate/longrange_allen_audit.py:main",
+     "script cross_substrate/longrange_neural_audit.py:main"
+    ]
+   },
+   "RECON_PRINCIPLE_MARGINAL_NOT_CLASS": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function cross_substrate/longrange_discriminator.py:_reference_ensembles",
+     "function cross_substrate/longrange_discriminator.py:longrange_verdict",
+     "script cross_substrate/longrange_audit.py:main",
+     "script cross_substrate/longrange_discriminator.py:validate"
+    ]
+   },
+   "RECON_ZETA_HYPER_RIGID": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function cross_substrate/longrange_discriminator.py:longrange_stats",
+     "function rigidgate/gate_probe.py:bands",
+     "function rigidgate/gate_probe.py:sigma2",
+     "script lcap/policy.py:main",
+     "script lcap/run_lcap.py",
+     "script lcap/validity.py:main",
+     "script lcap/zoo_validate.py"
+    ]
+   },
+   "RIGIDGATE_CHARACTERIZED": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function cross_substrate/longrange_discriminator.py:_reference_ensembles",
+     "function rigidgate/gate_probe.py:bands",
+     "function rigidgate/gate_probe.py:decoy_sample",
+     "script rigidgate/run_gate.py",
+     "statistic rigidgate/gate_probe.py:sigma2"
+    ]
+   },
+   "RIGIDGATE_ONE_SIDED_CLOCK_EARNS_RIGID_GUE": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function cross_substrate/longrange_discriminator.py:longrange_verdict",
+     "function rigidgate/gate_probe.py:bands",
+     "script rigidgate/kag_gate.py:main",
+     "script rigidgate/run_gate.py",
+     "statistic rigidgate/gate_probe.py:sigma2"
+    ]
+   },
+   "SINGLE_L_SIGMA2_NOT_ADVERSARY_PROOF": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "script rigidgate/run_gate.py",
+     "statistic rigidgate/gate_probe.py:sigma2"
+    ]
+   }
+  },
+  "cross_substrate.population_fingerprint:_avalanche_onsets": {
+   "ALLEN_PERCELL_COHERE_POP_FRAGMENT": {
+    "how": [
+     "LINK",
+     "TRACED"
+    ],
+    "refs": [
+     "F22:cross_substrate/population_fingerprint.py:accf94aaaaf9#_avalanche_onsets",
+     "function cross_substrate/population_fingerprint.py:_avalanche_onsets",
+     "script cross_substrate/population_fingerprint.py"
+    ]
+   }
+  },
+  "cross_substrate.sturmian_hamiltonian_run:box_counts": {},
+  "cross_substrate.sturmian_hamiltonian_run:box_dim": {
+   "AM_FIB": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "script cross_substrate/am_confluence.py:_fingerprint"
+    ]
+   }
+  },
+  "derivflow.track0_harness:sigma2": {
+   "DERIVFLOW_TAU_UNSAFE_USE_KSTAR": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "threshold derivflow/science_rate_question.py:KSTAR_LEVEL"
+    ]
+   },
+   "FM_SIGNIFICANCE_IS_WINDOW_DIAGNOSTIC": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function derivflow/stage3c_window_surface_alln.py:_one",
+     "script derivflow/stage3c_window_surface_alln.py"
+    ]
+   },
+   "KSTAR_CONSTRAINED_EIGENVECTOR_SEPARATION": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function derivflow/science_rate_question.py:one_flow"
+    ]
+   },
+   "RATE_SEED_DEPENDENT_SURVIVES_KSTAR": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function derivflow/science_rate_question.py:one_flow",
+     "function derivflow/stage3c_window_surface_alln.py:_one",
+     "script derivflow/stage3c_window_surface_alln.py"
+    ]
+   },
+   "TAU_OVERPARAM_F3_WRONG_IID": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function derivflow/science_rate_question.py:one_flow"
+    ]
+   },
+   "ZBETA_WINDOW_DIAGNOSTIC_NOT_RESULT": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function derivflow/science_rate_question.py:one_flow",
+     "script derivflow/stage3c_window_surface_alln.py",
+     "script derivflow/zbeta_correlated_error.py"
+    ]
+   }
+  },
+  "extractors:extract_modular_bin_events": {},
+  "fullseq.transitions_1d:sigma2": {
+   "FM_PAIRWISE_HOLONOMY_NOT_BOUND": {
+    "how": [
+     "LINK",
+     "TRACED"
+    ],
+    "refs": [
+     "F22:fullseq/transitions_1d.py:bfd368c91ae6#sigma2",
+     "function fullseq/transitions_1d.py:sigma2",
+     "script fullseq/subadditivity_test.py:main"
+    ]
+   },
+   "FULLSEQ_HIGHER_ORDER_MEASURED": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "script fullseq/run_fullseq.py",
+     "statistic fullseq/transitions_1d.py:sigma2"
+    ]
+   },
+   "FULLSEQ_SATURATION_MECHANISM": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "script fullseq/regime_law.py:main",
+     "script fullseq/subadditivity_test.py:main",
+     "statistic fullseq/transitions_1d.py:sigma2"
+    ]
+   },
+   "FULLSEQ_UNFOLD_AFTER_POOL_RISK": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function fullseq/regime_law.py:measure",
+     "script fullseq/regime_law.py:main",
+     "script fullseq/subadditivity_test.py:main"
+    ]
+   }
+  },
+  "holonomy.transitions:sigma2_at": {
+   "HOLONOMY_ADD7_ATTRIBUTION_REFUTED": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "script holonomy/run_p1_absorption_test.py",
+     "statistic holonomy/transitions.py:sigma2_at"
+    ]
+   },
+   "HOLONOMY_ADD7_UNDER_ORDERED_ESTIMATOR": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function holonomy/ridge_stageA.py:measure",
+     "script holonomy/p1_degree_diagnostic.py:main",
+     "script holonomy/ridge_stageA.py:main",
+     "script holonomy/ridge_stageB.py:main"
+    ]
+   },
+   "HOLONOMY_CENSUS_KAG": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function holonomy/kag_holonomy.py:null_1d",
+     "function holonomy/kag_holonomy.py:null_2d",
+     "function holonomy/kag_holonomy.py:null_survey_dialect",
+     "function holonomy/kag_holonomy.py:red_p1",
+     "script holonomy/kag_holonomy.py:main",
+     "threshold holonomy/kag_holonomy.py"
+    ]
+   },
+   "HOLONOMY_OP1_SURROGATE_UNFOLD": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "script holonomy/run_opt.py:op1",
+     "statistic holonomy/transitions.py:sigma2_at"
+    ]
+   },
+   "HOLONOMY_P1_LAW_OOS_CONFIRMED": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "script holonomy/run_p1_absorption_test.py",
+     "statistic holonomy/transitions.py:sigma2_at"
+    ]
+   },
+   "HOLONOMY_P1_UNFOLD_WINDOW": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function holonomy/run_p1.py:synth_leg",
+     "function holonomy/run_p1.py:zeta_leg",
+     "script holonomy/run_p1.py:main",
+     "statistic holonomy/transitions.py:sigma2_at"
+    ]
+   },
+   "INVARIANCE_DUAL_GRID_GUARD": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function holonomy/invariance_demo.py:measure_row",
+     "script holonomy/invariance_demo.py:main"
+    ]
+   }
+  },
+  "intermittency:fano_factor": {},
+  "lcap.policy_rederive60:sigma2_curves": {
+   "BROCOT_SETTLED_N343_MORE_DATA": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "script lcap/policy_rederive60.py:main"
+    ]
+   },
+   "LCAP_CAPS_FP_BINDING": {
+    "how": [
+     "LINK",
+     "TRACED"
+    ],
+    "refs": [
+     "F22:lcap/policy_rederive60.py:ce1609528bdd#sigma2_curves",
+     "function lcap/policy_rederive60.py:sigma2_curves",
+     "script lcap/policy_rederive60.py:main"
+    ]
+   }
+  },
+  "lcap.policy_rederive:sigma2_curves": {},
+  "phase22a.ars_classify:unfold_unit_mean_windowed": {},
+  "phase32b.per_cell_decomposition:per_cell_per_window_p7": {
+   "CROSS_ENGINE_BOTH_ORTHOGONAL": {
+    "how": [
+     "CITED"
+    ],
+    "refs": [
+     "script phase32b/per_cell_decomposition.py:173"
+    ]
+   },
+   "V1_PUB_FRAMING_TWO_INDEPENDENT_FINDINGS": {
+    "how": [
+     "LINK",
+     "TRACED"
+    ],
+    "refs": [
+     "F22:phase32b/per_cell_decomposition.py:c605ca404619#per_cell_per_window_p7",
+     "function phase32b/per_cell_decomposition.py:per_cell_per_window_p7",
+     "script phase32b/per_cell_decomposition.py:main"
+    ]
+   },
+   "V1_SIDE_CLOSURE_STATUS": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "script phase32b/per_cell_decomposition.py:main"
+    ]
+   }
+  },
+  "rf_lenses.threadA_wiener_khinchin:rate_variability": {},
+  "rigidgate.gate_probe:sigma2": {
+   "BROCOT_SETTLED_N343_MORE_DATA": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function lcap/policy_n_dependence.py:discrimination_L_at",
+     "script lcap/policy_n_dependence.py:main",
+     "script lcap/policy_rederive60.py:main"
+    ]
+   },
+   "FM_ONESIDED_THRESHOLD_FAR_SIDE": {
+    "how": [
+     "LINK",
+     "TRACED"
+    ],
+    "refs": [
+     "F22:rigidgate/gate_probe.py:8d5041ecccd5#sigma2",
+     "function rigidgate/gate_probe.py:sigma2",
+     "script rigidgate/kag_gate.py",
+     "script rigidgate/run_gate.py"
+    ]
+   },
+   "LCAP_CAPS_FP_BINDING": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function lcap/policy_rederive60.py:sigma2_curves",
+     "script lcap/policy_rederive60.py:main",
+     "statistic rigidgate/gate_probe.py:sigma2"
+    ]
+   },
+   "RECON_ZETA_HYPER_RIGID": {
+    "how": [
+     "LINK",
+     "TRACED"
+    ],
+    "refs": [
+     "F22:rigidgate/gate_probe.py:8d5041ecccd5#sigma2",
+     "function rigidgate/gate_probe.py:sigma2",
+     "script lcap/policy.py:main",
+     "script lcap/run_lcap.py",
+     "script lcap/zoo_validate.py"
+    ]
+   },
+   "RIGIDGATE_CHARACTERIZED": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "function rigidgate/gate_probe.py:decoy_sample",
+     "script rigidgate/run_gate.py",
+     "statistic rigidgate/gate_probe.py:sigma2"
+    ]
+   },
+   "RIGIDGATE_ONE_SIDED_CLOCK_EARNS_RIGID_GUE": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "script rigidgate/kag_gate.py:main",
+     "script rigidgate/run_gate.py",
+     "statistic rigidgate/gate_probe.py:sigma2"
+    ]
+   },
+   "SINGLE_L_SIGMA2_NOT_ADVERSARY_PROOF": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "script rigidgate/run_gate.py",
+     "statistic rigidgate/gate_probe.py:sigma2"
+    ]
+   }
+  },
+  "sessionK.nns_stats:delta3": {},
+  "sessionK.nns_stats:number_variance": {},
+  "sessionK.partC_refusal_zoo:_density_cv": {},
+  "universality:number_variance": {
+   "BRIDGE_TRANSITIONS_GLUE": {
+    "how": [
+     "TRACED"
+    ],
+    "refs": [
+     "script bridge/run_bridge_a.py"
+    ]
+   },
+   "R3_ARTIFACT_BASELINES": {
+    "how": [
+     "CITED"
+    ],
+    "refs": [
+     "script universality.py:129"
+    ]
+   }
+  }
+ },
+ "pin": "fe9176617e13f422d28e849532be0a61dc8a918b",
+ "targets": {
+  "A5:arsrh/phase3_sigma2.py:sigma2": [
+   "arsrh/phase3_sigma2.py",
+   "sigma2"
+  ],
+  "A5:arsrh/phase3b_curvature.py:sigma2": [
+   "arsrh/phase3b_curvature.py",
+   "sigma2"
+  ],
+  "A5:arsrh/phase5c_followups.py:counts": [
+   "arsrh/phase5c_followups.py",
+   "counts"
+  ],
+  "A5:arsrh/phase5d_maass_gate.py:sigma2": [
+   "arsrh/phase5d_maass_gate.py",
+   "sigma2"
+  ],
+  "A5:arsrh/phase6_r040_run.py:measure": [
+   "arsrh/phase6_r040_run.py",
+   "measure"
+  ],
+  "A5:arsrh/phase7_exact_moments.py:sampled_var": [
+   "arsrh/phase7_exact_moments.py",
+   "sampled_var"
+  ],
+  "A5:arsrh/scout8_intercept_collision.py:varS": [
+   "arsrh/scout8_intercept_collision.py",
+   "varS"
+  ],
+  "A5:arsrh/scout9_audit_the_prediction.py:varS": [
+   "arsrh/scout9_audit_the_prediction.py",
+   "varS"
+  ],
+  "A5:arsrh/scout_zeta_longrange_window.py:sigma2": [
+   "arsrh/scout_zeta_longrange_window.py",
+   "sigma2"
+  ],
+  "A5:arsrh/taskB_falpha.py:sigma2": [
+   "arsrh/taskB_falpha.py",
+   "sigma2"
+  ],
+  "A5:run_primes_scaling.py:fano_scaling_row": [
+   "run_primes_scaling.py",
+   "fano_scaling_row"
+  ],
+  "approximability.panel_A_gate:box_dim_from_eigs": [
+   "approximability/panel_A_gate.py",
+   "box_dim_from_eigs"
+  ],
+  "approximability.panel_B_cleanroom:sigma2_curve": [
+   "approximability/panel_B_cleanroom.py",
+   "sigma2_curve"
+  ],
+  "approximability.panel_B_farey:window_gate": [
+   "approximability/panel_B_farey.py",
+   "window_gate"
+  ],
+  "arithmetic_toolkit:fano_curve": [
+   "arithmetic_toolkit.py",
+   "fano_curve"
+  ],
+  "bridge.observer_b:sigma2_direct_1d": [
+   "bridge/observer_b.py",
+   "sigma2_direct_1d"
+  ],
+  "cross_substrate.allen_avalanche:_avalanches": [
+   "cross_substrate/allen_avalanche.py",
+   "_avalanches"
+  ],
+  "cross_substrate.axes:II1_sigma2_at_L": [
+   "cross_substrate/axes.py",
+   "II1_sigma2_at_L"
+  ],
+  "cross_substrate.axes:II2_delta3_at_L": [
+   "cross_substrate/axes.py",
+   "II2_delta3_at_L"
+  ],
+  "cross_substrate.dimension_theory_check:box_counts": [
+   "cross_substrate/dimension_theory_check.py",
+   "box_counts"
+  ],
+  "cross_substrate.longrange_discriminator:rate_aware_unfold": [
+   "cross_substrate/longrange_discriminator.py",
+   "rate_aware_unfold"
+  ],
+  "cross_substrate.population_fingerprint:_avalanche_onsets": [
+   "cross_substrate/population_fingerprint.py",
+   "_avalanche_onsets"
+  ],
+  "cross_substrate.sturmian_hamiltonian_run:box_counts": [
+   "cross_substrate/sturmian_hamiltonian_run.py",
+   "box_counts"
+  ],
+  "cross_substrate.sturmian_hamiltonian_run:box_dim": [
+   "cross_substrate/sturmian_hamiltonian_run.py",
+   "box_dim"
+  ],
+  "derivflow.track0_harness:sigma2": [
+   "derivflow/track0_harness.py",
+   "sigma2"
+  ],
+  "extractors:extract_modular_bin_events": [
+   "extractors.py",
+   "extract_modular_bin_events"
+  ],
+  "fullseq.transitions_1d:sigma2": [
+   "fullseq/transitions_1d.py",
+   "sigma2"
+  ],
+  "holonomy.transitions:sigma2_at": [
+   "holonomy/transitions.py",
+   "sigma2_at"
+  ],
+  "intermittency:fano_factor": [
+   "intermittency.py",
+   "fano_factor"
+  ],
+  "lcap.policy_rederive60:sigma2_curves": [
+   "lcap/policy_rederive60.py",
+   "sigma2_curves"
+  ],
+  "lcap.policy_rederive:sigma2_curves": [
+   "lcap/policy_rederive.py",
+   "sigma2_curves"
+  ],
+  "phase22a.ars_classify:unfold_unit_mean_windowed": [
+   "phase22a/ars_classify.py",
+   "unfold_unit_mean_windowed"
+  ],
+  "phase32b.per_cell_decomposition:per_cell_per_window_p7": [
+   "phase32b/per_cell_decomposition.py",
+   "per_cell_per_window_p7"
+  ],
+  "rf_lenses.threadA_wiener_khinchin:rate_variability": [
+   "rf_lenses/threadA_wiener_khinchin.py",
+   "rate_variability"
+  ],
+  "rigidgate.gate_probe:sigma2": [
+   "rigidgate/gate_probe.py",
+   "sigma2"
+  ],
+  "sessionK.nns_stats:delta3": [
+   "sessionK/nns_stats.py",
+   "delta3"
+  ],
+  "sessionK.nns_stats:number_variance": [
+   "sessionK/nns_stats.py",
+   "number_variance"
+  ],
+  "sessionK.partC_refusal_zoo:_density_cv": [
+   "sessionK/partC_refusal_zoo.py",
+   "_density_cv"
+  ],
+  "universality:number_variance": [
+   "universality.py",
+   "number_variance"
+  ]
+ }
+}
