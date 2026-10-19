@@ -298,6 +298,8 @@ def main():
     fs_claims, fs_lifted, fs_raised = f22_suspected.apply(con, ROOT)
     print(f"F22_suspected: {len(fs_claims)} claims in the round-59 scope; lifted {len(fs_lifted)}; "
           f"F22_anchoring raised by round-59 cells on {len(fs_raised)}")
+    t3 = f22_suspected.apply_task3(con, ROOT)
+    print(f"F22_task3_trace: {len(t3)} claims ran a lattice-sensitive shape on rigid input (Task 3 obligation)")
     # --- statuses from flags (brief Task 2). Scope rule: a finding-type claim (kind finding / bounded / mechanism /
     # negative) whose verdict rests only on spacing statistics is re-scoped and loses classifier-verdict status.
     # Any other open claim carrying one of the brief's flags is 'flagged'. Status grade = best grade among the

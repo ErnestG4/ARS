@@ -78,3 +78,39 @@ def apply(con, root):
                      f"[F22, round 59 rerun RED] {r['why']}"[:600]))
         raised.append(r["claim"])
     return sorted(sc), lifted, sorted(set(raised))
+
+
+TASK3 = "F22_task3_trace"
+
+
+def apply_task3(con, root):
+    """Round 59 (A9.5 step 2, after the step-3 inventory): a Task 3 trace obligation, flag F22_task3_trace (SESSION),
+    on every claim whose inventory has a row on its run path where a tagged lattice-sensitive site ran on a rigid
+    input (ZETA, RMT, LATTICE, CHAIN, SUBPOISSON or UNCLEAR). A work item, not a defect finding: not a brief flag,
+    so it sets no status. Fails closed if an entry's pinned site group has no tag record."""
+    root = Path(root)
+    sc = json.load(open(root / "sweep/anchoring/r59/scope.json"))
+    tags = json.load(open(root / "sweep/anchoring/r59/tags.json"))
+    tagged = {}
+    for key, (path, fn) in sc["targets"].items():
+        rec = [v for sid, v in tags.items() if v["on_main"] and sid.split(":", 1)[1].split(":")[0] == path
+               and sid.endswith("#" + fn)]
+        if not rec:
+            raise ValueError(f"F22_task3_trace: no tag record for {key} ({path}#{fn})")
+        tagged[key] = any(v["tagged"] for v in rec)
+    per = {}
+    for line in open(root / "sweep/anchoring/r59/inventory.jsonl"):
+        r = json.loads(line)
+        if r["entry"] and r["rigid"] and not r["not_on_path"] and tagged.get(r["entry"]):
+            per.setdefault(r["claim"], []).append(r)
+    for cid, rs in sorted(per.items()):
+        ns = [v for r in rs for v in r["n_points"]]
+        ents = sorted({r["entry"] for r in rs})
+        classes = sorted({r["class"] for r in rs})
+        eff = (f"Task 3 trace (round 59): ran lattice-sensitive shape(s) {', '.join(ents)} on rigid input(s) "
+               f"[{', '.join(classes)}], {len(rs)} inventory row(s), n "
+               f"{(str(min(ns)) + '-' + str(max(ns))) if ns else 'unknown'}")
+        con.execute("INSERT OR IGNORE INTO flag VALUES (?,?,?,?,?)",
+                    (cid, TASK3, "sweep/anchoring/r59/inventory.jsonl#" + ",".join(r["row_id"] for r in rs)[:400],
+                     "SESSION", eff[:900]))
+    return sorted(per)
