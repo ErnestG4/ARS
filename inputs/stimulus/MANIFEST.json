@@ -1,0 +1,596 @@
+{
+ "allen": {
+  "session_732592105": {
+   "nwb": "/home/combust/fmexplorer/allen_cache/session_732592105/session_732592105.nwb",
+   "nwb_sha256": "4ded9d4d9e0947f02c50db6a853f8950195c012e49b9e26efedab6139aa869ca",
+   "tables": {
+    "drifting_gratings_presentations": {
+     "n": 628,
+     "csv": "allen/session_732592105/drifting_gratings_presentations.csv",
+     "csv_sha256": "d50331ae7ace3f056bd1d634c9b99413166a244467f6045f6b32b9042b069eca"
+    },
+    "flashes_presentations": {
+     "n": 150,
+     "csv": "allen/session_732592105/flashes_presentations.csv",
+     "csv_sha256": "6fd079f441c4f8be65fffefe0552cb810a6adecb4164fd736ca716b673d24692"
+    },
+    "gabors_presentations": {
+     "n": 3645,
+     "csv": "allen/session_732592105/gabors_presentations.csv",
+     "csv_sha256": "caa1300ab0e1f663dd0f988313f711454bbe2347ba6e599c1fcc81dfb64a64f4"
+    },
+    "natural_movie_one_presentations": {
+     "n": 18000,
+     "csv": "allen/session_732592105/natural_movie_one_presentations.csv",
+     "csv_sha256": "7e87a5834e83ee38113bac05bf422a837471993beb99aff6f56793227673d45f"
+    },
+    "natural_movie_three_presentations": {
+     "n": 36000,
+     "csv": "allen/session_732592105/natural_movie_three_presentations.csv",
+     "csv_sha256": "809e5273a3cb6ddb171cb94369369e328c6fff79b5288ac89521af1c83117b34"
+    },
+    "natural_scenes_presentations": {
+     "n": 5950,
+     "csv": "allen/session_732592105/natural_scenes_presentations.csv",
+     "csv_sha256": "09b52ca6718367c052253b476688bbf9ab8071258c4e652ab6a952e8d6df97a0"
+    },
+    "spontaneous_presentations": {
+     "n": 15,
+     "csv": "allen/session_732592105/spontaneous_presentations.csv",
+     "csv_sha256": "d8d78bfae83fce9137368c3ab3c4fbf2cbd7276a164a016ad87b35c91bbf8f5e"
+    },
+    "static_gratings_presentations": {
+     "n": 6000,
+     "csv": "allen/session_732592105/static_gratings_presentations.csv",
+     "csv_sha256": "43fb978bfa52b986235e022eec25814ee11046d5d543c4f05ca86237cbaa4487"
+    }
+   }
+  },
+  "session_754312389": {
+   "nwb": "/home/combust/fmexplorer/allen_cache/session_754312389/session_754312389.nwb",
+   "nwb_sha256": "08904e57846251d7967c5cec90b9eb3caa6f66a552c2275672389f60147cc697",
+   "tables": {
+    "drifting_gratings_presentations": {
+     "n": 630,
+     "csv": "allen/session_754312389/drifting_gratings_presentations.csv",
+     "csv_sha256": "a59b332231096f74fb805dcd833212299c5e623bb8a287fdbed2aa6192c41770"
+    },
+    "flashes_presentations": {
+     "n": 150,
+     "csv": "allen/session_754312389/flashes_presentations.csv",
+     "csv_sha256": "68e64cc161e6f0b0ecfc5cfadeb3e8d66b682c7aa85558e551b441fc78ecaea1"
+    },
+    "gabors_presentations": {
+     "n": 3645,
+     "csv": "allen/session_754312389/gabors_presentations.csv",
+     "csv_sha256": "241e6ab9481bbc17928b26011f7b44acf20435cb776a1c0628aa88f01eb04680"
+    },
+    "natural_movie_one_presentations": {
+     "n": 18000,
+     "csv": "allen/session_754312389/natural_movie_one_presentations.csv",
+     "csv_sha256": "918e3e6a1ae6bbc26bcdc700dddee1117274d4986515afa08f5412d3e3d7fc2a"
+    },
+    "natural_movie_three_presentations": {
+     "n": 36000,
+     "csv": "allen/session_754312389/natural_movie_three_presentations.csv",
+     "csv_sha256": "aa986149366905066631bb1a4d9a953420655b91b1be6afc66c3809d287ffdb1"
+    },
+    "natural_scenes_presentations": {
+     "n": 5950,
+     "csv": "allen/session_754312389/natural_scenes_presentations.csv",
+     "csv_sha256": "bea94f53164c3c7818e9dd588729ef427a7f4066201dd516ede4a92db2270710"
+    },
+    "spontaneous_presentations": {
+     "n": 15,
+     "csv": "allen/session_754312389/spontaneous_presentations.csv",
+     "csv_sha256": "8aa2f2593791caa24fcca100555038017d47d155549981ce2155252bb7918601"
+    },
+    "static_gratings_presentations": {
+     "n": 6000,
+     "csv": "allen/session_754312389/static_gratings_presentations.csv",
+     "csv_sha256": "edce08aed9c0ac2131cda92217a019cb99681eca65f0f29de2bc31a0c32c9706"
+    }
+   }
+  },
+  "session_754829445": {
+   "nwb": "/home/combust/fmexplorer/allen_cache/session_754829445/session_754829445.nwb",
+   "nwb_sha256": "243347fbf161be9880ed51f21d203221cb3a5bb6a58f5e523de407338c4efccb",
+   "tables": {
+    "drifting_gratings_presentations": {
+     "n": 630,
+     "csv": "allen/session_754829445/drifting_gratings_presentations.csv",
+     "csv_sha256": "74ec383ad275b23e48bdb531fc0b9ec317587c0d68eb39f44d5b1259ed56d9c1"
+    },
+    "flashes_presentations": {
+     "n": 150,
+     "csv": "allen/session_754829445/flashes_presentations.csv",
+     "csv_sha256": "e08051220d70ffc2098258cd2d665b3db72a6d593c3e85115523b47e5dd1415e"
+    },
+    "gabors_presentations": {
+     "n": 3645,
+     "csv": "allen/session_754829445/gabors_presentations.csv",
+     "csv_sha256": "df4e84b1308b33968a59b8c1fd760dbdabeca4cc6430e9d37f989f77b54b8604"
+    },
+    "natural_movie_one_presentations": {
+     "n": 18000,
+     "csv": "allen/session_754829445/natural_movie_one_presentations.csv",
+     "csv_sha256": "1a174264149fb823d26f7fc7ef8fee900396ffa45262bd05d7427753c4a1602b"
+    },
+    "natural_movie_three_presentations": {
+     "n": 36000,
+     "csv": "allen/session_754829445/natural_movie_three_presentations.csv",
+     "csv_sha256": "9f9c8ff27f662ef815bfcce176ce680b01e77567a7ad76034f04186627b2fef1"
+    },
+    "natural_scenes_presentations": {
+     "n": 5950,
+     "csv": "allen/session_754829445/natural_scenes_presentations.csv",
+     "csv_sha256": "2d52250e9f50e97b51162206294fc8f97326df2a201193b6691c44a9585038bd"
+    },
+    "spontaneous_presentations": {
+     "n": 15,
+     "csv": "allen/session_754829445/spontaneous_presentations.csv",
+     "csv_sha256": "bca03a22b248d6bfcabd65925a38ee34dfc3147f430c749fb018f9f83b299cde"
+    },
+    "static_gratings_presentations": {
+     "n": 6000,
+     "csv": "allen/session_754829445/static_gratings_presentations.csv",
+     "csv_sha256": "2befc26b8c17267559f9b0461e86cca4c1890c5799ec332c4b8d3e079b99ad63"
+    }
+   }
+  },
+  "session_755434585": {
+   "nwb": "/home/combust/fmexplorer/allen_cache/session_755434585/session_755434585.nwb",
+   "nwb_sha256": "1a50c37dd514ce753d7c0c0d64adc4ebd8233b9e49a5225b171e101ecfc07220",
+   "tables": {
+    "drifting_gratings_presentations": {
+     "n": 630,
+     "csv": "allen/session_755434585/drifting_gratings_presentations.csv",
+     "csv_sha256": "399f2930c8488d31488196426b5d9b375818ac3b9eae3e421244778c0aaeaef8"
+    },
+    "flashes_presentations": {
+     "n": 150,
+     "csv": "allen/session_755434585/flashes_presentations.csv",
+     "csv_sha256": "8ec9d9a92190bc35f906a2659818900be2b48326dfc667453fcee79fdb80df3e"
+    },
+    "gabors_presentations": {
+     "n": 3645,
+     "csv": "allen/session_755434585/gabors_presentations.csv",
+     "csv_sha256": "f345b02214a9d5f56f016103448b8b5b3b577e1c31763d04f30a3dd8a2087881"
+    },
+    "natural_movie_one_presentations": {
+     "n": 18000,
+     "csv": "allen/session_755434585/natural_movie_one_presentations.csv",
+     "csv_sha256": "47ea8125521a583af5dd429bafe3b5d0fa68ea3c362855dc1d460cd2909403fa"
+    },
+    "natural_movie_three_presentations": {
+     "n": 36000,
+     "csv": "allen/session_755434585/natural_movie_three_presentations.csv",
+     "csv_sha256": "25b5b5e3e6c5b7fda307bbef5a78e6dae3dd67671acf2e3e1035b232573746b7"
+    },
+    "natural_scenes_presentations": {
+     "n": 5950,
+     "csv": "allen/session_755434585/natural_scenes_presentations.csv",
+     "csv_sha256": "cbe01433ce52c7c397d364a984aa4d21f6e274dc04a4f0b388f60078488e3d1f"
+    },
+    "spontaneous_presentations": {
+     "n": 15,
+     "csv": "allen/session_755434585/spontaneous_presentations.csv",
+     "csv_sha256": "86457421a5197d9c89db0c1a79112fd9db62553cd79f476d369cbb44a6e66d44"
+    },
+    "static_gratings_presentations": {
+     "n": 6000,
+     "csv": "allen/session_755434585/static_gratings_presentations.csv",
+     "csv_sha256": "b246520f75a9229ddac2ab1df9e1401ed895a95f0ce1c1e6c6fdbf48f692244c"
+    }
+   }
+  },
+  "session_757216464": {
+   "nwb": "/home/combust/fmexplorer/allen_cache/session_757216464/session_757216464.nwb",
+   "nwb_sha256": "d310c8ba345c5445138cfe2ac35cd598ea115034fb60e75426170312c24bf557",
+   "tables": {
+    "drifting_gratings_presentations": {
+     "n": 630,
+     "csv": "allen/session_757216464/drifting_gratings_presentations.csv",
+     "csv_sha256": "92d0b0388bc70e799b1a1b4e85ce194624b9c045bfecf9992a866f8411e28a64"
+    },
+    "flashes_presentations": {
+     "n": 150,
+     "csv": "allen/session_757216464/flashes_presentations.csv",
+     "csv_sha256": "2b828fb0d2efef53a84105a258a3a74aa7fd3acf0c831f516040b63a88279121"
+    },
+    "gabors_presentations": {
+     "n": 3645,
+     "csv": "allen/session_757216464/gabors_presentations.csv",
+     "csv_sha256": "eb64786a2858cad4dd9b09f0414c8a1a6f021de1723dd87e48885692f0b5ce60"
+    },
+    "natural_movie_one_presentations": {
+     "n": 18000,
+     "csv": "allen/session_757216464/natural_movie_one_presentations.csv",
+     "csv_sha256": "e933eac5a1fbec1a16296e4c310d1130b8f0fb8c3c90753be36663f8b367ed63"
+    },
+    "natural_movie_three_presentations": {
+     "n": 36000,
+     "csv": "allen/session_757216464/natural_movie_three_presentations.csv",
+     "csv_sha256": "a0b27144cdcbfb82dfd438e846a038e7799fe2123b3233f8b7dcdd4538ca03b3"
+    },
+    "natural_scenes_presentations": {
+     "n": 5950,
+     "csv": "allen/session_757216464/natural_scenes_presentations.csv",
+     "csv_sha256": "2880d749c4d5c4fa321ca9287ee5ea93cc78720c7075fe5c3876c5c4eeaa85e4"
+    },
+    "spontaneous_presentations": {
+     "n": 15,
+     "csv": "allen/session_757216464/spontaneous_presentations.csv",
+     "csv_sha256": "7dae0bfe74ba04ee0c20dd7013ad3dc62c27e0e0fb72dc21c3a2f3d3b8877589"
+    },
+    "static_gratings_presentations": {
+     "n": 6000,
+     "csv": "allen/session_757216464/static_gratings_presentations.csv",
+     "csv_sha256": "cd44bdccbbb811b4bb1f4542384f0fae6258c2393feb566d01c013163e8490f0"
+    }
+   }
+  },
+  "session_757970808": {
+   "nwb": "/home/combust/fmexplorer/allen_cache/session_757970808/session_757970808.nwb",
+   "nwb_sha256": "76abb05dcaf16b8df5841a20af527d6e7b0b216b244afcfee7fc929ac6cefce6",
+   "tables": {
+    "drifting_gratings_presentations": {
+     "n": 630,
+     "csv": "allen/session_757970808/drifting_gratings_presentations.csv",
+     "csv_sha256": "6306ad673ff10e6964dd24a98eddb0223945b7c832b335dfaa62cd346bc96a30"
+    },
+    "flashes_presentations": {
+     "n": 150,
+     "csv": "allen/session_757970808/flashes_presentations.csv",
+     "csv_sha256": "135b93a95ac3f3ce8bc00b180c936e81c21ab135d7ad01f8f004dc5b91cb2c60"
+    },
+    "gabors_presentations": {
+     "n": 3645,
+     "csv": "allen/session_757970808/gabors_presentations.csv",
+     "csv_sha256": "3e3e3530ad9c754fdb12fb87d8cc8fca45b375527fd85c703d8c4ef40a653a8a"
+    },
+    "natural_movie_one_presentations": {
+     "n": 18000,
+     "csv": "allen/session_757970808/natural_movie_one_presentations.csv",
+     "csv_sha256": "1b11245fa18aeca8e107deb00e9cafab6f51491c90a9954a6d4a17ad641bcac4"
+    },
+    "natural_movie_three_presentations": {
+     "n": 36000,
+     "csv": "allen/session_757970808/natural_movie_three_presentations.csv",
+     "csv_sha256": "ba44218f614e0bbd6480f69d51f9813197099dee5448accadedb90129b42a467"
+    },
+    "natural_scenes_presentations": {
+     "n": 5950,
+     "csv": "allen/session_757970808/natural_scenes_presentations.csv",
+     "csv_sha256": "099702bd77d82c63e82a4faed26abdf224630ef472bf2388caf0e310c5688322"
+    },
+    "spontaneous_presentations": {
+     "n": 15,
+     "csv": "allen/session_757970808/spontaneous_presentations.csv",
+     "csv_sha256": "4b5cba781186d58748cdca1de9077e2e8f3509472a209c3d821c8ba90c993fcf"
+    },
+    "static_gratings_presentations": {
+     "n": 6000,
+     "csv": "allen/session_757970808/static_gratings_presentations.csv",
+     "csv_sha256": "b7b22614ec6de9fcab495647e3754edaf1ed2250b64784f3ee613c6008bb9bc9"
+    }
+   }
+  },
+  "session_760693773": {
+   "nwb": "/home/combust/fmexplorer/allen_cache/session_760693773/session_760693773.nwb",
+   "nwb_sha256": "aa993f1b5164307047f94e5e2376244075d2e68c5e49075bae795a68b6aa8272",
+   "tables": {
+    "drifting_gratings_presentations": {
+     "n": 630,
+     "csv": "allen/session_760693773/drifting_gratings_presentations.csv",
+     "csv_sha256": "2f561c6189748890db2c8c2729206dfcdb034de5eac580a7a9b5dd01c1cf4975"
+    },
+    "flashes_presentations": {
+     "n": 150,
+     "csv": "allen/session_760693773/flashes_presentations.csv",
+     "csv_sha256": "d2f0ddc039a9161908e991b63d3b128bf65431a1754f1061aa4f885a4fbeb7f4"
+    },
+    "gabors_presentations": {
+     "n": 3645,
+     "csv": "allen/session_760693773/gabors_presentations.csv",
+     "csv_sha256": "8ce0931cf8bdb08b4e84e6008f00c9e264af42a340e078f977f07c603da364da"
+    },
+    "natural_movie_one_presentations": {
+     "n": 18000,
+     "csv": "allen/session_760693773/natural_movie_one_presentations.csv",
+     "csv_sha256": "714aee4a0d3dc25ca70ffa841fb86fa1ea7c4799f4daf44d39aabfb2c51f4590"
+    },
+    "natural_movie_three_presentations": {
+     "n": 36000,
+     "csv": "allen/session_760693773/natural_movie_three_presentations.csv",
+     "csv_sha256": "57b5f6b5f34a973212efa35768bc6380535d86ae0b63cdaed18caf17706cdb9a"
+    },
+    "natural_scenes_presentations": {
+     "n": 5950,
+     "csv": "allen/session_760693773/natural_scenes_presentations.csv",
+     "csv_sha256": "fb2ea379c5df49edfc65586fb0dc3e211c61ad579c9be9feed8c82ee42390dc9"
+    },
+    "spontaneous_presentations": {
+     "n": 15,
+     "csv": "allen/session_760693773/spontaneous_presentations.csv",
+     "csv_sha256": "df0e0daaad13acf57673d2bdcf952694610317b3e85a7cc614f494f2f60048c3"
+    },
+    "static_gratings_presentations": {
+     "n": 6000,
+     "csv": "allen/session_760693773/static_gratings_presentations.csv",
+     "csv_sha256": "4e3d809b357b4dccc48a36865b530005d7377775981797802e5b18c12d043e59"
+    }
+   }
+  },
+  "session_762120172": {
+   "nwb": "/home/combust/fmexplorer/allen_cache/session_762120172/session_762120172.nwb",
+   "nwb_sha256": "d12502ad0ab2951b7be5df26e2f9e55ec6e4f8596da81437e6cc687e546e0d5a",
+   "tables": {
+    "drifting_gratings_contrast_presentations": {
+     "n": 540,
+     "csv": "allen/session_762120172/drifting_gratings_contrast_presentations.csv",
+     "csv_sha256": "7bb200ef1756287d342cfd38efe6910c76c6c2ff2320e19c030438001afb74ba"
+    },
+    "drifting_gratings_presentations": {
+     "n": 630,
+     "csv": "allen/session_762120172/drifting_gratings_presentations.csv",
+     "csv_sha256": "5c31c0fbd16c9a8d50825f5684bb33a03e640accf5a76d6f594ba62a2544de63"
+    },
+    "flashes_presentations": {
+     "n": 150,
+     "csv": "allen/session_762120172/flashes_presentations.csv",
+     "csv_sha256": "249544f473801cd3b84112a9cb5193a6e69270b259d3bd75b69e0b78e1b65087"
+    },
+    "gabors_presentations": {
+     "n": 3645,
+     "csv": "allen/session_762120172/gabors_presentations.csv",
+     "csv_sha256": "91933f2f9366271d6c6f854f2e5cbd6bf926ce14b744736b2e01ead2c4ab779d"
+    },
+    "natural_movie_one_presentations": {
+     "n": 18000,
+     "csv": "allen/session_762120172/natural_movie_one_presentations.csv",
+     "csv_sha256": "7bf55e69b61bd62be28d9f7b40c75982cf8da9d5726724e6f7492dc85e0f9cfa"
+    },
+    "natural_movie_three_presentations": {
+     "n": 36000,
+     "csv": "allen/session_762120172/natural_movie_three_presentations.csv",
+     "csv_sha256": "ca735d79bc472fc7ee0aba2bc1e4ba1002cefa8fcc932446e6ee4282484d1e65"
+    },
+    "natural_scenes_presentations": {
+     "n": 5950,
+     "csv": "allen/session_762120172/natural_scenes_presentations.csv",
+     "csv_sha256": "877c5e4281b0cd4a044917554c1559021ca80e36fc4c16640f34072886b07a78"
+    },
+    "spontaneous_presentations": {
+     "n": 16,
+     "csv": "allen/session_762120172/spontaneous_presentations.csv",
+     "csv_sha256": "2c5e0f47366635d2345c2cc85bd21e3b88b4b7a19eed45c496c0cf69cff84f3e"
+    },
+    "static_gratings_presentations": {
+     "n": 6000,
+     "csv": "allen/session_762120172/static_gratings_presentations.csv",
+     "csv_sha256": "64cd458db1c18ba10e7c199ef4729b9a46af30e22573b0fb4082bf58d8293b7d"
+    }
+   }
+  },
+  "session_762602078": {
+   "nwb": "/home/combust/fmexplorer/allen_cache/session_762602078/session_762602078.nwb",
+   "nwb_sha256": "3284eeddd6237764bbc6d4c7d10e3bc6fa26edddb6e56ad6f836c12189a0164d",
+   "tables": {
+    "drifting_gratings_contrast_presentations": {
+     "n": 540,
+     "csv": "allen/session_762602078/drifting_gratings_contrast_presentations.csv",
+     "csv_sha256": "d340a3082ab475b5b1d6d8e65c6d4fdaab1e36df5a770ba60d3baacb98d78764"
+    },
+    "drifting_gratings_presentations": {
+     "n": 630,
+     "csv": "allen/session_762602078/drifting_gratings_presentations.csv",
+     "csv_sha256": "66e625f8a1f603ad98c28cd807b2e999b02e8fe2086c2dc65fc185acd766d3a9"
+    },
+    "flashes_presentations": {
+     "n": 150,
+     "csv": "allen/session_762602078/flashes_presentations.csv",
+     "csv_sha256": "84632a870ab74f661d067e52e4559e1daf5f12455944140d3ef8a94fb574dfed"
+    },
+    "gabors_presentations": {
+     "n": 3645,
+     "csv": "allen/session_762602078/gabors_presentations.csv",
+     "csv_sha256": "42592bc218b07ace997a0c3a6ed7192c3c473e505f0115b0d9bfa157675092fa"
+    },
+    "natural_movie_one_presentations": {
+     "n": 18000,
+     "csv": "allen/session_762602078/natural_movie_one_presentations.csv",
+     "csv_sha256": "ccd1890825a8a42338c6e98135fa7ec78a57cf8307b9d4b400bdee626a4e3dbb"
+    },
+    "natural_movie_three_presentations": {
+     "n": 36000,
+     "csv": "allen/session_762602078/natural_movie_three_presentations.csv",
+     "csv_sha256": "0825ab5ef4e979fdf2b2868a0bc9ccdbff91d60ae9e0bb376c733c4ef04c23b3"
+    },
+    "natural_scenes_presentations": {
+     "n": 5950,
+     "csv": "allen/session_762602078/natural_scenes_presentations.csv",
+     "csv_sha256": "bfc7b2d30bb66c4bac08b7afbd055c6ca3ba2da3d0e66c398c96e75fe4c42178"
+    },
+    "spontaneous_presentations": {
+     "n": 16,
+     "csv": "allen/session_762602078/spontaneous_presentations.csv",
+     "csv_sha256": "8e029d329fd9df155b4b08a7707d1b8ec06b6e71937baec3ff37fb36bf800841"
+    },
+    "static_gratings_presentations": {
+     "n": 6000,
+     "csv": "allen/session_762602078/static_gratings_presentations.csv",
+     "csv_sha256": "dd476ad93e1396ad5f751731aef81c022d10dbc7c99028cef8360400bae78421"
+    }
+   }
+  },
+  "session_791319847": {
+   "nwb": "/home/combust/fmexplorer/allen_cache/session_791319847/session_791319847.nwb",
+   "nwb_sha256": "4072b6fe238fe435f5a6c6a7bc7609eb24aaba2fa16cedc856252fd305d6b090",
+   "tables": {
+    "drifting_gratings_contrast_presentations": {
+     "n": 540,
+     "csv": "allen/session_791319847/drifting_gratings_contrast_presentations.csv",
+     "csv_sha256": "dbaa8e14c34b87d90ebfffbd6d13ec47fc8f32d085d422996bac98c46aaa2149"
+    },
+    "drifting_gratings_presentations": {
+     "n": 630,
+     "csv": "allen/session_791319847/drifting_gratings_presentations.csv",
+     "csv_sha256": "ba4c776beb1503574ccb2e19dcb3148b6b9424b1c423107f6f4117282fa08332"
+    },
+    "flashes_presentations": {
+     "n": 150,
+     "csv": "allen/session_791319847/flashes_presentations.csv",
+     "csv_sha256": "3adb46ff4cc2cf6a9417fe432ff6bbff4f47d32c9f05353b58d6becd4992fa88"
+    },
+    "gabors_presentations": {
+     "n": 3645,
+     "csv": "allen/session_791319847/gabors_presentations.csv",
+     "csv_sha256": "bbf78538dac228a423b5043ec81525935576291668417c6562438604eb61b917"
+    },
+    "natural_movie_one_presentations": {
+     "n": 18000,
+     "csv": "allen/session_791319847/natural_movie_one_presentations.csv",
+     "csv_sha256": "586fa722235cef1edf82fec2dbc1d61876632eb6547f60abf7848bb590d42b7e"
+    },
+    "natural_movie_three_presentations": {
+     "n": 36000,
+     "csv": "allen/session_791319847/natural_movie_three_presentations.csv",
+     "csv_sha256": "b4a3b39d233a069b5875a86cff6c985d4e04664e25308d5f7651af2f2deca559"
+    },
+    "natural_scenes_presentations": {
+     "n": 5950,
+     "csv": "allen/session_791319847/natural_scenes_presentations.csv",
+     "csv_sha256": "d34913ee0c9443ce2273d1e4743ef2f373553e988a12a39382985199c882106c"
+    },
+    "spontaneous_presentations": {
+     "n": 16,
+     "csv": "allen/session_791319847/spontaneous_presentations.csv",
+     "csv_sha256": "149c2bc94adbf83cc5cf647b527d4b447864ada0718776c397f8adc49b695971"
+    },
+    "static_gratings_presentations": {
+     "n": 6000,
+     "csv": "allen/session_791319847/static_gratings_presentations.csv",
+     "csv_sha256": "9b67393fc08c6f9851f370f7b235318d9ed604abb81e9f58a51db051269a87ac"
+    }
+   }
+  },
+  "session_797828357": {
+   "nwb": "/home/combust/fmexplorer/allen_cache/session_797828357/session_797828357.nwb",
+   "nwb_sha256": "0db3f3f2a7d8091c07de7d9289861af4f26197f695cecf4641e28569000bc6f2",
+   "tables": {
+    "drifting_gratings_contrast_presentations": {
+     "n": 540,
+     "csv": "allen/session_797828357/drifting_gratings_contrast_presentations.csv",
+     "csv_sha256": "6a1c1876fdc5108460b6e50878ae96e8cdafdeeb26fe8fa62b9dc74a88f338b4"
+    },
+    "drifting_gratings_presentations": {
+     "n": 630,
+     "csv": "allen/session_797828357/drifting_gratings_presentations.csv",
+     "csv_sha256": "c687cc6154f3f948ee02a906a3a0b3fe5eb0d77bf63ea58a543e132ba70532aa"
+    },
+    "flashes_presentations": {
+     "n": 150,
+     "csv": "allen/session_797828357/flashes_presentations.csv",
+     "csv_sha256": "1328fd654c45ed7d8c47ba3a13d6c6650388b298fe71854829d734251d94577e"
+    },
+    "gabors_presentations": {
+     "n": 3645,
+     "csv": "allen/session_797828357/gabors_presentations.csv",
+     "csv_sha256": "6312ceee0d0f774b4fc9ce197eeba3e40a693ac2d56b4a3001acbdeb80b80ade"
+    },
+    "natural_movie_one_presentations": {
+     "n": 18000,
+     "csv": "allen/session_797828357/natural_movie_one_presentations.csv",
+     "csv_sha256": "b37d395d3c41c706d1df0d5e21156919de485ff65f608a7d162fb73c284d9ff6"
+    },
+    "natural_movie_three_presentations": {
+     "n": 36000,
+     "csv": "allen/session_797828357/natural_movie_three_presentations.csv",
+     "csv_sha256": "54ce2ad7af84a7cddb186188b87e9eeb5d0369efbb12e6620cb05a5abb9ac190"
+    },
+    "natural_scenes_presentations": {
+     "n": 5950,
+     "csv": "allen/session_797828357/natural_scenes_presentations.csv",
+     "csv_sha256": "035fa5208d9816f20dcb090e0ff72157f30fdaeea453e7771713198670290bc9"
+    },
+    "spontaneous_presentations": {
+     "n": 16,
+     "csv": "allen/session_797828357/spontaneous_presentations.csv",
+     "csv_sha256": "bc951028ff698c0953af7872b3ccf4f0d5c40f98ec3974d32c0844a7a52a7749"
+    },
+    "static_gratings_presentations": {
+     "n": 6000,
+     "csv": "allen/session_797828357/static_gratings_presentations.csv",
+     "csv_sha256": "658ab03203d317613a4a321e50a073a40c3c9768aa719347ae8dfa1ccadbcdb8"
+    }
+   }
+  },
+  "session_798911424": {
+   "nwb": "/home/combust/fmexplorer/allen_cache/session_798911424/session_798911424.nwb",
+   "nwb_sha256": "87a30e67747c3a83c02f369fa6ae6923f23e985f3c85716f9e085bcedeb6fb7c",
+   "tables": {
+    "drifting_gratings_contrast_presentations": {
+     "n": 540,
+     "csv": "allen/session_798911424/drifting_gratings_contrast_presentations.csv",
+     "csv_sha256": "b9a01f0f0dad1317d9d90d9e1ed0ae26fd49ca868d18ef9dd0b6b38b737fc3de"
+    },
+    "drifting_gratings_presentations": {
+     "n": 630,
+     "csv": "allen/session_798911424/drifting_gratings_presentations.csv",
+     "csv_sha256": "4438b6365fe404f3247baabc6c27edd5f7caf08e877519a31daa91bf00f66114"
+    },
+    "flashes_presentations": {
+     "n": 150,
+     "csv": "allen/session_798911424/flashes_presentations.csv",
+     "csv_sha256": "c9d6a64019f7c142e1a43d5490a7effe8f8aa8a3725aa809ff2c3499e3b72097"
+    },
+    "gabors_presentations": {
+     "n": 3645,
+     "csv": "allen/session_798911424/gabors_presentations.csv",
+     "csv_sha256": "6b8461d5422086bd388ed7aca9bf8f0241037a718f94b8f021c257c4200ca81a"
+    },
+    "natural_movie_one_presentations": {
+     "n": 18000,
+     "csv": "allen/session_798911424/natural_movie_one_presentations.csv",
+     "csv_sha256": "0368486a7d6053c66b98b81a35b1dc416b8efa3cdf09c420ea0c1503b1f39eb6"
+    },
+    "natural_movie_three_presentations": {
+     "n": 36000,
+     "csv": "allen/session_798911424/natural_movie_three_presentations.csv",
+     "csv_sha256": "4199ba991d40004db9e112bf3471e6c69254a0da8d526c784a92b0c32f46c847"
+    },
+    "natural_scenes_presentations": {
+     "n": 5950,
+     "csv": "allen/session_798911424/natural_scenes_presentations.csv",
+     "csv_sha256": "4aa03ef91f430ec0c353a2fabba1416b4f2f7682f64564c789d38f55b047dba1"
+    },
+    "spontaneous_presentations": {
+     "n": 16,
+     "csv": "allen/session_798911424/spontaneous_presentations.csv",
+     "csv_sha256": "67a38f04618df85d2c48898decb714e936229dc6c1d2652ffbc2bd8615c8c32f"
+    },
+    "static_gratings_presentations": {
+     "n": 6000,
+     "csv": "allen/session_798911424/static_gratings_presentations.csv",
+     "csv_sha256": "66da4af41290755c6879c8918a81f0ff87dd56c33eeb39a7338f809829ff3154"
+    }
+   }
+  }
+ },
+ "pvc11": {
+  "spikes_gratings/readme.txt": "042195cd337692c2976f482d12f19eba55e5895e080c688c03964a718f1e70ec",
+  "stimuli_movies/readme.txt": "e520c98f1a94b71d18f63a48a49066de507f51796302168583207ae9f344187b",
+  "stimuli_movies/theta_gratings_movie.mat": "3ca9480223bd97a724ee7d9035c1cd7d86209b553d96a15270d8b104d2ad9605",
+  "stimuli_gratings/readme.txt": "0db3852a1b776fafbdb187fc98be9ed3ff32c4c1197d9edd6363c62091bc8ccd",
+  "script_mean_firing_rates_gratings.m": "bbcf51445e5327563f41fa9d3f02ba08a20a237abfbbd0b072f746f15f912a6a",
+  "script_mean_firing_rates_movies.m": "ba761cad075bb1562eaef093c18a874813e0c618bb8faf8559ca50b41c091b8c"
+ },
+ "pvc11_protocol_stated": {
+  "grating_presentation_s": "1.28 ('each gratings was shown for 1.28s, take the last 1s', script_mean_firing_rates_gratings.m) ; confirmed by the CRCNS About page: 'drifting sinusoidal gratings (each presented for 1.28 s)' (Kohn & Smith 2016, doi:10.6080/K0NC5Z4X, https://crcns.org/data-sets/vc/pvc-11/about, fetched 2026-10-19)",
+  "grating_directions": "12 (0..330 deg step 30; stimuli_gratings file names, legacy loader constant)",
+  "gratings_movie": "100 gratings x 300 ms, two blanks (theta_gratings_movie.mat readme) ; CRCNS: 'a movie of sinusoidal gratings with ~100 different drift directions (300 ms each, 30 s movie in total)'",
+  "inter_trial_blank_s": "UNVERIFIED: not stated in any local pvc-11 file nor on the CRCNS About page (which also omits repeats per grating, movie frame rate and refresh rate)"
+ },
+ "committed_tables": "drifting_gratings, drifting_gratings_contrast, static_gratings, flashes, spontaneous CSVs are committed; the per-frame movie, gabor and natural-scene tables are pinned here by sha256 but gitignored (60 MB)"
+}

@@ -2,8 +2,8 @@
 
 Allen: for every session NWB in allen_cache, the file's sha256 is computed (bytes only) and only the
 /intervals/*_presentations groups are read with h5py: start_time, stop_time, stimulus_name, stimulus_block,
-orientation, temporal_frequency, spatial_frequency, contrast, phase. A guard refuses any h5py access outside
-/intervals; /units, /processing and /acquisition are never opened. One CSV per session plus MANIFEST.json.
+orientation, temporal_frequency, spatial_frequency, contrast, phase. The code opens only f["intervals"] (there is no
+access guard object; /units, /processing and /acquisition are simply never opened). One CSV per session + MANIFEST.json.
 pvc-11: the dataset has no timing table (trial-aligned spike structs only). The protocol documents and stimulus
 files that carry the timing are pinned by sha256; the protocol constants they state are recorded verbatim.
 """
