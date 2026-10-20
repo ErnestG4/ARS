@@ -47,11 +47,12 @@ def gen(kind, r, validation):
     raise ValueError(kind)
 
 
-def v2_read(t):
+def v2_binned(t):
+    """D16: binned S over [f_lo, 2] (first bin [f_lo, 0.05))."""
     u = unfold.local_unfold(t, sigma_u=50)
-    bins, Sb = verdict.binned_S(u.x, u.f_min)
+    bins, Sb = verdict.binned_S_d16(u.x, u.f_min)
     lat, _ = verdict.lattice_fires(u.x)
-    return verdict.distances(bins, Sb), lat
+    return bins, Sb, lat
 
 
 def wilson_lo(k, n, z=2.5758):
@@ -95,20 +96,23 @@ def main():
     v1_ok = all(v1[f"flat_{k}"]["flat"] for k in ("GUE", "Poisson")) and \
         all(v1[f"classify_{k}"]["labelled_a_class"] for k in ("clock", "jclock"))
     out["v1"] = dict(v1, shows_defects=bool(v1_ok))
-    # ---------------- v2: calibrate radii, then validate
-    radii, cal = {}, {}
+    # ---------------- v2 (D16): calibrate per-bin variances and radii, then validate
+    radii, cal, cal16 = {}, {}, {}
+    bins0 = None
     for kind in ("Poisson", "GOE", "GUE"):
-        ck = C.Checkpoint(GATE, f"cal_{kind}")
-        D = ck.run(N_CAL // 25, lambda c, kind=kind: np.array(
-            [[v2_read(gen(kind, r, False))[0][kind]] for r in range(c * 25, (c + 1) * 25)]))
-        radii[kind], n = verdict.calibrate_radius(D[:, 0])
-        cal[kind] = dict(d_accept=radii[kind], n=n)
+        ck = C.Checkpoint(GATE, f"cal16_{kind}")
+        B = ck.run(N_CAL // 25, lambda c, kind=kind: np.array(
+            [v2_binned(gen(kind, r, False))[1] for r in range(c * 25, (c + 1) * 25)]))
+        bins0 = v2_binned(gen(kind, 0, False))[0] if bins0 is None else bins0
+        cal16[kind] = verdict.calibrate_d16(B, bins0, kind)
+        radii[kind] = cal16[kind]["radius"]
+        cal[kind] = dict(d_accept=radii[kind], n=cal16[kind]["n"], v=cal16[kind]["v"].tolist())
     val = {}
     for kind in ("clock", "GUE", "Poisson"):
         labels = []
         for r in range(N_VAL if kind != "clock" else 1):
-            d, lat = v2_read(gen(kind, r, True))
-            labels.append(verdict.decide(d, radii, lat)[0])
+            bins, Sb, lat = v2_binned(gen(kind, r, True))
+            labels.append(verdict.decide(verdict.distances_d16(bins, Sb, cal16), radii, lat)[0])
         if kind == "clock":
             labels = labels * N_VAL                          # deterministic input: one read stands for all
         cnt = {l: labels.count(l) for l in set(labels)}
@@ -122,7 +126,7 @@ def main():
     ok_gue, ok_poi = rate_ok("GUE"), rate_ok("Poisson")
     no_false_gue = val["Poisson"]["counts"].get("GUE", 0) == 0 and val["clock"]["counts"].get("GUE", 0) == 0
     v2_ok = ok_clock and ok_gue and ok_poi and no_false_gue
-    out["v2"] = dict(radii=cal, validation=val, clock_lattice=ok_clock, gue_ok=ok_gue, poisson_ok=ok_poi,
+    out["v2"] = dict(rule="D16", bins=[list(b) for b in bins0], radii=cal, validation=val, clock_lattice=ok_clock, gue_ok=ok_gue, poisson_ok=ok_poi,
                      no_false_gue=no_false_gue, separates=bool(v2_ok))
     out.update(passed=bool(v1_ok and v2_ok), witness_fails_as_required=bool(v1_ok), convergence_agrees=True,
                outcome="PASS" if v1_ok and v2_ok else ("VOID" if not v1_ok else "FAIL"))
