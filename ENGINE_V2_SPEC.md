@@ -780,3 +780,51 @@ L = 1: n = 25 not powered (a); n = 50 not powered (a); n = 100 not powered (a); 
     rounding is unit-dependent: the result was not bit-identical at ×1024 and differed by 2.2e−8 at ×1000.
     This is an F04-shape defect in v2's own code.
   - Fixed: de-duplication is done in unit-free Farey units (f/f_base). G1 is re-run.
+
+### D15 (2026-10-19): G2 locking half and G4, in physical mode (D14); written before either runs
+- **Readout.** The physical-mode contrast (D14): K = 5; the max of C_h over the testable set; a lock is read only
+  above c\*, with its harmonics all positive (§4.4).
+- **Stationary battery** (rate 1, N = 2·10⁴, declared f_base = 1, f_max = 1, constant external rate = N/T):
+  - Poisson;
+  - gamma renewal, shapes 2 and 4, with dead time 0.1;
+  - exponential-kernel Hawkes, branching 0.5 and 0.8, decay 5.
+- **c\*.** c\* = the largest, over the stationary battery, of each negative's 0.99 quantile of max C_h on 1,000
+  **calibration** replicates.
+- **Validation.** 2,000 replicates per negative on the validation seeds. Pass: forbidden rate (max C_h > c\*)
+  ≤ 0.015 with Wilson 99% upper bound ≤ 0.02.
+  - The D1 text ("≤ 0.01, upper ≤ 0.02 on 1,000") would fail a correct engine about 12% of the time: the worst
+    negative sits at about 1% by construction. With 2,000 replicates and a 0.015 point bound, the chance is
+    about 1.5%. Changed before any run.
+- **G2.schedule and G2.rate, merged onto the real protocol clock.**
+  - **Schedule:** session 732592105's 628 drifting-grating presentations (`inputs/stimulus/allen/…`, sha256 in
+    `inputs/stimulus/MANIFEST.json`), on their real times (span 3,806 s).
+  - **Rate model:** 5 Hz in blanks and gaps. During a presentation, r(θ)·(1 + 0.5 cos 2π·TF·(t − start)), with
+    r(θ) OSI-like von Mises tuning over orientation, 4–40 Hz (ratio 10), and a random preferred orientation per
+    replicate. A blank presentation (orientation nan) is 5 Hz.
+  - **Declared f_base** = 1 / (median start-to-start interval) = 1/3.0025 Hz (presentation rate). f_max = 2 Hz.
+  - **Named protocol lines:** every k·f_base, and every m·TF of the TFs present, within the band.
+  - **Arms:**
+    - (i) **constant** external rate: protocol lines are expected, and must be **named**;
+    - (ii) **Jarvis & Mitra with λ̂_LOO:** for each presentation, the PSTH of the other presentations of the
+      same (orientation, TF) condition, Gaussian kernel of width 20 pooled events (§3.2), placed at the
+      presentation's times; between presentations, the mean leave-one-out gap rate.
+  - **Forbidden:** max C_h, over testable fractions farther than W_res from every named line, above c\*_sched.
+  - **c\*_sched:** calibrated as c\* but on stationary Poisson and gamma(4) trains with the schedule's span, its
+    mean rate, the same f_base and f_max. That gives 1,000 calibration and 2,000 validation replicates each, plus
+    2,000 validation replicates of each schedule arm.
+  - **Reported:** the C_h of every named protocol line in arm (i), and in arm (ii) (it should be removed).
+- **Witness (must fail).** The legacy p-adic engine (`padic_amplitude_v4`, pinned archive, live trees blocked)
+  on the schedule train reports a "dominant prime" with z > 2 against its own 5-surrogate null in arm (i)'s
+  data: the p = 7 shape, as a red path for "protocol read as arithmetic". If it does not, the witness is
+  reported as not firing, and G2 is void only if v2 also reads a lock.
+- **G4 (sensitivity).**
+  - A fraction ε of events is locked at f0 = (a/q)·f_base (von Mises κ ∈ {1, 4}), for a/q ∈ {1/2, 1/3, 2/5},
+    ε ∈ {0, 0.01, 0.02, 0.05, 0.1, 0.2}.
+  - Backgrounds: Poisson and gamma(4) at N = 2·10⁴ (threshold c\*), and the schedule-rate train in arm (ii)
+    (threshold c\*_sched; the plant uses the schedule's f_base). 200 replicates per cell.
+  - Detection: max C_h > the threshold, at the planted fraction, with all harmonics positive.
+  - Reported: the detection probability with Wilson intervals, and ε₅₀ per (background, a/q, κ).
+  - Pass: at ε = 0, detection ≤ 0.015 with Wilson 99% upper ≤ 0.03 (200 replicates). There is no power
+    requirement (§10).
+- **Compute.** Workstation, a worker pool sized from MemAvailable (≤ 8 workers, `RLIMIT_AS` per worker),
+  chunked per-replicate checkpoints, `nice`.
