@@ -28,7 +28,19 @@ import common as C  # noqa: E402
 import negatives as Ng  # noqa: E402
 from engine import contrast, farey  # noqa: E402
 
-GATE = "G2.lock"
+# D18 fresh mode (`--fresh`): a new gate name, the fresh schedule instance and the fresh seed bases. The default path is
+# unchanged (it produced the committed D15/D17 result).
+FRESH = "--fresh" in sys.argv
+GATE = "G2.lock.fresh" if FRESH else "G2.lock"
+SESSION = "session_754312389" if FRESH else None
+
+
+def RNG(tag, *w, val):
+    if FRESH:
+        return C.rng(tag, *w, base=C.FRESH_VAL if val else C.FRESH_CAL)
+    return C.rng(tag, *w, validation=val)
+
+
 N_ST = 20_000
 N_CAL, N_VAL, CH = 1000, 2000, 25
 PILOT = 20
@@ -52,9 +64,9 @@ def line_max(cp, f_base, lines, W):
 
 @functools.lru_cache(maxsize=1)
 def sched_ctx():
-    sc = Ng.schedule()
+    sc = Ng.schedule(SESSION)
     lines = Ng.named_lines(sc, 2.0)
-    rates = [Ng.sched_train(sc, C.rng(GATE + ".sched", C.PILOT_OFFSET + i))[0].size / (sc["t1"] - sc["t0"])
+    rates = [Ng.sched_train(sc, RNG(GATE + ".sched", C.PILOT_OFFSET + i, val=False))[0].size / (sc["t1"] - sc["t0"])
              for i in range(PILOT)]
     return sc, lines, float(np.mean(rates))
 
@@ -71,14 +83,14 @@ def task(args):
     rows = []
     if kind == "st":
         for r in range(c * CH, (c + 1) * CH):
-            t = Ng.STATIONARY[name](N_ST, C.rng(GATE + "." + name, r, validation=val))
+            t = Ng.STATIONARY[name](N_ST, RNG(GATE + "." + name, r, val=val))
             cp = contrast.contrast_profile(t, "physical", f_base=1.0, f_max=1.0)
             rows.append([cp["max_Ch"], float(cp["argmax_all_harmonics_positive"])])
     else:
         sc, lines, rate = sched_ctx()
         span = sc["t1"] - sc["t0"]
         for r in range(c * CH, (c + 1) * CH):
-            g = C.rng(GATE + f".{kind}.{name}", r, validation=val)
+            g = RNG(GATE + f".{kind}.{name}", r, val=val)
             if kind == "schedcal":
                 n = int(round(rate * span))
                 t = (Ng.poisson(n, g, rate=rate, t0=sc["t0"]) if name == "poisson"
@@ -103,7 +115,8 @@ def load(kind, name, which, n):
 
 
 def main():
-    workers = int(sys.argv[1]) if len(sys.argv) > 1 else max(1, min(12, int(C.mem_available_gb() / 3.5)))
+    nums = [a for a in sys.argv[1:] if a.isdigit()]
+    workers = int(nums[0]) if nums else max(1, min(12, int(C.mem_available_gb() / 3.5)))
     jobs = []
     for name in Ng.STATIONARY:
         jobs += [("st", name, "cal", c) for c in range(N_CAL // CH)] + [("st", name, "val", c) for c in range(N_VAL // CH)]
@@ -116,7 +129,8 @@ def main():
         for i, _ in enumerate(ex.map(task, jobs, chunksize=1)):
             if i % 50 == 0:
                 print("chunks done", i, flush=True)
-    out = {"gate": GATE, "rule": "D15 stationary; D17 schedule", "stationary": {}, "schedule": {}}
+    out = {"gate": GATE, "rule": "D15 stationary; D17 schedule" + ("; D18 fresh seeds and instance" if FRESH else ""),
+           "session": SESSION or "session_732592105", "stationary": {}, "schedule": {}}
     q99 = {n: float(np.quantile(load("st", n, "cal", N_CAL)[:, 0], 0.99)) for n in Ng.STATIONARY}
     cstar = max(q99.values())
     ok = True
@@ -151,9 +165,9 @@ def main():
     import legacy
     tk = legacy.load("arithmetic_toolkit")
     sc, _, _ = sched_ctx()
-    t, _ = Ng.sched_train(sc, C.rng(GATE + ".witness", 0))
+    t, _ = Ng.sched_train(sc, RNG(GATE + ".witness", 0, val=False))
     real = tk.padic_amplitude_v4(t, q_max=200)["per_prime"]
-    sur = [tk.padic_amplitude_v4(np.sort(C.rng(GATE + ".witness.sur", s).uniform(t[0], t[-1], t.size)), q_max=200)["per_prime"]
+    sur = [tk.padic_amplitude_v4(np.sort(RNG(GATE + ".witness.sur", s, val=False).uniform(t[0], t[-1], t.size)), q_max=200)["per_prime"]
            for s in range(5)]
     z = {}
     for p_ in real:

@@ -97,3 +97,11 @@ def distances_d16(bins, Sb, cal):
     """cal: {template: calibrate_d16 output}. d_T = max_bin (ln S - ln T)^2 / v_T,bin."""
     tb = template_bins(bins)
     return {t: float(np.max((np.log(Sb) - np.log(tb[t])) ** 2 / cal[t]["v"])) for t in cal}
+
+
+def decide_n(dist, radii, lattice, n_events, n_min):
+    """D18: a class read on fewer than n_min events (qualifying events for segmented reads) is UNDERPOWERED -- never
+    a class, never REJECT. Otherwise the D16 decision lattice."""
+    if n_events < n_min:
+        return "UNDERPOWERED", []
+    return decide(dist, radii, lattice)

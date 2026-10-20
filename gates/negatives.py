@@ -61,8 +61,10 @@ def plant(t, g, eps, f0, kappa):
 
 
 # ------------------------------------------------------------------------------------------------- schedule
-def schedule():
-    rows = list(csv.DictReader(open(SCHED_CSV)))
+def schedule(session=None):
+    """session None = session_732592105 (the D15 instance); D18's fresh instance passes session_754312389."""
+    src = SCHED_CSV if session is None else ROOT / f"inputs/stimulus/allen/{session}/drifting_gratings_presentations.csv"
+    rows = list(csv.DictReader(open(src)))
     st = np.array([float(r["start_time"]) for r in rows])
     sp = np.array([float(r["stop_time"]) for r in rows])
     ori = np.array([float(r["orientation"]) if r["orientation"] != "nan" else np.nan for r in rows])
