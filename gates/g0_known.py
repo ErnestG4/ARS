@@ -72,8 +72,6 @@ def row_fibonacci():
     # D3: the coherent known answer, leakage included (ENGINE_V2_SPEC D3)
     tau, s5 = refs.TAU, np.sqrt(5)
     mod = [(kk, a_, b_) for kk, I_, a_, b_ in peaks if I_ >= 1e-12 * peaks[0][1]]
-    mod += [(kk, a_, b_) for kk, a_, b_ in list(mod)]          # placeholder replaced below
-    mod = mod[:len(mod) // 2]
     ks_all, A_all = [], []
     for kk, a_, b_ in mod:
         kst = (a_ + b_ - b_ * tau) / (-s5)
