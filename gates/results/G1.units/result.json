@@ -10,7 +10,7 @@
   },
   "x1000": {
    "binned_S_rel": 2.959412646350788e-12,
-   "contrast_abs": 1.9062973422023788e-11,
+   "contrast_abs": 1.3061773884714967e-12,
    "distances_abs": 5.419276138951545e-15,
    "physical_rel": 5.749265758345827e-12,
    "lattice_same": true
