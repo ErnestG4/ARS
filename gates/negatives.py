@@ -13,6 +13,8 @@ SCHED_CSV = ROOT / "inputs/stimulus/allen/session_732592105/drifting_gratings_pr
 
 def dedup(t):
     t = np.sort(t)
+    if t.size == 0:                       # an empty trial (thinning kept nothing) is returned as is
+        return t
     return t[np.concatenate([[True], np.diff(t) > 0])]
 
 
