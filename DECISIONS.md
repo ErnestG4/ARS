@@ -449,3 +449,42 @@ Filed verbatim:
 - **Renumbering.** The locking-mode entry becomes **D14**, the next free number after the other session's D13.
   Cross-references are fixed in the spec, DECISIONS.md, `engine/`, `gates/` and the H1 draft, with file renames
   `G1.units.D9.json` → `G1.units.D14.json` and `g0_d9.py` → `g0_d14.py`. The old-to-new note heads §12.
+
+## 2026-10-20: before the seal (N_min, harmonic families, testable set, fresh-seed re-runs, pvc-11 timing)
+
+Filed verbatim (Will's review and the decision list):
+
+> Strong round. Two details stand out as the gates doing their job: G1 caught a units leak in the new contrast code, and the legacy p-adic engine reproduces the p=7 bug on the protocol clock (period 3.0025 s, reads prime 3). That's the old failure, reproduced on demand.
+>
+> The three decisions: all approved, with tightening.
+>
+> A sealed minimum N for class labels: yes. Two conditions.
+> Reconcile the numbers first. 191 of 1,000 is 19.1%, but the power curve says 14.5% at the same N = 2,000. Either the runs differ (seeds, configuration) or one number is wrong. Find out which before either goes into a seal.
+> Derive N_min from every negative, not just Hawkes 0.5. Take the smallest N at which every G2 negative (gamma renewal, Hawkes across its branching ratios, rate-modulated Poisson) is misclassified at or below a sealed rate, using fresh seeds. Trains below N_min read UNDERPOWERED.
+> Report the harmonic family: yes. Name the fundamental, meaning the lowest-frequency member above threshold, and list the family alongside it. Re-define G4's detection at family level, then re-run it. The curve should be monotone once it's counted that way.
+> Publish the testable set with every read, and treat untestable fractions as unreadable: yes. This is the unpowered-isn't-clear rule again, built into the output.
+>
+> One condition on D16 and D17. Both were changed after a gate failed, then the same gates were re-run. If those re-runs used the same synthetic seeds, the gate has partly been tuned to its own test. Before sealing, re-run every gate D16 or D17 touches (the G2 class half, the G2 locking half, G4) on fresh seeds and fresh instances. Only results from those runs count as passes.
+>
+> pvc-11 matters for H1. H1's strongest number (partial ρ = 0.72) came from pvc-11, and the PSTH unfold needs stimulus times. If pvc-11's blank interval and onset times can't be recovered from the data files themselves (event codes or a stimulus channel), then H1 on pvc-11 is unreadable under engine v2, and the H1 re-read covers Allen only. Settle that before the H1 rule is committed, so the rule doesn't promise something the data can't give.
+
+> Decisions before the seal:
+>
+> N_min.
+> First reconcile 191 of 1,000 (19.1%) with the power curve's 14.5% at N = 2,000 (seeds or configuration) and record which is right.
+> Then commit the rule: N_min is the smallest N at which every G2 negative (gamma renewal, Hawkes across branching ratios, rate-modulated Poisson) is misclassified at or below a sealed rate. Fresh seeds.
+> Below N_min the label is UNDERPOWERED.
+> Harmonic families. The locking readout reports the family and names the fundamental (the lowest-frequency member above threshold). G4 detection is counted at family level; re-run it.
+> Testable set. Every read publishes its testable fraction set. Untestable fractions are reported as unreadable, never as null.
+> D16/D17 fresh-seed re-run. Re-run every gate they touch (G2 class half, G2 locking half, G4) on fresh seeds and fresh instances, committed before running. Only those runs count toward the seal.
+> pvc-11 stimulus timing. Try to recover onset and blank timing from the pvc-11 data files themselves (event codes or stimulus channels), reading timing fields only, never spikes. If they can't be recovered, mark H1 on pvc-11 as unreadable under v2 and scope the H1 rule to Allen.
+> Then seal the spec → commit the H1 rule → start H1.
+
+**Operational reading:** recorded in ENGINE_V2_SPEC D18 (written before any of its runs), in this order:
+1. reconcile 19.1% / 14.5%;
+2. the N_min rule;
+3. harmonic families and the testable set in the readout;
+4. the fresh-seed re-runs;
+5. pvc-11 timing;
+6. the seal;
+7. the H1 rule.
