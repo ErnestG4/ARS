@@ -658,7 +658,59 @@ L = 1: n = 25 not powered (a); n = 50 not powered (a); n = 100 not powered (a); 
     stretches must read WITHIN_NULL.
   - The start-index check counts only where this control is powered. Elsewhere it is reported as unpowered (Will,
     round 63).
-  - Its power map is recorded below once it has run.
+  - Its power map follows.
+- **Power map (round 63, computed after the design commit; `sweep/anchoring/r63/`, table from
+  `python3 -I sweep/anchoring/r63_index_control.py table`).**
+  - The run took 1 min 44 s on the workstation (one process, `nice -n 19`), using round 59's null pools and zeta
+    stretches.
+  - A cell is VOID (marked "void") where k-event blocks give fewer than 5 blocks.
+  - Each cell shows the control result as T / θ in arm N units; "(strong_red fails)" means witness (i) did not
+    fire.
+
+| n | k = 2 | k = 3 | k = 5 | k = 10 | k = 20 | k = 50 | k = 100 | k = 200 |
+|---|---|---|---|---|---|---|---|---|
+| 25 | no: WIT 0.852/3.69 (strong_red fails) | no: WIT 2.41/4.2 | void | void | void | void | void | void |
+| 50 | no: WIT 1.35/3.54 (strong_red fails) | no: WIT 2.7/3.81 | **powered**: RED 6.18/4.53 | void | void | void | void | void |
+| 100 | no: WIT 0.974/3.23 (strong_red fails) | **powered**: RED 4.37/3.42 | **powered**: RED 5.94/4.67 | **powered**: RED 8.6/4.75 | void | void | void | void |
+| 200 | no: WIT 0.965/3.3 (strong_red fails) | **powered**: RED 5.4/3.33 | **powered**: RED 5.51/4.26 | **powered**: RED 11.6/5.29 | **powered**: RED 8.76/5.76 | void | void | void |
+| 400 | no: WIT 0.68/3.23 (strong_red fails) | **powered**: RED 9.46/3.42 | **powered**: RED 6.09/3.88 | **powered**: RED 16/4.03 | **powered**: RED 12.7/4.61 | **powered**: RED 14.9/6.96 | void | void |
+| 800 | no: WIT 0.849/3.33 (strong_red fails) | **powered**: RED 8.6/3.8 | **powered**: RED 7.39/3.91 | **powered**: RED 20.6/4.36 | **powered**: RED 16.2/4.88 | **powered**: RED 16.6/5.87 | **powered**: RED 23.1/6.91 | void |
+| 1,600 | no: WIT 0.815/3.2 (strong_red fails) | **powered**: RED 11.9/3.63 | **powered**: RED 9.1/3.82 | **powered**: RED 16.4/4.51 | **powered**: RED 10.4/5.07 | **powered**: RED 17.8/6.11 | **powered**: RED 9.06/7.1 | **powered**: RED 11.9/7.95 |
+| 3,200 | no: WIT 0.825/3.43 (strong_red fails) | **powered**: RED 19.3/3.69 | **powered**: RED 11.2/4.55 | **powered**: RED 19.9/4.33 | **powered**: RED 8.8/4.56 | **powered**: RED 19.7/4.86 | **powered**: RED 10.9/5.88 | **powered**: RED 14.2/6.09 |
+| 6,400 | no: WIT 0.794/3.23 (strong_red fails) | **powered**: RED 15.9/3.19 | **powered**: RED 15.5/3.68 | **powered**: RED 22.3/4.32 | **powered**: RED 10.7/4.36 | **powered**: RED 14.5/4.79 | **powered**: RED 15.4/5.66 | **powered**: RED 15.9/5.68 |
+| 12,800 | no: WIT 1.04/3.27 (strong_red fails) | **powered**: RED 18.3/3.92 | **powered**: RED 17.2/3.8 | **powered**: RED 17.9/3.93 | **powered**: RED 15.3/4.43 | **powered**: RED 11.9/5.03 | **powered**: RED 18.6/5.62 | **powered**: RED 16/5.3 |
+| 25,600 | no: WIT 0.71/4.18 (strong_red fails) | **powered**: RED 24.2/3.75 | **powered**: RED 22.7/4.29 | **powered**: RED 17.7/4.24 | **powered**: RED 20/4.34 | **powered**: RED 14.1/4.78 | **powered**: RED 14.1/5.27 | **powered**: RED 18.9/5.05 |
+| 51,200 | no: WIT 0.8/3 (strong_red fails) | **powered**: RED 37.8/2.98 | **powered**: RED 24.4/2.97 | **powered**: RED 19.4/4.12 | **powered**: RED 27.2/4.1 | **powered**: RED 13.3/4.38 | **powered**: RED 17.3/4.61 | **powered**: RED 19.3/4.94 |
+
+  - **Powered:**
+    - for 3 ≤ k ≤ 200 wherever the cell is not VOID and n ≥ 100;
+    - also at n = 50 for k = 5.
+  - **Not powered:**
+    - n = 25 at any k;
+    - n = 50 at k = 3;
+    - k = 2 at any n.
+  - **k = 200** (the window of `phase22a/ars_classify.unfold_unit_mean_windowed`): powered at every n ≥ 1,600 on
+    the grid. It is VOID below, because there are fewer than 5 blocks.
+  - **The witnesses held in every non-VOID cell except at k = 2:**
+    - the start-index average read WITHIN_NULL in 75 of 75 cells;
+    - the unplanted zeta stretches (the negative witness) read WITHIN_NULL in 75 of 75;
+    - the strong plant read RED in 63 of 75. All 12 exceptions are k = 2.
+  - **k = 2 is a defect of the construction, not of the test.** This was recognised after the run.
+    - With period 2k and phase 0, the deterministic block amplitude is |sin(π(r − ½)/k)| / sin(π/2k). Its maximum
+      is at r = (k + 1)/2. For k = 2 the two start indices are mirror images, so V(0) and V(1) have the same
+      expectation and no start index matters.
+    - A9.6's sentence "reaches ε / sin(π/2k) at j = k/2" holds only approximately for larger k.
+    - So the control is not a case where the start index matters at k = 2. The k = 2 cells read unpowered by the
+      rule.
+    - A k = 2 control would need another phase (e.g. π/4). That would be a post-hoc change, and it is not made
+      (listed for Will).
+  - **Reported, not grading:**
+    - signal-to-noise 2 read RED in 62 of 75 cells; 0.5 in 33 of 75.
+    - Signal-to-noise 1 with a random phase per stretch read RED in 0 of 75 cells. A lock whose phase is not tied
+      to the start index moves stat(0) across realizations by as much as any shift does, so arm N cannot see it at
+      that amplitude. The power map above covers phase-locked index structure only.
+  - **Recheck of the actual site's inputs: not run.** The index-anchored F22 site has no dependent claim in the
+    ledger and no round-59 inventory row, so no claim input exists to recheck at its (n, k).
 - **D12's round-61 reading is superseded.** D12 as first written applied a conservative reading that
   index-anchored windows average over their starting index. That reading is replaced by this amendment, and
   D12's text says so.

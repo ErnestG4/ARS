@@ -1,0 +1,10 @@
+{
+ "n": 25,
+ "k": 10,
+ "M": 0,
+ "S": 20,
+ "powered": false,
+ "result": "VOID",
+ "why": "M = 0 blocks < 5",
+ "seconds": 1.6
+}

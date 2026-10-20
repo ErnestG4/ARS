@@ -790,3 +790,12 @@ Shared settings:
       - n is taken from round 59's bins, 25 to 51,200.
       - That site has no dependent claim (no round-59 inventory row), so there are no claim inputs to recheck.
     - **Compute.** Workstation only, one process under `nice -n 19`. The log and the PID go to the scratchpad.
+    - **Result (after the design commit; ENGINE_V2_SPEC D13 has the table).**
+      - Powered for 3 ≤ k ≤ 200 at every n ≥ 100 where M ≥ 5, and at n = 50 for k = 5. Not powered at n = 25, at
+        n = 50 for k = 3, or at k = 2 at any n.
+      - Witnesses (ii) and (iii) held in all 75 non-VOID cells. Witness (i) failed only at k = 2.
+      - **Erratum, recorded after the run.** The phase-0 period-2k plant's block amplitude peaks at r = (k + 1)/2,
+        not at j = k/2. For k = 2 the two start indices are symmetric, so the construction carries no
+        start-index dependence there. That is why k = 2 is unpowered. No post-hoc phase change is made.
+      - The random-phase variant (reported only) read RED in no cell. The map covers phase-locked index structure
+        only.
