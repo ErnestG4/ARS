@@ -1,0 +1,224 @@
+{
+ "gate": "G1b.origin",
+ "a_translation": {
+  "renewal_gamma4": {
+   "worst": {
+    "S_grid": 9.58405615214415e-14,
+    "Sb": 4.309366079305973e-15,
+    "d": 2.7755575615628914e-17,
+    "C_phys": 2.4591439995447217e-14,
+    "C_unf": 0.0
+   },
+   "decisions_identical": {
+    "lattice": true,
+    "label": true
+   },
+   "label": "REJECT",
+   "passed": true
+  },
+  "fibonacci": {
+   "worst": {
+    "S_grid": 6.521589129973975e-11,
+    "Sb": 1.5897840599935295e-12,
+    "d": 3.2152058793144533e-13,
+    "C_phys": 2.7613467068476893e-12,
+    "C_unf": 7.815970093361102e-14
+   },
+   "decisions_identical": {
+    "lattice": true,
+    "label": true
+   },
+   "label": "LATTICE",
+   "passed": true
+  },
+  "gue_bulk": {
+   "worst": {
+    "S_grid": 1.4883135753441376e-12,
+    "Sb": 1.0753644631685166e-13,
+    "d": 2.3314683517128287e-15,
+    "C_phys": 3.0375701953744283e-13,
+    "C_unf": 0.0
+   },
+   "decisions_identical": {
+    "lattice": true,
+    "label": true
+   },
+   "label": "GUE",
+   "passed": true
+  }
+ },
+ "b_inventory": {
+  "sf.structure_factor": "|sum_k h(x_k) e^{-2 pi i f x_k}|^2 / sum h^2 with tapers on the record [x_0, x_0 + T]: the record moves with the events, so a common shift changes only a global phase. Not a window.",
+  "verdict.binned_S": "bins are in frequency, not position.",
+  "verdict.lattice_fires": "S at integer frequencies vs a frequency grid; positional origin does not enter.",
+  "contrast.contrast_profile": "S at Farey frequencies and frequency controls; positional origin does not enter (unfolded mode reads x - x_0 on the best linear map).",
+  "rigidity.rigidity": "least-squares fit of N(x) on x - x_0: translation-equivariant by construction.",
+  "unfold.local_unfold": "Gaussian kernel in event-index units over spacings: no grid, no origin (an index kernel, not k-event blocks; D13 does not apply).",
+  "unfold.semicircle_unfold": "deterministic CDF map of eigenvalues; the bulk cut is by index.",
+  "unfold.psth_unfold": "anchor = the declared trial onset (stimulus event), carried in the Unfolding provenance (G1b Requirement: a declared anchor); its time grid is a numerical integration grid for Lambda(t), 20 points per kernel width, not an output."
+ },
+ "b_result": "no position-anchored windowed or gridded output in engine v2: (b) has nothing to test (recorded, not a pass)",
+ "witness": {
+  "t22_witness_a94_split": {
+   "A": false,
+   "N": true
+  },
+  "grading_arm": "N (D11)",
+  "detail": {
+   "anchored_zero@L10": {
+    "A": {
+     "result": "WITHIN_NULL",
+     "n_live_leaves": 1,
+     "n_red_leaves": 0,
+     "red_leaves": [],
+     "void_leaves": [],
+     "worst_leaf": "value",
+     "worst": {
+      "T": 0.3132712363665313,
+      "theta": 1.6988438353853965,
+      "q99_P0": 1.6988438353853965,
+      "q99_C0": 0.25968827562938623,
+      "theta_ci95": [
+       1.470566757272099,
+       1.7681416612013443
+      ],
+      "margin": false,
+      "ratio": 0.1844026094932164,
+      "frac_G_above": 0.0
+     },
+     "margin": false
+    },
+    "N": {
+     "result": "RED",
+     "n_live_leaves": 1,
+     "n_red_leaves": 1,
+     "red_leaves": [
+      "value"
+     ],
+     "void_leaves": [],
+     "worst_leaf": "value",
+     "worst": {
+      "T": 9.965785425839984,
+      "theta": 3.6738558999586535,
+      "q99_P0": 1.4310162377435791,
+      "q99_C0": 3.6738558999586535,
+      "theta_ci95": [
+       3.472191161280059,
+       4.2208085426696
+      ],
+      "margin": false,
+      "ratio": 2.7126228402023447,
+      "frac_G_above": 1.0
+     },
+     "margin": false
+    }
+   },
+   "anchored_first@L10": {
+    "A": {
+     "result": "WITHIN_NULL",
+     "n_live_leaves": 1,
+     "n_red_leaves": 0,
+     "red_leaves": [],
+     "void_leaves": [],
+     "worst_leaf": "value",
+     "worst": {
+      "T": 0.33266509433962266,
+      "theta": 1.547879900628333,
+      "q99_P0": 1.547879900628333,
+      "q99_C0": 0.2641639175665519,
+      "theta_ci95": [
+       1.466902891499545,
+       1.5704697986577187
+      ],
+      "margin": false,
+      "ratio": 0.21491660574220484,
+      "frac_G_above": 0.0
+     },
+     "margin": false
+    },
+    "N": {
+     "result": "RED",
+     "n_live_leaves": 1,
+     "n_red_leaves": 1,
+     "red_leaves": [
+      "value"
+     ],
+     "void_leaves": [],
+     "worst_leaf": "value",
+     "worst": {
+      "T": 9.708625366784041,
+      "theta": 3.591828393188434,
+      "q99_P0": 1.3301308051622096,
+      "q99_C0": 3.591828393188434,
+      "theta_ci95": [
+       3.3484882725589946,
+       4.391386832193983
+      ],
+      "margin": false,
+      "ratio": 2.7029758396017862,
+      "frac_G_above": 1.0
+     },
+     "margin": false
+    }
+   },
+   "phase_avg64@L10": {
+    "A": {
+     "result": "WITHIN_NULL",
+     "n_live_leaves": 1,
+     "n_red_leaves": 0,
+     "red_leaves": [],
+     "void_leaves": [],
+     "worst_leaf": "value",
+     "worst": {
+      "T": 0.0031909963341159586,
+      "theta": 0.046068353615811845,
+      "q99_P0": 0.046068353615811845,
+      "q99_C0": 0.011752350103820466,
+      "theta_ci95": [
+       0.041965099154344584,
+       0.04694073627350015
+      ],
+      "margin": false,
+      "ratio": 0.0692665590076726,
+      "frac_G_above": 0.0
+     },
+     "margin": false
+    },
+    "N": {
+     "result": "WITHIN_NULL",
+     "n_live_leaves": 1,
+     "n_red_leaves": 0,
+     "red_leaves": [],
+     "void_leaves": [],
+     "worst_leaf": "value",
+     "worst": {
+      "T": 0.4188341521044584,
+      "theta": 0.5139665532737946,
+      "q99_P0": 0.04968389373128801,
+      "q99_C0": 0.5139665532737946,
+      "theta_ci95": [
+       0.4616556298762398,
+       0.5825508501784251
+      ],
+      "margin": false,
+      "ratio": 0.814905463082423,
+      "frac_G_above": 0.4
+     },
+     "margin": false
+    }
+   }
+  },
+  "all_fail": true
+ },
+ "passed": true,
+ "witness_fails_as_required": true,
+ "convergence_agrees": true,
+ "outcome": "PASS",
+ "environment": {
+  "python": "3.12.3",
+  "numpy": "2.4.4",
+  "scipy": "1.17.1",
+  "machine": "DESKTOP-VTRRUTO",
+  "cupy": "14.0.1"
+ }
+}
