@@ -662,3 +662,38 @@ L = 1: n = 25 not powered (a); n = 50 not powered (a); n = 100 not powered (a); 
 - **D12's round-61 reading is superseded.** D12 as first written applied a conservative reading that
   index-anchored windows average over their starting index. That reading is replaced by this amendment, and
   D12's text says so.
+
+### D9 (2026-10-19): D4 applied with Will's scoping rule (DECISIONS.md 2026-10-19; governs §4 and §10)
+- **Physical mode is the default for the locking readout** (contrast and c\*).
+  - f = (a/q)·f_base, with f_base a declared physical base frequency: a stimulus or protocol frequency, or a
+    named band.
+  - The rate is handled by the Jarvis & Mitra subtraction of an external expected rate. That rate is constant
+    for a stationary train, and λ̂_LOO (leave-one-trial-out) for trial data.
+  - With no declared base: S(f) on a dense physical grid, and **no Farey axis**. The engine refuses a Farey or
+    contrast call without f_base.
+- **Unfolded-mode Farey/contrast is allowed only for rigid substrates.**
+  - Criterion: D = max |N(t) − (a + ρt)| over the span, after the least-squares linear fit, on the raw train
+    or on a declared deterministic unfold. It must satisfy D·f_max ≤ c_rig·(K + 1), c_rig = ½ [S]. That is,
+    the residual's frequency smear D·f_max/T is at most half a resolution width.
+  - Self-estimated unfolds (local, PSTH) are refused for the contrast.
+  - **Why:** for a non-rigid train, count time diffuses from clock time as about √(ρt), regardless of kernel
+    width. Measured: displacement sd ≈ 50 at T = 2·10⁴ for σ_u = 10–1,000 (D4 finding).
+- **Class templates and the spacing witness stay in unfolded mode.**
+- **New G0 rows:**
+  - **G0.lock-phys (positive).** 20% of events locked at f0 = 1/3 (von Mises κ = 4) on a rate-1 Poisson
+    background, N = 2·10⁴. Physical mode, declared f_base = 1 (the plant's protocol frequency).
+    - It must be detected: argmax C_h = 1/3, all its harmonics positive, and C_h(1/3) above the 0.99
+      quantile of max C_h over 1,000 pure-Poisson replicates at the same N.
+    - Witness (red path): the same train with its locked events removed (its 80% Poisson background alone) must
+      **not** be detected: max C_h ≤ the same quantile. (This replaces a first-draft witness that was
+      tautological, because the quantile comes from those replicates. Changed before any D9 row ran.)
+  - **G1 is re-run under D9.** The physical-mode contrast is part of the readouts: f_base is declared in Hz,
+    and is f_base/1000 in ms.
+  - **G0.lock-unfolded-refused (red path).** The same train in unfolded mode must be **refused** by the
+    rigidity criterion. A refusal that does not fire voids the row.
+  - **G0.zeta-rigidity.**
+    - Input: the first 2,000 ζ zeros (mpmath), with the A3 completeness check, unfolded with
+      N_smooth(T) = (T/2π) log(T/2π) − T/2π + 7/8.
+    - It must pass the rigidity criterion with f_max = 1. S is reported, not gated.
+  - **G0.Fibonacci-rigidity.** The Fibonacci chain must pass the rigidity criterion with f_max = 2 (its gate
+    band). Witness: the planted-lock Poisson train must fail it.

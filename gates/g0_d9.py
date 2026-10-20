@@ -1,0 +1,125 @@
+"""G0 rows added by D9 (ENGINE_V2_SPEC.md D9). Usage: g0_d9.py lock | zeta | fibonacci
+
+lock      G0.lock-phys + G0.lock-unfolded-refused: a 20% lock at f0 = 1/3 (von Mises kappa = 4) on a rate-1
+          Poisson background, N = 2e4. Physical mode with declared f_base = 1: argmax C_h = 1/3, all harmonics
+          positive, C_h above the 0.99 quantile of max C_h over 1,000 pure-Poisson replicates at the same N.
+          Red path: the 80% background alone is not detected. Unfolded mode on the same train must be refused
+          by the rigidity criterion; a refusal that does not fire voids the row.
+zeta      G0.zeta-rigidity: first 2,000 zeta zeros (mpmath), A3 completeness check, unfolded by
+          N_smooth(T) = (T/2pi) log(T/2pi) - T/2pi + 7/8; passes the rigidity criterion at f_max = 1. S reported.
+fibonacci G0.Fibonacci-rigidity: the Fibonacci chain (mean-spacing units) passes at f_max = 2; witness: the
+          planted-lock train fails.
+"""
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import common as C  # noqa: E402
+from engine import contrast, refs, rigidity, sf  # noqa: E402
+
+N_LOCK = 20_000
+
+
+def lock_train(r, with_lock=True, validation=False):
+    g = C.rng("G0.lock", r, validation=validation)
+    n, per = N_LOCK, 3.0
+    base = np.sort(g.uniform(0, n, int(0.8 * n)))
+    k = g.integers(0, int(n / per), int(0.2 * n))
+    lock = k * per + g.vonmises(0, 4, k.size) / (2 * np.pi) * per
+    t = np.sort(np.concatenate([base, lock])) if with_lock else base
+    return t[np.concatenate([[True], np.diff(t) > 0])]
+
+
+def poisson(r):
+    return np.cumsum(C.rng("G0.lock.null", r).exponential(1.0, N_LOCK))
+
+
+def row_lock():
+    gate = "G0.lock"
+    null = C.Checkpoint(gate, "null").run(1000 // 25, lambda c: np.array(
+        [[contrast.contrast_profile(poisson(r), "physical", f_base=1.0, f_max=1.0)["max_Ch"]]
+         for r in range(c * 25, (c + 1) * 25)]))[:, 0]
+    q99 = float(np.quantile(null, 0.99))
+    t = lock_train(0)
+    pos = contrast.contrast_profile(t, "physical", f_base=1.0, f_max=1.0)
+    detected = pos["argmax"] == "1/3" and pos["argmax_all_harmonics_positive"] and pos["max_Ch"] > q99
+    bg = contrast.contrast_profile(lock_train(0, with_lock=False), "physical", f_base=1.0, f_max=1.0)
+    red_ok = bg["max_Ch"] <= q99
+    try:
+        contrast.contrast_profile(t, "unfolded")
+        refused, why = False, None
+    except sf.EngineRefusal as e:
+        refused, why = True, str(e)
+    out = dict(null_q99=q99, null_n=int(null.size), positive=dict(argmax=pos["argmax"], max_Ch=pos["max_Ch"],
+               harmonics_positive=pos["argmax_all_harmonics_positive"], Q_max=pos["Q_max"], n_testable=pos["n_testable"],
+               detected=bool(detected)),
+               red_path_background_only=dict(max_Ch=bg["max_Ch"], argmax=bg["argmax"], not_detected=bool(red_ok)),
+               unfolded=dict(refused=refused, reason=why, rigidity=rigidity.rigidity(t, 1.0)))
+    ok = bool(detected)
+    return gate, out, ok, bool(red_ok and refused), True
+
+
+def zeta_zeros(n):
+    d = C.RESULTS / "G0.zeta-rigidity"
+    d.mkdir(parents=True, exist_ok=True)
+    p = d / f"zeta_zeros_{n}.npy"
+    if not p.exists():
+        import mpmath
+        mpmath.mp.dps = 25
+        z = np.array([float(mpmath.zetazero(k).imag) for k in range(1, n + 1)])
+        np.save(p, z)
+    z = np.load(p)
+    return z, hashlib.sha256(p.read_bytes()).hexdigest()
+
+
+def n_smooth(T):
+    return T / (2 * np.pi) * np.log(T / (2 * np.pi)) - T / (2 * np.pi) + 7.0 / 8.0
+
+
+def row_zeta():
+    gate = "G0.zeta-rigidity"
+    z, h = zeta_zeros(2000)
+    k = np.arange(1, z.size + 1)
+    resid = k - n_smooth(z)                               # = S(gamma_k+) on a complete list; mean 1/2
+    win = np.array([resid[i:i + 50].mean() for i in range(0, z.size - 49)])
+    complete = bool(np.all((win >= 0) & (win <= 1)))
+    x = n_smooth(z)
+    rig = rigidity.rigidity(x, 1.0)
+    T = x[-1] - x[0]
+    f = np.arange(0.1, 2.0, (6 / T) / 2)
+    S = sf.structure_factor(x, f, K=5)
+    bins = [(a, a + 0.1) for a in np.round(np.arange(0.1, 2.0, 0.1), 3)]
+    out = dict(zeros_sha256=h, n=int(z.size), completeness_A3=dict(passed=complete, window_mean_range=[float(win.min()), float(win.max())]),
+               rigidity=rig, S_binned_reported=[(a, float(S[(f >= a) & (f < b)].mean())) for a, b in bins])
+    return gate, out, bool(rig["passes"] and complete), True, True
+
+
+def row_fibonacci():
+    gate = "G0.Fibonacci-rigidity"
+    rho = (refs.TAU + 2) / 5
+    x = refs.fibonacci_points(10_000 / rho) * rho
+    rig = rigidity.rigidity(x, 2.0)
+    w = rigidity.rigidity(lock_train(0), 2.0)
+    out = dict(rigidity=rig, witness=dict(train="planted-lock Poisson", rigidity=w, all_fail=not w["passes"]))
+    return gate, out, bool(rig["passes"]), bool(not w["passes"]), True
+
+
+ROWS = {"lock": row_lock, "zeta": row_zeta, "fibonacci": row_fibonacci}
+
+
+def main():
+    C.cap_memory(min(16, C.mem_available_gb() * 0.5))
+    gate, out, ok, wfail, conv = ROWS[sys.argv[1]]()
+    out.update(gate=gate, passed=bool(ok), witness_fails_as_required=bool(wfail), convergence_agrees=bool(conv),
+               outcome=("PASS" if ok and wfail and conv else "VOID" if not (wfail and conv) else "FAIL"))
+    C.audit_imports()
+    print(gate, out["outcome"], C.write_result(gate, out), flush=True)
+    print(json.dumps({k: v for k, v in out.items() if k not in ("S_binned_reported",)}, default=float)[:1500])
+
+
+if __name__ == "__main__":
+    main()

@@ -8,18 +8,46 @@ fractions are counted. The readout is the max of C_h over the testable set; c* i
 """
 import numpy as np
 
-from . import farey, sf
+from . import farey, rigidity, sf
 
 M_MIN = 8
 
 
-def contrast_profile(x, K=5, f_max=1.0, f_min=0.0, f_base=1.0, seed=0):
-    """x: unfolded positions (or physical times with f_base declared). Frequencies are (a/q) * f_base."""
+SELF_ESTIMATED = ("local_gaussian_index", "psth_loo")
+
+
+def contrast_profile(x, mode, K=5, f_max=None, f_min=0.0, f_base=None, unfolding=None, seed=0):
+    """Locking readout (ENGINE_V2_SPEC D9). Frequencies are (a/q) * f_base.
+
+    mode="physical": x are physical times; f_base is a DECLARED physical base frequency (no default) and f_max is
+      in the same unit. The rate is the constant external rate (DC subtraction in sf); trial data use the
+      Jarvis-Mitra subtraction upstream.
+    mode="unfolded": x are raw times or the output of a declared DETERMINISTIC unfold (`unfolding` tag);
+      self-estimated unfolds are refused, and the train must pass the rigidity criterion; it is then read on
+      its best linear map (f_base = 1, frequencies in cycles per mean spacing).
+    """
     x = np.asarray(x, dtype=np.float64)
+    if mode == "physical":
+        if f_base is None or f_max is None:
+            raise sf.EngineRefusal("physical-mode Farey/contrast needs a declared f_base and f_max; with no base, "
+                                   "read S(f) on a dense physical grid instead (no Farey axis)")
+        rig = None
+    elif mode == "unfolded":
+        if unfolding is not None and unfolding.method in SELF_ESTIMATED:
+            raise sf.EngineRefusal(f"unfolded-mode contrast refuses a self-estimated unfold ({unfolding.method})")
+        f_max = 1.0 if f_max is None else f_max
+        rig = rigidity.rigidity(x, f_max, K)
+        if not rig["passes"]:
+            raise sf.EngineRefusal(f"rigidity criterion failed: D={rig['D']:.1f}, smear {rig['smear_over_allowed']:.1f}"
+                                   " x the allowed fraction of the resolution width")
+        x = (x - x[0]) * rig["rho"]                       # the best linear map: unit mean spacing
+        f_base = 1.0
+    else:
+        raise ValueError(mode)
     T = float(x[-1] - x[0])
     W = farey.resolution_width(T, K)
     lo = max(f_min, 5.0 / T)
-    Q = farey.q_max(T, K)
+    Q = farey.q_max(T * f_base, K)                        # Farey points f_base/Q^2 apart vs W = (K+1)/T
     pts = farey.farey(Q, lo / f_base, f_max / f_base)
     ctrl_cache, plan, untestable = {}, [], 0
     for fr in pts:
@@ -37,7 +65,8 @@ def contrast_profile(x, K=5, f_max=1.0, f_min=0.0, f_base=1.0, seed=0):
             untestable += 1
             continue
         plan.append((fr, harm))
-    out = dict(T=T, W=W, Q_max=Q, n_points=len(pts), n_testable=len(plan), untestable=untestable, rows=[],
+    out = dict(mode=mode, f_base=f_base, rigidity=rig, T=T, W=W, Q_max=Q, n_points=len(pts), n_testable=len(plan),
+               untestable=untestable, rows=[],
                max_Ch=None, argmax=None, argmax_all_harmonics_positive=None)
     if not plan:
         return out

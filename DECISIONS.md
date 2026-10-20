@@ -382,3 +382,39 @@ final commits. Nothing in this entry pushes.
      withdrawn number still had a producer). The doubtful cases are flagged and listed.
    - The 26 reader-declared non-computational claims stay `live_tree_scan_incomplete` only.
 4. **Pushes.** The main session compiles this.
+
+## 2026-10-19: D4 (where the locking readout runs)
+
+Filed verbatim:
+
+> ARSv2: D4 approved, with a scoping rule:
+>
+> The locking readout (contrast and c*) runs in physical mode by default.
+> Frequencies are fractions of a declared physical base frequency (stimulus or protocol frequency, or a named band).
+> Expected-rate subtraction per Jarvis & Mitra, leave-one-trial-out for trial data.
+> With no declared base: S(f) on a dense physical grid, no Farey axis.
+> Unfolded-mode Farey/contrast is allowed only for substrates that pass a sealed rigidity criterion: max |N(t) − (a + ρt)| over the span, after the best linear fit, ≤ a sealed fraction of the resolution width. Record why: for non-rigid trains, count time diffuses from clock time as about √(ρt), regardless of kernel width.
+> Class templates and the spacing witness stay in unfolded mode.
+> Add G0 rows: the planted 20% lock at f = 1/3 must be detected in physical mode (positive), and must be refused in unfolded mode on that non-rigid train by the rigidity criterion (red path). The zeta and Fibonacci rows must pass the rigidity criterion.
+> Then run items 1–4 in your order:
+> Class-label half of G2.
+> Pin the stimulus timing tables by sha256 (timings only, never spikes).
+> Tidy the code and re-run the Fibonacci row unchanged.
+> Draft the H1 rule; commit it only after the spec seal.
+> Then the locking half of G2 → G4 → seal the spec → H1.
+
+**Operational reading** (ENGINE_V2_SPEC D9):
+- **On which coordinate the rigidity criterion runs.** It is evaluated on the train **before** any
+  self-estimated unfold: on the raw times, or on the output of a declared **deterministic** unfold (zeta's
+  smooth N, the semicircle CDF). On a local-unfold output it would pass trivially (x ≈ index by
+  construction). So the contrast refuses self-estimated unfolds (local, PSTH) outright.
+- **"A sealed fraction of the resolution width"** is read as a frequency smear. A residual D = max |N − (a + ρt)|
+  in counts smears a line at f_max (cycles per mean spacing) by about D·f_max/T. The criterion is
+  D·f_max/T ≤ c_rig·W_res, i.e. D·f_max ≤ c_rig·(K + 1), with c_rig = ½ sealed a priori (half a resolution
+  cell).
+- **The unfold used once rigidity passes:** the best linear fit itself, or the declared deterministic map. Never a
+  noisy estimate.
+- **The zeta row** is new (G0.zeta-rigidity): the first 2,000 ζ zeros, computed with mpmath, unfolded with the
+  Riemann–von Mangoldt smooth N, completeness-checked with the A3 Turing-style rule. Its sealed check is the
+  rigidity criterion; S is reported only, because finite-height corrections mean K_GUE is not an exact answer
+  there.

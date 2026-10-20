@@ -21,10 +21,14 @@ def rel(a, b):
     return float(np.max(np.abs(a - b) / np.maximum(np.abs(b), 1e-300)))
 
 
-def readouts(t):
+F_BASE_HZ, F_MAX_HZ = 10.0, 50.0       # D9: physical-mode contrast with a declared base (Hz)
+
+
+def readouts(t, scale=1.0):
+    """scale = units per second of t (1 for s, 1000 for ms, 1024 for the exact binary check)."""
     u = unfold.local_unfold(t, sigma_u=50)
     bins, Sb = verdict.binned_S(u.x, u.f_min)
-    cp = contrast.contrast_profile(u.x, f_min=u.f_min)
+    cp = contrast.contrast_profile(t, "physical", f_base=F_BASE_HZ / scale, f_max=F_MAX_HZ / scale)
     lat, _ = verdict.lattice_fires(u.x)
     return dict(Sb=Sb, d=verdict.distances(bins, Sb), Ch=[r["C_h"] for r in cp["rows"]], lattice=lat)
 
@@ -38,13 +42,13 @@ def main():
     Sp_s = sf.structure_factor(t, f)
     res = {}
     # D6 (a): x1024 is exact in binary -> bit-identical
-    b2 = readouts(t * 1024.0)
+    b2 = readouts(t * 1024.0, 1024.0)
     res["x1024_bit_identical"] = dict(
         binned_S=bool(np.array_equal(a["Sb"], b2["Sb"])), contrast=bool(np.array_equal(a["Ch"], b2["Ch"])),
         distances=bool(all(a["d"][k] == b2["d"][k] for k in a["d"])), lattice=a["lattice"] == b2["lattice"],
         physical=bool(np.array_equal(Sp_s, sf.structure_factor(t * 1024.0, f / 1024.0))))
     # D6 (b): x1000 within the propagated tolerance
-    b = readouts(t * 1000.0)
+    b = readouts(t * 1000.0, 1000.0)
     absd = lambda u, v: float(np.max(np.abs(np.asarray(u, float) - np.asarray(v, float))))
     errs = dict(binned_S_rel=rel(b["Sb"], a["Sb"]), contrast_abs=absd(b["Ch"], a["Ch"]),
                 distances_abs=absd([b["d"][k] for k in sorted(b["d"])], [a["d"][k] for k in sorted(a["d"])]),
