@@ -106,8 +106,14 @@ def main():
         ok &= okk
         print(name, res[name], flush=True)
     # witness: T22 A9.4, scratch redirected to this session's scratchpad
+    # T22 imports sweep/redpath/common as `common`; this harness is also `common`. Load T22 with its own module.
     sys.path.insert(0, str(C.ROOT / "sweep" / "anchoring"))
-    import t22
+    mine = sys.modules.pop("common")
+    try:
+        import t22
+    finally:
+        sys.modules["t22_common"] = sys.modules.get("common")
+        sys.modules["common"] = mine
     SCR.mkdir(parents=True, exist_ok=True)
     t22.SCR = SCR
     X = {**t22.make_inputs(), **t22.make_nulls()}
