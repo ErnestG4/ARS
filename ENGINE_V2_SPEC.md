@@ -272,8 +272,11 @@ not yet run).
   as unpowered.
 - **Index-anchored blocks (D13).** A block of exactly k consecutive events (block m holds events m·k + j …
   (m + 1)·k − 1 + j) is exempt from phase averaging. It must pass an origin-shift check on the starting index j
-  wherever the positive control has power. No positive control for a start-index shift exists yet, so that check
-  reads unpowered for now (D13).
+  wherever the positive control has power. That control is round 63's (PATTERNS.md A9.6; power map in D13).
+  It is powered for 3 ≤ k ≤ 200 at n ≥ 100 (and at n = 50 for k = 5). It is unpowered at n = 25, at n = 50 for
+  k = 3, and at k = 2 at every n, the last by the symmetry erratum (Will: no post-hoc plant change). The check
+  covers exactly structure phase-tied to the start index; other index structure is start-invariant by definition
+  (D13).
 - **Requirement.** Outputs must not depend on the grid origin or the window phase unless the dependence is
   declared. A declared dependence names its anchor (first event, a fixed coordinate, an event index) and its cell
   (bin width or window length), and is carried in the output's provenance.
@@ -361,7 +364,20 @@ not yet run).
   - memory guards as in §7.
 
 ## 12. Amendments
-(none yet)
+
+**Numbering note (2026-10-19, before the seal; Will).** Two sessions wrote amendments here.
+- D9–D13 come from the specarith session (G1b and F22: rounds 56–62). They are kept exactly as written.
+- The D4 locking-mode entry applied on 2026-10-19 was first written as a **second "D9"**. It is now **D14**.
+
+Old → new:
+
+| was | now | where the old number also appears |
+|---|---|---|
+| D9 (2026-10-19): "D4 applied with Will's scoping rule" | **D14** | commit messages `892e751`, `da67660` ("G1 under D9 FAIL"), `457cb69` ("G1 PASS under D9"), `b18b212` ("per D9"); these are immutable, so read their "D9" as D14 |
+| `gates/results/sealed_fail/G1.units.D9.json` | `G1.units.D14.json` | — |
+| `gates/g0_d9.py` | `gates/g0_d14.py` | the G0.lock run started from the old filename (same code apart from its docstring) |
+
+Every other "D9" in this repository is the specarith session's G1b entry.
 
 ### D2 (2026-10-17)
 - **D2-a, sources** (`inputs/sources/SOURCES.md`; made before any gate that uses them ran).
@@ -422,7 +438,7 @@ not yet run).
     S_pred, and S/S_pred there is in [0.8, 1.25].
 - **Witness:** unchanged.
 
-### D4 — PROPOSED, not applied (pending Will): where the locking readout may run
+### D4 — PROPOSED (2026-10-17); applied by Will 2026-10-19 with a scoping rule as **D14**: where the locking readout may run
 - **Finding** (synthetic only, 2026-10-17). The local unfold divides by a spacing mean estimated from the same
   train. On a noisy train that estimate has relative noise σ_m ~ 1/√σ_u, and integrating it is a random time
   warp.
@@ -714,8 +730,18 @@ L = 1: n = 25 not powered (a); n = 50 not powered (a); n = 100 not powered (a); 
 - **D12's round-61 reading is superseded.** D12 as first written applied a conservative reading that
   index-anchored windows average over their starting index. That reading is replaced by this amendment, and
   D12's text says so.
+- **Will's rulings after round 63 (2026-10-19, DECISIONS.md), recorded by the engine session.**
+  - **k = 2 is unpowered, with the symmetry erratum.** The k = 2 start-index control is recorded as unpowered.
+    The reason is the erratum above: the phase-0 period-2k plant makes the two start indices mirror images, so the
+    construction carries no start-index dependence at k = 2. **No post-hoc plant change** (no other phase) is
+    made. An index-anchored block with k = 2 therefore enters engine v2 under the exemption with an unpowered
+    check, and is reported so.
+  - **What the check covers.** The start-index check covers exactly the class the exemption concerns: structure
+    phase-tied to the start index. Index structure not tied to the start index is start-invariant by
+    definition, so no start-index shift can move it. So the random-phase variant's blindness (RED in 0 of 75,
+    reported only) is not a gap in the check. That variant lies outside the class the exemption creates.
 
-### D9 (2026-10-19): D4 applied with Will's scoping rule (DECISIONS.md 2026-10-19; governs §4 and §10)
+### D14 (2026-10-19): D4 applied with Will's scoping rule (DECISIONS.md 2026-10-19; governs §4 and §10)
 - **Physical mode is the default for the locking readout** (contrast and c\*).
   - f = (a/q)·f_base, with f_base a declared physical base frequency: a stimulus or protocol frequency, or a
     named band.
@@ -738,8 +764,8 @@ L = 1: n = 25 not powered (a); n = 50 not powered (a); n = 100 not powered (a); 
       quantile of max C_h over 1,000 pure-Poisson replicates at the same N.
     - Witness (red path): the same train with its locked events removed (its 80% Poisson background alone) must
       **not** be detected: max C_h ≤ the same quantile. (This replaces a first-draft witness that was
-      tautological, because the quantile comes from those replicates. Changed before any D9 row ran.)
-  - **G1 is re-run under D9.** The physical-mode contrast is part of the readouts: f_base is declared in Hz,
+      tautological, because the quantile comes from those replicates. Changed before any D14 row ran.)
+  - **G1 is re-run under D14.** The physical-mode contrast is part of the readouts: f_base is declared in Hz,
     and is f_base/1000 in ms.
   - **G0.lock-unfolded-refused (red path).** The same train in unfolded mode must be **refused** by the
     rigidity criterion. A refusal that does not fire voids the row.
@@ -749,7 +775,7 @@ L = 1: n = 25 not powered (a); n = 50 not powered (a); n = 100 not powered (a); 
     - It must pass the rigidity criterion with f_max = 1. S is reported, not gated.
   - **G0.Fibonacci-rigidity.** The Fibonacci chain must pass the rigidity criterion with f_max = 2 (its gate
     band). Witness: the planted-lock Poisson train must fail it.
-- **D9 engine fix, found by G1** (`gates/results/sealed_fail/G1.units.D9.json`).
+- **D14 engine fix, found by G1** (`gates/results/sealed_fail/G1.units.D14.json`).
   - The physical-mode contrast rounded physical frequencies to 12 decimals before de-duplicating. That
     rounding is unit-dependent: the result was not bit-identical at ×1024 and differed by 2.2e−8 at ×1000.
     This is an F04-shape defect in v2's own code.

@@ -403,7 +403,7 @@ Filed verbatim:
 > Draft the H1 rule; commit it only after the spec seal.
 > Then the locking half of G2 → G4 → seal the spec → H1.
 
-**Operational reading** (ENGINE_V2_SPEC D9):
+**Operational reading** (ENGINE_V2_SPEC D14; first written as a second "D9", renumbered, see the spec's §12 note):
 - **On which coordinate the rigidity criterion runs.** It is evaluated on the train **before** any
   self-estimated unfold: on the raw times, or on the output of a declared **deterministic** unfold (zeta's
   smooth N, the semicircle CDF). On a local-unfold output it would pass trivially (x ≈ index by
@@ -418,3 +418,34 @@ Filed verbatim:
   Riemann–von Mangoldt smooth N, completeness-checked with the A3 Turing-style rule. Its sealed check is the
   rigidity criterion; S is reported only, because finite-height corrections mean K_GUE is not an exact answer
   there.
+
+## 2026-10-19: after round 63 (single writer; k = 2; D13 coverage; provenance-missing split; renumbering)
+
+Filed verbatim:
+
+> You are now ARSv2's only writer; the specarith session has stopped committing there. Apply these from round 63:
+>
+> k = 2 start-index control: record it as unpowered with the symmetry erratum. No post-hoc plant change.
+> D13: record that the start-index check covers exactly the class the exemption concerns (structure phase-tied to the start index). Other index structure is start-invariant by definition.
+> Provenance-missing: split the 14 withdrawn claims into "withdrawn · provenance-missing", and leave them out of open-work counts.
+> ENGINE_V2_SPEC.md: renumber your D4 locking-mode entry (currently a second "D9") to the next free D-number, fix every cross-reference, and add an old-to-new note before the spec seal. D12 and D13 came from the other session; keep them as they are.
+> Before continuing, check git log for commits the other session made since you last pulled state, and reconcile anything you hold in memory about the ledger or spec with what's actually committed.
+
+**Operational reading:**
+- **Reconciliation.** The other session's commits from `5061155` (round 57) to `847922b` (round 63) were read
+  from the log and the files. They are rounds 56–63, PATTERNS.md A9–A9.6, ENGINE_V2_SPEC D9–D13 (G1b, F22), and
+  the ledger flags F22_*, audit_incomplete, live_tree_scan_incomplete and provenance_missing.
+  - The ledger now stands at flagged 130, open 50 (before this split). The engine session's last note,
+    flagged 117 / open 63, predates the F22 flags.
+  - G1b (§10) is not yet run. It runs before the seal.
+- **k = 2 and D13 coverage.** These are recorded in ENGINE_V2_SPEC D13, the G1b index-anchored bullet and
+  PATTERNS.md A9.6, as Will's rulings. D12 and D13's own texts are unchanged.
+- **Provenance-missing split.**
+  - `ledger/schema.sql` gains the status `withdrawn · provenance-missing`.
+  - `ledger/build.py` moves every withdrawn claim that carries `provenance_missing` into it: 14 claims, listed
+    by name in the build output.
+  - Open-work counts exclude them. `provenance_missing` open work is 7 claims, listed by name; the flag stays on
+    all 21.
+- **Renumbering.** The locking-mode entry becomes **D14**, the next free number after the other session's D13.
+  Cross-references are fixed in the spec, DECISIONS.md, `engine/`, `gates/` and the H1 draft, with file renames
+  `G1.units.D9.json` → `G1.units.D14.json` and `g0_d9.py` → `g0_d14.py`. The old-to-new note heads §12.

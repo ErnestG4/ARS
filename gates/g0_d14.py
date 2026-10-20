@@ -1,4 +1,4 @@
-"""G0 rows added by D9 (ENGINE_V2_SPEC.md D9). Usage: g0_d9.py lock | zeta | fibonacci
+"""G0 rows added by D14 (ENGINE_V2_SPEC.md D14). Usage: g0_d14.py lock | zeta | fibonacci
 
 lock      G0.lock-phys + G0.lock-unfolded-refused: a 20% lock at f0 = 1/3 (von Mises kappa = 4) on a rate-1
           Poisson background, N = 2e4. Physical mode with declared f_base = 1: argmax C_h = 1/3, all harmonics

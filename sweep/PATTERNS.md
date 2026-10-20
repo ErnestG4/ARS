@@ -799,3 +799,7 @@ Shared settings:
         start-index dependence there. That is why k = 2 is unpowered. No post-hoc phase change is made.
       - The random-phase variant (reported only) read RED in no cell. The map covers phase-locked index structure
         only.
+      - **Will's rulings (2026-10-19, after round 63).**
+        - k = 2 is recorded as unpowered, with the symmetry erratum. No post-hoc plant change.
+        - The check covers exactly the class the exemption concerns (structure phase-tied to the start index).
+          Other index structure is start-invariant by definition.

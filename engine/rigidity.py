@@ -1,4 +1,4 @@
-"""Rigidity criterion for unfolded-mode Farey/contrast (ENGINE_V2_SPEC.md D9).
+"""Rigidity criterion for unfolded-mode Farey/contrast (ENGINE_V2_SPEC.md D14).
 
 D = max |N(t) - (a + rho t)| over the span after the least-squares linear fit, with N the counting function (both
 sides of every jump are scored). Passes iff D * f_max <= C_RIG * (K + 1): the residual's frequency smear

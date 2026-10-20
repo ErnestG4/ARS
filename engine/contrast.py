@@ -17,7 +17,7 @@ SELF_ESTIMATED = ("local_gaussian_index", "psth_loo")
 
 
 def contrast_profile(x, mode, K=5, f_max=None, f_min=0.0, f_base=None, unfolding=None, seed=0):
-    """Locking readout (ENGINE_V2_SPEC D9). Frequencies are (a/q) * f_base.
+    """Locking readout (ENGINE_V2_SPEC D14). Frequencies are (a/q) * f_base.
 
     mode="physical": x are physical times; f_base is a DECLARED physical base frequency (no default) and f_max is
       in the same unit. The rate is the constant external rate (DC subtraction in sf); trial data use the
@@ -71,7 +71,7 @@ def contrast_profile(x, mode, K=5, f_max=None, f_min=0.0, f_base=None, unfolding
     if not plan:
         return out
     need = sorted({h for _, hs in plan for h in hs})
-    # de-duplicate in unit-free Farey units (f / f_base): rounding physical frequencies is unit-dependent (G1, D9)
+    # de-duplicate in unit-free Farey units (f / f_base): rounding physical frequencies is unit-dependent (G1, D14)
     freqs_u = np.concatenate([[float(h) for h in need]] + [ctrl_cache[h] / f_base for h in need])
     uf_u, inv = np.unique(np.round(freqs_u, 12), return_inverse=True)
     S = sf.structure_factor(x, uf_u * f_base, K=K, seed=seed)

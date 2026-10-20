@@ -1,4 +1,4 @@
-"""G2, class-label half (ENGINE_V2_SPEC.md §10; D9 keeps class templates in unfolded mode). Usage: g2_class.py
+"""G2, class-label half (ENGINE_V2_SPEC.md §10; D14 keeps class templates in unfolded mode). Usage: g2_class.py
 
 Negatives (validation seeds, 1,000 replicates each) and their forbidden outcomes:
   G2.renewal  gamma renewal, shapes 2 and 4, refractory dead time 0.1 mean spacing, N = 2000: GUE or GOE label

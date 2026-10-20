@@ -21,7 +21,7 @@ def rel(a, b):
     return float(np.max(np.abs(a - b) / np.maximum(np.abs(b), 1e-300)))
 
 
-F_BASE_HZ, F_MAX_HZ = 10.0, 50.0       # D9: physical-mode contrast with a declared base (Hz)
+F_BASE_HZ, F_MAX_HZ = 10.0, 50.0       # D14: physical-mode contrast with a declared base (Hz)
 
 
 def readouts(t, scale=1.0):

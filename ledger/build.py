@@ -347,6 +347,20 @@ def main():
             cur.execute("UPDATE claim SET status = 'flagged', status_reason = ?, status_grade = ?, "
                         "decided_in = 'brief Task 2 flags (ledger/build.py)' WHERE id = ?",
                         (f"flags: {sorted({f for f, _ in br})}", g, cid))
+    # --- Will (2026-10-19, after round 63): withdrawn claims whose producing script cannot be found are split into
+    # "withdrawn · provenance-missing" and left out of open-work counts. The provenance_missing flag stays on them.
+    pm = [r for (r,) in cur.execute(
+        "SELECT id FROM claim WHERE status = 'withdrawn' AND id IN "
+        "(SELECT claim_id FROM flag WHERE flag = 'provenance_missing') ORDER BY id")]
+    for cid in pm:
+        cur.execute("UPDATE claim SET status = 'withdrawn · provenance-missing', "
+                    "status_reason = COALESCE(status_reason || '; ', '') || 'producing script not found (provenance_missing)', "
+                    "decided_in = 'Will 2026-10-19 (DECISIONS.md); ledger/build.py' WHERE id = ?", (cid,))
+    open_pm = [r for (r,) in cur.execute(
+        "SELECT DISTINCT claim_id FROM flag WHERE flag = 'provenance_missing' AND claim_id IN "
+        "(SELECT id FROM claim WHERE status NOT LIKE 'withdrawn%') ORDER BY claim_id")]
+    print(f"provenance_missing open work: {len(open_pm)} {open_pm}")
+    print(f"withdrawn · provenance-missing (not open work): {len(pm)} {pm}")
     con.commit()
     export(con)
 

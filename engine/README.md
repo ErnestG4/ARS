@@ -1,6 +1,6 @@
 # engine v2: which readout runs where
 
-Normative text: `ENGINE_V2_SPEC.md`; the mode rules are in D9 and DECISIONS.md 2026-10-19.
+Normative text: `ENGINE_V2_SPEC.md`; the mode rules are in D14 and DECISIONS.md 2026-10-19.
 
 | readout | mode | input | refused when |
 |---|---|---|---|
@@ -13,4 +13,4 @@ Normative text: `ENGINE_V2_SPEC.md`; the mode rules are in D9 and DECISIONS.md 2
 **Why the locking readout is physical.** A self-estimated unfold divides by a spacing mean estimated from the
 same train. On a noisy train that is a random time warp whose displacement grows like √(ρt), whatever the
 kernel width, and it erases phase-coherent lines. Rigid trains (bounded counting residual) are exempt by the
-D9 criterion.
+D14 criterion.
