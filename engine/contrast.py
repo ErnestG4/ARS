@@ -71,9 +71,10 @@ def contrast_profile(x, mode, K=5, f_max=None, f_min=0.0, f_base=None, unfolding
     if not plan:
         return out
     need = sorted({h for _, hs in plan for h in hs})
-    freqs = np.concatenate([[float(h) * f_base for h in need]] + [ctrl_cache[h] for h in need])
-    uf, inv = np.unique(np.round(freqs, 12), return_inverse=True)
-    S = sf.structure_factor(x, uf, K=K, seed=seed)
+    # de-duplicate in unit-free Farey units (f / f_base): rounding physical frequencies is unit-dependent (G1, D9)
+    freqs_u = np.concatenate([[float(h) for h in need]] + [ctrl_cache[h] / f_base for h in need])
+    uf_u, inv = np.unique(np.round(freqs_u, 12), return_inverse=True)
+    S = sf.structure_factor(x, uf_u * f_base, K=K, seed=seed)
     Sf = S[inv]
     pos, logC = 0, {}
     S_at = {}

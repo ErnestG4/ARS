@@ -1,0 +1,38 @@
+{
+ "rigidity": {
+  "D": 0.7235806615371985,
+  "rho": 0.9999999963995366,
+  "a": 0.4472345207006518,
+  "f_max": 2.0,
+  "K": 5,
+  "c_rig": 0.5,
+  "smear_over_allowed": 0.48238710769146564,
+  "passes": true
+ },
+ "witness": {
+  "train": "planted-lock Poisson",
+  "rigidity": {
+   "D": 67.56058422014667,
+   "rho": 1.0013778442135248,
+   "a": 4.215206305874903,
+   "f_max": 2.0,
+   "K": 5,
+   "c_rig": 0.5,
+   "smear_over_allowed": 45.04038948009778,
+   "passes": false
+  },
+  "all_fail": true
+ },
+ "gate": "G0.Fibonacci-rigidity",
+ "passed": true,
+ "witness_fails_as_required": true,
+ "convergence_agrees": true,
+ "outcome": "PASS",
+ "environment": {
+  "python": "3.12.3",
+  "numpy": "2.4.4",
+  "scipy": "1.17.1",
+  "machine": "DESKTOP-VTRRUTO",
+  "cupy": "14.0.1"
+ }
+}

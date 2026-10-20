@@ -749,3 +749,8 @@ L = 1: n = 25 not powered (a); n = 50 not powered (a); n = 100 not powered (a); 
     - It must pass the rigidity criterion with f_max = 1. S is reported, not gated.
   - **G0.Fibonacci-rigidity.** The Fibonacci chain must pass the rigidity criterion with f_max = 2 (its gate
     band). Witness: the planted-lock Poisson train must fail it.
+- **D9 engine fix, found by G1** (`gates/results/sealed_fail/G1.units.D9.json`).
+  - The physical-mode contrast rounded physical frequencies to 12 decimals before de-duplicating. That
+    rounding is unit-dependent: the result was not bit-identical at ×1024 and differed by 2.2e−8 at ×1000.
+    This is an F04-shape defect in v2's own code.
+  - Fixed: de-duplication is done in unit-free Farey units (f/f_base). G1 is re-run.
