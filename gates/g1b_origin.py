@@ -61,10 +61,11 @@ def readouts(t, radii, rigid):
     f = np.linspace(5.0 / T, 2.0 / msp, 600)                 # cycles per unit of t: 5/T .. 2 per mean spacing
     out["S_grid"] = sf.structure_factor(t, f)
     u = unfold.local_unfold(t, sigma_u=50)
-    bins, Sb = verdict.binned_S(u.x, u.f_min)
-    d = verdict.distances(bins, Sb)
+    bins, Sb = verdict.binned_S_d16(u.x, u.f_min)                    # D16
+    d = verdict.distances_d16(bins, Sb, radii)                         # D16: radii holds G3's per-bin calibration
     lat, _ = verdict.lattice_fires(u.x)
-    out.update(Sb=Sb, d=[d[k] for k in sorted(d)], lattice=lat, label=verdict.decide(d, radii, lat)[0])
+    out.update(Sb=Sb, d=[d[k] for k in sorted(d)], lattice=lat,
+               label=verdict.decide(d, {k: v["radius"] for k, v in radii.items()}, lat)[0])
     cp = contrast.contrast_profile(t, "physical", f_base=1.0 / (3.0 * msp), f_max=1.0 / msp)
     out["C_phys"] = [r["C_h"] for r in cp["rows"]]
     if rigid:
@@ -76,7 +77,8 @@ def readouts(t, radii, rigid):
 def main():
     C.cap_memory(min(16, C.mem_available_gb() * 0.5))
     g3 = json.loads((C.RESULTS / "G3.regression" / "result.json").read_text())
-    radii = {k: v["d_accept"] for k, v in g3["v2"]["radii"].items()}
+    assert g3["v2"]["rule"] == "D16"
+    radii = {k: dict(v=np.array(v["v"]), radius=v["d_accept"]) for k, v in g3["v2"]["radii"].items()}
     g = C.rng(GATE, 0)
     rho = (refs.TAU + 2) / 5
     ev, R = refs.gue(2500, g)

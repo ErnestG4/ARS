@@ -24,13 +24,21 @@ def rel(a, b):
 F_BASE_HZ, F_MAX_HZ = 10.0, 50.0       # D14: physical-mode contrast with a declared base (Hz)
 
 
+def g3_cal():
+    """D16: G3's per-bin calibration (the distances are what G1 checks; the values are G3's)."""
+    import json
+    g3 = json.loads((C.RESULTS / "G3.regression" / "result.json").read_text())
+    assert g3["v2"]["rule"] == "D16"
+    return {k: dict(v=np.array(v["v"]), radius=v["d_accept"]) for k, v in g3["v2"]["radii"].items()}
+
+
 def readouts(t, scale=1.0):
     """scale = units per second of t (1 for s, 1000 for ms, 1024 for the exact binary check)."""
     u = unfold.local_unfold(t, sigma_u=50)
-    bins, Sb = verdict.binned_S(u.x, u.f_min)
+    bins, Sb = verdict.binned_S_d16(u.x, u.f_min)                    # D16
     cp = contrast.contrast_profile(t, "physical", f_base=F_BASE_HZ / scale, f_max=F_MAX_HZ / scale)
     lat, _ = verdict.lattice_fires(u.x)
-    return dict(Sb=Sb, d=verdict.distances(bins, Sb), Ch=[r["C_h"] for r in cp["rows"]], lattice=lat)
+    return dict(Sb=Sb, d=verdict.distances_d16(bins, Sb, g3_cal()), Ch=[r["C_h"] for r in cp["rows"]], lattice=lat)
 
 
 def main():
