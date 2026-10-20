@@ -1,0 +1,14 @@
+{
+ "2000": {
+  "poisson_accepts_hawkes": 0.145,
+  "radius": 13.919052497709764
+ },
+ "4000": {
+  "poisson_accepts_hawkes": 0.0,
+  "radius": 13.242792510506282
+ },
+ "8000": {
+  "poisson_accepts_hawkes": 0.0,
+  "radius": 13.094025009604861
+ }
+}
