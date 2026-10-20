@@ -181,6 +181,164 @@ def blob_text(legacy_tree, rev, path):
     return p.stdout if p.returncode == 0 else None
 
 
+class PinTree:
+    """The pinned tree of the legacy repo at one rev: paths, a basename index, and blob text (git cat-file)."""
+
+    def __init__(self, legacy_tree, rev):
+        self.lt, self.rev = legacy_tree, rev
+        out = subprocess.run(["git", "-C", legacy_tree, "ls-tree", "-r", "--name-only", rev], capture_output=True,
+                             text=True, check=True).stdout.split("\n")
+        self.paths = {p for p in out if p}
+        self.by_base = {}
+        for p in sorted(self.paths):
+            self.by_base.setdefault(p.rsplit("/", 1)[-1], []).append(p)
+        self.cache = {}
+
+    def text(self, path):
+        if path not in self.cache:
+            self.cache[path] = blob_text(self.lt, self.rev, path) if path in self.paths else None
+        return self.cache[path]
+
+
+def _third_party_or_stdlib(top):
+    import importlib.util
+    import sys
+    if top in sys.stdlib_module_names:
+        return True
+    try:
+        spec = importlib.util.find_spec(top)
+    except (ImportError, ValueError):
+        return False
+    return bool(spec and spec.origin and ("site-packages" in spec.origin or "/lib/python" in spec.origin))
+
+
+def imports_of(src):
+    """[(module, level, names, line)] for every import statement in the source (all scopes)."""
+    out = []
+    for n in ast.walk(ast.parse(src)):
+        if isinstance(n, ast.Import):
+            for a in n.names:
+                out.append((a.name, 0, (), n.lineno))
+        elif isinstance(n, ast.ImportFrom):
+            out.append((n.module or "", n.level, tuple(a.name for a in n.names), n.lineno))
+        elif isinstance(n, ast.Call) and ast.unparse(n.func) in ("__import__", "importlib.import_module",
+                                                                  "import_module"):
+            if n.args and isinstance(n.args[0], ast.Constant) and isinstance(n.args[0].value, str):
+                out.append((n.args[0].value, 0, (), n.lineno))
+    return out
+
+
+def resolve_module(tree, importer, mod, level, names, inserted_text):
+    """Archive paths an import resolves to, with how: [(path, how)]; [] means outside the repo (stop).
+    Order: relative package; the importer's directory and its ancestors (script-relative sys.path entries);
+    then, unless the top name is stdlib or site-packages, a unique basename in the pinned tree (an ambiguous one
+    is narrowed by the directories the importer names in its sys.path inserts, else every candidate is followed
+    and marked ambiguous)."""
+    def files_at(d, dotted):
+        base = (d + "/" if d else "") + dotted.replace(".", "/") if dotted else d
+        got = []
+        for cand in (base + ".py", base + "/__init__.py"):
+            if cand in tree.paths:
+                got.append(cand)
+                break
+        for nm in names:                                   # from pkg import submodule
+            sub = (base + "/" if base else "") + nm + ".py"
+            if sub in tree.paths:
+                got.append(sub)
+        return got
+    d0 = importer.rsplit("/", 1)[0] if "/" in importer else ""
+    if level:
+        d = d0
+        for _ in range(level - 1):
+            d = d.rsplit("/", 1)[0] if "/" in d else ""
+        return [(p, "relative") for p in files_at(d, mod)]
+    dirs, d = [d0], d0
+    while d:
+        d = d.rsplit("/", 1)[0] if "/" in d else ""
+        dirs.append(d)
+    for d in dirs:
+        got = files_at(d, mod)
+        if got:
+            return [(p, "path") for p in got]
+    top = mod.split(".")[0]
+    if not mod or _third_party_or_stdlib(top):
+        return []
+    cands = tree.by_base.get(mod.split(".")[-1] + ".py", [])
+    if len(cands) == 1:
+        return [(cands[0], "basename")]
+    if len(cands) > 1:
+        named = [c for c in cands if "/" in c and ("/" + c.rsplit("/", 1)[0]) in inserted_text]
+        if len(named) == 1:
+            return [(named[0], "basename, the directory the importer inserts")]
+        return [(c, f"ambiguous basename ({len(cands)} candidates)") for c in cands]
+    return []
+
+
+class Scanner:
+    """Per-rev cache of file scans and import closures."""
+
+    def __init__(self, legacy_tree, rev):
+        self.tree = PinTree(legacy_tree, rev)
+        self.files = {}
+        self.closures = {}
+
+    def file(self, path):
+        if path not in self.files:
+            src = self.tree.text(path)
+            if src is None:
+                self.files[path] = dict(resolved=False, records=[], hits=[], imports=[])
+            elif path.endswith(".R"):
+                recs = scan_r(src)
+                self.files[path] = dict(resolved=True, records=recs, hits=[r for r in recs if r[1]], imports=[])
+            elif path.endswith(".py"):
+                try:
+                    recs = scan_python(src)
+                    imps = imports_of(src)
+                except SyntaxError as e:
+                    self.files[path] = dict(resolved=True, records=[], hits=[], imports=[], syntax_error=str(e))
+                    return self.files[path]
+                ins = " ".join(r[4] for r in recs if r[3] == "sys_path")
+                res = []
+                for mod, level, names, line in imps:
+                    for q, how in resolve_module(self.tree, path, mod, level, names, ins):
+                        if q != path:
+                            res.append((q, how, line))
+                self.files[path] = dict(resolved=True, records=recs, hits=[r for r in recs if r[1]], imports=res)
+            else:
+                self.files[path] = dict(resolved=True, records=[], hits=[], imports=[])
+        return self.files[path]
+
+    def closure(self, path):
+        """{module path: (chain of paths from `path`, ambiguous link on the chain)} for every archive module
+        reached by imports from `path` (breadth first; the shortest chain is kept)."""
+        if path in self.closures:
+            return self.closures[path]
+        seen = {path: ([path], False)}
+        queue = [path]
+        while queue:
+            cur = queue.pop(0)
+            chain, amb = seen[cur]
+            for q, how, _ in self.file(cur)["imports"]:
+                if q not in seen:
+                    seen[q] = (chain + [q], amb or how.startswith("ambiguous"))
+                    queue.append(q)
+        self.closures[path] = seen
+        return seen
+
+
+def resolve_ref(tree, path):
+    """(archive path or None, resolution note)."""
+    if path in tree.paths:
+        return path, None
+    if "/" not in path and not path.startswith(("$", "~")):
+        cands = tree.by_base.get(path, [])
+        if len(cands) == 1:
+            return cands[0], f"bare name {path} resolved to {cands[0]} (the only pinned file with that name)"
+        return None, (f"bare name {path}: {len(cands)} pinned files with that name" if cands else
+                      f"bare name {path}: no pinned file with that name")
+    return None, f"{path}: not a file of the pinned tree"
+
+
 def producing_scripts(cur):
     """{claim: {(path, rev): 'traced' | 'cited'}} and {claim: [non-file refs]} for every ledger claim."""
     out, other = {}, {}
@@ -190,6 +348,8 @@ def producing_scripts(cur):
     rows = cur.execute("SELECT claim_id, kind, ref, rev, COALESCE(note, '') FROM dep WHERE kind IN (%s) "
                        "ORDER BY claim_id, ref" % ",".join("?" * len(CODE_KINDS)), CODE_KINDS).fetchall()
     for cid, kind, ref, rev, note in rows:
+        if note.startswith("round 63 (ledger/live_tree_scan.py)"):
+            continue                            # this scan's own resolution rows (fixed point: read only once)
         path = ref.split(":")[0].strip()
         if path.endswith((".py", ".R", ".sh")):
             how = "cited" if "cited by the document (not traced)" in note else "traced"
@@ -201,34 +361,47 @@ def producing_scripts(cur):
 
 
 def scan(cur, legacy_tree):
-    """Returns (files, claims). files: {(path, rev): {'resolved': bool, 'records': [...], 'hits': [...]}};
-    claims: {claim: {'hits': [(path, how, line, pattern, cls, text)], 'unresolved_refs': [...], 'n_scripts': k}}."""
+    """Returns (files, claims). files: {path: scan record} for every file read (producing scripts and modules
+    reached). claims: {claim: {'direct': [(path, how, line, pattern, cls, text)], 'transitive': [(module, line,
+    pattern, cls, text, chain, ambiguous)], 'unresolved_refs': [...], 'resolutions': [...], 'n_scripts': k,
+    'rev': rev}}."""
     per, _ = producing_scripts(cur)
-    files = {}
-    for cid, scripts in per.items():
-        for key in scripts:
-            if key in files:
-                continue
-            path, rev = key
-            src = blob_text(legacy_tree, rev, path)
-            if src is None:
-                files[key] = {"resolved": False, "records": [], "hits": []}
-                continue
-            recs = scan_r(src) if path.endswith(".R") else scan_python(src) if path.endswith(".py") else []
-            files[key] = {"resolved": True, "records": recs, "hits": [r for r in recs if r[1]]}
+    revs = sorted({rev for s in per.values() for _, rev in s})
+    scanners = {rev: Scanner(legacy_tree, rev) for rev in revs}
     claims = {}
     for cid, scripts in per.items():
-        hits, unres = [], []
-        for key, how in sorted(scripts.items()):
-            f = files[key]
-            if not f["resolved"]:
-                unres.append(key[0])
-            for line, pat, cls, kind, text in f["hits"]:
-                hits.append((key[0], how, line, pat, cls, text))
-        revs = sorted({rev for _, rev in scripts}) or [""]
-        if len(revs) > 1:
-            raise ValueError(f"{cid}: producing scripts at several revs {revs}")
-        claims[cid] = {"hits": hits, "unresolved_refs": unres, "n_scripts": len(scripts), "rev": revs[0]}
+        crevs = sorted({rev for _, rev in scripts}) or [""]
+        if len(crevs) > 1:
+            raise ValueError(f"{cid}: producing scripts at several revs {crevs}")
+        direct, unres, resol, mine = [], [], [], {}
+        sc = scanners.get(crevs[0])
+        for (path, rev), how in sorted(scripts.items()):
+            ap, note = resolve_ref(sc.tree, path)
+            if ap is None:
+                unres.append(path)
+                resol.append(note)
+                continue
+            if note:
+                resol.append(note)
+            mine[ap] = how if ap not in mine or how == "traced" else mine[ap]
+        for ap, how in sorted(mine.items()):
+            for line, pat, cls, kind, text in sc.file(ap)["hits"]:
+                direct.append((ap, how, line, pat, cls, text))
+        trans, seen_mod = [], set()
+        for ap in sorted(mine):
+            if not ap.endswith(".py"):
+                continue
+            for mpath, (chain, amb) in sorted(sc.closure(ap).items()):
+                if mpath in mine or mpath in seen_mod:
+                    continue
+                f = sc.file(mpath)
+                if f["hits"]:
+                    seen_mod.add(mpath)
+                    for line, pat, cls, kind, text in f["hits"]:
+                        trans.append((mpath, line, pat, cls, text, chain, amb))
+        claims[cid] = dict(direct=direct, transitive=trans, unresolved_refs=unres, resolutions=resol,
+                           n_scripts=len(scripts), rev=crevs[0], scripts=sorted(mine))
+    files = {p: f for s in scanners.values() for p, f in s.files.items()}
     return files, claims
 
 
@@ -246,21 +419,29 @@ def _joined(items, limit=380):
     return ", ".join(out)
 
 
+PROV = "provenance_missing"
+NO_COMPUTATION = re.compile(r"^\[code, reader\] [Nn]one\b")
+
+
 def apply(con, legacy_tree):
-    """Round 62: audit_incomplete (SESSION) on every claim with a hit in its producing scripts, and
-    live_tree_scan_incomplete (SESSION) on every claim the scan cannot complete. Neither is a brief flag.
-    Fails closed if the claim Will named is not among the hits. Returns (hit claims, files, claims)."""
+    """Rounds 62 and 63. audit_incomplete (SESSION): one row per claim for direct hits (in its producing scripts;
+    round 62) and one for transitive hits (only through an imported archive module; round 63).
+    live_tree_scan_incomplete (SESSION) where the scan cannot complete. provenance_missing (SESSION; round 63) where
+    a producing-script ref does not resolve at the pin, or where no producing script is listed and the reader trace
+    does not record that the claim has no computation. A bare-name ref that matches exactly one pinned file is
+    resolved, recorded as a dep row (SESSION). None is a brief flag. Fails closed if the claim Will named in round 62
+    has no direct hit. Returns (files, claims, summary)."""
     cur = con.cursor()
     files, claims = scan(cur, legacy_tree)
-    hit = {cid: c for cid, c in claims.items() if c["hits"]}
-    if NAMED not in hit:
+    direct = {cid: c for cid, c in claims.items() if c["direct"]}
+    if NAMED not in direct:
         raise ValueError(f"round 62: the scan does not find the live-tree import Will named on {NAMED}")
-    for cid, c in sorted(hit.items()):
+    for cid, c in sorted(direct.items()):
         per = {}
-        for path, how, line, pat, cls, text in c["hits"]:
+        for path, how, line, pat, cls, text in c["direct"]:
             per.setdefault((path, how), []).append(f"{line} {PAT[pat]}")
         items = [f"{path}:{','.join(v)}" + (" [cited]" if how == "cited" else "") for (path, how), v in per.items()]
-        pats = sorted({PAT[h[3]] + " " + h[3] for h in c["hits"]})
+        pats = sorted({PAT[h[3]] + " " + h[3] for h in c["direct"]})
         head = ("audit-incomplete (Will, round 62; named: provenance, not windowing; also found by the sibling scan)"
                 if cid == NAMED else "audit-incomplete (Will, round 62; sibling scan of the producing scripts)")
         eff = (f"{head}, on top of any F22 flag: at the pin, {len(per)} producing script(s) put a path outside the "
@@ -269,19 +450,65 @@ def apply(con, legacy_tree):
         con.execute("INSERT INTO flag VALUES (?,?,?,?,?)",
                     (cid, FLAG, "ledger/live_tree_scan.py@" + c["rev"][:12] + "#" + _joined(items), "SESSION",
                      eff[:900]))
+    trans = {cid: c for cid, c in claims.items() if c["transitive"]}
+    for cid, c in sorted(trans.items()):
+        per = {}
+        for mpath, line, pat, cls, text, chain, amb in c["transitive"]:
+            key = (mpath, " > ".join(chain[:-1]), amb)
+            per.setdefault(key, []).append(f"{line} {PAT[pat]}")
+        items = [f"{m}:{','.join(v)} via {via}" + (" [ambiguous link]" if amb else "") for (m, via, amb), v in
+                 per.items()]
+        pats = sorted({PAT[h[2]] + " " + h[2] for h in c["transitive"]})
+        only = "" if c["direct"] else " only"
+        eff = (f"audit-incomplete (Will, round 63; transitive{only}: through imported archive module(s)), on top of "
+               f"any F22 flag: {len(per)} module(s) imported, directly or indirectly, by the claim's producing "
+               f"scripts put a path outside the frozen archive on the import path before importing "
+               f"({'; '.join(pats)}): " + _joined(items, 600))
+        con.execute("INSERT INTO flag VALUES (?,?,?,?,?)",
+                    (cid, FLAG, "ledger/live_tree_scan.py@" + c["rev"][:12] + "#transitive: " + _joined(items, 360),
+                     "SESSION", eff[:900]))
+    for cid, c in sorted(claims.items()):
+        for note in c["resolutions"]:
+            if "resolved to" in note:
+                path = note.split(" resolved to ")[1].split(" ")[0]
+                con.execute("INSERT OR IGNORE INTO dep VALUES (?,?,?,?,?,?)",
+                            (cid, "script", path, c["rev"] or None, f"round 63 (ledger/live_tree_scan.py): {note}",
+                             "SESSION"))
+    prov = {}
     for cid, c in sorted(claims.items()):
         if c["n_scripts"] == 0:
             why, ev = ("no producing script in the ledger (no .py / .R code dependency row)", "no code dep rows")
         elif c["unresolved_refs"]:
-            why = ("dependency ref(s) do not resolve to a blob at the pin: " + _joined(c["unresolved_refs"], 400))
+            why = ("dependency ref(s) do not resolve to a blob at the pin: " +
+                   _joined([n for n in c["resolutions"] if "resolved to" not in n], 400))
             ev = _joined(c["unresolved_refs"])
         else:
             continue
         con.execute("INSERT INTO flag VALUES (?,?,?,?,?)",
                     (cid, INCOMPLETE, "ledger/live_tree_scan.py#" + ev, "SESSION",
                      f"scan incomplete (round 62 live-tree sibling scan; not passed): {why}"
-                     + ("; hits found in the resolved scripts are marked audit_incomplete" if c["hits"] else "")))
-    return sorted(hit), files, claims
+                     + ("; hits found in the resolved scripts are marked audit_incomplete"
+                        if c["direct"] or c["transitive"] else "")))
+        if c["unresolved_refs"]:
+            prov[cid] = ("ledger/live_tree_scan.py#" + _joined(c["unresolved_refs"]),
+                         "a listed producing script cannot be found at the pin: " +
+                         _joined([n for n in c["resolutions"] if "resolved to" not in n], 500))
+        else:
+            vs = cur.execute("SELECT COALESCE(verdict_statistic, ''), status FROM claim WHERE id = ?",
+                             (cid,)).fetchone()
+            if not NO_COMPUTATION.match(vs[0]):
+                prov[cid] = ("ledger/live_tree_scan.py#no producing script listed",
+                             f"no producing script is listed and the reader trace does not record that the claim has "
+                             f"no computation (claim status {vs[1]}; stated statistic: {vs[0][:160] or 'none given'})")
+    for cid, (ev, why) in sorted(prov.items()):
+        con.execute("INSERT INTO flag VALUES (?,?,?,?,?)",
+                    (cid, PROV, ev, "SESSION",
+                     f"provenance-missing (Will, round 63): {why}; not cleared until the script is found"[:900]))
+    summary = dict(direct=sorted(direct), transitive=sorted(trans),
+                   transitive_only=sorted(set(trans) - set(direct)), provenance_missing=sorted(prov),
+                   incomplete=sorted(c for c, v in claims.items() if v["n_scripts"] == 0 or v["unresolved_refs"]),
+                   resolved=sorted((c, n) for c, v in claims.items() for n in v["resolutions"] if "resolved to" in n))
+    return files, claims, summary
 
 
 if __name__ == "__main__":
@@ -290,18 +517,27 @@ if __name__ == "__main__":
     import sys
     from pathlib import Path
     root = Path(__file__).resolve().parent.parent
-    cur = sqlite3.connect(root / "ledger/ledger.db").cursor()
-    files, claims = scan(cur, "/home/combust/fmexplorer/ARS_legacy_main")
-    hitf = {k: v for k, v in files.items() if v["hits"]}
-    print(f"scripts scanned {sum(v['resolved'] for v in files.values())} of {len(files)}; scripts hit {len(hitf)}")
-    print("patterns (hit records):", dict(collections.Counter(r[1] for v in files.values() for r in v["hits"])))
-    print("non-hit classes:", dict(collections.Counter((r[3], r[2]) for v in files.values() for r in v["records"]
-                                                        if not r[1])))
-    print("claims hit:", sum(1 for c in claims.values() if c["hits"]))
-    print("scan incomplete (no script):", [c for c, v in claims.items() if v["n_scripts"] == 0])
-    print("scan incomplete (unresolved ref):", {c: v["unresolved_refs"] for c, v in claims.items()
-                                                 if v["unresolved_refs"]})
+    con = sqlite3.connect(":memory:")
+    sqlite3.connect(root / "ledger/ledger.db").backup(con)
+    con.execute("DELETE FROM flag WHERE flag IN (?,?,?)", (FLAG, INCOMPLETE, PROV))
+    con.execute("DELETE FROM flag WHERE flag = ? AND evidence LIKE 'sweep/anchoring/r59/inventory.jsonl%'", (FLAG,))
+    files, claims, sm = apply(con, "/home/combust/fmexplorer/ARS_legacy_main")
+    prod = {p for c in claims.values() for p in c["scripts"]}
+    dfiles = {p for p in prod if files[p]["hits"]}
+    tfiles = {h[0] for c in claims.values() for h in c["transitive"]}
+    print(f"producing scripts {len(prod)}; files read {len(files)}; direct-hit scripts {len(dfiles)}; "
+          f"transitive-hit modules {len(tfiles)} (of which not themselves a producing script of any claim: "
+          f"{len(tfiles - prod)})")
+    print("claims direct", len(sm["direct"]), "transitive", len(sm["transitive"]), "transitive only",
+          len(sm["transitive_only"]))
+    print("transitive-only:", sm["transitive_only"])
+    print("ambiguous transitive claims:", sorted(c for c, v in claims.items() if any(h[6] for h in v["transitive"])))
+    print("patterns direct:", dict(collections.Counter(h[3] for c in claims.values() for h in c["direct"])))
+    print("provenance_missing", len(sm["provenance_missing"]), sm["provenance_missing"])
+    print("incomplete", len(sm["incomplete"]))
+    print("resolved", sm["resolved"])
+    print("syntax errors", [p for p, f in files.items() if f.get("syntax_error")])
     if "-v" in sys.argv:
-        for (p, r), v in sorted(files.items()):
-            for rec in v["records"]:
-                print(p, rec)
+        for cid, c in sorted(claims.items()):
+            for h in c["transitive"]:
+                print("T", cid, h[0], h[1], h[2], " > ".join(h[5]), "AMB" if h[6] else "")
