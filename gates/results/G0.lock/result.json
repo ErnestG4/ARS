@@ -1,0 +1,43 @@
+{
+ "null_q99": 1.416902564892115,
+ "null_n": 1000,
+ "positive": {
+  "argmax": "1/3",
+  "max_Ch": 3.784654790170469,
+  "harmonics_positive": true,
+  "Q_max": 57,
+  "n_testable": 62,
+  "detected": true
+ },
+ "red_path_background_only": {
+  "max_Ch": 0.9283620198967342,
+  "argmax": "43/54",
+  "not_detected": true
+ },
+ "unfolded": {
+  "refused": true,
+  "reason": "rigidity criterion failed: D=67.6, smear 22.5 x the allowed fraction of the resolution width",
+  "rigidity": {
+   "D": 67.56058422014667,
+   "rho": 1.0013778442135248,
+   "a": 4.215206305874903,
+   "f_max": 1.0,
+   "K": 5,
+   "c_rig": 0.5,
+   "smear_over_allowed": 22.52019474004889,
+   "passes": false
+  }
+ },
+ "gate": "G0.lock",
+ "passed": true,
+ "witness_fails_as_required": true,
+ "convergence_agrees": true,
+ "outcome": "PASS",
+ "environment": {
+  "python": "3.12.3",
+  "numpy": "2.4.4",
+  "scipy": "1.17.1",
+  "machine": "DESKTOP-VTRRUTO",
+  "cupy": "14.0.1"
+ }
+}
