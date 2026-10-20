@@ -65,8 +65,9 @@ def decide(dist, radii, lattice):
 # ------------------------------------------------------------------------------------------------ D16 (successor)
 def band_bins_d16(f_lo, hi=2.0):
     """[f_lo, 0.05) then 0.05-wide bins to hi (ENGINE_V2_SPEC D16 (a))."""
-    first = [(float(f_lo), 0.05)] if f_lo < 0.05 else []
-    return first + band_bins(0.05, hi)
+    if f_lo < 0.05:
+        return [(float(f_lo), 0.05)] + band_bins(0.05, hi)
+    return band_bins(f_lo, hi)                 # never a bin below the read floor
 
 
 def binned_S_d16(x, f_lo, K=5, seed=0):
