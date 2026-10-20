@@ -853,3 +853,26 @@ L = 1: n = 25 not powered (a); n = 50 not powered (a); n = 100 not powered (a); 
     before. Validation stays on disjoint seeds.
 - **Re-runs under D16:** G3 (radii recalibrated), the G2 class half, and G1 and G1b (they test the distances'
   invariance). The locking readout (G0.lock, G2-lock, G4) is untouched.
+
+### D17 (2026-10-19): protocol lines are calibrated out of C_h, after seeing the G2-lock D15 FAIL (post hoc)
+- **What D15 showed** (`gates/results/sealed_fail/G2.lock.D15.json`).
+  - The stationary battery passed: c\* = 1.460 (gamma(2)'s q99), with every negative's validation rate between
+    0.5% and 1.05%.
+  - The schedule calibrators passed: c\*_sched = 1.371.
+  - Arm (i), constant rate: forbidden in 1,999/2,000.
+  - Arm (ii), λ̂_LOO: forbidden in 26/2,000. That is within the point bound, but the Wilson upper bound 0.0213
+    is above 0.02.
+  - The legacy p-adic witness fired.
+- **Attribution: the readout, not the trains.**
+  - C_h averages a fraction's harmonics. Every fraction a/q shares its q-th harmonic, a·f_base, with a named
+    protocol line. Several share more (for example 1/2: harmonics at 1 and 2 × f_base).
+  - D15's forbidden filter checked only the fraction's own frequency, so off-line fractions inherited the
+    protocol lines' contrast through their harmonics. In arm (i) the named lines carry C_h ≈ 3.1 (median), in
+    arm (ii) ≈ 1.75 (residual after λ̂_LOO).
+- **Successor** (the brief's physical mode: known protocol frequencies "listed and calibrated out").
+  - When named protocol lines are declared, any harmonic n·f0 within W_res of a named line is **excluded** from
+    C_h. A fraction with no harmonic left is untestable, counted as "excluded by protocol lines".
+  - The forbidden statistic is then the max of C_h over the remaining testable fractions. D15's
+    fraction-distance filter is subsumed.
+  - The schedule calibrators and both schedule arms are re-run with the same exclusion (same lines, same W_res).
+  - The stationary half has no named lines and is unchanged; its D15 result stands, c\* = 1.460.

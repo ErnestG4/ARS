@@ -1,0 +1,101 @@
+{
+ "gate": "G2.lock",
+ "stationary": {
+  "poisson": {
+   "q99_cal": 1.4487099144617566,
+   "forbidden": 17,
+   "n": 2000,
+   "rate": 0.0085,
+   "wilson99_hi": 0.01564836581836186,
+   "passed": true
+  },
+  "gamma2": {
+   "q99_cal": 1.4600352125127751,
+   "forbidden": 21,
+   "n": 2000,
+   "rate": 0.0105,
+   "wilson99_hi": 0.018198962391602506,
+   "passed": true
+  },
+  "gamma4": {
+   "q99_cal": 1.3986832821195418,
+   "forbidden": 10,
+   "n": 2000,
+   "rate": 0.005,
+   "wilson99_hi": 0.011010232737505217,
+   "passed": true
+  },
+  "hawkes0.5": {
+   "q99_cal": 1.4460580059165085,
+   "forbidden": 13,
+   "n": 2000,
+   "rate": 0.0065,
+   "wilson99_hi": 0.013032160591067368,
+   "passed": true
+  },
+  "hawkes0.8": {
+   "q99_cal": 1.3958536192566715,
+   "forbidden": 18,
+   "n": 2000,
+   "rate": 0.009,
+   "wilson99_hi": 0.016291371040412256,
+   "passed": true
+  }
+ },
+ "schedule": {
+  "calibrator_poisson": {
+   "q99_cal": 1.3712742707797398,
+   "forbidden": 15,
+   "n": 2000,
+   "wilson99_hi": 0.014349873852432868,
+   "passed": true
+  },
+  "calibrator_gamma4": {
+   "q99_cal": 1.3273431522052672,
+   "forbidden": 18,
+   "n": 2000,
+   "wilson99_hi": 0.016291371040412256,
+   "passed": true
+  },
+  "arm_const": {
+   "forbidden": 1999,
+   "n": 2000,
+   "wilson99_hi": 0.9999412934907479,
+   "passed": false,
+   "named_line_Ch_median": 3.1260520163981065,
+   "named_line_Ch_q90": 3.258745599759756
+  },
+  "arm_loo": {
+   "forbidden": 26,
+   "n": 2000,
+   "wilson99_hi": 0.021319710476689693,
+   "passed": false,
+   "named_line_Ch_median": 1.746903730629322,
+   "named_line_Ch_q90": 2.0139654933314013
+  }
+ },
+ "c_star": 1.4600352125127751,
+ "c_star_sched": 1.3712742707797398,
+ "witness": {
+  "legacy_padic_z_per_prime": {
+   "2": -0.9460761697102125,
+   "3": 7.974250404685102,
+   "5": -1.016219281650607,
+   "7": -1.0628465353051941,
+   "11": -1.464989727295959,
+   "13": -0.6821479879698055
+  },
+  "fires": true
+ },
+ "passed": false,
+ "witness_fails_as_required": true,
+ "convergence_agrees": true,
+ "outcome": "FAIL",
+ "environment": {
+  "python": "3.12.3",
+  "numpy": "2.4.4",
+  "scipy": "1.17.1",
+  "machine": "DESKTOP-VTRRUTO",
+  "cupy": "14.0.1"
+ }
+}

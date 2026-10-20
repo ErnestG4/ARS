@@ -62,7 +62,8 @@ def sched_ctx():
 def task(args):
     kind, name, which, c = args
     C.cap_memory(3.0)
-    p = C.RESULTS / GATE / "chunks" / f"{kind}_{name}_{which}" / f"chunk_{c:04d}.npy"
+    tag = f"{kind}_{name}_{which}" + ("_D17" if kind != "st" else "")
+    p = C.RESULTS / GATE / "chunks" / tag / f"chunk_{c:04d}.npy"
     if p.exists():
         return str(p)
     p.parent.mkdir(parents=True, exist_ok=True)
@@ -82,11 +83,12 @@ def task(args):
                 n = int(round(rate * span))
                 t = (Ng.poisson(n, g, rate=rate, t0=sc["t0"]) if name == "poisson"
                      else Ng.gamma_renewal(n, g, 4, rate=rate, t0=sc["t0"]))
-                cp = contrast.contrast_profile(t, "physical", f_base=sc["f_base"], f_max=2.0)
+                cp = contrast.contrast_profile(t, "physical", f_base=sc["f_base"], f_max=2.0, protocol_lines=lines)
             else:
                 t, _ = Ng.sched_train(sc, g)
                 rate_arg = None if name == "const" else Ng.lam_loo_grid(sc, t, 2.0)
-                cp = contrast.contrast_profile(t, "physical", f_base=sc["f_base"], f_max=2.0, rate=rate_arg)
+                cp = contrast.contrast_profile(t, "physical", f_base=sc["f_base"], f_max=2.0, rate=rate_arg,
+                                               protocol_lines=lines)
             W = farey.resolution_width(t[-1] - t[0], 5)
             rows.append([forbidden_max(cp, sc["f_base"], lines, W), line_max(cp, sc["f_base"], lines, W)])
     tmp = p.with_suffix(".tmp.npy")
@@ -96,7 +98,7 @@ def task(args):
 
 
 def load(kind, name, which, n):
-    d = C.RESULTS / GATE / "chunks" / f"{kind}_{name}_{which}"
+    d = C.RESULTS / GATE / "chunks" / (f"{kind}_{name}_{which}" + ("_D17" if kind != "st" else ""))
     return np.concatenate([np.load(d / f"chunk_{c:04d}.npy") for c in range(n // CH)])
 
 
@@ -114,7 +116,7 @@ def main():
         for i, _ in enumerate(ex.map(task, jobs, chunksize=1)):
             if i % 50 == 0:
                 print("chunks done", i, flush=True)
-    out = {"gate": GATE, "stationary": {}, "schedule": {}}
+    out = {"gate": GATE, "rule": "D15 stationary; D17 schedule", "stationary": {}, "schedule": {}}
     q99 = {n: float(np.quantile(load("st", n, "cal", N_CAL)[:, 0], 0.99)) for n in Ng.STATIONARY}
     cstar = max(q99.values())
     ok = True

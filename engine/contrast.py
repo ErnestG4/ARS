@@ -16,7 +16,8 @@ M_MIN = 8
 SELF_ESTIMATED = ("local_gaussian_index", "psth_loo")
 
 
-def contrast_profile(x, mode, K=5, f_max=None, f_min=0.0, f_base=None, unfolding=None, seed=0, rate=None):
+def contrast_profile(x, mode, K=5, f_max=None, f_min=0.0, f_base=None, unfolding=None, seed=0, rate=None,
+                     protocol_lines=None):
     """Locking readout (ENGINE_V2_SPEC D14). Frequencies are (a/q) * f_base.
 
     mode="physical": x are physical times; f_base is a DECLARED physical base frequency (no default) and f_max is
@@ -54,24 +55,30 @@ def contrast_profile(x, mode, K=5, f_max=None, f_min=0.0, f_base=None, unfolding
     lo = max(f_min, 5.0 / T)
     Q = farey.q_max(T * f_base, K)                        # Farey points f_base/Q^2 apart vs W = (K+1)/T
     pts = farey.farey(Q, lo / f_base, f_max / f_base)
-    ctrl_cache, plan, untestable = {}, [], 0
+    lines = None if protocol_lines is None else np.asarray(protocol_lines, float)
+    ctrl_cache, plan, untestable, excluded_by_lines = {}, [], 0, 0
     for fr in pts:
         nh = farey.n_harmonics(fr, f_max / f_base)
         harm = []
         for n in range(1, nh + 1):
             h = fr * n
+            if lines is not None and lines.size and np.min(np.abs(lines - float(h) * f_base)) <= W:
+                continue                                   # D17: protocol lines are calibrated out
             if h not in ctrl_cache:
                 ctrl_cache[h] = farey.controls(h, pts, W / f_base, lo / f_base, f_max / f_base, 1) * f_base
             if ctrl_cache[h].size < M_MIN:
                 harm = None
                 break
             harm.append(h)
+        if harm is not None and not harm and lines is not None and nh >= 1:
+            excluded_by_lines += 1
+            continue
         if not harm:
             untestable += 1
             continue
         plan.append((fr, harm))
     out = dict(mode=mode, f_base=f_base, rigidity=rig, T=T, W=W, Q_max=Q, n_points=len(pts), n_testable=len(plan),
-               untestable=untestable, rows=[],
+               untestable=untestable, excluded_by_protocol_lines=excluded_by_lines, rows=[],
                max_Ch=None, argmax=None, argmax_all_harmonics_positive=None)
     if not plan:
         return out
