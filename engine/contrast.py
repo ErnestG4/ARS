@@ -16,12 +16,13 @@ M_MIN = 8
 SELF_ESTIMATED = ("local_gaussian_index", "psth_loo")
 
 
-def contrast_profile(x, mode, K=5, f_max=None, f_min=0.0, f_base=None, unfolding=None, seed=0):
+def contrast_profile(x, mode, K=5, f_max=None, f_min=0.0, f_base=None, unfolding=None, seed=0, rate=None):
     """Locking readout (ENGINE_V2_SPEC D14). Frequencies are (a/q) * f_base.
 
     mode="physical": x are physical times; f_base is a DECLARED physical base frequency (no default) and f_max is
-      in the same unit. The rate is the constant external rate (DC subtraction in sf); trial data use the
-      Jarvis-Mitra subtraction upstream.
+      in the same unit. The rate is the constant external rate (DC subtraction in sf) unless `rate` =
+      (grid times, expected rate) is given, in which case the Jarvis-Mitra subtraction of that external rate is
+      used (sf.structure_factor_rate).
     mode="unfolded": x are raw times or the output of a declared DETERMINISTIC unfold (`unfolding` tag);
       self-estimated unfolds are refused, and the train must pass the rigidity criterion; it is then read on
       its best linear map (f_base = 1, frequencies in cycles per mean spacing).
@@ -32,7 +33,11 @@ def contrast_profile(x, mode, K=5, f_max=None, f_min=0.0, f_base=None, unfolding
             raise sf.EngineRefusal("physical-mode Farey/contrast needs a declared f_base and f_max; with no base, "
                                    "read S(f) on a dense physical grid instead (no Farey axis)")
         rig = None
+        if rate is not None and len(rate) != 2:
+            raise ValueError("rate = (grid times, expected rate)")
     elif mode == "unfolded":
+        if rate is not None:
+            raise sf.EngineRefusal("an external rate applies to physical mode only")
         if unfolding is not None and unfolding.method in SELF_ESTIMATED:
             raise sf.EngineRefusal(f"unfolded-mode contrast refuses a self-estimated unfold ({unfolding.method})")
         f_max = 1.0 if f_max is None else f_max
@@ -74,7 +79,8 @@ def contrast_profile(x, mode, K=5, f_max=None, f_min=0.0, f_base=None, unfolding
     # de-duplicate in unit-free Farey units (f / f_base): rounding physical frequencies is unit-dependent (G1, D14)
     freqs_u = np.concatenate([[float(h) for h in need]] + [ctrl_cache[h] / f_base for h in need])
     uf_u, inv = np.unique(np.round(freqs_u, 12), return_inverse=True)
-    S = sf.structure_factor(x, uf_u * f_base, K=K, seed=seed)
+    S = (sf.structure_factor(x, uf_u * f_base, K=K, seed=seed) if rate is None else
+         sf.structure_factor_rate(x, uf_u * f_base, rate[0], rate[1], K=K, seed=seed))
     Sf = S[inv]
     pos, logC = 0, {}
     S_at = {}

@@ -146,3 +146,38 @@ def seed_for(*parts):
     for p in parts:
         out.append(zlib.crc32(p.encode()) if isinstance(p, str) else int(p))
     return out
+
+
+def structure_factor_rate(t, f, rate_t, rate_lam, K=5, record=None, chunk=256, seed=0):
+    """Physical-mode S with the Jarvis & Mitra subtraction of an EXTERNAL expected rate (ENGINE_V2_SPEC §2.1, D14):
+    J_j(f) = sum_k h_j(t_k) e^{-2 pi i f t_k} - int h_j(t) lam(t) e^{-2 pi i f t} dt, S = mean_j |J_j|^2 / sum h_j(t_k)^2.
+    The rate is given on a time grid (rate_t, rate_lam) covering the record; the integral is a trapezoid sum on that
+    grid, which must resolve the highest frequency (>= 8 grid points per period; refused otherwise)."""
+    t = _check_events(t)
+    f = np.asarray(f, dtype=np.float64)
+    rt, rl = np.asarray(rate_t, float), np.asarray(rate_lam, float)
+    x0, T = (float(t[0]), float(t[-1] - t[0])) if record is None else map(float, record)
+    if rt[0] > x0 or rt[-1] < x0 + T:
+        raise EngineRefusal("rate grid does not cover the record")
+    if np.max(np.diff(rt)) * f.max() > 1 / 8:
+        raise EngineRefusal("rate grid too coarse for the highest frequency (< 8 points per period)")
+    if np.any(rl < 0) or not np.all(np.isfinite(rl)):
+        raise EngineRefusal("expected rate must be finite and non-negative")
+    _phase_selfcheck(f, t, seed)
+    sel = (rt >= x0) & (rt <= x0 + T)
+    gt, gl = rt[sel], rl[sel]
+    h = taper_values(t, x0, T, K)
+    hg = taper_values(gt, x0, T, K)
+    norm = np.sum(h * h, axis=1)
+    wtrap = np.empty(gt.size)
+    d = np.diff(gt)
+    wtrap[0], wtrap[-1] = d[0] / 2, d[-1] / 2
+    wtrap[1:-1] = (d[:-1] + d[1:]) / 2
+    Sj = np.empty((h.shape[0], f.size))
+    for i in range(0, f.size, chunk):
+        fc = f[i:i + chunk]
+        ph = np.exp(-2j * np.pi * frac_phase(fc, t))
+        pg = np.exp(-2j * np.pi * frac_phase(fc, gt))
+        J = h @ ph.T - (hg * (gl * wtrap)[None, :]) @ pg.T
+        Sj[:, i:i + chunk] = (J.real ** 2 + J.imag ** 2) / norm[:, None]
+    return Sj.mean(axis=0)
