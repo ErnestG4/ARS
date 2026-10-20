@@ -31,8 +31,14 @@ def mem_available_gb():
     raise RuntimeError("MemAvailable not found")
 
 
-def rng(gate, *words, validation=False):
-    base = 20261018 if validation else 20261017
+# D18 fresh-seed bases (Will 2026-10-20): 20261020 N_min derivation; 20261021 fresh calibration; 20261022 fresh
+# validation. The D1 bases (20261017 gate, 20261018 validation) are unchanged, so committed runs reproduce.
+FRESH_DERIVE, FRESH_CAL, FRESH_VAL = 20261020, 20261021, 20261022
+
+
+def rng(gate, *words, validation=False, base=None):
+    if base is None:
+        base = 20261018 if validation else 20261017
     return np.random.default_rng([base, zlib.crc32(gate.encode())] + [int(w) for w in words])
 
 

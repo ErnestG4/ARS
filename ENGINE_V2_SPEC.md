@@ -876,3 +876,71 @@ L = 1: n = 25 not powered (a); n = 50 not powered (a); n = 100 not powered (a); 
     fraction-distance filter is subsumed.
   - The schedule calibrators and both schedule arms are re-run with the same exclusion (same lines, same W_res).
   - The stationary half has no named lines and is unchanged; its D15 result stands, c\* = 1.460.
+
+### D18 (2026-10-20): N_min, harmonic families, testable set, fresh-seed re-runs (Will 2026-10-20; DECISIONS.md)
+Written before any run it governs.
+
+**(1) Reconciliation: 191/1,000 vs 29/200** (`gates/diagnostics/reconcile_hawkes.py`, result in
+`gates/results/diagnostics/reconcile_hawkes.json`).
+- The two Hawkes generators give identical trains on identical seeds.
+- The difference is the **calibration**:
+
+  | | gate calibration (G3-D16, 500 replicates; radius 14.03) | diagnostic's own (300 replicates; radius 13.92) |
+  |---|---|---|
+  | gate's 1,000 trains | 19.1% [16.8, 21.7] | 14.5% [12.5, 16.8] |
+  | diagnostic's 200 trains | 17.5% | 14.5% |
+
+  The gate's first 200 trains alone read 18.5%.
+- **Which is right.** Both are correct for their own calibration; neither number is wrong. 19.1% is the sealed
+  gate's figure under its sealed calibration.
+- **The lesson:** finite-sample noise in the D16 per-bin variances and radius moves a borderline acceptance rate by
+  about 5 points. Hence the calibration replication in (2).
+
+**(2) N_min for class labels** (`gates/nmin.py`).
+- Grid N ∈ {2,000, 3,000, 4,000, 6,000, 8,000, 12,000}. Seed base 20261020 (FRESH_DERIVE), disjoint from every
+  earlier run.
+- Per N: the templates (Poisson; GOE and GUE from the β-Hermite tridiagonal, central 80%) under the local unfold
+  and the D16 readout. That is two **independent** calibrations of 500 replicates each, single-train and
+  segment-matched.
+- The G2 negatives at that N, 1,000 replicates each:
+  - gamma(2) and gamma(4) with dead time 0.1: misclassified = GUE or GOE;
+  - Hawkes with branching 0.5 and 0.8, decay 5: misclassified = any class;
+  - the trial-structured OSI-tuned rate under the PSTH unfold, trials scaled to about N qualifying events:
+    misclassified = GUE or GOE.
+- **Sealed rate:** misclassified ≤ 0.01 with Wilson 99% upper ≤ 0.02, under **both** calibrations.
+- **N_min** = the smallest grid N at which every negative meets the rate, with every larger grid N meeting it too.
+- **Label rule.** A class read on a train (or segmented read) with fewer than N_min events (qualifying events, for
+  segmented reads) is **UNDERPOWERED**, never a class. UNDERPOWERED is neither REJECT nor a label.
+- The scope of "every G2 negative" is G2's battery as defined (Hawkes branching 0.5 and 0.8). A weaker branching
+  is not in the battery, and the class reading of a weakly clustered train is not certified by N_min.
+
+**(3) Harmonic families** (`contrast.lock_readout`).
+- A fraction is above threshold when C_h > threshold and all its harmonics are positive.
+- Families: the lowest-frequency above-threshold fraction is a **fundamental**. Its family is every above-threshold
+  fraction that is an integer multiple of it. Repeat on the rest.
+- The locking readout reports every family, each with its fundamental and members.
+
+**(4) Testable set.**
+- Every contrast read publishes its testable fractions and its **unreadable** fractions, with the reason ("fewer
+  than M_MIN controls", "all harmonics on protocol lines").
+- An unreadable fraction is never reported as null.
+- In G4, a cell whose planted fraction is unreadable is reported UNREADABLE, not as a detection rate of 0.
+
+**(5) Fresh-seed re-runs** (Will: only these count toward the seal).
+- **Seed bases:** 20261021 (FRESH_CAL) for calibration, 20261022 (FRESH_VAL) for validation. Committed with each
+  gate's code before it runs.
+- **Fresh instance:** the schedule gates use **session 754312389**'s drifting-grating presentations
+  (`inputs/stimulus/allen/session_754312389/`, sha256 in `MANIFEST.json`), not session 732592105.
+- **G2 class half at N_min.** Calibration on FRESH_CAL, negatives on FRESH_VAL, the D2 pass rule. Plus an
+  UNDERPOWERED check: a train of N_min/2 events reads UNDERPOWERED.
+- **G2 locking half.** The stationary battery and the fresh schedule instance, recalibrated (c\*, c\*_sched) on
+  FRESH_CAL and validated on FRESH_VAL, with D15/D17's rules.
+- **G4.**
+  - Thresholds from the fresh G2-lock run; FRESH_VAL seeds; the fresh schedule instance.
+  - **Detection at family level:** detected iff some above-threshold family contains a member of the planted
+    fraction's harmonic set {n·f0}.
+  - Also reported: the rate at which the named fundamental equals the planted f0, and monotonicity in ε per curve.
+  - Pass: as D15 (ε = 0 detection ≤ 0.015, Wilson 99% upper ≤ 0.03).
+
+**(6) pvc-11** (`inputs/stimulus/pvc11/TIMING.md`). The files carry only EVENTS, CHANNELS, MAP and SNR, with no
+onset or blank timing. So H1 on pvc-11 is unreadable under v2 (Will's rule), and the H1 rule is scoped to Allen.

@@ -57,6 +57,7 @@ def contrast_profile(x, mode, K=5, f_max=None, f_min=0.0, f_base=None, unfolding
     pts = farey.farey(Q, lo / f_base, f_max / f_base)
     lines = None if protocol_lines is None else np.asarray(protocol_lines, float)
     ctrl_cache, plan, untestable, excluded_by_lines = {}, [], 0, 0
+    unreadable = []                                        # D18: published with every read, never read as null
     for fr in pts:
         nh = farey.n_harmonics(fr, f_max / f_base)
         harm = []
@@ -72,13 +73,16 @@ def contrast_profile(x, mode, K=5, f_max=None, f_min=0.0, f_base=None, unfolding
             harm.append(h)
         if harm is not None and not harm and lines is not None and nh >= 1:
             excluded_by_lines += 1
+            unreadable.append((f"{fr.numerator}/{fr.denominator}", "all harmonics on protocol lines"))
             continue
         if not harm:
             untestable += 1
+            unreadable.append((f"{fr.numerator}/{fr.denominator}", "fewer than M_MIN controls"))
             continue
         plan.append((fr, harm))
     out = dict(mode=mode, f_base=f_base, rigidity=rig, T=T, W=W, Q_max=Q, n_points=len(pts), n_testable=len(plan),
-               untestable=untestable, excluded_by_protocol_lines=excluded_by_lines, rows=[],
+               untestable=untestable, excluded_by_protocol_lines=excluded_by_lines,
+               testable=[f"{fr.numerator}/{fr.denominator}" for fr, _ in plan], unreadable=unreadable, rows=[],
                max_Ch=None, argmax=None, argmax_all_harmonics_positive=None)
     if not plan:
         return out
@@ -105,3 +109,22 @@ def contrast_profile(x, mode, K=5, f_max=None, f_min=0.0, f_base=None, unfolding
     best = max(out["rows"], key=lambda r: r["C_h"])
     out.update(max_Ch=best["C_h"], argmax=best["frac"], argmax_all_harmonics_positive=best["all_harmonics_positive"])
     return out
+
+
+def lock_readout(cp, threshold):
+    """D18: harmonic families above threshold. A fraction is above threshold when C_h > threshold and all its
+    harmonics are positive. Families: repeatedly take the lowest-frequency remaining above-threshold fraction as the
+    fundamental; its family is every remaining above-threshold fraction that is an integer multiple of it. The read
+    publishes the testable set and the unreadable fractions with their reasons; an unreadable fraction is never a
+    null (Will 2026-10-20)."""
+    from fractions import Fraction
+    above = sorted((Fraction(r["frac"]) for r in cp["rows"] if r["C_h"] > threshold and r["all_harmonics_positive"]))
+    fams, left = [], list(above)
+    while left:
+        f0 = left[0]
+        mem = [x for x in left if (x / f0).denominator == 1]
+        fams.append(dict(fundamental=f"{f0.numerator}/{f0.denominator}",
+                         members=[f"{x.numerator}/{x.denominator}" for x in mem]))
+        left = [x for x in left if x not in mem]
+    return dict(threshold=threshold, locked=bool(fams), families=fams, testable=cp.get("testable", []),
+                unreadable=cp.get("unreadable", []))
