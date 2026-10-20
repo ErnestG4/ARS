@@ -810,7 +810,8 @@ L = 1: n = 25 not powered (a); n = 50 not powered (a); n = 100 not powered (a); 
       presentation's times; between presentations, the mean leave-one-out gap rate.
   - **Forbidden:** max C_h, over testable fractions farther than W_res from every named line, above c\*_sched.
   - **c\*_sched:** calibrated as c\* but on stationary Poisson and gamma(4) trains with the schedule's span, its
-    mean rate, the same f_base and f_max. That gives 1,000 calibration and 2,000 validation replicates each, plus
+    mean rate (fixed before the run: the mean over 20 pilot schedule trains, replicate words 10⁶…), the same f_base
+    and f_max. That gives 1,000 calibration and 2,000 validation replicates each, plus
     2,000 validation replicates of each schedule arm.
   - **Reported:** the C_h of every named protocol line in arm (i), and in arm (ii) (it should be removed).
 - **Witness (must fail).** The legacy p-adic engine (`padic_amplitude_v4`, pinned archive, live trees blocked)
