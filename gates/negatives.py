@@ -56,6 +56,7 @@ def plant(t, g, eps, f0, kappa):
     per = 1.0 / f0
     cyc = g.integers(0, int((t[-1] - t[0]) / per), k)
     locked = t[0] + cyc * per + g.vonmises(0, kappa, k) / (2 * np.pi) * per
+    locked = locked[(locked >= t[0]) & (locked <= t[-1])]      # stay inside the record (the span is unchanged)
     return dedup(np.concatenate([t[keep], locked]))
 
 
