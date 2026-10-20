@@ -748,3 +748,45 @@ Shared settings:
     - **Rows.** A row whose site is not on the claim's run path (`NOT_ON_PATH`: the reader found the dependency
       but the claim's driver never calls it) needs no rerun; it neither blocks nor helps a lift. A row with
       unknown n blocks the lift (A9.5).
+  - **A9.6 (2026-10-19, Will's round 63, DECISIONS.md): the start-index control for index-anchored blocks
+    (ENGINE_V2_SPEC D13).** Committed with `sweep/anchoring/r63_index_control.py` before any statistic of it was
+    computed. Only a code-path smoke test ran, on synthetic Poisson input; its values were discarded.
+    - **Statistic.** For unit-density positions x and a block size k, the block durations starting at index j are
+      d_m(j) = x[j + (m + 1)k] − x[j + mk], for m < M = ⌊(n − 1 − (2k − 2)) / k⌋. M is the same for every j ≤ 2k − 2,
+      so a shift changes only the alignment.
+      - V(j) = var_m d_m(j). This is the index-anchored analogue of round 59's anchored count variance.
+      - M < 5 makes the cell VOID.
+    - **Rule.** A9.4 arm N with the A9.5 live rule (`r59_run.score_leaf`, unchanged), with the start index as the
+      offset.
+      - The offsets are j = 0 … k − 1, all of them.
+      - Per realization, m = max_j |V(j) − V(0)| / SE.
+      - T = the median of m over the realistic realizations; θ = max(q99 Poisson, q99 CUE); RED iff T > θ.
+    - **Nulls.** Round 59's pools at n (Poisson; rotated CUE), read with the same k. R is 400, except 200 at
+      n = 25,600 and 100 at n = 51,200. The A9.4 pools are used at n = 1,600. No new null is drawn: a missing pool
+      makes the cell NOT_RUN.
+    - **Realistic input.** Round 59's N̄-unfolded `odlyzko_zeros6` stretches, up to 20 of them. Fewer than 5 makes
+      the cell VOID.
+    - **Positive control (constructed).**
+      - Each stretch's spacings are modulated with period 2k in the index, phase locked to index 0:
+        s_i → s_i (1 + ε cos(πi/k)). This is the analogue of round 59's grid anchored at the first zero.
+      - The deterministic part of a block duration starting at index r is −ε sin(π(r − ½)/k) / sin(π/2k). It is ±ε
+        at j = 0 and reaches ε / sin(π/2k) at j = k/2, with a sign that alternates with m. So V(j) depends on j.
+      - The amplitude is set by a block-level signal-to-noise c: ε / sin(π/2k) = c·σ_B(k), with
+        σ_B(k)² = Σ²_GUE(k) = (ln 2πk + γ + 1 − π²/8)/π².
+      - ε is capped at 0.9, so spacings stay positive; the cap is recorded.
+      - The grading control is c = 1.
+    - **Witnesses** at the same (n, k):
+      - (i) a strong plant (c = 4, ε capped) must read RED;
+      - (ii) the start-index average V̄(j) = mean_{i<k} V(j + i) on the control input must read WITHIN_NULL;
+      - (iii) the negative witness, the unplanted zeta stretches (translation-invariant in the index), must read
+        WITHIN_NULL.
+    - **Powered at (n, k)** iff the control reads RED and (i)–(iii) hold. Otherwise the cell is unpowered.
+    - **Reported, not grading:** c = 0.5 and c = 2 at phase 0, and c = 1 with a random phase per stretch (the
+      unknown-phase case).
+    - **Grid.**
+      - k ∈ {2, 3, 5, 10, 20, 50, 100, 200}. k = 200 is the window of
+        `phase22a/ars_classify.unfold_unit_mean_windowed`, the one index-anchored F22 group (A9.5, untagged). The
+        other values are a generic set for engine v2.
+      - n is taken from round 59's bins, 25 to 51,200.
+      - That site has no dependent claim (no round-59 inventory row), so there are no claim inputs to recheck.
+    - **Compute.** Workstation only, one process under `nice -n 19`. The log and the PID go to the scratchpad.

@@ -649,6 +649,16 @@ L = 1: n = 25 not powered (a); n = 50 not powered (a); n = 100 not powered (a); 
   - The consequence, stated plainly: until that control exists, an index-anchored block enters engine v2 under
     the exemption with no check that has shown power. Whether that is acceptable, or which control to use, is
     Will's call.
+- **The start-index control (round 63; PATTERNS.md A9.6).** This is the control the bullet above asked for. It
+  was designed and committed before it ran.
+  - Round 59's zeta stretches carry a planted index modulation of period 2k, phase locked to index 0, at a
+    block-level signal-to-noise of 1.
+  - The nulls are round 59's Poisson and rotated-CUE pools, matched in n and k.
+  - Witnesses: a strong plant must read RED; the start-index average must read WITHIN_NULL; the unplanted zeta
+    stretches must read WITHIN_NULL.
+  - The start-index check counts only where this control is powered. Elsewhere it is reported as unpowered (Will,
+    round 63).
+  - Its power map is recorded below once it has run.
 - **D12's round-61 reading is superseded.** D12 as first written applied a conservative reading that
   index-anchored windows average over their starting index. That reading is replaced by this amendment, and
   D12's text says so.
