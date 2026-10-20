@@ -60,3 +60,39 @@ def decide(dist, radii, lattice):
     if len(acc) > 1:
         return "AMBIGUOUS", acc
     return "REJECT", []
+
+
+# ------------------------------------------------------------------------------------------------ D16 (successor)
+def band_bins_d16(f_lo, hi=2.0):
+    """[f_lo, 0.05) then 0.05-wide bins to hi (ENGINE_V2_SPEC D16 (a))."""
+    first = [(float(f_lo), 0.05)] if f_lo < 0.05 else []
+    return first + band_bins(0.05, hi)
+
+
+def binned_S_d16(x, f_lo, K=5, seed=0):
+    T = x[-1] - x[0]
+    W = farey.resolution_width(T, K)
+    bins = band_bins_d16(f_lo)
+    f = np.arange(bins[0][0], bins[-1][1], W / 2)
+    S = sf.structure_factor(x, f, K=K, seed=seed)
+    return bins, np.array([S[(f >= a) & (f < b)].mean() for a, b in bins])
+
+
+def template_bins(bins):
+    return {name: np.array([fn(np.linspace(a, b, 101)).mean() for a, b in bins]) for name, fn in TEMPLATES.items()}
+
+
+def calibrate_d16(Sb_reps, bins, template, q=0.99):
+    """From a template's own calibration replicates (rows of binned S): per-bin variance of ln S_bin about the
+    template, and the acceptance radius = q-quantile of the max standardized squared departure."""
+    tb = template_bins(bins)[template]
+    L = np.log(np.asarray(Sb_reps, float)) - np.log(tb)[None, :]
+    v = L.var(axis=0, ddof=1)
+    dmax = np.max(L ** 2 / v[None, :], axis=1)
+    return dict(v=v, radius=float(np.quantile(dmax, q)), n=int(L.shape[0]))
+
+
+def distances_d16(bins, Sb, cal):
+    """cal: {template: calibrate_d16 output}. d_T = max_bin (ln S - ln T)^2 / v_T,bin."""
+    tb = template_bins(bins)
+    return {t: float(np.max((np.log(Sb) - np.log(tb[t])) ** 2 / cal[t]["v"])) for t in cal}

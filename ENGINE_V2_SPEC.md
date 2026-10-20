@@ -829,3 +829,27 @@ L = 1: n = 25 not powered (a); n = 50 not powered (a); n = 100 not powered (a); 
     requirement (§10).
 - **Compute.** Workstation, a worker pool sized from MemAvailable (≤ 8 workers, `RLIMIT_AS` per worker),
   chunked per-replicate checkpoints, `nice`.
+
+### D16 (2026-10-19): class-template distance, after seeing the G2-class D1 FAIL on Hawkes (post hoc; Will informed)
+- **What D1 showed** (`gates/results/sealed_fail/G2.class.D1.json` once the run ends).
+  - The renewal negatives read REJECT in 1,000/1,000 at both shapes, never GUE or GOE.
+  - Hawkes with branching 0.5 read **Poisson** in 971/1,000, and 0.8 in 902/1,000. A class label is forbidden
+    there.
+- **Attribution** (synthetic only).
+  - The Hawkes excess is a Lorentzian of half-width 1/(2πτ) ≈ 0.032 (τ = 5). Exact S is 2.6, 1.7 and 1.3 at
+    f = 0.015, 0.03 and 0.045, and only 1.07 at 0.1.
+  - After the local unfold, S over [f_lo = 0.0104, 0.05) measured 1.77 (branching 0.5) and 3.40 (0.8), against
+    0.96 for Poisson. That tracks the exact spectrum.
+  - D1's template band starts at **0.05**, a choice made in §6.1, above the read floor f_lo = max(f_min, 5/T).
+    So the band excluded the whole signature.
+  - A second weakness: D1's d_T is a **mean** over about 40 bins, so one strongly departing bin is diluted. Even
+    with the band extended, Hawkes 0.5 would sit at about the radius.
+- **Successor (engine change, §6.1):**
+  - (a) the template band is [f_lo, 2], with a first bin [f_lo, 0.05) and then the 0.05-wide bins;
+  - (b) the distance is d_T = max over bins of (ln S̄_bin − ln T_bin)² / v_T,bin, where v_T,bin is the variance
+    of ln S̄_bin over the template's own calibration replicates (same N, unfold, K, segment structure). It is a
+    simultaneous, every-bin test.
+  - The acceptance radius is the 0.99 quantile of that max over the template's calibration replicates, as
+    before. Validation stays on disjoint seeds.
+- **Re-runs under D16:** G3 (radii recalibrated), the G2 class half, and G1 and G1b (they test the distances'
+  invariance). The locking readout (G0.lock, G2-lock, G4) is untouched.
