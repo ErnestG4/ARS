@@ -109,11 +109,15 @@ def main():
     # T22 imports sweep/redpath/common as `common`; this harness is also `common`. Load T22 with its own module.
     sys.path.insert(0, str(C.ROOT / "sweep" / "anchoring"))
     mine = sys.modules.pop("common")
+    saved_path = list(sys.path)
+    sys.path.insert(0, str(C.ROOT / "sweep" / "redpath"))     # T22's own `common` must win the lookup
     try:
         import t22
+        assert hasattr(t22.C, "SEEDS"), "T22 bound the wrong `common`"
     finally:
         sys.modules["t22_common"] = sys.modules.get("common")
         sys.modules["common"] = mine
+        sys.path[:] = saved_path
     SCR.mkdir(parents=True, exist_ok=True)
     t22.SCR = SCR
     X = {**t22.make_inputs(), **t22.make_nulls()}
