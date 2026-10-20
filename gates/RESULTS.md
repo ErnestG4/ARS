@@ -23,7 +23,7 @@ Every FAIL or VOID is kept in `gates/results/sealed_fail/`, with its attribution
 | G2 class half | **FAIL** (D16), was FAIL (D1) | renewal REJECT 1,000/1,000; the PSTH rate negative never reads GUE/GOE; **Hawkes 0.5 reads Poisson 191/1,000** (D1: 971). Hawkes 0.8 is fixed by D16 (997/1,000 REJECT). Diagnostic: Hawkes 0.5 acceptance is 14.5% at N = 2,000 and 0% at 4,000 and 8,000, a power limit. **Will's call.** |
 | G2 locking half | **PASS** (D15 stationary, D17 schedule) | c\* = 1.460, c\*_sched = 1.371; the D15 schedule arms failed because harmonics inherited protocol lines, fixed by D17. The legacy witness reads prime 3 at z = +7.97 on a protocol-only train. |
 | G3.regression | **PASS** (D16) | clock LATTICE 200/200, GUE 199/200, Poisson 199/200 |
-| G4 | running | D15/D17; restarted after a plant-span harness bug (the engine refused, fail-closed) |
+| G4 | **PASS** (D15/D17) | ε = 0: 0/1,200 detections per background (Poisson, gamma(4), schedule). ε₅₀ at κ = 4: about 0.035 for 1/2 and 2/5 (stationary) and 1/2 (schedule); 0.043–0.049 for 1/3 (schedule, gamma(4)). **Two characterisations (reported, not graded).** (1) Detection is non-monotone at 1/3, κ = 4 (Poisson 0.18 → 0.22 → 0.10 for ε 0.05 → 0.2): a strong lock at 1/3 puts the argmax on its harmonic **2/3** (11/12 replicates; C_h 3.66 vs 3.61), so the readout identifies a lock's harmonic family, not its fundamental. (2) 2/5 is **untestable** on the schedule (too few controls at Q_max = 14), so no lock there can be seen. Restarted once after a plant-span harness bug (the engine refused, fail-closed). |
 
 **Resolved:** D4, applied as D14 (Will 2026-10-19).
-**Open:** the G2 Hawkes power limit at N = 2,000 (above).
+**Open for Will before the seal:** (1) the G2 Hawkes power limit at N = 2,000; (2) G4's harmonic-family attribution (argmax shifts to a harmonic as a lock strengthens); (3) structurally untestable fractions on short or dense-Farey records (e.g. 2/5 on the schedule).
