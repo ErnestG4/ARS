@@ -322,3 +322,63 @@ The corrected (B) item is the specarith session's. It is filed and handled in th
      cover a shift of the starting index of k-event blocks. No mapping from (n, L) to (n, k) is assumed. Until a
      positive control for start-index shifts is defined, the index-anchored check has no demonstrated power at any
      (n, k), and its result is reported as unpowered (D11, D12), not as a pass. This is listed for Will.
+
+## 2026-10-19: round 63 (ARSv2 open questions: start-index control, scan depth, provenance-missing)
+
+Filed verbatim (the ARSv2 part of the round):
+
+> ARSv2 open questions. Unless the details change things, apply these defaults and report back:
+> Start-index control (index-anchored blocks): use the same nulls as round 59 (Poisson and rotated CUE, matched in n and k), and check only where the positive control has power. Otherwise report it as unpowered.
+> Scan depth for live-tree imports: follow transitive imports to the first module outside the repo. Report direct and transitive hits separately.
+> Producing scripts that can’t be found: flag the claim “provenance-missing”. Like audit-incomplete, it can’t be cleared until the script is found, and it is listed by name.
+> Pushes: list for Will every unpushed commit and tag on both repos, in order.
+
+Only the ARSv2 part of round 63 is in hand here; it is quoted as relayed. The specarith items of round 63 (findings
+§10) and the push listing ("Pushes: …") are the main session's. The push list is compiled there from this session's
+final commits. Nothing in this entry pushes.
+
+**Operational reading** (order = commit order):
+1. **Start-index control (D13; PATTERNS.md A9.6).** This is the one item for which compute is allowed. It runs on
+   the workstation only, under `nice`, and its design is committed before any statistic is computed.
+   - **Rule.** A9.4 arm N, with the starting index j as the offset. For a block statistic read in blocks of exactly
+     k consecutive events starting at index j:
+     - per realization, m = max over j = 1 … k − 1 of |stat(j) − stat(0)| / SE, with SE the sd of stat(0) over that
+       input's realizations;
+     - T = the median of m over the realistic realizations;
+     - θ = max(q99 Poisson, q99 CUE);
+     - RED iff T > θ.
+     - Every j uses the same number of blocks, so a shift changes only the alignment.
+   - **Nulls.** Round 59's Poisson and rotated-CUE pools at the same n, read with the same k. They are reused from
+     the round-59 scratch pools; no new null is drawn where a pool exists.
+   - **Positive control.** A constructed case where the start index truly matters. Round 59's zeta stretches (the
+     same N̄-unfolded `odlyzko_zeros6` stretches) get an index-periodic spacing modulation s_i → s_i·(1 + ε cos(πi/k
+     + φ)) of period p = 2k, with φ random per stretch. The amplitude ε is fixed by a declared block-level
+     signal-to-noise of 1.
+   - **Powered at (n, k)** iff all of these hold:
+     - the control reads RED;
+     - a strong plant (block-level signal-to-noise 4) reads RED;
+     - the start-index average of the control statistic reads WITHIN_NULL;
+     - the unplanted zeta stretches (the negative witness, a translation-invariant input) read WITHIN_NULL.
+     Elsewhere the check is reported as unpowered.
+   - **Grid.** The k of the one index-anchored F22 site (`phase22a/ars_classify.unfold_unit_mean_windowed`,
+     window = 200 spacings) and a generic set for engine v2, at round 59's n bins. The site has no dependent claim
+     (no round-59 inventory row), so there are no claim inputs to recheck.
+2. **Scan depth.** `ledger/live_tree_scan.py` follows transitive imports from each producing script, at the pinned
+   blobs, until the first module outside the repo.
+   - Modules resolve inside the archive in this order: the importer's directory; archive directories the importer
+     puts on `sys.path`; the repo root; then a unique basename in the pinned tree.
+   - Stdlib, site-packages and paths outside the archive end the chain.
+   - Hits are reported separately as direct (in a producing script) and transitive (only through an imported
+     module, with the chain), both in the ledger evidence and in the counts.
+   - Transitive-only claims are also marked `audit_incomplete`, labelled transitive.
+3. **Provenance-missing.** The flag is `provenance_missing` (SESSION). Like `audit_incomplete`, it is not cleared
+   until the script is found, and the claims are listed by name. A claim is flagged in two cases:
+   - (a) A listed producing-script ref does not resolve at the pin. A bare file name that matches exactly one file
+     in the pinned tree is resolved to it, and the resolution is recorded as evidence. A name that matches none or
+     several, or a path outside the archive (e.g. `$HOME/fmexplorer/brocot/…`), is flagged.
+   - (b) A claim lists no producing script and the reader trace does not affirmatively record that it has no
+     computation. A verdict statistic beginning "[code, reader] none" marks a method, scope, summary or literature
+     statement, which needs no script. Other claims with no script are flagged, withdrawn ones included (a
+     withdrawn number still had a producer). The doubtful cases are flagged and listed.
+   - The 26 reader-declared non-computational claims stay `live_tree_scan_incomplete` only.
+4. **Pushes.** The main session compiles this.
