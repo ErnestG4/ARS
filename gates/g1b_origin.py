@@ -113,7 +113,8 @@ def main():
     sys.path.insert(0, str(C.ROOT / "sweep" / "redpath"))     # T22's own `common` must win the lookup
     try:
         import t22
-        assert hasattr(t22.C, "SEEDS"), "T22 bound the wrong `common`"
+        import sites  # noqa: F401  (T22 imports it lazily; it too binds `common` at import)
+        assert hasattr(t22.C, "SEEDS") and hasattr(sites.C, "SEEDS"), "T22/sites bound the wrong `common`"
     finally:
         sys.modules["t22_common"] = sys.modules.get("common")
         sys.modules["common"] = mine
