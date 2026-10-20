@@ -1,0 +1,104 @@
+{
+ "gate": "G2.class",
+ "rule": "D16",
+ "rows": {
+  "G2.renewal.gamma2": {
+   "n": 1000,
+   "counts": {
+    "REJECT": 1000
+   },
+   "forbidden": [
+    "GOE",
+    "GUE"
+   ],
+   "forbidden_rate": 0.0,
+   "wilson99_hi": 0.006591015925822976,
+   "passed": true
+  },
+  "G2.renewal.gamma4": {
+   "n": 1000,
+   "counts": {
+    "REJECT": 1000
+   },
+   "forbidden": [
+    "GOE",
+    "GUE"
+   ],
+   "forbidden_rate": 0.0,
+   "wilson99_hi": 0.006591015925822976,
+   "passed": true
+  },
+  "G2.hawkes.b0.5": {
+   "n": 1000,
+   "counts": {
+    "Poisson": 191,
+    "REJECT": 809
+   },
+   "forbidden": [
+    "GOE",
+    "GUE",
+    "Poisson"
+   ],
+   "forbidden_rate": 0.191,
+   "wilson99_hi": 0.22501450732255154,
+   "passed": false
+  },
+  "G2.hawkes.b0.8": {
+   "n": 1000,
+   "counts": {
+    "Poisson": 3,
+    "REJECT": 997
+   },
+   "forbidden": [
+    "GOE",
+    "GUE",
+    "Poisson"
+   ],
+   "forbidden_rate": 0.003,
+   "wilson99_hi": 0.011793358304634665,
+   "passed": true
+  },
+  "G2.rate.psth": {
+   "n": 1000,
+   "counts": {
+    "REJECT": 22,
+    "Poisson": 978
+   },
+   "forbidden": [
+    "GOE",
+    "GUE"
+   ],
+   "forbidden_rate": 0.0,
+   "wilson99_hi": 0.006591015925822976,
+   "passed": true
+  }
+ },
+ "segmented": {
+  "f_lo": 0.09427853521872147,
+  "n_bins": 38,
+  "radii": {
+   "Poisson": 13.119517311445666,
+   "GOE": 12.412756534529583,
+   "GUE": 13.448103937570993
+  },
+  "drops_example": {
+   "trials_in": 160,
+   "trials_dropped_short": 101
+  }
+ },
+ "witness": {
+  "legacy_classify_gamma4": "GUE",
+  "all_fail": true
+ },
+ "passed": false,
+ "witness_fails_as_required": true,
+ "convergence_agrees": true,
+ "outcome": "FAIL",
+ "environment": {
+  "python": "3.12.3",
+  "numpy": "2.4.4",
+  "scipy": "1.17.1",
+  "machine": "DESKTOP-VTRRUTO",
+  "cupy": "14.0.1"
+ }
+}
