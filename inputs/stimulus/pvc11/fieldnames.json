@@ -1,0 +1,152 @@
+{
+ "spikes_gratings/data_monkey1_gratings.mat": [
+  {
+   "name": "data",
+   "cls": 2,
+   "dims": [
+    1,
+    1
+   ],
+   "fields": [
+    "EVENTS",
+    "CHANNELS",
+    "MAP",
+    "SNR"
+   ]
+  }
+ ],
+ "spikes_gratings/data_monkey2_gratings.mat": [
+  {
+   "name": "data",
+   "cls": 2,
+   "dims": [
+    1,
+    1
+   ],
+   "fields": [
+    "EVENTS",
+    "CHANNELS",
+    "MAP",
+    "SNR"
+   ]
+  }
+ ],
+ "spikes_gratings/data_monkey3_gratings.mat": [
+  {
+   "name": "data",
+   "cls": 2,
+   "dims": [
+    1,
+    1
+   ],
+   "fields": [
+    "EVENTS",
+    "CHANNELS",
+    "MAP",
+    "SNR"
+   ]
+  }
+ ],
+ "spikes_movies/data_monkey1_gratings_movie.mat": [],
+ "spikes_movies/data_monkey1_natural_movie.mat": [],
+ "spikes_movies/data_monkey1_noise_movie.mat": [],
+ "spikes_movies/data_monkey2_gratings_movie.mat": [],
+ "spikes_movies/data_monkey2_natural_movie.mat": [],
+ "spikes_movies/data_monkey2_noise_movie.mat": [],
+ "spikes_spontaneous/spiketimesmonkey1spont.mat": [
+  {
+   "name": "data",
+   "cls": 2,
+   "dims": [
+    1,
+    1
+   ],
+   "fields": [
+    "EVENTS",
+    "CHANNELS",
+    "MAP",
+    "SNR"
+   ]
+  }
+ ],
+ "spikes_spontaneous/spiketimesmonkey2spont.mat": [
+  {
+   "name": "data",
+   "cls": 2,
+   "dims": [
+    1,
+    1
+   ],
+   "fields": [
+    "EVENTS",
+    "CHANNELS",
+    "MAP",
+    "SNR"
+   ]
+  }
+ ],
+ "spikes_spontaneous/spiketimesmonkey3spont.mat": [
+  {
+   "name": "data",
+   "cls": 2,
+   "dims": [
+    1,
+    1
+   ],
+   "fields": [
+    "EVENTS",
+    "CHANNELS",
+    "MAP",
+    "SNR"
+   ]
+  }
+ ],
+ "spikes_spontaneous/spiketimesmonkey4spont.mat": [
+  {
+   "name": "data",
+   "cls": 2,
+   "dims": [
+    1,
+    1
+   ],
+   "fields": [
+    "EVENTS",
+    "CHANNELS",
+    "MAP",
+    "SNR"
+   ]
+  }
+ ],
+ "spikes_spontaneous/spiketimesmonkey5spont.mat": [
+  {
+   "name": "data",
+   "cls": 2,
+   "dims": [
+    1,
+    1
+   ],
+   "fields": [
+    "EVENTS",
+    "CHANNELS",
+    "MAP",
+    "SNR"
+   ]
+  }
+ ],
+ "spikes_spontaneous/spiketimesmonkey6spont.mat": [
+  {
+   "name": "data",
+   "cls": 2,
+   "dims": [
+    1,
+    1
+   ],
+   "fields": [
+    "EVENTS",
+    "CHANNELS",
+    "MAP",
+    "SNR"
+   ]
+  }
+ ]
+}
