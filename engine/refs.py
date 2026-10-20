@@ -123,3 +123,12 @@ def fibonacci_peaks(kmax, amax=200):
                 sinc = 1.0 if arg == 0 else np.sin(arg) / arg
                 out.append((k, (TAU / s5 * sinc) ** 2, a, b))
     return sorted(out, key=lambda r: -r[1])
+
+
+def beta_hermite(N, beta, rng):
+    """Scaled Dumitriu-Edelman beta-Hermite tridiagonal: diag N(0,1), off chi_{beta k}/sqrt(2), k = N-1..1.
+    Semicircle radius sqrt(2 beta N) (the radius convention traced in 0b F19); returns (eigenvalues, radius)."""
+    from scipy.linalg import eigvalsh_tridiagonal
+    d = rng.standard_normal(N)
+    e = np.sqrt(rng.chisquare(beta * np.arange(N - 1, 0, -1))) / np.sqrt(2)
+    return eigvalsh_tridiagonal(d, e), float(np.sqrt(2 * beta * N))
