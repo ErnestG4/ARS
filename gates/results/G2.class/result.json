@@ -1,10 +1,6 @@
 {
  "gate": "G2.class",
- "radii_single_from_G3": {
-  "Poisson": 0.020157004077414754,
-  "GOE": 0.01934085999822137,
-  "GUE": 0.01984728361194034
- },
+ "rule": "D16",
  "rows": {
   "G2.renewal.gamma2": {
    "n": 1000,
@@ -35,38 +31,38 @@
   "G2.hawkes.b0.5": {
    "n": 1000,
    "counts": {
-    "Poisson": 971,
-    "REJECT": 29
+    "Poisson": 191,
+    "REJECT": 809
    },
    "forbidden": [
     "GOE",
     "GUE",
     "Poisson"
    ],
-   "forbidden_rate": 0.971,
-   "wilson99_hi": 0.9818682304427859,
+   "forbidden_rate": 0.191,
+   "wilson99_hi": 0.22501450732255154,
    "passed": false
   },
   "G2.hawkes.b0.8": {
    "n": 1000,
    "counts": {
-    "Poisson": 902,
-    "REJECT": 98
+    "Poisson": 3,
+    "REJECT": 997
    },
    "forbidden": [
     "GOE",
     "GUE",
     "Poisson"
    ],
-   "forbidden_rate": 0.902,
-   "wilson99_hi": 0.9236329106965532,
-   "passed": false
+   "forbidden_rate": 0.003,
+   "wilson99_hi": 0.011793358304634665,
+   "passed": true
   },
   "G2.rate.psth": {
    "n": 1000,
    "counts": {
-    "Poisson": 978,
-    "REJECT": 22
+    "REJECT": 22,
+    "Poisson": 978
    },
    "forbidden": [
     "GOE",
@@ -74,28 +70,20 @@
    ],
    "forbidden_rate": 0.0,
    "wilson99_hi": 0.006591015925822976,
-   "passed": true,
-   "drops_example": {
-    "trials_in": 160,
-    "trials_dropped_short": 101
-   }
+   "passed": true
   }
  },
- "radii_segmented": {
-  "Poisson": {
-   "d_accept": 0.004784108596175125,
-   "n": 500,
-   "segment_counts_from": "validation replicate 0"
+ "segmented": {
+  "f_lo": 0.09427853521872147,
+  "n_bins": 38,
+  "radii": {
+   "Poisson": 13.119517311445666,
+   "GOE": 12.412756534529583,
+   "GUE": 13.448103937570993
   },
-  "GOE": {
-   "d_accept": 0.00540441958529509,
-   "n": 500,
-   "segment_counts_from": "validation replicate 0"
-  },
-  "GUE": {
-   "d_accept": 0.004792104542681412,
-   "n": 500,
-   "segment_counts_from": "validation replicate 0"
+  "drops_example": {
+   "trials_in": 160,
+   "trials_dropped_short": 101
   }
  },
  "witness": {
