@@ -1,0 +1,78 @@
+{
+ "gate": "G2.class.fresh",
+ "rule": "D18",
+ "N_min": 4000,
+ "rows": {
+  "gamma2": {
+   "misclassified": 0,
+   "n": 1000,
+   "rate": 0.0,
+   "wilson99_hi": 0.006591015925822976,
+   "passed": true,
+   "counts": {
+    "REJECT": 1000
+   }
+  },
+  "gamma4": {
+   "misclassified": 0,
+   "n": 1000,
+   "rate": 0.0,
+   "wilson99_hi": 0.006591015925822976,
+   "passed": true,
+   "counts": {
+    "REJECT": 1000
+   }
+  },
+  "hawkes0.5": {
+   "misclassified": 0,
+   "n": 1000,
+   "rate": 0.0,
+   "wilson99_hi": 0.006591015925822976,
+   "passed": true,
+   "counts": {
+    "REJECT": 1000
+   }
+  },
+  "hawkes0.8": {
+   "misclassified": 0,
+   "n": 1000,
+   "rate": 0.0,
+   "wilson99_hi": 0.006591015925822976,
+   "passed": true,
+   "counts": {
+    "REJECT": 1000
+   }
+  },
+  "rate": {
+   "misclassified": 0,
+   "n": 1000,
+   "rate": 0.0,
+   "wilson99_hi": 0.006591015925822976,
+   "passed": true,
+   "counts": {
+    "REJECT": 6,
+    "UNDERPOWERED": 721,
+    "Poisson": 273
+   }
+  }
+ },
+ "underpowered_check": {
+  "n": 100,
+  "all_underpowered": true
+ },
+ "witness": {
+  "legacy_classify_gamma4": "GUE",
+  "all_fail": true
+ },
+ "passed": true,
+ "witness_fails_as_required": true,
+ "convergence_agrees": true,
+ "outcome": "PASS",
+ "environment": {
+  "python": "3.12.3",
+  "numpy": "2.4.4",
+  "scipy": "1.17.1",
+  "machine": "DESKTOP-VTRRUTO",
+  "cupy": "14.0.1"
+ }
+}

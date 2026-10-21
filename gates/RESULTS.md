@@ -31,7 +31,7 @@ Every FAIL or VOID is kept in `gates/results/sealed_fail/`, with its attribution
 | D20.lines.check | **PASS** | synthetic tables: a planted two-presentation alternation names all 6 half-integer lines in 20/20 tables; i.i.d. sequences name 0 off-harmonic lines in 50/50 tables |
 | D20.lines (timing only; reported) | 754312389: 18 named lines (4 new over D17); 732592105: 21 | **Neither covers 9/2 or 11/2 × f_base.** The half-integer alias has S ≤ 2.96 against the threshold 4.87 (`diagnostics/d20_half_integer.json`). |
 | G2.lock.D20 | running | schedule calibrators + arm (ii) under the D20 lines, seeds 20261024/5; arm (i) diagnostic, not graded |
-| G2.class.fresh (D18, N = 4,000) | running | |
+| G2.class.fresh (D18, N = 4,000) | **PASS as coded**; the rate row is **not certified** at the sealed bound | gamma(2), gamma(4), Hawkes 0.5 and Hawkes 0.8: 1,000/1,000 REJECT each, 0 misclassified (Wilson 99% upper 0.0066). UNDERPOWERED check: 100/100 trains of N_min/2 read UNDERPOWERED. Witness: legacy `_classify` labels gamma(4) GUE. **Rate negative:** 0 GUE/GOE, but 721/1,000 read UNDERPOWERED (qualifying events < 4,000), with 273 Poisson and 6 REJECT. The script's denominator counts the 721 non-evidence reads. On the 279 readable reads, 0 misclassified gives a Wilson 99% upper of 0.023 > 0.02. So the rate row is underpowered, not passed. **Will's call.** |
 
 **Resolved by Will:**
 - D4, applied as D14 (2026-10-19).
