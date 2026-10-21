@@ -944,3 +944,23 @@ Written before any run it governs.
 
 **(6) pvc-11** (`inputs/stimulus/pvc11/TIMING.md`). The files carry only EVENTS, CHANNELS, MAP and SNR, with no
 onset or blank timing. So H1 on pvc-11 is unreadable under v2 (Will's rule), and the H1 rule is scoped to Allen.
+
+### D19 — PROPOSED, not applied (pending Will): G2-lock fresh arm (i)
+- **Fresh result** (`gates/results/G2.lock.fresh/result.json`, `7b779fa`).
+  - Arm (i), constant external rate on session 754312389, is forbidden in 35/2,000 (Wilson upper 0.0268). Every
+    other row passes, including arm (ii) (λ̂_LOO) at 22/2,000.
+  - On session 732592105 (D17), arm (i) read 19/2,000 and passed.
+- **Attribution** (`gates/diagnostics/lock_fresh_const.py`, reported only).
+  - The exceeding replicates' argmax sits at half-integer multiples of the presentation rate: 11/2·f_base
+    (1.83 Hz) in 5 of 12 checked, 9/2·f_base (1.50 Hz) in 2, and others nearby.
+  - That is a 6 s, two-presentation structure. Its source is the session's stimulus **sequence**, not the
+    engine. The blank-presentation alternation power is 2.24 on 754312389 against 0.00 on 732592105 (about 1 for
+    an i.i.d. sequence; elevated, not significant on its own).
+  - Arm (i) subtracts a constant rate, so sequence structure shows up as lines. D17 names only k·f_base and
+    m·TF. Arm (ii)'s expected rate follows the actual sequence and removes it.
+- **Proposed.** D14 already requires the Jarvis & Mitra expected-rate subtraction for trial data. Arm (i) is
+  therefore not a D14-valid reading of protocol data. It would be **reported only**, as the naive-subtraction
+  contrast, not graded, and arm (ii) would carry the schedule pass.
+  - Alternative: name every line of the schedule's own expected-rate spectrum. That is what arm (ii) does by
+    subtraction.
+- **Until Will decides,** G2-lock fresh stands as FAIL on arm (i), and the spec is not sealed.
