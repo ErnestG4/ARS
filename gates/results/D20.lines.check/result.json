@@ -1,0 +1,321 @@
+{
+ "gate": "D20.lines.check",
+ "seed_base": 20261024,
+ "A": [
+  {
+   "found": 6,
+   "of": 6,
+   "n_lines": 33
+  },
+  {
+   "found": 6,
+   "of": 6,
+   "n_lines": 36
+  },
+  {
+   "found": 6,
+   "of": 6,
+   "n_lines": 35
+  },
+  {
+   "found": 6,
+   "of": 6,
+   "n_lines": 32
+  },
+  {
+   "found": 6,
+   "of": 6,
+   "n_lines": 33
+  },
+  {
+   "found": 6,
+   "of": 6,
+   "n_lines": 36
+  },
+  {
+   "found": 6,
+   "of": 6,
+   "n_lines": 36
+  },
+  {
+   "found": 6,
+   "of": 6,
+   "n_lines": 32
+  },
+  {
+   "found": 6,
+   "of": 6,
+   "n_lines": 33
+  },
+  {
+   "found": 6,
+   "of": 6,
+   "n_lines": 36
+  },
+  {
+   "found": 6,
+   "of": 6,
+   "n_lines": 27
+  },
+  {
+   "found": 6,
+   "of": 6,
+   "n_lines": 35
+  },
+  {
+   "found": 6,
+   "of": 6,
+   "n_lines": 34
+  },
+  {
+   "found": 6,
+   "of": 6,
+   "n_lines": 33
+  },
+  {
+   "found": 6,
+   "of": 6,
+   "n_lines": 35
+  },
+  {
+   "found": 6,
+   "of": 6,
+   "n_lines": 36
+  },
+  {
+   "found": 6,
+   "of": 6,
+   "n_lines": 36
+  },
+  {
+   "found": 6,
+   "of": 6,
+   "n_lines": 29
+  },
+  {
+   "found": 6,
+   "of": 6,
+   "n_lines": 31
+  },
+  {
+   "found": 6,
+   "of": 6,
+   "n_lines": 36
+  }
+ ],
+ "B": [
+  {
+   "n_lines": 18,
+   "off_harmonic": []
+  },
+  {
+   "n_lines": 18,
+   "off_harmonic": []
+  },
+  {
+   "n_lines": 18,
+   "off_harmonic": []
+  },
+  {
+   "n_lines": 18,
+   "off_harmonic": []
+  },
+  {
+   "n_lines": 18,
+   "off_harmonic": []
+  },
+  {
+   "n_lines": 18,
+   "off_harmonic": []
+  },
+  {
+   "n_lines": 18,
+   "off_harmonic": []
+  },
+  {
+   "n_lines": 17,
+   "off_harmonic": []
+  },
+  {
+   "n_lines": 18,
+   "off_harmonic": []
+  },
+  {
+   "n_lines": 18,
+   "off_harmonic": []
+  },
+  {
+   "n_lines": 18,
+   "off_harmonic": []
+  },
+  {
+   "n_lines": 18,
+   "off_harmonic": []
+  },
+  {
+   "n_lines": 18,
+   "off_harmonic": []
+  },
+  {
+   "n_lines": 18,
+   "off_harmonic": []
+  },
+  {
+   "n_lines": 17,
+   "off_harmonic": []
+  },
+  {
+   "n_lines": 18,
+   "off_harmonic": []
+  },
+  {
+   "n_lines": 18,
+   "off_harmonic": []
+  },
+  {
+   "n_lines": 18,
+   "off_harmonic": []
+  },
+  {
+   "n_lines": 18,
+   "off_harmonic": []
+  },
+  {
+   "n_lines": 17,
+   "off_harmonic": []
+  },
+  {
+   "n_lines": 18,
+   "off_harmonic": []
+  },
+  {
+   "n_lines": 18,
+   "off_harmonic": []
+  },
+  {
+   "n_lines": 18,
+   "off_harmonic": []
+  },
+  {
+   "n_lines": 18,
+   "off_harmonic": []
+  },
+  {
+   "n_lines": 18,
+   "off_harmonic": []
+  },
+  {
+   "n_lines": 18,
+   "off_harmonic": []
+  },
+  {
+   "n_lines": 18,
+   "off_harmonic": []
+  },
+  {
+   "n_lines": 18,
+   "off_harmonic": []
+  },
+  {
+   "n_lines": 18,
+   "off_harmonic": []
+  },
+  {
+   "n_lines": 18,
+   "off_harmonic": []
+  },
+  {
+   "n_lines": 18,
+   "off_harmonic": []
+  },
+  {
+   "n_lines": 18,
+   "off_harmonic": []
+  },
+  {
+   "n_lines": 18,
+   "off_harmonic": []
+  },
+  {
+   "n_lines": 18,
+   "off_harmonic": []
+  },
+  {
+   "n_lines": 16,
+   "off_harmonic": []
+  },
+  {
+   "n_lines": 18,
+   "off_harmonic": []
+  },
+  {
+   "n_lines": 18,
+   "off_harmonic": []
+  },
+  {
+   "n_lines": 18,
+   "off_harmonic": []
+  },
+  {
+   "n_lines": 12,
+   "off_harmonic": []
+  },
+  {
+   "n_lines": 17,
+   "off_harmonic": []
+  },
+  {
+   "n_lines": 18,
+   "off_harmonic": []
+  },
+  {
+   "n_lines": 18,
+   "off_harmonic": []
+  },
+  {
+   "n_lines": 18,
+   "off_harmonic": []
+  },
+  {
+   "n_lines": 18,
+   "off_harmonic": []
+  },
+  {
+   "n_lines": 18,
+   "off_harmonic": []
+  },
+  {
+   "n_lines": 18,
+   "off_harmonic": []
+  },
+  {
+   "n_lines": 18,
+   "off_harmonic": []
+  },
+  {
+   "n_lines": 18,
+   "off_harmonic": []
+  },
+  {
+   "n_lines": 18,
+   "off_harmonic": []
+  },
+  {
+   "n_lines": 18,
+   "off_harmonic": []
+  }
+ ],
+ "A_passed": true,
+ "B_tables_with_off_harmonic_line": 0,
+ "B_passed": true,
+ "threshold": 4.702686395268416,
+ "passed": true,
+ "outcome": "PASS",
+ "environment": {
+  "python": "3.12.3",
+  "numpy": "2.4.4",
+  "scipy": "1.17.1",
+  "machine": "DESKTOP-VTRRUTO",
+  "cupy": "14.0.1"
+ }
+}
