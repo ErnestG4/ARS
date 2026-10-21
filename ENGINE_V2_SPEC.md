@@ -1010,3 +1010,35 @@ Written before any run it governs. Code: `engine/protocol.py` (`timing_lines`), 
     planted f0 in 40–100% of strong locks.
   - No result may name a specific fundamental until a post-seal diagnostic validates it.
   - In code, `lock_readout` labels every read `fundamental_status = UNVALIDATED`.
+
+#### D20 results (2026-10-21; reported after the runs, nothing above amended)
+- **Line check** (`D20.lines.check`): PASS. The planted alternation names all 6 half-integer lines in 20/20
+  tables. i.i.d. sequences name no off-harmonic line in 50/50 tables.
+- **Lines on the gate instance** (`D20.lines`, timing only): 754312389 has 18 named lines. 10 are timing lines;
+  the 4 not in D17 sit at 0.005, 2.993, 4.007 and 4.993 × f_base.
+  - **9/2 and 11/2 × f_base are not covered.** The onset lattice makes every label train's S periodic in
+    f_base, so the two are one half-integer alias.
+  - Its largest S is 2.96 (TF = 15 onsets; pointwise p = 1e−3), against the threshold 4.87. Among M·J ≈ 21,600
+    tests that is chance-sized (`diagnostics/d20_half_integer.json`).
+  - Reading: the arm (i) excess is driven by the protocol, but it is not a periodicity of the table. It is a
+    fluctuation of this one fixed stimulus order, and it recurs in every replicate because all replicates share
+    the table.
+- **G2.lock.D20: FAIL as sealed on arm (ii)** (`sealed_fail/G2.lock.D20.json`).
+  - c\*_sched = 1.351 (gamma(4)'s q99; Poisson 1.318).
+  - Calibrators: 18/2,000 and 9/2,000, both pass.
+  - **Arm (ii), λ̂_LOO: 33/2,000** (rate 1.65%, Wilson 99% upper 0.0256): fails both clauses.
+  - Arm (i) diagnostic, not graded: 31/2,000.
+  - Witness: prime 3 at z = +16.5.
+  - Testable set per train: 24 of 384 Farey points; 6 excluded by lines, the rest unreadable for controls.
+- **Attribution** (`diagnostics/lock_d20_threshold.json`, reported only).
+  - **Not the D20 lines.** At D18's threshold 1.375, D20's arm (ii) reads 23/2,000, against D18's 22/2,000.
+  - **The threshold moved.** c\*_sched fell from 1.375 to 1.351 with the new calibration seeds; the bootstrap SD
+    of a calibrator q99 is 0.024–0.034.
+  - **Underneath:** in both runs, arm (ii)'s tail sits above its calibrators'. Its validation q99 is 1.38–1.39,
+    against 1.30–1.36 for the calibrators. Over 1.351, arm (ii) reads 25 and 33 per 2,000, against 9–23 for the
+    calibrators.
+  - So arm (ii) passes or fails on calibration noise. D18's pass (22/2,000, Wilson 0.0188) was within that
+    noise.
+  - Not diagnosed: whether the excess is residual leakage after λ̂_LOO, or the extra variance the λ̂_LOO
+    estimate adds.
+- **Open for Will:** the successor (a new rule, fresh seeds).

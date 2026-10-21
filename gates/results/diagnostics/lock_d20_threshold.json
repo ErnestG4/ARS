@@ -1,0 +1,74 @@
+{
+ "thresholds": {
+  "D20": 1.351308974394176,
+  "D18": 1.37526798217291
+ },
+ "rows": {
+  "D20 sched_loo_val": {
+   "n": 2000,
+   "q99": 1.3773527698415502,
+   "over_D20": 33,
+   "over_D18": 23
+  },
+  "D20 sched_const_val": {
+   "n": 2000,
+   "q99": 1.3949543533907256,
+   "over_D20": 31,
+   "over_D18": 26
+  },
+  "D20 schedcal_poisson_val": {
+   "n": 2000,
+   "q99": 1.3182215351380138,
+   "over_D20": 18,
+   "over_D18": 16
+  },
+  "D20 schedcal_gamma4_val": {
+   "n": 2000,
+   "q99": 1.3007421959804446,
+   "over_D20": 9,
+   "over_D18": 6
+  },
+  "D18 sched_loo_val": {
+   "n": 2000,
+   "q99": 1.3882599015224446,
+   "over_D20": 25,
+   "over_D18": 22
+  },
+  "D18 sched_const_val": {
+   "n": 2000,
+   "q99": 1.455977138299636,
+   "over_D20": 40,
+   "over_D18": 35
+  },
+  "D18 schedcal_poisson_val": {
+   "n": 2000,
+   "q99": 1.3439977364611626,
+   "over_D20": 18,
+   "over_D18": 11
+  },
+  "D18 schedcal_gamma4_val": {
+   "n": 2000,
+   "q99": 1.3608134183993206,
+   "over_D20": 23,
+   "over_D18": 18
+  }
+ },
+ "calibration_q99": {
+  "D20 schedcal_poisson_cal": {
+   "q99": 1.3184478948083558,
+   "bootstrap_sd": 0.03371083257729143
+  },
+  "D20 schedcal_gamma4_cal": {
+   "q99": 1.351308974394176,
+   "bootstrap_sd": 0.0334183759434229
+  },
+  "D18 schedcal_poisson_cal": {
+   "q99": 1.37526798217291,
+   "bootstrap_sd": 0.03248689858515478
+  },
+  "D18 schedcal_gamma4_cal": {
+   "q99": 1.3641597555405798,
+   "bootstrap_sd": 0.023952298071561847
+  }
+ }
+}

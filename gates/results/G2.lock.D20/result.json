@@ -1,0 +1,88 @@
+{
+ "gate": "G2.lock.D20",
+ "rule": "D20 protocol lines (schedule calibrators, arm (ii)); D19 arm (i) diagnostic only",
+ "session": "session_754312389",
+ "c_star": 1.482778653752956,
+ "c_star_source": "G2.lock.fresh (stationary battery, not re-run)",
+ "lines": {
+  "n_named": 18,
+  "n_timing": 10,
+  "n_declared": 9,
+  "threshold": 4.869529824193045,
+  "W": 0.0015739006653143642,
+  "timing_lines": [
+   0.0015739006653143642,
+   0.33287999071398816,
+   0.6661534565943049,
+   0.9966725963103216,
+   0.9990334473082931,
+   1.3323069131886098,
+   1.3346677641865814,
+   1.6628260529046264,
+   1.665186903902598,
+   1.9984603697829149
+  ],
+  "covers_9_2": false,
+  "covers_11_2": false
+ },
+ "schedule": {
+  "calibrator_poisson": {
+   "q99_cal": 1.3184478948083558,
+   "forbidden": 18,
+   "n": 2000,
+   "wilson99_hi": 0.016291371040412256,
+   "passed": true,
+   "testable_fraction_median": 0.0625
+  },
+  "calibrator_gamma4": {
+   "q99_cal": 1.351308974394176,
+   "forbidden": 9,
+   "n": 2000,
+   "wilson99_hi": 0.010321141451145238,
+   "passed": true,
+   "testable_fraction_median": 0.0625
+  },
+  "arm_loo": {
+   "forbidden": 33,
+   "n": 2000,
+   "wilson99_hi": 0.025596057469097194,
+   "meets_rate": false,
+   "testable_fraction_median": 0.0625,
+   "excluded_by_lines_median": 6.0,
+   "passed": false
+  },
+  "arm_const": {
+   "forbidden": 31,
+   "n": 2000,
+   "wilson99_hi": 0.0243835155405688,
+   "meets_rate": false,
+   "testable_fraction_median": 0.0625,
+   "excluded_by_lines_median": 6.0,
+   "graded": false,
+   "note": "D19: arm (i) is not a permitted readout for trial data; diagnostic for the D20 line list only"
+  }
+ },
+ "c_star_sched": 1.351308974394176,
+ "witness": {
+  "legacy_padic_z_per_prime": {
+   "2": -1.7259635199230703,
+   "3": 16.492467442498054,
+   "5": -0.2658109128447883,
+   "7": 0.7120367286511483,
+   "11": -0.9418256956385399,
+   "13": 0.09408934247883573
+  },
+  "fires": true
+ },
+ "passed": false,
+ "witness_fails_as_required": true,
+ "convergence_agrees": true,
+ "outcome": "FAIL",
+ "environment": {
+  "python": "3.12.3",
+  "numpy": "2.4.4",
+  "scipy": "1.17.1",
+  "machine": "DESKTOP-VTRRUTO",
+  "cupy": "14.0.1"
+ }
+}
