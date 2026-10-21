@@ -945,7 +945,8 @@ Written before any run it governs.
 **(6) pvc-11** (`inputs/stimulus/pvc11/TIMING.md`). The files carry only EVENTS, CHANNELS, MAP and SNR, with no
 onset or blank timing. So H1 on pvc-11 is unreadable under v2 (Will's rule), and the H1 rule is scoped to Allen.
 
-### D19 — PROPOSED, not applied (pending Will): G2-lock fresh arm (i)
+### D19 (2026-10-21, Will): G2-lock fresh arm (i) is a sealed FAIL; arm (i) is not a permitted readout
+The record as proposed on 10-20 is kept below. Will's decision (DECISIONS.md 2026-10-21) replaces the proposal.
 - **Fresh result** (`gates/results/G2.lock.fresh/result.json`, `7b779fa`).
   - Arm (i), constant external rate on session 754312389, is forbidden in 35/2,000 (Wilson upper 0.0268). Every
     other row passes, including arm (ii) (λ̂_LOO) at 22/2,000.
@@ -958,9 +959,54 @@ onset or blank timing. So H1 on pvc-11 is unreadable under v2 (Will's rule), and
     an i.i.d. sequence; elevated, not significant on its own).
   - Arm (i) subtracts a constant rate, so sequence structure shows up as lines. D17 names only k·f_base and
     m·TF. Arm (ii)'s expected rate follows the actual sequence and removes it.
-- **Proposed.** D14 already requires the Jarvis & Mitra expected-rate subtraction for trial data. Arm (i) is
+- **Proposed (10-20, not adopted as worded).** D14 already requires the Jarvis & Mitra expected-rate subtraction for trial data. Arm (i) is
   therefore not a D14-valid reading of protocol data. It would be **reported only**, as the naive-subtraction
   contrast, not graded, and arm (ii) would carry the schedule pass.
   - Alternative: name every line of the schedule's own expected-rate spectrum. That is what arm (ii) does by
     subtraction.
-- **Until Will decides,** G2-lock fresh stands as FAIL on arm (i), and the spec is not sealed.
+- **Decided (Will 2026-10-21).**
+  - Arm (i) is recorded as **FAIL as sealed**. It is attributed to constant-rate subtraction being invalid for
+    trial data under D14: the excess at 9/2 and 11/2 × f_base is protocol leakage.
+  - From the seal on, arm (i) (constant external rate) is **not a permitted readout for trial data**.
+  - G2-lock (fresh) is recorded as **passed on the D14-valid arms only**: the stationary battery, the two schedule
+    calibrators and arm (ii). It is not passed on all arms.
+
+### D20 (2026-10-21, Will): protocol lines come from the timing table's own spectrum
+Written before any run it governs. Code: `engine/protocol.py` (`timing_lines`), `gates/negatives.py`
+(`named_lines_d20`).
+- **Rule.** For every physical-mode read on trial data, the named protocol lines are derived from the stimulus
+  timing table's own spectrum: all its periodicities, including sub-harmonics of f_base. They are not derived
+  from f_base alone. D17's harmonic exclusion applies to the full list. Timing data only, never spikes.
+- **Signals** (from the presentation table only):
+  - the onset train (every start time);
+  - the offset train (every stop time);
+  - for each condition column (orientation, temporal frequency) and each value (NaN = blank), the onsets of the
+    presentations with that value.
+  - A signal with fewer than 10 events is skipped and listed.
+- **Spectrum.** The engine's S(f) (K = 5 sine tapers, the table's record [first start, last stop] declared) on a
+  grid from W to f_max in steps of W/4, with W = (K + 1)/T.
+- **Line criterion.**
+  - With no periodicity, S/1 ~ χ²_{2K}/2K at each frequency.
+  - Threshold: its 1 − α/(M·J) quantile. Here α = 0.01, M = ⌈(f_max − W)/W⌉ independent frequencies, and J is
+    the number of signals read (Bonferroni).
+  - Each maximal above-threshold run names one line, at its argmax.
+- **Named list** = the timing lines ∪ D17's declared k·f_base and m·TF. So D20 only adds lines.
+- **Known-answer check** (`gates/d20_lines_check.py`, synthetic tables only, committed before it runs).
+  - (A) A planted two-presentation alternation must name all six (2k+1)·f_base/2 below 2 Hz, in each of 20 tables.
+  - (B) i.i.d. sequences: at most 2 of 50 tables may name a timing line off the k·f_base harmonics.
+- **Re-run** (`gates/g2_lock.py --d20`; gate `G2.lock.D20`).
+  - The arms that carry protocol lines: the Poisson and gamma(4) schedule calibrators (1,000 calibration +
+    2,000 validation each; new c\*_sched) and arm (ii) (2,000).
+  - Fresh instance session 754312389. New seed bases 20261024 (calibration) and 20261025 (validation), disjoint
+    from every earlier run.
+  - D17's pass rule: forbidden ≤ 0.015 with Wilson 99% upper ≤ 0.02, for each calibrator and arm (ii).
+  - The stationary battery declares no lines and is not re-run; c\* = 1.483 is carried from G2.lock.fresh.
+  - Arm (i) is run as a **diagnostic, reported only and never graded** (D19). It shows whether the D20 list absorbs
+    the 9/2 and 11/2 excess.
+  - The result also reports the named list, whether it covers 9/2 and 11/2 × f_base, and the median testable
+    fraction, since more lines mean fewer testable fractions.
+- **Fundamental naming (Will 2026-10-21).**
+  - Family detection is validated (G4.family). Fundamental naming is **not**: the named fundamental equals the
+    planted f0 in 40–100% of strong locks.
+  - No result may name a specific fundamental until a post-seal diagnostic validates it.
+  - In code, `lock_readout` labels every read `fundamental_status = UNVALIDATED`.

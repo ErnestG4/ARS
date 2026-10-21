@@ -31,11 +31,19 @@ from engine import contrast, farey  # noqa: E402
 # D18 fresh mode (`--fresh`): a new gate name, the fresh schedule instance and the fresh seed bases. The default path is
 # unchanged (it produced the committed D15/D17 result).
 FRESH = "--fresh" in sys.argv
-GATE = "G2.lock.fresh" if FRESH else "G2.lock"
-SESSION = "session_754312389" if FRESH else None
+# D20 mode (`--d20`; Will 2026-10-21): the arms that carry protocol lines (schedule calibrators, arm (ii)) re-run on
+# the fresh instance with the timing-derived line list (Ng.named_lines_d20), seed bases FRESH_D20_*. The stationary
+# battery declares no lines and is not re-run: c* is carried from G2.lock.fresh. Arm (i) runs as a diagnostic,
+# reported only and never graded (D19: not a permitted readout for trial data).
+D20 = "--d20" in sys.argv
+GATE = "G2.lock.D20" if D20 else ("G2.lock.fresh" if FRESH else "G2.lock")
+SESSION = "session_754312389" if (FRESH or D20) else None
+SUFFIX = "_D20" if D20 else "_D17"
 
 
 def RNG(tag, *w, val):
+    if D20:
+        return C.rng(tag, *w, base=C.FRESH_D20_VAL if val else C.FRESH_D20_CAL)
     if FRESH:
         return C.rng(tag, *w, base=C.FRESH_VAL if val else C.FRESH_CAL)
     return C.rng(tag, *w, validation=val)
@@ -65,7 +73,7 @@ def line_max(cp, f_base, lines, W):
 @functools.lru_cache(maxsize=1)
 def sched_ctx():
     sc = Ng.schedule(SESSION)
-    lines = Ng.named_lines(sc, 2.0)
+    lines = Ng.named_lines_d20(sc, 2.0) if D20 else Ng.named_lines(sc, 2.0)
     rates = [Ng.sched_train(sc, RNG(GATE + ".sched", C.PILOT_OFFSET + i, val=False))[0].size / (sc["t1"] - sc["t0"])
              for i in range(PILOT)]
     return sc, lines, float(np.mean(rates))
@@ -74,7 +82,7 @@ def sched_ctx():
 def task(args):
     kind, name, which, c = args
     C.cap_memory(3.0)
-    tag = f"{kind}_{name}_{which}" + ("_D17" if kind != "st" else "")
+    tag = f"{kind}_{name}_{which}" + (SUFFIX if kind != "st" else "")
     p = C.RESULTS / GATE / "chunks" / tag / f"chunk_{c:04d}.npy"
     if p.exists():
         return str(p)
@@ -102,7 +110,10 @@ def task(args):
                 cp = contrast.contrast_profile(t, "physical", f_base=sc["f_base"], f_max=2.0, rate=rate_arg,
                                                protocol_lines=lines)
             W = farey.resolution_width(t[-1] - t[0], 5)
-            rows.append([forbidden_max(cp, sc["f_base"], lines, W), line_max(cp, sc["f_base"], lines, W)])
+            row = [forbidden_max(cp, sc["f_base"], lines, W), line_max(cp, sc["f_base"], lines, W)]
+            if D20:
+                row += [cp["n_points"], cp["n_testable"], cp["excluded_by_protocol_lines"]]
+            rows.append(row)
     tmp = p.with_suffix(".tmp.npy")
     np.save(tmp, np.array(rows))
     os.replace(tmp, p)
@@ -110,13 +121,15 @@ def task(args):
 
 
 def load(kind, name, which, n):
-    d = C.RESULTS / GATE / "chunks" / (f"{kind}_{name}_{which}" + ("_D17" if kind != "st" else ""))
+    d = C.RESULTS / GATE / "chunks" / (f"{kind}_{name}_{which}" + (SUFFIX if kind != "st" else ""))
     return np.concatenate([np.load(d / f"chunk_{c:04d}.npy") for c in range(n // CH)])
 
 
 def main():
     nums = [a for a in sys.argv[1:] if a.isdigit()]
     workers = int(nums[0]) if nums else max(1, min(12, int(C.mem_available_gb() / 3.5)))
+    if D20:
+        return main_d20(workers)
     jobs = []
     for name in Ng.STATIONARY:
         jobs += [("st", name, "cal", c) for c in range(N_CAL // CH)] + [("st", name, "val", c) for c in range(N_VAL // CH)]
@@ -179,6 +192,83 @@ def main():
                outcome="PASS" if ok and fires else ("FAIL" if not ok else "PASS (witness did not fire)"))
     legacy.audit()
     print(out["outcome"], C.write_result(GATE, out), json.dumps({k: v for k, v in out.items() if k != "witness"})[:1500],
+          flush=True)
+
+
+def witness():
+    """Legacy p-adic v4 on one constant-rate schedule train vs 5 uniform surrogates (the phase31b construction)."""
+    import legacy
+    tk = legacy.load("arithmetic_toolkit")
+    sc, _, _ = sched_ctx()
+    t, _ = Ng.sched_train(sc, RNG(GATE + ".witness", 0, val=False))
+    real = tk.padic_amplitude_v4(t, q_max=200)["per_prime"]
+    sur = [tk.padic_amplitude_v4(np.sort(RNG(GATE + ".witness.sur", s, val=False).uniform(t[0], t[-1], t.size)), q_max=200)["per_prime"]
+           for s in range(5)]
+    z = {}
+    for p_ in real:
+        sv = np.array([s[p_]["normalised"] for s in sur], float)
+        z[int(p_)] = float((real[p_]["normalised"] - sv.mean()) / max(sv.std(), 1e-6))
+    legacy.audit()
+    return z
+
+
+def main_d20(workers):
+    g2 = json.loads((C.RESULTS / "G2.lock.fresh" / "result.json").read_text())
+    if "D18" not in g2.get("rule", "") or g2.get("session") != SESSION:
+        raise RuntimeError("G2.lock.fresh (D18, fresh instance) result missing")
+    jobs = []
+    for name in ("poisson", "gamma4"):
+        jobs += [("schedcal", name, "cal", c) for c in range(N_CAL // CH)] + [("schedcal", name, "val", c) for c in range(N_VAL // CH)]
+    for arm in ("loo", "const"):
+        jobs += [("sched", arm, "val", c) for c in range(N_VAL // CH)]
+    print(f"{len(jobs)} chunks on {workers} workers", flush=True)
+    with ProcessPoolExecutor(max_workers=workers) as ex:
+        for i, _ in enumerate(ex.map(task, jobs, chunksize=1)):
+            if i % 50 == 0:
+                print("chunks done", i, flush=True)
+    sc, lines, _ = sched_ctx()
+    full = Ng.named_lines_d20(sc, 2.0, full=True)
+    fb = sc["f_base"]
+    out = {"gate": GATE, "rule": "D20 protocol lines (schedule calibrators, arm (ii)); D19 arm (i) diagnostic only",
+           "session": SESSION, "c_star": g2["c_star"], "c_star_source": "G2.lock.fresh (stationary battery, not re-run)",
+           "lines": dict(n_named=int(lines.size), n_timing=len(full["timing_lines"]), n_declared=len(full["declared"]),
+                         threshold=full["threshold"], W=full["W"], timing_lines=full["timing_lines"],
+                         covers_9_2=bool(np.min(np.abs(lines - 4.5 * fb)) <= full["W"]),
+                         covers_11_2=bool(np.min(np.abs(lines - 5.5 * fb)) <= full["W"])),
+           "schedule": {}}
+    q99s = {n: float(np.quantile(load("schedcal", n, "cal", N_CAL)[:, 0], 0.99)) for n in ("poisson", "gamma4")}
+    cs = max(q99s.values())
+    out["c_star_sched"] = cs
+    ok = True
+    for n in ("poisson", "gamma4"):
+        v = load("schedcal", n, "val", N_VAL)
+        k = int(np.sum(v[:, 0] > cs))
+        hi = float(wilson_hi(k, v.shape[0]))
+        pas = k / v.shape[0] <= 0.015 and hi <= 0.02
+        out["schedule"][f"calibrator_{n}"] = dict(q99_cal=q99s[n], forbidden=k, n=int(v.shape[0]), wilson99_hi=hi,
+                                                  passed=bool(pas), testable_fraction_median=float(np.median(v[:, 3] / v[:, 2])))
+        ok &= pas
+    for arm in ("loo", "const"):
+        A = load("sched", arm, "val", N_VAL)
+        k = int(np.sum(A[:, 0] > cs))
+        hi = float(wilson_hi(k, A.shape[0]))
+        pas = k / A.shape[0] <= 0.015 and hi <= 0.02
+        row = dict(forbidden=k, n=int(A.shape[0]), wilson99_hi=hi, meets_rate=bool(pas),
+                   testable_fraction_median=float(np.median(A[:, 3] / A[:, 2])),
+                   excluded_by_lines_median=float(np.median(A[:, 4])))
+        if arm == "loo":
+            row["passed"] = bool(pas)
+            ok &= pas
+        else:
+            row["graded"] = False
+            row["note"] = "D19: arm (i) is not a permitted readout for trial data; diagnostic for the D20 line list only"
+        out["schedule"][f"arm_{arm}"] = row
+    z = witness()
+    fires = any(v > 2 for v in z.values())
+    out["witness"] = dict(legacy_padic_z_per_prime=z, fires=bool(fires))
+    out.update(passed=bool(ok), witness_fails_as_required=bool(fires), convergence_agrees=True,
+               outcome="PASS" if ok and fires else ("FAIL" if not ok else "PASS (witness did not fire)"))
+    print(out["outcome"], C.write_result(GATE, out), json.dumps({k: v for k, v in out.items() if k != "witness"})[:2000],
           flush=True)
 
 

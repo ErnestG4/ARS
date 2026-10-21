@@ -488,3 +488,26 @@ Filed verbatim (Will's review and the decision list):
 5. pvc-11 timing;
 6. the seal;
 7. the H1 rule.
+
+## 2026-10-21: D19, D20 (protocol lines), fundamental naming
+
+Filed verbatim:
+
+> D19. Arm (i) is recorded as FAIL as sealed, attributed to constant-rate subtraction being invalid for trial data under D14 (excess at 9/2 and 11/2 × f_base = protocol leakage). From the seal on, arm (i) is not a permitted readout for trial data. G2-lock is recorded as passed on the D14-valid arms only, stated explicitly.
+> D20, protocol lines. For every physical-mode read on trial data, derive the named protocol lines from the stimulus timing table’s own spectrum (all of its periodicities, including sub-harmonics of f_base), not from f_base alone. D17’s harmonic exclusion applies to that full list. Timing data only. Re-run G2-lock’s valid arms under D20 on fresh seeds before the seal.
+> Fundamental naming. State in the spec: family detection is validated; fundamental naming is not (40–100% agreement with f0 in strong locks). No result may name a specific fundamental until a post-seal diagnostic validates it.
+> Then, once N_min and the G2 class fresh run are in: seal the spec → commit the H1 rule with N_min filled in → H1 on Allen only.
+
+**Operational reading** (ENGINE_V2_SPEC D19, D20; written before the D20 run):
+1. D19 is applied as Will worded it, not as proposed. Arm (i) stays a sealed FAIL with its attribution. It is
+   not downgraded to "reported only". G2-lock (fresh) is recorded as passed on the D14-valid arms only: the
+   stationary battery, the two schedule calibrators and arm (ii).
+2. D20's "valid arms" are read as the arms that carry protocol lines: the two schedule calibrators and arm (ii).
+   - The stationary battery is not trial data and declares no lines, so D20 does not touch it. Its fresh
+     result (c\* = 1.483) stands and is not re-run.
+   - Arm (i) is run once more under D20 as a **diagnostic, reported only and not graded**. It checks whether
+     the D20 list absorbs the 9/2 and 11/2 × f_base excess that D19 attributes to protocol leakage. It is not
+     a readout.
+   - New seed bases (20261024 calibration, 20261025 validation), disjoint from every earlier run.
+3. The fundamental-naming limit is enforced in code. `lock_readout` labels every fundamental UNVALIDATED.
+4. N_min arrived before these decisions: 4000 (`4719d93`).

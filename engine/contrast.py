@@ -111,6 +111,12 @@ def contrast_profile(x, mode, K=5, f_max=None, f_min=0.0, f_base=None, unfolding
     return out
 
 
+# Will 2026-10-21 (spec D20 note): family detection is validated (G4.family); naming the fundamental is not (it equals
+# the planted f0 in 40-100% of strong locks). No result may name a specific fundamental until a post-seal diagnostic
+# validates it.
+FUNDAMENTAL_STATUS = "UNVALIDATED: report the family, not a named fundamental"
+
+
 def lock_readout(cp, threshold):
     """D18: harmonic families above threshold. A fraction is above threshold when C_h > threshold and all its
     harmonics are positive. Families: repeatedly take the lowest-frequency remaining above-threshold fraction as the
@@ -127,4 +133,4 @@ def lock_readout(cp, threshold):
                          members=[f"{x.numerator}/{x.denominator}" for x in mem]))
         left = [x for x in left if x not in mem]
     return dict(threshold=threshold, locked=bool(fams), families=fams, testable=cp.get("testable", []),
-                unreadable=cp.get("unreadable", []))
+                unreadable=cp.get("unreadable", []), fundamental_status=FUNDAMENTAL_STATUS)

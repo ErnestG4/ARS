@@ -34,6 +34,8 @@ def mem_available_gb():
 # D18 fresh-seed bases (Will 2026-10-20): 20261020 N_min derivation; 20261021 fresh calibration; 20261022 fresh
 # validation. The D1 bases (20261017 gate, 20261018 validation) are unchanged, so committed runs reproduce.
 FRESH_DERIVE, FRESH_CAL, FRESH_VAL = 20261020, 20261021, 20261022
+# D20 (Will 2026-10-21): the G2-lock re-run under timing-derived protocol lines; 20261023 is the H1 bootstrap's.
+FRESH_D20_CAL, FRESH_D20_VAL = 20261024, 20261025
 
 
 def rng(gate, *words, validation=False, base=None):

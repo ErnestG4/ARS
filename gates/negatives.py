@@ -129,3 +129,11 @@ def named_lines(sc, f_max):
     for f in np.unique(sc["tf"][~np.isnan(sc["tf"])]):
         lines += list(np.arange(1, int(f_max / f) + 1) * f)
     return np.array(sorted(lines))
+
+
+def named_lines_d20(sc, f_max, full=False):
+    """D20: the timing table's own lines (engine.protocol.timing_lines) united with D17's declared k f_base, m TF."""
+    from engine import protocol
+    r = protocol.timing_lines(sc["start"], sc["stop"], {"orientation": sc["ori"], "temporal_frequency": sc["tf"]},
+                              f_max, declared=named_lines(sc, f_max))
+    return r if full else r["lines"]
