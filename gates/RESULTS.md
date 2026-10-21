@@ -1,6 +1,6 @@
 # Engine v2 gates: status (synthetic data only; spec not sealed)
 
-Spec: `ENGINE_V2_SPEC.md`. D1 committed at `75cb3f9`, before any gate ran; amendments D2–D17 follow it (D9–D13 are the specarith session's G1b/F22 entries; D14 is the locking-mode entry, renumbered from a second "D9").
+Spec: `ENGINE_V2_SPEC.md`. D1 committed at `75cb3f9`, before any gate ran; amendments D2–D20 follow it (D9–D13 are the specarith session's G1b/F22 entries; D14 is the locking-mode entry, renumbered from a second "D9").
 Every FAIL or VOID is kept in `gates/results/sealed_fail/`, with its attribution in the spec.
 
 | gate | outcome | history |
@@ -26,7 +26,15 @@ Every FAIL or VOID is kept in `gates/results/sealed_fail/`, with its attribution
 | G4 | **PASS** (D15/D17) | ε = 0: 0/1,200 detections per background (Poisson, gamma(4), schedule). ε₅₀ at κ = 4: about 0.035 for 1/2 and 2/5 (stationary) and 1/2 (schedule); 0.043–0.049 for 1/3 (schedule, gamma(4)). **Two characterisations (reported, not graded).** (1) Detection is non-monotone at 1/3, κ = 4 (Poisson 0.18 → 0.22 → 0.10 for ε 0.05 → 0.2): a strong lock at 1/3 puts the argmax on its harmonic **2/3** (11/12 replicates; C_h 3.66 vs 3.61), so the readout identifies a lock's harmonic family, not its fundamental. (2) 2/5 is **untestable** on the schedule (too few controls at Q_max = 14), so no lock there can be seen. Restarted once after a plant-span harness bug (the engine refused, fail-closed). |
 
 | G4.family (D18, fresh seeds, schedule session 754312389) | **PASS** | ε = 0: 0/1,200 (Poisson), 0/1,200 (gamma(4)), 2/800 (schedule). Counted at family level, every stationary curve is monotone (1/3 κ = 4 Poisson: 0.52 → 1.0 → 1.0). Schedule curves are flagged non-monotone only by one-replicate wiggles at small ε (strict count check). 2/5 on the schedule reads UNREADABLE (not 0). The named fundamental equals f0 in 40–100% of detected strong locks (not diagnosed). |
-| G2.lock.fresh (D18) | **FAIL** on arm (i) only | constant-rate schedule arm 35/2,000; attribution and proposal in D19 (pending Will) |
+| G2.lock.fresh (D18) | **PASS on the D14-valid arms only** (D19); arm (i) **FAIL as sealed** | stationary battery c\* = 1.483; calibrators and arm (ii) (22/2,000) pass. Arm (i), constant rate: 35/2,000 (Wilson 99% upper 0.0268), attributed by Will to constant-rate subtraction being invalid for trial data under D14. From the seal on, arm (i) is not a permitted readout for trial data. |
+| N_min (D18) | **N_min = 4,000** | Two independent calibrations per N, fresh seeds. At 4,000 the worst negative is Hawkes 0.5, 1/1,000 under each calibration (Wilson 99% upper 0.0085). Hawkes 0.5 fails at 3,000 (23 and 37/1,000) and at 2,000 (146 and 219/1,000). Every other negative is ≤ 1/1,000 at every N. |
+| D20.lines.check | **PASS** | synthetic tables: a planted two-presentation alternation names all 6 half-integer lines in 20/20 tables; i.i.d. sequences name 0 off-harmonic lines in 50/50 tables |
+| D20.lines (timing only; reported) | 754312389: 18 named lines (4 new over D17); 732592105: 21 | **Neither covers 9/2 or 11/2 × f_base.** The half-integer alias has S ≤ 2.96 against the threshold 4.87 (`diagnostics/d20_half_integer.json`). |
+| G2.lock.D20 | running | schedule calibrators + arm (ii) under the D20 lines, seeds 20261024/5; arm (i) diagnostic, not graded |
+| G2.class.fresh (D18, N = 4,000) | running | |
 
-**Resolved:** D4, applied as D14 (Will 2026-10-19).
-**Open for Will before the seal:** (1) the G2 Hawkes power limit at N = 2,000; (2) G4's harmonic-family attribution (argmax shifts to a harmonic as a lock strengthens); (3) structurally untestable fractions on short or dense-Farey records (e.g. 2/5 on the schedule).
+**Resolved by Will:**
+- D4, applied as D14 (2026-10-19).
+- The Hawkes power limit (N_min, D18), harmonic families (D18), and untestable fractions as UNREADABLE (D18), all
+  2026-10-20.
+- D19, D20 and the fundamental-naming limit (2026-10-21). Fundamentals are UNVALIDATED: report families only.
