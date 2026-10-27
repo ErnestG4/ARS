@@ -1,0 +1,8 @@
+120 chunks on 4 workers
+chunks done 0
+chunks done 20
+chunks done 40
+chunks done 60
+chunks done 80
+chunks done 100
+exit=0
