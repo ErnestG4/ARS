@@ -42,3 +42,4 @@ trailers. Check-ins run every 30 min (cron, session-only), with a final summary 
 - 01:18: all alive. Pass 2 C_loo_k4 12/40 (PID 910492), 29 GB free. char k=2: calibrators 80/80, loo 12/40. No crashes.
 - 01:48: all alive. Pass 2 C_loo_k4 24/40, 28 GB free. char C_loo_k2 28/40. No crashes.
 - 02:18: char's k=2 families done (exit 0) and rsynced: C_loo_k2 40, C_poisson_k2 40, C_gamma4_k2 40. Pass 2 C_loo_k4 30/40, 23 GB free; follow-on then the k=4 calibrators. char idle.
+- 02:48: pass 2 C_loo_k4 39/40 (last chunk running, PID 910492), 33 GB free; follow-on waiting to run the k=4 calibrators. No crashes.
