@@ -38,3 +38,4 @@ trailers. Check-ins run every 30 min (cron, session-only), with a final summary 
   unfiltered read step can't recompute missing families on 1 worker. k=2 families now on char (tmux claude:d21k2,
   4 workers). `runs/overnight_1026_local_b.sh` waits on 910492, then runs the k=4 calibrators on 12 workers. The
   reading runs by hand once char's k=2 chunks are rsynced back.
+- 00:48: all alive. Pass 2 (PID 910492) C_loo_k4 6/40 (~30 min per 6-chunk wave, so ~03:50), 26 GB free. char k=2: poisson 40/40, gamma4 16/40, loo 0/40, 18 GB free. Follow-on waiting. No crashes.
