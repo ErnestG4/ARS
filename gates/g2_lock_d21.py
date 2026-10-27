@@ -121,7 +121,9 @@ def main():
     legacy.audit()
     fires = any(v > 2 for v in z.values())
     out["witness"] = dict(legacy_padic_z_per_prime=z, fires=bool(fires))
-    out.update(passed=bool(ok), witness_fails_as_required=bool(fires), convergence_agrees=True,
+    # spec section 7 [S] convergence (sealed size and 2x) is not run by this script; recorded as open, never as agreeing
+    out.update(passed=bool(ok), witness_fails_as_required=bool(fires), convergence_agrees=None,
+               convergence="NOT RUN: section 7 2x-size check open (gates/RESULTS.md, 2026-10-26 audit)",
                outcome="PASS" if ok and fires else ("FAIL" if not ok else "PASS (witness did not fire)"))
     print(out["outcome"], C.write_result(GATE, out), json.dumps({k: v for k, v in out.items() if k != "witness"})[:2500], flush=True)
 

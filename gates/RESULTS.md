@@ -38,3 +38,14 @@ Every FAIL or VOID is kept in `gates/results/sealed_fail/`, with its attribution
 - The Hawkes power limit (N_min, D18), harmonic families (D18), and untestable fractions as UNREADABLE (D18), all
   2026-10-20.
 - D19, D20 and the fundamental-naming limit (2026-10-21). Fundamentals are UNVALIDATED: report families only.
+
+## Audit 2026-10-26: §7 convergence (sealed size and 2×) has not been run for G1–G4
+- Spec §7 [S]: "Every gate reports the convergence of its own estimate at the sealed size and at 2× the size. A gate
+  whose outcome changes between the two is void."
+- The G0 gates compute it. These gate scripts write `convergence_agrees=True` as a **constant**, without a 2× run:
+  `g1_units.py`, `g1b_origin.py`, `g2_class.py`, `g2_class_d16.py`, `g2_class_fresh.py`, `g2_lock.py` (both modes),
+  `g3_regression.py`, `g4_family.py` and `g4_sensitivity.py`.
+- So every committed G1–G4 result's `convergence_agrees: true` is **non-evidence**, not a check. The §7 clause is
+  open for G1, G1b, G2, G3 and G4, and **the spec cannot be sealed** until it is closed or Will amends it.
+- New scripts record it honestly (`g2_lock_d21.py`: `convergence_agrees=None`, "NOT RUN"). The committed results
+  are left as written; this note supersedes their flag.
