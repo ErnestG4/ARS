@@ -1,0 +1,47 @@
+360 chunks on 12 workers
+chunks done 0
+chunks done 20
+chunks done 40
+chunks done 60
+chunks done 80
+chunks done 100
+chunks done 120
+chunks done 140
+concurrent.futures.process._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/concurrent/futures/process.py", line 263, in _process_worker
+    r = call_item.fn(*call_item.args, **call_item.kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/process.py", line 212, in _process_chunk
+    return [fn(*args) for args in chunk]
+            ^^^^^^^^^
+  File "/home/combust/fmexplorer/ARSv2/gates/diagnostics/d21_diag.py", line 65, in task
+    C.cap_memory({1: 4.0, 2: 6.0, 4: 9.0}[k])            # measured peak RSS 4.8 GB for a 4x lambda_LOO read
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/combust/fmexplorer/ARSv2/gates/common.py", line 24, in cap_memory
+    resource.setrlimit(resource.RLIMIT_AS, (lim, lim))
+ValueError: not allowed to raise maximum limit
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/combust/fmexplorer/ARSv2/gates/diagnostics/d21_diag.py", line 201, in <module>
+    main()
+  File "/home/combust/fmexplorer/ARSv2/gates/diagnostics/d21_diag.py", line 142, in main
+    for i, _ in enumerate(ex.map(task, J, chunksize=1)):
+  File "/usr/lib/python3.12/concurrent/futures/process.py", line 642, in _chain_from_iterable_of_lists
+    for element in iterable:
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+ValueError: not allowed to raise maximum limit

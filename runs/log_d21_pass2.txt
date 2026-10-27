@@ -1,0 +1,3 @@
+40 chunks on 6 workers
+chunks done 0
+chunks done 20

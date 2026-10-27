@@ -1,0 +1,5 @@
+80 chunks on 12 workers
+chunks done 0
+chunks done 20
+chunks done 40
+chunks done 60
