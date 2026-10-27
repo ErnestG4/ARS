@@ -26,3 +26,7 @@ trailers. Check-ins run every 30 min (cron, session-only), with a final summary 
 ## Log
 - 23:4x: D21 committed (2532c3a). Oracle check PASS. Diagnostic pass 1 running locally (12 workers). Rate row
   running on char (4 workers). Convergence audit committed (5a0ce5d).
+- 23:42: diagnostic pass 1 writing chunks (12 workers, all alive). Estimates: pass 1 ~95 min, pass 2 (C_loo_k4, 6
+  workers) ~2 h, so the reading at ~03:15. Then G2.lock.D21 (~30 min) and G4.sched.D21 (~35 min) if allowed. char's
+  rate row is past its segment calibration (60/60), on its negatives. Convergence proposal at bd5da93 (§7 suite ~14 h
+  local: not tonight).
