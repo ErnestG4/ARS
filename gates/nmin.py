@@ -53,8 +53,10 @@ def single_binned(t):
     return verdict.binned_S_d16(u.x, u.f_min)
 
 
-def rate_trials(n, g):
-    n_tr = max(5, round(20 * n / 3600))
+def rate_trials(n, g, n_tr=None):
+    """n_tr None: trials per orientation scaled to about n qualifying events (the N_min derivation); D21's G2 rate row
+    passes n_tr explicitly."""
+    n_tr = max(5, round(20 * n / 3600)) if n_tr is None else n_tr
     ori = np.arange(8) * np.pi / 8
     pref = g.uniform(0, np.pi)
     peak = 4 + 36 * np.exp(2.0 * (np.cos(2 * (ori - pref)) - 1))

@@ -1,0 +1,16 @@
+{
+ "gate": "D21.oracle.check",
+ "seed_base": 20261027,
+ "KA1_max_rel_diff": 0.0,
+ "KA2_max_diff_over_max": 5.149242865799491e-08,
+ "KA3": true,
+ "passed": true,
+ "outcome": "PASS",
+ "environment": {
+  "python": "3.12.3",
+  "numpy": "2.4.4",
+  "scipy": "1.17.1",
+  "machine": "DESKTOP-VTRRUTO",
+  "cupy": "14.0.1"
+ }
+}
