@@ -137,3 +137,58 @@ def named_lines_d20(sc, f_max, full=False):
     r = protocol.timing_lines(sc["start"], sc["stop"], {"orientation": sc["ori"], "temporal_frequency": sc["tf"]},
                               f_max, declared=named_lines(sc, f_max))
     return r if full else r["lines"]
+
+
+def sched_rate_integral(sc, pref):
+    """Closed-form int h_j(t) lam(t) e^{-2 pi i f t} dt for sched_rate (the D21 diagnostic's oracle), in the form
+    sf.structure_factor_rate_fn takes. lam = 5 Hz + sum over non-blank presentations of
+    [r(theta) (1 + 0.5 cos 2 pi TF (t - s)) - 5] on [s, e), clipped to the record."""
+    from engine import sf
+    keep = ~np.isnan(sc["ori"])
+    S0, E0, F0 = sc["start"][keep], sc["stop"][keep], sc["tf"][keep]
+    R0 = 4 + 36 * np.exp(2.0 * (np.cos(2 * np.deg2rad(sc["ori"][keep] - pref)) - 1))
+
+    def integral(f, x0, T, K):
+        f = np.asarray(f, float)
+        b = 2 * np.pi * f
+        uA, uB = np.clip(S0 - x0, 0, T), np.clip(E0 - x0, 0, T)
+        on = uB > uA
+        uA, uB, F, R, s0 = uA[on], uB[on], F0[on], R0[on], (S0[on] - x0)
+        om = 2 * np.pi * F
+
+        def E(kap):
+            with np.errstate(invalid="ignore", divide="ignore"):
+                v = (np.exp(1j * kap * uB[:, None]) - np.exp(1j * kap * uA[:, None])) / (1j * kap)
+            small = np.abs(kap * (uB - uA)[:, None]) < 1e-8
+            return np.where(small, (uB - uA)[:, None] + 0j, v)
+
+        terms = [((R - 5.0)[:, None] + 0j, np.zeros_like(om)),
+                 ((0.25 * R)[:, None] * np.exp(-1j * om * s0)[:, None], om),
+                 ((0.25 * R)[:, None] * np.exp(1j * om * s0)[:, None], -om)]
+        out = 5.0 * sf.taper_transforms(f, x0, T, K)
+        shift = np.exp(-1j * b * x0)
+        for jj in range(1, K + 1):
+            a = np.pi * jj / T
+            acc = np.zeros(f.size, complex)
+            for w, c in terms:
+                kp = c[:, None] - b[None, :]
+                acc += np.sum(w * (E(a + kp) - E(-a + kp)), axis=0) / 2j
+            out[jj - 1] += np.sqrt(2.0 / T) * acc * shift
+        return out
+    return integral
+
+
+def tile_schedule(sc, k, seed=20261027):
+    """k copies of the presentation table, copy j shifted by j (t1 - t0 + 1/f_base): k x the presentations of every
+    condition (the D21 diagnostic's trial scaling). Copy 0 is the real table. Copies 1.. keep the timing slots and
+    permute the (orientation, TF) labels across them (fixed seed), so the copies add trials without repeating the
+    sequence. An identical repeat would put a comb of D20 lines at multiples of 1/(copy period)."""
+    if k == 1:
+        return sc
+    d = sc["t1"] - sc["t0"] + 1.0 / sc["f_base"]
+    g = np.random.default_rng([seed, k])
+    perms = [np.arange(sc["ori"].size)] + [g.permutation(sc["ori"].size) for _ in range(1, k)]
+    cat = lambda key: np.concatenate([sc[key] + j * d for j in range(k)])
+    lab = lambda key: np.concatenate([sc[key][pm] for pm in perms])
+    return dict(start=cat("start"), stop=cat("stop"), ori=lab("ori"), tf=lab("tf"),
+                f_base=sc["f_base"], t0=sc["t0"], t1=float(sc["t1"] + (k - 1) * d))

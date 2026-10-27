@@ -34,8 +34,8 @@ def contrast_profile(x, mode, K=5, f_max=None, f_min=0.0, f_base=None, unfolding
             raise sf.EngineRefusal("physical-mode Farey/contrast needs a declared f_base and f_max; with no base, "
                                    "read S(f) on a dense physical grid instead (no Farey axis)")
         rig = None
-        if rate is not None and len(rate) != 2:
-            raise ValueError("rate = (grid times, expected rate)")
+        if rate is not None and not callable(rate) and len(rate) != 2:
+            raise ValueError("rate = (grid times, expected rate), or a closed-form integral (sf.structure_factor_rate_fn)")
     elif mode == "unfolded":
         if rate is not None:
             raise sf.EngineRefusal("an external rate applies to physical mode only")
@@ -90,8 +90,12 @@ def contrast_profile(x, mode, K=5, f_max=None, f_min=0.0, f_base=None, unfolding
     # de-duplicate in unit-free Farey units (f / f_base): rounding physical frequencies is unit-dependent (G1, D14)
     freqs_u = np.concatenate([[float(h) for h in need]] + [ctrl_cache[h] / f_base for h in need])
     uf_u, inv = np.unique(np.round(freqs_u, 12), return_inverse=True)
-    S = (sf.structure_factor(x, uf_u * f_base, K=K, seed=seed) if rate is None else
-         sf.structure_factor_rate(x, uf_u * f_base, rate[0], rate[1], K=K, seed=seed))
+    if rate is None:
+        S = sf.structure_factor(x, uf_u * f_base, K=K, seed=seed)
+    elif callable(rate):
+        S = sf.structure_factor_rate_fn(x, uf_u * f_base, rate, K=K, seed=seed)
+    else:
+        S = sf.structure_factor_rate(x, uf_u * f_base, rate[0], rate[1], K=K, seed=seed)
     Sf = S[inv]
     pos, logC = 0, {}
     S_at = {}

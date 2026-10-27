@@ -1042,3 +1042,72 @@ Written before any run it governs. Code: `engine/protocol.py` (`timing_lines`), 
   - Not diagnosed: whether the excess is residual leakage after λ̂_LOO, or the extra variance the λ̂_LOO
     estimate adds.
 - **Open for Will:** the successor (a new rule, fresh seeds).
+
+### D21 (2026-10-26, Will): the schedule threshold, gated by a diagnostic
+Written before any run it governs; post hoc to G2.lock.D20, so every run below has fresh seeds.
+
+**Diagnostic** (`gates/diagnostics/d21_diag.py`; reported only; synthetic; seed base 20261027).
+- Instance: session 754312389 (timing only), f_max = 2 Hz. Every read uses the D20 lines of the table it reads.
+- Known-answer checks of the new code first (`gates/d21_oracle_check.py`; it must PASS before the diagnostic
+  runs):
+  - the closed-form expected-rate path equals the DC subtraction for a constant rate;
+  - the closed-form schedule-rate integral equals a fine trapezoid sum to 1e−4;
+  - the tiling multiplies every condition's presentations exactly.
+- **(a) Oracle.** 2,000 schedule-locked negatives (`sched_train`, no lock). Each is read through λ̂_LOO (arm
+  (ii)) and through the **true generating rate**, integrated in closed form (`negatives.sched_rate_integral`).
+  - The λ̂_LOO grid samples at 17 Hz and cannot carry the 15 Hz TF modulation, so a sampled oracle would alias.
+  - Reported only, outside the reading: the true rate sampled on λ̂_LOO's own grid.
+- **(b) Location.** Over arm (ii) exceedances of the banked c\*_sched = 1.3513:
+  - observed = the number whose argmax fraction is **near** a line;
+  - expected = the sum, over the same trains, of the share of that train's testable fractions that are near.
+  - **Near:** some harmonic the fraction's C_h uses lies within 2W of a D20 named line. D17 already removes
+    harmonics within W, so this is the first resolution ring outside the exclusion.
+  - "Line or harmonic": the D20 list already holds the k·f_base and m·TF harmonics.
+  - Ratio = observed / expected.
+- **(c) Trial scaling.** k = 1, 2 and 4 copies of the table (`negatives.tile_schedule`).
+  - Copy 0 is the real table. Copies 1 and up keep the timing slots, with their labels permuted under a fixed
+    seed. An identical repeat would add a comb of lines at multiples of 1/(copy period); a timing check found
+    262 lines at 4×.
+  - 1,000 arm (ii) trains at k = 2 and 4 (k = 1 is (a)'s arm (ii)). 1,000 Poisson and 1,000 gamma(4) calibrator
+    trains at every k.
+  - Tail gaps: g95_k = q95(arm ii) − max over calibrators of q95, and g99_k likewise.
+- **Reading** (Will's three, made a lattice; bootstrap 95% CIs, B = 2,000, fixed seeds):
+  1. **INTRINSIC** if the paired CI of q99(arm ii) − q99(oracle) reaches 0 or below, i.e. the oracle is as heavy as
+     arm (ii). Adopt D21; record that schedule-locked trains have a heavier tail.
+  2. Otherwise the oracle **matches** the calibrators iff its q99 CI meets [1.30, 1.36]. If it does not, the result
+     is **NO BRANCH**: stop and report to Will.
+  3. Location is **INAPPLICABLE** if expected < 1: stop and report.
+  4. **LEAKAGE** if the ratio > 2. Do not adopt D21: diagnose and draft a λ̂_LOO repair (reported only, no gate run),
+     and report back.
+  5. **ESTIMATION VARIANCE** if the ratio ≤ 2 **and** the tail shrinks. Shrinks means: the CI of g95_1 − g95_4
+     lies above 0, g99_4 < g99_1, and g95_2 ≤ g95_1. Adopt D21.
+  6. Ratio ≤ 2 without shrinkage: **NO BRANCH**: stop and report.
+
+**D21 rule** (applied only if the reading is INTRINSIC or ESTIMATION VARIANCE; `gates/g2_lock_d21.py`, committed
+before it runs).
+- c\*_sched = the max of the 99th percentiles of three calibrators on the protocol:
+  - Poisson and gamma(4) at the schedule's span and mean rate (as before);
+  - schedule-locked trains read through λ̂_LOO (new).
+  - Each has 1,000 replicates, with D20 lines.
+- **Two independent calibrations**: seed bases 20261028 and 20261029.
+- **Validation** on 20261030: 2,000 each of Poisson, gamma(4) and arm (ii) trains.
+- Pass: every validation row ≤ 1.5% with Wilson 99% upper ≤ 0.02, under **both** calibrations' thresholds.
+- The threshold used downstream is the larger of the two calibrations' c\*_sched.
+- The stationary battery is unchanged (c\* = 1.483). Arm (i) is not read (D19).
+
+**G2 rate row** (`gates/g2_rate_row.py`; seed bases 20261031 calibration, 20261032 negatives).
+- The rate negative only, at **n_tr = 28 trials per orientation** (×1.27).
+- The banked run at 22 trials had qualifying events of mean 3,944 and SD 98 (minimum 3,538), so 28 trials put
+  N_min about 9 SD below the mean.
+- A segment-matched calibration at the new structure, 500 per template. 1,000 negatives.
+- Counts are reported over **all** replicates. The row passes iff **no** replicate is UNDERPOWERED **and**
+  misclassified (GUE or GOE) ≤ 0.01 with Wilson 99% upper ≤ 0.02 at n = 1,000.
+
+**G4 schedule cells** (`gates/g4_sched_d21.py`; seed base 20261033). G4.family's schedule cells are re-run once
+under the D20 lines and the D21 threshold:
+- fractions 1/2, 1/3 and 2/5; κ = 1 and 4; ε = 0 to 0.2; 200 per cell.
+- Pass as G4: ε = 0 detection ≤ 0.015 with Wilson 99% upper ≤ 0.03.
+- Reported: ε₅₀ and detection against G4.family's schedule cells (the change in sensitivity).
+
+**Then** the seal, then the H1 rule commit (N_min = 4,000), then H1 on Allen. The original G2-lock FAIL stays in
+`sealed_fail/`.

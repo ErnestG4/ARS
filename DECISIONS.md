@@ -511,3 +511,34 @@ Filed verbatim:
    - New seed bases (20261024 calibration, 20261025 validation), disjoint from every earlier run.
 3. The fundamental-naming limit is enforced in code. `lock_readout` labels every fundamental UNVALIDATED.
 4. N_min arrived before these decisions: 4000 (`4719d93`).
+
+## 2026-10-26: D21, gated by a diagnostic; the G2 rate row; G4 schedule cells
+
+Filed verbatim:
+
+> D21, gated by a diagnostic. Everything here is post hoc, so fresh seeds throughout.
+> Diagnostic first (reported-only, synthetic, its own seeds). On schedule-locked negatives:
+> (a) Oracle arm: read the same trains with the true generating rate in place of λ̂_LOO. Compare the 99th percentile with the calibrators’ (1.30–1.36).
+> (b) Location: for the arm (ii) exceedances, the fraction that fall within the resolution ring of a D20 protocol line or harmonic, against the fraction expected from point counts.
+> (c) Trial scaling: the arm (ii) tail at 1×, 2× and 4× trials.
+> Reading, committed before running:
+> Leakage: the oracle matches the calibrators, and the exceedances are > 2× over-represented near lines. Do not adopt D21; repair λ̂_LOO and report back.
+> Estimation variance: the oracle matches, the exceedances sit uniformly, and the tail shrinks with trials. Adopt D21.
+> Intrinsic: the oracle’s tail is as heavy as arm (ii)’s. Adopt D21, and record that schedule-locked trains themselves have a heavier tail.
+> D21 (if the diagnostic allows it).
+> c*_sched is calibrated per protocol on schedule-locked trains read through λ̂_LOO, together with the two stationary calibrators.
+> Two independent calibrations on separate seeds must both pass, as for N_min.
+> Then validate on fresh seeds against the 1.5% limit and the Wilson 0.02 bound.
+> Report the threshold, expected near 1.38–1.39, and the change in G4 sensitivity.
+> G2 rate row: re-run only the rate negative, with enough trials that every replicate clears N_min = 4,000. Report the counts over all replicates.
+> G4 schedule cells: re-run once under the final D20 lines and the D21 threshold.
+> Then: seal the spec → commit the H1 rule (N_min = 4,000) → H1 on Allen. The original G2-lock FAIL stays filed in sealed_fail/. Nothing is pushed without Will.
+
+Also 2026-10-26 (chat): an overnight run on the workstation and char (spot is in use), with check-ins every 30
+minutes until 8:30am.
+
+**Operational reading:** ENGINE_V2_SPEC D21, written before the diagnostic runs. It turns the three readings into
+a decision lattice with the cases they leave open: oracle lighter than arm (ii) but outside the calibrator band;
+uniform location but no shrinkage; too few near points to test location. Each of those **stops and goes back to
+Will**; none adopts D21. Under LEAKAGE, the repair is diagnosed and drafted as reported-only work, and no gate is
+run with it before Will sees it.

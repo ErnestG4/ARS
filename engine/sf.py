@@ -121,6 +121,25 @@ def structure_factor(x, f, K=5, record=None, lam=None, chunk=256, seed=0, return
     return (S, Sj) if return_tapers else S
 
 
+def structure_factor_rate_fn(t, f, integral, K=5, record=None, chunk=256, seed=0):
+    """As structure_factor_rate, with the expected-rate term given in closed form: integral(f, x0, T, K) returns
+    int_{x0}^{x0+T} h_j(t) lam(t) e^{-2 pi i f t} dt, shape (K', len(f)). For a known generating rate (the D21
+    diagnostic's oracle); a constant rate lam reproduces structure_factor's DC subtraction exactly."""
+    t = _check_events(t)
+    f = np.asarray(f, dtype=np.float64)
+    x0, T = (float(t[0]), float(t[-1] - t[0])) if record is None else map(float, record)
+    _phase_selfcheck(f, t, seed)
+    h = taper_values(t, x0, T, K)
+    norm = np.sum(h * h, axis=1)
+    Sj = np.empty((h.shape[0], f.size))
+    for i in range(0, f.size, chunk):
+        fc = f[i:i + chunk]
+        ph = np.exp(-2j * np.pi * frac_phase(fc, t))
+        J = h @ ph.T - integral(fc, x0, T, K)
+        Sj[:, i:i + chunk] = (J.real ** 2 + J.imag ** 2) / norm[:, None]
+    return Sj.mean(axis=0)
+
+
 def raw_structure_factor(x, f, w, chunk=256):
     """|sum_k w_k e^{2 pi i f x_k}|^2 / sum_k w_k^2 (no DC subtraction): the S_raw of the phase identity."""
     x = _check_events(x)
