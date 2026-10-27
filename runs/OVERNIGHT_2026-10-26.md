@@ -30,3 +30,4 @@ trailers. Check-ins run every 30 min (cron, session-only), with a final summary 
   workers) ~2 h, so the reading at ~03:15. Then G2.lock.D21 (~30 min) and G4.sched.D21 (~35 min) if allowed. char's
   rate row is past its segment calibration (60/60), on its negatives. Convergence proposal at bd5da93 (§7 suite ~14 h
   local: not tonight).
+- 23:48: all alive. Local d21_diag pass 1 (13 procs), A_loo_k1 24/80 chunks, 31 GB free. char rate row negatives 16/40, 20 GB free. No crashes.
