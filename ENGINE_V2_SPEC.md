@@ -1111,3 +1111,33 @@ under the D20 lines and the D21 threshold:
 
 **Then** the seal, then the H1 rule commit (N_min = 4,000), then H1 on Allen. The original G2-lock FAIL stays in
 `sealed_fail/`.
+
+#### D21 diagnostic result (2026-10-27; reported after the run, nothing above amended)
+`gates/results/D21.diag/result.json`. Branch **INTRINSIC**, so D21 is adopted under its committed rule.
+- **(a) Oracle.** On the same 2,000 schedule-locked trains:
+  - q99 is 1.3672 with the true rate (CI 1.324–1.398) and 1.3678 through λ̂_LOO.
+  - The paired CI of the difference is [−0.034, +0.047], so it includes 0.
+  - Over the banked 1.3513: oracle 24/2,000, λ̂_LOO 27/2,000.
+  - The heavier tail belongs to the schedule-locked trains themselves, not to λ̂_LOO.
+  - Reported only: the true rate *sampled on λ̂_LOO's 17 Hz grid* reads q99 1.405 (29/2,000). That is the aliasing of
+    the 15 Hz modulation that the closed-form oracle avoids.
+- **(b) Location was structurally empty.**
+  - No testable fraction of any train has a C_h harmonic within 2W of a D20 line. Observed = expected = 0 in all
+    2,000 trains.
+  - So the location arm could not fire as designed. Lattice step 3 (INAPPLICABLE) would have stopped the run had it
+    been reached; step 1 decided first.
+  - Recorded as a dead arm: this design cannot detect leakage near lines on this protocol. Leakage from λ̂
+    estimation is excluded by (a) instead.
+- **(c) The tail shrinks with trials.**
+
+  | k | g95 | g99 |
+  |---|---|---|
+  | 1 | 0.054 | 0.040 |
+  | 2 | 0.014 | −0.023 |
+  | 4 | −0.007 | 0.020 |
+
+  - The CI of g95_1 − g95_4 is [0.008, 0.119].
+  - With (a), the excess is a property of the finite protocol: one fixed sequence of about 600 presentations, as in
+    D20's half-integer finding. It dilutes as presentations are added (copies 1 and up have their labels permuted).
+- **Recorded, as Will directed:** schedule-locked trains themselves have a heavier max-C_h tail than stationary
+  calibrators at the schedule's span and rate. At k = 1 the q99 gap is about 0.04.

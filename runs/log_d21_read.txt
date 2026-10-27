@@ -1,0 +1,96 @@
+400 chunks on 1 workers
+chunks done 0
+chunks done 20
+chunks done 40
+chunks done 60
+chunks done 80
+chunks done 100
+chunks done 120
+chunks done 140
+chunks done 160
+chunks done 180
+chunks done 200
+chunks done 220
+chunks done 240
+chunks done 260
+chunks done 280
+chunks done 300
+chunks done 320
+chunks done 340
+chunks done 360
+chunks done 380
+{
+ "gate": "D21.diag",
+ "seed_base": 20261027,
+ "calibrator_band": [
+  1.3,
+  1.36
+ ],
+ "c_ref": 1.351308974394176,
+ "A": {
+  "q99_ii": 1.367789202423952,
+  "q99_oracle": 1.3671552534973412,
+  "q99_oracle_on_loo_grid": 1.404663058507944,
+  "q99_oracle_ci": [
+   1.3242303034973102,
+   1.397876327076987
+  ],
+  "q99_ii_ci": [
+   1.3456724897208692,
+   1.4165124896781123
+  ],
+  "diff_ii_minus_oracle_ci": [
+   -0.03387817275081351,
+   0.046704286589226165
+  ],
+  "exceed_ref": {
+   "ii": 27,
+   "oracle": 24,
+   "oracle_on_loo_grid": 29,
+   "n": 2000
+  }
+ },
+ "B": {
+  "exceedances": 27,
+  "observed_near": 0.0,
+  "expected_near": 0.0,
+  "ratio": null,
+  "all_trains": {
+   "observed_near": 0.0,
+   "expected_near": 0.0
+  }
+ },
+ "C": {
+  "1": {
+   "q95_ii": 1.2117068624434266,
+   "q99_ii": 1.367789202423952,
+   "q95_cal": 1.157268996162382,
+   "q99_cal": 1.3280221883478325,
+   "g95": 0.05443786628104452,
+   "g99": 0.03976701407611949
+  },
+  "2": {
+   "q95_ii": 1.226067118775908,
+   "q99_ii": 1.3859192322467118,
+   "q95_cal": 1.2123245407134755,
+   "q99_cal": 1.4088548553760645,
+   "g95": 0.013742578062432509,
+   "g99": -0.02293562312935271
+  },
+  "4": {
+   "q95_ii": 1.285117972600939,
+   "q99_ii": 1.474962453437624,
+   "q95_cal": 1.2916922545951859,
+   "q99_cal": 1.4546833611865035,
+   "g95": -0.006574281994246922,
+   "g99": 0.020279092251120456
+  },
+  "g95_1_minus_4_ci": [
+   0.00781114399788172,
+   0.11868523935834016
+  ]
+ },
+ "branch": "INTRINSIC",
+ "adopt_D21": true
+}
+b9fdfd043f93bfde0c8ea99e62987c822c83c6739e6fa1c18987c9c807a6f8bb
