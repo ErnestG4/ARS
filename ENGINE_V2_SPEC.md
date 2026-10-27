@@ -1141,3 +1141,32 @@ under the D20 lines and the D21 threshold:
     D20's half-integer finding. It dilutes as presentations are added (copies 1 and up have their labels permuted).
 - **Recorded, as Will directed:** schedule-locked trains themselves have a heavier max-C_h tail than stationary
   calibrators at the schedule's span and rate. At k = 1 the q99 gap is about 0.04.
+
+#### G2.lock.D21 result (2026-10-27): FAIL as sealed; the D21 path stops (reported after the run)
+`sealed_fail/G2.lock.D21.json`.
+- **Calibration 0** (base 20261028): q99 Poisson 1.325, gamma(4) 1.324, λ̂_LOO 1.283; c\*_sched = 1.325.
+  - Validation: Poisson 21/2,000 passes. **gamma(4) 31/2,000** (Wilson 0.0244) and **λ̂_LOO 33/2,000** (0.0256) fail.
+- **Calibration 1** (base 20261029): q99 1.317, 1.304 and 1.369; c\*_sched = 1.369.
+  - Validation: 15, 21 and 19 per 2,000, all pass.
+- Witness: prime 3 at z = +10.2.
+- §7 convergence: NOT RUN (recorded as such).
+- **Attribution: the gate's design, not the instrument** (`gates/diagnostics/lock_d21_design_power.py`, reported
+  only).
+  - Under exact exchangeability (every family drawn from one distribution, so every threshold is exactly right), the
+    committed structure passes with probability **0.556**. That structure is: q99 of 1,000, max over 3 families,
+    2 sets, and 2,000 validation draws judged by ≤ 1.5% and Wilson 99% ≤ 0.02, which allows k ≤ 23.
+  - A single row passes with probability 0.879. A D20-like single set passes with 0.632.
+  - So the pass rule sits too close to the threshold's nominal 1% rate: a correct instrument fails about half the
+    time. The same holds for G2.lock.D20's FAIL and D18's narrow pass.
+  - The two calibrations' λ̂_LOO q99 differ by 0.086. That is a 1.8-SD draw under the bootstrap SD of 0.034.
+- **Successor grid** (reported only; P(PASS | exact) for the D21 structure):
+
+  | calibration n | q99 | q99.5 | q99.9 |
+  |---|---|---|---|
+  | 1,000 | 0.556 | 0.992 | 1.000 |
+  | 2,000 | 0.534 | 0.997 | 1.000 |
+  | 5,000 | 0.487 | 0.999 | 1.000 |
+
+  - More calibration replicates do not help at q99. The threshold quantile does.
+  - The cost of q99.5 or higher is a higher c\*_sched, so lower G4 sensitivity. Not measured.
+- **Per the plan:** no G4 schedule-cell re-run. The successor is Will's call.

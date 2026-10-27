@@ -1,0 +1,12 @@
+480 chunks on 12 workers
+chunks done 0
+chunks done 50
+chunks done 100
+chunks done 150
+chunks done 200
+chunks done 250
+chunks done 300
+chunks done 350
+chunks done 400
+chunks done 450
+FAIL 27f28a44770bc82b3b277b7ed3f90cfcfecd124671100681fed24a078606ae96 {"gate": "G2.lock.D21", "rule": "D21", "session": "session_754312389", "diag_branch": "INTRINSIC", "c_star": 1.482778653752956, "calibrations": {"0": {"base": 20261028, "q99": {"poisson": 1.3249939679066451, "gamma4": 1.3241085410072244, "loo": 1.2833888695116573}, "c_star_sched": 1.3249939679066451}, "1": {"base": 20261029, "q99": {"poisson": 1.3173082168623038, "gamma4": 1.3043757045945312, "loo": 1.3691204729835174}, "c_star_sched": 1.3691204729835174}}, "validation": {"poisson|cal0": {"forbidden": 21, "n": 2000, "rate": 0.0105, "wilson99_hi": 0.018198962391602506, "passed": true}, "gamma4|cal0": {"forbidden": 31, "n": 2000, "rate": 0.0155, "wilson99_hi": 0.0243835155405688, "passed": false}, "loo|cal0": {"forbidden": 33, "n": 2000, "rate": 0.0165, "wilson99_hi": 0.025596057469097194, "passed": false}, "poisson|cal1": {"forbidden": 15, "n": 2000, "rate": 0.0075, "wilson99_hi": 0.014349873852432868, "passed": true}, "gamma4|cal1": {"forbidden": 21, "n": 2000, "rate": 0.0105, "wilson99_hi": 0.018198962391602506, "passed": true}, "loo|cal1": {"forbidden": 19, "n": 2000, "rate": 0.0095, "wilson99_hi": 0.016930633188935063, "passed": true}}, "c_star_sched": 1.3691204729835174, "passed": false, "witness_fails_as_required": true, "convergence_agrees": null, "convergence": "NOT RUN: section 7 2x-size check open (gates/RESULTS.md, 2026-10-26 audit)", "outcome": "FAIL"}

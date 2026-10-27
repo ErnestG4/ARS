@@ -47,3 +47,4 @@ trailers. Check-ins run every 30 min (cron, session-only), with a final summary 
 - 03:48: pass 3 alive, C_poisson_k4 40/40, C_gamma4_k4 32/40, 28 GB free. Reading ~04:05.
 - 04:0x: D21.diag read **INTRINSIC** (c06ddb6), so D21 is adopted per its committed rule. Location arm structurally empty (recorded); tail shrinks with trials. G2.lock.D21 launched on 12 workers.
 - 04:18: G2.lock.D21 alive (13 procs), both calibration sets done (6 x 40), validation poisson 66/80; gamma4 and loo to go (~20 min). 32 GB free. No crashes.
+- 04:3x: **G2.lock.D21 FAIL** under calibration 0 (gamma(4) 31, λ̂_LOO 33/2,000 at c* 1.325); passes under calibration 1 (c* 1.369). Attribution (reported only): when exactly right, the committed design passes only 55.6% of the time; a q99.5 threshold passes ≥ 99.2%. Filed in sealed_fail/. **D21 path stopped per the plan: no G4 re-run.** Nothing further queued tonight (the §7 runs need Will's choices).
