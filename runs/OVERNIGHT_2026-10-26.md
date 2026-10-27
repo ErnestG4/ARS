@@ -1,0 +1,28 @@
+# Overnight 2026-10-26 → 08:30: D21 queue (workstation + char; spot is in use)
+
+Governing text: ENGINE_V2_SPEC D21 (commit 2532c3a) and DECISIONS.md 2026-10-26. Nothing is pushed. No co-author
+trailers. Check-ins run every 30 min (cron, session-only), with a final summary at 08:29.
+
+## Queue and branch logic (committed; check-ins follow it, never improvise past it)
+1. **Workstation:** `runs/overnight_1026_local.sh`:
+   - `d21_oracle_check.py` (PASS at 4231238);
+   - `diagnostics/d21_diag.py` pass 1 (12 workers, all but C_loo_k4), then pass 2 (C_loo_k4, 6 workers; 4.8 GB per
+     worker at 4×), then the reading → `gates/results/D21.diag/result.json`.
+2. **char** (tmux `claude:g2rate`, `~/tmp/claude/ARSv2`): `g2_rate_row.py 4`.
+   - On exit: rsync `gates/results/G2.rate.row/` back into ARSv2, commit, update RESULTS.md.
+3. **When D21.diag lands:** commit it with its branch. Then:
+   - **adopt_D21 = true** (INTRINSIC or ESTIMATION_VARIANCE): run `g2_lock_d21.py 12` on the workstation.
+     - If it PASSES, run `g4_sched_d21.py 12` (char may take a share only if the workstation is busy). Commit each
+       result.
+     - If G2.lock.D21 FAILS: file it in `sealed_fail/`, attribute it (reported only), and stop the D21 path.
+   - **LEAKAGE:** no gate. Diagnose the leakage source (the oracle on λ̂_LOO's grid row separates grid from
+     estimation) and draft a λ̂_LOO repair as a proposal. Reported only; report to Will.
+   - **NO_BRANCH / INAPPLICABLE:** stop the D21 path and report to Will.
+4. **The seal is NOT done tonight.** The §7 [S] convergence clause (sealed size and 2×) has never been run for
+   G1–G4: nine scripts hard-code `convergence_agrees=True` (audit at 5a0ce5d). Will decides how to close it. A
+   proposal goes in `runs/CONVERGENCE_PROPOSAL.md`.
+   - So no H1 rule commit and no H1 run tonight. Both follow the seal.
+
+## Log
+- 23:4x: D21 committed (2532c3a). Oracle check PASS. Diagnostic pass 1 running locally (12 workers). Rate row
+  running on char (4 workers). Convergence audit committed (5a0ce5d).
