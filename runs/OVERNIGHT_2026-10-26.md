@@ -31,3 +31,10 @@ trailers. Check-ins run every 30 min (cron, session-only), with a final summary 
   rate row is past its segment calibration (60/60), on its negatives. Convergence proposal at bd5da93 (§7 suite ~14 h
   local: not tonight).
 - 23:48: all alive. Local d21_diag pass 1 (13 procs), A_loo_k1 24/80 chunks, 31 GB free. char rate row negatives 16/40, 20 GB free. No crashes.
+- 00:18: **G2.rate.row PASS** on char (0 UNDERPOWERED, 0 GUE/GOE of 1,000; min 4,597 qualifying), committed at 49a90cc.
+  **d21_diag pass 1 crashed** after its 1× families (A 80/80, k=1 calibrators 40+40). Cause: a harness bug,
+  `cap_memory` set the hard RLIMIT_AS, so a worker capped at 4 GB could not take a 6 GB task. Fixed at 7da0b42 (soft
+  limit only). Pass 2 (C_loo_k4, 6 workers) unaffected, PID 910492. The first launcher's shell was stopped so its
+  unfiltered read step can't recompute missing families on 1 worker. k=2 families now on char (tmux claude:d21k2,
+  4 workers). `runs/overnight_1026_local_b.sh` waits on 910492, then runs the k=4 calibrators on 12 workers. The
+  reading runs by hand once char's k=2 chunks are rsynced back.
