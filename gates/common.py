@@ -19,9 +19,12 @@ sys.path.insert(0, str(ROOT))
 
 
 def cap_memory(gb):
-    """RLIMIT_AS cap for this process (brief Compute guards)."""
+    """RLIMIT_AS cap for this process (brief Compute guards). Sets the soft limit only: a pool worker that runs tasks
+    of different sizes must be able to move its cap (2026-10-27: setting the hard limit too made a worker that had run
+    a 4 GB task refuse a 6 GB one, which crashed the D21 diagnostic's pass 1)."""
     lim = int(gb * 2 ** 30)
-    resource.setrlimit(resource.RLIMIT_AS, (lim, lim))
+    hard = resource.getrlimit(resource.RLIMIT_AS)[1]
+    resource.setrlimit(resource.RLIMIT_AS, (lim if hard == resource.RLIM_INFINITY else min(lim, hard), hard))
 
 
 def mem_available_gb():
