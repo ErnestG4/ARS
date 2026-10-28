@@ -647,3 +647,33 @@ Filed verbatim:
 > C1–C4: a recorded disposition for each, stating whether it touches H1, before the seal.
 > Known limitation to record: under q99.5, weak κ = 1 locks at 1/3 don't reach 50% detection by ε = 0.2; 2/5 is unreadable.
 > Then: the pending pairs agree → §7 closes → seal → H1 rule (N_min = 4,000) → H1 on Allen. Nothing pushed without Will.
+
+## 2026-10-28 (later): D29 (G0.Fibonacci successor)
+
+Filed verbatim:
+
+> D29: G0.Fibonacci successor. Post hoc, committed before running.
+> Graded (both 1× and 2×): predicted strong peaks are detected.
+> Take the module points whose exact amplitude is ≥ 10× the detection floor.
+> Each must be detected within one resolution width, with amplitude within a tolerance stated in advance.
+> First, show that this subset’s reference changes by < 2% between M and 2M; it should, since the sub-floor sum can’t move these peaks.
+> Descriptive: whether every detected maximum is explained.
+> Run the lowered-floor study at floor/10, floor/100 and floor/1000, reporting the M-against-2M change at each, then stop.
+> Record 0.722 as explained by a coherent sum of ten sub-floor points (ratio 1.008), with the note that the single-point test design was wrong for a dense module.
+> False-positive control for the engine rests on G2’s negatives, not this row.
+> Labels: the D26 result stays filed as NOT_CONVERGED. G0.Fibonacci’s VOID lifts only if part 1 passes at both sizes.
+> Continue with the pending pairs. Then §7 → seal → H1 rule → H1 on Allen.
+
+**Operational reading** (ENGINE_V2_SPEC D29, written before the run):
+- Detection floor = the measured background median `med`, with height scale H = S(k0)/I0, as in D26.
+- Strong set = every exactly enumerated module point with H·I ≥ 10·med.
+- The **tolerance stated in advance** is D3's window: measured S at the detected maximum / the coherent prediction there
+  (M reference) ∈ [0.8, 1.25].
+- **Pre-check:** at every strong point's nearest grid point, the coherent prediction from M (floor med) and from 2M
+  (the D26 doubling) differ by < 2%. Otherwise part 1 is NOT_CONVERGED.
+- **Part 1 passes** iff the pre-check holds and every strong point has a measured local maximum within W_res whose
+  ratio is in the window.
+- **Part 2 (descriptive):** D3's unexplained maxima against the M reference.
+- **Part 3:** floors med/10, med/100 and med/1000, reporting the M-against-2M max relative change at the candidate maxima
+  (S > 10·med), coherent sums evaluated at those frequencies only.
+- The Sturmian witness is unchanged (its peak test must fail).

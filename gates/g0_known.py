@@ -232,6 +232,90 @@ def row_fibonacci_d26():
     return gate, out, ok, w_fail, None
 
 
+def row_fibonacci_d29():
+    """D29 (Will 2026-10-28; post hoc). Part 1 (graded): every exactly enumerated module point with predicted height
+    H I >= 10 x the detection floor (the background median) is detected -- a measured local maximum of S within W_res
+    whose measured/predicted (coherent, M reference) ratio is in [0.8, 1.25] -- after a pre-check that the M and 2M
+    references differ by < 2% at those points (else NOT_CONVERGED). Part 2 (descriptive): D3's unexplained maxima.
+    Part 3 (descriptive): the M-vs-2M change at the candidate maxima for floors med/10, med/100, med/1000."""
+    gate = "G0.Fibonacci.D29"
+    rho = (refs.TAU + 2) / 5
+    x = refs.fibonacci_points(10_000 * C.SIZE / rho)
+    T = x[-1] - x[0]
+    W = farey.resolution_width(T, K)
+    fg = np.arange(5 / T, 2 * rho, W / 2)
+    Sg = sf.structure_factor(x, fg, K=K)
+    med = float(np.median(Sg))
+    top = refs.fibonacci_module(2 * rho, 3.0)
+    H = float(sf.structure_factor(x, [top[0][0]], K=K)[0] / top[0][1])
+    c = (refs.TAU / np.sqrt(5)) ** 2 / (np.pi * refs.TAU) ** 2
+
+    def module_at(floor):
+        kst = float(np.sqrt(H * c / floor)) + 1.0
+        return [(k, a, b) for k, I, a, b in refs.fibonacci_module(2 * rho + 0.1, kst) if H * I >= floor]
+
+    def doubled(floor):
+        n = len(module_at(floor))
+        j = 1
+        while len(module_at(floor / 4 ** j)) < 2 * n:
+            j += 1
+        return module_at(floor), module_at(floor / 4 ** j), floor / 4 ** j
+    strong = [(k, I, a, b) for k, I, a, b in refs.fibonacci_module(2 * rho, float(np.sqrt(H * c / (10 * med))) + 1.0)
+              if H * I >= 10 * med]
+    M, M2, f2 = doubled(med)
+    ks = np.array([k for k, _, _, _ in strong])
+    idx = np.array([int(np.argmin(np.abs(fg - k))) for k in ks])
+    pM, p2 = _coherent_S(x, fg[idx], M), _coherent_S(x, fg[idx], M2)
+    pre = float(np.max(np.abs(pM - p2) / np.maximum(p2, 1e-300))) if ks.size else 0.0
+    pre_ok = pre < 0.02
+    SpM = _coherent_S(x, fg, M)
+    loc = [i for i in range(1, fg.size - 1) if Sg[i] > Sg[i - 1] and Sg[i] >= Sg[i + 1]]
+    det = []
+    for k, I, a, b in strong:
+        cand = [i for i in loc if abs(fg[i] - k) <= W]
+        best = None
+        for i in cand:
+            r = float(Sg[i] / SpM[i])
+            if best is None or abs(np.log(r)) < abs(np.log(best[1])):
+                best = (float(fg[i]), r)
+        det.append(dict(k=k, a=a, b=b, height=H * I, detected=bool(best and 0.8 <= best[1] <= 1.25),
+                        nearest_max=None if best is None else best[0], ratio=None if best is None else best[1]))
+    part1 = bool(pre_ok and all(d["detected"] for d in det))
+    # part 2 (descriptive): D3 explanation against the M reference
+    big = [i for i in loc if Sg[i] > 10 * med]
+    pmax = np.array([i for i in range(1, fg.size - 1) if SpM[i] > SpM[i - 1] and SpM[i] >= SpM[i + 1]])
+    unexpl = []
+    for i in big:
+        jn = pmax[np.argmin(np.abs(fg[pmax] - fg[i]))] if pmax.size else None
+        r = float(Sg[i] / SpM[jn]) if jn is not None else None
+        if jn is None or abs(fg[jn] - fg[i]) > W or not (0.8 <= r <= 1.25):
+            unexpl.append((float(fg[i]), r))
+    # part 3 (descriptive): lowered-floor study at the candidate maxima
+    fb = fg[np.array(big)] if big else fg[:0]
+    study = {}
+    for d in (10, 100, 1000):
+        A, B, fB = doubled(med / d)
+        sa, sb = _coherent_S(x, fb, A), _coherent_S(x, fb, B)
+        study[f"floor/{d}"] = dict(n_M=len(A), n_2M=len(B), max_rel_change=float(np.max(np.abs(sa - sb) / np.maximum(sb, 1e-300)))
+                                   if fb.size else 0.0)
+    a_ = np.sqrt(2) - 1
+    n = np.arange(x.size)
+    s_ = np.floor((n + 1) * a_) - np.floor(n * a_)
+    xw = np.concatenate([[0.0], np.cumsum(1 + s_[:-1] * (refs.TAU - 1))])
+    rhow = xw.size / (xw[-1] - xw[0])
+    peaks = refs.fibonacci_module(2 * rho, 50.0)
+    _, rmw, rpw, _ = _peak_test(xw, rhow, [(p[0] / rho * rhow, p[1], p[2], p[3]) for p in peaks])
+    w_fail = bool(np.any(np.abs(rmw / rpw - 1) > 0.05))
+    out = dict(rule="D29 (post hoc)", floor=med, H=H, n_strong=len(strong), n_M=len(M), n_2M=len(M2), floor_2M=f2,
+               precheck=dict(max_rel_change_at_strong=pre, passed=bool(pre_ok)), strong_points=det,
+               part1_passed=part1, part2_descriptive=dict(n_candidates=len(big), unexplained=unexpl[:30],
+                                                          n_unexplained=len(unexpl)),
+               part3_lowered_floor_study=study, witness=dict(rel_err=np.abs(rmw / rpw - 1).tolist(), all_fail=w_fail))
+    if not pre_ok:
+        out["note"] = "NOT_CONVERGED: the strong subset's reference changes by >= 2% between M and 2M; part 1 not graded"
+    return gate, out, part1, w_fail, None
+
+
 def circle_events(p, q, N, kappa=0.9):
     """Integer crossings of the lifted circle map at the midpoint of the p/q tongue (bisection on the rotation
     number); crossing times linearly interpolated between drive steps (brief amendment)."""
@@ -312,7 +396,7 @@ def row_circle():
     return gate, out, ok_all, not okw, None
 
 
-ROWS = {"coe": row_coe, "fibonacci": row_fibonacci, "fibonacci_d26": row_fibonacci_d26, "circle": row_circle}
+ROWS = {"coe": row_coe, "fibonacci": row_fibonacci, "fibonacci_d26": row_fibonacci_d26, "fibonacci_d29": row_fibonacci_d29, "circle": row_circle}
 
 
 def main():

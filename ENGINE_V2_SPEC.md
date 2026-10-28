@@ -1328,3 +1328,21 @@ Written before any run it governs; post hoc, fresh seeds.
       separately.
     - Disposition: recorded as a ledger construction note. The upgrade's intent is documented in
       TRACE_AGREEMENT.md. A content-keyed upgrade is queued for the Task 2 follow-up; it is not a seal blocker.
+
+### D29 (2026-10-28, Will): G0.Fibonacci successor
+Written before any run it governs; post hoc. Code: `g0_known.py fibonacci_d29`, gate G0.Fibonacci.D29.
+- **Part 1 (graded, at 1× and 2×): the predicted strong peaks are detected.**
+  - Strong peaks are every exactly enumerated module point with predicted height H·I ≥ 10× the detection floor
+    (the background median).
+  - Each must have a measured local maximum of S within one W_res, with measured/predicted in **[0.8, 1.25]**
+    (stated in advance; the coherent prediction from the M reference).
+  - Pre-check first: the strong subset's reference changes by < 2% between M and 2M. Otherwise part 1 is
+    NOT_CONVERGED.
+- **Part 2 (descriptive):** whether every detected maximum is explained (D3 against the M reference).
+- **Part 3 (descriptive):** the lowered-floor study at floor/10, floor/100 and floor/1000, reporting the
+  M-against-2M change at the candidate maxima at each. Then stop.
+- **f = 0.72245** is recorded as explained by a coherent sum of ten sub-floor module points (ratio 1.008). The
+  single-point test design was wrong for a dense module.
+- **Engine false-positive control** rests on G2's negatives, not on this row.
+- **Labels:** the D26 result stays filed as NOT_CONVERGED. G0.Fibonacci's VOID lifts only if part 1 passes at both
+  sizes.
