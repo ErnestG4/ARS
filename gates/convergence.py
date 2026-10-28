@@ -11,8 +11,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import common as C  # noqa: E402
 
 PAIRS = ["G0.Poisson", "G0.picket", "G0.jitter", "G0.Fibonacci", "G0.circle", "G0.lock", "G0.zeta-rigidity",
-         "G0.Fibonacci-rigidity", "G1.units", "G1b.origin", "G3.regression", "G2.class.fresh", "G2.rate.row", "G2.lock.fresh", "G4.family",
+         "G0.Fibonacci-rigidity", "G1.units", "G1b.origin", "G3.regression", "G2.class.fresh", "G2.rate.row", "G2.lock.D25", "G4.family.D25",
          "G2.lock.D22", "G4.sched.D22"]
+# G2.lock.fresh's battery and G4.family's stationary cells are superseded by D25 (Will 2026-10-28); their 2x is the D25 pair.
 
 
 def rows(d, path=""):

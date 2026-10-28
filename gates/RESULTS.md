@@ -71,7 +71,14 @@ Every FAIL or VOID is kept in `gates/results/sealed_fail/`, with its attribution
   - At 2×, 5 of 839 maxima fall outside [0.8, 1.25] (range 0.60–1.34), at f = 0.448, 0.722, 0.894, 0.895 and 1.001.
   - Attribution pending, reported only: the candidates are the coherent model's truncated module (points with
     I ≥ 1e−12 of the top, band [−0.1, 2ρ + 0.1]) and the estimator.
-  - **This blocks the seal.**
+  - Attribution (`diagnostics/fib_x2_attrib.json`, reported only):
+    - Re-run at 2× with the reference module enlarged from amax = 200 to 400, then to 800: unexplained maxima go
+      5 → 1 → 1.
+    - **Four of the five are truncation of the D3 reference model**, which misses weak module points that become
+      resolvable at 2×. They are not engine errors.
+    - **One persists, at f = 0.72245**, with measured/coherent 0.673, stable from amax 400 to 800. Not explained by
+      truncation; open (D3's nearest-maximum matching, or the engine).
+  - **This blocks the seal** until Will rules on the successor: a larger amax, plus the open maximum.
 - **G0.zeta-rigidity at 1× with the planted-effect witness:** PASS, and the witness fails as required. The 2× run is
   in progress.
 - Pending: G0.Poisson, G0.jitter, G0.lock, G0.zeta-rigidity (2×); G1b, G3, G2 class, the rate row, D22 and both
