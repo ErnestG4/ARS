@@ -96,3 +96,7 @@ $ /home/combust/fmexplorer/bin/python3 -m pytest gates/tests/test_thinning_rule.
 gates/tests/test_thinning_rule.py ....                                   [100%]
 ============================== 4 passed in 13.20s ==============================
 ```
+
+**2026-10-28 (later), Will:** 82fac631 is classified a 34d-type defect. The two READER rows
+`F34d_82fac631_retraction_suspected` are replaced by `F34d_82fac631_subsample_retraction` (SESSION, evidence
+`sweep/CORRECTIONS.jsonl`). The rebuild diff is exactly those two rows replaced; no status changed.

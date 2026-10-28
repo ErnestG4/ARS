@@ -36,12 +36,18 @@ FRESH = "--fresh" in sys.argv
 # battery declares no lines and is not re-run: c* is carried from G2.lock.fresh. Arm (i) runs as a diagnostic,
 # reported only and never graded (D19: not a permitted readout for trial data).
 D20 = "--d20" in sys.argv
-GATE = C.x2_gate("G2.lock.D20" if D20 else ("G2.lock.fresh" if FRESH else "G2.lock"))
+# D25 mode (`--d25`; Will 2026-10-28): the stationary battery at q99.5 with 2,000 calibration and 4,000 validation per
+# negative (D23 power 0.9998, gates/results/D25.power), fresh bases 20261045 / 20261046; witness: 20 planted-lock trains
+# (20% lock at 1/3, von Mises kappa 4) must all exceed c*. `--d25 --x2`: N = 4e4, bases + 1000.
+D25 = "--d25" in sys.argv
+GATE = C.x2_gate("G2.lock.D25" if D25 else ("G2.lock.D20" if D20 else ("G2.lock.fresh" if FRESH else "G2.lock")))
 SESSION = "session_754312389" if (FRESH or D20) else None
 SUFFIX = "_D20" if D20 else "_D17"
 
 
 def RNG(tag, *w, val):
+    if D25:
+        return C.rng(tag, *w, base=20261046 if val else 20261045)
     if D20:
         return C.rng(tag, *w, base=C.FRESH_D20_VAL if val else C.FRESH_D20_CAL)
     if FRESH:
@@ -50,7 +56,7 @@ def RNG(tag, *w, val):
 
 
 N_ST = 20_000 * C.SIZE                  # D24: --x2 doubles the stationary train length (stationary battery only)
-N_CAL, N_VAL, CH = 1000, 2000, 25
+N_CAL, N_VAL, CH = (2000, 4000, 25) if D25 else (1000, 2000, 25)
 PILOT = 20
 
 
@@ -128,6 +134,8 @@ def load(kind, name, which, n):
 def main():
     nums = [a for a in sys.argv[1:] if a.isdigit()]
     workers = int(nums[0]) if nums else max(1, min(12, int(C.mem_available_gb() / 3.5)))
+    if D25:
+        return main_d25(workers)
     if D20:
         return main_d20(workers)
     if C.X2:
@@ -271,6 +279,49 @@ def main_d20(workers):
     out.update(passed=bool(ok), witness_fails_as_required=bool(fires), convergence_agrees=None, convergence="decided by gates/convergence.py (D24), never by this script",
                outcome="PASS" if ok and fires else ("FAIL" if not ok else "PASS (witness did not fire)"))
     print(out["outcome"], C.write_result(GATE, out), json.dumps({k: v for k, v in out.items() if k != "witness"})[:2000],
+          flush=True)
+
+
+def main_d25(workers):
+    pw = json.loads((C.RESULTS / "D25.power" / "result.json").read_text())
+    if pw.get("outcome") != "PASS":
+        raise RuntimeError("D25 needs a passing D25 power check (D23)")
+    jobs = []
+    for name in Ng.STATIONARY:
+        jobs += [("st", name, "cal", c) for c in range(N_CAL // CH)] + [("st", name, "val", c) for c in range(N_VAL // CH)]
+    print(f"{len(jobs)} chunks on {workers} workers (D25, N = {N_ST})", flush=True)
+    with ProcessPoolExecutor(max_workers=workers) as ex:
+        for i, _ in enumerate(ex.map(task, jobs, chunksize=1)):
+            if i % 50 == 0:
+                print("chunks done", i, flush=True)
+    out = {"gate": GATE, "rule": "D25" + ("; D24 2x" if C.X2 else ""), "N": N_ST, "n_cal": N_CAL, "n_val": N_VAL,
+           "quantile": 0.995, "power_min": pw["D25"]["min"], "stationary": {}}
+    cal = {n: load("st", n, "cal", N_CAL)[:, 0] for n in Ng.STATIONARY}
+    q995 = {n: float(np.quantile(v, 0.995)) for n, v in cal.items()}
+    q99 = {n: float(np.quantile(v, 0.99)) for n, v in cal.items()}
+    cstar = max(q995.values())
+    ok = True
+    for n in Ng.STATIONARY:
+        v = load("st", n, "val", N_VAL)[:, 0]
+        k = int(np.sum(v > cstar))
+        hi = float(wilson_hi(k, v.size))
+        pas = k / v.size <= 0.015 and hi <= 0.02
+        out["stationary"][n] = dict(q995_cal=q995[n], q99_cal=q99[n], forbidden=k, n=int(v.size), rate=k / v.size,
+                                    wilson99_hi=hi, passed=bool(pas))
+        ok &= pas
+    wit = []
+    for r in range(20):
+        g = RNG(GATE + ".witness", r, val=True)
+        t = Ng.plant(Ng.STATIONARY["poisson"](N_ST, g), g, 0.2, 1 / 3, 4.0)
+        wit.append(float(contrast.contrast_profile(t, "physical", f_base=1.0, f_max=1.0)["max_Ch"]))
+    fires = all(w > cstar for w in wit)
+    out.update(c_star=cstar, c_star_at_q99=max(q99.values()),
+               witness=dict(construction="20 planted-lock trains (20% at 1/3, kappa 4) must all exceed c*",
+                            max_Ch=wit, all_exceed=bool(fires)),
+               passed=bool(ok), witness_fails_as_required=bool(fires),
+               convergence_agrees=None, convergence="decided by gates/convergence.py (D24)",
+               outcome="PASS" if ok and fires else ("FAIL" if not ok else "VOID (witness did not fire)"))
+    print(out["outcome"], C.write_result(GATE, out), json.dumps({k: v for k, v in out.items() if k != "witness"})[:1500],
           flush=True)
 
 

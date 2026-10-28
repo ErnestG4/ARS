@@ -1,0 +1,37 @@
+{
+ "gate": "D25.power",
+ "rule": "D23 (>= 0.95, both scenarios)",
+ "D25": {
+  "n_cal": 2000,
+  "q": 0.995,
+  "n_fam": 5,
+  "n_sets": 1,
+  "n_val": 4000,
+  "k_max": 57,
+  "sims": 20000,
+  "exchangeable": 1.0,
+  "dominant": 0.9998,
+  "min": 0.9998
+ },
+ "D15_design": {
+  "n_cal": 1000,
+  "q": 0.99,
+  "n_fam": 5,
+  "n_sets": 1,
+  "n_val": 2000,
+  "k_max": 23,
+  "sims": 20000,
+  "exchangeable": 0.8065,
+  "dominant": 0.6106,
+  "min": 0.6106
+ },
+ "passed": true,
+ "outcome": "PASS",
+ "environment": {
+  "python": "3.12.3",
+  "numpy": "2.4.4",
+  "scipy": "1.17.1",
+  "machine": "DESKTOP-VTRRUTO",
+  "cupy": "14.0.1"
+ }
+}

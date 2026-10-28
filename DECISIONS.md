@@ -595,3 +595,38 @@ Filed verbatim:
 4. **Will's own actions** (push, Forgejo remote, merger) are recorded here, not done by this session.
 5. **34d note** filed as `inputs/handover/ARSV2_LEDGER_NOTE_34D.md` (from the specarith worktree at commit
    099c348b). Its three requests are handled under D24's sweep.
+
+## 2026-10-28 (later): D25 (stationary battery successor); D21 annotation; G0 sweep rows; 82fac631
+
+Filed verbatim:
+
+> D25: G2-lock stationary battery successor. Post hoc, fresh seeds.
+> Adopt the compliant design: q99.5, with 2,000 calibration and 4,000 validation replicates per negative. Confirm its simulated pass probability when exactly right (≥ 0.95 under D23; you report 0.999).
+> The old battery's PASS is filed as passed under the old design and superseded by D25. Note that the old design's pass probability when exactly right was 0.62–0.80.
+> New stationary c* → re-run the G4 stationary cells under it. Report the sensitivity cost of q99.5 against q99 on the same trains, as for the schedule cells.
+> Then run the battery and the G4-stationary 2× checks under D25.
+> D21 FAIL annotation: realistic pass probability 0.43, so the FAIL carries little information. It stays filed.
+> G0 rows hit by the sweep:
+> the six convergence rows count only once their 1× and 2× results both come from the fixed code;
+> G0.zeta-rigidity's PASS is suspended until a real planted-effect witness is built and run.
+> Ledger: correct 82fac631's entry from "fix" to "34d-type defect".
+> Then: §7 closed → seal → H1 rule → H1 on Allen. Nothing pushed without Will.
+
+**Operational reading** (ENGINE_V2_SPEC D25, written before any D25 run):
+1. Battery: `g2_lock.py --d25` (gate G2.lock.D25).
+   - Stationary negatives as D15 (N = 2×10⁴).
+   - Per negative: 2,000 calibration (base 20261045) and 4,000 validation (base 20261046).
+   - c\* = the max over negatives of q99.5. Pass ≤ 1.5% with Wilson 99% ≤ 0.02 per negative.
+   - The q99 c\* of the same calibration values is reported, for the sensitivity comparison.
+2. G4 stationary cells: `g4_family.py --d25` (gate G4.family.D25; base 20261047).
+   - Each replicate stores m_f0, so detection is read at the D25 threshold and at the same calibration's q99
+     threshold, on the same trains.
+3. 2×: both with `--x2` (N = 4×10⁴; bases +1000), compared by `gates/convergence.py`.
+4. The six G0 convergence rows are re-run at 1× **and** 2× with the fixed code, in the same environment (spot's
+   venv_arsv2), and only that pair counts.
+5. G0.zeta-rigidity gets a planted-effect witness, committed before it runs:
+   - 2% of the zeros deleted at random (seeded) from the same list;
+   - it must fail the rigidity criterion, and it must also fail the A3 completeness check.
+   - Its PASS stays suspended until that witness has run at 1× and 2× and failed as required.
+6. 82fac631: the sweep's catalogue entry is corrected through a committed correction record, so the original
+   classification stays visible, and the correction is carried into the ledger note.

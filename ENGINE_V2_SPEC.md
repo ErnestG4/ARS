@@ -1260,3 +1260,28 @@ Written before any run it governs. Code: `gates/g2_lock_d22.py`; power check `ga
   - a bootstrap over whole matrices recovers the full-sample value.
 - ARSv2's own code has no such site (`gates/SWEEP_34D_SIBLING.md`). The ledger marks the imported 34d σ² verdicts
   as not established (`ledger/F34D_IMPORT.md`).
+
+### D25 (2026-10-28, Will): the stationary battery's successor
+Written before any run it governs; post hoc, fresh seeds.
+- **Design.** The D15 battery's five stationary negatives at N = 2×10⁴. Per negative: **2,000 calibration** (base
+  20261045) and **4,000 validation** (base 20261046).
+  - c\* = the max over negatives of **q99.5**. Each negative passes at ≤ 1.5% with Wilson 99% ≤ 0.02.
+  - The q99 c\* of the same calibration values is reported.
+  - Power (D23, `gates/results/D25.power`): P(PASS | exact) is 1.000 exchangeable and **0.9998** dominant. The D15
+    design was 0.81 / 0.61.
+  - Code: `g2_lock.py --d25`, gate G2.lock.D25.
+- **Witness**, v2, able to fail: 20 planted-lock trains (20% at 1/3, κ = 4, at the battery's N) must all exceed c\*.
+- **The old battery** (G2.lock.fresh, D15 design) is recorded as **passed under the old design and superseded by
+  D25**. Its P(PASS | exact) was 0.62–0.80.
+- **G4 stationary cells under D25** (`g4_family.py --d25`, gate G4.family.D25, base 20261047). Each replicate stores
+  m_f0, so detection is reported at the D25 c\* and at the same calibration's q99 c\*, on the same trains.
+- **2×:** both runs with `--x2` (N = 4×10⁴, bases + 1000), compared by `gates/convergence.py`.
+- **G0 sweep rows.** The six convergence rows count only once their 1× **and** 2× results come from the fixed code
+  (both re-run in spot's venv_arsv2).
+  - G0.zeta-rigidity's PASS is **suspended** until its planted-effect witness has run and failed. The witness is
+    2% of the zeros deleted at random (seeded); it must fail both the rigidity criterion and A3 completeness.
+- **D21 annotation.** The G2.lock.D21 FAIL had a realistic P(PASS | exact) of 0.43, so it carries little
+  information. It stays filed in `sealed_fail/`.
+- **82fac631** is classified a 34d-type defect (`sweep/CORRECTIONS.jsonl`; ledger flag
+  F34d_82fac631_subsample_retraction, SESSION). The catalogue rows that called it a fix are left as written and
+  superseded by the record.

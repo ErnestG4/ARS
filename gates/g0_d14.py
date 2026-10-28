@@ -95,8 +95,21 @@ def row_zeta():
     bins = [(a, a + 0.1) for a in np.round(np.arange(0.1, 2.0, 0.1), 3)]
     out = dict(zeros_sha256=h, n=int(z.size), completeness_A3=dict(passed=complete, window_mean_range=[float(win.min()), float(win.max())]),
                rigidity=rig, S_binned_reported=[(a, float(S[(f >= a) & (f < b)].mean())) for a, b in bins])
-    out["witness"] = "none: this row has no must-fail witness (D24 sweep A2; was reported as True)"
-    return gate, out, bool(rig["passes"] and complete), None, None
+    # D25 (Will 2026-10-28): planted-effect witness. 2% of the zeros deleted at random (seeded) from the same list;
+    # it must fail BOTH the rigidity criterion and the A3 completeness check.
+    gw = C.rng(gate + ".witness", z.size)
+    keep = np.sort(gw.choice(z.size, z.size - int(round(0.02 * z.size)), replace=False))
+    zw = z[keep]
+    kw = np.arange(1, zw.size + 1)
+    rw = kw - n_smooth(zw)
+    winw = np.array([rw[i:i + 50].mean() for i in range(0, zw.size - 49)])
+    complete_w = bool(np.all((winw >= 0) & (winw <= 1)))
+    rig_w = rigidity.rigidity(n_smooth(zw), 1.0)
+    w_fail = bool((not rig_w["passes"]) and (not complete_w))
+    out["witness"] = dict(construction="2% of the zeros deleted at random (seeded); must fail rigidity AND completeness",
+                          n_deleted=int(z.size - zw.size), rigidity=rig_w, completeness_passed=complete_w,
+                          window_mean_range=[float(winw.min()), float(winw.max())], all_fail=w_fail)
+    return gate, out, bool(rig["passes"] and complete), w_fail, None
 
 
 def row_fibonacci():

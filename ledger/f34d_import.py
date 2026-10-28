@@ -36,11 +36,13 @@ LABEL_34E = ("Same construction as Phase 34d's seed_replicate_nns: the modal NNS
 
 R82 = ("Legacy commit 82fac631 (Phase 34d s7.ter.51 amendment) retracted the full-sample Z[i] bulk verdict TR "
        "(rep_med 0.101, just above the 0.10 TR/BL cut) as a 'threshold artifact', on the strength of 'BL 20/20' "
-       "from twenty 80% subsamples (seed_replicate_nns). It also relabelled both substrates BL-bulk. Thinning biases "
-       "the NNS label toward Poisson, i.e. toward BL, so the retraction and the BL-bulk label may themselves be "
-       "products of the thinning. Suspected, not shown. The ARSv2 sweep catalogued the commit as a fix "
-       "(sweep/classified.jsonl:30, pattern single_shot_verdict_near_boundary; sweep/defect_commits.tsv:31). That "
-       "record is left as written; ledger/F34D_IMPORT.md carries the correction. Not a brief flag: no status change.")
+       "from twenty 80% point subsamples (seed_replicate_nns), and relabelled both substrates BL-bulk. CLASSIFIED a "
+       "34d-type defect (Will 2026-10-28; sweep/CORRECTIONS.jsonl): a point-subsample replicate overrode a "
+       "full-sample verdict, and thinning biases the NNS label toward Poisson, i.e. toward BL. The ARSv2 sweep had "
+       "catalogued the commit as a fix (sweep/fixed_claims.tsv:8 guard_added; sweep/classified.jsonl:30; "
+       "sweep/defect_commits.tsv:31); those rows are left as written and superseded by the correction record. The "
+       "classification does not re-establish the full-sample TR; how far the label moves is a Task 3 question. Not a "
+       "brief flag: no status change.")
 
 # (claim_id, flag, evidence, grade, effect, text witnesses (any must occur), dep witnesses (all must exist))
 ROWS = [
@@ -51,9 +53,9 @@ ROWS = [
                                "phase34d/run_x_rate_scan.py:main")),
     ("P34E_SARNAK_ANOMALY_REPLICATED", "F34d_subsample_label_suspected", SWEEP, "READER", LABEL_34E,
      ("20/20 subsample seeds",), ("phase34e/run_nns_classification.py:run_level",)),
-    ("GAUSS_EISENSTEIN_RW_VARIANCE", "F34d_82fac631_retraction_suspected", SWEEP, "READER", R82,
+    ("GAUSS_EISENSTEIN_RW_VARIANCE", "F34d_82fac631_subsample_retraction", "sweep/CORRECTIONS.jsonl", "SESSION", R82,
      ("BL in 20/20 seeds",), ("phase34d/run_amendments.py:seed_replicate_nns",)),
-    ("P34AD_ARITH_ORTHOGONAL_SURVEY", "F34d_82fac631_retraction_suspected", SWEEP, "READER", R82,
+    ("P34AD_ARITH_ORTHOGONAL_SURVEY", "F34d_82fac631_subsample_retraction", "sweep/CORRECTIONS.jsonl", "SESSION", R82,
      ("BL-bulk",), ("phase34d/run_amendments.py:seed_replicate_nns",)),
 ]
 

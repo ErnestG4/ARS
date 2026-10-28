@@ -24,12 +24,16 @@ import common as C  # noqa: E402
 import negatives as Ng  # noqa: E402
 from engine import contrast  # noqa: E402
 
-GATE = C.x2_gate("G4.family")
+# D25 (`--d25`; Will 2026-10-28): the stationary cells under the D25 battery's c*, base 20261047, with m_f0 stored so
+# detection is read at the D25 (q99.5) and the same calibration's q99 threshold on the same trains.
+D25 = "--d25" in sys.argv
+GATE = C.x2_gate("G4.family.D25" if D25 else "G4.family")
+BASE = 20261047 if D25 else C.FRESH_VAL
 SESSION = "session_754312389"
 FRACS = ((1, 2), (1, 3), (2, 5))
 KAPPAS = (1.0, 4.0)
 EPS = (0.0, 0.01, 0.02, 0.05, 0.1, 0.2)
-BGS = ("poisson", "gamma4") if C.X2 else ("poisson", "gamma4", "schedule")   # D24: 2x is stationary only
+BGS = ("poisson", "gamma4") if (C.X2 or D25) else ("poisson", "gamma4", "schedule")   # D24: 2x is stationary only
 R, CH = 200, 25
 
 
@@ -51,7 +55,7 @@ def task(args):
     f0 = Fraction(a, q)
     rows = []
     for r in range(c * CH, (c + 1) * CH):
-        g = C.rng(GATE + "." + tag, r, base=C.FRESH_VAL)
+        g = C.rng(GATE + "." + tag, r, base=BASE)
         if bg == "schedule":
             sc = Ng.schedule(SESSION)
             t, _ = Ng.sched_train(sc, g)
@@ -70,7 +74,11 @@ def task(args):
         det = bool(harm)
         fund_ok = any(Fraction(fam["fundamental"]) == f0 for fam in lr["families"])
         testable = f"{a}/{q}" in lr["testable"]
-        rows.append([cp["max_Ch"] if cp["max_Ch"] is not None else -np.inf, float(det), float(fund_ok), float(testable)])
+        row = [cp["max_Ch"] if cp["max_Ch"] is not None else -np.inf, float(det), float(fund_ok), float(testable)]
+        if D25:
+            mf = [r_["C_h"] for r_ in cp["rows"] if (Fraction(r_["frac"]) / f0).denominator == 1 and r_["all_harmonics_positive"]]
+            row.append(max(mf) if mf else -np.inf)
+        rows.append(row)
     tmp = p.with_suffix(".tmp.npy")
     np.save(tmp, np.array(rows))
     os.replace(tmp, p)
@@ -80,7 +88,12 @@ def task(args):
 def main():
     nums = [a for a in sys.argv[1:] if a.isdigit()]
     workers = int(nums[0]) if nums else max(1, min(12, int(C.mem_available_gb() / 3.5)))
-    if C.X2:     # D24: thresholds at 2x come from the 2x battery; the schedule cells' 2x is under D22
+    if D25:
+        g2 = json.loads((C.RESULTS / C.x2_gate("G2.lock.D25") / "result.json").read_text())
+        if g2.get("outcome") != "PASS":
+            raise RuntimeError("the D25 battery has not passed")
+        cstar, csched, c99 = g2["c_star"], None, g2["c_star_at_q99"]
+    elif C.X2:     # D24: thresholds at 2x come from the 2x battery; the schedule cells' 2x is under D22
         g2 = json.loads((C.RESULTS / "G2.lock.fresh.x2" / "result.json").read_text())
         cstar, csched = g2["c_star"], None
     else:
@@ -95,8 +108,23 @@ def main():
         for i, _ in enumerate(ex.map(task, jobs, chunksize=1)):
             if i % 50 == 0:
                 print("chunks done", i, flush=True)
-    out = {"gate": GATE, "rule": "D18", "session": SESSION, "c_star": cstar, "c_star_sched": csched,
-           "curves": {}, "eps0": {}}
+    out = {"gate": GATE, "rule": ("D25" if D25 else "D18") + ("; D24 2x" if C.X2 else ""), "session": SESSION,
+           "c_star": cstar, "c_star_sched": csched, "curves": {}, "eps0": {}}
+    if D25:
+        out["c_star_at_q99_same_calibration"] = c99
+        sens, consistent = {}, True
+        for bg in BGS:
+            for (a, q) in FRACS:
+                for kappa in KAPPAS:
+                    row = {}
+                    for e in EPS:
+                        d = C.RESULTS / GATE / "chunks" / f"{bg}_{a}-{q}_k{kappa:g}_e{e:g}"
+                        A = np.concatenate([np.load(d / f"chunk_{c:04d}.npy") for c in range(R // CH)])
+                        consistent &= bool(np.all((A[:, 4] > cstar) == (A[:, 1] > 0.5)))
+                        row[f"{e:g}"] = dict(p_q995=float(np.mean(A[:, 4] > cstar)), p_q99=float(np.mean(A[:, 4] > c99)))
+                    sens[f"{bg} {a}/{q} kappa={kappa:g}"] = row
+        out["sensitivity_q995_vs_q99"] = sens
+        out["m_f0_consistent_with_family_detection"] = bool(consistent)
     ok = True
     for bg in BGS:
         k0 = n0 = 0
@@ -134,6 +162,7 @@ def main():
         else:
             out["eps0"][bg] = dict(status="UNREADABLE")
     # witness_fails_as_required was a constant True here (D24 sweep): G4 has no witness run; recorded as such.
+    ok = ok and out.get("m_f0_consistent_with_family_detection", True)
     out.update(passed=bool(ok), witness_fails_as_required=None, witness="none run (D24 sweep: was a constant True)",
                convergence_agrees=None, convergence="decided by gates/convergence.py (D24), never by this script",
                outcome="PASS" if ok else "FAIL")

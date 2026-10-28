@@ -52,3 +52,13 @@ Every FAIL or VOID is kept in `gates/results/sealed_fail/`, with its attribution
   open for G1, G1b, G2, G3 and G4, and **the spec cannot be sealed** until it is closed or Will amends it.
 - New scripts record it honestly (`g2_lock_d21.py`: `convergence_agrees=None`, "NOT RUN"). The committed results
   are left as written; this note supersedes their flag.
+
+## Annotations 2026-10-28 (D23–D25, Will)
+- **G2.lock.fresh stationary battery:** passed under the D15 design and is **superseded by D25**. That design's
+  P(PASS | exact) was 0.62–0.80.
+- **G2.lock.D21 FAIL:** its realistic P(PASS | exact) was 0.43, so the FAIL carries little information. It stays
+  filed.
+- **Six G0 rows** (picket, Fibonacci, circle, lock, zeta-rigidity, Fibonacci-rigidity) wrote convergence as a
+  literal True. Their committed results count only once a fixed-code 1× / 2× pair exists.
+- **G0.zeta-rigidity: PASS SUSPENDED.** It had no witness; the planted-effect witness under D25 must run and fail.
+- **82fac631** is corrected from "fix" to "34d-type defect" (`sweep/CORRECTIONS.jsonl`).
