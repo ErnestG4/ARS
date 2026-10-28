@@ -14,6 +14,9 @@ Sources (all in this repo):
   sweep/anchoring/r59/inventory.jsonl     round 61: audit_incomplete (ledger/f22_suspected.apply_audit_incomplete)
   pinned blobs in ARS_legacy_main         rounds 62-63: audit_incomplete (direct / transitive), live_tree_scan_incomplete,
                                           provenance_missing (ledger/live_tree_scan.py)
+  inputs/handover/ARSV2_LEDGER_NOTE_34D.md, gates/SWEEP_34D_SIBLING.md
+                                          specarith round 86: F34d half-sample / subsample-replicate flags
+                                          (ledger/f34d_import.py; not brief flags, no status change)
 Data dependencies are hashed from the LIVE legacy working tree (gitignored data); a missing file is an error.
 claim_site links a claim to every 0b site whose blob is the pinned blob of a file on the claim's traced path,
 at the traced function (enclosing name), so the link is to the code the claim actually ran at the pin.
@@ -324,6 +327,12 @@ def main():
           f"transitive {len(r63['transitive'])} (transitive only {len(r63['transitive_only'])}); scan incomplete "
           f"{len(r63['incomplete'])}; provenance_missing {len(r63['provenance_missing'])}; bare names resolved "
           f"{len(r63['resolved'])}")
+    # --- specarith round 86 (DECISIONS.md 2026-10-28, 34d note; ledger/F34D_IMPORT.md): the imported Phase 34d
+    # sigma^2 / RW verdicts rest on half-sample means (NOT ESTABLISHED); the 20 x 80% subsample-seed labels and the
+    # 82fac631 retraction are biased toward BL. Not brief flags: no status changes.
+    import f34d_import
+    f34d = f34d_import.apply(con, ROOT)
+    print(f"F34d flags: {len(f34d)} rows {f34d}")
     # --- statuses from flags (brief Task 2). Scope rule: a finding-type claim (kind finding / bounded / mechanism /
     # negative) whose verdict rests only on spacing statistics is re-scoped and loses classifier-verdict status.
     # Any other open claim carrying one of the brief's flags is 'flagged'. Status grade = best grade among the

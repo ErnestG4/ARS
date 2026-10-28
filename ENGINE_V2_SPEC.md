@@ -1247,3 +1247,16 @@ Written before any run it governs. Code: `gates/g2_lock_d22.py`; power check `ga
 - 20261041–3 (G2.lock.D22);
 - 20261044 (G4.sched.D22);
 - every base + 1000 under `--x2`.
+
+**Construction rule: thinning (from the 34d handover, 2026-10-28).**
+- Thinning a point process with retention p maps any count-variance ratio r to p·r + (1−p)(1−1/K)·N/(N−1), about
+  (r + 1)/2 at p = ½. More generally, thinning pushes every repulsion or rigidity statistic toward its Poisson
+  value.
+- So a subsample replicate is a **different statistic**, not an error bar for the full-sample one. Error bars
+  resample whole independent units: trains, matrices, X-windows, sectors, sessions, units, trials.
+- Known-answer test: `gates/tests/test_thinning_rule.py`, on CUE(200), K = 10:
+  - full sample 0.0327;
+  - half-sample mean 0.4688, against the mapping's 0.4686;
+  - a bootstrap over whole matrices recovers the full-sample value.
+- ARSv2's own code has no such site (`gates/SWEEP_34D_SIBLING.md`). The ledger marks the imported 34d σ² verdicts
+  as not established (`ledger/F34D_IMPORT.md`).

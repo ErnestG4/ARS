@@ -1,0 +1,36 @@
+{
+ "gate": "G1.units.x2",
+ "results": {
+  "x1024_bit_identical": {
+   "binned_S": true,
+   "contrast": true,
+   "distances": true,
+   "lattice": true,
+   "physical": true
+  },
+  "x1000": {
+   "binned_S_rel": 7.111933524029692e-12,
+   "contrast_abs": 5.015710069500301e-12,
+   "distances_abs": 3.3367086871294305e-11,
+   "physical_rel": 1.137385862020323e-11,
+   "lattice_same": true
+  }
+ },
+ "rule": "D6",
+ "passed": true,
+ "witness": {
+  "padic_v4_rel_change": 3.5062339235235838,
+  "all_fail": true
+ },
+ "witness_fails_as_required": true,
+ "convergence_agrees": null,
+ "convergence": "decided by gates/convergence.py (D24), never by this script",
+ "outcome": "PASS",
+ "environment": {
+  "python": "3.12.3",
+  "numpy": "2.4.4",
+  "scipy": "1.17.1",
+  "machine": "DESKTOP-VTRRUTO",
+  "cupy": "14.0.1"
+ }
+}
