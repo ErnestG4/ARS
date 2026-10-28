@@ -1,0 +1,26 @@
+1200 chunks on 36 workers (D25, N = 40000)
+chunks done 0
+chunks done 50
+chunks done 100
+chunks done 150
+chunks done 200
+chunks done 250
+chunks done 300
+chunks done 350
+chunks done 400
+chunks done 450
+chunks done 500
+chunks done 550
+chunks done 600
+chunks done 650
+chunks done 700
+chunks done 750
+chunks done 800
+chunks done 850
+chunks done 900
+chunks done 950
+chunks done 1000
+chunks done 1050
+chunks done 1100
+chunks done 1150
+PASS 9e333f801937de111c1cd5e5ae4d53f0878900dbe8bf0710354481dd5ab97243 {"gate": "G2.lock.D25.x2", "rule": "D25; D24 2x", "N": 40000, "n_cal": 2000, "n_val": 4000, "quantile": 0.995, "power_min": 0.9998, "stationary": {"poisson": {"q995_cal": 1.5472318922162853, "q99_cal": 1.5139038922148587, "forbidden": 23, "n": 4000, "rate": 0.00575, "wilson99_hi": 0.009752276311423981, "passed": true}, "gamma2": {"q995_cal": 1.5669801445562976, "q99_cal": 1.5077942602116672, "forbidden": 20, "n": 4000, "rate": 0.005, "wilson99_hi": 0.008804684652830155, "passed": true}, "gamma4": {"q995_cal": 1.5271433196499082, "q99_cal": 1.4894983111738003, "forbidden": 19, "n": 4000, "rate": 0.00475, "wilson99_hi": 0.008485738277254061, "passed": true}, "hawkes0.5": {"q995_cal": 1.5448552590238716, "q99_cal": 1.5106630697379053, "forbidden": 31, "n": 4000, "rate": 0.00775, "wilson99_hi": 0.012225535246185526, "passed": true}, "hawkes0.8": {"q995_cal": 1.5469657079033494, "q99_cal": 1.4921540276394478, "forbidden": 12, "n": 4000, "rate": 0.003, "wilson99_hi": 0.0061958164234505834, "passed": true}}, "c_star": 1.5669801445562976, "c_star_at_q99": 1.5139038922148587, "passed": true, "witness_fails_as_required": true, "convergence_agrees": null, "convergence": "decided by gates/convergence.py (D24)", "outcome": "PASS"}
