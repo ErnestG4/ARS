@@ -125,6 +125,26 @@ def fibonacci_peaks(kmax, amax=200):
     return sorted(out, key=lambda r: -r[1])
 
 
+def fibonacci_module(kmax, kstar_max):
+    """D26: every Fourier module point k = (a + b tau)/sqrt5 in (0, kmax] with |k*| <= kstar_max, k* = (a + b - b tau)/(-sqrt5),
+    enumerated exactly (b = k + k*, so |b| <= kmax + kstar_max; no amax truncation). Same intensity as fibonacci_peaks:
+    I(k) = ((tau/sqrt5) sinc(pi tau k*))^2 [SRC 6]. Returns [(k, I, a, b)] sorted by I descending."""
+    s5 = np.sqrt(5)
+    out = []
+    B = int(np.ceil(kmax + kstar_max)) + 1
+    for b in range(-B, B + 1):
+        lo = max(-b * TAU, -s5 * kstar_max - b * (1 - TAU))
+        hi = min(s5 * kmax - b * TAU, s5 * kstar_max - b * (1 - TAU))
+        for a in range(int(np.floor(lo)), int(np.ceil(hi)) + 1):
+            k = (a + b * TAU) / s5
+            ks = (a + b - b * TAU) / (-s5)
+            if 0 < k <= kmax and abs(ks) <= kstar_max:
+                arg = np.pi * TAU * ks
+                sinc = 1.0 if arg == 0 else np.sin(arg) / arg
+                out.append((k, (TAU / s5 * sinc) ** 2, a, b))
+    return sorted(out, key=lambda r: -r[1])
+
+
 def beta_hermite(N, beta, rng):
     """Scaled Dumitriu-Edelman beta-Hermite tridiagonal: diag N(0,1), off chi_{beta k}/sqrt(2), k = N-1..1.
     Semicircle radius sqrt(2 beta N) (the radius convention traced in 0b F19); returns (eigenvalues, radius)."""

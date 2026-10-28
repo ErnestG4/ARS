@@ -133,6 +133,105 @@ def row_fibonacci():
     return gate, out, ok, w_fail, None
 
 
+def _coherent_S(x, fg, mod, K=K):
+    """The coherent known answer (D3's construction) on grid fg from module points mod = [(k, a, b)]."""
+    tau, s5 = refs.TAU, np.sqrt(5)
+    T = x[-1] - x[0]
+    ks_all, A_all = [], []
+    for kk, a_, b_ in mod:
+        kst = (a_ + b_ - b_ * tau) / (-s5)
+        arg = np.pi * tau * kst
+        A_ = np.exp(1j * np.pi * kst * (tau - 2)) * (tau + 2) / 5 * (np.sin(arg) / arg if arg else 1.0)
+        ks_all += [kk, -kk]
+        A_all += [A_, np.conj(A_)]
+    ks_all, A_all = np.array(ks_all), np.array(A_all)
+    sel = (ks_all >= fg.min() - 0.1) & (ks_all <= fg.max() + 0.1)
+    ks_all, A_all = ks_all[sel], A_all[sel]
+    hx = sf.taper_values(x, x[0], T, K)
+    nrm = np.sum(hx * hx, 1)
+    lam = (x.size - 1) / T
+    Sp = np.zeros(fg.size)
+    for j in range(K):
+        Jp = np.zeros(fg.size, dtype=complex)
+        for i0 in range(0, ks_all.size, 64):
+            kc, Ac = ks_all[i0:i0 + 64], A_all[i0:i0 + 64]
+            Hm = sf.taper_transforms((fg[:, None] - kc[None, :]).ravel(), x[0], T, K)[j].reshape(fg.size, kc.size)
+            Jp += Hm @ Ac
+        Jp -= lam * sf.taper_transforms(fg, x[0], T, K)[j]
+        Sp += np.abs(Jp) ** 2 / nrm[j]
+    return Sp / K
+
+
+def fib_reference_d26(x, rho, fg, Sg, med):
+    """D26 (Will 2026-10-28) reference-model rule, committed before running. Line height scale H = S(k0)/I0 at the
+    strongest module point. M = every module point (refs.fibonacci_module, exact, no amax) with H I >= med (the detection
+    floor: the measured background median); 2M = the set at floor med/4^j, the first j >= 1 giving >= 2|M| points.
+    Converged iff the coherent prediction at every candidate maximum (S > 10 med) agrees within 2% between M and 2M."""
+    top = refs.fibonacci_module(2 * rho, 3.0)
+    k0, I0 = top[0][0], top[0][1]
+    H = float(sf.structure_factor(x, [k0], K=K)[0] / I0)
+    c = (refs.TAU / np.sqrt(5)) ** 2 / (np.pi * refs.TAU) ** 2           # I <= c / k*^2 bounds the enumeration
+    def module_at(floor):
+        kst = float(np.sqrt(H * c / floor)) + 1.0
+        return [(k, a, b) for k, I, a, b in refs.fibonacci_module(2 * rho + 0.1, kst) if H * I >= floor], kst
+    M, kM = module_at(med)
+    j, M2 = 1, None
+    while True:
+        M2, k2 = module_at(med / 4 ** j)
+        if len(M2) >= 2 * len(M):
+            break
+        j += 1
+    loc = [i for i in range(1, fg.size - 1) if Sg[i] > Sg[i - 1] and Sg[i] >= Sg[i + 1] and Sg[i] > 10 * med]
+    SpM, Sp2 = _coherent_S(x, fg, M), _coherent_S(x, fg, M2)
+    rel = [float(abs(SpM[i] - Sp2[i]) / max(Sp2[i], 1e-300)) for i in loc]
+    return dict(H=H, n_M=len(M), n_2M=len(M2), floor=med, floor_2M=med / 4 ** j, kstar_M=kM,
+                max_rel_change_at_candidates=max(rel) if rel else 0.0, converged=bool((max(rel) if rel else 0.0) <= 0.02)), SpM, loc
+
+
+def row_fibonacci_d26():
+    """D26 (post hoc): G0.Fibonacci re-graded with the D26 reference (fib_reference_d26). Same chain and witness as
+    row_fibonacci; peak half on the 10 strongest module points; maxima explained as D3 (nearest coherent maximum within
+    W_res, ratio in [0.8, 1.25]). Not graded (outcome NOT_CONVERGED) if the reference fails its M vs 2M check."""
+    gate = "G0.Fibonacci.D26"
+    rho = (refs.TAU + 2) / 5
+    x = refs.fibonacci_points(10_000 * C.SIZE / rho)
+    T = x[-1] - x[0]
+    W = farey.resolution_width(T, K)
+    fg = np.arange(5 / T, 2 * rho, W / 2)
+    Sg = sf.structure_factor(x, fg, K=K)
+    med = float(np.median(Sg))
+    ref, Sp, loc = fib_reference_d26(x, rho, fg, Sg, med)
+    peaks = refs.fibonacci_module(2 * rho, 50.0)
+    k, rm, rp, _ = _peak_test(x, rho, peaks)
+    rel_err = np.abs(rm / rp - 1)
+    ok_peaks = bool(np.all(rel_err <= 0.05))
+    pmax = np.array([i for i in range(1, fg.size - 1) if Sp[i] > Sp[i - 1] and Sp[i] >= Sp[i + 1]])
+
+    def explained(i):
+        if pmax.size == 0:
+            return False, None
+        jn = pmax[np.argmin(np.abs(fg[pmax] - fg[i]))]
+        r = float(Sg[i] / Sp[jn])
+        return bool(abs(fg[jn] - fg[i]) <= W and 0.8 <= r <= 1.25), r
+    ex = [(float(fg[i]),) + explained(i) for i in loc]
+    unexplained = [(f, r) for f, e, r in ex if not e]
+    ok = ok_peaks and not unexplained and ref["converged"]
+    a = np.sqrt(2) - 1
+    n = np.arange(x.size)
+    s = np.floor((n + 1) * a) - np.floor(n * a)
+    xw = np.concatenate([[0.0], np.cumsum(1 + s[:-1] * (refs.TAU - 1))])
+    rhow = xw.size / (xw[-1] - xw[0])
+    _, rmw, rpw, _ = _peak_test(xw, rhow, [(p[0] / rho * rhow, p[1], p[2], p[3]) for p in peaks])
+    w_fail = bool(np.any(np.abs(rmw / rpw - 1) > 0.05))
+    out = dict(rule="D26 (post hoc)", reference=ref, peaks_pass=ok_peaks, rel_err=rel_err.tolist(), background_median=med,
+               n_local_max=len(loc), unexplained_peaks=unexplained[:20],
+               ratio_range=[min(r for _, _, r in ex if r is not None), max(r for _, _, r in ex if r is not None)] if ex else [],
+               witness=dict(rel_err=np.abs(rmw / rpw - 1).tolist(), all_fail=w_fail))
+    if not ref["converged"]:
+        out["note"] = "NOT_CONVERGED: the reference changes by more than 2% between M and 2M; the row is not graded"
+    return gate, out, ok, w_fail, None
+
+
 def circle_events(p, q, N, kappa=0.9):
     """Integer crossings of the lifted circle map at the midpoint of the p/q tongue (bisection on the rotation
     number); crossing times linearly interpolated between drive steps (brief amendment)."""
@@ -213,7 +312,7 @@ def row_circle():
     return gate, out, ok_all, not okw, None
 
 
-ROWS = {"coe": row_coe, "fibonacci": row_fibonacci, "circle": row_circle}
+ROWS = {"coe": row_coe, "fibonacci": row_fibonacci, "fibonacci_d26": row_fibonacci_d26, "circle": row_circle}
 
 
 def main():
