@@ -123,12 +123,12 @@
   },
   "G2.lock.D22": {
    "status": "PENDING",
-   "have_1x": false,
+   "have_1x": true,
    "have_2x": false
   },
   "G4.sched.D22": {
    "status": "PENDING",
-   "have_1x": false,
+   "have_1x": true,
    "have_2x": false
   }
  },
