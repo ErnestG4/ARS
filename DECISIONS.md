@@ -677,3 +677,18 @@ Filed verbatim:
 - **Part 3:** floors med/10, med/100 and med/1000, reporting the M-against-2M max relative change at the candidate maxima
   (S > 10·med), coherent sums evaluated at those frequencies only.
 - The Sturmian witness is unchanged (its peak test must fail).
+
+## 2026-10-28 (afternoon): D30 (G0.Fibonacci final successor) — plan committed; work paused
+
+Filed verbatim:
+
+> D30: G0.Fibonacci, final successor. Post hoc, committed before re-grading.
+>
+> Strong set: module points with amplitude ≥ 10× the detection floor, clipped to the open interior of the measured grid. Saved lesson: clip known-answer targets to what the detector can report.
+> Reference: built down to floor/1000, the level where the descriptive study converged below 2% at both sizes (0.65% and 1.6%). Re-confirm the < 2% M-against-2M change for the strong-set reference before grading.
+> Amplitude tolerance: state that it exceeds the reference uncertainty plus measurement noise. Widen it now, with the reason recorded, if it doesn’t.
+> Grade at 1× and 2×; the VOID lifts only if both pass.
+> Fallback, committed now: if D30 doesn’t lift the VOID, G0.Fibonacci is recorded as an unresolved known limitation (quasicrystal pure-point readout uncertified). The seal proceeds without it, provided H1’s verdict doesn’t rest on quasicrystal or LATTICE templates and any such class in H1 output is labelled uncertified.
+> Continue with the pending pairs. Then §7 → seal → H1 rule → H1 on Allen.
+
+Will: "Commit this as the next step plan, but we'll pause here until later." No D30 code is written or run yet.
