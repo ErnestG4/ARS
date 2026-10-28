@@ -630,3 +630,20 @@ Filed verbatim:
    - Its PASS stays suspended until that witness has run at 1× and 2× and failed as required.
 6. 82fac631: the sweep's catalogue entry is corrected through a committed correction record, so the original
    classification stays visible, and the correction is carried into the ledger note.
+
+## 2026-10-28 (morning): D26 (G0.Fibonacci), D27 (G0.lock), D28 (sweep fixes and dispositions)
+
+Filed verbatim:
+
+> D26 to D28.
+> D26, G0.Fibonacci (post hoc).
+> Enlarge the reference model under a convergence rule committed before running: include every module point whose exact amplitude exceeds the detection floor, and check that the reference agrees at size M and 2M.
+> For f = 0.722: test whether it is a module point whose exact amplitude matches the reading. If yes, attribute it to truncation. If no, the VOID stands; investigate it as leakage or an engine artifact and report.
+> Re-grade at 1× and 2×.
+> D27, G0.lock. Re-grade at family level (the D18 rule) at both 1× and 2×; post hoc, labelled. Record that the argmax moved from 1/3 at 1× to the harmonic 2/3 at 2×, as evidence that fundamental naming is unstable.
+> D28, the sweep.
+> Fix A5, A7, B1 and B2 now and flip their xfails.
+> A6: determine whether H1 reads segmented trains with the lattice/REJECT template in its verdict. If yes, fix it and re-run the affected gates before the seal. If no, relabel its output NOT_EVALUATED and record it as a known limitation. "Silent" may not be reported for an uncomputed state either way.
+> C1–C4: a recorded disposition for each, stating whether it touches H1, before the seal.
+> Known limitation to record: under q99.5, weak κ = 1 locks at 1/3 don't reach 50% detection by ε = 0.2; 2/5 is unreadable.
+> Then: the pending pairs agree → §7 closes → seal → H1 rule (N_min = 4,000) → H1 on Allen. Nothing pushed without Will.

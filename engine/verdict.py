@@ -44,6 +44,22 @@ def lattice_fires(x, K=5, seed=0):
     return bool(np.any(Sm > 10 * med)), dict(S_int=Sm.tolist(), median=float(med))
 
 
+def lattice_fires_segments(segs, K=5, seed=0):
+    """D28 (A6; Will 2026-10-28): the lattice detector on a segmented read (PSTH-unfolded segments, unit mean spacing),
+    the same construction as lattice_fires on the segment-averaged S: S at m = 1, 2 above 10x the median of S at grid
+    points >= 3 W_res from the integers, W_res from the median segment span. Replaces the literal False/0.0 that every
+    segmented read passed to decide() before D28."""
+    segs = [np.asarray(x, float) for x in segs if len(x) >= 2]
+    T = float(np.median([x[-1] - x[0] for x in segs]))
+    W = farey.resolution_width(T, K)
+    f = np.arange(0.5, 2.0, W / 2)
+    f = f[np.abs(f - np.round(f)) >= 3 * W]
+    S = np.mean([sf.structure_factor(x, f, K=K, seed=seed) for x in segs], axis=0)
+    med = float(np.median(S))
+    Sm = np.mean([sf.structure_factor(x, [1.0, 2.0], K=K, seed=seed) for x in segs], axis=0)
+    return bool(np.any(Sm > 10 * med)), dict(S_int=Sm.tolist(), median=med)
+
+
 def calibrate_radius(d_values, q=0.99):
     """d_accept = the q-quantile of a template's own distances (§6.1); returned with n for the record."""
     d = np.sort(np.asarray(d_values, float))
