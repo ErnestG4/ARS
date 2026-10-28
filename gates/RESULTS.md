@@ -79,8 +79,9 @@ Every FAIL or VOID is kept in `gates/results/sealed_fail/`, with its attribution
     - **One persists, at f = 0.72245**, with measured/coherent 0.673, stable from amax 400 to 800. Not explained by
       truncation; open (D3's nearest-maximum matching, or the engine).
   - **This blocks the seal** until Will rules on the successor: a larger amax, plus the open maximum.
-- **G0.zeta-rigidity at 1× with the planted-effect witness:** PASS, and the witness fails as required. The 2× run is
-  in progress.
-- Pending: G0.Poisson, G0.jitter, G0.lock, G0.zeta-rigidity (2×); G1b, G3, G2 class, the rate row, D22 and both
+- **G0.zeta-rigidity: AGREE, suspension lifted (D25 condition met).** PASS at 1× (2,000 zeros) and 2× (4,000). The
+  planted-effect witness (2% of zeros deleted) fails **both** the rigidity criterion and A3 completeness at both sizes.
+- **AGREE:** G1b.origin.
+- Pending: G0.Poisson, G0.jitter and G0.lock (2×; G0.lock's fixed-code 1× is PASS); G3, G2 class, the rate row, D22 and both
   schedule pairs; the D25 battery and the G4 stationary pair.
 
