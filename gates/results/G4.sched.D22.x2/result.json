@@ -1,0 +1,604 @@
+{
+ "gate": "G4.sched.D22.x2",
+ "rule": "D22 (D20 lines, D22 threshold); D24 2x replicates",
+ "session": "session_754312389",
+ "threshold": 1.4613933096107516,
+ "threshold_q99_same_calibration": 1.3822834538881847,
+ "threshold_G4_family": 1.37526798217291,
+ "curves": {
+  "schedule 1/2 kappa=1": {
+   "curve": [
+    {
+     "eps": 0.0,
+     "detected": 0,
+     "n": 400,
+     "p": 0.0,
+     "wilson95": [
+      0.0,
+      0.009512294482932589
+     ]
+    },
+    {
+     "eps": 0.01,
+     "detected": 0,
+     "n": 400,
+     "p": 0.0,
+     "wilson95": [
+      0.0,
+      0.009512294482932589
+     ]
+    },
+    {
+     "eps": 0.02,
+     "detected": 1,
+     "n": 400,
+     "p": 0.0025,
+     "wilson95": [
+      0.00044144778192630255,
+      0.014023285228591623
+     ]
+    },
+    {
+     "eps": 0.05,
+     "detected": 3,
+     "n": 400,
+     "p": 0.0075,
+     "wilson95": [
+      0.00255388917540412,
+      0.021815720890284482
+     ]
+    },
+    {
+     "eps": 0.1,
+     "detected": 120,
+     "n": 400,
+     "p": 0.3,
+     "wilson95": [
+      0.25716767163578647,
+      0.34663724615738667
+     ]
+    },
+    {
+     "eps": 0.2,
+     "detected": 234,
+     "n": 400,
+     "p": 0.585,
+     "wilson95": [
+      0.5361289848060347,
+      0.6322539251318668
+     ]
+    }
+   ],
+   "eps50": 0.17017543859649126,
+   "eps50_G4_family": 0.15000000000000002,
+   "p_G4_family": [
+    0.0,
+    0.0,
+    0.01,
+    0.0,
+    0.4,
+    0.6
+   ]
+  },
+  "schedule 1/2 kappa=4": {
+   "curve": [
+    {
+     "eps": 0.0,
+     "detected": 2,
+     "n": 400,
+     "p": 0.005,
+     "wilson95": [
+      0.0013722529423762734,
+      0.01804491859572699
+     ]
+    },
+    {
+     "eps": 0.01,
+     "detected": 0,
+     "n": 400,
+     "p": 0.0,
+     "wilson95": [
+      0.0,
+      0.009512294482932589
+     ]
+    },
+    {
+     "eps": 0.02,
+     "detected": 1,
+     "n": 400,
+     "p": 0.0025,
+     "wilson95": [
+      0.00044144778192630255,
+      0.014023285228591623
+     ]
+    },
+    {
+     "eps": 0.05,
+     "detected": 342,
+     "n": 400,
+     "p": 0.855,
+     "wilson95": [
+      0.8171167603569518,
+      0.8861295105601661
+     ]
+    },
+    {
+     "eps": 0.1,
+     "detected": 400,
+     "n": 400,
+     "p": 1.0,
+     "wilson95": [
+      0.9904877055170676,
+      1.0000000000000002
+     ]
+    },
+    {
+     "eps": 0.2,
+     "detected": 400,
+     "n": 400,
+     "p": 1.0,
+     "wilson95": [
+      0.9904877055170676,
+      1.0000000000000002
+     ]
+    }
+   ],
+   "eps50": 0.03750733137829912,
+   "eps50_G4_family": 0.03593220338983051,
+   "p_G4_family": [
+    0.0,
+    0.0,
+    0.03,
+    0.915,
+    1.0,
+    1.0
+   ]
+  },
+  "schedule 1/3 kappa=1": {
+   "curve": [
+    {
+     "eps": 0.0,
+     "detected": 0,
+     "n": 400,
+     "p": 0.0,
+     "wilson95": [
+      0.0,
+      0.009512294482932589
+     ]
+    },
+    {
+     "eps": 0.01,
+     "detected": 1,
+     "n": 400,
+     "p": 0.0025,
+     "wilson95": [
+      0.00044144778192630255,
+      0.014023285228591623
+     ]
+    },
+    {
+     "eps": 0.02,
+     "detected": 2,
+     "n": 400,
+     "p": 0.005,
+     "wilson95": [
+      0.0013722529423762734,
+      0.01804491859572699
+     ]
+    },
+    {
+     "eps": 0.05,
+     "detected": 0,
+     "n": 400,
+     "p": 0.0,
+     "wilson95": [
+      0.0,
+      0.009512294482932589
+     ]
+    },
+    {
+     "eps": 0.1,
+     "detected": 12,
+     "n": 400,
+     "p": 0.03,
+     "wilson95": [
+      0.01724302089133973,
+      0.05169853592261691
+     ]
+    },
+    {
+     "eps": 0.2,
+     "detected": 224,
+     "n": 400,
+     "p": 0.56,
+     "wilson95": [
+      0.511012786807899,
+      0.6078457378541492
+     ]
+    }
+   ],
+   "eps50": 0.18867924528301888,
+   "eps50_G4_family": 0.2,
+   "p_G4_family": [
+    0.0,
+    0.01,
+    0.005,
+    0.01,
+    0.09,
+    0.5
+   ]
+  },
+  "schedule 1/3 kappa=4": {
+   "curve": [
+    {
+     "eps": 0.0,
+     "detected": 2,
+     "n": 400,
+     "p": 0.005,
+     "wilson95": [
+      0.0013722529423762734,
+      0.01804491859572699
+     ]
+    },
+    {
+     "eps": 0.01,
+     "detected": 0,
+     "n": 400,
+     "p": 0.0,
+     "wilson95": [
+      0.0,
+      0.009512294482932589
+     ]
+    },
+    {
+     "eps": 0.02,
+     "detected": 1,
+     "n": 400,
+     "p": 0.0025,
+     "wilson95": [
+      0.00044144778192630255,
+      0.014023285228591623
+     ]
+    },
+    {
+     "eps": 0.05,
+     "detected": 222,
+     "n": 400,
+     "p": 0.555,
+     "wilson95": [
+      0.5060044332779559,
+      0.6029492143289217
+     ]
+    },
+    {
+     "eps": 0.1,
+     "detected": 370,
+     "n": 400,
+     "p": 0.925,
+     "wilson95": [
+      0.8949522934674424,
+      0.9469622562220651
+     ]
+    },
+    {
+     "eps": 0.2,
+     "detected": 400,
+     "n": 400,
+     "p": 1.0,
+     "wilson95": [
+      0.9904877055170676,
+      1.0000000000000002
+     ]
+    }
+   ],
+   "eps50": 0.04701357466063348,
+   "eps50_G4_family": 0.046216216216216216,
+   "p_G4_family": [
+    0.01,
+    0.005,
+    0.015,
+    0.57,
+    0.92,
+    1.0
+   ]
+  },
+  "schedule 2/5 kappa=1": {
+   "curve": [
+    {
+     "eps": 0.0,
+     "status": "UNREADABLE",
+     "testable_fraction": 0.0
+    },
+    {
+     "eps": 0.01,
+     "status": "UNREADABLE",
+     "testable_fraction": 0.0
+    },
+    {
+     "eps": 0.02,
+     "status": "UNREADABLE",
+     "testable_fraction": 0.0
+    },
+    {
+     "eps": 0.05,
+     "status": "UNREADABLE",
+     "testable_fraction": 0.0
+    },
+    {
+     "eps": 0.1,
+     "status": "UNREADABLE",
+     "testable_fraction": 0.0
+    },
+    {
+     "eps": 0.2,
+     "status": "UNREADABLE",
+     "testable_fraction": 0.0
+    }
+   ],
+   "eps50": null,
+   "eps50_G4_family": null,
+   "p_G4_family": [
+    "UNREADABLE",
+    "UNREADABLE",
+    "UNREADABLE",
+    "UNREADABLE",
+    "UNREADABLE",
+    "UNREADABLE"
+   ]
+  },
+  "schedule 2/5 kappa=4": {
+   "curve": [
+    {
+     "eps": 0.0,
+     "status": "UNREADABLE",
+     "testable_fraction": 0.0
+    },
+    {
+     "eps": 0.01,
+     "status": "UNREADABLE",
+     "testable_fraction": 0.0
+    },
+    {
+     "eps": 0.02,
+     "status": "UNREADABLE",
+     "testable_fraction": 0.0
+    },
+    {
+     "eps": 0.05,
+     "status": "UNREADABLE",
+     "testable_fraction": 0.0
+    },
+    {
+     "eps": 0.1,
+     "status": "UNREADABLE",
+     "testable_fraction": 0.0
+    },
+    {
+     "eps": 0.2,
+     "status": "UNREADABLE",
+     "testable_fraction": 0.0
+    }
+   ],
+   "eps50": null,
+   "eps50_G4_family": null,
+   "p_G4_family": [
+    "UNREADABLE",
+    "UNREADABLE",
+    "UNREADABLE",
+    "UNREADABLE",
+    "UNREADABLE",
+    "UNREADABLE"
+   ]
+  }
+ },
+ "sensitivity_q995_vs_q99": {
+  "schedule 1/2 kappa=1": {
+   "0": {
+    "p_q995": 0.0,
+    "p_q99": 0.0,
+    "testable_fraction": 1.0
+   },
+   "0.01": {
+    "p_q995": 0.0,
+    "p_q99": 0.0,
+    "testable_fraction": 1.0
+   },
+   "0.02": {
+    "p_q995": 0.0025,
+    "p_q99": 0.005,
+    "testable_fraction": 1.0
+   },
+   "0.05": {
+    "p_q995": 0.0075,
+    "p_q99": 0.0225,
+    "testable_fraction": 1.0
+   },
+   "0.1": {
+    "p_q995": 0.3,
+    "p_q99": 0.3675,
+    "testable_fraction": 1.0
+   },
+   "0.2": {
+    "p_q995": 0.585,
+    "p_q99": 0.585,
+    "testable_fraction": 1.0
+   }
+  },
+  "schedule 1/2 kappa=4": {
+   "0": {
+    "p_q995": 0.005,
+    "p_q99": 0.005,
+    "testable_fraction": 1.0
+   },
+   "0.01": {
+    "p_q995": 0.0,
+    "p_q99": 0.0,
+    "testable_fraction": 1.0
+   },
+   "0.02": {
+    "p_q995": 0.0025,
+    "p_q99": 0.005,
+    "testable_fraction": 1.0
+   },
+   "0.05": {
+    "p_q995": 0.855,
+    "p_q99": 0.9,
+    "testable_fraction": 1.0
+   },
+   "0.1": {
+    "p_q995": 1.0,
+    "p_q99": 1.0,
+    "testable_fraction": 1.0
+   },
+   "0.2": {
+    "p_q995": 1.0,
+    "p_q99": 1.0,
+    "testable_fraction": 1.0
+   }
+  },
+  "schedule 1/3 kappa=1": {
+   "0": {
+    "p_q995": 0.0,
+    "p_q99": 0.0025,
+    "testable_fraction": 1.0
+   },
+   "0.01": {
+    "p_q995": 0.0025,
+    "p_q99": 0.0075,
+    "testable_fraction": 1.0
+   },
+   "0.02": {
+    "p_q995": 0.005,
+    "p_q99": 0.005,
+    "testable_fraction": 1.0
+   },
+   "0.05": {
+    "p_q995": 0.0,
+    "p_q99": 0.005,
+    "testable_fraction": 1.0
+   },
+   "0.1": {
+    "p_q995": 0.03,
+    "p_q99": 0.0625,
+    "testable_fraction": 1.0
+   },
+   "0.2": {
+    "p_q995": 0.56,
+    "p_q99": 0.565,
+    "testable_fraction": 1.0
+   }
+  },
+  "schedule 1/3 kappa=4": {
+   "0": {
+    "p_q995": 0.005,
+    "p_q99": 0.0075,
+    "testable_fraction": 1.0
+   },
+   "0.01": {
+    "p_q995": 0.0,
+    "p_q99": 0.0025,
+    "testable_fraction": 1.0
+   },
+   "0.02": {
+    "p_q995": 0.0025,
+    "p_q99": 0.0075,
+    "testable_fraction": 1.0
+   },
+   "0.05": {
+    "p_q995": 0.555,
+    "p_q99": 0.6425,
+    "testable_fraction": 1.0
+   },
+   "0.1": {
+    "p_q995": 0.925,
+    "p_q99": 0.925,
+    "testable_fraction": 1.0
+   },
+   "0.2": {
+    "p_q995": 1.0,
+    "p_q99": 1.0,
+    "testable_fraction": 1.0
+   }
+  },
+  "schedule 2/5 kappa=1": {
+   "0": {
+    "p_q995": 0.0,
+    "p_q99": 0.0,
+    "testable_fraction": 0.0
+   },
+   "0.01": {
+    "p_q995": 0.0,
+    "p_q99": 0.0,
+    "testable_fraction": 0.0
+   },
+   "0.02": {
+    "p_q995": 0.0,
+    "p_q99": 0.0,
+    "testable_fraction": 0.0
+   },
+   "0.05": {
+    "p_q995": 0.0,
+    "p_q99": 0.0,
+    "testable_fraction": 0.0
+   },
+   "0.1": {
+    "p_q995": 0.0,
+    "p_q99": 0.0,
+    "testable_fraction": 0.0
+   },
+   "0.2": {
+    "p_q995": 0.0,
+    "p_q99": 0.0,
+    "testable_fraction": 0.0
+   }
+  },
+  "schedule 2/5 kappa=4": {
+   "0": {
+    "p_q995": 0.0,
+    "p_q99": 0.0,
+    "testable_fraction": 0.0
+   },
+   "0.01": {
+    "p_q995": 0.0,
+    "p_q99": 0.0,
+    "testable_fraction": 0.0
+   },
+   "0.02": {
+    "p_q995": 0.0,
+    "p_q99": 0.0,
+    "testable_fraction": 0.0
+   },
+   "0.05": {
+    "p_q995": 0.0,
+    "p_q99": 0.0,
+    "testable_fraction": 0.0
+   },
+   "0.1": {
+    "p_q995": 0.0,
+    "p_q99": 0.0,
+    "testable_fraction": 0.0
+   },
+   "0.2": {
+    "p_q995": 0.0,
+    "p_q99": 0.0,
+    "testable_fraction": 0.0
+   }
+  }
+ },
+ "m_f0_consistent_with_family_detection": true,
+ "eps0": {
+  "detected": 4,
+  "n": 1600,
+  "wilson99_hi": 0.008364855662549402,
+  "passed": true
+ },
+ "passed": true,
+ "outcome": "PASS",
+ "environment": {
+  "python": "3.12.3",
+  "numpy": "2.4.4",
+  "scipy": "1.17.1",
+  "machine": "DESKTOP-VTRRUTO",
+  "cupy": "14.0.1"
+ }
+}

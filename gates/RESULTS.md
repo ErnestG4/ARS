@@ -135,4 +135,9 @@ Every FAIL or VOID is kept in `gates/results/sealed_fail/`, with its attribution
   - **G0.lock.D27 AGREE** (family level).
   - Pending: G0.jitter, G3, G4.family.D25 and G4.sched.D22 (2×); the A6 re-runs of the rate row at 2× and of N_min;
     G0.Fibonacci D29.
+  - **G4.sched.D22 AGREE.** At 2× replicates (400 per cell; threshold 1.4614 from G2.lock.D22.x2) it passes:
+    ε = 0 4/1,600 (Wilson 99% upper 0.0084), m_f0 consistent.
+    - The known limitation is **borderline**: 1/3 κ = 1 reaches 50% at ε₅₀ = 0.189 at 2× (the 1× run, threshold
+      1.4738, does not reach it by ε 0.2). The limitation stands as recorded and is threshold-sensitive at that
+      edge. κ = 4 ε₅₀: 1/2 0.0375, 1/3 0.047 (1× 0.038, 0.0463).
 

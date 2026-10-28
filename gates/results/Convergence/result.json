@@ -144,9 +144,13 @@
    "only_2x": []
   },
   "G4.sched.D22": {
-   "status": "PENDING",
-   "have_1x": true,
-   "have_2x": false
+   "status": "AGREE",
+   "outcome_1x": "PASS",
+   "outcome_2x": "PASS",
+   "rows_compared": 1,
+   "rows_differing": [],
+   "only_1x": [],
+   "only_2x": []
   }
  },
  "environment": {

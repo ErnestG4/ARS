@@ -1305,7 +1305,8 @@ Written before any run it governs; post hoc, fresh seeds.
   the rate negatives of N_min, G2.class.fresh (1× and 2×) and G2.rate.row (1× and 2×).
 - **D28 A5, A7, B1, B2:** fixed; tests flipped.
 - **Known limitation (Will):** under q99.5, weak κ = 1 locks at 1/3 do not reach 50% detection by ε = 0.2 on the
-  schedule. 2/5 is unreadable on the schedule (too few controls at Q_max = 14).
+  schedule. Borderline: at 2× replicates under that run's own threshold (1.4614) they reach it at
+  ε = 0.189. 2/5 is unreadable on the schedule (too few controls at Q_max = 14).
 
 - **D28 C1–C4 dispositions** (recorded before the seal; each states whether it touches H1).
   - **C1** (G1b reports C_unf = 0.0 as a measured worst deviation on its non-rigid inputs, where the unfolded

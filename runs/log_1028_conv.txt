@@ -1,0 +1,152 @@
+{
+ "G0.Poisson": {
+  "status": "AGREE",
+  "outcome_1x": "PASS",
+  "outcome_2x": "PASS",
+  "rows_compared": 2,
+  "rows_differing": [],
+  "only_1x": [],
+  "only_2x": []
+ },
+ "G0.picket": {
+  "status": "AGREE",
+  "outcome_1x": "PASS",
+  "outcome_2x": "PASS",
+  "rows_compared": 0,
+  "rows_differing": [],
+  "only_1x": [],
+  "only_2x": []
+ },
+ "G0.jitter": {
+  "status": "PENDING",
+  "have_1x": true,
+  "have_2x": false
+ },
+ "G0.Fibonacci": {
+  "status": "VOID",
+  "outcome_1x": "PASS",
+  "outcome_2x": "FAIL",
+  "rows_compared": 0,
+  "rows_differing": [],
+  "only_1x": [],
+  "only_2x": []
+ },
+ "G0.circle": {
+  "status": "AGREE",
+  "outcome_1x": "PASS",
+  "outcome_2x": "PASS",
+  "rows_compared": 6,
+  "rows_differing": [],
+  "only_1x": [],
+  "only_2x": []
+ },
+ "G0.lock": {
+  "status": "VOID",
+  "outcome_1x": "PASS",
+  "outcome_2x": "FAIL",
+  "rows_compared": 0,
+  "rows_differing": [],
+  "only_1x": [],
+  "only_2x": []
+ },
+ "G0.lock.D27": {
+  "status": "AGREE",
+  "outcome_1x": "PASS",
+  "outcome_2x": "PASS",
+  "rows_compared": 0,
+  "rows_differing": [],
+  "only_1x": [],
+  "only_2x": []
+ },
+ "G0.zeta-rigidity": {
+  "status": "AGREE",
+  "outcome_1x": "PASS",
+  "outcome_2x": "PASS",
+  "rows_compared": 1,
+  "rows_differing": [],
+  "only_1x": [],
+  "only_2x": []
+ },
+ "G0.Fibonacci-rigidity": {
+  "status": "AGREE",
+  "outcome_1x": "PASS",
+  "outcome_2x": "PASS",
+  "rows_compared": 0,
+  "rows_differing": [],
+  "only_1x": [],
+  "only_2x": []
+ },
+ "G1.units": {
+  "status": "AGREE",
+  "outcome_1x": "PASS",
+  "outcome_2x": "PASS",
+  "rows_compared": 0,
+  "rows_differing": [],
+  "only_1x": [],
+  "only_2x": []
+ },
+ "G1b.origin": {
+  "status": "AGREE",
+  "outcome_1x": "PASS",
+  "outcome_2x": "PASS",
+  "rows_compared": 3,
+  "rows_differing": [],
+  "only_1x": [],
+  "only_2x": []
+ },
+ "G3.regression": {
+  "status": "PENDING",
+  "have_1x": true,
+  "have_2x": false
+ },
+ "G2.class.fresh": {
+  "status": "AGREE",
+  "outcome_1x": "PASS",
+  "outcome_2x": "PASS",
+  "rows_compared": 5,
+  "rows_differing": [],
+  "only_1x": [],
+  "only_2x": []
+ },
+ "G2.rate.row": {
+  "status": "AGREE",
+  "outcome_1x": "PASS",
+  "outcome_2x": "PASS",
+  "rows_compared": 0,
+  "rows_differing": [],
+  "only_1x": [],
+  "only_2x": []
+ },
+ "G2.lock.D25": {
+  "status": "AGREE",
+  "outcome_1x": "PASS",
+  "outcome_2x": "PASS",
+  "rows_compared": 5,
+  "rows_differing": [],
+  "only_1x": [],
+  "only_2x": []
+ },
+ "G4.family.D25": {
+  "status": "PENDING",
+  "have_1x": true,
+  "have_2x": false
+ },
+ "G2.lock.D22": {
+  "status": "AGREE",
+  "outcome_1x": "PASS",
+  "outcome_2x": "PASS",
+  "rows_compared": 6,
+  "rows_differing": [],
+  "only_1x": [],
+  "only_2x": []
+ },
+ "G4.sched.D22": {
+  "status": "AGREE",
+  "outcome_1x": "PASS",
+  "outcome_2x": "PASS",
+  "rows_compared": 1,
+  "rows_differing": [],
+  "only_1x": [],
+  "only_2x": []
+ }
+} eeb5d3fd7527226596446e245ce537bd14bcc8c74eaa689bc335493b02a36ebc

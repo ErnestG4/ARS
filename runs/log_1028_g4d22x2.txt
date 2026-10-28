@@ -1,0 +1,20 @@
+576 chunks on 11 workers; threshold 1.4613933096107516
+chunks done 0
+chunks done 50
+chunks done 100
+chunks done 150
+chunks done 200
+chunks done 250
+chunks done 300
+chunks done 350
+chunks done 400
+chunks done 450
+chunks done 500
+chunks done 550
+PASS 91658829a78555c6ab503d3e0ca840007693bc865927f8011f65fdb6f914ad68
+schedule 1/2 kappa=1 eps50 0.17017543859649126 was 0.15000000000000002
+schedule 1/2 kappa=4 eps50 0.03750733137829912 was 0.03593220338983051
+schedule 1/3 kappa=1 eps50 0.18867924528301888 was 0.2
+schedule 1/3 kappa=4 eps50 0.04701357466063348 was 0.046216216216216216
+schedule 2/5 kappa=1 eps50 None was None
+schedule 2/5 kappa=4 eps50 None was None
