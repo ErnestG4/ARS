@@ -51,8 +51,8 @@
    "wilson99_hi": 0.006591015925822976,
    "passed": true,
    "counts": {
-    "REJECT": 14,
-    "Poisson": 986
+    "Poisson": 986,
+    "REJECT": 14
    }
   }
  },

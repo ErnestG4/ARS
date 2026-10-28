@@ -1,0 +1,6 @@
+gamma2 {'misclassified': 0, 'n': 1000, 'rate': 0.0, 'wilson99_hi': 0.006591015925822976, 'passed': True, 'counts': {'REJECT': 1000}}
+gamma4 {'misclassified': 0, 'n': 1000, 'rate': 0.0, 'wilson99_hi': 0.006591015925822976, 'passed': True, 'counts': {'REJECT': 1000}}
+hawkes0.5 {'misclassified': 0, 'n': 1000, 'rate': 0.0, 'wilson99_hi': 0.006591015925822976, 'passed': True, 'counts': {'REJECT': 1000}}
+hawkes0.8 {'misclassified': 0, 'n': 1000, 'rate': 0.0, 'wilson99_hi': 0.006591015925822976, 'passed': True, 'counts': {'REJECT': 1000}}
+rate {'misclassified': 0, 'n': 1000, 'rate': 0.0, 'wilson99_hi': 0.006591015925822976, 'passed': True, 'counts': {'Poisson': 986, 'REJECT': 14}}
+PASS 890ecaf6611b74d91290d03baf123bb17da4b67d71632f35cf2ebc90d8587afb

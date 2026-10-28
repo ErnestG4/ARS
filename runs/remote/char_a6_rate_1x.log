@@ -1,0 +1,2 @@
+segment calibration done
+{"gate": "G2.rate.row", "rule": "D21 (G2 rate row)", "N_min": 4000, "n_tr": 28, "f_lo": 0.08259386002427853, "n_segments_spec": 83, "qualifying_events": {"mean": 5018.568, "sd": 111.62224409139964, "min": 4597.0, "max": 5357.0}, "counts": {"Poisson": 994, "REJECT": 6}, "misclassified": 0, "underpowered": 0, "n": 1000, "wilson99_hi": 0.006591015925822976, "passed": true, "outcome": "PASS"} b9673fad3dc10de4022b722943fda9c8191ea62f5e293091d0de56987fd48342

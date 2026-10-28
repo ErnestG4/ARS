@@ -127,4 +127,12 @@ Every FAIL or VOID is kept in `gates/results/sealed_fail/`, with its attribution
   - C3: G3's clock row is 1 deterministic read standing for 200.
 - **Known limitation:** under q99.5, weak κ = 1 locks at 1/3 do not reach 50% detection by ε = 0.2 on the schedule;
   2/5 is unreadable on the schedule.
+- **2026-10-28 (late morning):**
+  - **G2.lock.D22 AGREE.** At 2× replicates (4,000 / 8,000) it passes with c\*_sched 1.4614, every row ≤ 51/8,000.
+  - **G2.class.fresh AGREE**, with both sizes from A6-fixed code (identical labels).
+  - **G2.rate.row:** the 1× A6 re-run passes with identical labels (994 Poisson, 6 REJECT). The pair is shown AGREE
+    against the pre-A6 2×; the A6 2× re-run is on char and the pair is re-compared when it lands.
+  - **G0.lock.D27 AGREE** (family level).
+  - Pending: G0.jitter, G3, G4.family.D25 and G4.sched.D22 (2×); the A6 re-runs of the rate row at 2× and of N_min;
+    G0.Fibonacci D29.
 

@@ -1,0 +1,99 @@
+{
+ "gate": "G2.lock.D22.x2",
+ "rule": "D22; D24 2x replicates",
+ "session": "session_754312389",
+ "quantile": 0.995,
+ "n_cal": 4000,
+ "n_val": 8000,
+ "diag_branch": "INTRINSIC",
+ "power_min": 0.99925,
+ "c_star": 1.482778653752956,
+ "calibrations": {
+  "0": {
+   "base": 20261041,
+   "q995": {
+    "poisson": 1.4100092247460458,
+    "gamma4": 1.35492845352879,
+    "loo": 1.4613933096107516
+   },
+   "c_star_sched": 1.4613933096107516,
+   "q99_descriptive": {
+    "poisson": 1.3292956103278468,
+    "gamma4": 1.3250557721303045,
+    "loo": 1.3822834538881847
+   },
+   "c_star_sched_at_q99": 1.3822834538881847
+  },
+  "1": {
+   "base": 20261042,
+   "q995": {
+    "poisson": 1.4166798942677292,
+    "gamma4": 1.4091688380520457,
+    "loo": 1.451181687016387
+   },
+   "c_star_sched": 1.451181687016387,
+   "q99_descriptive": {
+    "poisson": 1.3501218454300774,
+    "gamma4": 1.327382291708321,
+    "loo": 1.3681563982904863
+   },
+   "c_star_sched_at_q99": 1.3681563982904863
+  }
+ },
+ "validation": {
+  "poisson|cal0": {
+   "forbidden": 27,
+   "n": 8000,
+   "rate": 0.003375,
+   "wilson99_hi": 0.00550601751645863,
+   "passed": true
+  },
+  "gamma4|cal0": {
+   "forbidden": 20,
+   "n": 8000,
+   "rate": 0.0025,
+   "wilson99_hi": 0.00440772152234652,
+   "passed": true
+  },
+  "loo|cal0": {
+   "forbidden": 46,
+   "n": 8000,
+   "rate": 0.00575,
+   "wilson99_hi": 0.00837431294438614,
+   "passed": true
+  },
+  "poisson|cal1": {
+   "forbidden": 31,
+   "n": 8000,
+   "rate": 0.003875,
+   "wilson99_hi": 0.006121223535591017,
+   "passed": true
+  },
+  "gamma4|cal1": {
+   "forbidden": 21,
+   "n": 8000,
+   "rate": 0.002625,
+   "wilson99_hi": 0.004566656551956398,
+   "passed": true
+  },
+  "loo|cal1": {
+   "forbidden": 51,
+   "n": 8000,
+   "rate": 0.006375,
+   "wilson99_hi": 0.009111344752199213,
+   "passed": true
+  }
+ },
+ "c_star_sched": 1.4613933096107516,
+ "c_star_sched_at_q99": 1.3822834538881847,
+ "passed": true,
+ "outcome": "PASS",
+ "witness": "not re-run (size-independent)",
+ "environment": {
+  "python": "3.12.3",
+  "numpy": "2.4.4",
+  "scipy": "1.17.1",
+  "machine": "DESKTOP-VTRRUTO",
+  "cupy": "14.0.1"
+ }
+}
