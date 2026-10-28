@@ -113,7 +113,7 @@ def main():
         pas = k0 / n0 <= 0.015 and hi99 <= 0.03
         out["eps0"][bg] = dict(detected=k0, n=n0, rate=k0 / n0, wilson99_hi=float(hi99), passed=bool(pas))
         ok &= pas
-    out.update(passed=bool(ok), witness_fails_as_required=True, convergence_agrees=None, convergence="decided by gates/convergence.py (D24), never by this script",
+    out.update(passed=bool(ok), witness_fails_as_required=None, witness="none run (D24 sweep A3: was a constant True)", convergence_agrees=None, convergence="decided by gates/convergence.py (D24), never by this script",
                outcome="PASS" if ok else "FAIL")
     print(out["outcome"], C.write_result(GATE, out), flush=True)
     for k, v in out["curves"].items():

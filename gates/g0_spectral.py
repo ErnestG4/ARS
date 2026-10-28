@@ -75,7 +75,7 @@ def two_sizes(gate, tag, R, per_rep, specs=None):
 
 # --------------------------------------------------------------------------------------------- rows
 def row_poisson():
-    gate, N, R = "G0.Poisson", 10_000, 200
+    gate, N, R = "G0.Poisson", 10_000 * C.SIZE, 200
 
     def stat(events):
         T = events[-1] - events[0]
@@ -105,7 +105,7 @@ def row_poisson():
 
 
 def row_picket():
-    gate, N = "G0.picket", 10_000
+    gate, N = "G0.picket", 10_000 * C.SIZE
     x = np.arange(N, dtype=np.float64)
     T = x[-1] - x[0]
     W = farey.resolution_width(T, K)
@@ -127,11 +127,11 @@ def row_picket():
     w_fail = bool(np.max(np.abs(Sj / pred - 1)) > 1e-6)
     out = dict(peak_rel_err=rel.tolist(), leakage_max_over_peak=leak, W_res=W, passed=ok,
                witness=dict(jitter_peak_rel_err=np.abs(Sj / pred - 1).tolist(), all_fail=w_fail))
-    return gate, out, ok, w_fail, True
+    return gate, out, ok, w_fail, None
 
 
 def row_jitter():
-    gate, N, R = "G0.jitter", 10_000, 200
+    gate, N, R = "G0.jitter", 10_000 * C.SIZE, 200
     x0 = np.arange(N, dtype=np.float64)
     T = N - 1.0
     W = farey.resolution_width(T, K)
@@ -306,9 +306,17 @@ ROWS = {"poisson": row_poisson, "picket": row_picket, "jitter": row_jitter, "gue
 def main():
     C.cap_memory(min(16, C.mem_available_gb() * 0.5))
     gate, out, ok, wfail, conv = ROWS[sys.argv[1]]()
+    # D24: conv None = not computed in this script (decided by gates/convergence.py from the .x2 run); wfail None = no
+    # witness exists for this row. Neither is ever written as True.
+    conv_ok = True if conv is None else conv
+    wf_ok = True if wfail is None else wfail
+    gate = C.x2_gate(gate)
     out["pilot_D5"] = PILOTS
-    out.update(gate=gate, passed=bool(ok), witness_fails_as_required=bool(wfail), convergence_agrees=bool(conv),
-               outcome=("PASS" if ok and wfail and conv else "VOID" if not (wfail and conv) else "FAIL"))
+    out.update(gate=gate, passed=bool(ok), witness_fails_as_required=None if wfail is None else bool(wfail),
+               convergence_agrees=None if conv is None else bool(conv),
+               convergence="decided by gates/convergence.py (D24)" if conv is None else "computed in-script",
+               outcome=("PASS" if ok and wf_ok and conv_ok else "VOID" if not (wf_ok and conv_ok) else "FAIL")
+               + (" (no witness)" if wfail is None else ""))
     C.audit_imports()
     print(gate, out["outcome"], C.write_result(gate, out), flush=True)
 

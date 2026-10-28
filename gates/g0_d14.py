@@ -21,7 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import common as C  # noqa: E402
 from engine import contrast, refs, rigidity, sf  # noqa: E402
 
-N_LOCK = 20_000
+N_LOCK = 20_000 * C.SIZE
 
 
 def lock_train(r, with_lock=True, validation=False):
@@ -60,7 +60,7 @@ def row_lock():
                red_path_background_only=dict(max_Ch=bg["max_Ch"], argmax=bg["argmax"], not_detected=bool(red_ok)),
                unfolded=dict(refused=refused, reason=why, rigidity=rigidity.rigidity(t, 1.0)))
     ok = bool(detected)
-    return gate, out, ok, bool(red_ok and refused), True
+    return gate, out, ok, bool(red_ok and refused), None
 
 
 def zeta_zeros(n):
@@ -82,7 +82,7 @@ def n_smooth(T):
 
 def row_zeta():
     gate = "G0.zeta-rigidity"
-    z, h = zeta_zeros(2000)
+    z, h = zeta_zeros(2000 * C.SIZE)
     k = np.arange(1, z.size + 1)
     resid = k - n_smooth(z)                               # = S(gamma_k+) on a complete list; mean 1/2
     win = np.array([resid[i:i + 50].mean() for i in range(0, z.size - 49)])
@@ -95,17 +95,18 @@ def row_zeta():
     bins = [(a, a + 0.1) for a in np.round(np.arange(0.1, 2.0, 0.1), 3)]
     out = dict(zeros_sha256=h, n=int(z.size), completeness_A3=dict(passed=complete, window_mean_range=[float(win.min()), float(win.max())]),
                rigidity=rig, S_binned_reported=[(a, float(S[(f >= a) & (f < b)].mean())) for a, b in bins])
-    return gate, out, bool(rig["passes"] and complete), True, True
+    out["witness"] = "none: this row has no must-fail witness (D24 sweep A2; was reported as True)"
+    return gate, out, bool(rig["passes"] and complete), None, None
 
 
 def row_fibonacci():
     gate = "G0.Fibonacci-rigidity"
     rho = (refs.TAU + 2) / 5
-    x = refs.fibonacci_points(10_000 / rho) * rho
+    x = refs.fibonacci_points(10_000 * C.SIZE / rho) * rho
     rig = rigidity.rigidity(x, 2.0)
     w = rigidity.rigidity(lock_train(0), 2.0)
     out = dict(rigidity=rig, witness=dict(train="planted-lock Poisson", rigidity=w, all_fail=not w["passes"]))
-    return gate, out, bool(rig["passes"]), bool(not w["passes"]), True
+    return gate, out, bool(rig["passes"]), bool(not w["passes"]), None
 
 
 ROWS = {"lock": row_lock, "zeta": row_zeta, "fibonacci": row_fibonacci}
@@ -114,8 +115,16 @@ ROWS = {"lock": row_lock, "zeta": row_zeta, "fibonacci": row_fibonacci}
 def main():
     C.cap_memory(min(16, C.mem_available_gb() * 0.5))
     gate, out, ok, wfail, conv = ROWS[sys.argv[1]]()
-    out.update(gate=gate, passed=bool(ok), witness_fails_as_required=bool(wfail), convergence_agrees=bool(conv),
-               outcome=("PASS" if ok and wfail and conv else "VOID" if not (wfail and conv) else "FAIL"))
+    # D24: conv None = not computed in this script (decided by gates/convergence.py from the .x2 run); wfail None = no
+    # witness exists for this row. Neither is ever written as True.
+    conv_ok = True if conv is None else conv
+    wf_ok = True if wfail is None else wfail
+    gate = C.x2_gate(gate)
+    out.update(gate=gate, passed=bool(ok), witness_fails_as_required=None if wfail is None else bool(wfail),
+               convergence_agrees=None if conv is None else bool(conv),
+               convergence="decided by gates/convergence.py (D24)" if conv is None else "computed in-script",
+               outcome=("PASS" if ok and wf_ok and conv_ok else "VOID" if not (wf_ok and conv_ok) else "FAIL")
+               + (" (no witness)" if wfail is None else ""))
     C.audit_imports()
     print(gate, out["outcome"], C.write_result(gate, out), flush=True)
     print(json.dumps({k: v for k, v in out.items() if k not in ("S_binned_reported",)}, default=float)[:1500])

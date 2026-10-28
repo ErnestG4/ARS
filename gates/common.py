@@ -50,7 +50,7 @@ X2_SEED_SHIFT = 1000
 
 
 def x2_gate(name):
-    return name + ".x2" if X2 else name
+    return name + ".x2" if X2 and not name.endswith(".x2") else name
 
 
 def rng(gate, *words, validation=False, base=None):
@@ -114,7 +114,7 @@ class Checkpoint:
     """Per-chunk results on disk; a rerun skips finished chunks, so resume is byte-identical."""
 
     def __init__(self, gate, tag):
-        self.dir = RESULTS / gate / "chunks" / tag
+        self.dir = RESULTS / x2_gate(gate) / "chunks" / tag      # D24: a 2x run never reuses 1x chunks
         self.dir.mkdir(parents=True, exist_ok=True)
 
     def run(self, n_chunks, fn):

@@ -59,7 +59,7 @@ def _peak_test(x, rho, peaks, n_top=10):
 def row_fibonacci():
     gate = "G0.Fibonacci"
     rho = (refs.TAU + 2) / 5
-    x = refs.fibonacci_points(10_000 / rho)
+    x = refs.fibonacci_points(10_000 * C.SIZE / rho)
     peaks = refs.fibonacci_peaks(2 * rho)
     k, rm, rp, T = _peak_test(x, rho, peaks)
     rel_err = np.abs(rm / rp - 1)
@@ -130,7 +130,7 @@ def row_fibonacci():
                n_local_max=len(loc), ratio_measured_over_coherent=[min(ratios or [0]), max(ratios or [0])],
                unexplained_under_D2b=unexplained_d2b[:20],
                witness=dict(rel_err=np.abs(rmw / rpw - 1).tolist(), all_fail=w_fail))
-    return gate, out, ok, w_fail, True
+    return gate, out, ok, w_fail, None
 
 
 def circle_events(p, q, N, kappa=0.9):
@@ -197,7 +197,7 @@ def row_circle():
     gate, out, ok_all = "G0.circle", {}, True
     data = {}
     for p, q in ((1, 2), (2, 3), (3, 5)):
-        t, Om, edges = circle_events(p, q, 10_000)
+        t, Om, edges = circle_events(p, q, 10_000 * C.SIZE)
         data[(p, q)] = t
         phys_lines = [m / q for m in range(1, 2 * q + 1)]
         okp, rp = _lines_test(t, phys_lines, 2.0)
@@ -210,7 +210,7 @@ def row_circle():
         print(gate, p, q, okp, oku, flush=True)
     okw, rw = _lines_test(data[(1, 2)], [m / 3 for m in range(1, 7)], 2.0)
     out["witness"] = dict(data="1/2", prediction="2/3 physical lines", passes=okw, all_fail=not okw, **rw)
-    return gate, out, ok_all, not okw, True
+    return gate, out, ok_all, not okw, None
 
 
 ROWS = {"coe": row_coe, "fibonacci": row_fibonacci, "circle": row_circle}
@@ -219,8 +219,16 @@ ROWS = {"coe": row_coe, "fibonacci": row_fibonacci, "circle": row_circle}
 def main():
     C.cap_memory(min(16, C.mem_available_gb() * 0.5))
     gate, out, ok, wfail, conv = ROWS[sys.argv[1]]()
-    out.update(gate=gate, passed=bool(ok), witness_fails_as_required=bool(wfail), convergence_agrees=bool(conv),
-               outcome=("PASS" if ok and wfail and conv else "VOID" if not (wfail and conv) else "FAIL"))
+    # D24: conv None = not computed in this script (decided by gates/convergence.py from the .x2 run); wfail None = no
+    # witness exists for this row. Neither is ever written as True.
+    conv_ok = True if conv is None else conv
+    wf_ok = True if wfail is None else wfail
+    gate = C.x2_gate(gate)
+    out.update(gate=gate, passed=bool(ok), witness_fails_as_required=None if wfail is None else bool(wfail),
+               convergence_agrees=None if conv is None else bool(conv),
+               convergence="decided by gates/convergence.py (D24)" if conv is None else "computed in-script",
+               outcome=("PASS" if ok and wf_ok and conv_ok else "VOID" if not (wf_ok and conv_ok) else "FAIL")
+               + (" (no witness)" if wfail is None else ""))
     C.audit_imports()
     print(gate, out["outcome"], C.write_result(gate, out), flush=True)
 

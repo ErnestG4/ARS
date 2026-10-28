@@ -10,7 +10,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import common as C  # noqa: E402
 
-PAIRS = ["G1.units", "G1b.origin", "G3.regression", "G2.class.fresh", "G2.rate.row", "G2.lock.fresh", "G4.family",
+PAIRS = ["G0.Poisson", "G0.picket", "G0.jitter", "G0.Fibonacci", "G0.circle", "G0.lock", "G0.zeta-rigidity",
+         "G0.Fibonacci-rigidity", "G1.units", "G1b.origin", "G3.regression", "G2.class.fresh", "G2.rate.row", "G2.lock.fresh", "G4.family",
          "G2.lock.D22", "G4.sched.D22"]
 
 
