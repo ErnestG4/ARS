@@ -1285,3 +1285,13 @@ Written before any run it governs; post hoc, fresh seeds.
 - **82fac631** is classified a 34d-type defect (`sweep/CORRECTIONS.jsonl`; ledger flag
   F34d_82fac631_subsample_retraction, SESSION). The catalogue rows that called it a fix are left as written and
   superseded by the record.
+
+**D24 sweep: reproducing tests** (`gates/tests/test_uncomputed.py`; table in `gates/tests/RESULTS_uncomputed.md`).
+- One test per finding reproduces the defect on the code that produced the committed results (93ec735).
+- Companions show the live state:
+  - **fixed:** A1 (the six G0 rows), A2 (zeta witness), A3 (both G4 scripts), A4 (G1–G4 convergence);
+  - **still present, strict xfail:** A5 (UNDERPOWERED check built from constants), A6 (lattice detector hard-coded
+    silent on segmented reads; conservative for the pass rule), A7 (G4 passes vacuously on an all-UNREADABLE
+    background), B1 ("witness did not fire" skips D15's v2 clause), B2 (G4.sensitivity PASS over a partial
+    background list), C1–C4.
+- Suite: 51 passed, 9 xfailed (2026-10-28, with the thinning test).
