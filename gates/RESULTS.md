@@ -106,3 +106,11 @@ Every FAIL or VOID is kept in `gates/results/sealed_fail/`, with its attribution
 - Pending: G0.jitter (2×; G0.lock's fixed-code 1× is PASS); G3, D22 and both
   schedule pairs; the D25 battery and the G4 stationary pair.
 
+## D28 dispositions and known limitations (2026-10-28, Will)
+- **Fixed:** A5, A6 (segmented lattice detector computed; affected rate negatives re-run), A7, B1 and B2.
+- **C1–C4:** dispositions in ENGINE_V2_SPEC D28. None touches H1.
+  - C1: G1b's C_unf = 0.0 on non-rigid inputs is N/A, not measured.
+  - C3: G3's clock row is 1 deterministic read standing for 200.
+- **Known limitation:** under q99.5, weak κ = 1 locks at 1/3 do not reach 50% detection by ε = 0.2 on the schedule;
+  2/5 is unreadable on the schedule.
+

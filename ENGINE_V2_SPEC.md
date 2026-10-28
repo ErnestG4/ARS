@@ -1307,3 +1307,24 @@ Written before any run it governs; post hoc, fresh seeds.
 - **Known limitation (Will):** under q99.5, weak κ = 1 locks at 1/3 do not reach 50% detection by ε = 0.2 on the
   schedule. 2/5 is unreadable on the schedule (too few controls at Q_max = 14).
 
+- **D28 C1–C4 dispositions** (recorded before the seal; each states whether it touches H1).
+  - **C1** (G1b reports C_unf = 0.0 as a measured worst deviation on its non-rigid inputs, where the unfolded
+    contrast is never computed).
+    - **Does not touch H1.** H1 reads no unfolded-mode contrast (its arms are spacing KS, PSTH spacings and D16
+      template distances).
+    - Disposition: the 0.0 is N/A, not a measurement. G1b's committed 1× and 2× results are annotated to that effect.
+      The translation clause is graded on the rigid input only, where it was computed (3.4e−14).
+  - **C2** (G0.jitter's peaks_pass would be vacuously true if no Bragg peak qualified).
+    - **Does not touch H1.**
+    - Not triggered: every σ in the committed 1× result has 1–2 peak rows. Disposition: recorded. A vacuous case will
+      be reported as None on any future run.
+  - **C3** (G3's clock validation is one deterministic read reported as LATTICE 200/200).
+    - **Does not touch H1.** H1 uses no G3 label.
+    - Disposition: the result is read as "1 deterministic read (LATTICE) standing for 200 identical inputs". RESULTS.md
+      says so. The GUE and Poisson rows are real 200-replicate reads.
+  - **C4** (the ledger upgrades the 24 sampled claims' grades to SESSION when TRACE_AGREEMENT.md exists, without
+    reading it).
+    - **Does not touch H1's read.** H1's rule reads no ledger grade; the ledger records H1's status (re-scoped)
+      separately.
+    - Disposition: recorded as a ledger construction note. The upgrade's intent is documented in
+      TRACE_AGREEMENT.md. A content-keyed upgrade is queued for the Task 2 follow-up; it is not a seal blocker.
