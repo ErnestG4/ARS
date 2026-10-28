@@ -1,0 +1,1290 @@
+{
+ "gate": "G4.family.D25",
+ "rule": "D25",
+ "session": "session_754312389",
+ "c_star": 1.4929127818023247,
+ "c_star_sched": null,
+ "curves": {
+  "poisson 1/2 kappa=1": {
+   "curve": [
+    {
+     "eps": 0.0,
+     "detected": 0,
+     "n": 200,
+     "p": 0.0,
+     "wilson95": [
+      0.0,
+      0.018845326668962936
+     ],
+     "fundamental_is_f0": 0.0,
+     "testable_fraction": 1.0
+    },
+    {
+     "eps": 0.01,
+     "detected": 0,
+     "n": 200,
+     "p": 0.0,
+     "wilson95": [
+      0.0,
+      0.018845326668962936
+     ],
+     "fundamental_is_f0": 0.0,
+     "testable_fraction": 1.0
+    },
+    {
+     "eps": 0.02,
+     "detected": 0,
+     "n": 200,
+     "p": 0.0,
+     "wilson95": [
+      0.0,
+      0.018845326668962936
+     ],
+     "fundamental_is_f0": 0.0,
+     "testable_fraction": 1.0
+    },
+    {
+     "eps": 0.05,
+     "detected": 0,
+     "n": 200,
+     "p": 0.0,
+     "wilson95": [
+      0.0,
+      0.018845326668962936
+     ],
+     "fundamental_is_f0": 0.0,
+     "testable_fraction": 1.0
+    },
+    {
+     "eps": 0.1,
+     "detected": 41,
+     "n": 200,
+     "p": 0.205,
+     "wilson95": [
+      0.1548617616890618,
+      0.2662569810456263
+     ],
+     "fundamental_is_f0": 0.205,
+     "testable_fraction": 1.0
+    },
+    {
+     "eps": 0.2,
+     "detected": 199,
+     "n": 200,
+     "p": 0.995,
+     "wilson95": [
+      0.972226295303572,
+      0.9991168312941546
+     ],
+     "fundamental_is_f0": 0.975,
+     "testable_fraction": 1.0
+    }
+   ],
+   "eps50": 0.13734177215189874,
+   "monotone": true
+  },
+  "poisson 1/2 kappa=4": {
+   "curve": [
+    {
+     "eps": 0.0,
+     "detected": 0,
+     "n": 200,
+     "p": 0.0,
+     "wilson95": [
+      0.0,
+      0.018845326668962936
+     ],
+     "fundamental_is_f0": 0.0,
+     "testable_fraction": 1.0
+    },
+    {
+     "eps": 0.01,
+     "detected": 0,
+     "n": 200,
+     "p": 0.0,
+     "wilson95": [
+      0.0,
+      0.018845326668962936
+     ],
+     "fundamental_is_f0": 0.0,
+     "testable_fraction": 1.0
+    },
+    {
+     "eps": 0.02,
+     "detected": 0,
+     "n": 200,
+     "p": 0.0,
+     "wilson95": [
+      0.0,
+      0.018845326668962936
+     ],
+     "fundamental_is_f0": 0.0,
+     "testable_fraction": 1.0
+    },
+    {
+     "eps": 0.05,
+     "detected": 185,
+     "n": 200,
+     "p": 0.925,
+     "wilson95": [
+      0.8799563893397121,
+      0.9540250829916695
+     ],
+     "fundamental_is_f0": 0.92,
+     "testable_fraction": 1.0
+    },
+    {
+     "eps": 0.1,
+     "detected": 200,
+     "n": 200,
+     "p": 1.0,
+     "wilson95": [
+      0.9811546733310369,
+      0.9999999999999999
+     ],
+     "fundamental_is_f0": 0.79,
+     "testable_fraction": 1.0
+    },
+    {
+     "eps": 0.2,
+     "detected": 200,
+     "n": 200,
+     "p": 1.0,
+     "wilson95": [
+      0.9811546733310369,
+      0.9999999999999999
+     ],
+     "fundamental_is_f0": 0.705,
+     "testable_fraction": 1.0
+    }
+   ],
+   "eps50": 0.036216216216216214,
+   "monotone": true
+  },
+  "poisson 1/3 kappa=1": {
+   "curve": [
+    {
+     "eps": 0.0,
+     "detected": 0,
+     "n": 200,
+     "p": 0.0,
+     "wilson95": [
+      0.0,
+      0.018845326668962936
+     ],
+     "fundamental_is_f0": 0.0,
+     "testable_fraction": 1.0
+    },
+    {
+     "eps": 0.01,
+     "detected": 0,
+     "n": 200,
+     "p": 0.0,
+     "wilson95": [
+      0.0,
+      0.018845326668962936
+     ],
+     "fundamental_is_f0": 0.0,
+     "testable_fraction": 1.0
+    },
+    {
+     "eps": 0.02,
+     "detected": 0,
+     "n": 200,
+     "p": 0.0,
+     "wilson95": [
+      0.0,
+      0.018845326668962936
+     ],
+     "fundamental_is_f0": 0.0,
+     "testable_fraction": 1.0
+    },
+    {
+     "eps": 0.05,
+     "detected": 0,
+     "n": 200,
+     "p": 0.0,
+     "wilson95": [
+      0.0,
+      0.018845326668962936
+     ],
+     "fundamental_is_f0": 0.0,
+     "testable_fraction": 1.0
+    },
+    {
+     "eps": 0.1,
+     "detected": 0,
+     "n": 200,
+     "p": 0.0,
+     "wilson95": [
+      0.0,
+      0.018845326668962936
+     ],
+     "fundamental_is_f0": 0.0,
+     "testable_fraction": 1.0
+    },
+    {
+     "eps": 0.2,
+     "detected": 92,
+     "n": 200,
+     "p": 0.46,
+     "wilson95": [
+      0.39233051748177505,
+      0.529177108651742
+     ],
+     "fundamental_is_f0": 0.385,
+     "testable_fraction": 1.0
+    }
+   ],
+   "eps50": null,
+   "monotone": true
+  },
+  "poisson 1/3 kappa=4": {
+   "curve": [
+    {
+     "eps": 0.0,
+     "detected": 0,
+     "n": 200,
+     "p": 0.0,
+     "wilson95": [
+      0.0,
+      0.018845326668962936
+     ],
+     "fundamental_is_f0": 0.0,
+     "testable_fraction": 1.0
+    },
+    {
+     "eps": 0.01,
+     "detected": 0,
+     "n": 200,
+     "p": 0.0,
+     "wilson95": [
+      0.0,
+      0.018845326668962936
+     ],
+     "fundamental_is_f0": 0.0,
+     "testable_fraction": 1.0
+    },
+    {
+     "eps": 0.02,
+     "detected": 0,
+     "n": 200,
+     "p": 0.0,
+     "wilson95": [
+      0.0,
+      0.018845326668962936
+     ],
+     "fundamental_is_f0": 0.0,
+     "testable_fraction": 1.0
+    },
+    {
+     "eps": 0.05,
+     "detected": 97,
+     "n": 200,
+     "p": 0.485,
+     "wilson95": [
+      0.4166738511921625,
+      0.5538915086079063
+     ],
+     "fundamental_is_f0": 0.24,
+     "testable_fraction": 1.0
+    },
+    {
+     "eps": 0.1,
+     "detected": 200,
+     "n": 200,
+     "p": 1.0,
+     "wilson95": [
+      0.9811546733310369,
+      0.9999999999999999
+     ],
+     "fundamental_is_f0": 0.75,
+     "testable_fraction": 1.0
+    },
+    {
+     "eps": 0.2,
+     "detected": 200,
+     "n": 200,
+     "p": 1.0,
+     "wilson95": [
+      0.9811546733310369,
+      0.9999999999999999
+     ],
+     "fundamental_is_f0": 0.7,
+     "testable_fraction": 1.0
+    }
+   ],
+   "eps50": 0.05145631067961166,
+   "monotone": true
+  },
+  "poisson 2/5 kappa=1": {
+   "curve": [
+    {
+     "eps": 0.0,
+     "detected": 0,
+     "n": 200,
+     "p": 0.0,
+     "wilson95": [
+      0.0,
+      0.018845326668962936
+     ],
+     "fundamental_is_f0": 0.0,
+     "testable_fraction": 1.0
+    },
+    {
+     "eps": 0.01,
+     "detected": 0,
+     "n": 200,
+     "p": 0.0,
+     "wilson95": [
+      0.0,
+      0.018845326668962936
+     ],
+     "fundamental_is_f0": 0.0,
+     "testable_fraction": 1.0
+    },
+    {
+     "eps": 0.02,
+     "detected": 0,
+     "n": 200,
+     "p": 0.0,
+     "wilson95": [
+      0.0,
+      0.018845326668962936
+     ],
+     "fundamental_is_f0": 0.0,
+     "testable_fraction": 1.0
+    },
+    {
+     "eps": 0.05,
+     "detected": 0,
+     "n": 200,
+     "p": 0.0,
+     "wilson95": [
+      0.0,
+      0.018845326668962936
+     ],
+     "fundamental_is_f0": 0.0,
+     "testable_fraction": 1.0
+    },
+    {
+     "eps": 0.1,
+     "detected": 39,
+     "n": 200,
+     "p": 0.195,
+     "wilson95": [
+      0.1460552050050192,
+      0.2554404442630482
+     ],
+     "fundamental_is_f0": 0.195,
+     "testable_fraction": 1.0
+    },
+    {
+     "eps": 0.2,
+     "detected": 197,
+     "n": 200,
+     "p": 0.985,
+     "wilson95": [
+      0.9568342708846106,
+      0.9948857622464952
+     ],
+     "fundamental_is_f0": 0.98,
+     "testable_fraction": 1.0
+    }
+   ],
+   "eps50": 0.13860759493670888,
+   "monotone": true
+  },
+  "poisson 2/5 kappa=4": {
+   "curve": [
+    {
+     "eps": 0.0,
+     "detected": 0,
+     "n": 200,
+     "p": 0.0,
+     "wilson95": [
+      0.0,
+      0.018845326668962936
+     ],
+     "fundamental_is_f0": 0.0,
+     "testable_fraction": 1.0
+    },
+    {
+     "eps": 0.01,
+     "detected": 0,
+     "n": 200,
+     "p": 0.0,
+     "wilson95": [
+      0.0,
+      0.018845326668962936
+     ],
+     "fundamental_is_f0": 0.0,
+     "testable_fraction": 1.0
+    },
+    {
+     "eps": 0.02,
+     "detected": 0,
+     "n": 200,
+     "p": 0.0,
+     "wilson95": [
+      0.0,
+      0.018845326668962936
+     ],
+     "fundamental_is_f0": 0.0,
+     "testable_fraction": 1.0
+    },
+    {
+     "eps": 0.05,
+     "detected": 183,
+     "n": 200,
+     "p": 0.915,
+     "wilson95": [
+      0.8681041288487654,
+      0.9462542500159954
+     ],
+     "fundamental_is_f0": 0.915,
+     "testable_fraction": 1.0
+    },
+    {
+     "eps": 0.1,
+     "detected": 200,
+     "n": 200,
+     "p": 1.0,
+     "wilson95": [
+      0.9811546733310369,
+      0.9999999999999999
+     ],
+     "fundamental_is_f0": 0.73,
+     "testable_fraction": 1.0
+    },
+    {
+     "eps": 0.2,
+     "detected": 200,
+     "n": 200,
+     "p": 1.0,
+     "wilson95": [
+      0.9811546733310369,
+      0.9999999999999999
+     ],
+     "fundamental_is_f0": 0.69,
+     "testable_fraction": 1.0
+    }
+   ],
+   "eps50": 0.03639344262295082,
+   "monotone": true
+  },
+  "gamma4 1/2 kappa=1": {
+   "curve": [
+    {
+     "eps": 0.0,
+     "detected": 0,
+     "n": 200,
+     "p": 0.0,
+     "wilson95": [
+      0.0,
+      0.018845326668962936
+     ],
+     "fundamental_is_f0": 0.0,
+     "testable_fraction": 1.0
+    },
+    {
+     "eps": 0.01,
+     "detected": 0,
+     "n": 200,
+     "p": 0.0,
+     "wilson95": [
+      0.0,
+      0.018845326668962936
+     ],
+     "fundamental_is_f0": 0.0,
+     "testable_fraction": 1.0
+    },
+    {
+     "eps": 0.02,
+     "detected": 0,
+     "n": 200,
+     "p": 0.0,
+     "wilson95": [
+      0.0,
+      0.018845326668962936
+     ],
+     "fundamental_is_f0": 0.0,
+     "testable_fraction": 1.0
+    },
+    {
+     "eps": 0.05,
+     "detected": 2,
+     "n": 200,
+     "p": 0.01,
+     "wilson95": [
+      0.00274665810884896,
+      0.035721762026734716
+     ],
+     "fundamental_is_f0": 0.01,
+     "testable_fraction": 1.0
+    },
+    {
+     "eps": 0.1,
+     "detected": 130,
+     "n": 200,
+     "p": 0.65,
+     "wilson95": [
+      0.5816346428084853,
+      0.7127117591908259
+     ],
+     "fundamental_is_f0": 0.65,
+     "testable_fraction": 1.0
+    },
+    {
+     "eps": 0.2,
+     "detected": 200,
+     "n": 200,
+     "p": 1.0,
+     "wilson95": [
+      0.9811546733310369,
+      0.9999999999999999
+     ],
+     "fundamental_is_f0": 0.945,
+     "testable_fraction": 1.0
+    }
+   ],
+   "eps50": 0.08828125,
+   "monotone": true
+  },
+  "gamma4 1/2 kappa=4": {
+   "curve": [
+    {
+     "eps": 0.0,
+     "detected": 0,
+     "n": 200,
+     "p": 0.0,
+     "wilson95": [
+      0.0,
+      0.018845326668962936
+     ],
+     "fundamental_is_f0": 0.0,
+     "testable_fraction": 1.0
+    },
+    {
+     "eps": 0.01,
+     "detected": 0,
+     "n": 200,
+     "p": 0.0,
+     "wilson95": [
+      0.0,
+      0.018845326668962936
+     ],
+     "fundamental_is_f0": 0.0,
+     "testable_fraction": 1.0
+    },
+    {
+     "eps": 0.02,
+     "detected": 2,
+     "n": 200,
+     "p": 0.01,
+     "wilson95": [
+      0.00274665810884896,
+      0.035721762026734716
+     ],
+     "fundamental_is_f0": 0.01,
+     "testable_fraction": 1.0
+    },
+    {
+     "eps": 0.05,
+     "detected": 200,
+     "n": 200,
+     "p": 1.0,
+     "wilson95": [
+      0.9811546733310369,
+      0.9999999999999999
+     ],
+     "fundamental_is_f0": 0.995,
+     "testable_fraction": 1.0
+    },
+    {
+     "eps": 0.1,
+     "detected": 200,
+     "n": 200,
+     "p": 1.0,
+     "wilson95": [
+      0.9811546733310369,
+      0.9999999999999999
+     ],
+     "fundamental_is_f0": 0.78,
+     "testable_fraction": 1.0
+    },
+    {
+     "eps": 0.2,
+     "detected": 200,
+     "n": 200,
+     "p": 1.0,
+     "wilson95": [
+      0.9811546733310369,
+      0.9999999999999999
+     ],
+     "fundamental_is_f0": 0.67,
+     "testable_fraction": 1.0
+    }
+   ],
+   "eps50": 0.03484848484848485,
+   "monotone": true
+  },
+  "gamma4 1/3 kappa=1": {
+   "curve": [
+    {
+     "eps": 0.0,
+     "detected": 0,
+     "n": 200,
+     "p": 0.0,
+     "wilson95": [
+      0.0,
+      0.018845326668962936
+     ],
+     "fundamental_is_f0": 0.0,
+     "testable_fraction": 1.0
+    },
+    {
+     "eps": 0.01,
+     "detected": 0,
+     "n": 200,
+     "p": 0.0,
+     "wilson95": [
+      0.0,
+      0.018845326668962936
+     ],
+     "fundamental_is_f0": 0.0,
+     "testable_fraction": 1.0
+    },
+    {
+     "eps": 0.02,
+     "detected": 0,
+     "n": 200,
+     "p": 0.0,
+     "wilson95": [
+      0.0,
+      0.018845326668962936
+     ],
+     "fundamental_is_f0": 0.0,
+     "testable_fraction": 1.0
+    },
+    {
+     "eps": 0.05,
+     "detected": 0,
+     "n": 200,
+     "p": 0.0,
+     "wilson95": [
+      0.0,
+      0.018845326668962936
+     ],
+     "fundamental_is_f0": 0.0,
+     "testable_fraction": 1.0
+    },
+    {
+     "eps": 0.1,
+     "detected": 10,
+     "n": 200,
+     "p": 0.05,
+     "wilson95": [
+      0.027382645473457017,
+      0.08957814852860962
+     ],
+     "fundamental_is_f0": 0.05,
+     "testable_fraction": 1.0
+    },
+    {
+     "eps": 0.2,
+     "detected": 131,
+     "n": 200,
+     "p": 0.655,
+     "wilson95": [
+      0.5867558920387631,
+      0.7174020566938585
+     ],
+     "fundamental_is_f0": 0.475,
+     "testable_fraction": 1.0
+    }
+   ],
+   "eps50": 0.1743801652892562,
+   "monotone": true
+  },
+  "gamma4 1/3 kappa=4": {
+   "curve": [
+    {
+     "eps": 0.0,
+     "detected": 0,
+     "n": 200,
+     "p": 0.0,
+     "wilson95": [
+      0.0,
+      0.018845326668962936
+     ],
+     "fundamental_is_f0": 0.0,
+     "testable_fraction": 1.0
+    },
+    {
+     "eps": 0.01,
+     "detected": 0,
+     "n": 200,
+     "p": 0.0,
+     "wilson95": [
+      0.0,
+      0.018845326668962936
+     ],
+     "fundamental_is_f0": 0.0,
+     "testable_fraction": 1.0
+    },
+    {
+     "eps": 0.02,
+     "detected": 2,
+     "n": 200,
+     "p": 0.01,
+     "wilson95": [
+      0.00274665810884896,
+      0.035721762026734716
+     ],
+     "fundamental_is_f0": 0.0,
+     "testable_fraction": 1.0
+    },
+    {
+     "eps": 0.05,
+     "detected": 195,
+     "n": 200,
+     "p": 0.975,
+     "wilson95": [
+      0.9428216592483453,
+      0.9892752804161399
+     ],
+     "fundamental_is_f0": 0.835,
+     "testable_fraction": 1.0
+    },
+    {
+     "eps": 0.1,
+     "detected": 200,
+     "n": 200,
+     "p": 1.0,
+     "wilson95": [
+      0.9811546733310369,
+      0.9999999999999999
+     ],
+     "fundamental_is_f0": 0.69,
+     "testable_fraction": 1.0
+    },
+    {
+     "eps": 0.2,
+     "detected": 200,
+     "n": 200,
+     "p": 1.0,
+     "wilson95": [
+      0.9811546733310369,
+      0.9999999999999999
+     ],
+     "fundamental_is_f0": 0.625,
+     "testable_fraction": 1.0
+    }
+   ],
+   "eps50": 0.03523316062176166,
+   "monotone": true
+  },
+  "gamma4 2/5 kappa=1": {
+   "curve": [
+    {
+     "eps": 0.0,
+     "detected": 0,
+     "n": 200,
+     "p": 0.0,
+     "wilson95": [
+      0.0,
+      0.018845326668962936
+     ],
+     "fundamental_is_f0": 0.0,
+     "testable_fraction": 1.0
+    },
+    {
+     "eps": 0.01,
+     "detected": 0,
+     "n": 200,
+     "p": 0.0,
+     "wilson95": [
+      0.0,
+      0.018845326668962936
+     ],
+     "fundamental_is_f0": 0.0,
+     "testable_fraction": 1.0
+    },
+    {
+     "eps": 0.02,
+     "detected": 0,
+     "n": 200,
+     "p": 0.0,
+     "wilson95": [
+      0.0,
+      0.018845326668962936
+     ],
+     "fundamental_is_f0": 0.0,
+     "testable_fraction": 1.0
+    },
+    {
+     "eps": 0.05,
+     "detected": 2,
+     "n": 200,
+     "p": 0.01,
+     "wilson95": [
+      0.00274665810884896,
+      0.035721762026734716
+     ],
+     "fundamental_is_f0": 0.01,
+     "testable_fraction": 1.0
+    },
+    {
+     "eps": 0.1,
+     "detected": 157,
+     "n": 200,
+     "p": 0.785,
+     "wilson95": [
+      0.722976925984516,
+      0.8362812378141751
+     ],
+     "fundamental_is_f0": 0.785,
+     "testable_fraction": 1.0
+    },
+    {
+     "eps": 0.2,
+     "detected": 200,
+     "n": 200,
+     "p": 1.0,
+     "wilson95": [
+      0.9811546733310369,
+      0.9999999999999999
+     ],
+     "fundamental_is_f0": 0.885,
+     "testable_fraction": 1.0
+    }
+   ],
+   "eps50": 0.08161290322580644,
+   "monotone": true
+  },
+  "gamma4 2/5 kappa=4": {
+   "curve": [
+    {
+     "eps": 0.0,
+     "detected": 0,
+     "n": 200,
+     "p": 0.0,
+     "wilson95": [
+      0.0,
+      0.018845326668962936
+     ],
+     "fundamental_is_f0": 0.0,
+     "testable_fraction": 1.0
+    },
+    {
+     "eps": 0.01,
+     "detected": 0,
+     "n": 200,
+     "p": 0.0,
+     "wilson95": [
+      0.0,
+      0.018845326668962936
+     ],
+     "fundamental_is_f0": 0.0,
+     "testable_fraction": 1.0
+    },
+    {
+     "eps": 0.02,
+     "detected": 9,
+     "n": 200,
+     "p": 0.045,
+     "wilson95": [
+      0.02385254288504434,
+      0.08329670438371192
+     ],
+     "fundamental_is_f0": 0.045,
+     "testable_fraction": 1.0
+    },
+    {
+     "eps": 0.05,
+     "detected": 200,
+     "n": 200,
+     "p": 1.0,
+     "wilson95": [
+      0.9811546733310369,
+      0.9999999999999999
+     ],
+     "fundamental_is_f0": 0.975,
+     "testable_fraction": 1.0
+    },
+    {
+     "eps": 0.1,
+     "detected": 200,
+     "n": 200,
+     "p": 1.0,
+     "wilson95": [
+      0.9811546733310369,
+      0.9999999999999999
+     ],
+     "fundamental_is_f0": 0.75,
+     "testable_fraction": 1.0
+    },
+    {
+     "eps": 0.2,
+     "detected": 200,
+     "n": 200,
+     "p": 1.0,
+     "wilson95": [
+      0.9811546733310369,
+      0.9999999999999999
+     ],
+     "fundamental_is_f0": 0.75,
+     "testable_fraction": 1.0
+    }
+   ],
+   "eps50": 0.03429319371727749,
+   "monotone": true
+  }
+ },
+ "eps0": {
+  "poisson": {
+   "detected": 0,
+   "n": 1200,
+   "rate": 0.0,
+   "wilson99_hi": 0.005498553447075591,
+   "passed": true
+  },
+  "gamma4": {
+   "detected": 0,
+   "n": 1200,
+   "rate": 0.0,
+   "wilson99_hi": 0.005498553447075591,
+   "passed": true
+  }
+ },
+ "c_star_at_q99_same_calibration": 1.4406429696695997,
+ "sensitivity_q995_vs_q99": {
+  "poisson 1/2 kappa=1": {
+   "0": {
+    "p_q995": 0.0,
+    "p_q99": 0.0
+   },
+   "0.01": {
+    "p_q995": 0.0,
+    "p_q99": 0.0
+   },
+   "0.02": {
+    "p_q995": 0.0,
+    "p_q99": 0.0
+   },
+   "0.05": {
+    "p_q995": 0.0,
+    "p_q99": 0.0
+   },
+   "0.1": {
+    "p_q995": 0.205,
+    "p_q99": 0.27
+   },
+   "0.2": {
+    "p_q995": 0.995,
+    "p_q99": 0.995
+   }
+  },
+  "poisson 1/2 kappa=4": {
+   "0": {
+    "p_q995": 0.0,
+    "p_q99": 0.0
+   },
+   "0.01": {
+    "p_q995": 0.0,
+    "p_q99": 0.0
+   },
+   "0.02": {
+    "p_q995": 0.0,
+    "p_q99": 0.0
+   },
+   "0.05": {
+    "p_q995": 0.925,
+    "p_q99": 0.95
+   },
+   "0.1": {
+    "p_q995": 1.0,
+    "p_q99": 1.0
+   },
+   "0.2": {
+    "p_q995": 1.0,
+    "p_q99": 1.0
+   }
+  },
+  "poisson 1/3 kappa=1": {
+   "0": {
+    "p_q995": 0.0,
+    "p_q99": 0.0
+   },
+   "0.01": {
+    "p_q995": 0.0,
+    "p_q99": 0.0
+   },
+   "0.02": {
+    "p_q995": 0.0,
+    "p_q99": 0.0
+   },
+   "0.05": {
+    "p_q995": 0.0,
+    "p_q99": 0.0
+   },
+   "0.1": {
+    "p_q995": 0.0,
+    "p_q99": 0.005
+   },
+   "0.2": {
+    "p_q995": 0.46,
+    "p_q99": 0.53
+   }
+  },
+  "poisson 1/3 kappa=4": {
+   "0": {
+    "p_q995": 0.0,
+    "p_q99": 0.0
+   },
+   "0.01": {
+    "p_q995": 0.0,
+    "p_q99": 0.005
+   },
+   "0.02": {
+    "p_q995": 0.0,
+    "p_q99": 0.0
+   },
+   "0.05": {
+    "p_q995": 0.485,
+    "p_q99": 0.56
+   },
+   "0.1": {
+    "p_q995": 1.0,
+    "p_q99": 1.0
+   },
+   "0.2": {
+    "p_q995": 1.0,
+    "p_q99": 1.0
+   }
+  },
+  "poisson 2/5 kappa=1": {
+   "0": {
+    "p_q995": 0.0,
+    "p_q99": 0.0
+   },
+   "0.01": {
+    "p_q995": 0.0,
+    "p_q99": 0.0
+   },
+   "0.02": {
+    "p_q995": 0.0,
+    "p_q99": 0.0
+   },
+   "0.05": {
+    "p_q995": 0.0,
+    "p_q99": 0.0
+   },
+   "0.1": {
+    "p_q995": 0.195,
+    "p_q99": 0.23
+   },
+   "0.2": {
+    "p_q995": 0.985,
+    "p_q99": 0.985
+   }
+  },
+  "poisson 2/5 kappa=4": {
+   "0": {
+    "p_q995": 0.0,
+    "p_q99": 0.0
+   },
+   "0.01": {
+    "p_q995": 0.0,
+    "p_q99": 0.0
+   },
+   "0.02": {
+    "p_q995": 0.0,
+    "p_q99": 0.0
+   },
+   "0.05": {
+    "p_q995": 0.915,
+    "p_q99": 0.96
+   },
+   "0.1": {
+    "p_q995": 1.0,
+    "p_q99": 1.0
+   },
+   "0.2": {
+    "p_q995": 1.0,
+    "p_q99": 1.0
+   }
+  },
+  "gamma4 1/2 kappa=1": {
+   "0": {
+    "p_q995": 0.0,
+    "p_q99": 0.0
+   },
+   "0.01": {
+    "p_q995": 0.0,
+    "p_q99": 0.0
+   },
+   "0.02": {
+    "p_q995": 0.0,
+    "p_q99": 0.0
+   },
+   "0.05": {
+    "p_q995": 0.01,
+    "p_q99": 0.02
+   },
+   "0.1": {
+    "p_q995": 0.65,
+    "p_q99": 0.695
+   },
+   "0.2": {
+    "p_q995": 1.0,
+    "p_q99": 1.0
+   }
+  },
+  "gamma4 1/2 kappa=4": {
+   "0": {
+    "p_q995": 0.0,
+    "p_q99": 0.0
+   },
+   "0.01": {
+    "p_q995": 0.0,
+    "p_q99": 0.0
+   },
+   "0.02": {
+    "p_q995": 0.01,
+    "p_q99": 0.015
+   },
+   "0.05": {
+    "p_q995": 1.0,
+    "p_q99": 1.0
+   },
+   "0.1": {
+    "p_q995": 1.0,
+    "p_q99": 1.0
+   },
+   "0.2": {
+    "p_q995": 1.0,
+    "p_q99": 1.0
+   }
+  },
+  "gamma4 1/3 kappa=1": {
+   "0": {
+    "p_q995": 0.0,
+    "p_q99": 0.0
+   },
+   "0.01": {
+    "p_q995": 0.0,
+    "p_q99": 0.0
+   },
+   "0.02": {
+    "p_q995": 0.0,
+    "p_q99": 0.0
+   },
+   "0.05": {
+    "p_q995": 0.0,
+    "p_q99": 0.0
+   },
+   "0.1": {
+    "p_q995": 0.05,
+    "p_q99": 0.09
+   },
+   "0.2": {
+    "p_q995": 0.655,
+    "p_q99": 0.685
+   }
+  },
+  "gamma4 1/3 kappa=4": {
+   "0": {
+    "p_q995": 0.0,
+    "p_q99": 0.0
+   },
+   "0.01": {
+    "p_q995": 0.0,
+    "p_q99": 0.0
+   },
+   "0.02": {
+    "p_q995": 0.01,
+    "p_q99": 0.01
+   },
+   "0.05": {
+    "p_q995": 0.975,
+    "p_q99": 0.985
+   },
+   "0.1": {
+    "p_q995": 1.0,
+    "p_q99": 1.0
+   },
+   "0.2": {
+    "p_q995": 1.0,
+    "p_q99": 1.0
+   }
+  },
+  "gamma4 2/5 kappa=1": {
+   "0": {
+    "p_q995": 0.0,
+    "p_q99": 0.0
+   },
+   "0.01": {
+    "p_q995": 0.0,
+    "p_q99": 0.0
+   },
+   "0.02": {
+    "p_q995": 0.0,
+    "p_q99": 0.0
+   },
+   "0.05": {
+    "p_q995": 0.01,
+    "p_q99": 0.025
+   },
+   "0.1": {
+    "p_q995": 0.785,
+    "p_q99": 0.825
+   },
+   "0.2": {
+    "p_q995": 1.0,
+    "p_q99": 1.0
+   }
+  },
+  "gamma4 2/5 kappa=4": {
+   "0": {
+    "p_q995": 0.0,
+    "p_q99": 0.0
+   },
+   "0.01": {
+    "p_q995": 0.0,
+    "p_q99": 0.0
+   },
+   "0.02": {
+    "p_q995": 0.045,
+    "p_q99": 0.065
+   },
+   "0.05": {
+    "p_q995": 1.0,
+    "p_q99": 1.0
+   },
+   "0.1": {
+    "p_q995": 1.0,
+    "p_q99": 1.0
+   },
+   "0.2": {
+    "p_q995": 1.0,
+    "p_q99": 1.0
+   }
+  }
+ },
+ "m_f0_consistent_with_family_detection": true,
+ "passed": true,
+ "witness_fails_as_required": null,
+ "witness": "none run (D24 sweep: was a constant True)",
+ "convergence_agrees": null,
+ "convergence": "decided by gates/convergence.py (D24), never by this script",
+ "outcome": "PASS",
+ "environment": {
+  "python": "3.12.13",
+  "numpy": "2.4.5",
+  "scipy": "1.17.1",
+  "machine": "fedora",
+  "cupy": null
+ }
+}

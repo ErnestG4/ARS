@@ -35,6 +35,7 @@ Every FAIL or VOID is kept in `gates/results/sealed_fail/`, with its attribution
 | D21.diag (reported only) | **INTRINSIC**: adopt D21 | Oracle q99 1.367 vs λ̂_LOO 1.368 on the same trains (paired CI [−0.034, +0.047]); exceedances 24 vs 27/2,000. The location arm was structurally empty (0 near points in all trains: a dead arm). The tail shrinks with trials (g95 0.054 → 0.014 → −0.007). So the heavy tail is the finite protocol's, not λ̂_LOO's. The true rate sampled on λ̂'s 17 Hz grid aliases (q99 1.405). |
 | G2.lock.D21 | **FAIL** (calibration 0); passes under calibration 1 | Calibration 0 c\* 1.325: gamma(4) 31 and λ̂_LOO 33/2,000 fail. Calibration 1 c\* 1.369: 15/21/19 pass. Witness z = +10.2. **Attribution: the design.** When exactly right, this gate structure passes only 55.6% of the time (`diagnostics/lock_d21_design_power.json`), because q99 thresholds sit too close to the 1.5%/Wilson-0.02 rule. More calibration replicates don't help; a q99.5 threshold passes 99.2% even at n = 1,000. D21 path stopped; no G4 re-run. **Successor is Will's call.** |
 | G2.lock.D25 (stationary battery, D25) | **PASS** | c\* = **1.4929** (q99.5, from gamma(2)); the same calibration's q99 c\* = 1.4406; the old D15 c\* was 1.483. Validation exceedances per 4,000: Poisson 17, gamma(2) 24, gamma(4) 17, Hawkes 0.5 21, Hawkes 0.8 23 (Wilson 99% upper ≤ 0.0101). Witness: all 20 planted-lock trains exceed c\* (min 3.84). Power 0.9998. Run on spot (venv_arsv2). |
+| G4.family.D25 (stationary cells under D25) | **PASS** | c\* 1.4929. ε = 0: 0/1,200 (Poisson), 0/1,200 (gamma(4)). Every curve is monotone; the m_f0 readout is consistent with family detection. **Sensitivity cost of q99.5 vs q99 on the same trains** (q99 c\* 1.4406): at most 1–7 points of detection at the borderline ε (e.g. Poisson 1/3 κ = 4 at ε 0.05: 0.485 vs 0.560; 2/5 κ = 4: 0.915 vs 0.960). ε₅₀ vs the old G4.family (c\* 1.483) moves by ≤ 0.003 (Poisson 1/3 κ = 4: 0.0515 vs 0.0488). |
 | G2.class.fresh (D18, N = 4,000) | **PASS as coded**; the rate row is **not certified** at the sealed bound | gamma(2), gamma(4), Hawkes 0.5 and Hawkes 0.8: 1,000/1,000 REJECT each, 0 misclassified (Wilson 99% upper 0.0066). UNDERPOWERED check: 100/100 trains of N_min/2 read UNDERPOWERED. Witness: legacy `_classify` labels gamma(4) GUE. **Rate negative:** 0 GUE/GOE, but 721/1,000 read UNDERPOWERED (qualifying events < 4,000), with 273 Poisson and 6 REJECT. The script's denominator counts the 721 non-evidence reads. On the 279 readable reads, 0 misclassified gives a Wilson 99% upper of 0.023 > 0.02. So the rate row is underpowered, not passed. **Will's call.** |
 
 **Resolved by Will:**
@@ -80,12 +81,18 @@ Every FAIL or VOID is kept in `gates/results/sealed_fail/`, with its attribution
     - **One persists, at f = 0.72245**, with measured/coherent 0.673, stable from amax 400 to 800. Not explained by
       truncation; open (D3's nearest-maximum matching, or the engine).
   - **This blocks the seal** until Will rules on the successor: a larger amax, plus the open maximum.
+- **VOID: G0.lock.** PASS at 1× (N = 2×10⁴), FAIL at 2× (4×10⁴).
+  - At 2× the planted lock **is** detected: C_h 4.60 > null q99 1.485, all harmonics positive.
+  - But the argmax lands on the harmonic **2/3**, not 1/3, and the row's pre-D18 criterion requires argmax = 1/3.
+  - That is a fundamental-naming criterion, which the D20 note rules unvalidated. At family level (D18, as G4) the
+    row would pass. The red path (background only) and the unfolded refusal hold at both sizes.
+  - Successor (family-level detection) is Will's call; **this also blocks the seal**.
 - **G0.zeta-rigidity: AGREE, suspension lifted (D25 condition met).** PASS at 1× (2,000 zeros) and 2× (4,000). The
   planted-effect witness (2% of zeros deleted) fails **both** the rigidity criterion and A3 completeness at both sizes.
 - **AGREE:** G1b.origin.
 - **AGREE: G0.Poisson; G2.rate.row** at 56 trials: qualifying events min 9,312; 976 Poisson, 24 REJECT, 0 UNDERPOWERED, 0 GUE/GOE.
 - **AGREE: G2.class.fresh** at N = 8,000: every renewal and Hawkes negative 1,000/1,000 REJECT; rate 986 Poisson, 14 REJECT, 0 UNDERPOWERED, 0 GUE/GOE.
   - The 1× rate row's certification is G2.rate.row's (PASS), and its own 2× pair is on char.
-- Pending: G0.jitter and G0.lock (2×; G0.lock's fixed-code 1× is PASS); G3, D22 and both
+- Pending: G0.jitter (2×; G0.lock's fixed-code 1× is PASS); G3, D22 and both
   schedule pairs; the D25 battery and the G4 stationary pair.
 

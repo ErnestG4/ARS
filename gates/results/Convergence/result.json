@@ -44,9 +44,13 @@
    "only_2x": []
   },
   "G0.lock": {
-   "status": "PENDING",
-   "have_1x": true,
-   "have_2x": false
+   "status": "VOID",
+   "outcome_1x": "PASS",
+   "outcome_2x": "FAIL",
+   "rows_compared": 0,
+   "rows_differing": [],
+   "only_1x": [],
+   "only_2x": []
   },
   "G0.zeta-rigidity": {
    "status": "AGREE",
@@ -114,7 +118,7 @@
   },
   "G4.family.D25": {
    "status": "PENDING",
-   "have_1x": false,
+   "have_1x": true,
    "have_2x": false
   },
   "G2.lock.D22": {
