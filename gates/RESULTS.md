@@ -88,7 +88,15 @@ Every FAIL or VOID is kept in `gates/results/sealed_fail/`, with its attribution
   - But the argmax lands on the harmonic **2/3**, not 1/3, and the row's pre-D18 criterion requires argmax = 1/3.
   - That is a fundamental-naming criterion, which the D20 note rules unvalidated. At family level (D18, as G4) the
     row would pass. The red path (background only) and the unfolded refusal hold at both sizes.
-  - Successor (family-level detection) is Will's call; **this also blocks the seal**.
+  - **D27 (Will; post hoc, labelled): re-graded at family level (D18). AGREE: PASS at 1× and 2×.**
+    - Same trains, and the row's committed nulls reused (q99 1.4169 at 1×, 1.4846 at 2×).
+    - Both sizes find the family {1/3: 1/3, 2/3, 1}. The red path (background only) has no family at either size,
+      and the unfolded refusal holds.
+    - **Fundamental naming is unstable**, as Will directed us to record: the argmax is **1/3 at 1× and the harmonic
+      2/3 at 2×** on the same planted lock.
+    - Observed, not explained: at 2× a second above-threshold family **{1/2}** appears in this single read of a
+      1/3-only train. It is a candidate false family (the threshold's per-read false-positive rate is about 1%),
+      reported for the record.
 - **G0.zeta-rigidity: AGREE, suspension lifted (D25 condition met).** PASS at 1× (2,000 zeros) and 2× (4,000). The
   planted-effect witness (2% of zeros deleted) fails **both** the rigidity criterion and A3 completeness at both sizes.
 - **AGREE:** G1b.origin.

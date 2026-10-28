@@ -1,0 +1,42 @@
+{
+ "rule": "D27 family level (D18), post hoc",
+ "null_q99": 1.416902564892115,
+ "null_n": 1000,
+ "positive": {
+  "detected_family_level": true,
+  "argmax": "1/3",
+  "max_Ch": 3.784654790170469,
+  "families": [
+   {
+    "fundamental": "1/3",
+    "members": [
+     "1/3",
+     "2/3",
+     "1/1"
+    ]
+   }
+  ],
+  "fundamental_status": "UNVALIDATED: report the family, not a named fundamental"
+ },
+ "red_path_background_only": {
+  "f0_family": false,
+  "families": [],
+  "not_detected": true
+ },
+ "unfolded": {
+  "refused": true
+ },
+ "gate": "G0.lock.D27",
+ "passed": true,
+ "witness_fails_as_required": true,
+ "convergence_agrees": null,
+ "convergence": "decided by gates/convergence.py (D24)",
+ "outcome": "PASS",
+ "environment": {
+  "python": "3.12.13",
+  "numpy": "2.4.5",
+  "scipy": "1.17.1",
+  "machine": "fedora",
+  "cupy": null
+ }
+}

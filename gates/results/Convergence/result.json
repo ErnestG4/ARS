@@ -52,6 +52,15 @@
    "only_1x": [],
    "only_2x": []
   },
+  "G0.lock.D27": {
+   "status": "AGREE",
+   "outcome_1x": "PASS",
+   "outcome_2x": "PASS",
+   "rows_compared": 0,
+   "rows_differing": [],
+   "only_1x": [],
+   "only_2x": []
+  },
   "G0.zeta-rigidity": {
    "status": "AGREE",
    "outcome_1x": "PASS",
