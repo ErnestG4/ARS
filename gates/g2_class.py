@@ -166,7 +166,8 @@ def main():
     def rate_label(r):
         segs, _ = rate_read(r, True)
         Sb, n = seg_binned(segs)
-        return verdict.decide(verdict.distances(BINS, Sb), seg_radii, False)[0]
+        # D28 (A6): the lattice detector is computed (superseded gate; its committed D1 result predates this)
+        return verdict.decide(verdict.distances(BINS, Sb), seg_radii, verdict.lattice_fires_segments(segs)[0])[0]
     labs = C.Checkpoint(GATE, "rate").run(N_VAL // CHUNK, lambda c: np.array(
         [rate_label(r) for r in range(c * CHUNK, (c + 1) * CHUNK)]))
     ok_all &= tally("G2.rate.psth", labs.tolist(), {"GUE", "GOE"})

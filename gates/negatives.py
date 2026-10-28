@@ -192,3 +192,12 @@ def tile_schedule(sc, k, seed=20261027):
     lab = lambda key: np.concatenate([sc[key][pm] for pm in perms])
     return dict(start=cat("start"), stop=cat("stop"), ori=lab("ori"), tf=lab("tf"),
                 f_base=sc["f_base"], t0=sc["t0"], t1=float(sc["t1"] + (k - 1) * d))
+
+
+def v2_witness_lock(t, sc, thr):
+    """D28 (B1): D15's voiding clause, computed. When the legacy witness does not fire, G2 is void if v2 reads a lock on
+    the same witness train (lambda_LOO, D20 lines, family readout at the gate's threshold)."""
+    from engine import contrast
+    cp = contrast.contrast_profile(t, "physical", f_base=sc["f_base"], f_max=2.0, rate=lam_loo_grid(sc, t, 2.0),
+                                   protocol_lines=named_lines_d20(sc, 2.0))
+    return bool(contrast.lock_readout(cp, thr)["locked"])

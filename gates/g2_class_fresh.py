@@ -70,7 +70,8 @@ def t_neg(args):
         g = C.rng(GATE + "." + name, r, base=C.FRESH_VAL)
         if name == "rate":
             segs = M.rate_trials(n, g)
-            rows.append(np.concatenate([[0.0, sum(x.size for x in segs)], M.seg_binned(segs, f_lo)[1]]))
+            lat = float(verdict.lattice_fires_segments(segs)[0])      # D28 (A6): computed, never a literal 0.0
+            rows.append(np.concatenate([[lat, sum(x.size for x in segs)], M.seg_binned(segs, f_lo)[1]]))
             continue
         t = Ng.STATIONARY[name](n, g)
         u = unfold.local_unfold(t, sigma_u=50)
@@ -125,7 +126,10 @@ def main():
             t = Ng.STATIONARY[kind](nm // 2, C.rng(GATE + ".under." + kind, r, base=C.FRESH_VAL))
             u = unfold.local_unfold(t, sigma_u=50)
             b2, Sb = verdict.binned_S_d16(u.x, u.f_min)
-            under.append(verdict.decide_n({k: 0.0 for k in cal}, {k: 1.0 for k in cal}, False, t.size, nm)[0])
+            # D28 (A5): the read is computed and used (distances, radii, lattice), not constants
+            lab = verdict.decide_n(verdict.distances_d16(b2, Sb, cal), {k: v["radius"] for k, v in cal.items()},
+                                   verdict.lattice_fires(u.x)[0], t.size, nm)[0]
+            under.append(lab)
     under_ok = all(l == "UNDERPOWERED" for l in under)
     out["underpowered_check"] = dict(n=len(under), all_underpowered=bool(under_ok))
     if C.X2:   # D24: the witness is a fixed 2,000-event legacy read, independent of the gate's size; not re-run at 2x

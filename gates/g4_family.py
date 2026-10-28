@@ -161,6 +161,7 @@ def main():
             ok &= pas
         else:
             out["eps0"][bg] = dict(status="UNREADABLE")
+            ok = False         # D28 (A7): a background with no readable eps = 0 cell cannot pass (UNREADABLE is not 0)
     # witness_fails_as_required was a constant True here (D24 sweep): G4 has no witness run; recorded as such.
     ok = ok and out.get("m_f0_consistent_with_family_detection", True)
     out.update(passed=bool(ok), witness_fails_as_required=None, witness="none run (D24 sweep: was a constant True)",

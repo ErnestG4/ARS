@@ -98,8 +98,10 @@ def main():
     seg_radii = {k: v["radius"] for k, v in seg_cal.items()}
 
     def rate_label(r):
-        bins, Sb = seg_binned16(rate_segs(r)[0], f_lo)
-        return verdict.decide(verdict.distances_d16(bins, Sb, seg_cal), seg_radii, False)[0]
+        segs = rate_segs(r)[0]
+        bins, Sb = seg_binned16(segs, f_lo)
+        # D28 (A6): the lattice detector is computed (superseded gate; its committed D16 result predates this)
+        return verdict.decide(verdict.distances_d16(bins, Sb, seg_cal), seg_radii, verdict.lattice_fires_segments(segs)[0])[0]
     labs = C.Checkpoint(GATE, "d16_rate").run(N_VAL // CHUNK, lambda c: np.array(
         [rate_label(r) for r in range(c * CHUNK, (c + 1) * CHUNK)]))
     ok_all &= tally("G2.rate.psth", labs.tolist(), {"GUE", "GOE"})

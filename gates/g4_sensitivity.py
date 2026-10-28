@@ -115,6 +115,10 @@ def main():
         ok &= pas
     out.update(passed=bool(ok), witness_fails_as_required=None, witness="none run (D24 sweep A3: was a constant True)", convergence_agrees=None, convergence="decided by gates/convergence.py (D24), never by this script",
                outcome="PASS" if ok else "FAIL")
+    if set(bgs) != set(BGS):   # D28 (B2): a partial background list never writes the canonical result or a PASS
+        out.update(outcome=f"PARTIAL (backgrounds read: {sorted(bgs)})", passed=False)
+        print(out["outcome"], C.write_result(GATE + ".partial", out), flush=True)
+        return
     print(out["outcome"], C.write_result(GATE, out), flush=True)
     for k, v in out["curves"].items():
         print(k, "eps50", v["eps50"], [round(c_["p"], 2) for c_ in v["curve"]])

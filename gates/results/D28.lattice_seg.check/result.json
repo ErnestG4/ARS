@@ -1,0 +1,39 @@
+{
+ "gate": "D28.lattice_seg.check",
+ "seed_base": 20261048,
+ "rows": {
+  "clock": {
+   "fired": 20,
+   "n": 20,
+   "must_fire": true,
+   "passed": true
+  },
+  "jitter": {
+   "fired": 20,
+   "n": 20,
+   "must_fire": true,
+   "passed": true
+  },
+  "Poisson": {
+   "fired": 0,
+   "n": 20,
+   "must_fire": false,
+   "passed": true
+  },
+  "GUE": {
+   "fired": 0,
+   "n": 20,
+   "must_fire": false,
+   "passed": true
+  }
+ },
+ "passed": true,
+ "outcome": "PASS",
+ "environment": {
+  "python": "3.12.3",
+  "numpy": "2.4.4",
+  "scipy": "1.17.1",
+  "machine": "DESKTOP-VTRRUTO",
+  "cupy": "14.0.1"
+ }
+}

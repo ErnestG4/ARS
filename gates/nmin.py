@@ -140,7 +140,8 @@ def task_neg(args):
     for r in range(c * CH, (c + 1) * CH):
         g = C.rng(GATE + "." + name, n, r, base=B)
         if name == "rate":
-            rows.append(np.concatenate([[0.0], seg_binned(rate_trials(n, g), f_lo)[1]]))
+            segs = rate_trials(n, g)          # D28 (A6): the lattice detector is computed, never a literal 0.0
+            rows.append(np.concatenate([[float(verdict.lattice_fires_segments(segs)[0])], seg_binned(segs, f_lo)[1]]))
             continue
         u = unfold.local_unfold(Ng.STATIONARY[name](n, g), sigma_u=50)
         bins, Sb = verdict.binned_S_d16(u.x, u.f_min)

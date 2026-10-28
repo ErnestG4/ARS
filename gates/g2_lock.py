@@ -199,7 +199,8 @@ def main():
     fires = any(v > 2 for v in z.values())
     out["witness"] = dict(legacy_padic_z_per_prime=z, fires=bool(fires))
     out.update(passed=bool(ok), witness_fails_as_required=bool(fires), convergence_agrees=None, convergence="decided by gates/convergence.py (D24), never by this script",
-               outcome="PASS" if ok and fires else ("FAIL" if not ok else "PASS (witness did not fire)"))
+               outcome="PASS" if ok and fires else ("FAIL" if not ok else ("VOID (witness did not fire; v2 reads a lock)"
+                   if Ng.v2_witness_lock(t, sc, cs) else "PASS (witness did not fire)")))
     legacy.audit()
     print(out["outcome"], C.write_result(GATE, out), json.dumps({k: v for k, v in out.items() if k != "witness"})[:1500],
           flush=True)
@@ -219,7 +220,7 @@ def witness():
         sv = np.array([s[p_]["normalised"] for s in sur], float)
         z[int(p_)] = float((real[p_]["normalised"] - sv.mean()) / max(sv.std(), 1e-6))
     legacy.audit()
-    return z
+    return z, t, sc
 
 
 def main_d20(workers):
@@ -273,11 +274,12 @@ def main_d20(workers):
             row["graded"] = False
             row["note"] = "D19: arm (i) is not a permitted readout for trial data; diagnostic for the D20 line list only"
         out["schedule"][f"arm_{arm}"] = row
-    z = witness()
+    z, t, sc = witness()
     fires = any(v > 2 for v in z.values())
     out["witness"] = dict(legacy_padic_z_per_prime=z, fires=bool(fires))
     out.update(passed=bool(ok), witness_fails_as_required=bool(fires), convergence_agrees=None, convergence="decided by gates/convergence.py (D24), never by this script",
-               outcome="PASS" if ok and fires else ("FAIL" if not ok else "PASS (witness did not fire)"))
+               outcome="PASS" if ok and fires else ("FAIL" if not ok else ("VOID (witness did not fire; v2 reads a lock)"
+                   if Ng.v2_witness_lock(t, sc, cs) else "PASS (witness did not fire)")))
     print(out["outcome"], C.write_result(GATE, out), json.dumps({k: v for k, v in out.items() if k != "witness"})[:2000],
           flush=True)
 

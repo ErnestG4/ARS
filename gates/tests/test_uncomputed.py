@@ -222,9 +222,22 @@ DEFECTS = {
 
 
 def test_harness_engine_is_rev():
-    """The live engine/ (and the siblings loaded from 93ec735) stand in for 93ec735: engine/ is unchanged since."""
-    d = subprocess.run(["git", "-C", str(ROOT), "diff", "--quiet", REV, "--", "engine"], capture_output=True)
-    assert d.returncode == 0, "engine/ changed since 93ec735: the reproducing harness would not be faithful"
+    """The live engine/ stands in for 93ec735's: every top-level function and class that existed in engine/ at 93ec735
+    is source-identical in the live tree (additions such as D28's lattice_fires_segments are allowed; nothing the
+    93ec735 scripts call may differ)."""
+    import ast
+    files = subprocess.run(["git", "-C", str(ROOT), "ls-tree", "--name-only", REV, "engine/"], capture_output=True,
+                           text=True).stdout.split()
+    for f in (x for x in files if x.endswith(".py")):
+        old = subprocess.run(["git", "-C", str(ROOT), "show", f"{REV}:{f}"], capture_output=True, text=True).stdout
+        live = (ROOT / f).read_text()
+        def defs(src):
+            t = ast.parse(src)
+            return {n.name: ast.get_source_segment(src, n) for n in t.body
+                    if isinstance(n, (ast.FunctionDef, ast.ClassDef))}
+        o, l = defs(old), defs(live)
+        changed = [k for k in o if o[k] != l.get(k)]
+        assert not changed, f"{f}: {changed} changed since 93ec735: the reproducing harness would not be faithful"
 
 
 # ================================================================================================================== A1
@@ -478,7 +491,7 @@ def test_A4_live_fixed(script, line):
 D16_BINS = verdict.band_bins_d16(0.05)        # f_lo = 0.05 exactly: 39 bins of 0.05 to 2.0
 
 
-def _a5_run(mod, monkeypatch):
+def _a5_run(mod, monkeypatch, sabotage=True):
     """g2_class_fresh.main() on synthetic chunks; the under-check's binned-S read is sabotaged (all NaN)."""
     M = mod.M
     nm = 4000
@@ -504,8 +517,10 @@ def _a5_run(mod, monkeypatch):
     nan_reads = []
 
     def binned_nan(x, f_lo, K=5, seed=0):
-        bins = verdict.band_bins_d16(f_lo)
         nan_reads.append(len(x))
+        if not sabotage:      # D28 live companion: a well-formed read on the calibration's bins, so it can be used
+            return D16_BINS, tb["Poisson"] * np.exp(g.normal(0, 0.02, nb))
+        bins = verdict.band_bins_d16(f_lo)
         return bins, np.full(len(bins), np.nan)
     monkeypatch.setattr(verdict, "binned_S_d16", binned_nan)
     calls, real_decide_n = [], verdict.decide_n
@@ -532,10 +547,10 @@ def test_A5_underpowered_check_from_constants(load_rev, monkeypatch):
     assert all(set(d.values()) == {0.0} and set(r.values()) == {1.0} and lat is False for d, r, lat, _, _ in under)
 
 
-@XFAIL
 def test_A5_live(monkeypatch):
-    """A5 live: g2_class_fresh.py's under-check still decides on constants (xfail until fixed)."""
-    out, under, _ = _a5_run(load_live("g2_class_fresh"), monkeypatch)
+    """A5 live (fixed, D28): the under-check decides on the computed read, not on constants."""
+    out, under, _ = _a5_run(load_live("g2_class_fresh"), monkeypatch, sabotage=False)
+    assert out["underpowered_check"] == {"n": 100, "all_underpowered": True}
     assert not all(set(d.values()) == {0.0} and set(r.values()) == {1.0} and lat is False for d, r, lat, _, _ in under)
 
 
@@ -584,7 +599,6 @@ def test_A6_rate_lattice_detector_hardcoded_silent(load_rev, monkeypatch):
         assert _a6_static_ok(rev_text(f"gates/{script}.py"))
 
 
-@XFAIL
 def test_A6_live(monkeypatch):
     """A6 live: the five sites still hard-code a silent detector (xfail until fixed)."""
     rows = _a6_rows(load_live("g2_class_fresh"), load_live("g2_rate_row"), load_live("nmin"), monkeypatch)
@@ -610,7 +624,6 @@ def test_A7_g4_family_unreadable_background_passes(load_rev, monkeypatch):
     assert out["passed"] is True and out["outcome"] == "PASS"
 
 
-@XFAIL
 def test_A7_live(monkeypatch):
     """A7 live: g4_family.py still passes a wholly UNREADABLE background (xfail until fixed)."""
     out = run_g4_family(load_live("g4_family"), monkeypatch, _unreadable_gamma4)
@@ -664,10 +677,13 @@ def test_B1_witness_did_not_fire_skips_v2_clause(load_rev, monkeypatch):
     assert cp["max_Ch"] > cstar and contrast.lock_readout(cp, cstar)["families"]      # v2 does read a lock
 
 
-@XFAIL
 def test_B1_live(monkeypatch):
-    """B1 live: g2_lock.py still writes 'PASS (witness did not fire)' without the v2 clause (xfail until fixed)."""
-    out, _, v2_calls = _b1_run(load_live("g2_lock"), monkeypatch)
+    """B1 live (fixed, D28): with the witness silent, the v2 clause is evaluated and a v2 lock voids the gate."""
+    mod = load_live("g2_lock")
+    v2 = []
+    monkeypatch.setattr(mod.Ng, "v2_witness_lock", lambda t, sc, thr: v2.append(thr) or True)
+    out, _, v2_calls = _b1_run(mod, monkeypatch)
+    assert v2 and out["outcome"].startswith("VOID")
     assert out["outcome"] != "PASS (witness did not fire)" or v2_calls
 
 
@@ -687,11 +703,17 @@ def test_B2_g4_sensitivity_partial_background_list(load_rev, monkeypatch):
     assert "gamma4" not in txt and "schedule" not in txt
 
 
-@XFAIL
 def test_B2_live(monkeypatch):
-    """B2 live: g4_sensitivity.py still passes on a partial background list (xfail until fixed)."""
-    out = run_g4_sensitivity(load_live("g4_sensitivity"), monkeypatch, POISSON_ONLY_CLEAN,
-                             argv=("g4_sensitivity.py", "1", "poisson"))
+    """B2 live (fixed, D28): a partial background list writes G4.sensitivity.partial, never the canonical PASS."""
+    mod = load_live("g4_sensitivity")
+    g2_lock_json()
+    g4_chunks(mod, ["poisson"], POISSON_ONLY_CLEAN)
+    monkeypatch.setattr(mod, "ProcessPoolExecutor", NoPool)
+    monkeypatch.setattr(sys, "argv", ["g4_sensitivity.py", "1", "poisson"])
+    mod.main()
+    assert not (C.RESULTS / "G4.sensitivity" / "result.json").exists()
+    out = result("G4.sensitivity.partial")
+    assert out["outcome"].startswith("PARTIAL") and out["passed"] is False
     assert out["outcome"] != "PASS" or "gamma4" in json.dumps(out)
 
 

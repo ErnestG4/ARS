@@ -56,7 +56,8 @@ def t_neg(args):
         rows = []
         for r in range(c * CH, (c + 1) * CH):
             segs = M.rate_trials(0, C.rng(GATE + ".rate", r, base=VAL), n_tr=N_TR)
-            rows.append(np.concatenate([[0.0, sum(x.size for x in segs)], M.seg_binned(segs, f_lo)[1]]))
+            lat = float(verdict.lattice_fires_segments(segs)[0])      # D28 (A6): computed, never a literal 0.0
+            rows.append(np.concatenate([[lat, sum(x.size for x in segs)], M.seg_binned(segs, f_lo)[1]]))
         save(p, np.array(rows))
     return str(p)
 
