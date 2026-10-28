@@ -2,6 +2,7 @@
  "gate": "G2.class.fresh",
  "rule": "D18",
  "N_min": 4000,
+ "N": 4000,
  "rows": {
   "gamma2": {
    "misclassified": 0,
@@ -51,8 +52,8 @@
    "passed": true,
    "counts": {
     "REJECT": 6,
-    "UNDERPOWERED": 721,
-    "Poisson": 273
+    "Poisson": 273,
+    "UNDERPOWERED": 721
    }
   }
  },
@@ -66,7 +67,8 @@
  },
  "passed": true,
  "witness_fails_as_required": true,
- "convergence_agrees": true,
+ "convergence_agrees": null,
+ "convergence": "decided by gates/convergence.py (D24), never by this script",
  "outcome": "PASS",
  "environment": {
   "python": "3.12.3",
