@@ -34,6 +34,7 @@ Every FAIL or VOID is kept in `gates/results/sealed_fail/`, with its attribution
 | G2.lock.D20 | **FAIL** on arm (ii) | c\*_sched = 1.351. Calibrators pass at 18 and 9/2,000. Arm (ii) λ̂_LOO 33/2,000 (Wilson 99% upper 0.0256). Arm (i) diagnostic 31/2,000, not graded. Witness z = +16.5. **Attribution:** not the D20 lines (23/2,000 at D18's threshold 1.375). The threshold fell by about one bootstrap SD, and arm (ii)'s tail sits above its calibrators' in both runs (q99 1.38–1.39 vs 1.30–1.36), so its pass or fail turns on calibration noise. **Successor is Will's call.** |
 | D21.diag (reported only) | **INTRINSIC**: adopt D21 | Oracle q99 1.367 vs λ̂_LOO 1.368 on the same trains (paired CI [−0.034, +0.047]); exceedances 24 vs 27/2,000. The location arm was structurally empty (0 near points in all trains: a dead arm). The tail shrinks with trials (g95 0.054 → 0.014 → −0.007). So the heavy tail is the finite protocol's, not λ̂_LOO's. The true rate sampled on λ̂'s 17 Hz grid aliases (q99 1.405). |
 | G2.lock.D21 | **FAIL** (calibration 0); passes under calibration 1 | Calibration 0 c\* 1.325: gamma(4) 31 and λ̂_LOO 33/2,000 fail. Calibration 1 c\* 1.369: 15/21/19 pass. Witness z = +10.2. **Attribution: the design.** When exactly right, this gate structure passes only 55.6% of the time (`diagnostics/lock_d21_design_power.json`), because q99 thresholds sit too close to the 1.5%/Wilson-0.02 rule. More calibration replicates don't help; a q99.5 threshold passes 99.2% even at n = 1,000. D21 path stopped; no G4 re-run. **Successor is Will's call.** |
+| G2.lock.D25 (stationary battery, D25) | **PASS** | c\* = **1.4929** (q99.5, from gamma(2)); the same calibration's q99 c\* = 1.4406; the old D15 c\* was 1.483. Validation exceedances per 4,000: Poisson 17, gamma(2) 24, gamma(4) 17, Hawkes 0.5 21, Hawkes 0.8 23 (Wilson 99% upper ≤ 0.0101). Witness: all 20 planted-lock trains exceed c\* (min 3.84). Power 0.9998. Run on spot (venv_arsv2). |
 | G2.class.fresh (D18, N = 4,000) | **PASS as coded**; the rate row is **not certified** at the sealed bound | gamma(2), gamma(4), Hawkes 0.5 and Hawkes 0.8: 1,000/1,000 REJECT each, 0 misclassified (Wilson 99% upper 0.0066). UNDERPOWERED check: 100/100 trains of N_min/2 read UNDERPOWERED. Witness: legacy `_classify` labels gamma(4) GUE. **Rate negative:** 0 GUE/GOE, but 721/1,000 read UNDERPOWERED (qualifying events < 4,000), with 273 Poisson and 6 REJECT. The script's denominator counts the 721 non-evidence reads. On the 279 readable reads, 0 misclassified gives a Wilson 99% upper of 0.023 > 0.02. So the rate row is underpowered, not passed. **Will's call.** |
 
 **Resolved by Will:**
@@ -82,8 +83,9 @@ Every FAIL or VOID is kept in `gates/results/sealed_fail/`, with its attribution
 - **G0.zeta-rigidity: AGREE, suspension lifted (D25 condition met).** PASS at 1× (2,000 zeros) and 2× (4,000). The
   planted-effect witness (2% of zeros deleted) fails **both** the rigidity criterion and A3 completeness at both sizes.
 - **AGREE:** G1b.origin.
+- **AGREE: G0.Poisson; G2.rate.row** at 56 trials: qualifying events min 9,312; 976 Poisson, 24 REJECT, 0 UNDERPOWERED, 0 GUE/GOE.
 - **AGREE: G2.class.fresh** at N = 8,000: every renewal and Hawkes negative 1,000/1,000 REJECT; rate 986 Poisson, 14 REJECT, 0 UNDERPOWERED, 0 GUE/GOE.
   - The 1× rate row's certification is G2.rate.row's (PASS), and its own 2× pair is on char.
-- Pending: G0.Poisson, G0.jitter and G0.lock (2×; G0.lock's fixed-code 1× is PASS); G3, the rate row, D22 and both
+- Pending: G0.jitter and G0.lock (2×; G0.lock's fixed-code 1× is PASS); G3, D22 and both
   schedule pairs; the D25 battery and the G4 stationary pair.
 

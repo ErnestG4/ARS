@@ -1,0 +1,62 @@
+{
+ "R": {
+  "ks_within_crit": 198,
+  "n": 200,
+  "need": 190,
+  "mean_S": {
+   "mean": 0.9998296176190067,
+   "se": 0.0005751146371432196,
+   "target": 1.0,
+   "lo": 0.9983482204837533,
+   "hi": 1.00131101475426,
+   "ok": true
+  },
+  "passed": true
+ },
+ "2R": {
+  "ks_within_crit": 395,
+  "n": 400,
+  "need": 380,
+  "mean_S": {
+   "mean": 0.9996823029547335,
+   "se": 0.00038676350277164147,
+   "target": 1.0,
+   "lo": 0.9986860661907511,
+   "hi": 1.000678539718716,
+   "ok": true
+  },
+  "passed": true
+ },
+ "witness": {
+  "gue_ks_beyond_crit": 200,
+  "n": 200,
+  "all_fail": true
+ },
+ "pilot_D5": {
+  "G0.Poisson/poisson": {
+   "R_d1": 200,
+   "R": 200,
+   "specs": [
+    {
+     "margin": 0.02,
+     "worst_sd": 0.008425857502700342,
+     "z_sim": 2.5758293035489004,
+     "R_needed": 5
+    }
+   ]
+  }
+ },
+ "gate": "G0.Poisson.x2",
+ "passed": true,
+ "witness_fails_as_required": true,
+ "convergence_agrees": true,
+ "convergence": "computed in-script",
+ "outcome": "PASS",
+ "environment": {
+  "python": "3.12.13",
+  "numpy": "2.4.5",
+  "scipy": "1.17.1",
+  "machine": "fedora",
+  "cupy": null
+ }
+}

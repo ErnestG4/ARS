@@ -1,0 +1,31 @@
+{
+ "gate": "G2.rate.row.x2",
+ "rule": "D21 (G2 rate row)",
+ "N_min": 4000,
+ "n_tr": 56,
+ "f_lo": 0.07401270442911836,
+ "n_segments_spec": 175,
+ "qualifying_events": {
+  "mean": 10051.935,
+  "sd": 172.91326373358407,
+  "min": 9312.0,
+  "max": 10595.0
+ },
+ "counts": {
+  "Poisson": 976,
+  "REJECT": 24
+ },
+ "misclassified": 0,
+ "underpowered": 0,
+ "n": 1000,
+ "wilson99_hi": 0.006591015925822976,
+ "passed": true,
+ "outcome": "PASS",
+ "environment": {
+  "python": "3.14.4",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "machine": "char-To-be-filled-by-O-E-M",
+  "cupy": "14.2.0"
+ }
+}

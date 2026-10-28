@@ -3,9 +3,13 @@
  "rule": "D24",
  "pairs": {
   "G0.Poisson": {
-   "status": "PENDING",
-   "have_1x": true,
-   "have_2x": false
+   "status": "AGREE",
+   "outcome_1x": "PASS",
+   "outcome_2x": "PASS",
+   "rows_compared": 2,
+   "rows_differing": [],
+   "only_1x": [],
+   "only_2x": []
   },
   "G0.picket": {
    "status": "AGREE",
@@ -95,13 +99,17 @@
    "only_2x": []
   },
   "G2.rate.row": {
-   "status": "PENDING",
-   "have_1x": true,
-   "have_2x": false
+   "status": "AGREE",
+   "outcome_1x": "PASS",
+   "outcome_2x": "PASS",
+   "rows_compared": 0,
+   "rows_differing": [],
+   "only_1x": [],
+   "only_2x": []
   },
   "G2.lock.D25": {
    "status": "PENDING",
-   "have_1x": false,
+   "have_1x": true,
    "have_2x": false
   },
   "G4.family.D25": {
