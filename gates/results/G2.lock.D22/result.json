@@ -1,0 +1,112 @@
+{
+ "gate": "G2.lock.D22",
+ "rule": "D22",
+ "session": "session_754312389",
+ "quantile": 0.995,
+ "n_cal": 2000,
+ "n_val": 4000,
+ "diag_branch": "INTRINSIC",
+ "power_min": 0.99925,
+ "c_star": 1.482778653752956,
+ "calibrations": {
+  "0": {
+   "base": 20261041,
+   "q995": {
+    "poisson": 1.3792778833361843,
+    "gamma4": 1.396857127192106,
+    "loo": 1.473757039718046
+   },
+   "c_star_sched": 1.473757039718046,
+   "q99_descriptive": {
+    "poisson": 1.3139707652482604,
+    "gamma4": 1.3313800409536198,
+    "loo": 1.4433290878162826
+   },
+   "c_star_sched_at_q99": 1.4433290878162826
+  },
+  "1": {
+   "base": 20261042,
+   "q995": {
+    "poisson": 1.352691099080484,
+    "gamma4": 1.406324617421755,
+    "loo": 1.441727474782972
+   },
+   "c_star_sched": 1.441727474782972,
+   "q99_descriptive": {
+    "poisson": 1.3082401080584452,
+    "gamma4": 1.356443924776428,
+    "loo": 1.3853465769066904
+   },
+   "c_star_sched_at_q99": 1.3853465769066904
+  }
+ },
+ "validation": {
+  "poisson|cal0": {
+   "forbidden": 8,
+   "n": 4000,
+   "rate": 0.002,
+   "wilson99_hi": 0.004820983728378853,
+   "passed": true
+  },
+  "gamma4|cal0": {
+   "forbidden": 8,
+   "n": 4000,
+   "rate": 0.002,
+   "wilson99_hi": 0.004820983728378853,
+   "passed": true
+  },
+  "loo|cal0": {
+   "forbidden": 18,
+   "n": 4000,
+   "rate": 0.0045,
+   "wilson99_hi": 0.00816506484510427,
+   "passed": true
+  },
+  "poisson|cal1": {
+   "forbidden": 8,
+   "n": 4000,
+   "rate": 0.002,
+   "wilson99_hi": 0.004820983728378853,
+   "passed": true
+  },
+  "gamma4|cal1": {
+   "forbidden": 14,
+   "n": 4000,
+   "rate": 0.0035,
+   "wilson99_hi": 0.006862149267212823,
+   "passed": true
+  },
+  "loo|cal1": {
+   "forbidden": 30,
+   "n": 4000,
+   "rate": 0.0075,
+   "wilson99_hi": 0.011919925939671148,
+   "passed": true
+  }
+ },
+ "c_star_sched": 1.473757039718046,
+ "c_star_sched_at_q99": 1.4433290878162826,
+ "witness": {
+  "legacy_padic_z_per_prime": {
+   "2": -3.7853714548232826,
+   "3": 1.2515366581690848,
+   "5": -1.2039188854525034,
+   "7": -0.8158692246679679,
+   "11": 4.4621569790913895,
+   "13": -1.163671829476228
+  },
+  "fires": true
+ },
+ "passed": true,
+ "witness_fails_as_required": true,
+ "convergence_agrees": null,
+ "convergence": "NOT RUN: section 7 2x-size check open (gates/RESULTS.md, 2026-10-26 audit)",
+ "outcome": "PASS",
+ "environment": {
+  "python": "3.12.3",
+  "numpy": "2.4.4",
+  "scipy": "1.17.1",
+  "machine": "DESKTOP-VTRRUTO",
+  "cupy": "14.0.1"
+ }
+}

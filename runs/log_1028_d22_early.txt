@@ -1,0 +1,22 @@
+960 chunks on 12 workers
+chunks done 0
+chunks done 50
+chunks done 100
+chunks done 150
+chunks done 200
+chunks done 250
+chunks done 300
+chunks done 350
+chunks done 400
+chunks done 450
+chunks done 500
+chunks done 550
+chunks done 600
+chunks done 650
+chunks done 700
+chunks done 750
+chunks done 800
+chunks done 850
+chunks done 900
+chunks done 950
+PASS 8f95f7a6e3dee05acd173d8f6bb0f700f6a68410c3d0187bbf7de634e727ac73 {"gate": "G2.lock.D22", "rule": "D22", "session": "session_754312389", "quantile": 0.995, "n_cal": 2000, "n_val": 4000, "diag_branch": "INTRINSIC", "power_min": 0.99925, "c_star": 1.482778653752956, "calibrations": {"0": {"base": 20261041, "q995": {"poisson": 1.3792778833361843, "gamma4": 1.396857127192106, "loo": 1.473757039718046}, "c_star_sched": 1.473757039718046, "q99_descriptive": {"poisson": 1.3139707652482604, "gamma4": 1.3313800409536198, "loo": 1.4433290878162826}, "c_star_sched_at_q99": 1.4433290878162826}, "1": {"base": 20261042, "q995": {"poisson": 1.352691099080484, "gamma4": 1.406324617421755, "loo": 1.441727474782972}, "c_star_sched": 1.441727474782972, "q99_descriptive": {"poisson": 1.3082401080584452, "gamma4": 1.356443924776428, "loo": 1.3853465769066904}, "c_star_sched_at_q99": 1.3853465769066904}}, "validation": {"poisson|cal0": {"forbidden": 8, "n": 4000, "rate": 0.002, "wilson99_hi": 0.004820983728378853, "passed": true}, "gamma4|cal0": {"forbidden": 8, "n": 4000, "rate": 0.002, "wilson99_hi": 0.004820983728378853, "passed": true}, "loo|cal0": {"forbidden": 18, "n": 4000, "rate": 0.0045, "wilson99_hi": 0.00816506484510427, "passed": true}, "poisson|cal1": {"forbidden": 8, "n": 4000, "rate": 0.002, "wilson99_hi": 0.004820983728378853, "passed": true}, "gamma4|cal1": {"forbidden": 14, "n": 4000, "rate": 0.0035, "wilson99_hi": 0.006862149267212823, "passed": true}, "loo|cal1": {"forbidden": 30, "n": 4000, "rate": 0.0075, "wilson99_hi": 0.011919925939671148, "passed": true}}, "c_star_sched": 1.473757039718046, "c_star_sched_at_q99": 1.4433290878162826, "passed": true, "witness_fails_as_required": true, "convergence_agrees": null, "convergence": "NOT RUN: section 7 2x-size check open (gates/RESULTS.md, 2026-10-26 audit)", "outcome": "PASS"}
