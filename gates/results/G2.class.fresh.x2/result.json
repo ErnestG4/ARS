@@ -1,0 +1,73 @@
+{
+ "gate": "G2.class.fresh.x2",
+ "rule": "D18; D24 2x",
+ "N_min": 4000,
+ "N": 8000,
+ "rows": {
+  "gamma2": {
+   "misclassified": 0,
+   "n": 1000,
+   "rate": 0.0,
+   "wilson99_hi": 0.006591015925822976,
+   "passed": true,
+   "counts": {
+    "REJECT": 1000
+   }
+  },
+  "gamma4": {
+   "misclassified": 0,
+   "n": 1000,
+   "rate": 0.0,
+   "wilson99_hi": 0.006591015925822976,
+   "passed": true,
+   "counts": {
+    "REJECT": 1000
+   }
+  },
+  "hawkes0.5": {
+   "misclassified": 0,
+   "n": 1000,
+   "rate": 0.0,
+   "wilson99_hi": 0.006591015925822976,
+   "passed": true,
+   "counts": {
+    "REJECT": 1000
+   }
+  },
+  "hawkes0.8": {
+   "misclassified": 0,
+   "n": 1000,
+   "rate": 0.0,
+   "wilson99_hi": 0.006591015925822976,
+   "passed": true,
+   "counts": {
+    "REJECT": 1000
+   }
+  },
+  "rate": {
+   "misclassified": 0,
+   "n": 1000,
+   "rate": 0.0,
+   "wilson99_hi": 0.006591015925822976,
+   "passed": true,
+   "counts": {
+    "REJECT": 14,
+    "Poisson": 986
+   }
+  }
+ },
+ "underpowered_check": {
+  "n": 100,
+  "all_underpowered": true
+ },
+ "passed": true,
+ "witness": "not re-run at 2x (size-independent)",
+ "outcome": "PASS",
+ "environment": {
+  "python": "3.12.13",
+  "numpy": "2.4.5",
+  "scipy": "1.17.1",
+  "machine": "fedora",
+  "cupy": null
+ }
+}

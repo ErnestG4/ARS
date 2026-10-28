@@ -82,6 +82,8 @@ Every FAIL or VOID is kept in `gates/results/sealed_fail/`, with its attribution
 - **G0.zeta-rigidity: AGREE, suspension lifted (D25 condition met).** PASS at 1× (2,000 zeros) and 2× (4,000). The
   planted-effect witness (2% of zeros deleted) fails **both** the rigidity criterion and A3 completeness at both sizes.
 - **AGREE:** G1b.origin.
-- Pending: G0.Poisson, G0.jitter and G0.lock (2×; G0.lock's fixed-code 1× is PASS); G3, G2 class, the rate row, D22 and both
+- **AGREE: G2.class.fresh** at N = 8,000: every renewal and Hawkes negative 1,000/1,000 REJECT; rate 986 Poisson, 14 REJECT, 0 UNDERPOWERED, 0 GUE/GOE.
+  - The 1× rate row's certification is G2.rate.row's (PASS), and its own 2× pair is on char.
+- Pending: G0.Poisson, G0.jitter and G0.lock (2×; G0.lock's fixed-code 1× is PASS); G3, the rate row, D22 and both
   schedule pairs; the D25 battery and the G4 stationary pair.
 

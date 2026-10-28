@@ -86,9 +86,13 @@
    "have_2x": false
   },
   "G2.class.fresh": {
-   "status": "PENDING",
-   "have_1x": true,
-   "have_2x": false
+   "status": "AGREE",
+   "outcome_1x": "PASS",
+   "outcome_2x": "PASS",
+   "rows_compared": 5,
+   "rows_differing": [],
+   "only_1x": [],
+   "only_2x": []
   },
   "G2.rate.row": {
    "status": "PENDING",
