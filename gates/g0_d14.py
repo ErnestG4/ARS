@@ -63,6 +63,41 @@ def row_lock():
     return gate, out, ok, bool(red_ok and refused), None
 
 
+def row_lock_family():
+    """D27 (Will 2026-10-28; post hoc, labelled): G0.lock re-graded at FAMILY level (the D18 rule). The same trains
+    (lock_train(0), seeds as G0.lock) and the same committed null (G0.lock's checkpointed 1,000 Poisson reads, reused).
+    Detected iff some above-threshold family (lock_readout at the null q99) contains a member that is a multiple of 1/3.
+    Red path: the background alone has no such family. The unfolded refusal is unchanged. The argmax is recorded:
+    G0.lock found it at 1/3 at 1x and on the harmonic 2/3 at 2x (evidence that fundamental naming is unstable)."""
+    from fractions import Fraction
+    gate = "G0.lock.D27"
+    null = C.Checkpoint("G0.lock", "null").run(1000 // 25, lambda c: np.array(
+        [[contrast.contrast_profile(poisson(r), "physical", f_base=1.0, f_max=1.0)["max_Ch"]]
+         for r in range(c * 25, (c + 1) * 25)]))[:, 0]
+    q99 = float(np.quantile(null, 0.99))
+    f0 = Fraction(1, 3)
+
+    def family_hit(cp):
+        lr = contrast.lock_readout(cp, q99)
+        return any((Fraction(m) / f0).denominator == 1 for fam in lr["families"] for m in fam["members"]), lr
+    t = lock_train(0)
+    pos = contrast.contrast_profile(t, "physical", f_base=1.0, f_max=1.0)
+    det, lr = family_hit(pos)
+    bg = contrast.contrast_profile(lock_train(0, with_lock=False), "physical", f_base=1.0, f_max=1.0)
+    bg_hit, lrb = family_hit(bg)
+    try:
+        contrast.contrast_profile(t, "unfolded")
+        refused = False
+    except sf.EngineRefusal:
+        refused = True
+    out = dict(rule="D27 family level (D18), post hoc", null_q99=q99, null_n=int(null.size),
+               positive=dict(detected_family_level=bool(det), argmax=pos["argmax"], max_Ch=pos["max_Ch"],
+                             families=lr["families"], fundamental_status=lr["fundamental_status"]),
+               red_path_background_only=dict(f0_family=bool(bg_hit), families=lrb["families"], not_detected=bool(not bg_hit)),
+               unfolded=dict(refused=refused))
+    return gate, out, bool(det), bool((not bg_hit) and refused), None
+
+
 def zeta_zeros(n):
     d = C.RESULTS / "G0.zeta-rigidity"
     d.mkdir(parents=True, exist_ok=True)
@@ -122,7 +157,7 @@ def row_fibonacci():
     return gate, out, bool(rig["passes"]), bool(not w["passes"]), None
 
 
-ROWS = {"lock": row_lock, "zeta": row_zeta, "fibonacci": row_fibonacci}
+ROWS = {"lock": row_lock, "lock_family": row_lock_family, "zeta": row_zeta, "fibonacci": row_fibonacci}
 
 
 def main():
