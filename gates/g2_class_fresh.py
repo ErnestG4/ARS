@@ -128,6 +128,11 @@ def main():
             under.append(verdict.decide_n({k: 0.0 for k in cal}, {k: 1.0 for k in cal}, False, t.size, nm)[0])
     under_ok = all(l == "UNDERPOWERED" for l in under)
     out["underpowered_check"] = dict(n=len(under), all_underpowered=bool(under_ok))
+    if C.X2:   # D24: the witness is a fixed 2,000-event legacy read, independent of the gate's size; not re-run at 2x
+        out.update(passed=bool(ok and under_ok), witness="not re-run at 2x (size-independent)",
+                   outcome="PASS" if ok and under_ok else "FAIL")
+        print(out["outcome"], C.write_result(GATE, out), flush=True)
+        return
     import legacy
     tk = legacy.load("arithmetic_toolkit")
     sp = np.diff(Ng.gamma_renewal(2000, C.rng(GATE + ".witness", 0, base=C.FRESH_VAL), 4))
