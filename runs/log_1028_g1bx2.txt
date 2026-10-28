@@ -1,0 +1,4 @@
+renewal_gamma4 {'worst': {'S_grid': 3.6098788034992657e-12, 'Sb': 1.6578038913341294e-13, 'd': 1.5631940186722204e-12, 'C_phys': 8.120171202108395e-13, 'C_unf': 0.0}, 'decisions_identical': {'lattice': True, 'label': True}, 'label': 'REJECT', 'passed': True}
+fibonacci {'worst': {'S_grid': 2.56010875682458e-10, 'Sb': 2.200080853426862e-12, 'd': 2.9194779926910996e-10, 'C_phys': 4.376055073862517e-12, 'C_unf': 3.375077994860476e-14}, 'decisions_identical': {'lattice': True, 'label': True}, 'label': 'LATTICE', 'passed': True}
+gue_bulk {'worst': {'S_grid': 1.6071636566123238e-12, 'Sb': 8.809862741888703e-14, 'd': 3.410605131648481e-12, 'C_phys': 6.779299344117362e-13, 'C_unf': 0.0}, 'decisions_identical': {'lattice': True, 'label': True}, 'label': 'GUE', 'passed': True}
+PASS bb063fed93e1e49d40f9f544084ffa1f846c472a2385c5dededd0801772d58dd {'A': False, 'N': True}
