@@ -83,6 +83,20 @@ Every FAIL or VOID is kept in `gates/results/sealed_fail/`, with its attribution
     - **One persists, at f = 0.72245**, with measured/coherent 0.673, stable from amax 400 to 800. Not explained by
       truncation; open (D3's nearest-maximum matching, or the engine).
   - **This blocks the seal** until Will rules on the successor: a larger amax, plus the open maximum.
+  - **D26 (Will; post hoc): NOT_CONVERGED at both sizes, so the row is not graded under the committed rule**
+    (`G0.Fibonacci.D26`, `.x2`).
+    - The reference is every exactly enumerated module point with predicted height ≥ the background median. It is
+      not converged:
+      - at 1×, the coherent prediction moves 4.1% between M = 1,333 and 2M = 2,673 points (limit 2%), although all
+        418 strong maxima are explained (ratios 0.986–1.046);
+      - at 2×, it moves 32% between M = 2,669 and 2M = 10,647, and f = 0.72245 is again unexplained (0.672).
+    - **f = 0.72245 diagnostic:** no single module point matches. The deep coherent sum (26,606 points down to 1/100
+      of the floor) matches at 1.008, so the maximum is a cluster of ten sub-floor module points (|b| 755–5,023).
+    - Reading: the detection-floor cutoff is the wrong reference rule for this quasicrystal, because many sub-floor
+      points add coherently. **The G0.Fibonacci VOID stands, and its successor is Will's call** (for example, a
+      floor lowered until M and 2M converge, committed first).
+    - Note: the result files' outcome field reads FAIL; the row's own note reads NOT_CONVERGED, which is the
+      operative label.
 - **VOID: G0.lock.** PASS at 1× (N = 2×10⁴), FAIL at 2× (4×10⁴).
   - At 2× the planted lock **is** detected: C_h 4.60 > null q99 1.485, all harmonics positive.
   - But the argmax lands on the harmonic **2/3**, not 1/3, and the row's pre-D18 criterion requires argmax = 1/3.

@@ -1,0 +1,67 @@
+{
+ "rule": "D26 (post hoc)",
+ "reference": {
+  "H": 7127.543786415021,
+  "n_M": 2669,
+  "n_2M": 10647,
+  "floor": 0.00042890518929089973,
+  "floor_2M": 2.6806574330681233e-05,
+  "kstar_M": 581.3024735320763,
+  "max_rel_change_at_candidates": 0.3205411616525195,
+  "converged": false
+ },
+ "peaks_pass": true,
+ "rel_err": [
+  0.0,
+  4.878499426652638e-08,
+  1.745987130430393e-07,
+  8.75429542412931e-07,
+  1.087635422392097e-06,
+  5.499467572445127e-07,
+  2.4939177971639026e-06,
+  2.0034811853975043e-07,
+  3.4241463067186118e-06,
+  3.6309517434940375e-06
+ ],
+ "background_median": 0.00042890518929089973,
+ "n_local_max": 839,
+ "unexplained_peaks": [
+  [
+   0.722449966425438,
+   0.6719411571131666
+  ]
+ ],
+ "ratio_range": [
+  0.6719411571131666,
+  1.1474625850429185
+ ],
+ "witness": {
+  "rel_err": [
+   0.0,
+   1099057.216132036,
+   11.64840774113712,
+   1.1121464456280998,
+   1.3944160345344865,
+   0.6440380116355782,
+   3.5677371645206337,
+   8773.160286737822,
+   22.160526387697164,
+   40.00907610883117
+  ],
+  "all_fail": true
+ },
+ "note": "NOT_CONVERGED: the reference changes by more than 2% between M and 2M; the row is not graded",
+ "gate": "G0.Fibonacci.D26.x2",
+ "passed": false,
+ "witness_fails_as_required": true,
+ "convergence_agrees": null,
+ "convergence": "decided by gates/convergence.py (D24)",
+ "outcome": "FAIL",
+ "environment": {
+  "python": "3.12.3",
+  "numpy": "2.4.4",
+  "scipy": "1.17.1",
+  "machine": "DESKTOP-VTRRUTO",
+  "cupy": "14.0.1"
+ }
+}
