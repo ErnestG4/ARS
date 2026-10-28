@@ -21,8 +21,8 @@ import common as C  # noqa: E402
 import nmin as M  # noqa: E402
 from engine import verdict  # noqa: E402
 
-GATE = "G2.rate.row"
-N_TR = 28
+GATE = C.x2_gate("G2.rate.row")
+N_TR = 28 * C.SIZE                                      # D24: 2x = 2x trials
 CAL, VAL = 20261031, 20261032
 N_CAL, N_VAL, CH = 500, 1000, 25
 

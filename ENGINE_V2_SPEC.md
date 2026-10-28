@@ -1170,3 +1170,80 @@ under the D20 lines and the D21 threshold:
   - More calibration replicates do not help at q99. The threshold quantile does.
   - The cost of q99.5 or higher is a higher c\*_sched, so lower G4 sensitivity. Not measured.
 - **Per the plan:** no G4 schedule-cell re-run. The successor is Will's call.
+
+### D22 (2026-10-28, Will): the schedule threshold at q99.5, sized by the power check
+Written before any run it governs. Code: `gates/g2_lock_d22.py`; power check `gates/d22_power.py`, which passed at
+`gates/results/D22.power`.
+- **Design.** D21's: three calibrator families on the protocol (Poisson and gamma(4) at the schedule's span and mean
+  rate; schedule-locked trains through λ̂_LOO), with c\*_sched = the max over families.
+  - **Changes:** the threshold quantile is **0.995**. There are 2,000 calibration replicates per family per set and
+    4,000 validation per family.
+  - Two independent calibration sets (bases 20261041 and 20261042); validation on base 20261043.
+  - Pass: every row ≤ 1.5% with Wilson 99% upper ≤ 0.02 under both sets. The threshold used downstream is the
+    larger of the two.
+- **Stimulus order.** Calibration trains use session 754312389's **actual** order (`sched_train` on the real table),
+  as D21's did. D21 never randomised the order, so the 0.086 between its two sets was sampling noise, and no
+  across-order spread is owed (DECISIONS 2026-10-28, reading 1).
+- **Why the sizes changed** (the pre-commit check, D23).
+  - The D21 design at q99.5 (1,000 / 2,000) passes **0.994** if the families are exchangeable, but only **0.919** if
+    one family sets the threshold. The second case is realistic after D21's INTRINSIC finding. That fails D22's
+    ≥ 0.99.
+  - At 2,000 / 4,000 it passes 1.000 and **0.99925**.
+  - The D21 design as run (q99, 1,000 / 2,000) had a realistic pass probability of **0.426**.
+- **Sensitivity cost against q99** (`gates/g4_sched_d22.py`). Every G4 replicate stores m_f0, the largest C_h over f0's
+  harmonic set, so detection is reported on the same trains at the D22 threshold and at the q99 threshold of the
+  same calibration.
+
+### D23 (2026-10-28, Will): standing rule — a calibrated gate's pass probability is simulated first
+- **No calibrated gate is committed until its P(PASS | instrument exactly right) is ≥ 0.95**, simulated for the
+  committed structure: rows, sets, max-over-families and both clauses. A gate's own rule may demand more (D22:
+  0.99).
+- The simulation is `gates/power.py`. It brackets the families between **exchangeable** and **dominant** (one family
+  sets the threshold), and the minimum of the two is the number that counts.
+- **Retro-check of the committed calibrated gates** (2026-10-28):
+
+  | gate | P(PASS \| exact) | meets D23 |
+  |---|---|---|
+  | G2-lock stationary battery (D15: q99, max of 5, 1,000 / 2,000) | 0.62–0.80 | **No** |
+  | G3 acceptance (q99 of 500, 200 validation, ≥ 0.95 with Wilson lower ≥ 0.90) | 0.998 | Yes |
+  | G4 ε = 0 rule (n = 800, ≤ 1.5% with Wilson ≤ 0.03), true rate ≤ 0.5% | 0.999 | Yes |
+  | G4 ε = 0 rule, true rate 1% | 0.889 | — |
+
+  - The battery's committed PASS stands: a pass from a low-power design is still a pass, and the defect is the
+    false-fail side.
+  - But its 2× run under the same design would be uninformative, and D23 forbids committing it. **For Will:** a
+    D23-compliant battery (q99.5, 2,000 / 4,000 per negative: P = 0.999) changes c\* and so G4's stationary
+    thresholds.
+
+### D24 (2026-10-28, Will): §7 convergence, and the set-but-never-computed sweep
+- **Defect logged.** Ten gate scripts wrote `convergence_agrees=True` with no run (audit 5a0ce5d). All of them now
+  write `convergence_agrees=None` with a pointer. Convergence is decided only by `gates/convergence.py`, which
+  compares each gate's committed result with its `.x2` result row by row.
+  - Committed results keep their old field; this entry supersedes it.
+- **"2×"** (`--x2`, `common.X2`; seed bases shifted by 1000, disjoint from every earlier base):
+  - stationary gates: 2× train length. G1 (12,000 events), G1b (GUE 5,000, renewal 8,000, Fibonacci 8,000/ρ), G3
+    (N = 4,000), G2 class (N = 8,000; labels still gate at N_min), the G2 rate row (56 trials: its protocol is
+    synthetic, so it is a train length), the G2-lock stationary battery (N = 4×10⁴), and G4's stationary cells
+    (N = 4×10⁴, threshold from the 2× battery);
+  - schedule gates: 2× replicates at the fixed protocol. G2.lock.D22.x2 (4,000 / 8,000) and G4.sched.D22.x2 (400
+    per cell).
+  - The doubled-presentation reading (D21 diagnostic (c)) is descriptive only.
+  - Legacy witnesses on fixed-size inputs are not re-run at 2×.
+- **Agreement:** every row's pass flag and the gate outcome are the same at 1× and 2×; otherwise the gate is **void**
+  (§7).
+- **The sweep** for other set-but-never-computed verdict fields, each with a reproducing test, is in
+  `gates/SWEEP_UNCOMPUTED.md`.
+  - Already found and fixed: `witness_fails_as_required=True` as a constant in `g4_family.py`, which now reads None
+    ("none run").
+- **Order.** G1, G1b and G3 at 2× now. Then the G2 class half and the rate row at 2×. The G2-lock battery and G4
+  stationary 2× runs wait on Will's D23 call. The schedule gates wait for D22.
+
+**Seed-base registry from D21 on:**
+- 20261027 (D21 diagnostic);
+- 20261028–30 (G2.lock.D21);
+- 20261031–2 (G2 rate row);
+- 20261033 (G4.sched.D21, not run);
+- 20261040 (D22 power);
+- 20261041–3 (G2.lock.D22);
+- 20261044 (G4.sched.D22);
+- every base + 1000 under `--x2`.

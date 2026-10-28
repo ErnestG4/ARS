@@ -12,7 +12,7 @@ import common as C  # noqa: E402
 import legacy  # noqa: E402
 from engine import contrast, sf, unfold, verdict  # noqa: E402
 
-GATE = "G1.units"
+GATE = C.x2_gate("G1.units")
 TOL = 1e-12
 
 
@@ -44,7 +44,7 @@ def readouts(t, scale=1.0):
 def main():
     C.cap_memory(min(16, C.mem_available_gb() * 0.5))
     g = C.rng(GATE, 0)
-    t = np.cumsum(g.gamma(4.0, 0.25 / 50.0, 6000))       # gamma(4) renewal, mean ISI 20 ms, in seconds
+    t = np.cumsum(g.gamma(4.0, 0.25 / 50.0, 6000 * C.SIZE))       # gamma(4) renewal, mean ISI 20 ms, in seconds
     a = readouts(t)
     f = np.linspace(0.5, 200.0, 400)                       # Hz
     Sp_s = sf.structure_factor(t, f)
@@ -72,7 +72,7 @@ def main():
     w_err = rel(vb, va)
     out = dict(gate=GATE, results=res, rule="D6", passed=bool(ok),
                witness=dict(padic_v4_rel_change=w_err, all_fail=bool(w_err > 1e-9)),
-               witness_fails_as_required=bool(w_err > 1e-9), convergence_agrees=True,
+               witness_fails_as_required=bool(w_err > 1e-9), convergence_agrees=None, convergence="decided by gates/convergence.py (D24), never by this script",
                outcome="PASS" if ok and w_err > 1e-9 else ("VOID" if w_err <= 1e-9 else "FAIL"))
     print(out["outcome"], C.write_result(GATE, out), res, w_err, flush=True)
 

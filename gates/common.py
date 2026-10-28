@@ -41,9 +41,23 @@ FRESH_DERIVE, FRESH_CAL, FRESH_VAL = 20261020, 20261021, 20261022
 FRESH_D20_CAL, FRESH_D20_VAL = 20261024, 20261025
 
 
+# D24 (Will 2026-10-28): the spec section 7 convergence run at 2x size. `--x2` on a gate's command line doubles its
+# size (train length for stationary gates; replicates for schedule gates), writes to "<gate>.x2", and shifts every seed
+# base by X2_SEED_SHIFT so the 2x run is disjoint from every earlier run (all earlier bases are 2026101x-2026104x).
+X2 = "--x2" in sys.argv
+SIZE = 2 if X2 else 1
+X2_SEED_SHIFT = 1000
+
+
+def x2_gate(name):
+    return name + ".x2" if X2 else name
+
+
 def rng(gate, *words, validation=False, base=None):
     if base is None:
         base = 20261018 if validation else 20261017
+    if X2:
+        base += X2_SEED_SHIFT
     return np.random.default_rng([base, zlib.crc32(gate.encode())] + [int(w) for w in words])
 
 

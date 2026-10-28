@@ -24,12 +24,12 @@ import common as C  # noqa: E402
 import negatives as Ng  # noqa: E402
 from engine import contrast  # noqa: E402
 
-GATE = "G4.family"
+GATE = C.x2_gate("G4.family")
 SESSION = "session_754312389"
 FRACS = ((1, 2), (1, 3), (2, 5))
 KAPPAS = (1.0, 4.0)
 EPS = (0.0, 0.01, 0.02, 0.05, 0.1, 0.2)
-BGS = ("poisson", "gamma4", "schedule")
+BGS = ("poisson", "gamma4") if C.X2 else ("poisson", "gamma4", "schedule")   # D24: 2x is stationary only
 R, CH = 200, 25
 
 
@@ -59,7 +59,7 @@ def task(args):
             cp = contrast.contrast_profile(t, "physical", f_base=sc["f_base"], f_max=2.0,
                                            rate=Ng.lam_loo_grid(sc, t, 2.0), protocol_lines=Ng.named_lines(sc, 2.0))
         else:
-            t = Ng.plant(Ng.STATIONARY[bg](20_000, g), g, eps, a / q, kappa)
+            t = Ng.plant(Ng.STATIONARY[bg](20_000 * C.SIZE, g), g, eps, a / q, kappa)
             cp = contrast.contrast_profile(t, "physical", f_base=1.0, f_max=1.0)
         lr = contrast.lock_readout(cp, thr)
         harm = set()
@@ -80,10 +80,14 @@ def task(args):
 def main():
     nums = [a for a in sys.argv[1:] if a.isdigit()]
     workers = int(nums[0]) if nums else max(1, min(12, int(C.mem_available_gb() / 3.5)))
-    g2 = json.loads((C.RESULTS / "G2.lock.fresh" / "result.json").read_text())
-    if "D18" not in g2.get("rule", "") or g2.get("session") != SESSION:
-        raise RuntimeError("G2-lock fresh result missing or not the D18 run on the fresh instance")
-    cstar, csched = g2["c_star"], g2["c_star_sched"]
+    if C.X2:     # D24: thresholds at 2x come from the 2x battery; the schedule cells' 2x is under D22
+        g2 = json.loads((C.RESULTS / "G2.lock.fresh.x2" / "result.json").read_text())
+        cstar, csched = g2["c_star"], None
+    else:
+        g2 = json.loads((C.RESULTS / "G2.lock.fresh" / "result.json").read_text())
+        if "D18" not in g2.get("rule", "") or g2.get("session") != SESSION:
+            raise RuntimeError("G2-lock fresh result missing or not the D18 run on the fresh instance")
+        cstar, csched = g2["c_star"], g2["c_star_sched"]
     jobs = [(bg, fr, k, e, c, csched if bg == "schedule" else cstar)
             for bg in BGS for fr in FRACS for k in KAPPAS for e in EPS for c in range(R // CH)]
     print(f"{len(jobs)} chunks on {workers} workers; c* = {cstar}, c*_sched = {csched}", flush=True)
@@ -129,7 +133,10 @@ def main():
             ok &= pas
         else:
             out["eps0"][bg] = dict(status="UNREADABLE")
-    out.update(passed=bool(ok), witness_fails_as_required=True, convergence_agrees=True, outcome="PASS" if ok else "FAIL")
+    # witness_fails_as_required was a constant True here (D24 sweep): G4 has no witness run; recorded as such.
+    out.update(passed=bool(ok), witness_fails_as_required=None, witness="none run (D24 sweep: was a constant True)",
+               convergence_agrees=None, convergence="decided by gates/convergence.py (D24), never by this script",
+               outcome="PASS" if ok else "FAIL")
     print(out["outcome"], C.write_result(GATE, out), flush=True)
     for k, v in out["curves"].items():
         print(k, "monotone", v["monotone"], "eps50", v["eps50"],

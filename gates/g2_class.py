@@ -177,7 +177,7 @@ def main():
     lab = tk._classify(sp / sp.mean()).get("best")
     w_fail = lab in ("GUE", "GOE")
     out["witness"] = dict(legacy_classify_gamma4=lab, all_fail=bool(w_fail))
-    out.update(passed=bool(ok_all), witness_fails_as_required=bool(w_fail), convergence_agrees=True,
+    out.update(passed=bool(ok_all), witness_fails_as_required=bool(w_fail), convergence_agrees=None, convergence="decided by gates/convergence.py (D24), never by this script",
                outcome="PASS" if ok_all and w_fail else ("VOID" if not w_fail else "FAIL"))
     legacy.audit()
     print(out["outcome"], C.write_result(GATE, out), flush=True)

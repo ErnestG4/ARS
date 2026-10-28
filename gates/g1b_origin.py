@@ -23,7 +23,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import common as C  # noqa: E402
 from engine import contrast, refs, sf, unfold, verdict  # noqa: E402
 
-GATE = "G1b.origin"
+GATE = C.x2_gate("G1b.origin")
 U = np.arange(8) / 8.0
 SCR = Path("/tmp/claude-1000/-home-combust-fmexplorer-criticality-tool/39344442-c36a-4258-938f-783a6294c9c4/"
            "scratchpad/g1b_t22")
@@ -81,10 +81,10 @@ def main():
     radii = {k: dict(v=np.array(v["v"]), radius=v["d_accept"]) for k, v in g3["v2"]["radii"].items()}
     g = C.rng(GATE, 0)
     rho = (refs.TAU + 2) / 5
-    ev, R = refs.gue(2500, g)
+    ev, R = refs.gue(2500 * C.SIZE, g)
     ev = np.sort(ev)
-    inputs = {"renewal_gamma4": (np.cumsum(g.gamma(4.0, 0.25, 4000)), False),
-              "fibonacci": (refs.fibonacci_points(4000 / rho) * rho + 0.0, True),
+    inputs = {"renewal_gamma4": (np.cumsum(g.gamma(4.0, 0.25, 4000 * C.SIZE)), False),
+              "fibonacci": (refs.fibonacci_points(4000 * C.SIZE / rho) * rho + 0.0, True),
               "gue_bulk": (unfold.semicircle_unfold(ev, R).x, False)}
     res, ok = {}, True
     for name, (t, rigid) in inputs.items():
@@ -130,7 +130,7 @@ def main():
                b_result="no position-anchored windowed or gridded output in engine v2: (b) has nothing to test "
                         "(recorded, not a pass)",
                witness=dict(t22_witness_a94_split=split, grading_arm="N (D11)", detail=wdetail, all_fail=w_ok),
-               passed=bool(ok), witness_fails_as_required=w_ok, convergence_agrees=True,
+               passed=bool(ok), witness_fails_as_required=w_ok, convergence_agrees=None, convergence="decided by gates/convergence.py (D24), never by this script",
                outcome="PASS" if ok and w_ok else ("VOID" if not w_ok else "FAIL"))
     C.audit_imports()
     print(out["outcome"], C.write_result(GATE, out), split, flush=True)

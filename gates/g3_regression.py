@@ -21,8 +21,8 @@ import common as C  # noqa: E402
 import legacy  # noqa: E402
 from engine import refs, unfold, verdict  # noqa: E402
 
-GATE = "G3.regression"
-N_EV = 2000
+GATE = C.x2_gate("G3.regression")
+N_EV = 2000 * C.SIZE
 N_CAL, N_VAL = 500, 200
 
 
@@ -128,7 +128,7 @@ def main():
     v2_ok = ok_clock and ok_gue and ok_poi and no_false_gue
     out["v2"] = dict(rule="D16", bins=[list(b) for b in bins0], radii=cal, validation=val, clock_lattice=ok_clock, gue_ok=ok_gue, poisson_ok=ok_poi,
                      no_false_gue=no_false_gue, separates=bool(v2_ok))
-    out.update(passed=bool(v1_ok and v2_ok), witness_fails_as_required=bool(v1_ok), convergence_agrees=True,
+    out.update(passed=bool(v1_ok and v2_ok), witness_fails_as_required=bool(v1_ok), convergence_agrees=None, convergence="decided by gates/convergence.py (D24), never by this script",
                outcome="PASS" if v1_ok and v2_ok else ("VOID" if not v1_ok else "FAIL"))
     legacy.audit()
     print(out["outcome"], C.write_result(GATE, out), flush=True)

@@ -542,3 +542,56 @@ a decision lattice with the cases they leave open: oracle lighter than arm (ii) 
 uniform location but no shrinkage; too few near points to test location. Each of those **stops and goes back to
 Will**; none adopts D21. Under LEAKAGE, the repair is diagnosed and drafted as reported-only work, and no gate is
 run with it before Will sees it.
+
+## 2026-10-28: D22 (q99.5 schedule threshold), D23 (standing pass-probability rule), D24 (§7 convergence); 34d note; later items
+
+Filed verbatim:
+
+> Schedule threshold: D22, the successor to D21.
+>
+> Same D21 design, but calibrated at q99.5 instead of q99. The q99 gate passed only about 56% of the time even with correct thresholds. q99.5 passes at least 99% of the time.
+> Calibrate per protocol on schedule-locked trains read through λ̂_LOO, in the session’s actual stimulus order, not randomised orders. Finding (c) showed the tail depends on the specific order, which may also explain why the two calibrations differed by 0.086. If the existing calibrations randomised the order, report the spread of q99.5 across orders.
+> Before committing, simulate the gate’s pass probability with the instrument exactly right; it must be at least 0.99. Use fresh seeds.
+> Then re-run the G4 schedule cells under D22 and report the sensitivity cost against q99.
+>
+> D23, a new standing rule. No calibrated gate is committed until its pass probability, simulated with the instrument exactly right, is at least 0.95. It goes in the spec and the TOOLKIT.
+>
+> §7 convergence: D24.
+>
+> Log convergence_agrees=True (written without any run) as a defect. Sweep ARSv2 for other verdict fields that are set but never computed, with a reproducing test for each.
+> Definition of “2×”:
+> Stationary gates: 2× train length.
+> Schedule gates: 2× replicates at the fixed protocol (same order, same trial count). Doubled presentations are descriptive only, because extra presentations dilute the tail.
+> Run on: the workstation and char, since spot was busy. G0, G1, the stationary G2 rows and G3 can start right away. The schedule gates wait for D22.
+>
+> Then: seal the spec → commit the H1 rule (N_min = 4,000) → run H1 on Allen. The D21 and G2.lock.D21 FAILs stay filed in sealed_fail/.
+>
+> Spot has free capacity now (only the ℤ[ω] archive and the small GEO-TOT2 run). If the ARSv2 run hasn’t started yet tonight, spot can take part of the convergence load.
+>
+> Hand over now (no compute, but the session should file it): The 34d ledger note. It’s specarith/rq1/ARSV2_LEDGER_NOTE_34D.md, written for you to pass along. It asks the ARSv2 session to mark any imported Phase 34d verdicts as not established (the half-sample bias), run the same thinning search over ARSv2’s own code, and record the thinning rule.
+>
+> After H1 on Allen: The G0 legacy rows. All eight are in ARSv2_G0_LEGACY_ROWS.md: zeros, primes, Mackey–Glass, three-gap, Liouville, Lagrange, plus Maass CP1 (must not read GOE) and the Beatty √2 primes (irrational lines with exact heights). Each enters v2 fresh, with its v2 known answer committed first. Two candidate rows that came out of the geometry work: the prime-angle archives as a known-answer substrate: rigid at low frequency, near-Poisson higher up, with the crossover near K = N^½; the zigzag readout, which compares a substrate’s run lengths against Gauss–Kuzmin. Both are ideas to scope after H1, not yet commitments.
+>
+> [Will's own actions, recorded, not this session's:] Push ARSv2 and add the Forgejo remote as a backup, if that isn’t done yet. The merger at the H1 milestone: old main becomes a frozen legacy branch, and ARSv2’s history becomes main.
+>
+> Scope reminder: H1 is Allen only, because the pvc-11 timing is still unverified.
+
+**Operational reading** (written before any run it governs):
+1. **D22 ordering.** The D21 calibrations did **not** randomise the order. `g2_lock_d21.py` draws every λ̂_LOO
+   calibration train from `sched_train` on session 754312389's actual table (`Ng.schedule(SESSION)`). Only the
+   unit's preferred orientation and the spikes are random. The permuted copies existed only in the D21
+   diagnostic's trial-scaling part (c), at k > 1.
+   - So the 0.086 spread between the two D21 calibrations is **not** an order effect. It is sampling noise of a
+     q99 from 1,000 replicates: about 1.8 SD under the bootstrap SD of 0.034.
+   - No across-order spread is owed. D22 keeps the actual order.
+2. **D22/D23 power check.** P(PASS | instrument exactly right) is simulated for the committed structure in two
+   cases, and both must be ≥ 0.99 before the gate is committed:
+   - every family exchangeable;
+   - one family dominating the threshold, the realistic case after D21's INTRINSIC finding.
+   - It is a shared module (`gates/power.py`), so later gates reuse it (D23).
+3. **D24's "2×".** Stationary gates double the train length (N, or the trial count for the synthetic G2 rate
+   negative, whose protocol is synthetic and not fixed). Schedule gates double the replicates at the fixed Allen
+   protocol. The doubled-presentation reading (D21 diagnostic part (c)) is descriptive only.
+4. **Will's own actions** (push, Forgejo remote, merger) are recorded here, not done by this session.
+5. **34d note** filed as `inputs/handover/ARSV2_LEDGER_NOTE_34D.md` (from the specarith worktree at commit
+   099c348b). Its three requests are handled under D24's sweep.

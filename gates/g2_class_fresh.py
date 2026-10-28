@@ -20,7 +20,7 @@ import negatives as Ng  # noqa: E402
 import nmin as M  # noqa: E402  (generators and readers; imported, not copied)
 from engine import unfold, verdict  # noqa: E402
 
-GATE = "G2.class.fresh"
+GATE = C.x2_gate("G2.class.fresh")
 N_CAL, N_VAL, CH = 500, 1000, 25
 
 
@@ -92,19 +92,20 @@ def main():
     nm = json.loads((C.RESULTS / "Nmin" / "result.json").read_text())["N_min"]
     if not isinstance(nm, int):
         raise RuntimeError(f"N_min is {nm}: no grid N meets the rate; the G2 class gate cannot be run at N_min")
-    segs0 = M.rate_trials(nm, C.rng(GATE + ".rate.spec", 0, base=C.FRESH_CAL))
+    N = nm * C.SIZE                                    # D24: the 2x run reads trains of 2 N_min; labels still gate at N_min
+    segs0 = M.rate_trials(N, C.rng(GATE + ".rate.spec", 0, base=C.FRESH_CAL))
     f_lo = float(5.0 / np.median([x[-1] - x[0] for x in segs0]))
     counts = [x.size for x in segs0]
     with ProcessPoolExecutor(max_workers=workers) as ex:
-        list(ex.map(t_cal, [(nm, k, c) for k in ("Poisson", "GOE", "GUE") for c in range(N_CAL // CH)], chunksize=1))
-        list(ex.map(t_segcal, [(nm, k, c, f_lo, counts) for k in ("Poisson", "GOE", "GUE") for c in range(N_CAL // CH)],
+        list(ex.map(t_cal, [(N, k, c) for k in ("Poisson", "GOE", "GUE") for c in range(N_CAL // CH)], chunksize=1))
+        list(ex.map(t_segcal, [(N, k, c, f_lo, counts) for k in ("Poisson", "GOE", "GUE") for c in range(N_CAL // CH)],
                     chunksize=1))
-        list(ex.map(t_neg, [(nm, name, c, f_lo) for name in M.NEG for c in range(N_VAL // CH)], chunksize=1))
-    bins = M.single_binned(M.tmpl_train("Poisson", nm, C.rng(GATE + ".bins", 0, base=C.FRESH_CAL)))[0]
+        list(ex.map(t_neg, [(N, name, c, f_lo) for name in M.NEG for c in range(N_VAL // CH)], chunksize=1))
+    bins = M.single_binned(M.tmpl_train("Poisson", N, C.rng(GATE + ".bins", 0, base=C.FRESH_CAL)))[0]
     sb = verdict.band_bins_d16(f_lo)
     cal = {k: verdict.calibrate_d16(load(f"cal_{k}", N_CAL), bins, k) for k in ("Poisson", "GOE", "GUE")}
     segc = {k: verdict.calibrate_d16(load(f"segcal_{k}", N_CAL), sb, k) for k in ("Poisson", "GOE", "GUE")}
-    out = {"gate": GATE, "rule": "D18", "N_min": nm, "rows": {}}
+    out = {"gate": GATE, "rule": "D18" + ("; D24 2x" if C.X2 else ""), "N_min": nm, "N": N, "rows": {}}
     ok = True
     for name, forb in M.NEG.items():
         A = load(f"neg_{name}", N_VAL)
@@ -133,7 +134,7 @@ def main():
     lab = tk._classify(sp / sp.mean()).get("best")
     w = lab in ("GUE", "GOE", "Poisson")
     out["witness"] = dict(legacy_classify_gamma4=lab, all_fail=bool(w))
-    out.update(passed=bool(ok and under_ok), witness_fails_as_required=bool(w), convergence_agrees=True,
+    out.update(passed=bool(ok and under_ok), witness_fails_as_required=bool(w), convergence_agrees=None, convergence="decided by gates/convergence.py (D24), never by this script",
                outcome="PASS" if ok and under_ok and w else ("VOID" if not w else "FAIL"))
     legacy.audit()
     print(out["outcome"], C.write_result(GATE, out), flush=True)

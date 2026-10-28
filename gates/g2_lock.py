@@ -36,7 +36,7 @@ FRESH = "--fresh" in sys.argv
 # battery declares no lines and is not re-run: c* is carried from G2.lock.fresh. Arm (i) runs as a diagnostic,
 # reported only and never graded (D19: not a permitted readout for trial data).
 D20 = "--d20" in sys.argv
-GATE = "G2.lock.D20" if D20 else ("G2.lock.fresh" if FRESH else "G2.lock")
+GATE = C.x2_gate("G2.lock.D20" if D20 else ("G2.lock.fresh" if FRESH else "G2.lock"))
 SESSION = "session_754312389" if (FRESH or D20) else None
 SUFFIX = "_D20" if D20 else "_D17"
 
@@ -49,7 +49,7 @@ def RNG(tag, *w, val):
     return C.rng(tag, *w, validation=val)
 
 
-N_ST = 20_000
+N_ST = 20_000 * C.SIZE                  # D24: --x2 doubles the stationary train length (stationary battery only)
 N_CAL, N_VAL, CH = 1000, 2000, 25
 PILOT = 20
 
@@ -130,6 +130,8 @@ def main():
     workers = int(nums[0]) if nums else max(1, min(12, int(C.mem_available_gb() / 3.5)))
     if D20:
         return main_d20(workers)
+    if C.X2:
+        return main_x2(workers)
     jobs = []
     for name in Ng.STATIONARY:
         jobs += [("st", name, "cal", c) for c in range(N_CAL // CH)] + [("st", name, "val", c) for c in range(N_VAL // CH)]
@@ -188,7 +190,7 @@ def main():
         z[int(p_)] = float((real[p_]["normalised"] - sv.mean()) / max(sv.std(), 1e-6))
     fires = any(v > 2 for v in z.values())
     out["witness"] = dict(legacy_padic_z_per_prime=z, fires=bool(fires))
-    out.update(passed=bool(ok), witness_fails_as_required=bool(fires), convergence_agrees=True,
+    out.update(passed=bool(ok), witness_fails_as_required=bool(fires), convergence_agrees=None, convergence="decided by gates/convergence.py (D24), never by this script",
                outcome="PASS" if ok and fires else ("FAIL" if not ok else "PASS (witness did not fire)"))
     legacy.audit()
     print(out["outcome"], C.write_result(GATE, out), json.dumps({k: v for k, v in out.items() if k != "witness"})[:1500],
@@ -266,10 +268,39 @@ def main_d20(workers):
     z = witness()
     fires = any(v > 2 for v in z.values())
     out["witness"] = dict(legacy_padic_z_per_prime=z, fires=bool(fires))
-    out.update(passed=bool(ok), witness_fails_as_required=bool(fires), convergence_agrees=True,
+    out.update(passed=bool(ok), witness_fails_as_required=bool(fires), convergence_agrees=None, convergence="decided by gates/convergence.py (D24), never by this script",
                outcome="PASS" if ok and fires else ("FAIL" if not ok else "PASS (witness did not fire)"))
     print(out["outcome"], C.write_result(GATE, out), json.dumps({k: v for k, v in out.items() if k != "witness"})[:2000],
           flush=True)
+
+
+def main_x2(workers):
+    """D24: the stationary battery at 2x train length (N = 4e4), fresh seeds (bases shifted by C.X2_SEED_SHIFT), same
+    replicate counts and pass rule as D15. The schedule half's 2x is 2x replicates under D22 (g2_lock_d22.py --x2).
+    The legacy witness reads a fixed schedule train, independent of the battery's size, and is not re-run."""
+    if not FRESH:
+        raise RuntimeError("the 2x run is of the fresh (D18) battery: use --fresh --x2")
+    jobs = []
+    for name in Ng.STATIONARY:
+        jobs += [("st", name, "cal", c) for c in range(N_CAL // CH)] + [("st", name, "val", c) for c in range(N_VAL // CH)]
+    print(f"{len(jobs)} chunks on {workers} workers (2x, N = {N_ST})", flush=True)
+    with ProcessPoolExecutor(max_workers=workers) as ex:
+        for i, _ in enumerate(ex.map(task, jobs, chunksize=1)):
+            if i % 50 == 0:
+                print("chunks done", i, flush=True)
+    out = {"gate": GATE, "rule": "D15 stationary battery; D24 2x", "N": N_ST, "stationary": {}}
+    q99 = {n: float(np.quantile(load("st", n, "cal", N_CAL)[:, 0], 0.99)) for n in Ng.STATIONARY}
+    cstar = max(q99.values())
+    ok = True
+    for n in Ng.STATIONARY:
+        v = load("st", n, "val", N_VAL)[:, 0]
+        k = int(np.sum(v > cstar))
+        hi = float(wilson_hi(k, v.size))
+        pas = k / v.size <= 0.015 and hi <= 0.02
+        out["stationary"][n] = dict(q99_cal=q99[n], forbidden=k, n=int(v.size), rate=k / v.size, wilson99_hi=hi, passed=bool(pas))
+        ok &= pas
+    out.update(c_star=cstar, passed=bool(ok), outcome="PASS" if ok else "FAIL", witness="not re-run (size-independent)")
+    print(out["outcome"], C.write_result(GATE, out), json.dumps(out)[:1500], flush=True)
 
 
 if __name__ == "__main__":
