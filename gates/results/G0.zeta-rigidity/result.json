@@ -96,16 +96,37 @@
    0.9347764529238979
   ]
  ],
+ "witness": {
+  "construction": "2% of the zeros deleted at random (seeded); must fail rigidity AND completeness",
+  "n_deleted": 40,
+  "rigidity": {
+   "D": 5.771312136324013,
+   "rho": 0.9783779512866759,
+   "a": -0.35136955865645864,
+   "f_max": 1.0,
+   "K": 5,
+   "c_rig": 0.5,
+   "smear_over_allowed": 1.9237707121080045,
+   "passes": false
+  },
+  "completeness_passed": false,
+  "window_mean_range": [
+   -39.14250664999941,
+   0.506909797313011
+  ],
+  "all_fail": true
+ },
  "gate": "G0.zeta-rigidity",
  "passed": true,
  "witness_fails_as_required": true,
- "convergence_agrees": true,
+ "convergence_agrees": null,
+ "convergence": "decided by gates/convergence.py (D24)",
  "outcome": "PASS",
  "environment": {
-  "python": "3.12.3",
-  "numpy": "2.4.4",
+  "python": "3.12.13",
+  "numpy": "2.4.5",
   "scipy": "1.17.1",
-  "machine": "DESKTOP-VTRRUTO",
-  "cupy": "14.0.1"
+  "machine": "fedora",
+  "cupy": null
  }
 }

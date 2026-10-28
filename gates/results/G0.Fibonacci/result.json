@@ -48,7 +48,7 @@
   1.7026378605233816e-05
  ],
  "peaks_pass": true,
- "background_median": 0.000853275366244094,
+ "background_median": 0.0008532753662440938,
  "unexplained_peaks": [],
  "n_local_max": 418,
  "ratio_measured_over_coherent": [
@@ -76,13 +76,14 @@
  "gate": "G0.Fibonacci",
  "passed": true,
  "witness_fails_as_required": true,
- "convergence_agrees": true,
+ "convergence_agrees": null,
+ "convergence": "decided by gates/convergence.py (D24)",
  "outcome": "PASS",
  "environment": {
-  "python": "3.12.3",
-  "numpy": "2.4.4",
+  "python": "3.12.13",
+  "numpy": "2.4.5",
   "scipy": "1.17.1",
-  "machine": "DESKTOP-VTRRUTO",
-  "cupy": "14.0.1"
+  "machine": "fedora",
+  "cupy": null
  }
 }

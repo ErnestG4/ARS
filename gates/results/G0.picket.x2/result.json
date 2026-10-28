@@ -1,0 +1,29 @@
+{
+ "peak_rel_err": [
+  2.220446049250313e-16,
+  2.220446049250313e-16
+ ],
+ "leakage_max_over_peak": 1.827666114323823e-05,
+ "W_res": 0.0003000150007500375,
+ "passed": true,
+ "witness": {
+  "jitter_peak_rel_err": [
+   0.7924652636408089,
+   0.9981696856451499
+  ],
+  "all_fail": true
+ },
+ "pilot_D5": {},
+ "gate": "G0.picket.x2",
+ "witness_fails_as_required": true,
+ "convergence_agrees": null,
+ "convergence": "decided by gates/convergence.py (D24)",
+ "outcome": "PASS",
+ "environment": {
+  "python": "3.12.13",
+  "numpy": "2.4.5",
+  "scipy": "1.17.1",
+  "machine": "fedora",
+  "cupy": null
+ }
+}

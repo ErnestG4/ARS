@@ -1,0 +1,118 @@
+{
+ "gate": "Convergence",
+ "rule": "D24",
+ "pairs": {
+  "G0.Poisson": {
+   "status": "PENDING",
+   "have_1x": true,
+   "have_2x": false
+  },
+  "G0.picket": {
+   "status": "AGREE",
+   "outcome_1x": "PASS",
+   "outcome_2x": "PASS",
+   "rows_compared": 0,
+   "rows_differing": [],
+   "only_1x": [],
+   "only_2x": []
+  },
+  "G0.jitter": {
+   "status": "PENDING",
+   "have_1x": true,
+   "have_2x": false
+  },
+  "G0.Fibonacci": {
+   "status": "VOID",
+   "outcome_1x": "PASS",
+   "outcome_2x": "FAIL",
+   "rows_compared": 0,
+   "rows_differing": [],
+   "only_1x": [],
+   "only_2x": []
+  },
+  "G0.circle": {
+   "status": "AGREE",
+   "outcome_1x": "PASS",
+   "outcome_2x": "PASS",
+   "rows_compared": 6,
+   "rows_differing": [],
+   "only_1x": [],
+   "only_2x": []
+  },
+  "G0.lock": {
+   "status": "PENDING",
+   "have_1x": true,
+   "have_2x": false
+  },
+  "G0.zeta-rigidity": {
+   "status": "PENDING",
+   "have_1x": true,
+   "have_2x": false
+  },
+  "G0.Fibonacci-rigidity": {
+   "status": "AGREE",
+   "outcome_1x": "PASS",
+   "outcome_2x": "PASS",
+   "rows_compared": 0,
+   "rows_differing": [],
+   "only_1x": [],
+   "only_2x": []
+  },
+  "G1.units": {
+   "status": "AGREE",
+   "outcome_1x": "PASS",
+   "outcome_2x": "PASS",
+   "rows_compared": 0,
+   "rows_differing": [],
+   "only_1x": [],
+   "only_2x": []
+  },
+  "G1b.origin": {
+   "status": "PENDING",
+   "have_1x": true,
+   "have_2x": false
+  },
+  "G3.regression": {
+   "status": "PENDING",
+   "have_1x": true,
+   "have_2x": false
+  },
+  "G2.class.fresh": {
+   "status": "PENDING",
+   "have_1x": true,
+   "have_2x": false
+  },
+  "G2.rate.row": {
+   "status": "PENDING",
+   "have_1x": true,
+   "have_2x": false
+  },
+  "G2.lock.fresh": {
+   "status": "PENDING",
+   "have_1x": true,
+   "have_2x": false
+  },
+  "G4.family": {
+   "status": "PENDING",
+   "have_1x": true,
+   "have_2x": false
+  },
+  "G2.lock.D22": {
+   "status": "PENDING",
+   "have_1x": false,
+   "have_2x": false
+  },
+  "G4.sched.D22": {
+   "status": "PENDING",
+   "have_1x": false,
+   "have_2x": false
+  }
+ },
+ "environment": {
+  "python": "3.12.3",
+  "numpy": "2.4.4",
+  "scipy": "1.17.1",
+  "machine": "DESKTOP-VTRRUTO",
+  "cupy": "14.0.1"
+ }
+}

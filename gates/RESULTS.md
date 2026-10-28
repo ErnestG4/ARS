@@ -62,3 +62,18 @@ Every FAIL or VOID is kept in `gates/results/sealed_fail/`, with its attribution
   literal True. Their committed results count only once a fixed-code 1× / 2× pair exists.
 - **G0.zeta-rigidity: PASS SUSPENDED.** It had no witness; the planted-effect witness under D25 must run and fail.
 - **82fac631** is corrected from "fix" to "34d-type defect" (`sweep/CORRECTIONS.jsonl`).
+
+## §7 convergence (D24), as pairs land (`gates/results/Convergence/result.json`)
+- **AGREE:** G0.picket, G0.circle and G0.Fibonacci-rigidity (fixed-code 1× and 2×, spot venv_arsv2), and G1.units.
+- **VOID: G0.Fibonacci.** It passes at 1× but **FAILs at 2×** (N = 20,000/ρ). The peak half is exact at both sizes;
+  what fails is D3's "every strong maximum is explained" clause.
+  - At 1×, all 418 maxima above 10× the median have measured/coherent ratios in 0.986–1.06.
+  - At 2×, 5 of 839 maxima fall outside [0.8, 1.25] (range 0.60–1.34), at f = 0.448, 0.722, 0.894, 0.895 and 1.001.
+  - Attribution pending, reported only: the candidates are the coherent model's truncated module (points with
+    I ≥ 1e−12 of the top, band [−0.1, 2ρ + 0.1]) and the estimator.
+  - **This blocks the seal.**
+- **G0.zeta-rigidity at 1× with the planted-effect witness:** PASS, and the witness fails as required. The 2× run is
+  in progress.
+- Pending: G0.Poisson, G0.jitter, G0.lock, G0.zeta-rigidity (2×); G1b, G3, G2 class, the rate row, D22 and both
+  schedule pairs; the D25 battery and the G4 stationary pair.
+

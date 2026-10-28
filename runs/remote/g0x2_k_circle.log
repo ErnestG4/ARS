@@ -1,0 +1,4 @@
+G0.circle 1 2 True True
+G0.circle 2 3 True True
+G0.circle 3 5 True True
+G0.circle.x2 PASS 32c80b65ed4c4006dcf82fb437b6b331ff3559cb4ae382c30391a2b88593e720

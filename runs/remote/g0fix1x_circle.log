@@ -1,0 +1,4 @@
+G0.circle 1 2 True True
+G0.circle 2 3 True True
+G0.circle 3 5 True True
+G0.circle PASS 7e739e721f7e199c4f935c2d7d82b2d96add534d75c3fa45e492f014f6a0a8ad
