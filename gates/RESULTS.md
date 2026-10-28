@@ -140,4 +140,25 @@ Every FAIL or VOID is kept in `gates/results/sealed_fail/`, with its attribution
     - The known limitation is **borderline**: 1/3 κ = 1 reaches 50% at ε₅₀ = 0.189 at 2× (the 1× run, threshold
       1.4738, does not reach it by ε 0.2). The limitation stands as recorded and is threshold-sensitive at that
       edge. κ = 4 ε₅₀: 1/2 0.0375, 1/3 0.047 (1× 0.038, 0.0463).
+- **D29 (G0.Fibonacci successor): the VOID does not lift** (`G0.Fibonacci.D29`, `.x2`).
+  - **1×: part 1 FAIL**, with 417 of 418 strong peaks (height ≥ 10× floor) detected.
+    - The pre-check passes (M vs 2M at the strong points: 0.75%), and the detected ratios run 0.986–1.046.
+    - **The one miss is k = 1.44721 = 2ρ, the band edge.** D29's code enumerates strong points on (0, 2ρ], but the
+      measured grid is [5/T, 2ρ) and a detected maximum must be an interior local maximum. No point at the edge
+      could be detected.
+    - **This is a construction defect in D29's implementation (this session's), not an engine result.**
+  - **2×: part 1 NOT_CONVERGED.** The strong subset's reference moves **2.89%** between M (2,669 points) and 2M
+    (limit 2%); the same edge point is missed; 828 of 829 are detected (ratios 0.989–1.070).
+  - **Part 2 (descriptive):** 1×, 0 of 418 maxima unexplained. 2×, 1 of 839 (f = 0.7224, ratio 0.672; explained by
+    the coherent sub-floor sum, D29 record).
+  - **Part 3 (descriptive), the lowered-floor study** (M → 2M max change at the candidate maxima):
+
+    | floor | 1× | 2× |
+    |---|---|---|
+    | /10 | 3.7% (4,216 → 16,862) | 5.0% |
+    | /100 | 1.3% | 2.25% |
+    | /1000 | 0.65% | 1.6% (84,150 → 336,538) |
+
+  - **G0.Fibonacci stays VOID.** The successor (restrict the strong set to grid-interior points; a converged
+    reference at 2×) is Will's call.
 
