@@ -1,0 +1,81 @@
+================================================================================
+Phase 24 Full — H1 Fisher-Z meta-analysis
+================================================================================
+  per-session H1 cross-val rows: 72
+  sessions: 12
+  Cre lines: {'wt': np.int64(5), 'Vip': np.int64(4), 'Sst': np.int64(2), 'Pvalb': np.int64(1)}
+
+Overall meta-analysis (all sessions):
+descriptor ars_metric  n_sessions  n_studies  fixed_rho  fixed_z  random_rho  random_z      Q     I2  tau2
+       osi    rep_med          12         12     -0.211   -0.214      -0.211    -0.214 11.879  7.403 0.001
+       osi ks_gue_med          12         12      0.363    0.380       0.364     0.381 19.348 43.148 0.010
+       dsi    rep_med          12         12     -0.222   -0.226      -0.222    -0.226 15.073 27.020 0.005
+       dsi ks_gue_med          12         12      0.269    0.276       0.268     0.275 14.895 26.152 0.005
+f1_f0_pref    rep_med          12         12     -0.183   -0.185      -0.184    -0.186 15.585 29.420 0.006
+f1_f0_pref ks_gue_med          12         12      0.235    0.239       0.235     0.239  9.555  0.000 0.000
+
+  → /tmp/claude-1000/-home-combust-fmexplorer-criticality-tool/39344442-c36a-4258-938f-783a6294c9c4/scratchpad/legacy_run/h1_ce05def0fd92/data/phase24_results/h1_meta_overall.parquet
+
+Stratified by Cre line:
+cre_line descriptor ars_metric  n_sessions  n_studies  fixed_rho  fixed_z  random_rho  random_z      Q     I2  tau2
+      wt        osi    rep_med           5          5     -0.185   -0.187      -0.185    -0.187  0.489  0.000 0.000
+      wt        osi ks_gue_med           5          5      0.336    0.350       0.336     0.350  1.523  0.000 0.000
+      wt        dsi    rep_med           5          5     -0.230   -0.235      -0.231    -0.235  5.924 32.480 0.006
+      wt        dsi ks_gue_med           5          5      0.299    0.308       0.299     0.309  6.228 35.777 0.007
+      wt f1_f0_pref    rep_med           5          5     -0.117   -0.117      -0.118    -0.119  7.282 45.068 0.011
+      wt f1_f0_pref ks_gue_med           5          5      0.239    0.244       0.239     0.244  3.431  0.000 0.000
+     Vip        osi    rep_med           4          4     -0.176   -0.178      -0.176    -0.178  6.770 55.685 0.017
+     Vip        osi ks_gue_med           4          4      0.342    0.357       0.342     0.356 14.397 79.162 0.051
+     Vip        dsi    rep_med           4          4     -0.244   -0.249      -0.244    -0.249  2.331  0.000 0.000
+     Vip        dsi ks_gue_med           4          4      0.310    0.321       0.310     0.321  0.900  0.000 0.000
+     Vip f1_f0_pref    rep_med           4          4     -0.253   -0.259      -0.252    -0.257  4.142 27.579 0.006
+     Vip f1_f0_pref ks_gue_med           4          4      0.230    0.234       0.230     0.234  2.158  0.000 0.000
+     Sst        osi    rep_med           2          2     -0.250   -0.255      -0.250    -0.255  0.217  0.000 0.000
+     Sst        osi ks_gue_med           2          2      0.416    0.443       0.416     0.443  0.864  0.000 0.000
+     Sst        dsi    rep_med           2          2     -0.295   -0.304      -0.295    -0.304  0.023  0.000 0.000
+     Sst        dsi ks_gue_med           2          2      0.205    0.208       0.207     0.210  1.929 48.167 0.014
+     Sst f1_f0_pref    rep_med           2          2     -0.251   -0.256      -0.251    -0.256  0.232  0.000 0.000
+     Sst f1_f0_pref ks_gue_med           2          2      0.327    0.339       0.327     0.339  0.977  0.000 0.000
+
+  → /tmp/claude-1000/-home-combust-fmexplorer-criticality-tool/39344442-c36a-4258-938f-783a6294c9c4/scratchpad/legacy_run/h1_ce05def0fd92/data/phase24_results/h1_meta_by_cre.parquet
+
+Stratified by per-session mean firing-rate quartile:
+rate_quartile descriptor ars_metric  n_sessions  n_studies  fixed_rho  fixed_z  random_rho  random_z     Q     I2  tau2
+       Q1_low        osi    rep_med           3          3     -0.188   -0.190      -0.188    -0.190 1.042  0.000 0.000
+       Q1_low        osi ks_gue_med           3          3      0.379    0.399       0.379     0.399 1.565  0.000 0.000
+       Q1_low        dsi    rep_med           3          3     -0.224   -0.228      -0.230    -0.234 3.514 43.087 0.010
+       Q1_low        dsi ks_gue_med           3          3      0.207    0.210       0.207     0.210 1.718  0.000 0.000
+       Q1_low f1_f0_pref    rep_med           3          3     -0.174   -0.176      -0.179    -0.181 2.808 28.774 0.006
+       Q1_low f1_f0_pref ks_gue_med           3          3      0.288    0.296       0.293     0.302 2.941 31.990 0.007
+           Q2        osi    rep_med           3          3     -0.278   -0.285      -0.278    -0.285 1.645  0.000 0.000
+           Q2        osi ks_gue_med           3          3      0.457    0.493       0.452     0.488 4.930 59.434 0.020
+           Q2        dsi    rep_med           3          3     -0.283   -0.290      -0.283    -0.290 1.341  0.000 0.000
+           Q2        dsi ks_gue_med           3          3      0.261    0.268       0.259     0.265 3.543 43.551 0.011
+           Q2 f1_f0_pref    rep_med           3          3     -0.301   -0.311      -0.301    -0.311 0.829  0.000 0.000
+           Q2 f1_f0_pref ks_gue_med           3          3      0.282    0.290       0.282     0.290 0.768  0.000 0.000
+           Q3        osi    rep_med           3          3     -0.155   -0.156      -0.155    -0.156 1.123  0.000 0.000
+           Q3        osi ks_gue_med           3          3      0.255    0.261       0.255     0.261 0.950  0.000 0.000
+           Q3        dsi    rep_med           3          3     -0.165   -0.166      -0.165    -0.166 0.085  0.000 0.000
+           Q3        dsi ks_gue_med           3          3      0.342    0.357       0.342     0.357 1.296  0.000 0.000
+           Q3 f1_f0_pref    rep_med           3          3     -0.042   -0.042      -0.046    -0.046 3.911 48.865 0.014
+           Q3 f1_f0_pref ks_gue_med           3          3      0.203    0.206       0.203     0.206 1.724  0.000 0.000
+      Q4_high        osi    rep_med           3          3     -0.222   -0.226      -0.227    -0.231 6.077 67.088 0.025
+      Q4_high        osi ks_gue_med           3          3      0.355    0.371       0.358     0.374 5.906 66.136 0.024
+      Q4_high        dsi    rep_med           3          3     -0.217   -0.220      -0.207    -0.211 8.443 76.312 0.039
+      Q4_high        dsi ks_gue_med           3          3      0.262    0.268       0.256     0.261 5.917 66.197 0.024
+      Q4_high f1_f0_pref    rep_med           3          3     -0.207   -0.210      -0.207    -0.210 0.656  0.000 0.000
+      Q4_high f1_f0_pref ks_gue_med           3          3      0.176    0.178       0.176     0.178 1.876  0.000 0.000
+
+  → /tmp/claude-1000/-home-combust-fmexplorer-criticality-tool/39344442-c36a-4258-938f-783a6294c9c4/scratchpad/legacy_run/h1_ce05def0fd92/data/phase24_results/h1_meta_by_rate_quartile.parquet
+
+Allen multi-session vs pvc-11 (H1 headlines):
+descriptor   ARS metric     pvc-11 ρ Allen meta-fix   random     I²   sign              verdict
+osi          ks_gue_med       +0.720         +0.363   +0.364    43%  match               LOCKED
+osi          rep_med          -0.324         -0.211   -0.211     7%  match           replicates
+dsi          ks_gue_med       +0.223         +0.269   +0.268    26%  match           replicates
+dsi          rep_med          -0.060         -0.222   -0.222    27%  match           replicates
+f1_f0_pref   rep_med          +0.388         -0.183   -0.184    29%   flip            sign-flip
+f1_f0_pref   ks_gue_med       -0.093         +0.235   +0.235     0%   flip            sign-flip
+{"pass_a_recording_blocked": "phase22b/pass_a_recording_blocked.py"}
+
+--- stderr ---
