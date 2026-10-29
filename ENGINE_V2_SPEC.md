@@ -1347,3 +1347,25 @@ Written before any run it governs; post hoc. Code: `g0_known.py fibonacci_d29`, 
 - **Engine false-positive control** rests on G2's negatives, not on this row.
 - **Labels:** the D26 result stays filed as NOT_CONVERGED. G0.Fibonacci's VOID lifts only if part 1 passes at both
   sizes.
+
+### D30 (2026-10-28, Will): G0.Fibonacci, final successor
+Written before any run it governs; post hoc. Code: `g0_known.py fibonacci_d30`, gate G0.Fibonacci.D30.
+- **Strong set:** module points with H·I ≥ 10 × floor (floor = the background median), **clipped to the open interior
+  of the measured grid** (fg[0] + W_res < k < fg[−1] − W_res). Clipped points are listed, not graded.
+- **Reference:** every module point with H·I ≥ floor/1000 (M), and its doubling (2M).
+  - Re-confirmed before grading: the change between M and 2M at the strong points must be < 2%, else NOT_CONVERGED.
+  - The D29 study measured this at 0.65% (1×) and 1.6% (2×), at the candidate maxima.
+- **Tolerance [0.8, 1.25]: stated to exceed the reference uncertainty plus measurement noise.**
+  - The Fibonacci chain is deterministic, so S carries no sampling noise. The χ²₂ₖ/2K spread applies only to random
+    trains; the note in NEXT_STEPS_2026-10-28 mis-stated this.
+  - What separates a measured strong peak from its prediction is:
+    - the reference uncertainty, < 2% by the re-confirmation;
+    - the sub-floor and background content under the peak, ≤ floor/(10·floor) = 10% for the weakest strong point by
+      construction.
+  - The total is ≤ 12%, inside the window's narrower side (−20%). **No widening is needed.**
+- **Graded at 1× and 2×.** Every strong point must have a measured interior local maximum within W_res with
+  measured/predicted (the M reference, evaluated at that maximum) in the window. The Sturmian witness must fail.
+  **The VOID lifts only if both sizes pass.**
+- **Fallback (committed 2026-10-28):** if D30 does not lift the VOID, G0.Fibonacci is an unresolved known limitation
+  (quasicrystal pure-point readout uncertified). The seal proceeds without it only if H1's verdict does not rest on
+  quasicrystal or LATTICE templates, and any such class in H1 output is labelled uncertified.

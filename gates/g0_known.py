@@ -316,6 +316,79 @@ def row_fibonacci_d29():
     return gate, out, part1, w_fail, None
 
 
+def row_fibonacci_d30():
+    """D30 (Will 2026-10-28; post hoc; final successor). Strong set: module points with H I >= 10 x floor (floor = the
+    background median), clipped to the open interior of the measured grid (fg[0] + W < k < fg[-1] - W). Reference: every
+    module point with H I >= floor/1000 (M) and its doubling (2M); re-confirmed < 2% at the strong points before grading
+    (else NOT_CONVERGED). Tolerance [0.8, 1.25] (spec D30: it exceeds the reference uncertainty, < 2% by the
+    re-confirmation, plus the sub-floor/background content under a strong peak, <= floor/(10 floor) = 10%; the chain is
+    deterministic, so S has no sampling noise). Graded: every strong point has a measured interior local maximum within
+    W_res with measured/predicted (M, evaluated at that maximum) in the window. Witness: the Sturmian chain."""
+    gate = "G0.Fibonacci.D30"
+    rho = (refs.TAU + 2) / 5
+    x = refs.fibonacci_points(10_000 * C.SIZE / rho)
+    T = x[-1] - x[0]
+    W = farey.resolution_width(T, K)
+    fg = np.arange(5 / T, 2 * rho, W / 2)
+    Sg = sf.structure_factor(x, fg, K=K)
+    med = float(np.median(Sg))
+    top = refs.fibonacci_module(2 * rho, 3.0)
+    H = float(sf.structure_factor(x, [top[0][0]], K=K)[0] / top[0][1])
+    c = (refs.TAU / np.sqrt(5)) ** 2 / (np.pi * refs.TAU) ** 2
+
+    def module_at(floor):
+        kst = float(np.sqrt(H * c / floor)) + 1.0
+        return [(k, a, b) for k, I, a, b in refs.fibonacci_module(2 * rho + 0.1, kst) if H * I >= floor]
+    lo, hi = fg[0] + W, fg[-1] - W
+    strong = [(k, I, a, b) for k, I, a, b in refs.fibonacci_module(2 * rho, float(np.sqrt(H * c / (10 * med))) + 1.0)
+              if H * I >= 10 * med and lo < k < hi]
+    clipped = [(k, I) for k, I, a, b in refs.fibonacci_module(2 * rho, float(np.sqrt(H * c / (10 * med))) + 1.0)
+               if H * I >= 10 * med and not (lo < k < hi)]
+    fM = med / 1000
+    M = module_at(fM)
+    j = 1
+    while len(module_at(fM / 4 ** j)) < 2 * len(M):
+        j += 1
+    M2 = module_at(fM / 4 ** j)
+    ks = np.array([k for k, _, _, _ in strong])
+    idx = np.array([int(np.argmin(np.abs(fg - k))) for k in ks])
+    pM, p2 = _coherent_S(x, fg[idx], M), _coherent_S(x, fg[idx], M2)
+    pre = float(np.max(np.abs(pM - p2) / np.maximum(p2, 1e-300)))
+    pre_ok = pre < 0.02
+    loc = np.array([i for i in range(1, fg.size - 1) if Sg[i] > Sg[i - 1] and Sg[i] >= Sg[i + 1]])
+    near = sorted({int(i) for k in ks for i in loc[np.abs(fg[loc] - k) <= W]})
+    Sp_near = dict(zip(near, _coherent_S(x, fg[np.array(near)], M))) if near else {}
+    det = []
+    for k, I, a, b in strong:
+        cand = [i for i in near if abs(fg[i] - k) <= W]
+        best = None
+        for i in cand:
+            r = float(Sg[i] / Sp_near[i])
+            if best is None or abs(np.log(r)) < abs(np.log(best[1])):
+                best = (float(fg[i]), r)
+        det.append(dict(k=k, a=a, b=b, height=H * I, detected=bool(best and 0.8 <= best[1] <= 1.25),
+                        nearest_max=None if best is None else best[0], ratio=None if best is None else best[1]))
+    ok = bool(pre_ok and all(d["detected"] for d in det))
+    a_ = np.sqrt(2) - 1
+    n = np.arange(x.size)
+    s_ = np.floor((n + 1) * a_) - np.floor(n * a_)
+    xw = np.concatenate([[0.0], np.cumsum(1 + s_[:-1] * (refs.TAU - 1))])
+    rhow = xw.size / (xw[-1] - xw[0])
+    peaks = refs.fibonacci_module(2 * rho, 50.0)
+    _, rmw, rpw, _ = _peak_test(xw, rhow, [(p[0] / rho * rhow, p[1], p[2], p[3]) for p in peaks])
+    w_fail = bool(np.any(np.abs(rmw / rpw - 1) > 0.05))
+    rs = [d["ratio"] for d in det if d["ratio"] is not None]
+    out = dict(rule="D30 (post hoc, final successor)", floor=med, H=H, W=W, interior=[float(lo), float(hi)],
+               n_strong=len(strong), clipped_out=clipped, reference=dict(floor=fM, n_M=len(M), n_2M=len(M2),
+               floor_2M=fM / 4 ** j, max_rel_change_at_strong=pre, reconfirmed=bool(pre_ok)),
+               tolerance=[0.8, 1.25], n_detected=sum(d["detected"] for d in det),
+               ratio_range=[min(rs), max(rs)] if rs else None,
+               missed=[d for d in det if not d["detected"]], witness=dict(rel_err=np.abs(rmw / rpw - 1).tolist(), all_fail=w_fail))
+    if not pre_ok:
+        out["note"] = "NOT_CONVERGED: the strong-set reference at floor/1000 changes by >= 2% between M and 2M"
+    return gate, out, ok, w_fail, None
+
+
 def circle_events(p, q, N, kappa=0.9):
     """Integer crossings of the lifted circle map at the midpoint of the p/q tongue (bisection on the rotation
     number); crossing times linearly interpolated between drive steps (brief amendment)."""
@@ -396,7 +469,7 @@ def row_circle():
     return gate, out, ok_all, not okw, None
 
 
-ROWS = {"coe": row_coe, "fibonacci": row_fibonacci, "fibonacci_d26": row_fibonacci_d26, "fibonacci_d29": row_fibonacci_d29, "circle": row_circle}
+ROWS = {"coe": row_coe, "fibonacci": row_fibonacci, "fibonacci_d26": row_fibonacci_d26, "fibonacci_d29": row_fibonacci_d29, "fibonacci_d30": row_fibonacci_d30, "circle": row_circle}
 
 
 def main():
