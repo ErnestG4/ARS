@@ -1,0 +1,97 @@
+# H1 reading rule (COMMITTED 2026-10-29, after the ENGINE_V2_SPEC seal; tag engine-v2-seal, gates/SEAL.json)
+
+**Claim** (ledger H1, `EPISTEMIC_STATE.md:106,112`). Per-unit OSI correlates with `ks_gue_med`.
+- pvc-11: partial ρ = +0.720 (n = 210, controlling for mean rate).
+- Allen awake mouse V1: meta-fixed ρ = +0.363 over 12 sessions, all 12 positive (`RESULTS.md:5989`).
+- **Status:** re-scoped (brief amendment) to "orientation selectivity ↔ local spacing shape".
+- **What the number is** (ledger trace): one KS distance of the global-mean-normalised, trial-stitched,
+  stride-decimated ISI marginal to the GUE surmise. Band collapse means the q index carries nothing.
+
+**Scope: Allen only** (Will 2026-10-20; `inputs/stimulus/pvc11/TIMING.md`).
+- The pvc-11 files carry only EVENTS, CHANNELS, MAP and SNR, with no onset or blank timing, so H1 on pvc-11 is
+  **unreadable under engine v2**.
+- The +0.720 is not re-read. It stays as the ledger has it (flagged, re-scoped).
+
+**What this rule may and may not read.**
+- Allen spikes have been seen before as spacings, never as spectra.
+- Nothing below is computed before this file is committed after the spec seal.
+- Internal seal only (brief Task 3: the data are not new). The read is pinned to one environment and runs twice
+  in separate processes; the two runs must be bit-identical, or the read is void.
+
+## Data (fixed before reading)
+- **Sessions:** the 12 candidate sessions of `allen_cache/phase24_candidate_sessions.csv`. The NWB sha256 values
+  are already pinned in `inputs/stimulus/MANIFEST.json`.
+- **Units:** the legacy per-session H1 unit set, `data/phase24_results/per_session_h1_ars.parquet` and
+  `per_session_h1_functional.parquet` (sha256 recorded at open). No re-selection.
+- **OSI and mean rate:** as banked in the functional parquet.
+- **Stimulus:** the drifting-grating presentations (`inputs/stimulus/allen/<session>/drifting_gratings_presentations.csv`,
+  each pinned). The window is each presentation's [start, stop], about 2.0 s.
+
+## Arms (one change at a time; data constant)
+
+| arm | spacings | unfold | statistic | the change from the previous arm is attributed to |
+|---|---|---|---|---|
+| A0 | legacy (`phase24/run_per_session_h1.py` at the pin) | legacy | legacy `ks_gue_med`, then `run_meta_analysis.py` meta-fixed ρ | — (reproduction) |
+| A0b | within-presentation only (no stitch spacing), all of them (no stride) | global mean per unit | KS(spacings, GUE surmise) | data handling |
+| A1 | within-presentation | PSTH leave-one-presentation-out per (orientation, TF) condition (§3.2) | KS(PSTH-unfolded spacings, GUE surmise) | unfolding |
+| A2 | per-presentation segments | PSTH (as A1) | **d_GUE**: the v2 D16 distance to the GUE template on segment-averaged S (the scalar entering ρ); the D18 class label is reported, descriptive only | engine |
+
+- **A0 is a gate.** Per-unit `ks_gue_med` must equal the banked parquet to 1e−12, and the meta-fixed ρ must
+  equal +0.363 (to its printed precision). If not, stop and attribute.
+  - **Known obstacle, stated now.** The pinned blob of `run_per_session_h1.py` fails loudly on its unexpanded
+    `'$HOME/...'` paths (tier-B F17, `sweep/tierB/H6.jsonl`). So the banked parquets were produced by an earlier
+    blob.
+  - A0 runs the pin's functions with the data location passed explicitly. The path constant is the only
+    substitution, and it is recorded.
+  - This is valid only after checking that the H1 functions' bodies are AST-identical between the pin and the
+    last pre-de-identification blob, as was done for the pulsar function. If they differ, A0 runs the earlier
+    blob, and that is recorded.
+- **A2 readability, stated before reading.**
+  - A segment needs ≥ 30 events (§3.2), and a class label needs N_min = 4,000 qualifying events (D18); below
+    that the unit reads UNDERPOWERED.
+  - At Allen V1 rates, a 2 s presentation holds about 10–40 spikes. So many units are expected to read
+    **UNDERPOWERED** in A2.
+  - A0, A0b and A1 are also reported on A2's readable subset, so that selection is not confused with attribution.
+  - If fewer than 5 units per session are readable in A2, A2 is reported as underpowered for that session, and
+    the pooled A2 result is reported only over sessions with ≥ 5 readable units.
+- **Locking readout.** Allen gratings have declared temporal frequencies and a presentation period, so a
+  physical-mode locking read (D14/D17) is possible. It is **not** part of H1 and is not read here. A locking
+  question would need its own rule. Any such rule uses the D20 protocol lines, never the constant-rate arm (D19),
+  and names families, not fundamentals.
+
+## Labels in H1 output (D30 fallback; Will 2026-10-28)
+- No arm's verdict uses a class label: the verdict statistic is a scalar per arm (A0 ks_gue_med, A0b/A1 KS to the GUE
+  surmise, A2 d_GUE).
+- The D18 class label in A2 is descriptive only. If the D30 fallback is in force at the seal (G0.Fibonacci
+  uncertified), any LATTICE label in H1 output is marked **uncertified (quasicrystal pure-point readout not
+  certified)**.
+
+## Statistic and decision (per arm)
+- **Primary:** Spearman partial ρ(statistic, OSI | mean rate), per session, Fisher-z meta-fixed across sessions
+  (the legacy aggregation).
+  - The 95% CI is a bootstrap over units within session (B = 10,000, seed 20261023), combined across sessions.
+  - Sessions are the unit of replication.
+- **The re-scoped H1 holds in an arm iff** the meta-fixed ρ has the banked sign (+), its CI excludes 0, and the
+  sign agrees in ≥ 9 of 12 sessions (≥ 9 of the sessions readable in A2, for A2).
+- **Attribution:** the first arm in A0 → A0b → A1 → A2 where H1 stops holding names the cause.
+- **Secondary** (the review's controls; reported, not deciding): the partial on mean rate, CV2 and
+  across-condition rate variance.
+
+## Mechanistic report (brief Task 3)
+- Segment-averaged S(f) under the PSTH unfold for each OSI tercile, with its K(τ) view.
+- Named features: broad low-f excess (bursts), peaks (oscillation), lines at the protocol frequencies (the TFs and
+  the presentation rate, in physical mode, display only).
+
+## Sealed with the rule (2026-10-29)
+- **N_min = 4,000** qualifying events (`gates/results/Nmin/result.json`; D18; unchanged by the D28 A6 re-run).
+- **Bootstrap:** B = 10,000 over units within session, seed 20261023, combined across sessions as above.
+- **Pinned environment:** python 3.12.3, numpy 2.4.4, scipy 1.17.1, on the workstation (DESKTOP-VTRRUTO), the venv
+  `/home/combust/fmexplorer/bin/python3`.
+  - The double read runs twice, in separate processes, in this environment on this machine. The two runs must be
+    bit-identical, or the read is void.
+- **Engine:** as sealed in `gates/SEAL.json` (spec sha256 6102d3fb…; tag `engine-v2-seal`).
+- **Labels:** the D30 fallback was not needed (G0.Fibonacci certified by D30), so no LATTICE label is marked
+  uncertified. Labels stay descriptive only.
+- **Order of computation:**
+  - A0 first, as a gate. If A0 fails, stop and attribute before any other arm.
+  - Then A0b, A1 and A2, on the sessions and units fixed above.
