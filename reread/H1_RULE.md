@@ -95,3 +95,34 @@
 - **Order of computation:**
   - A0 first, as a gate. If A0 fails, stop and attribute before any other arm.
   - Then A0b, A1 and A2, on the sessions and units fixed above.
+
+## Amendment 1 (2026-10-29, Will; labelled POST HOC: after the rule commit ddd0145, before A0b, A1 and A2 compute anything)
+- **Labels.** At Allen segment lengths the segmented lattice detector is inert: a median segment span ≤ 36 leaves
+  no comparison frequency ≥ 3·W_res from the integers.
+  - Wherever it is inert, the A2 label's lattice component reads **NOT_EVALUATED** (D28: a silent detector is never
+    reported for an uncomputed state).
+  - **H1's verdict may not rest on LATTICE or REJECT templates at Allen segment lengths.** It does not: the verdict
+    statistic is a scalar per arm, and A2's is d_GUE.
+- **A1 scale.**
+  - Before A1 reads, the PSTH unfold's ≈ 0.95 within-presentation spacing offset is characterised on synthetic
+    Poisson and gamma trains (`reread/h1/characterise_a1_scale.py`; seeds base 20261050).
+  - A1 runs **literal (primary)** and **A1r, renormalised to unit mean per unit (a declared diagnostic)**.
+  - Attribution: if the literal A0b → A1 step blames unfolding and the renormalised step does not, the attribution
+    reads **"unfolding: scale normalisation"**.
+- **Units (post-hoc change to the committed text "fewer than 5 units per session … ≥ 5 readable units").**
+  - The legacy **≥ 20 units per session governs the v1/v2 comparison** (data held fixed).
+  - **≥ 5 readable units** is a **descriptive sensitivity arm**, reported and not deciding.
+  - N_min = 4,000 in both.
+- **A2 calibration**, per readable unit and per template:
+  - **2,000 calibration and 4,000 validation replicates**, seed base **20261049** (disjoint from every earlier base);
+  - validation: each template's acceptance on its 4,000 replicates must be ≥ 0.98 with Wilson 99% lower ≥ 0.975, or
+    the unit's A2 read is VOID;
+  - the D23 pass probability, `power.p_acceptance_gate(2000, 0.99, 4000, 0.98, 0.975)³`, must be ≥ 0.95, checked
+    before A2 computes.
+  - **Cost flagged for Will:** at about 0.7 s per segmented template replicate (build estimate; to be measured),
+    18,000 replicates per unit is about 3.5 CPU-hours per readable unit. Over all readable units that is beyond this
+    night's compute, so **A2 does not run until Will confirms the cost or a shared-calibration design**.
+- **Protocol-line accessor.** A read-only accessor for the PSTH unfold's leave-one-out rate (a post-seal engine
+  amendment, recorded with its exact diff). Its test: every existing engine output is byte-identical with and
+  without it.
+- **If A0 fails:** stop and write the attribution record, as planned.

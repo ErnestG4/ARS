@@ -692,3 +692,26 @@ Filed verbatim:
 > Continue with the pending pairs. Then §7 → seal → H1 rule → H1 on Allen.
 
 Will: "Commit this as the next step plan, but we'll pause here until later." No D30 code is written or run yet.
+
+## 2026-10-29: H1 answers (Will), committed before A0b, A1, A2
+
+Filed verbatim:
+
+> H1 answers (commit before A0b, A1, A2):
+> 0. Order: state the spec-seal tag and the H1-rule commit, and confirm both precede 804f3bc.
+>
+> Segmented lattice: labels read NOT_EVALUATED (D28), fixed before A2. Add to the H1 rule: H1’s verdict may not rest on LATTICE/REJECT templates at Allen segment lengths.
+> A1 scale:
+> Characterise the ≈ 0.95 offset on synthetic Poisson and gamma trains with the PSTH unfold before A1 reads.
+> Run A1 literal (primary) and renormalised to unit mean (declared diagnostic).
+> Attribution: literal blames unfolding and renormalised doesn’t → “unfolding: scale normalisation”.
+> Units: the legacy ≥ 20 governs the v1/v2 comparison (data held fixed); ≥ 5 is a descriptive sensitivity arm. If the committed rule says ≥ 5, record the change as a labelled post-hoc amendment. N_min = 4,000 in both.
+> A2 calibration: 2,000 calibration / 4,000 validation, D23 pass probability ≥ 0.95 checked before A2 computes, new seed base, committed now.
+> Protocol-line accessor: read-only; test that outputs are byte-identical with and without it.
+> If A0 fails, stop and write the attribution record as planned. Nothing pushed without Will.
+
+**0. Order (verified with `git merge-base --is-ancestor`):**
+- The spec-seal tag `engine-v2-seal` points to `4a409cf` (gates/SEAL.json, 2026-10-29 01:18:42), on top of `3805981`
+  (spec marked SEALED, 01:18:41).
+- The H1 rule commit is `ddd0145` (01:19:06).
+- All three precede the pipeline build `804f3bc` (01:41:57), and the seal precedes the rule.
