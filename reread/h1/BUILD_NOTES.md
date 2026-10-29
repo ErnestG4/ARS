@@ -322,3 +322,95 @@ Implemented in reread/h1/ plus the single engine accessor in item 5. Tests are s
 - gates/tests: `56 passed, 4 xfailed in 194.44s (0:03:14)`. The xfails are pre-existing and strict.
 - The first version of the accessor, an optional return on `psth_unfold`, failed
   `test_uncomputed.py::test_harness_engine_is_rev`. That is why the accessor is an added function.
+
+## A2 per-segment template construction (Will 2026-10-29): code and equivalence check (NOT yet run)
+- **`perseg.py`.** `seg_template_perseg(kind, counts, g, rec=None)` has the same interface as
+  `gates/nmin.seg_template`.
+  - GOE/GUE: each segment of c events gets its own β-Hermite matrix of size N_s = max(200, 6c). It is unfolded with
+    `semicircle_unfold` (default central 80%), and the c levels centred in what is kept are taken and shifted to 0.
+  - Poisson is exactly nmin's.
+  - **Construction rule I had to add:** `semicircle_unfold` refuses a matrix with an eigenvalue beyond 1.05 R. That
+    happens for 0.35% of GOE matrices at N_s = 210 (0.15% at 200; 0% for GUE; 2,000 draws each). Over 600 segments
+    that would refuse about 88% of GOE replicates. A refused matrix is therefore redrawn from the same stream and
+    counted (`rec["redraws"]`, recorded per cell by the check). This conditions on λ_max ≤ 1.05 R; the check decides
+    whether that matters.
+  - `seg_template_edge_witness` is the deliberately wrong construction: the first c unfolded levels of an
+    N_s = c + 2 matrix, unfolded with bulk = 1.0 so the edge is kept.
+- **`a2_equivalence.py`.** The criteria are copied verbatim into its docstring, followed by R1–R8, which state how the
+  code reads them. The caller should review R1–R8 at commit.
+  - Modes: `--selftest`, `--time`, `--null-surrogate`, `--power-pilot N`; with no mode it runs the check.
+  - The check writes chunked, resumable output to `reread/results/H1/a2_equivalence/`. **It has not been run.**
+  - Points of reading to review:
+    - R1: f_lo comes from one dedicated exact-construction draw.
+    - R3: criterion (a) is applied to binned S, not ln S.
+    - R4: (b)/(c) use the distance A2 actually uses (`distances_d16` to the theoretical template, with v_b from
+      `calibrate_d16` on the exact replicates). A mean-centred variant is reported but not graded.
+    - R5: the bootstrap SE is of the q99 difference, with each construction resampled.
+- **Selftest result** (tiny sizes: 20 × 35 and 10 × 60 segments, R = 40, B = 100, temporary directory):
+  - Mechanics pass: shapes, start-at-0, unit mean spacing, (a) = 0 on identical inputs, end-to-end run.
+  - The tiny outcome is VOID: the witness did not fire at R = 40. (c) failed in 3 of 4 tiny cells. Neither says
+    anything at real sizes.
+- **Timing at S1** (600 × 35; single-thread CPU per replicate, generation plus seg_binned):
+
+  | construction | Poisson | GOE | GUE |
+  |---|---|---|---|
+  | exact | 0.98 s | 6.92 s (5.97 s of it generation) | 7.01 s |
+  | per-segment | 0.99 s | 1.33 s (0.36 s generation) | 1.33 s |
+
+  - **Projected A2 cost per readable unit at 6,000 × 3 templates: 6.1 CPU-hours per-segment, against 24.8 exact.**
+    seg_binned's roughly 1 s is now the floor.
+- **Power note (R7), from `--power-pilot 40`** on per-segment pilots with their own seeds, scaled to R = 400:
+  - Median per-bin relative sd of binned S: 1.6% (S1) and 2.2% (S2).
+  - A 2% shift sits at 17.8–18.2 SE (S1) and 12.6–12.9 SE (S2), against z* = 3.64.
+  - Power is about 1.000 per bin and for a uniform shift, in all 4 cells.
+  - Criterion (a) detects about a 0.5% (S1) / 0.7% (S2) single-bin shift at 80% power.
+- **D23-style finding about the check itself (`--null-surrogate`).** The surrogate is Gaussian ln S with 37
+  independent bins, R = 400, 400 simulations, and both constructions drawn from one law.
+  - False-fail rates: (a) 1.75%, (b) 2.0%, (c) 3.5%, and **6.9% per cell**.
+  - So **P(the check PASSES | the constructions are exactly equivalent) ≈ 0.93^4 ≈ 0.75**, below the 0.95 that D23 asks
+    of a calibrated gate.
+  - Causes: (c) at 2 SE alone is about a 5% two-sided test. (b) and (c) compare in-sample exact distances (v_b
+    estimated on the same replicates) with out-of-sample per-segment ones. Bins are treated as independent.
+  - This is not changed (the criteria are Will's); it is reported for Will before the run.
+
+### Revision of the equivalence criteria (2026-10-29, before commit; nothing beyond --selftest has run)
+- **Why.** The first version would fail an exactly equivalent construction about 25% of the time (P(PASS) ≈ 0.75; see
+  above). The caller revised the criteria, which were the caller's own (Will required only that they be stated in
+  advance). The docstring carries the revised criteria verbatim, the superseded first version, and a dated note.
+- **Changes:**
+  - (a) z* = Φ⁻¹(1 − 0.005/(n_bins × 4)), simultaneous over the bins and the 4 cells: 3.985 for 37 bins, 3.991 for 38.
+  - (b) KS p ≥ 0.001.
+  - (c) |q99_exact − q99_perseg| ≤ 3 × the bootstrap SE of the difference.
+  - (d) the per-bin variances behind the distances in (b) and (c) come from a THIRD exact-construction set, V, with
+    R = 400 replicates per cell and seed words [20261052, crc32('exactvar|<template>|<S>'), r]. The same V is used for
+    both constructions' distances, and for the witness.
+  - The witness, R = 400 and base 20261052 are unchanged.
+  - The full check's cost rises by 1,600 exact replicates, about 3 CPU-hours.
+- **P(PASS | exactly equivalent)** from `--null-surrogate` (Gaussian ln S, 37 independent bins, R = 400, B = 1000, all
+  three sets from one law):
+
+  | run | false-fail (a) | (b) | (c) | per cell | P(PASS), 4 cells |
+  |---|---|---|---|---|---|
+  | 400 simulations (the requested run, seed word 77) | 0.25% | 0.25% | 0.0% | 0.5% | **0.980** |
+  | 2,000 simulations (supplementary, seed word 78) | 0.25% | 0.10% | 0.30% | 0.65% | **0.974** |
+
+  - Per criterion over 4 cells (2,000-simulation run): (a) 0.990, (b) 0.996, (c) 0.988.
+  - Both runs are above 0.95.
+  - With 400 simulations the per-cell rate rests on 2 failures. Its 99% upper bound (about 2%) would allow
+    0.98⁴ ≈ 0.92. That is why the 2,000-simulation run was added; its point estimate 0.974 has a 99% lower bound of
+    about 0.96.
+  - No criterion binds.
+- **Power** (`--power-pilot 40`, revised z*): a 2% shift is still detected with power about 1.000 in every cell. The
+  shift detectable at 80% power:
+
+  | cell | single bin, median (range over bins) | uniform across all bins |
+  |---|---|---|
+  | GOE S1 | 0.54% (0.47–0.65%) | 0.25% |
+  | GUE S1 | 0.53% (0.42–0.65%) | 0.24% |
+  | GOE S2 | 0.76% (0.57–0.95%) | 0.35% |
+  | GUE S2 | 0.75% (0.60–0.91%) | 0.34% |
+
+- **Selftest (revised):** mechanics pass. At tiny sizes the outcome is VOID again: the witness does not fire, and power
+  is about 2–5% at R = 40. All tiny cells pass.
+  - **Open risk:** whether the edge witness fires at R = 400 is unknown until the full run. If it does not, the check is
+    VOID by its own rule.
