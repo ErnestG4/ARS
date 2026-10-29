@@ -715,3 +715,26 @@ Filed verbatim:
   (spec marked SEALED, 01:18:41).
 - The H1 rule commit is `ddd0145` (01:19:06).
 - All three precede the pipeline build `804f3bc` (01:41:57), and the seal precedes the rule.
+
+## 2026-10-29: A2 calibration design (Will), committed before A2 computes
+
+Filed verbatim:
+
+> A2 calibration design. Commit before A2 computes.
+> Measure the real per-replicate time first and report the projected total.
+> If the total is ≤ 500 CPU-h: per-unit calibration as planned (2,000 + 4,000 per template).
+> Otherwise, a shared design:
+> One calibration per session × stratum, with strata committed now: event-count bins (for example quartiles over N_min-qualified units) × modulation-depth bins. The calibration trains use the session's actual stimulus order (D22).
+> Validation subset: about 10% of units (at least 2 per session), seeded and committed, get full per-unit calibrations. The shared c* must agree with each subset unit's own within 2 × its calibration SE.
+> If more than 10% of the subset fails, split the failing strata once. If they still fail, those strata go to per-unit calibration.
+> Check the D23 pass probability (≥ 0.95) for the shared design before running.
+> Report the chosen design, its cost and the validation-subset results before A2 reads.
+> The RQ1-c read on spot (~75 core-h) keeps its place in the queue. Nothing pushed without Will.
+
+**Operational reading:**
+- The per-replicate time is measured by the build agent (Amendment-1 task item 4) on an Allen-like synthetic
+  structure. The projected total is that time × 18,000 × the number of N_min-qualified units.
+- Counting the qualified units reads per-unit event counts from the real data. That is allowed under the committed
+  rule; it is A2's own selection step.
+- The chosen design is written into H1 Amendment 2 and committed before any A2 compute.
+- A2 reads nothing until Will has the report.
