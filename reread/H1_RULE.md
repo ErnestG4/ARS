@@ -157,3 +157,38 @@
   its own small β-Hermite matrix (N ≈ 200, about 1 ms per segment) instead of consecutive slices of one
   N ≈ 27,000 spectrum. That is about 10× faster per replicate. It would need a known-answer equivalence check (binned S
   of both constructions within their SE) committed before use.
+
+## Amendment 3 (2026-10-29, Will): the A2 budget design — committed before A2 runs; A2 waits on the D23 result below
+- **Strata (committed now):** per session, **event-count halves × modulation-depth halves**, so 4 strata. The
+  halves split at the session median of qualifying events and at the median modulation depth (the unit's
+  across-condition rate CV, as Amendment 2) among the session's N_min-qualified units.
+  - Each stratum is calibrated once, on its medoid unit's segment structure in the session's actual stimulus order
+    (D22).
+  - Per-segment templates (equivalence PASS, 99c54e6); 2,000 + 4,000 per template, seed base 20261049.
+- **Validation subset:** max(2, ⌈0.1 n_s⌉) qualified units per session, drawn from the sorted unit ids with seed base
+  20261051, each with a full per-unit calibration.
+  - Will's agreement rule: the shared c\* within 2 × the subset unit's calibration SE.
+  - More than 10% failing → split those strata once (event-count halves again). Still failing → per-unit calibration
+    for those strata.
+- **Cost model:** the per-replicate times measured at an Allen-like structure (Poisson 0.99 s; GOE/GUE per-segment
+  1.33 s; workstation, single thread) give 6.08 CPU-h per calibration.
+  - 48 strata × 6.08 = 292 CPU-h, plus about 52 subset units × 6.08 = 316 CPU-h, so **≈ 608 CPU-h**.
+  - Spot runs at 2.2× per process at 48 processes; char at about 1.3× (to be measured in the first wave).
+- **First-wave rule (round 84, as in the specarith cost model):** if the first wave's mean task time exceeds the
+  model by more than 25%, stop and report before the second wave. The estimate is within 2× of the cap, so the
+  running ratio is also checked at 25%, 50% and 75% (stop at 1.25×).
+- **Environments:** calibration chunks are computed once, across the workstation, char and spot, with each chunk's
+  environment recorded. A2's read then runs twice on the workstation in the pinned environment, from those
+  calibration files, and must be bit-identical. Recomputing the calibration per read would double the budget. This
+  reading of the rule's double read is flagged for Will.
+- **D23 check (simulated before running; ≥ 0.95 required): FAILS for the agreement rule as written.**
+  - Both the shared c\* and the unit's own c\* are q99 estimates from 2,000 replicates with similar SE. Under exact
+    equivalence their difference has SD ≈ √2 × SE.
+  - So "within 2 × the unit's SE" false-fails **17.2% per template** (simulated; the normal approximation gives
+    15.7%) and **43% per unit** (3 templates).
+  - **P(≤ 10% of the 52 subset units fail | exact) ≈ 0.000.** Nearly every stratum would split and then go to
+    per-unit calibration.
+- **A compliant variant, proposed and not adopted:** agree within **3 × the SE of the difference**,
+  √(SE_unit² + SE_shared²), per template. That false-fails 0.75% per template and 2.2% per unit, so
+  **P(≤ 10% fail | exact) ≈ 0.999**.
+- **A2 does not run until Will rules on the agreement criterion.**

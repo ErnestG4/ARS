@@ -752,3 +752,16 @@ Filed verbatim:
 > D23 pass-probability check as before.
 > Mechanistic report after A2: for each unit or stratum, report bursts (broad low-f), oscillation (peaks), protocol lines (named) and locking (contrast at rationals, family-level per D18). LATTICE/REJECT are not evaluated at these segment lengths.
 > Nothing pushed without Will. The merger waits for him.
+
+## 2026-10-29: A2 budget (Will)
+
+Filed verbatim:
+
+> A2 budget: 4 strata per session (~610 CPU-h), on the workstation, char and spot.
+>
+> Strata: committed now (for example event-count halves × modulation-depth halves per session), calibrated on the session’s actual stimulus order (D22).
+> Validation subset as in the shared design: about 10% of units (≥ 2 per session), seeded and committed, with full per-unit calibration. The shared c* must agree with each subset unit’s own within 2 × its calibration SE. Over 10% failing → split those strata once; still failing → per-unit for those strata.
+> D23 pass-probability check (≥ 0.95) for this design before A2 runs.
+> Cost model and first-wave rule apply. Spot’s per-process slowdown is known (2.2× at 48 processes); size the worker count to match.
+> A2 reads under the readout rules already committed in the H1 rule (locking at family level per D18; LATTICE/REJECT not evaluated). Then the mechanistic report.
+> Nothing pushed without Will.
