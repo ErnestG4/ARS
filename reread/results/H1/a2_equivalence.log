@@ -1,0 +1,46 @@
+concurrent.futures.process._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/concurrent/futures/process.py", line 263, in _process_worker
+    r = call_item.fn(*call_item.args, **call_item.kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/process.py", line 212, in _process_chunk
+    return [fn(*args) for args in chunk]
+            ^^^^^^^^^
+  File "/home/combust/fmexplorer/ARSv2/reread/h1/a2_equivalence.py", line 109, in _chunk
+    rows.append(np.concatenate([nmin.seg_binned(segs, f_lo)[1], [rec.get("redraws", 0)]]))
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/combust/fmexplorer/ARSv2/gates/nmin.py", line 79, in seg_binned
+    S = np.mean([sf.structure_factor(x, grid, K=5) for x in segs], axis=0)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/combust/fmexplorer/ARSv2/engine/sf.py", line 100, in structure_factor
+    x = _check_events(x)
+        ^^^^^^^^^^^^^^^^
+  File "/home/combust/fmexplorer/ARSv2/engine/sf.py", line 31, in _check_events
+    raise EngineRefusal(f"{int(np.sum(d == 0))} tied events; declare a tie policy upstream")
+engine.sf.EngineRefusal: 1 tied events; declare a tie policy upstream
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/combust/fmexplorer/ARSv2/reread/h1/a2_equivalence.py", line 360, in <module>
+    main()
+  File "/home/combust/fmexplorer/ARSv2/reread/h1/a2_equivalence.py", line 356, in main
+    run(workers=a.workers)
+  File "/home/combust/fmexplorer/ARSv2/reread/h1/a2_equivalence.py", line 208, in run
+    list(ex.map(_chunk, jobs, chunksize=1))
+  File "/usr/lib/python3.12/concurrent/futures/process.py", line 642, in _chain_from_iterable_of_lists
+    for element in iterable:
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+engine.sf.EngineRefusal: 1 tied events; declare a tie policy upstream

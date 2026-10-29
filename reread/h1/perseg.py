@@ -59,11 +59,18 @@ def seg_template_edge_witness(kind, counts, g, rec=None):
     N_s = c + 2 matrix, i.e. the spectral EDGE of a small matrix (bulk = 1.0, so the edge is kept). It must fail."""
     if kind == "Poisson":
         return nmin.seg_template("Poisson", counts, g)
+    # 2026-10-29 harness fix (committed note): the first version semicircle-unfolded the c + 2 matrix, which clips the
+    # edge eigenvalues beyond the radius onto the CDF's end value, so it produced tied events and the engine (correctly)
+    # refused them; the full check crashed in its first witness chunk. Now the same edge levels (the first c of a
+    # c + 2 matrix) are rescaled to unit mean spacing instead of unfolded: tridiagonal eigenvalues are distinct almost
+    # surely, so no ties, and the construction stays deliberately wrong (the edge's density is far from uniform).
+    from engine import refs
     beta = {"GOE": 1, "GUE": 2}[kind]
     out = []
     for c in counts:
         c = int(c)
-        x = _unfolded(beta, c + 2, g, rec, bulk=1.0)
-        seg = x[:c]
-        out.append(seg - seg[0])
+        ev, _ = refs.beta_hermite(c + 2, beta, g)
+        seg = np.sort(ev)[:c]
+        seg = seg - seg[0]
+        out.append(seg / np.mean(np.diff(seg)))
     return out
