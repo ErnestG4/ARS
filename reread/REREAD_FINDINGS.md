@@ -40,5 +40,7 @@
 - The mechanistic report (segment-averaged S per OSI tercile; protocol lines) waits for A2's calibration and the
   protocol-line accessor's display.
 
-**Ledger.** H1 stays **re-scoped**. Its +0.363 is reproduced exactly by v1 and does not survive v2's data handling
-and unfolding. The ledger update is Will's call.
+**Ledger (Will 2026-10-29): H1 → not supported** (`ledger/reread_import.py`, grade TEST). The wording is Will's: "legacy
+ρ = +0.363 reproduces exactly (A0, 939/939); mostly data handling (A0b +0.083 without stitched spacings or stride);
+does not survive the PSTH unfold (A1 −0.267, A1r −0.089). Sign under the unfold not interpreted: the unfold does not
+track the 15 Hz modulation."

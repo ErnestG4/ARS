@@ -17,6 +17,7 @@ Sources (all in this repo):
   inputs/handover/ARSV2_LEDGER_NOTE_34D.md, gates/SWEEP_34D_SIBLING.md
                                           specarith round 86: F34d half-sample / subsample-replicate flags
                                           (ledger/f34d_import.py; not brief flags, no status change)
+  reread/results/                         Task 3 re-read verdicts as Will rules them (ledger/reread_import.py)
 Data dependencies are hashed from the LIVE legacy working tree (gitignored data); a missing file is an error.
 claim_site links a claim to every 0b site whose blob is the pinned blob of a file on the claim's traced path,
 at the traced function (enclosing name), so the link is to the code the claim actually ran at the pin.
@@ -370,6 +371,9 @@ def main():
         "(SELECT id FROM claim WHERE status NOT LIKE 'withdrawn%') ORDER BY claim_id")]
     print(f"provenance_missing open work: {len(open_pm)} {open_pm}")
     print(f"withdrawn · provenance-missing (not open work): {len(pm)} {pm}")
+    # --- Task 3 re-read verdicts (Will's rulings after each sealed re-read; ledger/reread_import.py), last status step
+    import reread_import
+    print(f"reread verdicts: {reread_import.apply(con, ROOT)}")
     con.commit()
     export(con)
 

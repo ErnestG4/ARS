@@ -16,7 +16,7 @@ CREATE TABLE claim (
   verdict_statistic TEXT,                     -- the statistic the verdict actually rests on (traced, not assumed)
   scope_rule      TEXT,                       -- brief Task 2 scope rule outcome, e.g. 're-scoped: local spacings are X-like'
   status          TEXT NOT NULL DEFAULT 'open'
-                  CHECK (status IN ('open','flagged','re-scoped','non-evidence','withdrawn','withdrawn · provenance-missing','cleared')),
+                  CHECK (status IN ('open','flagged','re-scoped','non-evidence','withdrawn','withdrawn · provenance-missing','cleared','not supported')),
   status_reason   TEXT,
   status_grade    TEXT CHECK (status_grade IN ('TEST','SESSION','READER')),
   decided_in      TEXT,                       -- commit or DECISIONS.md entry that set the status
