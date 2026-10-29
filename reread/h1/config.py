@@ -70,6 +70,15 @@ VAL_MIN_RATE = 0.98            # validation: acceptance >= 0.98 ...
 VAL_WILSON_LO = 0.975          # ... with Wilson 99% lower bound >= 0.975, else the unit's A2 read is VOID
 D23_MIN = 0.95                 # power.p_acceptance_gate(...)**3 must reach this before any A2 compute
 A1_SCALE_SEED = 20261050       # characterise_a1_scale.py
+# Amendment 3 (Will 2026-10-29): the shared-calibration design
+SUBSET_SEED = 20261051         # validation subset draw
+CHUNK_REPS = 25                # replicates per calibration chunk file
+COST_MODEL_S = {"Poisson": 0.99, "GOE": 1.33, "GUE": 1.33}   # per replicate, workstation, single thread (measured)
+MACHINE_FACTOR = {"workstation": 1.0, "spot": 2.2, "char": 1.3}   # spot at 48 processes; char "about 1.3x, to be measured"
+FIRST_WAVE_MAX_RATIO = 1.25    # round-84 rule: stop if measured / model > 1.25 after the first wave, and at 25/50/75%
+SPLIT_FAIL_FRACTION = 0.10     # "more than 10% of the subset fails -> split those strata once"
+AGREE_MODES = ("will_2se_unit", "diff_3se")   # Will has not ruled: the mode is a required parameter, no default
+AGREE_B = 1000                 # bootstrap over the 2,000 calibration distances
 CAL_TEMPLATES = ("Poisson", "GOE", "GUE")
 
 # -------------------------------------------------------------------------------------------- statistic / decision

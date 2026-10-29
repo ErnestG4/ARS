@@ -163,7 +163,10 @@ def calibrate(counts, f_lo, session_id, unit_id, n_cal=None, n_val=None):
     return bins, cal, val
 
 
-def arm_a2(trials, labels, session_id, unit_id, n_min, d30_fallback, n_cal=None, n_val=None, calibrate_fn=calibrate):
+def arm_a2(trials, labels, session_id, unit_id, n_min, d30_fallback, n_cal=None, n_val=None, calibrate_fn=calibrate,
+           f_lo_cal=None):
+    """f_lo_cal (Amendment 3, a shared or stratum-f_lo calibration): read the unit on the calibration's f_lo, which
+    must not lie below the unit's own floor 5 / median span (strata.py S6); a lower one makes the read VOID."""
     segs, rec = psth_by_condition(trials, labels, CF.N_SEG_MIN)
     segs = [x for x in segs if x.size >= CF.N_SEG_MIN]
     n_q = int(sum(x.size for x in segs))
@@ -175,6 +178,13 @@ def arm_a2(trials, labels, session_id, unit_id, n_min, d30_fallback, n_cal=None,
         return out
     counts = [int(x.size) for x in segs]
     f_lo = float(5.0 / np.median([x[-1] - x[0] for x in segs]))       # as gates/nmin.seg_spec
+    if f_lo_cal is not None:
+        out["f_lo_unit"] = f_lo
+        if f_lo_cal < f_lo and n_q >= n_min:
+            out.update(valid=False, label="VOID", void_reason=f"calibration f_lo {f_lo_cal} below the unit's floor {f_lo}",
+                       lattice="NOT_EVALUATED", lattice_fired=None)
+            return out
+        f_lo = max(float(f_lo_cal), f_lo)
     bins, Sb = nmin.seg_binned(segs, f_lo)
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", RuntimeWarning)          # the inert case is recorded below, not hidden
@@ -240,9 +250,9 @@ def unit_record(session_id, unit_id, trials, labels, load_rec=None):
 
 
 def unit_record_a2(session_id, unit_id, trials, labels, n_min, d30_fallback, n_cal=None, n_val=None,
-                   calibrate_fn=calibrate):
+                   calibrate_fn=calibrate, f_lo_cal=None):
     try:
-        return arm_a2(trials, labels, session_id, unit_id, n_min, d30_fallback, n_cal, n_val, calibrate_fn)
+        return arm_a2(trials, labels, session_id, unit_id, n_min, d30_fallback, n_cal, n_val, calibrate_fn, f_lo_cal)
     except EngineRefusal as e:                      # counted, never substituted
         return dict(refused=str(e), readable=False, valid=None, d_GUE=float("nan"), label="REFUSED",
                     lattice="NOT_EVALUATED", lattice_fired=None)

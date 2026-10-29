@@ -414,3 +414,54 @@ Implemented in reread/h1/ plus the single engine accessor in item 5. Tests are s
   is about 2–5% at R = 40. All tiny cells pass.
   - **Open risk:** whether the edge witness fires at R = 400 is unknown until the full run. If it does not, the check is
     VOID by its own rule.
+
+## A2 shared calibration (Amendment 3, commit 8597879): code, NOT run
+- **Files.**
+  - `strata.py`: unit structure, the 4 strata, medoids, split_once, the validation subset.
+  - `a2_jobs.py`: prepare (real data), build, worker, status, verify.
+  - `a2_assemble.py`: calibrations, validation, agreement, rounds, the calibration table and its hand-off.
+  - `tests/test_a2_shared.py`: 15 tests.
+  - Small hooks: `arms.arm_a2(..., f_lo_cal=)`, `arms.unit_record_a2(..., f_lo_cal=)`, and
+    `run_h1.py --a2-calibrations FILE` (the A2 read uses the assembled calibration and never computes one).
+  - Config: SUBSET_SEED 20261051, CHUNK_REPS 25, COST_MODEL_S, MACHINE_FACTOR, FIRST_WAVE_MAX_RATIO 1.25,
+    SPLIT_FAIL_FRACTION 0.10, AGREE_MODES, AGREE_B 1000.
+- **Readings I had to make** (in the docstrings of strata.py and a2_assemble.py; to review before it runs):
+  - **S1 halves.** A value goes in the upper half iff it is strictly above the session median of the N_min-qualified
+    units.
+  - **S2 modulation depth.** The across-condition rate CV, with SD ddof 0, over the 40 (orientation, TF) conditions.
+    The blank is excluded.
+  - **S3 medoid.** The unit closest to the stratum median of qualifying events; ties go to the lowest unit id.
+  - **S4 subset.** `default_rng([20261051, session]).choice(sorted ids, k, replace=False)`, then sorted.
+  - **S5 structure.** The qualifying segment counts are taken in presentation order.
+  - **S6 f_lo (a design point Amendment 3 does not state).** A shared calibration fixes the D16 bins, but each unit's
+    floor 5 / median span differs. A (sub)stratum's f_lo is therefore the MAX over its units. All of its calibrations
+    (stratum and per-unit) and all of its reads use those bins. This puts the shared and own radii on common bins and
+    never reads below a unit's floor. A calibration f_lo below a unit's own floor makes that unit's read VOID.
+  - **"More than 10% of the subset fails"** is counted over the whole subset (all sessions), as Amendment 3's D23
+    computation does.
+  - **Which calibration a unit uses.** Its OWN if it has one (a subset unit, or a member of a per-unit stratum),
+    otherwise its (half-)stratum's.
+  - **Strata that cannot fail.** A stratum or half holding no subset unit cannot fail the agreement. It is never split
+    or sent per-unit.
+  - **Job ids and seeds.** A unit job's id carries its f_lo hash, so a split that keeps the f_lo reuses the job. Seed
+    words are [20261049, crc32('H1.A2.<cal|val>.<template>'), session, crc32(job id), r]. Stratum and own
+    calibrations of the same medoid are therefore disjoint.
+  - **The cost ratio.** It compares measured wall seconds with the fixed per-replicate model (Poisson 0.99 s,
+    GOE/GUE 1.33 s, × machine factor) and is NOT scaled to the structure's size. A medoid larger than 600 × 35
+    therefore raises the ratio, which is the budget the first-wave rule protects.
+  - **The char factor** is 1.3 from Amendment 3 ("to be measured in the first wave"). The first wave's ratio is that
+    measurement.
+- **The agreement mode is a required parameter, with no default.** On exactly equivalent synthetic calibrations
+  (Gaussian ln S × the GUE template, 10 bins, 600 calibration rows, B = 200; 400 simulations), the failure rate per
+  template is 16.25% for `will_2se_unit` (Amendment 3: about 17%) and 0/400 for `diff_3se` (expected about 0.75%).
+  The test asserts the ranges [8%, 28%] and ≤ 3% at 150 simulations.
+- **Merge safety.**
+  - `verify` refuses any chunk whose meta disagrees with the manifest. It checks the job, template, set, range, every
+    seed word, the structure sha256, f_lo, machine, row shape, finite positive S, and that an environment is present.
+  - It also refuses any duplicate: two files for one chunk, detected before content is read.
+  - Chunks are byte-identical across machines for the same seeds (tested within one environment). Cross-environment
+    identity is NOT guaranteed, and each chunk records its environment.
+- **Test harness note.** `compute_chunk` caps its own process with RLIMIT_AS. The tests that call it directly
+  neutralise the cap; without that, the pytest process itself was capped at 3 GB and a later test hit a MemoryError.
+- **pytest:** reread/h1 `76 passed, 6 warnings in 77.58s`. The warnings are fork-in-a-multithreaded-process
+  DeprecationWarnings from the worker test.

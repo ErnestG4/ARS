@@ -1,0 +1,229 @@
+"""A2 shared-calibration assembly (reread/H1_RULE.md Amendment 3), run once every chunk of the manifest exists.
+
+  a2_assemble.py --jobs JOBS.json --agree-mode {will_2se_unit,diff_3se} --out DIR [--chunks DIR] [--structures S.json]
+
+Per job and template: calibrate_d16 on the 2,000 calibration rows gives the radius c* and the per-bin variances. The
+validation rule: the acceptance of the 4,000 validation rows (d_T <= c*) must be >= 0.98, with Wilson 99% lower bound
+>= 0.975, or that calibration is VOID. SE(c*) is a bootstrap over the 2,000 calibration replicates (B = 1,000; each
+resample re-runs calibrate_d16).
+
+AGREEMENT of each validation-subset unit's own calibration with its stratum's, per template. The mode is a REQUIRED
+parameter, because Will has not ruled:
+  will_2se_unit  |c*_shared - c*_unit| <= 2 SE_unit                          (Amendment 3 as written; D23 fails)
+  diff_3se       |c*_shared - c*_unit| <= 3 sqrt(SE_unit^2 + SE_shared^2)   (the proposed compliant variant)
+A unit agrees iff all three templates agree.
+
+Rounds:
+  1  If more than 10% of the subset (over all sessions) disagrees, every stratum holding a disagreeing subset unit is
+     split once, into event-count halves (strata.split_once). The extra jobs are a stratum job per half (its medoid,
+     the half's f_lo), plus a per-unit job for each of the half's subset units whose f_lo changed (a unit job's id
+     carries its f_lo, so an unchanged one is reused). They are written to
+     DIR/JOBS_round2.json, and the run exits 4 (NEEDS_JOBS).
+  2  Halves where a subset unit still disagrees go to per-unit calibration: one job per member. These are written to
+     DIR/JOBS_round3.json, and the run exits 4.
+  3  Every unit has a calibration.
+Assignment: a unit uses its OWN calibration if it has one (subset units, per-unit strata); otherwise its (half-)
+stratum's. That is written to DIR/calibrations.json ({"<session>:<unit>": bins, f_lo, per-template v and radius,
+validation, valid, source job}) for arms.arm_a2 (via calibrate_fn_from / run_h1.py --a2-calibrations).
+"""
+import argparse
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+
+if "reread.h1" not in sys.modules:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from reread.h1 import a2_jobs as J, arms, config as CF, strata  # noqa: E402
+from engine import verdict  # noqa: E402
+
+
+# ------------------------------------------------------------------------------------------------- per calibration
+def radius_boot_se(rows, bins, template, B=CF.AGREE_B, seed=None, chunk=50):
+    """sd of c* over B bootstrap resamples of the calibration rows (calibrate_d16 re-run on each resample)."""
+    L = np.log(np.asarray(rows, float)) - np.log(verdict.template_bins(bins)[template])[None, :]
+    n = L.shape[0]
+    g = np.random.default_rng(seed)
+    out = []
+    for i in range(0, B, chunk):
+        idx = g.integers(0, n, (min(chunk, B - i), n))
+        Ls = L[idx]                                            # (b, n, bins)
+        v = Ls.var(axis=1, ddof=1)
+        dmax = np.max(Ls ** 2 / v[:, None, :], axis=2)
+        out.append(np.quantile(dmax, 0.99, axis=1))
+    return float(np.concatenate(out).std(ddof=1))
+
+
+def calibration(cal_rows, val_rows, bins, template, boot_seed, B=CF.AGREE_B):
+    c = verdict.calibrate_d16(cal_rows, bins, template, q=CF.CAL_Q)
+    d = np.array([verdict.distances_d16(bins, r, {template: c})[template] for r in val_rows])
+    k = int(np.sum(d <= c["radius"]))
+    lo = float(arms.wilson_lo(k, len(d)))
+    val = dict(accepted=k, n=int(len(d)), rate=k / len(d), wilson99_lo=lo,
+               passed=bool(k / len(d) >= CF.VAL_MIN_RATE and lo >= CF.VAL_WILSON_LO))
+    return dict(v=c["v"].tolist(), radius=c["radius"], n=c["n"], se=radius_boot_se(cal_rows, bins, template, B, boot_seed),
+                validation=val)
+
+
+def job_calibrations(man, idx, jid, B=CF.AGREE_B):
+    job = man["jobs"][jid]
+    bins = verdict.band_bins_d16(job["f_lo"])
+    out = {}
+    for t in man["templates"]:
+        rows = {}
+        for set_ in ("cal", "val"):
+            n = man["n_cal"] if set_ == "cal" else man["n_val"]
+            parts = [idx[(jid, t, set_, r0)]["rows"] for r0 in range(0, n, man["chunk"])]
+            rows[set_] = np.concatenate(parts)
+        out[t] = calibration(rows["cal"], rows["val"], bins, t,
+                             [CF.A2_SEED, 7, J.zlib.crc32(f"boot|{jid}|{t}".encode())], B)
+    return dict(job_id=jid, f_lo=job["f_lo"], bins=[[float(a), float(b)] for a, b in bins], templates=out,
+                valid=all(v["validation"]["passed"] for v in out.values()))
+
+
+# ------------------------------------------------------------------------------------------------------ agreement
+def agrees(shared, own, mode):
+    if mode not in CF.AGREE_MODES:
+        raise ValueError(f"agreement mode {mode!r} not in {CF.AGREE_MODES}")
+    rows = {}
+    for t in shared["templates"]:
+        a, b = shared["templates"][t], own["templates"][t]
+        tol = 2 * b["se"] if mode == "will_2se_unit" else 3 * np.hypot(a["se"], b["se"])
+        rows[t] = dict(shared=a["radius"], own=b["radius"], diff=a["radius"] - b["radius"], tol=float(tol),
+                       passed=bool(abs(a["radius"] - b["radius"]) <= tol))
+    return dict(templates=rows, passed=all(r["passed"] for r in rows.values()))
+
+
+# ---------------------------------------------------------------------------------------------------------- rounds
+def missing(man, idx):
+    return [t for t in J.tasks(man) if (t[0], t[1], t[2], t[3]) not in idx]
+
+
+def assemble(man, chunks, structures, mode, out, B=CF.AGREE_B):
+    out = Path(out)
+    out.mkdir(parents=True, exist_ok=True)
+    idx = J.verify(man, chunks, load_rows=True)
+    miss = missing(man, idx)
+    if miss:
+        rec = dict(outcome="INCOMPLETE", missing_chunks=len(miss), first=miss[:5])
+        (out / "assemble_status.json").write_text(json.dumps(rec, indent=1) + "\n")
+        return 3, rec
+    by = {(u["session_id"], u["unit_id"]): u for u in structures}
+    cals = {jid: job_calibrations(man, idx, jid, B) for jid in sorted(man["jobs"])}
+    rounds = man["rounds"]
+    st = man["strata"] if "strata_current" not in man else man["strata_current"]
+    st = {int(k): v for k, v in st.items()}
+    sub = {int(k): v for k, v in man["subsets"].items()}
+    per_unit_strata = set(map(tuple, man.get("per_unit_strata", [])))
+
+    def stratum_of(sid, uid):
+        return next(l for l, d in st[sid].items() if uid in d["members"])
+
+    checks = {}
+    for sid, uids in sub.items():
+        for uid in uids:
+            lab = stratum_of(sid, uid)
+            if (sid, lab) in per_unit_strata:
+                continue
+            sj, uj = J.stratum_job_id(sid, lab), J.unit_job_id(sid, uid, st[sid][lab]["f_lo"])
+            checks[f"{sid}:{uid}"] = dict(stratum=lab, **agrees(cals[sj], cals[uj], mode))
+    failing = {(int(k.split(":")[0]), v["stratum"]) for k, v in checks.items() if not v["passed"]}
+    n_sub = sum(len(v) for v in sub.values())
+    frac = sum(not v["passed"] for v in checks.values()) / max(n_sub, 1)
+    rec = dict(mode=mode, round=max(rounds), subset_units=n_sub, disagreeing=sorted(k for k, v in checks.items()
+                                                                                       if not v["passed"]),
+               fraction_disagreeing=frac, checks=checks)
+    new_jobs = {}
+    if max(rounds) == 1 and frac > CF.SPLIT_FAIL_FRACTION and failing:
+        st2 = {sid: dict(v) for sid, v in st.items()}
+        for sid, lab in sorted(failing):
+            halves = strata.split_once({u: by[(sid, u)] for u in st[sid][lab]["members"]}, st[sid][lab]["members"])
+            del st2[sid][lab]
+            for h, mem in halves.items():
+                if not mem:
+                    continue
+                ml = [by[(sid, u)] for u in mem]
+                nl = f"{lab}.{h}"
+                st2[sid][nl] = dict(members=mem, medoid=strata.medoid(ml)["unit_id"], f_lo=strata.stratum_f_lo(ml),
+                                    split_from=lab)
+                jid = J.stratum_job_id(sid, nl)
+                med = by[(sid, st2[sid][nl]["medoid"])]
+                new_jobs[jid] = J.make_job(jid, "stratum", sid, nl, med["unit_id"], med["counts"], st2[sid][nl]["f_lo"], 2)
+                for uid in sub[sid]:
+                    uj = J.unit_job_id(sid, uid, st2[sid][nl]["f_lo"])
+                    if uid in mem and uj not in man["jobs"]:          # reused when the half keeps the f_lo
+                        new_jobs[uj] = J.make_job(uj, "unit", sid, nl, uid, by[(sid, uid)]["counts"],
+                                                  st2[sid][nl]["f_lo"], 2)
+        man2 = dict(man, jobs={**man["jobs"], **new_jobs}, strata_current=st2, rounds=rounds + [2],
+                    split=sorted(f"{s}:{l}" for s, l in failing))
+        return _needs(out, man2, 2, rec, new_jobs)
+    if max(rounds) == 2 and failing:
+        pu = sorted(per_unit_strata | failing)
+        for sid, lab in sorted(failing):
+            for uid in st[sid][lab]["members"]:
+                uj = J.unit_job_id(sid, uid, st[sid][lab]["f_lo"])
+                if uj not in man["jobs"]:
+                    new_jobs[uj] = J.make_job(uj, "unit", sid, lab, uid, by[(sid, uid)]["counts"], st[sid][lab]["f_lo"], 3)
+        man3 = dict(man, jobs={**man["jobs"], **new_jobs}, rounds=rounds + [3], per_unit_strata=[list(x) for x in pu])
+        return _needs(out, man3, 3, rec, new_jobs)
+    # final assignment
+    table = {}
+    for sid, ss in st.items():
+        for lab, d in ss.items():
+            for uid in d["members"]:
+                own = J.unit_job_id(sid, uid, d["f_lo"])
+                src = own if own in cals else J.stratum_job_id(sid, lab)
+                c = cals[src]
+                table[f"{sid}:{uid}"] = dict(source_job=src, stratum=lab, f_lo=c["f_lo"], bins=c["bins"], valid=c["valid"],
+                                             templates={t: dict(v=x["v"], radius=x["radius"], n=x["n"],
+                                                                validation=x["validation"])
+                                                        for t, x in c["templates"].items()})
+    rec.update(outcome="ASSEMBLED", n_units=len(table), void_calibrations=sorted(j for j, c in cals.items() if not c["valid"]))
+    (out / "calibrations.json").write_text(json.dumps(table, indent=1, sort_keys=True) + "\n")
+    (out / "assemble_status.json").write_text(json.dumps(rec, indent=1, sort_keys=True) + "\n")
+    (out / "job_calibrations.json").write_text(json.dumps(cals, indent=1, sort_keys=True) + "\n")
+    return 0, rec
+
+
+def _needs(out, man_next, r, rec, new_jobs):
+    p = Path(out) / f"JOBS_round{r}.json"
+    p.write_text(json.dumps(man_next, indent=1) + "\n")
+    rec.update(outcome="NEEDS_JOBS", next_manifest=str(p), new_jobs=sorted(new_jobs))
+    (Path(out) / "assemble_status.json").write_text(json.dumps(rec, indent=1, sort_keys=True) + "\n")
+    return 4, rec
+
+
+# ------------------------------------------------------------------------------------------------------- hand-off
+def calibrate_fn_from(table):
+    """A calibrate_fn for arms.arm_a2 that returns the unit's assembled calibration instead of computing one."""
+    def fn(counts, f_lo, session_id, unit_id, n_cal=None, n_val=None):
+        e = table[f"{int(session_id)}:{int(unit_id)}"]
+        bins = [tuple(b) for b in e["bins"]]
+        cal = {t: dict(v=np.array(x["v"]), radius=x["radius"], n=x["n"]) for t, x in e["templates"].items()}
+        val = {t: x["validation"] for t, x in e["templates"].items()}
+        return bins, cal, val
+    return fn
+
+
+def f_lo_for(table, session_id, unit_id):
+    return table[f"{int(session_id)}:{int(unit_id)}"]["f_lo"]
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--jobs", required=True)
+    ap.add_argument("--structures", required=True)
+    ap.add_argument("--agree-mode", required=True, choices=CF.AGREE_MODES)
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--chunks", default=str(J.DEFAULT_CHUNKS))
+    a = ap.parse_args()
+    man = json.loads(Path(a.jobs).read_text())
+    st = json.loads(Path(a.structures).read_text())["units"]
+    code, rec = assemble(man, a.chunks, st, a.agree_mode, a.out)
+    print(json.dumps({k: v for k, v in rec.items() if k != "checks"}, indent=1))
+    return code
+
+
+if __name__ == "__main__":
+    sys.exit(main())

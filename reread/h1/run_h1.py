@@ -214,13 +214,30 @@ def _unit_task(args):
     return path
 
 
+_NO_CAL = dict(source_job=None, f_lo=None)
+
+
+def _refuse_cal(*a, **k):
+    raise RuntimeError("a unit at or above N_min has no assembled calibration: the calibration table is incomplete")
+
+
 def _a2_task(args):
     from gates import common as C
     C.cap_memory(CF.WORKER_GB)
     from reread.h1 import arms
-    path, sid, uid, trials, labels, n_min, d30 = args
+    path, sid, uid, trials, labels, n_min, d30, cal_entry = args
     if not Path(path).exists():
-        write_json(path, arms.unit_record_a2(sid, uid, trials, labels, n_min, d30))
+        if cal_entry is _NO_CAL or (isinstance(cal_entry, dict) and cal_entry.get("source_job") is None):
+            rec = arms.unit_record_a2(sid, uid, trials, labels, n_min, d30, calibrate_fn=_refuse_cal)
+        elif cal_entry is None:                     # per-unit calibration computed here (Amendment 1 path)
+            rec = arms.unit_record_a2(sid, uid, trials, labels, n_min, d30)
+        else:                                       # Amendment 3: the assembled shared / own calibration
+            from reread.h1 import a2_assemble as AS
+            rec = arms.unit_record_a2(sid, uid, trials, labels, n_min, d30,
+                                      calibrate_fn=AS.calibrate_fn_from({f"{sid}:{uid}": cal_entry}),
+                                      f_lo_cal=cal_entry["f_lo"])
+            rec["calibration_source"] = cal_entry["source_job"]
+        write_json(path, rec)
     return path
 
 
@@ -230,7 +247,7 @@ def default_workers():
 
 
 def run_read(n, out_root=CF.RESULTS, workers=None, data_root=CF.ALLEN_CACHE, banked_dir=CF.BANKED_DIR,
-             stimulus_dir=CF.STIMULUS, with_a2=False):
+             stimulus_dir=CF.STIMULUS, with_a2=False, a2_calibrations=None):
     """One read. A2 runs only with with_a2 (Amendment 1: A2 waits for Will's decision on its cost); before any A2
     compute the D23 pass probability is checked (arms.d23_check raises below 0.95)."""
     from reread.h1 import arms
@@ -249,6 +266,7 @@ def run_read(n, out_root=CF.RESULTS, workers=None, data_root=CF.ALLEN_CACHE, ban
         return 3
     n_min = CF.read_nmin()
     d23 = arms.d23_check() if with_a2 else None
+    cal_table = json.loads(Path(a2_calibrations).read_text()) if a2_calibrations else None
     units, brec = D.load_banked(banked_dir)
     _, srec = D.load_sessions_csv(Path(data_root) / CF.SESSIONS_CSV.name)
     man = D.manifest(Path(stimulus_dir) / "MANIFEST.json")
@@ -271,7 +289,11 @@ def run_read(n, out_root=CF.RESULTS, workers=None, data_root=CF.ALLEN_CACHE, ban
             if not p_base[u].exists():
                 jobs.append((str(p_base[u]), sid, u, trials, labels, lrec))
             if with_a2 and not p_a2[u].exists():
-                jobs_a2.append((str(p_a2[u]), sid, u, trials, labels, n_min, pre["d30_fallback"]))
+                entry = None
+                if cal_table is not None:
+                    entry = cal_table.get(f"{sid}:{u}")      # None for a unit below N_min (reads UNDERPOWERED)
+                jobs_a2.append((str(p_a2[u]), sid, u, trials, labels, n_min, pre["d30_fallback"],
+                                entry if entry is not None else (None if cal_table is None else _NO_CAL)))
     with ProcessPoolExecutor(max_workers=workers) as ex:
         list(ex.map(_unit_task, jobs, chunksize=1))
         list(ex.map(_a2_task, jobs_a2, chunksize=1))
@@ -368,7 +390,7 @@ def assemble(units, records, n_min, B=CF.B, a2_run=True):
 
 
 # ----------------------------------------------------------------------------------------------------------- main
-def orchestrate(out_root=CF.RESULTS, workers=None, with_a2=False):
+def orchestrate(out_root=CF.RESULTS, workers=None, with_a2=False, a2_calibrations=None):
     pre = preflight()
     out_root = Path(out_root)
     rcs = {}
@@ -378,6 +400,8 @@ def orchestrate(out_root=CF.RESULTS, workers=None, with_a2=False):
             args += ["--workers", str(workers)]
         if with_a2:
             args += ["--with-a2"]
+        if a2_calibrations:
+            args += ["--a2-calibrations", str(a2_calibrations)]
         rcs[n] = subprocess.run(args, env=dict(os.environ, **CF.THREAD_ENV)).returncode
         if rcs[n] == 3:
             write_json(out_root / "result.json", dict(outcome="STOPPED_AT_A0", preflight=pre,
@@ -409,6 +433,7 @@ def main():
     ap.add_argument("--out-root", default=str(CF.RESULTS))
     ap.add_argument("--workers", type=int)
     ap.add_argument("--with-a2", action="store_true", help="run A2 (Amendment 1: only after Will confirms the cost)")
+    ap.add_argument("--a2-calibrations", help="Amendment 3: the assembled calibrations.json (a2_assemble.py)")
     a = ap.parse_args()
     try:
         if a.preflight:
@@ -419,8 +444,8 @@ def main():
             print(json.dumps(c, indent=1))
             return 0 if c["identical"] else 4
         if a.read:
-            return run_read(a.read, a.out_root, a.workers, with_a2=a.with_a2)
-        return orchestrate(a.out_root, a.workers, with_a2=a.with_a2)
+            return run_read(a.read, a.out_root, a.workers, with_a2=a.with_a2, a2_calibrations=a.a2_calibrations)
+        return orchestrate(a.out_root, a.workers, with_a2=a.with_a2, a2_calibrations=a.a2_calibrations)
     except Refusal as e:
         print(f"REFUSED: {e}", file=sys.stderr)
         return 2

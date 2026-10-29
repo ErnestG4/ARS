@@ -37,3 +37,18 @@ A0 (the reproduction gate) does not depend on any of these and runs now. **A0b, 
   48 × 6.1 ≈ 293 plus the subset ≈ 610); a smaller validation subset; or fewer replicates, re-checked under D23.
 - The equivalence check's criteria were revised before commit so that P(PASS | equivalent) ≥ 0.95 (D23). The first
   version's criteria, which were this session's, gave about 0.75.
+
+## 2026-10-29: A2 shared calibration — built; two rulings needed before it runs
+1. **The agreement mode** (Amendment 3's D23 check). As written, `will_2se_unit` gives P(design passes | exact) ≈ 0.000
+   (synthetic null: 16.25% false-fail per template). The proposed `diff_3se`, within 3 × √(SE_unit² + SE_shared²),
+   gives ≈ 0.999 (0/400 in the synthetic null). The code requires this as a parameter and has no default.
+2. **Each stratum's f_lo** (a builder interpretation, S6 in `reread/h1/strata.py`).
+   - A shared calibration fixes the D16 bins, but each unit's floor (5 / median span) differs.
+   - The rule: a stratum's f_lo is the maximum over its units, used for all its calibrations and reads. No unit is
+     read below its own floor, and the shared and own radii use the same bins.
+   - A unit whose floor is above its calibration's f_lo is VOID.
+   - Confirm or replace.
+
+Launch commands, once both are ruled on: `reread/h1/BUILD_NOTES.md` (Amendment 3 section). The order is prepare →
+build the manifest (commit it) → workers on the workstation, spot and char, sized by throughput, with the
+first-wave rule → verify → assemble → A2 read (double read on the workstation).
