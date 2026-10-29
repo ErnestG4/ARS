@@ -1,0 +1,17 @@
+(154 s wall)
+{
+ "outcome": "PASS",
+ "witness_fired": true,
+ "cells": {
+  "GOE|S1": true,
+  "GUE|S1": true,
+  "GOE|S2": true,
+  "GUE|S2": true
+ },
+ "power": {
+  "GOE|S1": 1.0,
+  "GUE|S1": 1.0,
+  "GOE|S2": 1.0,
+  "GUE|S2": 1.0
+ }
+}

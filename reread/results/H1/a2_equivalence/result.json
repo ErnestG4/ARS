@@ -1,0 +1,407 @@
+{
+ "criteria": "A2 per-segment template construction: the equivalence check (Will 2026-10-29). It is committed BEFORE it runs, and\nbefore any A2 read. Synthetic only: it reads no data.\n\nCRITERIA (verbatim; first version as fixed by the caller's instruction of 2026-10-29, then the REVISION of the same day,\nwhich replaces (a), (b) and (c) and adds (d) before anything but --selftest had run):\n   - Structures: (S1) 600 segments x 35 events; (S2) 300 segments x 60 events; f_lo = 5 / median segment span (as gates/nmin.py); D16 bins via verdict.band_bins_d16(f_lo); segment-averaged binned S via the same seg_binned.\n   - For each template (GOE, GUE) and structure: R = 400 replicates from the EXACT construction (gates/nmin.py seg_template, one long spectrum sliced) and R = 400 from the per-segment construction, disjoint seeds, base 20261052.\n   - PASS for a (template, structure) cell iff (a) per D16 bin, z_b = (mean_exact - mean_perseg)/sqrt(se_exact^2 + se_perseg^2) satisfies max_b |z_b| <= z* [REVISED:] (a) z* = Phi^-1(1 - 0.005 / (n_bins x 4)) \u2014 Bonferroni-simultaneous 99% over bins AND the 4 cells; AND (b) the D16 distance of each replicate to the template's exact-construction mean [REVISED:] has a two-sample KS p >= 0.001 (per cell) between constructions; AND (c) [REVISED:] q99 radii agree within 3 x the bootstrap SE of their difference (B = 1000 over replicates); [ADDED:] (d) per-bin variances for the distances in (b) and (c) come from a THIRD, independent set of R = 400 exact-construction replicates (its own seed words) used for BOTH constructions' distances \u2014 no construction is scored against variances estimated on its own replicates. The check PASSES iff all 4 cells pass.\n   - WITNESS (must FAIL, else the check is void): a deliberately wrong per-segment construction \u2014 segments taken from the EDGE of small matrices (the first c unfolded eigenvalues of an N_s = c + 2 matrix) \u2014 must fail criterion (a) or (b) in at least one cell.\n   - D23-style note: report the check's power to detect a 2% shift in binned S at R = 400 (analytic from the per-bin SE).\n   - Also time one replicate of each construction at S1 and report projected A2 cost per readable unit at 6,000 x 3 templates with the per-segment construction.\n   - [ADDED with the revision:] P(PASS | exactly equivalent) must be >= 0.95 (D23), shown by --null-surrogate before the run.\n   First version, superseded (kept for the record): (a) z* = Phi^-1(1 - 0.005/n_bins); (b) KS p >= 0.01, with the\n   variances from calibrate_d16 on the exact replicates themselves; (c) within 2 x the bootstrap SE.\n\nNOTE 2026-10-29 (why the criteria were revised). On a Gaussian surrogate (--null-surrogate, 400 simulations), the first\nversion FAILED an exactly equivalent construction in 6.9% of cells: (a) 1.75%, (b) 2.0%, (c) 3.5%. That gives\nP(PASS | equivalent) of about 0.93^4, roughly 0.75, below D23's 0.95. The causes were three. (c) at 2 SE is about a 5%\ntest on its own. (b) and (c) scored in-sample exact distances against out-of-sample per-segment ones. (a) was not\nsimultaneous over the 4 cells. The revision above was made before any run beyond --selftest; its own surrogate number is\nrecorded in reread/h1/BUILD_NOTES.md.\n\nHOW THIS CODE READS THE CRITERIA (stated before the run; the caller reviews them at commit):\n  R1 f_lo: one exact-construction GUE draw per structure on its own seed words [20261052, crc32('spec|<S>')], as\n     gates/nmin.seg_spec fixes f_lo from one derivation replicate. f_lo = 5 / median segment span (x[-1] - x[0]).\n  R2 seeds: replicate r of (construction, template, structure) uses [20261052, crc32('<construction>|<template>|<S>'), r].\n     The constructions are 'exact', 'perseg' and 'witness', and 'exactvar' is the THIRD exact set of (d). The bootstrap\n     uses [20261052, crc32('boot|<cell>')].\n  R3 (a) is on the binned S itself (not ln S); se = sample sd (ddof 1) / sqrt(R); z* = Phi^-1(1 - 0.005 / (4 n_bins)).\n  R4 (b)/(c): the distance A2 actually uses, verdict.distances_d16(bins, row, {T: calibrate_d16(V, bins, T)})[T]. That\n     is d = max_b (ln S_b - ln T_b)^2 / v_b, with v_b the variance of ln S_b over the third set V (d). It is applied to\n     every replicate of both constructions, so neither construction is in-sample. A variant centred on the mean of V is\n     reported descriptively, not graded.\n  R5 (c): q99 = np.quantile(d, 0.99) per construction; SE = sd over B = 1000 bootstrap resamples (each construction's\n     replicates resampled independently) of q99_exact - q99_other; pass iff |q99_exact - q99_other| <= 3 SE.\n  R6 the witness: the same criteria, witness against exact, with the same V. It FIRES iff (a) or (b) fails in at least\n     one of the 4 cells. Outcome: VOID if it does not fire; else PASS iff all 4 per-segment cells pass; else FAIL.\n  R7 power: per bin, the shift delta_b = 0.02 x mean_b (exact) against se_diff_b = sqrt(se_exact_b^2 + se_perseg_b^2)\n     gives power_b = Phi(delta/se - z*) + Phi(-delta/se - z*). Reported: min / median / max over bins, and\n     1 - prod_b (1 - power_b) for a uniform 2% shift across all bins (bins treated as independent). Also reported: the\n     relative shift detectable at 80% power in a single bin, and as a uniform shift across all bins.\n  R8 per-segment refusals are redrawn and counted (reread/h1/perseg.py); the counts are in the result.\n\nUsage:\n  a2_equivalence.py --selftest            tiny sizes only, written to a temporary directory (mechanics, not a verdict)\n  a2_equivalence.py --time                one replicate of each construction at S1, and the projected A2 cost\n  a2_equivalence.py --null-surrogate      P(PASS | exactly equivalent) per criterion and overall (Gaussian surrogate)\n  a2_equivalence.py --power-pilot N       the power note from N per-segment pilot replicates (own seeds)\n  a2_equivalence.py [--workers W]         THE CHECK: writes reread/results/H1/a2_equivalence/ (chunked, resumable)\n",
+ "base": 20261052,
+ "R": 400,
+ "B": 1000,
+ "structures": {
+  "S1": [
+   600,
+   35
+  ],
+  "S2": [
+   300,
+   60
+  ]
+ },
+ "f_lo": {
+  "S1": 0.1470646644425232,
+  "S2": 0.08474574824493623
+ },
+ "cells": {
+  "GOE|S1": {
+   "a": {
+    "max_abs_z": 2.881207174729534,
+    "z_star": 3.9846924891346007,
+    "argmax_bin": 12,
+    "passed": true
+   },
+   "b": {
+    "ks_D": 0.0375,
+    "ks_p": 0.9416341827445021,
+    "p_min": 0.001,
+    "passed": true
+   },
+   "c": {
+    "q99_exact": 12.472854381481177,
+    "q99_other": 13.947416781421232,
+    "diff": -1.474562399940055,
+    "boot_se": 1.4267419113351447,
+    "B": 1000,
+    "se_mult": 3.0,
+    "passed": true
+   },
+   "descriptive": {
+    "mean_centred_ks_p": 0.8635251702254226,
+    "q99_exact": 12.64235040904028,
+    "q99_other": 12.571355309765037
+   },
+   "passed": true,
+   "a_or_b_failed": false,
+   "power_2pct": {
+    "per_bin_min": 1.0,
+    "per_bin_median": 1.0,
+    "per_bin_max": 1.0,
+    "uniform_shift_any_bin": 1.0,
+    "z_star": 3.9846924891346007,
+    "n_bins": 37,
+    "detectable_at_80pct": {
+     "single_bin_median": 0.005490136043610591,
+     "single_bin_worst": 0.0060168496390344195,
+     "single_bin_best": 0.005257391864860994,
+     "uniform_all_bins": 0.0025880848777866897
+    }
+   }
+  },
+  "GUE|S1": {
+   "a": {
+    "max_abs_z": 2.6119463417848094,
+    "z_star": 3.9846924891346007,
+    "argmax_bin": 33,
+    "passed": true
+   },
+   "b": {
+    "ks_D": 0.0575,
+    "ks_p": 0.5234101030810641,
+    "p_min": 0.001,
+    "passed": true
+   },
+   "c": {
+    "q99_exact": 12.936591407326594,
+    "q99_other": 15.971028258137176,
+    "diff": -3.0344368508105823,
+    "boot_se": 2.907187689340327,
+    "B": 1000,
+    "se_mult": 3.0,
+    "passed": true
+   },
+   "descriptive": {
+    "mean_centred_ks_p": 0.7000433606572674,
+    "q99_exact": 12.279770155821133,
+    "q99_other": 13.762156546663688
+   },
+   "passed": true,
+   "a_or_b_failed": false,
+   "power_2pct": {
+    "per_bin_min": 1.0,
+    "per_bin_median": 1.0,
+    "per_bin_max": 1.0,
+    "uniform_shift_any_bin": 1.0,
+    "z_star": 3.9846924891346007,
+    "n_bins": 37,
+    "detectable_at_80pct": {
+     "single_bin_median": 0.0053653511534729175,
+     "single_bin_worst": 0.006131214152797362,
+     "single_bin_best": 0.005063432131198179,
+     "uniform_all_bins": 0.002543400456087833
+    }
+   }
+  },
+  "GOE|S2": {
+   "a": {
+    "max_abs_z": 1.7358054072045814,
+    "z_star": 3.991020928811177,
+    "argmax_bin": 9,
+    "passed": true
+   },
+   "b": {
+    "ks_D": 0.0475,
+    "ks_p": 0.7582774273046589,
+    "p_min": 0.001,
+    "passed": true
+   },
+   "c": {
+    "q99_exact": 12.497271272825,
+    "q99_other": 11.71684105265172,
+    "diff": 0.7804302201732796,
+    "boot_se": 0.8242718368864859,
+    "B": 1000,
+    "se_mult": 3.0,
+    "passed": true
+   },
+   "descriptive": {
+    "mean_centred_ks_p": 0.7000433606572674,
+    "q99_exact": 12.669638506633499,
+    "q99_other": 11.992285198414
+   },
+   "passed": true,
+   "a_or_b_failed": false,
+   "power_2pct": {
+    "per_bin_min": 0.9999999999999584,
+    "per_bin_median": 1.0,
+    "per_bin_max": 1.0,
+    "uniform_shift_any_bin": 1.0,
+    "z_star": 3.991020928811177,
+    "n_bins": 38,
+    "detectable_at_80pct": {
+     "single_bin_median": 0.007772297543500448,
+     "single_bin_worst": 0.008436818430505167,
+     "single_bin_best": 0.00728568359260906,
+     "uniform_all_bins": 0.0036187013728645853
+    }
+   }
+  },
+  "GUE|S2": {
+   "a": {
+    "max_abs_z": 3.0928904645401674,
+    "z_star": 3.991020928811177,
+    "argmax_bin": 31,
+    "passed": true
+   },
+   "b": {
+    "ks_D": 0.0425,
+    "ks_p": 0.8635251702254226,
+    "p_min": 0.001,
+    "passed": true
+   },
+   "c": {
+    "q99_exact": 12.295384125609418,
+    "q99_other": 11.25029254687596,
+    "diff": 1.0450915787334587,
+    "boot_se": 1.507585242715556,
+    "B": 1000,
+    "se_mult": 3.0,
+    "passed": true
+   },
+   "descriptive": {
+    "mean_centred_ks_p": 0.8635251702254226,
+    "q99_exact": 12.109166984349995,
+    "q99_other": 11.56449916201188
+   },
+   "passed": true,
+   "a_or_b_failed": false,
+   "power_2pct": {
+    "per_bin_min": 0.999999999999984,
+    "per_bin_median": 1.0,
+    "per_bin_max": 1.0,
+    "uniform_shift_any_bin": 1.0,
+    "z_star": 3.991020928811177,
+    "n_bins": 38,
+    "detectable_at_80pct": {
+     "single_bin_median": 0.00772835411702951,
+     "single_bin_worst": 0.008345821414886559,
+     "single_bin_best": 0.007080229666565827,
+     "uniform_all_bins": 0.0035889991727170944
+    }
+   }
+  }
+ },
+ "witness": {
+  "GOE|S1": {
+   "a": {
+    "max_abs_z": 25.733499841131273,
+    "z_star": 3.9846924891346007,
+    "argmax_bin": 6,
+    "passed": false
+   },
+   "b": {
+    "ks_D": 0.5425,
+    "ks_p": 2.4555219836184454e-54,
+    "p_min": 0.001,
+    "passed": false
+   },
+   "c": {
+    "q99_exact": 12.472854381481177,
+    "q99_other": 20.608536026029395,
+    "diff": -8.135681644548217,
+    "boot_se": 3.0082078320609624,
+    "B": 1000,
+    "se_mult": 3.0,
+    "passed": true
+   },
+   "descriptive": {
+    "mean_centred_ks_p": 1.0000798047202729e-69,
+    "q99_exact": 12.64235040904028,
+    "q99_other": 22.98169674969886
+   },
+   "passed": false,
+   "a_or_b_failed": true,
+   "power_2pct": {
+    "per_bin_min": 1.0,
+    "per_bin_median": 1.0,
+    "per_bin_max": 1.0,
+    "uniform_shift_any_bin": 1.0,
+    "z_star": 3.9846924891346007,
+    "n_bins": 37,
+    "detectable_at_80pct": {
+     "single_bin_median": 0.005506113586339713,
+     "single_bin_worst": 0.006037252577827664,
+     "single_bin_best": 0.005198143710730541,
+     "uniform_all_bins": 0.0025796581006033805
+    }
+   }
+  },
+  "GUE|S1": {
+   "a": {
+    "max_abs_z": 55.52563511223036,
+    "z_star": 3.9846924891346007,
+    "argmax_bin": 16,
+    "passed": false
+   },
+   "b": {
+    "ks_D": 0.9275,
+    "ks_p": 1.1137187652285642e-186,
+    "p_min": 0.001,
+    "passed": false
+   },
+   "c": {
+    "q99_exact": 12.936591407326594,
+    "q99_other": 47.89347094268127,
+    "diff": -34.95687953535467,
+    "boot_se": 3.68779776907134,
+    "B": 1000,
+    "se_mult": 3.0,
+    "passed": false
+   },
+   "descriptive": {
+    "mean_centred_ks_p": 1.2303404345238932e-206,
+    "q99_exact": 12.279770155821133,
+    "q99_other": 41.35611327702961
+   },
+   "passed": false,
+   "a_or_b_failed": true,
+   "power_2pct": {
+    "per_bin_min": 1.0,
+    "per_bin_median": 1.0,
+    "per_bin_max": 1.0,
+    "uniform_shift_any_bin": 1.0,
+    "z_star": 3.9846924891346007,
+    "n_bins": 37,
+    "detectable_at_80pct": {
+     "single_bin_median": 0.005441566409758086,
+     "single_bin_worst": 0.006006616616109351,
+     "single_bin_best": 0.005042121632905547,
+     "uniform_all_bins": 0.002547141677978679
+    }
+   }
+  },
+  "GOE|S2": {
+   "a": {
+    "max_abs_z": 22.282067755112212,
+    "z_star": 3.991020928811177,
+    "argmax_bin": 3,
+    "passed": false
+   },
+   "b": {
+    "ks_D": 0.57,
+    "ks_p": 2.53923433515492e-60,
+    "p_min": 0.001,
+    "passed": false
+   },
+   "c": {
+    "q99_exact": 12.497271272825,
+    "q99_other": 20.649655867010676,
+    "diff": -8.152384594185676,
+    "boot_se": 0.9600784343167124,
+    "B": 1000,
+    "se_mult": 3.0,
+    "passed": false
+   },
+   "descriptive": {
+    "mean_centred_ks_p": 1.1881489802303809e-58,
+    "q99_exact": 12.669638506633499,
+    "q99_other": 20.678684131818432
+   },
+   "passed": false,
+   "a_or_b_failed": true,
+   "power_2pct": {
+    "per_bin_min": 0.9999999999999953,
+    "per_bin_median": 1.0,
+    "per_bin_max": 1.0,
+    "uniform_shift_any_bin": 1.0,
+    "z_star": 3.991020928811177,
+    "n_bins": 38,
+    "detectable_at_80pct": {
+     "single_bin_median": 0.007656255674210151,
+     "single_bin_worst": 0.008232665018080074,
+     "single_bin_best": 0.007348726210700635,
+     "uniform_all_bins": 0.0035753539042381937
+    }
+   }
+  },
+  "GUE|S2": {
+   "a": {
+    "max_abs_z": 49.47289806220119,
+    "z_star": 3.991020928811177,
+    "argmax_bin": 17,
+    "passed": false
+   },
+   "b": {
+    "ks_D": 0.915,
+    "ks_p": 8.969697160765615e-180,
+    "p_min": 0.001,
+    "passed": false
+   },
+   "c": {
+    "q99_exact": 12.295384125609418,
+    "q99_other": 37.96583791744596,
+    "diff": -25.670453791836543,
+    "boot_se": 3.2767402452846164,
+    "B": 1000,
+    "se_mult": 3.0,
+    "passed": false
+   },
+   "descriptive": {
+    "mean_centred_ks_p": 4.171549872410351e-177,
+    "q99_exact": 12.109166984349995,
+    "q99_other": 36.483665663513015
+   },
+   "passed": false,
+   "a_or_b_failed": true,
+   "power_2pct": {
+    "per_bin_min": 0.9999999999999988,
+    "per_bin_median": 1.0,
+    "per_bin_max": 1.0,
+    "uniform_shift_any_bin": 1.0,
+    "z_star": 3.991020928811177,
+    "n_bins": 38,
+    "detectable_at_80pct": {
+     "single_bin_median": 0.0076533163337520116,
+     "single_bin_worst": 0.00811479991367417,
+     "single_bin_best": 0.007059770846904509,
+     "uniform_all_bins": 0.0035457092256510783
+    }
+   }
+  }
+ },
+ "redraws": {
+  "GOE|S1": {
+   "exact": 0,
+   "perseg": 225,
+   "witness": 0
+  },
+  "GUE|S1": {
+   "exact": 0,
+   "perseg": 0,
+   "witness": 0
+  },
+  "GOE|S2": {
+   "exact": 0,
+   "perseg": 5,
+   "witness": 0
+  },
+  "GUE|S2": {
+   "exact": 0,
+   "perseg": 0,
+   "witness": 0
+  }
+ },
+ "witness_fired": true,
+ "outcome": "PASS",
+ "environment": {
+  "python": "3.12.3",
+  "numpy": "2.4.4",
+  "scipy": "1.17.1",
+  "machine": "DESKTOP-VTRRUTO",
+  "cupy": "14.0.1"
+ }
+}

@@ -44,3 +44,17 @@
 ρ = +0.363 reproduces exactly (A0, 939/939); mostly data handling (A0b +0.083 without stitched spacings or stride);
 does not survive the PSTH unfold (A1 −0.267, A1r −0.089). Sign under the unfold not interpreted: the unfold does not
 track the 15 Hz modulation."
+
+### H1 A2: per-segment template equivalence check (2026-10-29): PASS
+`reread/results/H1/a2_equivalence/result.json`. The criteria were committed at 3457972 before the run; the witness
+harness fix is at 7b72b83.
+- All 4 cells pass (GOE and GUE × 600×35 and 300×60 segments, R = 400).
+  - Worst-bin |z| ranges 1.74–3.09, against a simultaneous limit of 3.98.
+  - Distance KS p ranges 0.52–0.94.
+  - The q99 radius differences are well within 3 × SE.
+- **The witness fires in all 4 cells.** The edge-of-matrix construction fails at |z| ≈ 26 and KS p ≈ 10⁻⁵⁴, so
+  the check discriminates.
+- 225 of about 240,000 GOE segment matrices at 600×35 were redrawn for the unfold's radius guard; this is disclosed.
+- **The per-segment construction is equivalent to the exact one for A2's segment-averaged binned S.** A2 may use it
+  (Will 2026-10-29). Its cost is 6.1 CPU-h per readable unit, so **A2 still waits for Will's budget call** (≈ 900
+  CPU-h for the shared design, ≈ 610 with 4 strata per session).
