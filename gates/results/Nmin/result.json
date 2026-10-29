@@ -39,8 +39,8 @@
      "wilson99_hi": 0.17709496756051635,
      "meets": false,
      "counts": {
-      "REJECT": 854,
-      "Poisson": 146
+      "Poisson": 146,
+      "REJECT": 854
      }
     },
     "hawkes0.8|cal0": {
@@ -50,8 +50,8 @@
      "wilson99_hi": 0.008460415430033053,
      "meets": true,
      "counts": {
-      "REJECT": 999,
-      "Poisson": 1
+      "Poisson": 1,
+      "REJECT": 999
      }
     },
     "rate|cal0": {
@@ -61,8 +61,8 @@
      "wilson99_hi": 0.006591015925822976,
      "meets": true,
      "counts": {
-      "REJECT": 7,
-      "Poisson": 993
+      "Poisson": 993,
+      "REJECT": 7
      }
     },
     "radii|cal0": {
@@ -97,8 +97,8 @@
      "wilson99_hi": 0.25447871605227174,
      "meets": false,
      "counts": {
-      "REJECT": 781,
-      "Poisson": 219
+      "Poisson": 219,
+      "REJECT": 781
      }
     },
     "hawkes0.8|cal1": {
@@ -108,8 +108,8 @@
      "wilson99_hi": 0.008460415430033053,
      "meets": true,
      "counts": {
-      "REJECT": 999,
-      "Poisson": 1
+      "Poisson": 1,
+      "REJECT": 999
      }
     },
     "rate|cal1": {
@@ -119,8 +119,8 @@
      "wilson99_hi": 0.006591015925822976,
      "meets": true,
      "counts": {
-      "REJECT": 7,
-      "Poisson": 993
+      "Poisson": 993,
+      "REJECT": 7
      }
     },
     "radii|cal1": {
@@ -162,8 +162,8 @@
      "wilson99_hi": 0.03871335841327043,
      "meets": false,
      "counts": {
-      "REJECT": 977,
-      "Poisson": 23
+      "Poisson": 23,
+      "REJECT": 977
      }
     },
     "hawkes0.8|cal0": {
@@ -183,8 +183,8 @@
      "wilson99_hi": 0.006591015925822976,
      "meets": true,
      "counts": {
-      "REJECT": 9,
-      "Poisson": 991
+      "Poisson": 991,
+      "REJECT": 9
      }
     },
     "radii|cal0": {
@@ -219,8 +219,8 @@
      "wilson99_hi": 0.0556771642824127,
      "meets": false,
      "counts": {
-      "REJECT": 963,
-      "Poisson": 37
+      "Poisson": 37,
+      "REJECT": 963
      }
     },
     "hawkes0.8|cal1": {
@@ -240,8 +240,8 @@
      "wilson99_hi": 0.006591015925822976,
      "meets": true,
      "counts": {
-      "REJECT": 9,
-      "Poisson": 991
+      "Poisson": 991,
+      "REJECT": 9
      }
     },
     "radii|cal1": {
@@ -283,8 +283,8 @@
      "wilson99_hi": 0.008460415430033053,
      "meets": true,
      "counts": {
-      "REJECT": 999,
-      "Poisson": 1
+      "Poisson": 1,
+      "REJECT": 999
      }
     },
     "hawkes0.8|cal0": {
@@ -304,8 +304,8 @@
      "wilson99_hi": 0.006591015925822976,
      "meets": true,
      "counts": {
-      "REJECT": 21,
-      "Poisson": 979
+      "Poisson": 979,
+      "REJECT": 21
      }
     },
     "radii|cal0": {
@@ -340,8 +340,8 @@
      "wilson99_hi": 0.008460415430033053,
      "meets": true,
      "counts": {
-      "REJECT": 999,
-      "Poisson": 1
+      "Poisson": 1,
+      "REJECT": 999
      }
     },
     "hawkes0.8|cal1": {
@@ -361,8 +361,8 @@
      "wilson99_hi": 0.006591015925822976,
      "meets": true,
      "counts": {
-      "REJECT": 18,
-      "Poisson": 982
+      "Poisson": 982,
+      "REJECT": 18
      }
     },
     "radii|cal1": {
@@ -424,8 +424,8 @@
      "wilson99_hi": 0.006591015925822976,
      "meets": true,
      "counts": {
-      "REJECT": 24,
-      "Poisson": 976
+      "Poisson": 976,
+      "REJECT": 24
      }
     },
     "radii|cal0": {
@@ -480,8 +480,8 @@
      "wilson99_hi": 0.006591015925822976,
      "meets": true,
      "counts": {
-      "REJECT": 15,
-      "Poisson": 985
+      "Poisson": 985,
+      "REJECT": 15
      }
     },
     "radii|cal1": {
@@ -543,8 +543,8 @@
      "wilson99_hi": 0.006591015925822976,
      "meets": true,
      "counts": {
-      "REJECT": 10,
-      "Poisson": 990
+      "Poisson": 990,
+      "REJECT": 10
      }
     },
     "radii|cal0": {
@@ -599,8 +599,8 @@
      "wilson99_hi": 0.006591015925822976,
      "meets": true,
      "counts": {
-      "REJECT": 6,
-      "Poisson": 994
+      "Poisson": 994,
+      "REJECT": 6
      }
     },
     "radii|cal1": {
@@ -662,8 +662,8 @@
      "wilson99_hi": 0.006591015925822976,
      "meets": true,
      "counts": {
-      "REJECT": 14,
-      "Poisson": 986
+      "Poisson": 986,
+      "REJECT": 14
      }
     },
     "radii|cal0": {
@@ -718,8 +718,8 @@
      "wilson99_hi": 0.006591015925822976,
      "meets": true,
      "counts": {
-      "REJECT": 59,
-      "Poisson": 941
+      "Poisson": 941,
+      "REJECT": 59
      }
     },
     "radii|cal1": {
@@ -735,10 +735,10 @@
  },
  "N_min": 4000,
  "environment": {
-  "python": "3.12.3",
-  "numpy": "2.4.4",
+  "python": "3.12.13",
+  "numpy": "2.4.5",
   "scipy": "1.17.1",
-  "machine": "DESKTOP-VTRRUTO",
-  "cupy": "14.0.1"
+  "machine": "fedora",
+  "cupy": null
  }
 }

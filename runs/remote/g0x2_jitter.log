@@ -1,1 +1,4 @@
 G0.jitter sigma0.05: D5 pilot -> R=200 (D1 200)
+G0.jitter sigma0.1: D5 pilot -> R=200 (D1 200)
+G0.jitter sigma0.2: D5 pilot -> R=200 (D1 200)
+G0.jitter.x2 PASS 9c49308408495abdecb345679e314cb0539dff526ca818f357f066d6c090d3eb

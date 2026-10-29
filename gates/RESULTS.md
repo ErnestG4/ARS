@@ -161,4 +161,11 @@ Every FAIL or VOID is kept in `gates/results/sealed_fail/`, with its attribution
 
   - **G0.Fibonacci stays VOID.** The successor (restrict the strong set to grid-interior points; a converged
     reference at 2×) is Will's call.
+- **2026-10-29 01:xx — collected after the pause:**
+  - **AGREE:** G4.family.D25 (2×, N = 4×10⁴: ε = 0 0/1,200 per background, c\* 1.567), G0.jitter, G3.regression
+    (2×, N = 4,000) and G2.rate.row (the A6 2× re-run: 976 Poisson, 24 REJECT, 0 GUE/GOE).
+  - **N_min A6 re-run** (rate negatives recomputed with the detector computed; same seeds): **N_min = 4,000,
+    unchanged**, and every per-N count is identical (the diff is key order only). The rate negatives' non-rate chunks
+    came from the workstation run and the rate chunks from spot venv_arsv2 (a mixed environment, recorded).
+  - **§7 tally: 16 pairs AGREE.** G0.lock is superseded by D27 (AGREE). G0.Fibonacci is the one VOID (D30 next).
 

@@ -21,9 +21,13 @@
    "only_2x": []
   },
   "G0.jitter": {
-   "status": "PENDING",
-   "have_1x": true,
-   "have_2x": false
+   "status": "AGREE",
+   "outcome_1x": "PASS",
+   "outcome_2x": "PASS",
+   "rows_compared": 6,
+   "rows_differing": [],
+   "only_1x": [],
+   "only_2x": []
   },
   "G0.Fibonacci": {
    "status": "VOID",
@@ -98,9 +102,13 @@
    "only_2x": []
   },
   "G3.regression": {
-   "status": "PENDING",
-   "have_1x": true,
-   "have_2x": false
+   "status": "AGREE",
+   "outcome_1x": "PASS",
+   "outcome_2x": "PASS",
+   "rows_compared": 0,
+   "rows_differing": [],
+   "only_1x": [],
+   "only_2x": []
   },
   "G2.class.fresh": {
    "status": "AGREE",
@@ -130,9 +138,13 @@
    "only_2x": []
   },
   "G4.family.D25": {
-   "status": "PENDING",
-   "have_1x": true,
-   "have_2x": false
+   "status": "AGREE",
+   "outcome_1x": "PASS",
+   "outcome_2x": "PASS",
+   "rows_compared": 2,
+   "rows_differing": [],
+   "only_1x": [],
+   "only_2x": []
   },
   "G2.lock.D22": {
    "status": "AGREE",

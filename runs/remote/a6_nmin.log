@@ -1,0 +1,10 @@
+template calibration done
+segment calibration done
+2000 False {'gamma2|cal0': 0, 'gamma4|cal0': 0, 'hawkes0.5|cal0': 146, 'hawkes0.8|cal0': 1, 'rate|cal0': 0, 'gamma2|cal1': 0, 'gamma4|cal1': 0, 'hawkes0.5|cal1': 219, 'hawkes0.8|cal1': 1, 'rate|cal1': 0}
+3000 False {'gamma2|cal0': 0, 'gamma4|cal0': 0, 'hawkes0.5|cal0': 23, 'hawkes0.8|cal0': 0, 'rate|cal0': 0, 'gamma2|cal1': 0, 'gamma4|cal1': 0, 'hawkes0.5|cal1': 37, 'hawkes0.8|cal1': 0, 'rate|cal1': 0}
+4000 True {'gamma2|cal0': 0, 'gamma4|cal0': 0, 'hawkes0.5|cal0': 1, 'hawkes0.8|cal0': 0, 'rate|cal0': 0, 'gamma2|cal1': 0, 'gamma4|cal1': 0, 'hawkes0.5|cal1': 1, 'hawkes0.8|cal1': 0, 'rate|cal1': 0}
+6000 True {'gamma2|cal0': 0, 'gamma4|cal0': 0, 'hawkes0.5|cal0': 0, 'hawkes0.8|cal0': 0, 'rate|cal0': 0, 'gamma2|cal1': 0, 'gamma4|cal1': 0, 'hawkes0.5|cal1': 0, 'hawkes0.8|cal1': 0, 'rate|cal1': 0}
+8000 True {'gamma2|cal0': 0, 'gamma4|cal0': 0, 'hawkes0.5|cal0': 0, 'hawkes0.8|cal0': 0, 'rate|cal0': 0, 'gamma2|cal1': 0, 'gamma4|cal1': 0, 'hawkes0.5|cal1': 0, 'hawkes0.8|cal1': 0, 'rate|cal1': 0}
+12000 True {'gamma2|cal0': 0, 'gamma4|cal0': 0, 'hawkes0.5|cal0': 0, 'hawkes0.8|cal0': 0, 'rate|cal0': 0, 'gamma2|cal1': 0, 'gamma4|cal1': 0, 'hawkes0.5|cal1': 0, 'hawkes0.8|cal1': 0, 'rate|cal1': 0}
+N_min 4000 7c2ac172b3f95b789459cc93a173d57b1f371cf7818061ca0f26b551fba6507b
+done
