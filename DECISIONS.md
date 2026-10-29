@@ -738,3 +738,17 @@ Filed verbatim:
   rule; it is A2's own selection step.
 - The chosen design is written into H1 Amendment 2 and committed before any A2 compute.
 - A2 reads nothing until Will has the report.
+
+## 2026-10-29 (morning): H1 decisions (Will)
+
+Filed verbatim:
+
+> H1 decisions:
+>
+> Ledger: H1 → “not supported”. Wording: “legacy ρ = +0.363 reproduces exactly (A0, 939/939); mostly data handling (A0b +0.083 without stitched spacings or stride); does not survive the PSTH unfold (A1 −0.267, A1r −0.089). Sign under the unfold not interpreted: the unfold does not track the 15 Hz modulation.”
+> A2:
+> Use the per-segment template construction. The equivalence check is committed and run before any A2 read, with criteria stated in advance.
+> If the check fails: exact construction on a stratified, seeded subset of units (strata by session × event count × modulation depth), sized to ≤ 400 CPU-h. A2 is a report; no full-cost fallback.
+> D23 pass-probability check as before.
+> Mechanistic report after A2: for each unit or stratum, report bursts (broad low-f), oscillation (peaks), protocol lines (named) and locking (contrast at rationals, family-level per D18). LATTICE/REJECT are not evaluated at these segment lengths.
+> Nothing pushed without Will. The merger waits for him.
