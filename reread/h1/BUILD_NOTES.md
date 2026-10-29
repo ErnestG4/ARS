@@ -1,5 +1,8 @@
 # reread/h1: build notes (code only; nothing has been read from real data)
 
+> **Superseded in part by H1 Amendment 1 (2026-10-29); see the section of that name at the end.** I6, I7, I8 and
+> the lattice finding below describe the first build, and the Amendment 1 section states what replaced each.
+
 This directory builds the H1 re-read that `reread/H1_RULE.md` specifies (committed in ddd0145 after the seal). The
 build used only synthetic inputs, plus the A0 `--dry-check`, which reads git blobs and imports the legacy modules but
 opens no data. No NWB file, spike train or real unit was opened. The banked parquets were opened for their schema only
@@ -76,14 +79,14 @@ not touched.
   - `psth_unfold` is called once per condition. This is mathematically the same as one call, because the rate only uses
     the trial's own condition. The point is that a refusal (an empty leave-one-out pool, or a single-presentation
     condition) costs only that condition. It is counted, never substituted.
-- **I6, no renormalisation in A1.** A1's spacings are the PSTH-unfolded spacings as they come, with no extra global-mean
+- **I6, no renormalisation in A1. Amendment 1 adds A1r, renormalised, as a diagnostic.** A1's spacings are the PSTH-unfolded spacings as they come, with no extra global-mean
   step.
   - **Property to note:** within-window spacings are conditionally biased low, and the Gaussian kernel is not
     renormalised at the window edges. On synthetic trains with about 40 events per presentation the mean unfolded
     spacing is about 0.95.
   - So A1's KS to the unit-mean surmise carries a scale term. On a GUE-like synthetic train, A0b reads 0.009 and A1
     reads 0.041. Will may want this stated or changed before the real read.
-- **I7, the A2 calibration (not sealed by the rule).**
+- **I7, the A2 calibration (not sealed by the rule). SUPERSEDED by Amendment 1: 2,000 + 4,000 replicates, seed 20261049.**
   - 500 replicates per template (D18's size), on the unit's own segment counts and f_lo = 5 / median segment span (as
     `nmin.seg_spec`).
   - Seed words [20261023, crc32('H1.A2.cal.<template>'), session, unit, replicate]. The bootstrap uses
@@ -91,7 +94,7 @@ not touched.
   - **Cost:** about 0.6–0.8 s per replicate at about 170 segments, so about 15–20 min per readable unit.
   - The calibration is computed only for units with >= N_min qualifying events. Below that the unit is UNDERPOWERED and
     d_GUE is nan. Binned S and the lattice detector are still computed, for the mechanistic report.
-- **I8, A2's session rule vs the legacy aggregation.** The rule says "the pooled A2 result is reported only over sessions
+- **I8, A2's session rule vs the legacy aggregation. SUPERSEDED by Amendment 1: the legacy >= 20 governs, >= 5 is descriptive.** The rule says "the pooled A2 result is reported only over sessions
   with ≥ 5 readable units", but the legacy definitions the rule also requires give nan below n = 10
   (`_partial_spearman`), and `meta_analyse` drops n < 20.
   - A2 implements both. Sessions with >= 5 readable units are the A2 session set and the sign-agreement denominator.
@@ -173,7 +176,149 @@ not touched.
   - the AST normaliser, the substitution guard, the call graph, the preamble comparison, the import-audit red path, and
     the dry check end to end.
 
-**pytest summary line:** `40 passed, 270 warnings in 22.81s`. The warnings are scipy ConstantInputWarning from the
+**pytest summary line (first build):** `40 passed, 270 warnings in 22.81s`. The warnings are scipy ConstantInputWarning from the
 constant synthetic secondaries in one assembly test.
 
 Run with: `cd reread/h1/tests && /home/combust/fmexplorer/bin/python3 -m pytest -q -p no:cacheprovider . --rootdir=.`
+
+## H1 Amendment 1 (Will 2026-10-29): code side
+
+Implemented in reread/h1/ plus the single engine accessor in item 5. Tests are synthetic only. A0's real run in
+`reread/results/H1/A0/` was not touched: no file it imports was edited until it had finished.
+
+1. **Lattice detector reported as NOT_EVALUATED (D28).**
+   - `arms.arm_a2` now returns `lattice` = `'NOT_EVALUATED'` or `'computed'`, plus `lattice_fired` (None when not
+     evaluated), `lattice_inert` and `median_segment_span`.
+   - When the detector is inert, the D16 template decision is kept. `decide_n` is called with lattice=False, because a
+     detector that never ran forbids nothing. The label is reported beside `lattice: NOT_EVALUATED` and never reads as
+     LATTICE.
+   - `labels_descriptive` counts (label, lattice) pairs. `refusals` counts the NOT_EVALUATED units.
+   - Tests: an inert detector that "fires" yields the template decision with NOT_EVALUATED. A computed one yields
+     LATTICE. Under the D30 fallback, LATTICE is marked uncertified.
+2. **A1 and A1r.**
+   - `arms.arm_a1` returns two reads: A1, the literal primary; and A1r, the same spacings divided by their per-unit mean.
+     A1r carries `diagnostic: True` and never enters `holds`.
+   - `stats.attribution(holds, a1r_holds=...)` gives "unfolding: scale normalisation" when A1 is the first failing arm
+     and A1r holds.
+   - `characterise_a1_scale.py` was run, on synthetic data only. The table is 40 conditions × 15 repeats, 2 s
+     presentations with 1 s gaps. 16 trains per case, seed base 20261050. The output is
+     `reread/results/H1/a1_scale_characterisation.json`. Each row below is the mean over trains (sd over trains in
+     parentheses):
+
+   | case | mean unfolded spacing (sd) [min, max] | KS→GUE literal | KS→GUE renormalised | shift (sd) | KS→true law literal / renormalised | A0b KS→GUE |
+   |---|---|---|---|---|---|---|
+   | Poisson, constant | 0.9598 (0.0012) [0.9575, 0.9619] | 0.3019 | 0.2892 | 0.0127 (0.0008) | 0.0220 / 0.0089 | 0.2830 |
+   | Poisson, modulated | 0.9380 (0.0017) [0.9353, 0.9412] | 0.3240 | 0.3048 | 0.0192 (0.0007) | 0.0428 / 0.0251 | 0.4376 |
+   | gamma(2), constant | 0.9711 (0.0005) [0.9700, 0.9723] | 0.1792 | 0.1667 | 0.0125 (0.0006) | 0.0225 / 0.0094 | 0.1603 |
+   | gamma(2), modulated | 0.9478 (0.0015) [0.9447, 0.9496] | 0.2110 | 0.1889 | 0.0221 (0.0013) | 0.0529 / 0.0326 | 0.3896 |
+   | gamma(4), constant | 0.9763 (0.0004) [0.9756, 0.9773] | 0.0749 | 0.0587 | 0.0161 (0.0009) | 0.0251 / 0.0103 | 0.0522 |
+   | gamma(4), modulated | 0.9518 (0.0014) [0.9497, 0.9538] | 0.1183 | 0.0901 | 0.0282 (0.0017) | 0.0702 / 0.0460 | 0.3615 |
+
+   - The offset is 2.4–6.2% low. It is larger under modulation, and very stable across trains (sd ≤ 0.002).
+   - Renormalising brings the spacings closer to their generating law in every case.
+   - Under modulation, a residual remains after renormalising: KS to the true law is 0.025–0.046 against about 0.01
+     when the rate is constant. Twenty pooled events from 14 other trials do not track a 15 Hz TF modulation.
+3. **Units.**
+   - The legacy >= 20 units per session (`CROSSVAL_N_MIN`) now governs A2: its session set, the sign-agreement
+     denominator, and the "underpowered" sessions. The decision needs >= 9 of those sessions.
+   - >= 5 readable units is `sensitivity_ge5`, marked `descriptive: True`. Its crossval and meta-analysis minimum is 5,
+     and the legacy partial's NaN below 10 units stays.
+   - A0, A0b, A1 and A1r are also reported on the A2-readable subset under both session sets.
+   - N_min = 4000 in both.
+   - Tests use sessions with 4, 12 and 25 readable units. Six sessions govern and the decision fails because fewer than
+     9 govern; the >= 5 arm reads 9 sessions.
+4. **A2 calibration and validation.**
+   - Per readable unit and template: 2,000 calibration replicates, radius at q 0.99, and 4,000 validation replicates.
+   - Seed words are [20261049, crc32('H1.A2.<cal|val>.<template>'), session, unit, r], so calibration and validation are
+     disjoint.
+   - Validation passes iff acceptance >= 0.98 and its Wilson 99% lower bound >= 0.975. Otherwise the unit's A2 read is
+     `VOID`: label VOID, d_GUE NaN (the unvalidated value is kept apart), excluded from readable, and counted.
+   - **D23 (`arms.d23_check`, run before any A2 compute):** `power.p_acceptance_gate(2000, 0.99, 4000, 0.98, 0.975)` =
+     **0.9947**, cubed = **0.9842**, which passes the >= 0.95 requirement. The test asserts it, and asserts that an
+     underpowered validation set raises.
+   - A2 runs only with `run_h1.py --with-a2`. Without that flag, A2 is recorded `not_run`, as Amendment 1 holds it for
+     Will. A2 records are separate checkpoints (`units_a2/`).
+   - **Cost (measured, `a2_cost.py`).** The structure is 600 segments of about 35 events (21,501 events). The figures
+     are single-thread process CPU time per segmented-template replicate:
+
+     | template | CPU s per replicate |
+     |---|---|
+     | Poisson | 1.03 |
+     | GOE | 7.38 |
+     | GUE | 7.36 |
+
+     That gives (2,000 + 4,000) × 3 templates = **26.3 CPU-hours per readable unit**, about 7.5× the 3.5 h the
+     amendment estimated.
+   - Most of the GOE/GUE time is the β-Hermite tridiagonal eigensolve at N ≈ 27,000 (6.45 s; 1.65 s at 13,500; 0.35 s
+     at 5,000, so roughly quadratic). `seg_binned` costs about 1 s. Sizes were not reduced; Will decides.
+5. **Protocol-line accessor: a post-seal engine amendment.**
+   - An ADDED function, `engine.unfold.psth_loo_rates(trials, conditions, k_p=20, n_seg_min=30)`. It returns, per kept
+     trial, `{trial, grid, lam, Lam, bandwidth}`, the leave-one-out rate the unfold uses. No existing line of engine/
+     changes.
+   - **Why not an optional return on `psth_unfold`.** That was built first and was byte-identical, but it changes
+     `psth_unfold`'s source. `gates/tests/test_uncomputed.py::test_harness_engine_is_rev` requires every engine
+     function existing at 93ec735 to be source-identical in the live tree (only additions are allowed), and it failed.
+   - **The cost of this design.** The accessor repeats the 8 rate-construction lines, which is a second copy of an
+     estimator (F09). The test pins the copy to the original byte for byte, so any drift fails immediately.
+   - Exact diff:
+     ```diff
+     diff --git a/engine/unfold.py b/engine/unfold.py
+     index d0432ad..9c44a00 100644
+     --- a/engine/unfold.py
+     +++ b/engine/unfold.py
+     @@ -100,3 +100,31 @@ def psth_unfold(trials, conditions, k_p=20, n_seg_min=30):
+              tag = Unfolding("psth_loo", (("k_p", k_p),), "Gaussian kernel, width = time of k_p pooled events")
+              out.append(Unfolded(x=x, tag=tag, f_min=0.0, drops={}))
+          return out, {"trials_in": len(trials), "trials_dropped_short": dropped}
+     +
+     +
+     +def psth_loo_rates(trials, conditions, k_p=20, n_seg_min=30):
+     +    """Read-only accessor (H1 Amendment 1, post-seal): the leave-one-trial-out rate psth_unfold uses, per kept trial,
+     +    as {trial, grid, lam, Lam}. psth_unfold itself is unchanged (source-identical to the seal); these lines repeat its
+     +    rate construction operation for operation, and reread/h1/tests/test_engine_accessor.py pins them to it byte for
+     +    byte (np.interp(ev, grid, Lam) == psth_unfold's x). Refuses exactly where psth_unfold refuses."""
+     +    labels = np.asarray(conditions)
+     +    rates = []
+     +    for i, (ev, dur) in enumerate(trials):
+     +        ev = np.asarray(ev, dtype=np.float64)
+     +        if ev.size < n_seg_min:
+     +            continue
+     +        others = [np.asarray(trials[j][0], float) for j in range(len(trials)) if j != i and labels[j] == labels[i]]
+     +        if not others:
+     +            raise EngineRefusal(f"trial {i}: no other trial of condition {labels[i]} for the leave-one-out rate")
+     +        pool = np.sort(np.concatenate(others))
+     +        n_other = len(others)
+     +        rate_pool = pool.size / (dur * n_other)
+     +        if rate_pool <= 0:
+     +            raise EngineRefusal(f"trial {i}: empty leave-one-out pool")
+     +        bw = k_p / (rate_pool * n_other)
+     +        grid = np.linspace(0.0, dur, int(np.ceil(dur / bw * 20)) + 1)
+     +        z = (grid[:, None] - pool[None, :]) / bw
+     +        lam = np.exp(-0.5 * z * z).sum(axis=1) / (np.sqrt(2 * np.pi) * bw * n_other)
+     +        Lam = np.concatenate([[0.0], np.cumsum(0.5 * (lam[1:] + lam[:-1]) * np.diff(grid))])
+     +        rates.append({"trial": i, "grid": grid, "lam": lam, "Lam": Lam, "bandwidth": bw})
+     +    return rates
+     ```
+   - `tests/test_engine_accessor.py` loads the SEALED `engine/unfold.py` from tag `engine-v2-seal` and compares it with
+     the live module, before and after the accessor has been called. On a synthetic modulated case it checks
+     byte-equality (`.tobytes()`) of every segment x, the Unfolding tags, the drop counts, S per segment, binned S, the
+     D16 distances and the decide_n label.
+   - The same test also checks that:
+     - `np.interp(ev, grid, Lam)` from the accessor reproduces each segment's x byte for byte;
+     - every sealed function is source-identical, and `psth_loo_rates` is the only addition;
+     - the accessor refuses where `psth_unfold` refuses.
+   - **Consequence for the read:** `engine/unfold.py` no longer matches SEAL.json's sha256. `run_h1.preflight` (and
+     therefore `a0_reproduce.py --run`) refuses unless a COMMITTED `gates/SEAL_AMENDMENTS.json` records the change:
+     `{"amendments": [{"file": "engine/unfold.py", "sealed_sha256": <SEAL's>, "amended_sha256": <new>, "rule": ...}]}`.
+     An uncommitted record counts as none, and any other edit still refuses. Tested on a temporary root. Writing that
+     record is the caller's step.
+     - sealed sha256: `python -c "import json;print(json.load(open('gates/SEAL.json'))['engine']['engine/unfold.py'])"`
+     - amended sha256: `sha256sum engine/unfold.py`
+- **Synthetic validation of the characterisation and cost scripts:** both run in about 2 min (the characterisation) and
+  about 1 min (the cost, at 5 replicates per template).
+
+**pytest summary lines (Amendment 1 build):**
+- reread/h1/tests: `51 passed in 61.45s (0:01:01)`
+- gates/tests: `56 passed, 4 xfailed in 194.44s (0:03:14)`. The xfails are pre-existing and strict.
+- The first version of the accessor, an optional return on `psth_unfold`, failed
+  `test_uncomputed.py::test_harness_engine_is_rev`. That is why the accessor is an added function.

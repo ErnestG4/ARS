@@ -47,7 +47,7 @@ def test_a1_removes_a_planted_rate_modulation_that_a0b_does_not(pres):
         segs, _ = arms.psth_by_condition(tr, lab, CF.A1_N_SEG_MIN)
         s1 = np.concatenate([np.diff(x) for x in segs])
         return arms.ks(s0 / s0.mean(), arms.poisson_cdf), arms.ks(s1, arms.poisson_cdf), arms.arm_a0b(tr), \
-            arms.arm_a1(tr, lab)
+            arms.arm_a1(tr, lab)[0]
 
     h0, h1, ha0b, ha1 = ks_pair(synth.poisson_unit(pres, np.random.default_rng(3), modulated=False))
     m0, m1, ma0b, ma1 = ks_pair(synth.poisson_unit(pres, np.random.default_rng(3), modulated=True))
@@ -61,7 +61,17 @@ def test_gue_like_train_reads_close_to_the_surmise_in_a0b_and_a1(pres):
     tr, lab, _ = _trials(pres, synth.gue_unit(pres, np.random.default_rng(3)))
     trp, labp, _ = _trials(pres, synth.poisson_unit(pres, np.random.default_rng(3)))
     assert arms.arm_a0b(tr)["ks_gue"] < 0.03 < 0.2 < arms.arm_a0b(trp)["ks_gue"]
-    assert arms.arm_a1(tr, lab)["ks_gue"] < 0.08 < 0.2 < arms.arm_a1(trp, labp)["ks_gue"]
+    assert arms.arm_a1(tr, lab)[0]["ks_gue"] < 0.08 < 0.2 < arms.arm_a1(trp, labp)[0]["ks_gue"]
+
+
+def test_a1r_is_the_literal_spacings_renormalised_to_unit_mean(pres):
+    tr, lab, _ = _trials(pres, synth.gue_unit(pres, np.random.default_rng(3)))
+    a1, a1r = arms.arm_a1(tr, lab)
+    segs, _ = arms.psth_by_condition(tr, lab, CF.A1_N_SEG_MIN)
+    s = np.concatenate([np.diff(x) for x in segs])
+    assert a1["ks_gue"] == arms.ks(s) and a1r["ks_gue"] == arms.ks(s / s.mean()) and a1r["diagnostic"]
+    assert a1r["renormalised_by"] == a1["mean_unfolded_spacing"] < 0.99
+    assert a1r["ks_gue"] < a1["ks_gue"]                                  # the scale term removed
 
 
 def test_psth_refusal_costs_only_its_condition(pres):
@@ -84,6 +94,12 @@ def test_tie_policy_counts_duplicates(pres):
 
 
 # ------------------------------------------------------------------------------------------------------- A2
+def _passing_cal(counts, f_lo, s, u, n_cal, n_val):
+    bins = arms.verdict.band_bins_d16(f_lo)
+    cal = {k: dict(v=np.ones(len(bins)), radius=1e9, n=1) for k in CF.CAL_TEMPLATES}
+    return bins, cal, {k: dict(passed=True, n=1) for k in CF.CAL_TEMPLATES}
+
+
 def test_a2_underpowered_below_nmin(pres):
     sp = synth.poisson_unit(pres, np.random.default_rng(6), base=10.0)      # ~20 spikes per presentation
     tr, lab, _ = _trials(pres, sp)
@@ -91,30 +107,56 @@ def test_a2_underpowered_below_nmin(pres):
     assert a2["n_qualifying"] < 4000 and a2["label"] == "UNDERPOWERED"
     assert not a2["readable"] and np.isnan(a2["d_GUE"])
     assert a2["unfold"]["trials_dropped_short"] > 0                         # < 30 events dropped and counted
-    assert a2["median_segment_span"] < 36 and a2["lattice_inert"]           # D28 detector has no controls here
+    assert a2["median_segment_span"] < 36 and a2["lattice"] == "NOT_EVALUATED" and a2["lattice_fired"] is None
 
 
-def test_a2_reads_d_gue_when_powered(pres):
+@pytest.fixture(scope="module")
+def long_unit():
     p = synth.presentation_table(n_rep=3, n_blank=4)
-    tr, lab, _ = data.presentation_trials(synth.gue_unit(p, np.random.default_rng(3), per_pres=60), p)
-    a2 = arms.arm_a2(tr, lab, 7, 9, n_min=1000, d30_fallback=False, n_cal=6)
-    assert a2["readable"] and np.isfinite(a2["d_GUE"]) and a2["n_qualifying"] >= 1000
-    assert a2["d_GUE"] == a2["distances"]["GUE"]
-    assert a2["median_segment_span"] > 36 and not a2["lattice_inert"]
-    assert a2["label"] in ("Poisson", "GOE", "GUE", "AMBIGUOUS", "REJECT", "LATTICE")
-    again = arms.arm_a2(tr, lab, 7, 9, n_min=1000, d30_fallback=False, n_cal=6)
+    return data.presentation_trials(synth.gue_unit(p, np.random.default_rng(3), per_pres=60), p)[:2]
+
+
+def test_a2_validation_fails_closed_to_void(long_unit):
+    tr, lab = long_unit
+    a2 = arms.arm_a2(tr, lab, 7, 9, n_min=1000, d30_fallback=False, n_cal=6, n_val=10)
+    # 10 validation replicates cannot reach a Wilson 99% lower bound of 0.975: the read is VOID, never a value
+    assert a2["valid"] is False and a2["label"] == "VOID" and np.isnan(a2["d_GUE"])
+    assert np.isfinite(a2["d_GUE_unvalidated"]) and all(not v["passed"] for v in a2["validation"].values())
+
+
+def test_a2_reads_d_gue_when_powered_and_validated(long_unit, monkeypatch):
+    tr, lab = long_unit
+    monkeypatch.setattr(CF, "VAL_MIN_RATE", 0.0)
+    monkeypatch.setattr(CF, "VAL_WILSON_LO", 0.0)
+    a2 = arms.arm_a2(tr, lab, 7, 9, n_min=1000, d30_fallback=False, n_cal=6, n_val=4)
+    assert a2["valid"] and a2["readable"] and np.isfinite(a2["d_GUE"]) and a2["n_qualifying"] >= 1000
+    assert a2["d_GUE"] == a2["distances"]["GUE"] and a2["n_cal"] == {k: 6 for k in CF.CAL_TEMPLATES}
+    assert a2["median_segment_span"] > 36 and a2["lattice"] == "computed" and a2["lattice_fired"] is False
+    again = arms.arm_a2(tr, lab, 7, 9, n_min=1000, d30_fallback=False, n_cal=6, n_val=4)
     assert again["d_GUE"] == a2["d_GUE"]                                    # seeded calibration: deterministic
+    other = arms.arm_a2(tr, lab, 7, 10, n_min=1000, d30_fallback=False, n_cal=6, n_val=4)
+    assert other["radii"] != a2["radii"]                                    # per-unit seed words
 
 
-def test_a2_lattice_label_marked_uncertified_under_d30_fallback(pres, monkeypatch):
-    p = synth.presentation_table(n_rep=3, n_blank=4)
-    tr, lab, _ = data.presentation_trials(synth.gue_unit(p, np.random.default_rng(3)), p)
-    fake_cal = lambda counts, f_lo, s, u, n: (arms.verdict.band_bins_d16(f_lo), {  # noqa: E731
-        k: dict(v=np.ones(len(arms.verdict.band_bins_d16(f_lo))), radius=1.0, n=1) for k in CF.CAL_TEMPLATES})
-    monkeypatch.setattr(arms.verdict, "lattice_fires_segments", lambda segs, **k: (True, {}))
-    a = arms.arm_a2(tr, lab, 1, 1, n_min=1000, d30_fallback=True, calibrate_fn=fake_cal)
-    b = arms.arm_a2(tr, lab, 1, 1, n_min=1000, d30_fallback=False, calibrate_fn=fake_cal)
-    assert a["label"] == CF.LATTICE_UNCERTIFIED and b["label"] == "LATTICE"
+def test_a2_inert_lattice_reads_not_evaluated_and_keeps_the_template_decision(long_unit, monkeypatch):
+    tr, lab = long_unit
+    monkeypatch.setattr(arms.verdict, "lattice_fires_segments", lambda segs, **k: (True, {"median": float("nan")}))
+    a = arms.arm_a2(tr, lab, 1, 1, n_min=1000, d30_fallback=False, calibrate_fn=_passing_cal)
+    assert a["lattice"] == "NOT_EVALUATED" and a["lattice_fired"] is None
+    assert a["label"] == "AMBIGUOUS"            # the D16 template decision (every radius accepts), not LATTICE
+    monkeypatch.setattr(arms.verdict, "lattice_fires_segments", lambda segs, **k: (True, {"median": 1.0}))
+    b = arms.arm_a2(tr, lab, 1, 1, n_min=1000, d30_fallback=False, calibrate_fn=_passing_cal)
+    assert b["lattice"] == "computed" and b["lattice_fired"] is True and b["label"] == "LATTICE"
+    c = arms.arm_a2(tr, lab, 1, 1, n_min=1000, d30_fallback=True, calibrate_fn=_passing_cal)
+    assert c["label"] == CF.LATTICE_UNCERTIFIED
+
+
+def test_d23_check_for_the_a2_calibration():
+    d = arms.d23_check()
+    assert d["n_cal"] == 2000 and d["n_val"] == 4000 and d["pass"]
+    assert d["p_three_templates"] == pytest.approx(d["p_one_template"] ** 3) and d["p_three_templates"] >= 0.95
+    with pytest.raises(RuntimeError, match="D23"):
+        arms.d23_check(n_cal=2000, n_val=200)                 # an underpowered validation set cannot pass
 
 
 # ------------------------------------------------------------------------------------------------- secondary

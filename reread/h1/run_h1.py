@@ -67,9 +67,15 @@ def preflight(root=CF.ROOT, check_env=True, check_code=True):
     for need in ("4,000", "10,000", "20261023"):
         if need not in txt:
             raise Refusal(f"the committed rule does not carry the sealed value {need!r}")
+    amend = engine_amendments(root)
     for rel, h in seal.get("engine", {}).items():
-        if not (root / rel).exists() or _sha(root / rel) != h:
-            raise Refusal(f"{rel} differs from the sealed engine")
+        if not (root / rel).exists():
+            raise Refusal(f"{rel} differs from the sealed engine (missing)")
+        cur = _sha(root / rel)
+        if cur != h and not any(a.get("file") == rel and a.get("sealed_sha256") == h and a.get("amended_sha256") == cur
+                                for a in amend):
+            raise Refusal(f"{rel} differs from the sealed engine and no committed entry in "
+                          f"gates/SEAL_AMENDMENTS.json records this change")
     if check_code and _git(root, "status", "--porcelain", "--", "reread/h1").stdout.strip():
         raise Refusal("reread/h1/ has uncommitted changes: the read code must be committed before it runs")
     env = environment()
@@ -82,6 +88,16 @@ def preflight(root=CF.ROOT, check_env=True, check_code=True):
     return dict(seal_commit=sc, rule_commit=rule_commit, rule_sha256=_sha(rule_p), seal_sha256=_sha(seal_p),
                 d30_fallback=CF.d30_fallback(seal), uncertified=seal.get("uncertified", []),
                 code_commit=_git(root, "log", "-1", "--format=%H", "--", "reread/h1").stdout.strip(), environment=env)
+
+
+def engine_amendments(root):
+    """Post-seal engine amendments, as recorded by the caller in a COMMITTED gates/SEAL_AMENDMENTS.json:
+    {"amendments": [{"file", "sealed_sha256", "amended_sha256", "rule", "commit"}]}. An uncommitted file counts as none."""
+    p = Path(root) / "gates" / "SEAL_AMENDMENTS.json"
+    if not p.exists() or _git(root, "ls-files", "--error-unmatch", "gates/SEAL_AMENDMENTS.json").returncode \
+            or _git(root, "status", "--porcelain", "--", "gates/SEAL_AMENDMENTS.json").stdout.strip():
+        return []
+    return json.loads(p.read_text()).get("amendments", [])
 
 
 def environment():
@@ -192,10 +208,19 @@ def _unit_task(args):
     from gates import common as C
     C.cap_memory(CF.WORKER_GB)
     from reread.h1 import arms
-    path, sid, uid, trials, labels, n_min, d30, load_rec = args
-    if Path(path).exists():
-        return path
-    write_json(path, arms.unit_record(sid, uid, trials, labels, n_min, d30, load_rec))
+    path, sid, uid, trials, labels, load_rec = args
+    if not Path(path).exists():
+        write_json(path, arms.unit_record(sid, uid, trials, labels, load_rec))
+    return path
+
+
+def _a2_task(args):
+    from gates import common as C
+    C.cap_memory(CF.WORKER_GB)
+    from reread.h1 import arms
+    path, sid, uid, trials, labels, n_min, d30 = args
+    if not Path(path).exists():
+        write_json(path, arms.unit_record_a2(sid, uid, trials, labels, n_min, d30))
     return path
 
 
@@ -205,7 +230,10 @@ def default_workers():
 
 
 def run_read(n, out_root=CF.RESULTS, workers=None, data_root=CF.ALLEN_CACHE, banked_dir=CF.BANKED_DIR,
-             stimulus_dir=CF.STIMULUS):
+             stimulus_dir=CF.STIMULUS, with_a2=False):
+    """One read. A2 runs only with with_a2 (Amendment 1: A2 waits for Will's decision on its cost); before any A2
+    compute the D23 pass probability is checked (arms.d23_check raises below 0.95)."""
+    from reread.h1 import arms
     from reread.h1 import data as D
     pre = preflight()
     rd = Path(out_root) / f"read{n}"
@@ -220,96 +248,127 @@ def run_read(n, out_root=CF.RESULTS, workers=None, data_root=CF.ALLEN_CACHE, ban
                                              attribution=str(rd / "A0" / "attribution.json")))
         return 3
     n_min = CF.read_nmin()
+    d23 = arms.d23_check() if with_a2 else None
     units, brec = D.load_banked(banked_dir)
     _, srec = D.load_sessions_csv(Path(data_root) / CF.SESSIONS_CSV.name)
     man = D.manifest(Path(stimulus_dir) / "MANIFEST.json")
-    inputs = dict(banked=brec, sessions_csv=srec, presentations={}, nwb={})
+    inputs = dict(banked=brec, sessions_csv=srec, presentations={})
     workers = workers or default_workers()
-    jobs = []
+    jobs, jobs_a2 = [], []
     for sid in CF.SESSIONS:
         uids = units.loc[units["session_id"] == sid, "unit_id"].astype(int).tolist()
         pres, prec = D.load_presentations(sid, stimulus_dir, man)
         inputs["presentations"][sid] = prec
-        todo = [u for u in uids if not (rd / "units" / str(sid) / f"{u}.json").exists()]
+        p_base = {u: rd / "units" / str(sid) / f"{u}.json" for u in uids}
+        p_a2 = {u: rd / "units_a2" / str(sid) / f"{u}.json" for u in uids}
+        todo = [u for u in uids if not p_base[u].exists() or (with_a2 and not p_a2[u].exists())]
         if not todo:
             continue
         nwb = Path(data_root) / f"session_{sid}" / f"session_{sid}.nwb"
-        spikes, nrec = D.load_spikes(nwb, todo, man[f"session_{sid}"]["nwb_sha256"])
-        inputs["nwb"][sid] = nrec
+        spikes, _ = D.load_spikes(nwb, todo, man[f"session_{sid}"]["nwb_sha256"])
         for u in todo:
             trials, labels, lrec = D.presentation_trials(spikes[u], pres)
-            jobs.append((str(rd / "units" / str(sid) / f"{u}.json"), sid, u, trials, labels, n_min,
-                         pre["d30_fallback"], lrec))
+            if not p_base[u].exists():
+                jobs.append((str(p_base[u]), sid, u, trials, labels, lrec))
+            if with_a2 and not p_a2[u].exists():
+                jobs_a2.append((str(p_a2[u]), sid, u, trials, labels, n_min, pre["d30_fallback"]))
     with ProcessPoolExecutor(max_workers=workers) as ex:
         list(ex.map(_unit_task, jobs, chunksize=1))
-    records = [json.loads((rd / "units" / str(s) / f"{u}.json").read_text())
-               for s, u in units[["session_id", "unit_id"]].itertuples(index=False)]
+        list(ex.map(_a2_task, jobs_a2, chunksize=1))
+    records = []
+    for s_, u in units[["session_id", "unit_id"]].itertuples(index=False):
+        rec = json.loads((rd / "units" / str(s_) / f"{u}.json").read_text())
+        pa = rd / "units_a2" / str(s_) / f"{u}.json"
+        rec["A2"] = json.loads(pa.read_text()) if (with_a2 and pa.exists()) else dict(not_run=True)
+        records.append(rec)
     import pandas as pd
     a0 = pd.read_parquet(rd / "A0" / CF.BANKED_ARS)
     a0 = a0[a0["condition"] == CF.LEGACY_CONDITION][["session_id", "unit_id", "ks_gue_med"]]
     summary = assemble(units.drop(columns=["ks_gue_med"]).merge(a0, on=["session_id", "unit_id"], how="left"),
-                       records, n_min=n_min)
-    summary["inputs"] = {k: v for k, v in inputs.items() if k != "nwb"}      # nwb shas: identical across reads
+                       records, n_min=n_min, a2_run=with_a2)
+    summary["inputs"] = inputs
     summary["preflight"] = pre
-    for arm in CF.ARMS:
-        write_json(rd / arm / "result.json", summary["arms"][arm])
+    summary["d23"] = d23
+    for arm, res in summary["arms"].items():
+        write_json(rd / arm / "result.json", res)
     write_json(rd / "summary.json", {k: v for k, v in summary.items() if k != "arms"})
     return 0
 
 
-def assemble(units, records, n_min, B=CF.B):
-    """Per-unit records -> the per-arm reads, the readable-subset reports, secondaries, mechanistic report and the
-    attribution. `units`: session_id, unit_id, osi, mean_rate, ks_gue_med (A0, reproduced)."""
+def assemble(units, records, n_min, B=CF.B, a2_run=True):
+    """Per-unit records -> the per-arm reads (A0, A0b, A1 deciding; A1r diagnostic; A2 if run), the A2-readable-subset
+    reports, the governing (>= 20 units per session, legacy) and the descriptive (>= 5) A2 session sets, secondaries,
+    the mechanistic report and the attribution. `units`: session_id, unit_id, osi, mean_rate, ks_gue_med (A0)."""
     import numpy as np
     import pandas as pd
     from reread.h1 import stats as S
     by = {(r["session_id"], r["unit_id"]): r for r in records}
     df = units.copy()
-    get = lambda arm, k: [by[(int(s), int(u))][arm].get(k, np.nan) if (int(s), int(u)) in by else np.nan  # noqa: E731
-                          for s, u in zip(df["session_id"], df["unit_id"])]
-    df["ks_gue_A0b"] = pd.to_numeric(pd.Series(get("A0b", "ks_gue")), errors="coerce").to_numpy()
-    df["ks_gue_A1"] = pd.to_numeric(pd.Series(get("A1", "ks_gue")), errors="coerce").to_numpy()
-    df["readable_A2"] = [bool(x) if isinstance(x, bool) else False for x in get("A2", "readable")]
-    dg = pd.to_numeric(pd.Series(get("A2", "d_GUE")), errors="coerce").to_numpy()
-    df["d_GUE"] = np.where(df["readable_A2"], dg, np.nan)
-    df["cv2"] = pd.to_numeric(pd.Series(get("secondary", "cv2")), errors="coerce").to_numpy()
-    df["rate_var"] = pd.to_numeric(pd.Series(get("secondary", "rate_var")), errors="coerce").to_numpy()
-    col = {"A0": "ks_gue_med", "A0b": "ks_gue_A0b", "A1": "ks_gue_A1", "A2": "d_GUE"}
+
+    def get(arm, k):
+        return [by[(int(s), int(u))].get(arm, {}).get(k, np.nan) if (int(s), int(u)) in by else np.nan
+                for s, u in zip(df["session_id"], df["unit_id"])]
+
+    num = lambda v: pd.to_numeric(pd.Series(v), errors="coerce").to_numpy()  # noqa: E731
+    df["ks_gue_A0b"], df["ks_gue_A1"], df["ks_gue_A1r"] = num(get("A0b", "ks_gue")), num(get("A1", "ks_gue")), \
+        num(get("A1r", "ks_gue"))
+    df["readable_A2"] = [r is True and v is True for r, v in zip(get("A2", "readable"), get("A2", "valid"))]
+    df["d_GUE"] = np.where(df["readable_A2"], num(get("A2", "d_GUE")), np.nan)
+    df["cv2"], df["rate_var"] = num(get("secondary", "cv2")), num(get("secondary", "rate_var"))
+    col = dict(CF.STAT_COLUMN)
     n_read = df[df["readable_A2"]].groupby("session_id").size().reindex(list(CF.SESSIONS), fill_value=0)
-    a2_sessions = tuple(int(s) for s, k in n_read.items() if k >= CF.A2_MIN_READABLE_UNITS)
-    arms, holds = {}, {}
+    gov = tuple(int(s) for s, k in n_read.items() if k >= CF.CROSSVAL_N_MIN)          # Amendment 1: governs
+    sens = tuple(int(s) for s, k in n_read.items() if k >= CF.A2_MIN_READABLE_UNITS)  # descriptive sensitivity
     sub = df[df["readable_A2"]]
-    for arm in CF.ARMS:
+    arms, holds = {}, {}
+    for arm in CF.ARMS + CF.DIAGNOSTIC_ARMS:
+        if arm == "A2" and not a2_run:
+            arms[arm] = dict(not_run=True, reason="Amendment 1: A2 waits for Will's decision on its calibration cost")
+            continue
         if arm == "A2":
-            res = S.read_arm(sub, col[arm], session_set=a2_sessions, agree_set=a2_sessions, B=B)
-            res["sessions_underpowered"] = [int(s) for s in CF.SESSIONS if s not in a2_sessions]
+            res = S.read_arm(sub, col[arm], session_set=gov, agree_set=gov, B=B)
+            res["sessions_underpowered"] = [int(s) for s in CF.SESSIONS if s not in gov]
+            res["sensitivity_ge5"] = S.read_arm(sub, col[arm], session_set=sens, agree_set=sens, B=B,
+                                                unit_min=CF.A2_MIN_READABLE_UNITS)
+            res["sensitivity_ge5"]["descriptive"] = True
         else:
             res = S.read_arm(df, col[arm], B=B)
-            res["on_A2_readable_subset"] = S.read_arm(sub, col[arm], session_set=a2_sessions,
-                                                      agree_set=a2_sessions, B=B)
-        res["secondary"] = S.secondary(sub if arm == "A2" else df, col[arm],
-                                       sessions=a2_sessions if arm == "A2" else CF.SESSIONS)
+            if a2_run:
+                res["on_A2_readable_subset"] = S.read_arm(sub, col[arm], session_set=gov, agree_set=gov, B=B)
+                res["on_A2_readable_subset_ge5"] = S.read_arm(sub, col[arm], session_set=sens, agree_set=sens, B=B,
+                                                              unit_min=CF.A2_MIN_READABLE_UNITS)
+        res["secondary"] = S.secondary(sub if arm == "A2" else df, col[arm], sessions=gov if arm == "A2" else CF.SESSIONS)
         res["per_unit"] = df[["session_id", "unit_id", col[arm], CF.DESCRIPTOR, CF.CONTROL]].rename(
             columns={col[arm]: CF.STATISTIC[arm]}).to_dict("records")
+        if arm in CF.DIAGNOSTIC_ARMS:
+            res["diagnostic"] = True
         if arm == "A2":
-            labels = [by[(int(s), int(u))]["A2"].get("label") if (int(s), int(u)) in by else None
-                      for s, u in zip(df["session_id"], df["unit_id"])]
-            res["labels_descriptive"] = {str(k): int(v) for k, v in pd.Series(labels).value_counts(dropna=False).items()}
+            a2s = [by[(int(s), int(u))]["A2"] if (int(s), int(u)) in by else {} for s, u in zip(df["session_id"],
+                                                                                                    df["unit_id"])]
+            res["labels_descriptive"] = {f"{k[0]} | lattice {k[1]}": int(v) for k, v in pd.Series(
+                [(a.get("label"), a.get("lattice")) for a in a2s]).value_counts(dropna=False).items()}
             res["readable_units_per_session"] = {int(k): int(v) for k, v in n_read.items()}
+            res["void_units"] = sum(1 for a in a2s if a.get("valid") is False)
         arms[arm] = res
-        holds[arm] = res["decision"]["holds"]
-    return dict(arms=arms, holds=holds, attribution=S.attribution(holds), n_min=int(n_min), a2_sessions=list(a2_sessions),
-                mechanistic=dict(readable=S.mechanistic(df, records, True), all_with_segments=S.mechanistic(df, records, False)),
+        if arm in CF.ARMS:
+            holds[arm] = res["decision"]["holds"]
+    a2s = [r.get("A2", {}) for r in records]
+    return dict(arms=arms, holds=holds,
+                attribution=S.attribution(holds, a1r_holds=arms["A1r"]["decision"]["holds"]),
+                n_min=int(n_min), a2_run=bool(a2_run), a2_sessions_governing=list(gov), a2_sessions_ge5=list(sens),
+                mechanistic=(dict(readable=S.mechanistic(df, records, True),
+                                  all_with_segments=S.mechanistic(df, records, False)) if a2_run else None),
                 refusals=dict(A1_conditions_refused=sum(len(r["A1"].get("unfold", {}).get("conditions_refused", {}))
                                                        for r in records),
-                              A2_refused=sum(1 for r in records if r["A2"].get("label") == "REFUSED"),
-                              A2_lattice_detector_inert=sum(1 for r in records if r["A2"].get("lattice_inert")),
-                              A2_readable_with_lattice_inert=sum(1 for r in records if r["A2"].get("lattice_inert")
-                                                                 and r["A2"].get("readable"))))
+                              A2_refused=sum(1 for a in a2s if a.get("label") == "REFUSED"),
+                              A2_lattice_not_evaluated=sum(1 for a in a2s if a.get("lattice") == "NOT_EVALUATED"),
+                              A2_readable_lattice_not_evaluated=sum(1 for a in a2s if a.get("lattice") == "NOT_EVALUATED"
+                                                                    and a.get("readable")),
+                              A2_void=sum(1 for a in a2s if a.get("valid") is False)))
 
 
 # ----------------------------------------------------------------------------------------------------------- main
-def orchestrate(out_root=CF.RESULTS, workers=None):
+def orchestrate(out_root=CF.RESULTS, workers=None, with_a2=False):
     pre = preflight()
     out_root = Path(out_root)
     rcs = {}
@@ -317,6 +376,8 @@ def orchestrate(out_root=CF.RESULTS, workers=None):
         args = [sys.executable, str(HERE), "--read", str(n), "--out-root", str(out_root)]
         if workers:
             args += ["--workers", str(workers)]
+        if with_a2:
+            args += ["--with-a2"]
         rcs[n] = subprocess.run(args, env=dict(os.environ, **CF.THREAD_ENV)).returncode
         if rcs[n] == 3:
             write_json(out_root / "result.json", dict(outcome="STOPPED_AT_A0", preflight=pre,
@@ -329,13 +390,14 @@ def orchestrate(out_root=CF.RESULTS, workers=None):
         write_json(out_root / "result.json", dict(outcome="VOID", reason="the two reads are not bit-identical",
                                                    compare=cmp, preflight=pre))
         return 4
-    for arm in CF.ARMS:
+    for arm in CF.ARMS + CF.DIAGNOSTIC_ARMS:
         shutil.rmtree(out_root / arm, ignore_errors=True)
         shutil.copytree(out_root / "read1" / arm, out_root / arm)
     summ = json.loads((out_root / "read1" / "summary.json").read_text())
     write_json(out_root / "result.json", dict(outcome="READ", holds=summ["holds"], attribution=summ["attribution"],
                                                compare=dict(identical=True, n_files=cmp["n_files"]), preflight=pre,
-                                               a2_sessions=summ["a2_sessions"], n_min=summ["n_min"]))
+                                               a2_run=summ["a2_run"], a2_sessions_governing=summ["a2_sessions_governing"],
+                                               n_min=summ["n_min"]))
     return 0
 
 
@@ -346,6 +408,7 @@ def main():
     ap.add_argument("--compare", nargs=2)
     ap.add_argument("--out-root", default=str(CF.RESULTS))
     ap.add_argument("--workers", type=int)
+    ap.add_argument("--with-a2", action="store_true", help="run A2 (Amendment 1: only after Will confirms the cost)")
     a = ap.parse_args()
     try:
         if a.preflight:
@@ -356,8 +419,8 @@ def main():
             print(json.dumps(c, indent=1))
             return 0 if c["identical"] else 4
         if a.read:
-            return run_read(a.read, a.out_root, a.workers)
-        return orchestrate(a.out_root, a.workers)
+            return run_read(a.read, a.out_root, a.workers, with_a2=a.with_a2)
+        return orchestrate(a.out_root, a.workers, with_a2=a.with_a2)
     except Refusal as e:
         print(f"REFUSED: {e}", file=sys.stderr)
         return 2

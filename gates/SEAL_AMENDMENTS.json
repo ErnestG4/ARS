@@ -1,0 +1,3 @@
+{"amendments": [{"file": "engine/unfold.py", "sealed_sha256": "40865705dba5d164b67bb2698367525902058a8ff1d1d095adce87970d1fb406", "amended_sha256": "cc6bbb7e8273684a5368d6d52f589ecd1cb670cb102d06ea52cf3a5c6f69a501",
+  "rule": "H1 Amendment 1 (Will 2026-10-29): read-only protocol-line accessor psth_loo_rates appended; no sealed function changed (test_engine_accessor.py: every sealed output .tobytes()-identical with and without it; sealed functions source-identical)",
+  "date": "2026-10-29"}]}

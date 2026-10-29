@@ -34,7 +34,9 @@ STIM_TABLE = "drifting_gratings_presentations"           # "the window is each p
 
 # ------------------------------------------------------------------------------------------------------------- arms
 ARMS = ("A0", "A0b", "A1", "A2")                          # attribution order: "the first arm in A0 -> A0b -> A1 -> A2"
-STATISTIC = {"A0": "ks_gue_med", "A0b": "ks_gue", "A1": "ks_gue", "A2": "d_GUE"}
+DIAGNOSTIC_ARMS = ("A1r",)                                # Amendment 1: A1 renormalised to unit mean, a declared diagnostic
+STATISTIC = {"A0": "ks_gue_med", "A0b": "ks_gue", "A1": "ks_gue", "A1r": "ks_gue", "A2": "d_GUE"}
+STAT_COLUMN = {"A0": "ks_gue_med", "A0b": "ks_gue_A0b", "A1": "ks_gue_A1", "A1r": "ks_gue_A1r", "A2": "d_GUE"}
 DESCRIPTOR = "osi"                                        # "Spearman partial rho(statistic, OSI | mean rate)"
 CONTROL = "mean_rate"
 SECONDARY_CONTROLS = ("cv2", "rate_var")                  # "the partial on mean rate, CV2 and across-condition rate variance"
@@ -59,7 +61,15 @@ K_P = 20                       # section 3.2 [S]: kernel width = time containing
 N_SEG_MIN = 30                 # section 3.2 [S] / rule: "A segment needs >= 30 events"
 A1_N_SEG_MIN = 2               # INTERPRETATION: A1 keeps every presentation that has a spacing (BUILD_NOTES I4)
 N_MIN_EXPECTED = 4000          # rule "To seal with the rule": N_min = 4,000 (gates/results/Nmin/result.json)
-N_CAL_A2 = 500                 # INTERPRETATION: D18's per-template calibration size (BUILD_NOTES I7)
+# Amendment 1 (Will 2026-10-29), A2 calibration per readable unit and per template
+N_CAL_A2 = 2000                # calibration replicates
+N_VAL_A2 = 4000                # validation replicates (disjoint seeds)
+A2_SEED = 20261049             # seed base, disjoint from every earlier base
+CAL_Q = 0.99                   # acceptance radius = the 0.99 quantile (D16)
+VAL_MIN_RATE = 0.98            # validation: acceptance >= 0.98 ...
+VAL_WILSON_LO = 0.975          # ... with Wilson 99% lower bound >= 0.975, else the unit's A2 read is VOID
+D23_MIN = 0.95                 # power.p_acceptance_gate(...)**3 must reach this before any A2 compute
+A1_SCALE_SEED = 20261050       # characterise_a1_scale.py
 CAL_TEMPLATES = ("Poisson", "GOE", "GUE")
 
 # -------------------------------------------------------------------------------------------- statistic / decision
@@ -68,7 +78,8 @@ SEED = 20261023
 CI = (2.5, 97.5)               # "The 95% CI"
 SIGN_AGREE_MIN = 9             # ">= 9 of 12 sessions" (">= 9 of the sessions readable in A2, for A2")
 N_SESSIONS = 12
-A2_MIN_READABLE_UNITS = 5      # "If fewer than 5 units per session are readable in A2 ..."
+A2_MIN_READABLE_UNITS = 5      # Amendment 1: >= 5 readable units is a DESCRIPTIVE sensitivity arm only
+#                                (the legacy >= 20 units per session, CROSSVAL_N_MIN, governs A2 too)
 META_N_MIN = 20                # legacy pass_a_recording_blocked.N_MIN (meta_analyse drops n < 20)
 CROSSVAL_N_MIN = 20            # legacy run_per_session_h1: `if len(sub) < 20: continue`
 PARTIAL_N_MIN = 10             # legacy _partial_spearman: n < 10 -> nan

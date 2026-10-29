@@ -88,6 +88,28 @@ def test_refuses_a_rule_committed_before_the_seal(repo):
         R.preflight(repo, check_env=False)
 
 
+def test_a_recorded_engine_amendment_is_accepted_only_when_committed(repo):
+    import hashlib
+    _seal(repo)
+    _rule(repo)
+    (repo / "engine" / "sf.py").write_text("x = 1  # accessor\n")
+    _git(repo, "commit", "-qam", "engine amendment")
+    with pytest.raises(R.Refusal, match="SEAL_AMENDMENTS"):
+        R.preflight(repo, check_env=False)
+    am = dict(amendments=[dict(file="engine/sf.py", sealed_sha256=hashlib.sha256(b"x = 1\n").hexdigest(),
+                               amended_sha256=hashlib.sha256(b"x = 1  # accessor\n").hexdigest(), rule="test")])
+    (repo / "gates" / "SEAL_AMENDMENTS.json").write_text(json.dumps(am))
+    with pytest.raises(R.Refusal, match="SEAL_AMENDMENTS"):              # present but uncommitted: counts as none
+        R.preflight(repo, check_env=False)
+    _git(repo, "add", "-A")
+    _git(repo, "commit", "-qm", "amendment record")
+    R.preflight(repo, check_env=False)
+    (repo / "engine" / "sf.py").write_text("x = 3\n")
+    _git(repo, "commit", "-qam", "unrecorded edit")
+    with pytest.raises(R.Refusal, match="differs from the sealed engine"):
+        R.preflight(repo, check_env=False)
+
+
 def test_refuses_missing_sealed_values_engine_drift_dirty_code_and_wrong_env(repo, monkeypatch):
     _seal(repo)
     _rule(repo, "# rule without its numbers\n")
@@ -136,46 +158,75 @@ def test_nan_is_bit_identical_to_nan(tmp_path):
 
 
 # ------------------------------------------------------------------------------------------------- assembly
-def test_assemble_attributes_the_first_failing_arm():
-    g = np.random.default_rng(0)
+def _records(g, n_units, readable_fn, a1=lambda osi, g: g.normal(), a1r=lambda osi, g: g.normal()):
     units, records = [], []
-    for sid in CF.SESSIONS:
-        for uid in range(30):
+    for k, sid in enumerate(CF.SESSIONS):
+        for uid in range(n_units):
             osi, rate = g.uniform(), g.lognormal(1, 0.4)
             units.append(dict(session_id=sid, unit_id=uid, osi=osi, mean_rate=rate,
                               ks_gue_med=0.5 * osi + 0.1 * g.normal()))
-            readable = uid < 22
+            readable = readable_fn(k, uid)
             records.append(dict(session_id=sid, unit_id=uid,
                                 A0b=dict(ks_gue=0.5 * osi + 0.1 * g.normal()),
-                                A1=dict(ks_gue=g.normal(), unfold=dict(conditions_refused={})),
-                                A2=dict(readable=readable, d_GUE=g.normal() if readable else float("nan"),
-                                        label="REJECT" if readable else "UNDERPOWERED", lattice_inert=True),
+                                A1=dict(ks_gue=a1(osi, g), unfold=dict(conditions_refused={})),
+                                A1r=dict(ks_gue=a1r(osi, g), diagnostic=True),
+                                A2=dict(readable=readable, valid=True if readable else None,
+                                        d_GUE=0.5 * osi + 0.1 * g.normal() if readable else float("nan"),
+                                        label="REJECT" if readable else "UNDERPOWERED", lattice="NOT_EVALUATED"),
                                 secondary=dict(cv2=g.uniform(), rate_var=g.uniform())))
-    out = R.assemble(pd.DataFrame(units), records, n_min=4000, B=200)
+    return pd.DataFrame(units), records
+
+
+def test_assemble_attributes_the_first_failing_arm():
+    units, records = _records(np.random.default_rng(0), 30, lambda k, u: u < 22)
+    out = R.assemble(units, records, n_min=4000, B=200)
     assert out["holds"]["A0"] and out["holds"]["A0b"] and not out["holds"]["A1"]
     assert out["attribution"]["first_failing_arm"] == "A1" and out["attribution"]["cause"] == "unfolding"
-    assert out["a2_sessions"] == list(CF.SESSIONS)
+    assert "A1r" not in out["holds"] and out["arms"]["A1r"]["diagnostic"]
+    assert out["a2_sessions_governing"] == list(CF.SESSIONS)
     assert out["arms"]["A0"]["on_A2_readable_subset"]["bootstrap"]["B"] == 200
-    assert out["arms"]["A2"]["labels_descriptive"] == {"REJECT": 22 * 12, "UNDERPOWERED": 8 * 12}
+    assert out["arms"]["A2"]["labels_descriptive"] == {"REJECT | lattice NOT_EVALUATED": 22 * 12,
+                                                       "UNDERPOWERED | lattice NOT_EVALUATED": 8 * 12}
     assert out["arms"]["A2"]["per_session"][0]["n_units"] == 22
     assert set(out["arms"]["A0b"]["secondary"]) == {"| mean_rate", "| cv2", "| rate_var", "| mean_rate + cv2 + rate_var"}
 
 
-def test_assemble_a2_underpowered_sessions_are_excluded():
-    g = np.random.default_rng(1)
-    units, records = [], []
-    for k, sid in enumerate(CF.SESSIONS):
-        for uid in range(25):
-            units.append(dict(session_id=sid, unit_id=uid, osi=g.uniform(), mean_rate=1.0 + g.uniform(),
-                              ks_gue_med=g.normal()))
-            readable = uid < (4 if k < 3 else 25)
-            records.append(dict(session_id=sid, unit_id=uid, A0b=dict(ks_gue=g.normal()), A1=dict(ks_gue=g.normal()),
-                                A2=dict(readable=readable, d_GUE=g.normal(), label="REJECT"),
-                                secondary=dict(cv2=1.0, rate_var=1.0)))
-    out = R.assemble(pd.DataFrame(units), records, n_min=4000, B=100)
-    assert out["arms"]["A2"]["sessions_underpowered"] == list(CF.SESSIONS[:3])
-    assert out["a2_sessions"] == list(CF.SESSIONS[3:])
-    assert out["arms"]["A2"]["decision"]["n_sessions_counted"] == 9
+def test_assemble_scale_normalisation_attribution():
+    units, records = _records(np.random.default_rng(3), 30, lambda k, u: u < 25,
+                              a1r=lambda osi, g: 0.5 * osi + 0.1 * g.normal())
+    out = R.assemble(units, records, n_min=4000, B=200)
+    assert out["arms"]["A1r"]["decision"]["holds"] and not out["holds"]["A1"]
+    assert out["attribution"]["cause"] == "unfolding: scale normalisation"
+
+
+def test_assemble_without_a2():
+    units, records = _records(np.random.default_rng(4), 25, lambda k, u: False,
+                              a1=lambda osi, g: 0.5 * osi + 0.1 * g.normal())
+    for r in records:
+        r["A2"] = dict(not_run=True)
+    out = R.assemble(units, records, n_min=4000, B=100, a2_run=False)
+    assert out["arms"]["A2"]["not_run"] and "A2" not in out["holds"] and out["mechanistic"] is None
+    assert out["attribution"]["first_failing_arm"] is None and "A2 not read" in out["attribution"]["note"]
+
+
+def test_assemble_governing_20_units_and_descriptive_5():
+    # sessions 0-2: 4 readable units; 3-5: 12 readable; 6-11: all 25 readable
+    units, records = _records(np.random.default_rng(1), 25, lambda k, u: u < (4 if k < 3 else 12 if k < 6 else 25))
+    out = R.assemble(units, records, n_min=4000, B=100)
+    a2 = out["arms"]["A2"]
+    assert out["a2_sessions_governing"] == list(CF.SESSIONS[6:]) and a2["sessions_underpowered"] == list(CF.SESSIONS[:6])
+    assert a2["decision"]["n_sessions_counted"] == 6 and not a2["decision"]["holds"]        # < 9 governing sessions
+    assert out["a2_sessions_ge5"] == list(CF.SESSIONS[3:])
+    sens = a2["sensitivity_ge5"]
+    assert sens["descriptive"] and sens["unit_min"] == 5 and sens["meta"]["n_studies"] == 9
+    assert [r["n_units"] for r in sens["per_session"][:3]] == [12, 12, 12]
+
+
+def test_void_units_are_not_readable():
+    units, records = _records(np.random.default_rng(2), 25, lambda k, u: True)
+    records[0]["A2"].update(valid=False, label="VOID", d_GUE=float("nan"))
+    out = R.assemble(units, records, n_min=4000, B=50)
+    assert out["refusals"]["A2_void"] == 1 and out["arms"]["A2"]["readable_units_per_session"][CF.SESSIONS[0]] == 24
 
 
 # ---------------------------------------------------------------------------------------------- A0 comparison

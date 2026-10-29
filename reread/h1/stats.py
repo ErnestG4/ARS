@@ -95,9 +95,9 @@ def per_session(df, stat, descriptor=CF.DESCRIPTOR, control=CF.CONTROL, sessions
     return rows
 
 
-def meta_fixed(rows):
+def meta_fixed(rows, n_min=CF.META_N_MIN):
     pres = [r for r in rows if r["present"]]
-    return meta_analyse([r["spearman_partial"] for r in pres], [r["n_units"] for r in pres])
+    return meta_analyse([r["spearman_partial"] for r in pres], [r["n_units"] for r in pres], n_min=n_min)
 
 
 # ------------------------------------------------------------------------------------------------- bootstrap
@@ -169,24 +169,31 @@ def decide(meta, boot, rows, session_set=None, agree_min=CF.SIGN_AGREE_MIN):
                 n_agree=len(agree), n_sessions_counted=len(session_set), agree_min=agree_min, agree_ok=agree_ok)
 
 
-def attribution(holds_by_arm, arms=CF.ARMS):
+def attribution(holds_by_arm, arms=CF.ARMS, a1r_holds=None):
+    """The first arm in A0 -> A0b -> A1 -> A2 where H1 stops holding. Amendment 1: if the literal A0b -> A1 step
+    blames unfolding and the renormalised A0b -> A1r step (diagnostic) does not, the cause reads
+    'unfolding: scale normalisation'."""
     for a in arms:
         if a not in holds_by_arm:
-            return dict(first_failing_arm=None, note=f"arm {a} not read")
+            return dict(first_failing_arm=None, cause=None, note=f"arm {a} not read")
         if not holds_by_arm[a]:
-            return dict(first_failing_arm=a, cause={"A0": "reproduction", "A0b": "data handling",
-                                                    "A1": "unfolding", "A2": "engine"}[a])
-    return dict(first_failing_arm=None, cause=None, note="H1 holds in every arm")
+            cause = {"A0": "reproduction", "A0b": "data handling", "A1": "unfolding", "A2": "engine"}[a]
+            if a == "A1" and a1r_holds:
+                cause = "unfolding: scale normalisation"
+            return dict(first_failing_arm=a, cause=cause, a1r_holds=a1r_holds)
+    return dict(first_failing_arm=None, cause=None, note="H1 holds in every arm read")
 
 
-def read_arm(df, stat, session_set=None, agree_set=None, B=CF.B):
-    """The full per-arm read: per-session rows, meta (fixed + random), bootstrap CI, decision."""
+def read_arm(df, stat, session_set=None, agree_set=None, B=CF.B, unit_min=CF.CROSSVAL_N_MIN):
+    """The full per-arm read: per-session rows, meta (fixed + random), bootstrap CI, decision. unit_min is the units
+    per session for a session to enter (legacy 20, governing; 5 for Amendment 1's descriptive sensitivity arm, where
+    it replaces both the crossval and the meta-analysis minimum; the partial's nan below 10 units stays)."""
     sessions = CF.SESSIONS if session_set is None else tuple(session_set)
-    rows = per_session(df, stat, sessions=sessions)
-    meta = meta_fixed(rows)
-    boot = bootstrap(df, stat, sessions=sessions, B=B)
+    rows = per_session(df, stat, sessions=sessions, crossval_n_min=unit_min)
+    meta = meta_fixed(rows, n_min=min(unit_min, CF.META_N_MIN))
+    boot = bootstrap(df, stat, sessions=sessions, B=B, crossval_n_min=unit_min, meta_n_min=min(unit_min, CF.META_N_MIN))
     dec = decide(meta, boot, rows, session_set=agree_set if agree_set is not None else sessions)
-    return dict(statistic=stat, per_session=rows, meta=meta, bootstrap=boot, decision=dec)
+    return dict(statistic=stat, unit_min=int(unit_min), per_session=rows, meta=meta, bootstrap=boot, decision=dec)
 
 
 # ------------------------------------------------------------------------------------------------- secondary

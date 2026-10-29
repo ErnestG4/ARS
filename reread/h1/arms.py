@@ -97,65 +97,114 @@ def psth_by_condition(trials, labels, n_seg_min):
 
 
 def arm_a1(trials, labels):
+    """A1 (literal, primary) and A1r (the same PSTH-unfolded within-presentation spacings divided by their mean per
+    unit: a DECLARED DIAGNOSTIC, never primary; H1 Amendment 1). Returns (A1, A1r)."""
     segs, rec = psth_by_condition(trials, labels, CF.A1_N_SEG_MIN)
     sp = [np.diff(x) for x in segs if x.size >= 2]
     s = np.concatenate(sp) if sp else np.zeros(0)
     if s.size == 0:
-        return dict(ks_gue=float("nan"), n_spacings=0, refused="no spacings", unfold=rec)
-    return dict(ks_gue=ks(s), ks_gue_legacy_form=ks_legacy_form(s), n_spacings=int(s.size),
-                mean_unfolded_spacing=float(s.mean()), unfold=rec)
+        nil = dict(ks_gue=float("nan"), n_spacings=0, refused="no spacings")
+        return dict(nil, unfold=rec), dict(nil, diagnostic=True)
+    m = float(s.mean())
+    a1 = dict(ks_gue=ks(s), ks_gue_legacy_form=ks_legacy_form(s), n_spacings=int(s.size), mean_unfolded_spacing=m,
+              unfold=rec)
+    a1r = dict(ks_gue=ks(s / m), ks_gue_legacy_form=ks_legacy_form(s / m), n_spacings=int(s.size),
+               renormalised_by=m, diagnostic=True)
+    return a1, a1r
 
 
 # --------------------------------------------------------------------------------------------------------- A2
-def cal_rng(session_id, unit_id, kind, r):
-    """Calibration seed words (INTERPRETATION, BUILD_NOTES): [SEED, crc32('H1.A2.cal.<kind>'), session, unit, r]."""
-    return np.random.default_rng([CF.SEED, zlib.crc32(f"H1.A2.cal.{kind}".encode()), int(session_id), int(unit_id),
-                                  int(r)])
+def a2_rng(session_id, unit_id, kind, r, part):
+    """Seed words (Amendment 1): [20261049, crc32('H1.A2.<part>.<kind>'), session, unit, r], part in {cal, val}."""
+    return np.random.default_rng([CF.A2_SEED, zlib.crc32(f"H1.A2.{part}.{kind}".encode()), int(session_id),
+                                  int(unit_id), int(r)])
 
 
-def calibrate(counts, f_lo, session_id, unit_id, n_cal=CF.N_CAL_A2):
+def wilson_lo(k, n, z=2.5758):
+    p = k / n
+    return (p + z * z / (2 * n) - z * np.sqrt(p * (1 - p) / n + z * z / (4 * n * n))) / (1 + z * z / n)
+
+
+def d23_check(n_cal=None, n_val=None):
+    """D23 (Amendment 1): P(PASS | instrument exactly right) of the A2 calibrate-then-validate rule, cubed over the
+    three templates, from gates/power.py; must be >= CF.D23_MIN before any A2 compute. Raises otherwise."""
+    import power
+    n_cal = CF.N_CAL_A2 if n_cal is None else n_cal
+    n_val = CF.N_VAL_A2 if n_val is None else n_val
+    p = power.p_acceptance_gate(n_cal, CF.CAL_Q, n_val, CF.VAL_MIN_RATE, CF.VAL_WILSON_LO)
+    out = dict(p_one_template=p, p_three_templates=p ** len(CF.CAL_TEMPLATES), n_cal=n_cal, q=CF.CAL_Q, n_val=n_val,
+               min_rate=CF.VAL_MIN_RATE, wilson_lo_min=CF.VAL_WILSON_LO, required=CF.D23_MIN)
+    out["pass"] = bool(out["p_three_templates"] >= CF.D23_MIN)
+    if not out["pass"]:
+        raise RuntimeError(f"D23: A2 pass probability {out['p_three_templates']:.4f} < {CF.D23_MIN}")
+    return out
+
+
+def calibrate(counts, f_lo, session_id, unit_id, n_cal=None, n_val=None):
+    """Per template: n_cal calibration replicates on the unit's segment structure -> calibrate_d16 (radius = the
+    0.99 quantile); then n_val validation replicates on disjoint seeds, acceptance d_T <= radius_T. Validation passes
+    iff acceptance >= 0.98 and its Wilson 99% lower bound >= 0.975. Returns (bins, cal, validation)."""
+    n_cal = CF.N_CAL_A2 if n_cal is None else n_cal
+    n_val = CF.N_VAL_A2 if n_val is None else n_val
     bins = verdict.band_bins_d16(f_lo)
-    cal = {}
+    cal, val = {}, {}
     for kind in CF.CAL_TEMPLATES:
-        rows = [nmin.seg_binned(nmin.seg_template(kind, counts, cal_rng(session_id, unit_id, kind, r)), f_lo)[1]
+        rows = [nmin.seg_binned(nmin.seg_template(kind, counts, a2_rng(session_id, unit_id, kind, r, "cal")), f_lo)[1]
                 for r in range(n_cal)]
-        cal[kind] = verdict.calibrate_d16(rows, bins, kind)
-    return bins, cal
+        cal[kind] = verdict.calibrate_d16(rows, bins, kind, q=CF.CAL_Q)
+    for kind in CF.CAL_TEMPLATES:
+        k = 0
+        for r in range(n_val):
+            Sb = nmin.seg_binned(nmin.seg_template(kind, counts, a2_rng(session_id, unit_id, kind, r, "val")), f_lo)[1]
+            k += verdict.distances_d16(bins, Sb, {kind: cal[kind]})[kind] <= cal[kind]["radius"]
+        lo = float(wilson_lo(k, n_val))
+        val[kind] = dict(accepted=int(k), n=int(n_val), rate=k / n_val, wilson99_lo=lo,
+                         passed=bool(k / n_val >= CF.VAL_MIN_RATE and lo >= CF.VAL_WILSON_LO))
+    return bins, cal, val
 
 
-def arm_a2(trials, labels, session_id, unit_id, n_min, d30_fallback, n_cal=CF.N_CAL_A2, calibrate_fn=calibrate):
+def arm_a2(trials, labels, session_id, unit_id, n_min, d30_fallback, n_cal=None, n_val=None, calibrate_fn=calibrate):
     segs, rec = psth_by_condition(trials, labels, CF.N_SEG_MIN)
     segs = [x for x in segs if x.size >= CF.N_SEG_MIN]
     n_q = int(sum(x.size for x in segs))
     out = dict(n_segments=len(segs), n_qualifying=n_q, n_min=int(n_min), readable=n_q >= n_min, unfold=rec,
-               d_GUE=float("nan"))
+               d_GUE=float("nan"), valid=None)
     if not segs:
-        out["label"] = verdict.decide_n(None, None, False, n_q, n_min)[0]
+        out.update(label=verdict.decide_n(None, None, False, n_q, n_min)[0], lattice="NOT_EVALUATED",
+                   lattice_fired=None)
         return out
     counts = [int(x.size) for x in segs]
     f_lo = float(5.0 / np.median([x[-1] - x[0] for x in segs]))       # as gates/nmin.seg_spec
     bins, Sb = nmin.seg_binned(segs, f_lo)
     with warnings.catch_warnings():
-        warnings.simplefilter("ignore", RuntimeWarning)          # recorded below, not hidden
+        warnings.simplefilter("ignore", RuntimeWarning)          # the inert case is recorded below, not hidden
         lat, lat_rec = verdict.lattice_fires_segments(segs)
     # D28's detector needs grid points >= 3 W_res from the integers, W_res = (K+1)/T: with a median segment span
-    # T <= 36 (K = 5) there are none, its median is nan and it can never fire. Recorded per unit (BUILD_NOTES).
+    # T <= 36 (K = 5) there are none, its median is nan and it cannot fire. Amendment 1 / D28: that state is
+    # NOT_EVALUATED, never a silent detector; the template decision is kept and read beside it.
     t_med = float(np.median([x[-1] - x[0] for x in segs]))
+    inert = not np.isfinite(lat_rec.get("median", np.nan))
+    lat_dec = False if inert else bool(lat)
     out.update(f_lo=f_lo, counts=counts, bins=[[float(a), float(b)] for a, b in bins], S_binned=Sb.tolist(),
-               lattice=bool(lat), lattice_detail=lat_rec, median_segment_span=t_med,
-               lattice_inert=not np.isfinite(lat_rec.get("median", np.nan)))
+               lattice="NOT_EVALUATED" if inert else "computed", lattice_fired=None if inert else bool(lat),
+               lattice_detail=lat_rec, median_segment_span=t_med, lattice_inert=inert)
     if n_q < n_min:
-        out["label"] = verdict.decide_n(None, None, lat, n_q, n_min)[0]       # UNDERPOWERED
+        out["label"] = verdict.decide_n(None, None, lat_dec, n_q, n_min)[0]       # UNDERPOWERED
         return out
-    cbins, cal = calibrate_fn(counts, f_lo, session_id, unit_id, n_cal)
+    cbins, cal, val = calibrate_fn(counts, f_lo, session_id, unit_id, n_cal, n_val)
     if [tuple(b) for b in cbins] != [tuple(b) for b in bins]:
         raise RuntimeError("calibration bins differ from the read's bins")
     dist = verdict.distances_d16(bins, Sb, cal)
     radii = {k: v["radius"] for k, v in cal.items()}
-    label, acc = verdict.decide_n(dist, radii, lat, n_q, n_min)
+    valid = all(v["passed"] for v in val.values())
+    out.update(distances=dist, radii=radii, n_cal={k: v["n"] for k, v in cal.items()}, validation=val, valid=valid)
+    if not valid:                                      # Amendment 1: the unit's A2 read is VOID
+        out.update(label="VOID", d_GUE=float("nan"), d_GUE_unvalidated=float(dist["GUE"]))
+        return out
+    label, acc = verdict.decide_n(dist, radii, lat_dec, n_q, n_min)
     if label == "LATTICE" and d30_fallback:
         label = CF.LATTICE_UNCERTIFIED
-    out.update(d_GUE=float(dist["GUE"]), distances=dist, radii=radii, n_cal=int(n_cal), label=label, accepted=acc)
+    out.update(d_GUE=float(dist["GUE"]), label=label, accepted=acc)
     return out
 
 
@@ -180,15 +229,20 @@ def rate_var(trials, labels):
     return float(r.var()) if r.size else float("nan")
 
 
-def unit_record(session_id, unit_id, trials, labels, n_min, d30_fallback, load_rec=None, n_cal=CF.N_CAL_A2,
-                calibrate_fn=calibrate):
+def unit_record(session_id, unit_id, trials, labels, load_rec=None):
+    """The cheap per-unit arms: A0b, A1, A1r and the secondary controls (A2 is a separate record: Amendment 1 holds it
+    until Will confirms its cost)."""
     rec = dict(session_id=int(session_id), unit_id=int(unit_id), load=load_rec or {})
     rec["A0b"] = arm_a0b(trials)
-    rec["A1"] = arm_a1(trials, labels)
-    try:
-        rec["A2"] = arm_a2(trials, labels, session_id, unit_id, n_min, d30_fallback, n_cal, calibrate_fn)
-    except EngineRefusal as e:                      # counted, never substituted
-        rec["A2"] = dict(refused=str(e), readable=False, d_GUE=float("nan"), label="REFUSED")
+    rec["A1"], rec["A1r"] = arm_a1(trials, labels)
     rec["secondary"] = dict(cv2=cv2(trials), rate_var=rate_var(trials, labels))
     return rec
 
+
+def unit_record_a2(session_id, unit_id, trials, labels, n_min, d30_fallback, n_cal=None, n_val=None,
+                   calibrate_fn=calibrate):
+    try:
+        return arm_a2(trials, labels, session_id, unit_id, n_min, d30_fallback, n_cal, n_val, calibrate_fn)
+    except EngineRefusal as e:                      # counted, never substituted
+        return dict(refused=str(e), readable=False, valid=None, d_GUE=float("nan"), label="REFUSED",
+                    lattice="NOT_EVALUATED", lattice_fired=None)

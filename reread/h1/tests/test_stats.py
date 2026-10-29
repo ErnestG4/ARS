@@ -132,3 +132,10 @@ def test_multi_partial_equals_first_order_for_one_control():
     g = np.random.default_rng(5)
     x, y, z = g.normal(size=50), g.normal(size=50), g.normal(size=50)
     assert S.partial_spearman_multi(x, y, z)[0] == pytest.approx(S.partial_spearman(x, y, z)[0], abs=1e-12)
+
+
+def test_attribution_scale_normalisation():
+    h = {"A0": True, "A0b": True, "A1": False, "A2": False}
+    assert S.attribution(h, a1r_holds=True)["cause"] == "unfolding: scale normalisation"
+    assert S.attribution(h, a1r_holds=False)["cause"] == "unfolding"
+    assert S.attribution({"A0": True, "A0b": False, "A1": False}, a1r_holds=True)["cause"] == "data handling"

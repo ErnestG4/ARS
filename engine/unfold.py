@@ -100,3 +100,31 @@ def psth_unfold(trials, conditions, k_p=20, n_seg_min=30):
         tag = Unfolding("psth_loo", (("k_p", k_p),), "Gaussian kernel, width = time of k_p pooled events")
         out.append(Unfolded(x=x, tag=tag, f_min=0.0, drops={}))
     return out, {"trials_in": len(trials), "trials_dropped_short": dropped}
+
+
+def psth_loo_rates(trials, conditions, k_p=20, n_seg_min=30):
+    """Read-only accessor (H1 Amendment 1, post-seal): the leave-one-trial-out rate psth_unfold uses, per kept trial,
+    as {trial, grid, lam, Lam}. psth_unfold itself is unchanged (source-identical to the seal); these lines repeat its
+    rate construction operation for operation, and reread/h1/tests/test_engine_accessor.py pins them to it byte for
+    byte (np.interp(ev, grid, Lam) == psth_unfold's x). Refuses exactly where psth_unfold refuses."""
+    labels = np.asarray(conditions)
+    rates = []
+    for i, (ev, dur) in enumerate(trials):
+        ev = np.asarray(ev, dtype=np.float64)
+        if ev.size < n_seg_min:
+            continue
+        others = [np.asarray(trials[j][0], float) for j in range(len(trials)) if j != i and labels[j] == labels[i]]
+        if not others:
+            raise EngineRefusal(f"trial {i}: no other trial of condition {labels[i]} for the leave-one-out rate")
+        pool = np.sort(np.concatenate(others))
+        n_other = len(others)
+        rate_pool = pool.size / (dur * n_other)
+        if rate_pool <= 0:
+            raise EngineRefusal(f"trial {i}: empty leave-one-out pool")
+        bw = k_p / (rate_pool * n_other)
+        grid = np.linspace(0.0, dur, int(np.ceil(dur / bw * 20)) + 1)
+        z = (grid[:, None] - pool[None, :]) / bw
+        lam = np.exp(-0.5 * z * z).sum(axis=1) / (np.sqrt(2 * np.pi) * bw * n_other)
+        Lam = np.concatenate([[0.0], np.cumsum(0.5 * (lam[1:] + lam[:-1]) * np.diff(grid))])
+        rates.append({"trial": i, "grid": grid, "lam": lam, "Lam": Lam, "bandwidth": bw})
+    return rates
