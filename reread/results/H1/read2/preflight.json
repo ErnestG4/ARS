@@ -1,0 +1,19 @@
+{
+ "code_commit": "3b27837172652353376c07f52726831646de7d13",
+ "d30_fallback": false,
+ "environment": {
+  "executable": "/home/combust/fmexplorer/bin/python3",
+  "machine": "DESKTOP-VTRRUTO",
+  "mpmath": "1.3.0",
+  "numpy": "2.4.4",
+  "pandas": "2.3.3",
+  "pynwb": "3.1.3",
+  "python": "3.12.3",
+  "scipy": "1.17.1"
+ },
+ "rule_commit": "4b372a6e9bd4cebecfbdb0b4c2140be1463efa6e",
+ "rule_sha256": "364a09271328c45ffbeb6c55eb98ce76f6e60cb9b6c31661f2e5a1b47f08ff59",
+ "seal_commit": "38059812eff1aab16dd06739fa76d2a9c41c3c04",
+ "seal_sha256": "f26116692afcb1ffb059c9128734a3547747bd65f9d3d67bf520469ce96ba99c",
+ "uncertified": []
+}

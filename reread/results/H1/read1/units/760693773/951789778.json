@@ -1,0 +1,40 @@
+{
+ "A0b": {
+  "ks_gue": 0.452817371060084,
+  "ks_gue_legacy_form": 0.452817371060084,
+  "mean_spacing_s": 0.07675481284749266,
+  "n_presentations_with_spacings": 591,
+  "n_spacings": 12532
+ },
+ "A1": {
+  "ks_gue": 0.44369749529704733,
+  "ks_gue_legacy_form": 0.44369749529704733,
+  "mean_unfolded_spacing": 0.8525407836311945,
+  "n_spacings": 12532,
+  "unfold": {
+   "conditions": 41,
+   "conditions_refused": {},
+   "segments": 591,
+   "trials_dropped_short": 39,
+   "trials_in": 630
+  }
+ },
+ "A1r": {
+  "diagnostic": true,
+  "ks_gue": 0.38792957462616773,
+  "ks_gue_legacy_form": 0.38792957462616773,
+  "n_spacings": 12532,
+  "renormalised_by": 0.8525407836311945
+ },
+ "load": {
+  "n_in_windows": 13147,
+  "n_spikes": 197369,
+  "ties_dropped": 0
+ },
+ "secondary": {
+  "cv2": 0.8296211197416552,
+  "rate_var": 34.306724803921284
+ },
+ "session_id": 760693773,
+ "unit_id": 951789778
+}

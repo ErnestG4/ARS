@@ -6,11 +6,11 @@ Phase 24 Full — per-session H1 cross-validation
 
 --- session 732592105 (wt) ---
   session 732592105 loaded: 111 V1 units
-  done in 37s
+  done in 38s
 
 --- session 754312389 (wt) ---
   session 754312389 loaded: 106 V1 units
-  done in 36s
+  done in 35s
 
 --- session 791319847 (Vip) ---
   session 791319847 loaded: 97 V1 units
@@ -18,7 +18,7 @@ Phase 24 Full — per-session H1 cross-validation
 
 --- session 798911424 (Vip) ---
   session 798911424 loaded: 94 V1 units
-  done in 36s
+  done in 35s
 
 --- session 760693773 (Sst) ---
   session 760693773 loaded: 91 V1 units
@@ -26,19 +26,19 @@ Phase 24 Full — per-session H1 cross-validation
 
 --- session 754829445 (wt) ---
   session 754829445 loaded: 89 V1 units
-  done in 39s
+  done in 37s
 
 --- session 762120172 (Vip) ---
   session 762120172 loaded: 87 V1 units
-  done in 35s
+  done in 33s
 
 --- session 757216464 (wt) ---
   session 757216464 loaded: 87 V1 units
-  done in 36s
+  done in 34s
 
 --- session 797828357 (Pvalb) ---
   session 797828357 loaded: 86 V1 units
-  done in 36s
+  done in 34s
 
 --- session 757970808 (wt) ---
   session 757970808 loaded: 86 V1 units
@@ -46,11 +46,11 @@ Phase 24 Full — per-session H1 cross-validation
 
 --- session 755434585 (Vip) ---
   session 755434585 loaded: 80 V1 units
-  done in 33s
+  done in 32s
 
 --- session 762602078 (Sst) ---
   session 762602078 loaded: 80 V1 units
-  done in 33s
+  done in 32s
 
   → /tmp/claude-1000/-home-combust-fmexplorer-criticality-tool/39344442-c36a-4258-938f-783a6294c9c4/scratchpad/legacy_run/h1_ce05def0fd92/data/phase24_results/per_session_h1_ars.parquet
   → /tmp/claude-1000/-home-combust-fmexplorer-criticality-tool/39344442-c36a-4258-938f-783a6294c9c4/scratchpad/legacy_run/h1_ce05def0fd92/data/phase24_results/per_session_h1_functional.parquet

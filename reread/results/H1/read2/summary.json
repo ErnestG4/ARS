@@ -1,0 +1,119 @@
+{
+ "a2_run": false,
+ "a2_sessions_ge5": [],
+ "a2_sessions_governing": [],
+ "attribution": {
+  "a1r_holds": false,
+  "cause": "unfolding",
+  "first_failing_arm": "A1"
+ },
+ "d23": null,
+ "holds": {
+  "A0": true,
+  "A0b": true,
+  "A1": false
+ },
+ "inputs": {
+  "banked": {
+   "n_ars_rows": 939,
+   "n_func_rows": 1094,
+   "n_units": 939,
+   "per_session_h1_ars.parquet": "88b6c6d439c2ce2dc3ac602e74c68381e38f76e01bf7bb499868aaca3c1c7cf7",
+   "per_session_h1_functional.parquet": "44d2af4946979af346c8971b5cad5ac0e893f18428663d85ee8c0be2a62eb3bf"
+  },
+  "presentations": {
+   "732592105": {
+    "n": 628,
+    "path": "/home/combust/fmexplorer/ARSv2/inputs/stimulus/allen/session_732592105/drifting_gratings_presentations.csv",
+    "sha256": "d50331ae7ace3f056bd1d634c9b99413166a244467f6045f6b32b9042b069eca"
+   },
+   "754312389": {
+    "n": 630,
+    "path": "/home/combust/fmexplorer/ARSv2/inputs/stimulus/allen/session_754312389/drifting_gratings_presentations.csv",
+    "sha256": "a59b332231096f74fb805dcd833212299c5e623bb8a287fdbed2aa6192c41770"
+   },
+   "754829445": {
+    "n": 630,
+    "path": "/home/combust/fmexplorer/ARSv2/inputs/stimulus/allen/session_754829445/drifting_gratings_presentations.csv",
+    "sha256": "74ec383ad275b23e48bdb531fc0b9ec317587c0d68eb39f44d5b1259ed56d9c1"
+   },
+   "755434585": {
+    "n": 630,
+    "path": "/home/combust/fmexplorer/ARSv2/inputs/stimulus/allen/session_755434585/drifting_gratings_presentations.csv",
+    "sha256": "399f2930c8488d31488196426b5d9b375818ac3b9eae3e421244778c0aaeaef8"
+   },
+   "757216464": {
+    "n": 630,
+    "path": "/home/combust/fmexplorer/ARSv2/inputs/stimulus/allen/session_757216464/drifting_gratings_presentations.csv",
+    "sha256": "92d0b0388bc70e799b1a1b4e85ce194624b9c045bfecf9992a866f8411e28a64"
+   },
+   "757970808": {
+    "n": 630,
+    "path": "/home/combust/fmexplorer/ARSv2/inputs/stimulus/allen/session_757970808/drifting_gratings_presentations.csv",
+    "sha256": "6306ad673ff10e6964dd24a98eddb0223945b7c832b335dfaa62cd346bc96a30"
+   },
+   "760693773": {
+    "n": 630,
+    "path": "/home/combust/fmexplorer/ARSv2/inputs/stimulus/allen/session_760693773/drifting_gratings_presentations.csv",
+    "sha256": "2f561c6189748890db2c8c2729206dfcdb034de5eac580a7a9b5dd01c1cf4975"
+   },
+   "762120172": {
+    "n": 630,
+    "path": "/home/combust/fmexplorer/ARSv2/inputs/stimulus/allen/session_762120172/drifting_gratings_presentations.csv",
+    "sha256": "5c31c0fbd16c9a8d50825f5684bb33a03e640accf5a76d6f594ba62a2544de63"
+   },
+   "762602078": {
+    "n": 630,
+    "path": "/home/combust/fmexplorer/ARSv2/inputs/stimulus/allen/session_762602078/drifting_gratings_presentations.csv",
+    "sha256": "66e625f8a1f603ad98c28cd807b2e999b02e8fe2086c2dc65fc185acd766d3a9"
+   },
+   "791319847": {
+    "n": 630,
+    "path": "/home/combust/fmexplorer/ARSv2/inputs/stimulus/allen/session_791319847/drifting_gratings_presentations.csv",
+    "sha256": "ba4c776beb1503574ccb2e19dcb3148b6b9424b1c423107f6f4117282fa08332"
+   },
+   "797828357": {
+    "n": 630,
+    "path": "/home/combust/fmexplorer/ARSv2/inputs/stimulus/allen/session_797828357/drifting_gratings_presentations.csv",
+    "sha256": "c687cc6154f3f948ee02a906a3a0b3fe5eb0d77bf63ea58a543e132ba70532aa"
+   },
+   "798911424": {
+    "n": 630,
+    "path": "/home/combust/fmexplorer/ARSv2/inputs/stimulus/allen/session_798911424/drifting_gratings_presentations.csv",
+    "sha256": "4438b6365fe404f3247baabc6c27edd5f7caf08e877519a31daa91bf00f66114"
+   }
+  },
+  "sessions_csv": {
+   "path": "/home/combust/fmexplorer/allen_cache/phase24_candidate_sessions.csv",
+   "sha256": "7be903836077f43b22d46956e59a59a7c6f439e8322d49afd1bf11d70fb1f164"
+  }
+ },
+ "mechanistic": null,
+ "n_min": 4000,
+ "preflight": {
+  "code_commit": "3b27837172652353376c07f52726831646de7d13",
+  "d30_fallback": false,
+  "environment": {
+   "executable": "/home/combust/fmexplorer/bin/python3",
+   "machine": "DESKTOP-VTRRUTO",
+   "mpmath": "1.3.0",
+   "numpy": "2.4.4",
+   "pandas": "2.3.3",
+   "pynwb": "3.1.3",
+   "python": "3.12.3",
+   "scipy": "1.17.1"
+  },
+  "rule_commit": "4b372a6e9bd4cebecfbdb0b4c2140be1463efa6e",
+  "rule_sha256": "364a09271328c45ffbeb6c55eb98ce76f6e60cb9b6c31661f2e5a1b47f08ff59",
+  "seal_commit": "38059812eff1aab16dd06739fa76d2a9c41c3c04",
+  "seal_sha256": "f26116692afcb1ffb059c9128734a3547747bd65f9d3d67bf520469ce96ba99c",
+  "uncertified": []
+ },
+ "refusals": {
+  "A1_conditions_refused": 159,
+  "A2_lattice_not_evaluated": 0,
+  "A2_readable_lattice_not_evaluated": 0,
+  "A2_refused": 0,
+  "A2_void": 0
+ }
+}
