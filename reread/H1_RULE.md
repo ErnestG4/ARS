@@ -126,3 +126,34 @@
   amendment, recorded with its exact diff). Its test: every existing engine output is byte-identical with and
   without it.
 - **If A0 fails:** stop and write the attribution record, as planned.
+
+## Amendment 2 (2026-10-29, Will): A2 calibration design — committed before A2 computes; A2 does not run yet
+- **Measured cost** (`reread/h1/a2_cost.py`; an Allen-like structure of 600 segments × about 35 events, 21,501
+  events, single thread):
+  - per template replicate: Poisson 1.03 s, GOE 7.38 s, GUE 7.36 s (the β-Hermite eigensolve at N ≈ 27,000);
+  - so (2,000 + 4,000) × 3 templates is **26.3 CPU-h per readable unit**.
+- **Per-unit design:** the total is 26.3 × the number of N_min-qualified units. That exceeds 500 CPU-h above 19 units,
+  and Allen's qualified count is far above that, so **the shared design applies (Will's rule).**
+- **Shared design (strata committed now):**
+  - One calibration per **session × stratum**.
+  - Strata are the **event-count quartiles** (qualifying events, over the session's N_min-qualified units) ×
+    **modulation-depth halves**. Modulation depth is the unit's across-condition firing-rate CV, the SD over the
+    mean of its per-(orientation, TF) mean rates, split at the session median.
+  - That is 8 strata per session.
+  - Each stratum's calibration trains use the segment structure of the stratum's **medoid unit** (median qualifying
+    events) on the session's **actual stimulus order** (D22). Sizes: 2,000 + 4,000 per template, seed base 20261049.
+  - **Validation subset:** max(2, ⌈0.1 n_s⌉) units per session, drawn from the sorted qualified unit ids with seed
+    base 20261051. Each gets a full per-unit calibration.
+    - The shared radius must agree with each subset unit's own within 2 × that unit's calibration SE (bootstrap
+      over its 2,000 calibration distances, B = 1,000).
+    - If more than 10% of the subset fails, the failing strata are split once (event-count halves). Strata that
+      still fail go to per-unit calibration.
+  - **D23:** the validation rule's P(PASS | exact) is 0.9842 ≥ 0.95 for one stratum's three templates. This is
+    re-checked for the number of strata before running.
+- **Projected cost of the shared design:** 96 calibrations × 26.3 ≈ **2,525 CPU-h**, plus the validation subset's
+  per-unit calibrations (≥ 24 units × 26.3 ≈ 630 CPU-h). Total **≈ 3,150 CPU-h, beyond the available compute.**
+- **A2 does not read until Will chooses.** Proposal, not adopted: a per-segment template construction. The
+  segment-averaged S uses only within-segment statistics, so each segment's template could be the central bulk of
+  its own small β-Hermite matrix (N ≈ 200, about 1 ms per segment) instead of consecutive slices of one
+  N ≈ 27,000 spectrum. That is about 10× faster per replicate. It would need a known-answer equivalence check (binned S
+  of both constructions within their SE) committed before use.
