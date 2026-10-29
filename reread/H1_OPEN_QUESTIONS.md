@@ -21,3 +21,19 @@ A0 (the reproduction gate) does not depend on any of these and runs now. **A0b, 
    A2 computes.
 5. **The protocol-line display** (mechanistic report, physical mode) needs an engine accessor for the LOO rate. It is
    not built.
+
+## 2026-10-29: A2 cost with the per-segment construction (for Will)
+- Measured per replicate at an Allen-like structure (600 × 35): Poisson 0.99 s, GOE and GUE 1.33 s (exact construction
+  6.9–7.0 s). About 1 s of each replicate is the per-segment S itself (`seg_binned`), which is now the floor. Per
+  readable unit, 6,000 × 3 templates comes to **6.1 CPU-h**.
+- N_min-qualified units: **≤ 473 of 939**. This is an upper bound from in-presentation spike counts ≥ 4,000; qualifying
+  events count only segments of ≥ 30, so the true number is lower.
+- Projected totals:
+  - **per-unit: ≤ ~2,900 CPU-h**;
+  - **the Amendment 2 shared design: 96 strata × 6.1 ≈ 586 plus a validation subset of 52 units × 6.1 ≈ 317,
+    ≈ 900 CPU-h** (about 45 h on the workstation and char).
+- Your fallback cap (≤ 400 CPU-h) applies only if the equivalence check fails. The passing path has no cap, so A2
+  does not start until you confirm a budget or reduce the design. Options: fewer strata (for example 4 per session:
+  48 × 6.1 ≈ 293 plus the subset ≈ 610); a smaller validation subset; or fewer replicates, re-checked under D23.
+- The equivalence check's criteria were revised before commit so that P(PASS | equivalent) ≥ 0.95 (D23). The first
+  version's criteria, which were this session's, gave about 0.75.
