@@ -1,0 +1,305 @@
+{
+ "sealed_at_commit": "38059812eff1aab16dd06739fa76d2a9c41c3c04",
+ "spec_sha256": "6102d3fb38ed5771ec43eb5385a78c640929fb34076bb48c3637fa934fde36a0",
+ "decisions_sha256": "30ef97343d23b72a7cc7fbf120874c16689dd9b99519561e4d2fabc64b2f5aec",
+ "engine": {
+  "engine/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "engine/contrast.py": "6e380e8049db304757bf86f2bb75c14c80c8a9daa00af5f8901fa96d3526474e",
+  "engine/farey.py": "6388fa4f01efc1db5e8d44da87ae40617279b2277dbb1b2e724e7e68a079fae6",
+  "engine/protocol.py": "131812054efc611eb3c5b51d6a16ca114e02b00515d1cf10a9746374043fc8ff",
+  "engine/refs.py": "c52392b4e5eba3a3a8c387632ce827939d30529149e76da41f56e13ce9320992",
+  "engine/rigidity.py": "811c3ced11f5e1db3a3d7a76553b0faf9a3317295f46fba71cc08f198d9f07a2",
+  "engine/sf.py": "5859771f5260f1e1de79192e46731892a92c36b197bc0d6f2a6b69907df7f21b",
+  "engine/unfold.py": "40865705dba5d164b67bb2698367525902058a8ff1d1d095adce87970d1fb406",
+  "engine/verdict.py": "baac5d7be81049e04df4b5d541a7aad55b6ba49e554ece61cee861047088bb2f"
+ },
+ "results": {
+  "gates/results/G0.CUE/result.json": {
+   "sha256": "f44b8c3680b08073d22b53157d7e0bcafcfeb6cccb69c94771f988ee833e79a7",
+   "outcome": "PASS"
+  },
+  "gates/results/G0.COE/result.json": {
+   "sha256": "c28becc25e2d743ec7a271d7bb60cdec3c99f81ddbf05eb56acaa6f399922089",
+   "outcome": "PASS"
+  },
+  "gates/results/G0.GUE-sc/result.json": {
+   "sha256": "ee775836259221f762897e017f14346c78f1f1ae6e480dc1dbdf7649c8247446",
+   "outcome": "PASS"
+  },
+  "gates/results/G0.GUE-local/result.json": {
+   "sha256": "c194007ccc1e9de52a3525ea10a5389462b88c01c17fb4e0b1d6ee45069a5eaa",
+   "outcome": "PASS"
+  },
+  "gates/results/G0.GOE/result.json": {
+   "sha256": "279dcc5c62fc1cb854331442e89bdfedba8c610dc0d5e255f5810adca276fd90",
+   "outcome": "PASS"
+  },
+  "gates/results/G0.Poisson/result.json": {
+   "sha256": "46748374c2e45e1328831c01b74693f255c59a68cffe444d4a2ed405c931aa5b",
+   "outcome": "PASS"
+  },
+  "gates/results/G0.picket/result.json": {
+   "sha256": "4788ffe4e2eafa43ac3f7d5fbb2876a216482c8b317606e5b2c67742856a126a",
+   "outcome": "PASS"
+  },
+  "gates/results/G0.jitter/result.json": {
+   "sha256": "47ee987b8e5fcdbc2939fc57d78a1c5e1513b1f28cf96181ee244be0da65be0c",
+   "outcome": "PASS"
+  },
+  "gates/results/G0.circle/result.json": {
+   "sha256": "7e739e721f7e199c4f935c2d7d82b2d96add534d75c3fa45e492f014f6a0a8ad",
+   "outcome": "PASS"
+  },
+  "gates/results/G0.zeta-rigidity/result.json": {
+   "sha256": "5ce14afd98c0c9e351361cc722298d3f2d1f2a08ed4d5761a38bc96a4947dd60",
+   "outcome": "PASS"
+  },
+  "gates/results/G0.Fibonacci-rigidity/result.json": {
+   "sha256": "39e808af42572a9323c3da4022ea4d95d632ab6b3b29effb3130297f4524bb43",
+   "outcome": "PASS"
+  },
+  "gates/results/G0.lock.D27/result.json": {
+   "sha256": "68fa00e9538d11b9cb2a51d4feee34e4d41ffb5706eebd42c30f1e56c3bee7c3",
+   "outcome": "PASS"
+  },
+  "gates/results/G1.units/result.json": {
+   "sha256": "ffc0d583a76d03a0ade4a13f20b09b5c85853bc743f38ceeca54fec35636d1b4",
+   "outcome": "PASS"
+  },
+  "gates/results/G1b.origin/result.json": {
+   "sha256": "26e9c6205b87566d1c6cf0b793b87b5e17e40ddaf7d1662dd5d2c20e93088a1c",
+   "outcome": "PASS"
+  },
+  "gates/results/G2.class.fresh/result.json": {
+   "sha256": "e1971636484ff39ec11a8c1e1af97a9b56bbab1ec0bdd96203f621fdaa246b58",
+   "outcome": "PASS"
+  },
+  "gates/results/G2.rate.row/result.json": {
+   "sha256": "b9673fad3dc10de4022b722943fda9c8191ea62f5e293091d0de56987fd48342",
+   "outcome": "PASS"
+  },
+  "gates/results/G2.lock.D25/result.json": {
+   "sha256": "2a18c4b193970e0a96469cb9e032c4ecdc542ba5a7443757055fbe8e8480ea8c",
+   "outcome": "PASS"
+  },
+  "gates/results/G2.lock.D22/result.json": {
+   "sha256": "8f95f7a6e3dee05acd173d8f6bb0f700f6a68410c3d0187bbf7de634e727ac73",
+   "outcome": "PASS"
+  },
+  "gates/results/G3.regression/result.json": {
+   "sha256": "f38d7720355a8e676ef7883f197ed4dd6e71f345d3014502c6ce77e2e0944b5d",
+   "outcome": "PASS"
+  },
+  "gates/results/G4.family.D25/result.json": {
+   "sha256": "406e0a24f5072989a0feb4bc4e8e855e5e28068d918d29cf6394a09b2c05c404",
+   "outcome": "PASS"
+  },
+  "gates/results/G4.sched.D22/result.json": {
+   "sha256": "b0b76e1977976abc8a20c53254cac67c42249fa810132378b75b0d14dc7b9e38",
+   "outcome": "PASS"
+  },
+  "gates/results/D22.power/result.json": {
+   "sha256": "2c5a4c8d06df3b4a125bcb635bf919e455441efd3bf20838c38476c08fbf0b33",
+   "outcome": "PASS"
+  },
+  "gates/results/D25.power/result.json": {
+   "sha256": "2123d53c7e2de388a28bf2bc37e93c4906f2a7f44fa9afa3719899526b55087d",
+   "outcome": "PASS"
+  },
+  "gates/results/D20.lines.check/result.json": {
+   "sha256": "cb3549b6ce41d47dd0ad71b98aa2f303d66c6d5a315a4333dc0cdda2218bc9d5",
+   "outcome": "PASS"
+  },
+  "gates/results/D21.oracle.check/result.json": {
+   "sha256": "7724b46b1b7b5998362c03da9b96310153e232d944f5d7cefbe54f3717bf1351",
+   "outcome": "PASS"
+  },
+  "gates/results/D28.lattice_seg.check/result.json": {
+   "sha256": "2691b1c096799c4a89b173991db5f0b419b668583dd583af2ff0656b81b8dfdc",
+   "outcome": "PASS"
+  },
+  "gates/results/G0.Fibonacci.D30/result.json": {
+   "sha256": "4bea2f041d5a84fc94ef31ad72671ea60bd7923933d4ab1fb18ab5aed66b2a99",
+   "outcome": "PASS"
+  },
+  "gates/results/G0.Fibonacci.D30.x2/result.json": {
+   "sha256": "2531183a6ea1d244742aed1f74694c763b2b1ed1a53a6e8bc75ec5cc661dadea",
+   "outcome": "PASS"
+  }
+ },
+ "convergence": {
+  "G0.Poisson": {
+   "status": "AGREE",
+   "outcome_1x": "PASS",
+   "outcome_2x": "PASS",
+   "rows_compared": 2,
+   "rows_differing": [],
+   "only_1x": [],
+   "only_2x": []
+  },
+  "G0.picket": {
+   "status": "AGREE",
+   "outcome_1x": "PASS",
+   "outcome_2x": "PASS",
+   "rows_compared": 0,
+   "rows_differing": [],
+   "only_1x": [],
+   "only_2x": []
+  },
+  "G0.jitter": {
+   "status": "AGREE",
+   "outcome_1x": "PASS",
+   "outcome_2x": "PASS",
+   "rows_compared": 6,
+   "rows_differing": [],
+   "only_1x": [],
+   "only_2x": []
+  },
+  "G0.Fibonacci": {
+   "status": "VOID",
+   "outcome_1x": "PASS",
+   "outcome_2x": "FAIL",
+   "rows_compared": 0,
+   "rows_differing": [],
+   "only_1x": [],
+   "only_2x": []
+  },
+  "G0.circle": {
+   "status": "AGREE",
+   "outcome_1x": "PASS",
+   "outcome_2x": "PASS",
+   "rows_compared": 6,
+   "rows_differing": [],
+   "only_1x": [],
+   "only_2x": []
+  },
+  "G0.lock": {
+   "status": "VOID",
+   "outcome_1x": "PASS",
+   "outcome_2x": "FAIL",
+   "rows_compared": 0,
+   "rows_differing": [],
+   "only_1x": [],
+   "only_2x": []
+  },
+  "G0.lock.D27": {
+   "status": "AGREE",
+   "outcome_1x": "PASS",
+   "outcome_2x": "PASS",
+   "rows_compared": 0,
+   "rows_differing": [],
+   "only_1x": [],
+   "only_2x": []
+  },
+  "G0.zeta-rigidity": {
+   "status": "AGREE",
+   "outcome_1x": "PASS",
+   "outcome_2x": "PASS",
+   "rows_compared": 1,
+   "rows_differing": [],
+   "only_1x": [],
+   "only_2x": []
+  },
+  "G0.Fibonacci-rigidity": {
+   "status": "AGREE",
+   "outcome_1x": "PASS",
+   "outcome_2x": "PASS",
+   "rows_compared": 0,
+   "rows_differing": [],
+   "only_1x": [],
+   "only_2x": []
+  },
+  "G1.units": {
+   "status": "AGREE",
+   "outcome_1x": "PASS",
+   "outcome_2x": "PASS",
+   "rows_compared": 0,
+   "rows_differing": [],
+   "only_1x": [],
+   "only_2x": []
+  },
+  "G1b.origin": {
+   "status": "AGREE",
+   "outcome_1x": "PASS",
+   "outcome_2x": "PASS",
+   "rows_compared": 3,
+   "rows_differing": [],
+   "only_1x": [],
+   "only_2x": []
+  },
+  "G3.regression": {
+   "status": "AGREE",
+   "outcome_1x": "PASS",
+   "outcome_2x": "PASS",
+   "rows_compared": 0,
+   "rows_differing": [],
+   "only_1x": [],
+   "only_2x": []
+  },
+  "G2.class.fresh": {
+   "status": "AGREE",
+   "outcome_1x": "PASS",
+   "outcome_2x": "PASS",
+   "rows_compared": 5,
+   "rows_differing": [],
+   "only_1x": [],
+   "only_2x": []
+  },
+  "G2.rate.row": {
+   "status": "AGREE",
+   "outcome_1x": "PASS",
+   "outcome_2x": "PASS",
+   "rows_compared": 0,
+   "rows_differing": [],
+   "only_1x": [],
+   "only_2x": []
+  },
+  "G2.lock.D25": {
+   "status": "AGREE",
+   "outcome_1x": "PASS",
+   "outcome_2x": "PASS",
+   "rows_compared": 5,
+   "rows_differing": [],
+   "only_1x": [],
+   "only_2x": []
+  },
+  "G4.family.D25": {
+   "status": "AGREE",
+   "outcome_1x": "PASS",
+   "outcome_2x": "PASS",
+   "rows_compared": 2,
+   "rows_differing": [],
+   "only_1x": [],
+   "only_2x": []
+  },
+  "G2.lock.D22": {
+   "status": "AGREE",
+   "outcome_1x": "PASS",
+   "outcome_2x": "PASS",
+   "rows_compared": 6,
+   "rows_differing": [],
+   "only_1x": [],
+   "only_2x": []
+  },
+  "G4.sched.D22": {
+   "status": "AGREE",
+   "outcome_1x": "PASS",
+   "outcome_2x": "PASS",
+   "rows_compared": 1,
+   "rows_differing": [],
+   "only_1x": [],
+   "only_2x": []
+  }
+ },
+ "exceptions": {
+  "G0.lock": "superseded by G0.lock.D27 (D27)"
+ },
+ "uncertified": [],
+ "environment": {
+  "python": "3.12.3",
+  "numpy": "2.4.4",
+  "scipy": "1.17.1",
+  "machine": "DESKTOP-VTRRUTO",
+  "cupy": "14.0.1"
+ }
+}
