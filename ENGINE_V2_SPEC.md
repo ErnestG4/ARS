@@ -1,4 +1,4 @@
-# ENGINE_V2_SPEC — the structure-factor engine (DRAFT, not sealed)
+# ENGINE_V2_SPEC — the structure-factor engine (SEALED 2026-10-29; gates/SEAL.json)
 
 **Status: DRAFT D1 (2026-10-17).**
 - Written from `briefs/ENGINE_REPAIR_BRIEF.md` (body and §Amendments), DECISIONS.md, the Task 0 lineage and
@@ -1369,3 +1369,17 @@ Written before any run it governs; post hoc. Code: `g0_known.py fibonacci_d30`, 
 - **Fallback (committed 2026-10-28):** if D30 does not lift the VOID, G0.Fibonacci is an unresolved known limitation
   (quasicrystal pure-point readout uncertified). The seal proceeds without it only if H1's verdict does not rest on
   quasicrystal or LATTICE templates, and any such class in H1 output is labelled uncertified.
+
+## SEAL (2026-10-29)
+- **§7 closed.** Every convergence pair AGREEs. The recorded exceptions are G0.lock, superseded by G0.lock.D27 (AGREE),
+  and G0.Fibonacci, lifted by D30 (PASS at 1× and 2×).
+- **Conditions R1–R4 of `gates/seal.py` are met:**
+  - every required gate PASSes;
+  - every power check and known-answer check PASSes;
+  - the engine, gate code and this spec are committed.
+- **Nothing is uncertified** (the D30 fallback was not needed).
+- **`gates/SEAL.json`** records the sha256 of this spec (as sealed), DECISIONS.md, every engine file and the 28 gate
+  results the seal relies on, with the environment.
+- From here the spec is binding. Changes need an amendment through Will, after the seal, and any rule that selects,
+  weights or thresholds is committed before it is computed.
+- **Next, in order:** the H1 rule commit (N_min = 4,000), then H1 on Allen only.

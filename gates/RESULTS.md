@@ -1,4 +1,4 @@
-# Engine v2 gates: status (synthetic data only; spec not sealed)
+# Engine v2 gates: status (synthetic data only; spec SEALED 2026-10-29, gates/SEAL.json)
 
 Spec: `ENGINE_V2_SPEC.md`. D1 committed at `75cb3f9`, before any gate ran; amendments D2–D20 follow it (D9–D13 are the specarith session's G1b/F22 entries; D14 is the locking-mode entry, renumbered from a second "D9").
 Every FAIL or VOID is kept in `gates/results/sealed_fail/`, with its attribution in the spec.
