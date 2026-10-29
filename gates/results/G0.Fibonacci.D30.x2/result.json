@@ -1,0 +1,63 @@
+{
+ "rule": "D30 (post hoc, final successor)",
+ "floor": 0.00042890518929089973,
+ "H": 7127.543786415021,
+ "W": 0.00021709319369723185,
+ "interior": [
+  0.00039800418844492506,
+  1.4468899537931006
+ ],
+ "n_strong": 828,
+ "clipped_out": [
+  [
+   1.4472135954999579,
+   0.007031307614589241
+  ]
+ ],
+ "reference": {
+  "floor": 4.289051892908997e-07,
+  "n_M": 84150,
+  "n_2M": 336538,
+  "floor_2M": 2.6806574330681232e-08,
+  "max_rel_change_at_strong": 0.008517473726716546,
+  "reconfirmed": true
+ },
+ "tolerance": [
+  0.8,
+  1.25
+ ],
+ "n_detected": 828,
+ "ratio_range": [
+  0.9961844644503616,
+  1.0094912964344411
+ ],
+ "missed": [],
+ "witness": {
+  "rel_err": [
+   0.0,
+   1099057.216132036,
+   11.64840774113712,
+   1.1121464456280998,
+   1.3944160345344865,
+   0.6440380116355782,
+   3.5677371645206337,
+   8773.160286737822,
+   22.160526387697164,
+   40.00907610883117
+  ],
+  "all_fail": true
+ },
+ "gate": "G0.Fibonacci.D30.x2",
+ "passed": true,
+ "witness_fails_as_required": true,
+ "convergence_agrees": null,
+ "convergence": "decided by gates/convergence.py (D24)",
+ "outcome": "PASS",
+ "environment": {
+  "python": "3.12.3",
+  "numpy": "2.4.4",
+  "scipy": "1.17.1",
+  "machine": "DESKTOP-VTRRUTO",
+  "cupy": "14.0.1"
+ }
+}

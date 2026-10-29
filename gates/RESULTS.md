@@ -168,4 +168,12 @@ Every FAIL or VOID is kept in `gates/results/sealed_fail/`, with its attribution
     unchanged**, and every per-N count is identical (the diff is key order only). The rate negatives' non-rate chunks
     came from the workstation run and the rate chunks from spot venv_arsv2 (a mixed environment, recorded).
   - **§7 tally: 16 pairs AGREE.** G0.lock is superseded by D27 (AGREE). G0.Fibonacci is the one VOID (D30 next).
+- **D30 (G0.Fibonacci final successor): PASS at 1× and 2×, so the VOID LIFTS** (`G0.Fibonacci.D30`, `.x2`).
+  - The strong set (H·I ≥ 10× floor, clipped to the grid interior; the band-edge point 2ρ = 1.44721 is listed as
+    clipped) is detected in full: **417/417 at 1× and 828/828 at 2×**.
+  - Measured/predicted spans **0.995–1.003 (1×) and 0.996–1.009 (2×)**, inside [0.8, 1.25].
+  - The reference at floor/1000 re-confirms between M and 2M at the strong points: **0.65%** (1×; 42,188 → 168,745
+    points) and **0.85%** (2×; 84,150 → 336,538).
+  - The Sturmian witness fails as required at both sizes.
+  - The D26 (NOT_CONVERGED) and D29 results stay filed.
 
