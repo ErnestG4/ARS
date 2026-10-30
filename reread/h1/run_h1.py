@@ -233,10 +233,14 @@ def _a2_task(args):
             rec = arms.unit_record_a2(sid, uid, trials, labels, n_min, d30)
         else:                                       # Amendment 3: the assembled shared / own calibration
             from reread.h1 import a2_assemble as AS
+            vcal = cal_entry.get("verdict_gue") if cal_entry.get("verdict") == "own" else None
             rec = arms.unit_record_a2(sid, uid, trials, labels, n_min, d30,
                                       calibrate_fn=AS.calibrate_fn_from({f"{sid}:{uid}": cal_entry}),
-                                      f_lo_cal=cal_entry["f_lo"])
+                                      f_lo_cal=cal_entry["f_lo"], verdict_cal=vcal)
             rec["calibration_source"] = cal_entry["source_job"]
+            rec["verdict_assignment"] = cal_entry.get("verdict", "labels calibration")
+            if cal_entry.get("labels_note"):
+                rec["labels_note"] = cal_entry["labels_note"]
         write_json(path, rec)
     return path
 
@@ -433,7 +437,8 @@ def main():
     ap.add_argument("--out-root", default=str(CF.RESULTS))
     ap.add_argument("--workers", type=int)
     ap.add_argument("--with-a2", action="store_true", help="run A2 (Amendment 1: only after Will confirms the cost)")
-    ap.add_argument("--a2-calibrations", help="Amendment 3: the assembled calibrations.json (a2_assemble.py)")
+    ap.add_argument("--a2-calibrations", help="Amendment 3: the assembled calibrations.json, or after the verdict "
+                    "check calibrations_final.json (a2_assemble.py)")
     a = ap.parse_args()
     try:
         if a.preflight:

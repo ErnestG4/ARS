@@ -528,3 +528,38 @@ Implemented in reread/h1/ plus the single engine accessor in item 5. Tests are s
   mismatch FAILS ((B) and (A)); D23 mechanics and determinism; power-sweep mechanics; the selftest end to end; the
   integrity refusal.
 - **pytest:** reread/h1 `88 passed, 8 warnings in 110.88s`.
+
+## Per-unit GUE calibration for the verdict statistic only (after the verdict check, 72ff89a): code, NOT run
+- **`a2_jobs.py --build-verdict`** (`build_verdict`).
+  - One `verdict_gue` job per member of the listed strata that has no own calibration in the parent JOBS.json. Each job
+    is the GUE template only: 2,000 calibration replicates, no validation set, on THAT unit's own structure (actual
+    order) at the stratum's f_lo.
+  - Each job carries `seed_base` 20261054; `seed_words` takes the job's base. Old jobs carry no field and keep 20261049,
+    so the existing chunks still verify (tested).
+  - Units with an own calibration reuse it (`reused_own`). With `--assembled DIR`, a VOID own calibration is not reused:
+    that unit gets a verdict job, recorded in `replaced_void_own`.
+  - Chunk format, verify, worker, first-wave rule and status are unchanged. Use a SEPARATE chunks dir
+    (`chunks_verdict/`), because verify refuses chunks of jobs that are not in the manifest it is given.
+- **`a2_assemble.py --verdict-jobs`** (`assemble_verdict`).
+  - Each verdict job's GUE calibration is calibrate_d16 on its 2,000 rows, giving v and r. A reused own calibration
+    contributes its GUE template.
+  - The output, `assembled/calibrations_final.json`, is calibrations.json plus, for every unit, `verdict` = `own` or
+    `stratum`. An `own` entry also gets `verdict_gue` {v, radius, n, source_job} and a `labels_note`:
+    - "labels: stratum calibration (verdict per-unit)" for non-subset units;
+    - "labels: own calibration (subset unit)" for subset units, which keep their own calibration for everything, as
+      before.
+  - It refuses if a unit of a verdict stratum has no own GUE calibration, or if one is off the stratum-f_lo bins.
+- **A2 read.** `arms.arm_a2(..., verdict_cal=)` reads d_GUE under the own GUE variances, while labels, distances and
+  validity keep calibrate_fn's calibration; `d_GUE_labels_calibration` is recorded. `run_h1.py` passes `verdict_gue`
+  when `verdict == 'own'` and records `verdict_assignment` and `labels_note`.
+  - **Open point:** a unit whose OWN calibration is VOID keeps its VOID assignment for labels, so its whole A2 read stays
+    VOID. Whether it should fall back to the stratum for labels is not decided here. In the real strata list no such
+    unit occurs (`replaced_void_own` is empty).
+- **In-memory projection on the committed JOBS.json, structures.json and assembled/** (nothing written):
+  - the 5 strata hold 25 units, of which 6 are subset units (reused);
+  - **19 verdict jobs, 1,520 chunks, 14.04 workstation-CPU-h**.
+- **Tests:** `tests/test_verdict_jobs.py` has 4: build (members, reuse, VOID replacement, GUE-only cal tasks, cost);
+  chunks verified under their own seed base, a manifest claiming the old seeds refused, parent chunks still verifying;
+  calibrations_final.json (labels kept, verdict own, variances equal to calibrate_d16 on the chunks); arm_a2 honouring
+  the split.
+- **pytest:** reread/h1 `92 passed, 8 warnings in 114.51s`.

@@ -3,6 +3,8 @@
   a2_jobs.py --prepare --out STRUCT.json         REAL DATA (after preflight): every unit's A2 structure (strata.py)
   a2_jobs.py --build --structures STRUCT.json --out JOBS.json
                                                  round-1 manifest: one job per (session, stratum) and per subset unit
+  a2_jobs.py --build-verdict --structures STRUCT.json --jobs JOBS.json --strata S:L,S:L,... --out JOBS_verdict.json
+                                                 verdict-only GUE jobs for the strata that failed the verdict check
   a2_jobs.py --worker --machine NAME --workers W --jobs JOBS.json [--chunks DIR] [--share I/N]
                                                  computes the MISSING chunks of this machine's share only
   a2_jobs.py --status --jobs JOBS.json [--chunks DIR]
@@ -64,16 +66,58 @@ def structure_sha(counts, f_lo):
     return _sha_text(json.dumps(dict(counts=[int(c) for c in counts], f_lo=repr(float(f_lo)))))
 
 
-def seed_words(job_id, template, set_, session_id, r):
-    return [CF.A2_SEED, zlib.crc32(f"H1.A2.{set_}.{template}".encode()), int(session_id), zlib.crc32(job_id.encode()),
+def seed_words(job_id, template, set_, session_id, r, base=None):
+    """base: the job's seed base (CF.A2_SEED for the calibration jobs; CF.VERDICT_SEED for the verdict-only jobs)."""
+    return [CF.A2_SEED if base is None else int(base), zlib.crc32(f"H1.A2.{set_}.{template}".encode()), int(session_id),
+            zlib.crc32(job_id.encode()),
             int(r)]
 
 
 # ------------------------------------------------------------------------------------------------------ manifest
-def make_job(job_id, kind, session_id, stratum, unit_id, counts, f_lo, round_=1):
-    return dict(job_id=job_id, kind=kind, session_id=int(session_id), stratum=stratum, unit_id=int(unit_id),
-                counts=[int(c) for c in counts], f_lo=float(f_lo), structure_sha256=structure_sha(counts, f_lo),
-                round=int(round_))
+def make_job(job_id, kind, session_id, stratum, unit_id, counts, f_lo, round_=1, seed_base=None):
+    j = dict(job_id=job_id, kind=kind, session_id=int(session_id), stratum=stratum, unit_id=int(unit_id),
+             counts=[int(c) for c in counts], f_lo=float(f_lo), structure_sha256=structure_sha(counts, f_lo),
+             round=int(round_))
+    if seed_base is not None:
+        j["seed_base"] = int(seed_base)
+    return j
+
+
+def verdict_job_id(sid, uid, f_lo):
+    return f"v{sid}_u{uid}_f{_sha_text(repr(float(f_lo)))[:10]}"
+
+
+def build_verdict(structures, parent, strata_list, n_cal=None, chunk=None, void_jobs=()):
+    """Per-unit calibration FOR THE VERDICT STATISTIC ONLY (Will's rule after the verdict check; the caller's reading in
+    reread/H1_OPEN_QUESTIONS.md): one 'verdict_gue' job per unit of the listed strata that lacks an own calibration in
+    the parent manifest. Each job is the GUE template only, n_cal (2,000) calibration replicates, no validation set,
+    on THAT unit's own structure at the stratum's f_lo, with seed base 20261054. Units that have an own calibration
+    reuse it, unless that calibration is VOID (void_jobs, from assembled/job_calibrations.json): then the unit gets a
+    verdict job too, recorded in replaced_void_own."""
+    by = {(u["session_id"], u["unit_id"]): u for u in structures}
+    st = {int(k): v for k, v in (parent.get("strata_current") or parent["strata"]).items()}
+    jobs, reused, replaced = {}, {}, {}
+    for item in strata_list:
+        sid_s, lab = item.split(":", 1)
+        sid = int(sid_s)
+        if lab not in st.get(sid, {}):
+            raise ValueError(f"stratum {item} is not in the parent manifest")
+        d = st[sid][lab]
+        for uid in d["members"]:
+            own = unit_job_id(sid, uid, d["f_lo"])
+            if own in parent["jobs"] and own not in void_jobs:
+                reused[f"{sid}:{uid}"] = own
+                continue
+            if own in parent["jobs"]:
+                replaced[f"{sid}:{uid}"] = own
+            jid = verdict_job_id(sid, uid, d["f_lo"])
+            jobs[jid] = make_job(jid, "verdict_gue", sid, lab, uid, by[(sid, uid)]["counts"], d["f_lo"],
+                                 seed_base=CF.VERDICT_SEED)
+    return dict(version=1, kind="verdict", n_min=parent["n_min"], n_cal=int(n_cal or CF.N_CAL_A2), n_val=0,
+                chunk=int(chunk or CF.CHUNK_REPS), seed_base=CF.VERDICT_SEED, templates=["GUE"],
+                cost_model=parent["cost_model"], strata_verdict=list(strata_list), reused_own=reused,
+                replaced_void_own=replaced, jobs=jobs,
+                parent_sha256=_sha_text(json.dumps(parent, sort_keys=True)), rounds=[1])
 
 
 def stratum_job_id(sid, stratum):
@@ -168,7 +212,7 @@ def compute_chunk(args):
     t0, c0 = time.time(), time.process_time()
     rows, redraws, words = [], [], []
     for r in range(r0, r1):
-        w = seed_words(man_job["job_id"], template, set_, man_job["session_id"], r)
+        w = seed_words(man_job["job_id"], template, set_, man_job["session_id"], r, man_job.get("seed_base"))
         rec = {}
         segs = perseg.seg_template_perseg(template, man_job["counts"], np.random.default_rng(w), rec)
         rows.append(nmin.seg_binned(segs, man_job["f_lo"])[1])
@@ -215,7 +259,8 @@ def verify(man, chunks, load_rows=False):
         r1 = min(n, r0 + man["chunk"])
         want = dict(job_id=jid, template=template, set=set_, r0=r0, r1=r1, structure_sha256=job["structure_sha256"],
                     f_lo=job["f_lo"], machine=machine,
-                    seed_words=[seed_words(jid, template, set_, job["session_id"], r) for r in range(r0, r1)])
+                    seed_words=[seed_words(jid, template, set_, job["session_id"], r, job.get("seed_base"))
+                                for r in range(r0, r1)])
         bad = {k: (meta.get(k), v) for k, v in want.items() if meta.get(k) != v}
         nb = len(verdict.band_bins_d16(job["f_lo"]))
         if rows.shape != (r1 - r0, nb):
@@ -363,9 +408,11 @@ def prepare(out, data_root=CF.ALLEN_CACHE, banked_dir=CF.BANKED_DIR, stimulus_di
 
 def main():
     ap = argparse.ArgumentParser()
-    for f in ("--prepare", "--build", "--worker", "--status", "--verify"):
+    for f in ("--prepare", "--build", "--build-verdict", "--worker", "--status", "--verify"):
         ap.add_argument(f, action="store_true")
     ap.add_argument("--structures")
+    ap.add_argument("--strata", help="--build-verdict: comma-separated session:stratum list")
+    ap.add_argument("--assembled", help="--build-verdict: the assembled/ dir (VOID own calibrations are not reused)")
     ap.add_argument("--jobs")
     ap.add_argument("--out")
     ap.add_argument("--machine")
@@ -391,6 +438,19 @@ def main():
         print(json.dumps(dict(jobs=len(man["jobs"]), by_kind=n_kind, chunks=len(tasks(man)),
                               projected_workstation_cpu_h=projected_cpu_h(man), band_loss=man["band_loss_summary"],
                               band_loss_report=str(loss_p), d23=man["d23_validation"]), indent=1))
+        return 0
+    if a.build_verdict:
+        st = json.loads(Path(a.structures).read_text())["units"]
+        parent = json.loads(Path(a.jobs).read_text())
+        void = ()
+        if a.assembled:
+            jc = json.loads((Path(a.assembled) / "job_calibrations.json").read_text())
+            void = {j for j, c in jc.items() if not c["valid"]}
+        man = build_verdict(st, parent, [x.strip() for x in a.strata.split(",") if x.strip()], void_jobs=void)
+        Path(a.out).write_text(json.dumps(man, indent=1) + "\n")
+        print(json.dumps(dict(jobs=len(man["jobs"]), reused_own=len(man["reused_own"]),
+                              replaced_void_own=man["replaced_void_own"], chunks=len(tasks(man)),
+                              projected_workstation_cpu_h=projected_cpu_h(man)), indent=1))
         return 0
     man = json.loads(Path(a.jobs).read_text())
     if a.worker:

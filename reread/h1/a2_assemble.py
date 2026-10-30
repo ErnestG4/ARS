@@ -267,15 +267,81 @@ def f_lo_for(table, session_id, unit_id):
     return table[f"{int(session_id)}:{int(unit_id)}"]["f_lo"]
 
 
+LABELS_STRATUM_VERDICT_OWN = "labels: stratum calibration (verdict per-unit)"
+
+
+def assemble_verdict(vman, vchunks, assembled):
+    """After the verdict check (Will's rule): for every unit of vman['strata_verdict'], the verdict statistic d_GUE
+    uses the unit's OWN GUE calibration, while labels keep their current calibration. Own GUE calibration comes from
+    the unit's 'verdict_gue' job (calibrate_d16 on its 2,000 GUE calibration replicates) or, for a unit with an own
+    calibration (a subset unit), from that calibration's GUE template. Writes <assembled>/calibrations_final.json:
+    calibrations.json plus, for every unit, 'verdict': 'own' | 'stratum', and for 'own' a 'verdict_gue' entry
+    {v, radius, n, source_job}. Returns (exit code, record)."""
+    assembled = Path(assembled)
+    table = json.loads((assembled / "calibrations.json").read_text())
+    jc = json.loads((assembled / "job_calibrations.json").read_text())
+    idx = J.verify(vman, vchunks, load_rows=True)
+    miss = missing(vman, idx)
+    if miss:
+        rec = dict(outcome="INCOMPLETE", missing_chunks=len(miss), first=miss[:5])
+        (assembled / "verdict_assemble_status.json").write_text(json.dumps(rec, indent=1) + "\n")
+        return 3, rec
+    own_gue = {}
+    for jid, job in sorted(vman["jobs"].items()):
+        bins = verdict.band_bins_d16(job["f_lo"])
+        c = verdict.calibrate_d16(cal_rows(vman, idx, jid, "GUE"), bins, "GUE", q=CF.CAL_Q)
+        own_gue[f"{job['session_id']}:{job['unit_id']}"] = dict(v=c["v"].tolist(), radius=c["radius"], n=c["n"],
+                                                                source_job=jid, f_lo=job["f_lo"],
+                                                                bins=[[float(a), float(b)] for a, b in bins])
+    for key, jid in vman["reused_own"].items():
+        g = jc[jid]["templates"]["GUE"]
+        own_gue[key] = dict(v=g["v"], radius=g["radius"], n=g["n"], source_job=jid, f_lo=jc[jid]["f_lo"],
+                            bins=jc[jid]["bins"])
+    strata_v = set(vman["strata_verdict"])
+    final, n_own = {}, 0
+    for key, e in sorted(table.items()):
+        e = dict(e)
+        in_v = f"{key.split(':')[0]}:{e['stratum']}" in strata_v
+        if in_v:
+            if key not in own_gue:
+                raise RuntimeError(f"{key}: in a verdict stratum but has no own GUE calibration")
+            g = own_gue[key]
+            if g["bins"] != e["bins"] or g["f_lo"] != e["f_lo"]:
+                raise RuntimeError(f"{key}: own GUE calibration is not on the stratum-f_lo bins")
+            e.update(verdict="own", verdict_gue={k: g[k] for k in ("v", "radius", "n", "source_job")},
+                     labels_note=(LABELS_STRATUM_VERDICT_OWN
+                                  if e["source_job"] == J.stratum_job_id(int(key.split(":")[0]), e["stratum"])
+                                  else "labels: own calibration (subset unit)"))
+            n_own += 1
+        else:
+            e["verdict"] = "stratum"
+        final[key] = e
+    rec = dict(outcome="ASSEMBLED", n_units=len(final), n_verdict_own=n_own, verdict_jobs=len(vman["jobs"]),
+               reused_own=len(vman["reused_own"]), strata_verdict=sorted(strata_v))
+    (assembled / "calibrations_final.json").write_text(json.dumps(final, indent=1, sort_keys=True) + "\n")
+    (assembled / "verdict_assemble_status.json").write_text(json.dumps(rec, indent=1, sort_keys=True) + "\n")
+    return 0, rec
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--jobs", required=True)
-    ap.add_argument("--structures", required=True)
+    ap.add_argument("--jobs")
+    ap.add_argument("--structures")
     ap.add_argument("--agree-mode", default="diff_3se", choices=CF.AGREE_MODES,
                     help="diff_3se is ruled (Amendment 4); will_2se_unit only for the record")
-    ap.add_argument("--out", required=True)
+    ap.add_argument("--out", help="the assembly directory (with --verdict-jobs: the existing assembled/ directory)")
     ap.add_argument("--chunks", default=str(J.DEFAULT_CHUNKS))
+    ap.add_argument("--verdict-jobs", help="JOBS_verdict.json: assemble the verdict-only GUE calibrations")
+    ap.add_argument("--verdict-chunks", default=str(J.DEFAULT_CHUNKS.parent / "chunks_verdict"))
     a = ap.parse_args()
+    if a.verdict_jobs:
+        if not a.out:
+            ap.error("--verdict-jobs needs --out (the assembled/ directory holding calibrations.json)")
+        code, rec = assemble_verdict(json.loads(Path(a.verdict_jobs).read_text()), a.verdict_chunks, a.out)
+        print(json.dumps(rec, indent=1))
+        return code
+    if not (a.jobs and a.structures and a.out):
+        ap.error("--jobs, --structures and --out are required")
     man = json.loads(Path(a.jobs).read_text())
     st = json.loads(Path(a.structures).read_text())["units"]
     code, rec = assemble(man, a.chunks, st, a.agree_mode, a.out)

@@ -79,6 +79,7 @@ FIRST_WAVE_MAX_RATIO = 1.25    # round-84 rule: stop if measured / model > 1.25 
 SPLIT_FAIL_FRACTION = 0.10     # "more than 10% of the subset fails -> split those strata once"
 AGREE_MODES = ("will_2se_unit", "diff_3se")   # Will has not ruled: the mode is a required parameter, no default
 AGREE_B = 1000                 # bootstrap over the 2,000 calibration distances
+VERDICT_SEED = 20261054        # per-unit GUE calibrations for the verdict statistic only (after the verdict check)
 CAL_TEMPLATES = ("Poisson", "GOE", "GUE")
 
 # -------------------------------------------------------------------------------------------- statistic / decision

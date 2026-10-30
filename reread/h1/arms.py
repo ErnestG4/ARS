@@ -164,9 +164,11 @@ def calibrate(counts, f_lo, session_id, unit_id, n_cal=None, n_val=None):
 
 
 def arm_a2(trials, labels, session_id, unit_id, n_min, d30_fallback, n_cal=None, n_val=None, calibrate_fn=calibrate,
-           f_lo_cal=None):
+           f_lo_cal=None, verdict_cal=None):
     """f_lo_cal (Amendment 3, a shared or stratum-f_lo calibration): read the unit on the calibration's f_lo, which
-    must not lie below the unit's own floor 5 / median span (strata.py S6); a lower one makes the read VOID."""
+    must not lie below the unit's own floor 5 / median span (strata.py S6); a lower one makes the read VOID.
+    verdict_cal ({v, radius} for GUE on the same bins; after the verdict check): the verdict statistic d_GUE is read
+    under it (per-unit, verdict only) while the labels keep the calibration from calibrate_fn."""
     segs, rec = psth_by_condition(trials, labels, CF.N_SEG_MIN)
     segs = [x for x in segs if x.size >= CF.N_SEG_MIN]
     n_q = int(sum(x.size for x in segs))
@@ -222,7 +224,14 @@ def arm_a2(trials, labels, session_id, unit_id, n_min, d30_fallback, n_cal=None,
     label, acc = verdict.decide_n(dist, radii, lat_dec, n_q, n_min)
     if label == "LATTICE" and d30_fallback:
         label = CF.LATTICE_UNCERTIFIED
-    out.update(d_GUE=float(dist["GUE"]), label=label, accepted=acc)
+    d_gue, vrec = float(dist["GUE"]), dict(verdict_calibration="labels calibration")
+    if verdict_cal is not None:
+        if len(verdict_cal["v"]) != len(bins):
+            raise RuntimeError("the verdict calibration is not on the read's bins")
+        d_gue = float(verdict.distances_d16(bins, Sb, {"GUE": dict(v=np.asarray(verdict_cal["v"]))})["GUE"])
+        vrec = dict(verdict_calibration="own (verdict per-unit)", d_GUE_labels_calibration=float(dist["GUE"]),
+                    verdict_source=verdict_cal.get("source_job"))
+    out.update(d_GUE=d_gue, label=label, accepted=acc, **vrec)
     return out
 
 
@@ -258,9 +267,10 @@ def unit_record(session_id, unit_id, trials, labels, load_rec=None):
 
 
 def unit_record_a2(session_id, unit_id, trials, labels, n_min, d30_fallback, n_cal=None, n_val=None,
-                   calibrate_fn=calibrate, f_lo_cal=None):
+                   calibrate_fn=calibrate, f_lo_cal=None, verdict_cal=None):
     try:
-        return arm_a2(trials, labels, session_id, unit_id, n_min, d30_fallback, n_cal, n_val, calibrate_fn, f_lo_cal)
+        return arm_a2(trials, labels, session_id, unit_id, n_min, d30_fallback, n_cal, n_val, calibrate_fn, f_lo_cal,
+                      verdict_cal)
     except EngineRefusal as e:                      # counted, never substituted
         return dict(refused=str(e), readable=False, valid=None, d_GUE=float("nan"), label="REFUSED",
                     lattice="NOT_EVALUATED", lattice_fired=None)
