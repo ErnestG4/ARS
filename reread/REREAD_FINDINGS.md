@@ -59,7 +59,11 @@ harness fix is at 7b72b83.
   (Will 2026-10-29). Its cost is 6.1 CPU-h per readable unit, so **A2 still waits for Will's budget call** (≈ 900
   CPU-h for the shared design, ≈ 610 with 4 strata per session).
 
-### H1 A2 READ (2026-10-30): does not hold; uninformative beyond A1
+### H1 A2 READ (2026-10-30): **UNPOWERED** (Will 2026-10-30)
+**Label (Will):** A2 = UNPOWERED: 3 governing sessions; CI width ≈ 0.53; on the same 3 sessions A1 cannot be told
+from 0 either. The committed result files keep holds = false; the label sits above them. **H1 stays "not supported",
+resting on A1; A2 adds no evidence either way** (ledger reason updated, `ledger/reread_import.py`).
+
 Read under H1_RULE.md with Amendments 1–4 (rule commit 72a53b4; code 14e534c). The calibrations are the shared
 session × stratum design: 26 subset units passed the radius check; 5 strata failed the verdict-level check, and
 those strata got per-unit GUE calibration (`calibrations_final.json`). **The double read is bit-identical** across
@@ -104,3 +108,20 @@ those strata got per-unit GUE calibration (`calibrations_final.json`). **The dou
 
   Not interpreted. The across-condition rate variance is the stimulus-driven structure that the A1 caveat says the
   unfold does not fully remove.
+
+**Descriptive finding (Will 2026-10-30).** 221/221 readable units are rejected by every v2 template (Poisson, GOE,
+GUE). **No class template describes these units at these lengths.** The −0.43 partial correlation controlling for
+across-condition rate variance stays uninterpreted.
+
+**Power limit (Will 2026-10-30).** 717/939 units are below N_min (4,000 qualifying events). Future neural reads need
+longer recordings or a committed pooling design.
+
+## Standing lesson for future rules (Will 2026-10-30; H1_RULE.md is not amended)
+Count clauses ("the sign agrees in ≥ k sessions", "≥ k units", and the like):
+1. **are proportional** to the units actually readable, never fixed counts;
+2. **carry a power precondition**, stated in the rule: below it the arm reads UNPOWERED, not "does not hold";
+3. **get the D23 pass-probability check** (`gates/power.py` style: P(PASS | the effect is exactly as claimed) ≥ 0.95)
+   at the readable count expected, before the rule is committed.
+
+The case that taught it: H1's fixed "≥ 9 sessions" clause had pass probability 0 at 3 readable sessions. A2 could not
+have held whatever its data said.

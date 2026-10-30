@@ -10,8 +10,10 @@ VERDICTS = [
     dict(claim="H1", status="not supported", grade="TEST",
          reason=("legacy rho = +0.363 reproduces exactly (A0, 939/939); mostly data handling (A0b +0.083 without "
                  "stitched spacings or stride); does not survive the PSTH unfold (A1 -0.267, A1r -0.089). Sign under the "
-                 "unfold not interpreted: the unfold does not track the 15 Hz modulation."),
-         evidence="reread/results/H1/result.json", decided_in="Will 2026-10-29 (DECISIONS.md); reread/REREAD_FINDINGS.md"),
+                 "unfold not interpreted: the unfold does not track the 15 Hz modulation. The verdict rests on A1. A2 (engine d_GUE) "
+                 "is UNPOWERED: 3 governing sessions, CI width about 0.53, and on the same 3 sessions A1 cannot be told from "
+                 "0 either; A2 adds no evidence either way (Will 2026-10-30)."),
+         evidence="reread/results/H1/result.json", decided_in="Will 2026-10-29, 2026-10-30 (DECISIONS.md); reread/REREAD_FINDINGS.md"),
 ]
 
 

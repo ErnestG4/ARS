@@ -804,3 +804,26 @@ Filed verbatim:
 - The decision boundary for d_GUE is the GUE acceptance radius, so "distance from the boundary" is |d_GUE − r_GUE|.
 - **The radius-check limit is recorded:** the c\* agreement check resolves mismatches of only about 15–20%, and it
   governs descriptive labels only.
+
+## 2026-10-30: A2 labels, the count-clause lesson, the mechanistic report (Will)
+
+Filed verbatim:
+
+> Labels:
+> A2 = UNPOWERED (3 governing sessions; CI width ≈ 0.53; on the same 3 sessions A1 can’t be distinguished from 0 either).
+> H1 ledger: “not supported”, resting on A1; A2 adds no evidence either way.
+> Rule lesson (record for future rules; this rule is not amended): count clauses are proportional, carry a power precondition, and get the D23 pass-probability check. The fixed “≥ 9 sessions” clause had pass probability 0 at 3 readable sessions.
+> Record as a descriptive finding: 221/221 readable units are rejected by every v2 template, so no class template describes these units at these lengths. The −0.43 partial correlation controlling for stimulus rate variance stays uninterpreted.
+> Record the power limit: 717/939 units are below N_min; future neural reads need longer recordings or a committed pooling design.
+> Mechanistic report: go, with detector thresholds committed and the D23 check passed before computing. Locking at family level (D18); LATTICE/REJECT not evaluated.
+>
+> Plan but hold off for now as we're using spot. Char is available.
+
+**Operational reading:**
+- "UNPOWERED" is the A2 arm's label in REREAD_FINDINGS and the ledger reason. The committed result files are not
+  edited; they keep holds = false, and the label sits above them.
+- The rule lesson binds every rule written from now on (see "Standing lesson for future rules" in
+  REREAD_FINDINGS.md). H1_RULE.md is not amended.
+- The mechanistic report is designed and committed as a plan (`reread/H1_MECH_PLAN.md`). Nothing computes, and no
+  calibration runs, until Will releases compute. The D23 pass probabilities of its structures are simulated now: a
+  few seconds of `gates/power.py` on the workstation.
