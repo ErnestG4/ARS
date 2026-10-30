@@ -52,3 +52,31 @@ A0 (the reproduction gate) does not depend on any of these and runs now. **A0b, 
 Launch commands, once both are ruled on: `reread/h1/BUILD_NOTES.md` (Amendment 3 section). The order is prepare →
 build the manifest (commit it) → workers on the workstation, spot and char, sized by throughput, with the
 first-wave rule → verify → assemble → A2 read (double read on the workstation).
+
+## 2026-10-30: A2 assembly — ASSEMBLED; the power check is weak; A2's read is held for Will
+- **The calibration is complete:** 75/75 jobs, 1,350,000 replicates, 54,000 chunks verified, no STOPs or crashes.
+  Cost ratios 0.55–0.64× the model.
+- **Assembly** (`reread/results/H1/A2_calibration/assembled/`): **ASSEMBLED**. The diff_3se agreement check finds
+  **0/27** subset units disagreeing, so no split round is needed. One VOID calibration
+  (s757216464_u951802070, a subset unit's own; about 1.2 expected under D23).
+- **Power check (Amendment 4): the agreement criterion is weak.**
+  - Median detection of a planted c\* shift, across the 27 subset units:
+
+    | template | 5% shift | 10% shift | units reaching 90% by 10% |
+    |---|---|---|---|
+    | Poisson | 2.5% | 13% | 0/27 |
+    | GOE | 2.5% | 15% | 0/27 |
+    | GUE | 3% | 21% | 2/27 |
+
+  - No template reaches 90% detection by δ = 10%. The criterion's tolerance is **14–16% of c\***: a q99 radius from
+    2,000 replicates has a bootstrap SE of about 3.5%, and 3 × the SE of a difference is about 15%.
+  - Observed |shared − own| / own: median 2.8% / 3.1% / 3.8% (Poisson / GOE / GUE), maximum about 10%. That is
+    consistent with calibration noise alone, but the check resolves only mismatches of about 15–20%.
+- **Scope:** A2's verdict statistic **d_GUE does not use the radius.** It uses the per-bin means and variances from
+  calibrate_d16, which this check does not test. The radii (c\*) affect only the descriptive labels.
+- **Options for Will** (A2's read is held):
+  - (a) Read as is, recording that the shared calibration is validated only to about 15–20% in radius, and
+    untested for d_GUE's per-bin variances.
+  - (b) Add a committed d_GUE-specific check before reading: in each subset unit, d_GUE under its own calibration
+    against the stratum's, with a stated tolerance and power. It is cheap, because the calibrations exist.
+  - (c) Re-design for power (more calibration replicates). That is costly.
