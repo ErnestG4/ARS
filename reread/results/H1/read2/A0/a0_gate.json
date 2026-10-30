@@ -1,0 +1,1414 @@
+{
+ "arm": "A0",
+ "environment": {
+  "python": "3.12.3",
+  "numpy": "2.4.4",
+  "scipy": "1.17.1",
+  "machine": "DESKTOP-VTRRUTO",
+  "cupy": "14.0.1"
+ },
+ "data_root": "/home/combust/fmexplorer/allen_cache",
+ "banked_dir": "/home/combust/fmexplorer/criticality_tool/data/phase24_results",
+ "dry_check": {
+  "ast_identity": {
+   "rev_a": "fe9176617e13f422d28e849532be0a61dc8a918b",
+   "rev_b": "ce05def0fd92a7588cf249103692ed01f25dcb97",
+   "n_nodes": 81,
+   "identical": false,
+   "n_strict_identical": 62,
+   "n_identical_modulo_paths": 72,
+   "differing": [
+    "arithmetic_toolkit.py::_ClipWarnDict",
+    "arithmetic_toolkit.py::_ClipWarnDict.__getitem__",
+    "arithmetic_toolkit.py::_ClipWarnDict._warn",
+    "arithmetic_toolkit.py::_ClipWarnDict.get",
+    "arithmetic_toolkit.py::_classify",
+    "arithmetic_toolkit.py::joint_q_profile",
+    "arithmetic_toolkit.py::pair_correlation_full",
+    "phase22a/ars_classify.py::classify",
+    "universality.py::<preamble>"
+   ],
+   "blobs": {
+    "arithmetic_toolkit.py": {
+     "a": "cd28b4e3d5408119b9b5920de6d7a7a689389252",
+     "b": "56594f567e55fd25fa4837b10c209bd12b72736d"
+    },
+    "phase22a/ars_classify.py": {
+     "a": "82ea8a4945215ec642368e5f63d12bf845878377",
+     "b": "02d29cbcdc95321f22aad0a68bd1b2635c94e874"
+    },
+    "phase22b/pass_a_recording_blocked.py": {
+     "a": "5343f66064d076458d48687c4f62b8e6a6422580",
+     "b": "5343f66064d076458d48687c4f62b8e6a6422580"
+    },
+    "phase24/loader.py": {
+     "a": "3657114d22a2e15ece6e7180241289f53ab66ccc",
+     "b": "4656a6e60cc9e5196a44b4dcd096cbddbe6aa472"
+    },
+    "phase24/run_h1.py": {
+     "a": "ec55180812abea3734acff7072b85fb4071f0b6d",
+     "b": "ec55180812abea3734acff7072b85fb4071f0b6d"
+    },
+    "phase24/run_meta_analysis.py": {
+     "a": "8bdd4717467d8ab215fc96104ecead1a74ec2fbe",
+     "b": "a29e8a06ef4f080f0a1237aedcc3e42856a34c39"
+    },
+    "phase24/run_per_session_h1.py": {
+     "a": "e5a0c7db99f76c09fbd8d4658ecd7ed43816ebf7",
+     "b": "996dc451ead0b8dbf3235664eb633e2c4c8ce903"
+    },
+    "pll_bank.py": {
+     "a": "7370c00eb83a0e6eb9c1e933655558461546dcff",
+     "b": "7370c00eb83a0e6eb9c1e933655558461546dcff"
+    },
+    "universality.py": {
+     "a": "fde7af27f480d8ce71c0f9a8e03d8ef9aceaa1fb",
+     "b": "71aaa25c8c76c79b734ad8f4c09a4f16d9b182c9"
+    }
+   },
+   "nodes": [
+    {
+     "file": "arithmetic_toolkit.py",
+     "name": "<preamble>",
+     "in_graph_a": true,
+     "in_graph_b": true,
+     "at_a": true,
+     "at_b": true,
+     "strict_identical": true,
+     "identical_modulo_paths": true
+    },
+    {
+     "file": "arithmetic_toolkit.py",
+     "name": "THIS_DIR",
+     "in_graph_a": true,
+     "in_graph_b": true,
+     "at_a": true,
+     "at_b": true,
+     "strict_identical": true,
+     "identical_modulo_paths": true
+    },
+    {
+     "file": "arithmetic_toolkit.py",
+     "name": "_ClipWarnDict",
+     "in_graph_a": true,
+     "in_graph_b": false,
+     "at_a": true,
+     "at_b": false,
+     "strict_identical": false,
+     "identical_modulo_paths": false
+    },
+    {
+     "file": "arithmetic_toolkit.py",
+     "name": "_ClipWarnDict.__getitem__",
+     "in_graph_a": true,
+     "in_graph_b": false,
+     "at_a": true,
+     "at_b": false,
+     "strict_identical": false,
+     "identical_modulo_paths": false
+    },
+    {
+     "file": "arithmetic_toolkit.py",
+     "name": "_ClipWarnDict._warn",
+     "in_graph_a": true,
+     "in_graph_b": false,
+     "at_a": true,
+     "at_b": false,
+     "strict_identical": false,
+     "identical_modulo_paths": false
+    },
+    {
+     "file": "arithmetic_toolkit.py",
+     "name": "_ClipWarnDict.get",
+     "in_graph_a": true,
+     "in_graph_b": false,
+     "at_a": true,
+     "at_b": false,
+     "strict_identical": false,
+     "identical_modulo_paths": false
+    },
+    {
+     "file": "arithmetic_toolkit.py",
+     "name": "_classify",
+     "in_graph_a": true,
+     "in_graph_b": true,
+     "at_a": true,
+     "at_b": true,
+     "strict_identical": false,
+     "identical_modulo_paths": false,
+     "diff": [
+      "--- ce05def0",
+      "+++ fe917661",
+      "@@ -10,2 +10,5 @@",
+      "     best = min([('Poisson', ks_p), ('GOE', ks_o), ('GUE', ks_u)], key=lambda x: x[1])[0]",
+      "-    return dict(n=n, ks_p=ks_p, ks_o=ks_o, ks_u=ks_u, gap=ks_o - ks_u, mass03=float((spacings < 0.3).mean()), best=best)",
+      "+    best_ks = min(ks_p, ks_o, ks_u)",
+      "+    ks_crit_01 = 1.63 / np.sqrt(n)",
+      "+    KS_NONMEMBER = 0.0629",
+      "+    return dict(n=n, ks_p=ks_p, ks_o=ks_o, ks_u=ks_u, gap=ks_o - ks_u, mass03=float((spacings < 0.3).mean()), best=best, best_ks=best_ks, ks_crit_01=float(ks_crit_01), fit_rejected=bool(best_ks > ks_crit_01), fit_poor=bool(best_ks >= KS_NONMEMBER))"
+     ]
+    },
+    {
+     "file": "arithmetic_toolkit.py",
+     "name": "_factorize",
+     "in_graph_a": true,
+     "in_graph_b": true,
+     "at_a": true,
+     "at_b": true,
+     "strict_identical": true,
+     "identical_modulo_paths": true
+    },
+    {
+     "file": "arithmetic_toolkit.py",
+     "name": "_mu",
+     "in_graph_a": true,
+     "in_graph_b": true,
+     "at_a": true,
+     "at_b": true,
+     "strict_identical": true,
+     "identical_modulo_paths": true
+    },
+    {
+     "file": "arithmetic_toolkit.py",
+     "name": "_mu_cache",
+     "in_graph_a": true,
+     "in_graph_b": true,
+     "at_a": true,
+     "at_b": true,
+     "strict_identical": true,
+     "identical_modulo_paths": true
+    },
+    {
+     "file": "arithmetic_toolkit.py",
+     "name": "_phi",
+     "in_graph_a": true,
+     "in_graph_b": true,
+     "at_a": true,
+     "at_b": true,
+     "strict_identical": true,
+     "identical_modulo_paths": true
+    },
+    {
+     "file": "arithmetic_toolkit.py",
+     "name": "_phi_cache",
+     "in_graph_a": true,
+     "in_graph_b": true,
+     "at_a": true,
+     "at_b": true,
+     "strict_identical": true,
+     "identical_modulo_paths": true
+    },
+    {
+     "file": "arithmetic_toolkit.py",
+     "name": "euler_phi",
+     "in_graph_a": true,
+     "in_graph_b": true,
+     "at_a": true,
+     "at_b": true,
+     "strict_identical": true,
+     "identical_modulo_paths": true
+    },
+    {
+     "file": "arithmetic_toolkit.py",
+     "name": "fano_curve",
+     "in_graph_a": true,
+     "in_graph_b": true,
+     "at_a": true,
+     "at_b": true,
+     "strict_identical": true,
+     "identical_modulo_paths": true
+    },
+    {
+     "file": "arithmetic_toolkit.py",
+     "name": "joint_q_profile",
+     "in_graph_a": true,
+     "in_graph_b": true,
+     "at_a": true,
+     "at_b": true,
+     "strict_identical": false,
+     "identical_modulo_paths": false,
+     "diff": [
+      "--- ce05def0",
+      "+++ fe917661",
+      "@@ -42,8 +42,9 @@",
+      "             rep = float(pc.get('repulsion_integral', np.nan))",
+      "+            rep_signed = float(pc.get('repulsion_integral_signed', np.nan))",
+      "         else:",
+      "             F1 = F5 = np.nan",
+      "-            rep = np.nan",
+      "+            rep = rep_signed = np.nan",
+      "         rf_amp_q = float(rf_amps[q - 1]) if q - 1 < rf_amps.size else np.nan",
+      "         rf_amp_q_normed = rf_amp_q / rf_mean if rf_mean > 0 else np.nan",
+      "-        rows.append(dict(q=int(q), rf_amplitude_q=rf_amp_q, rf_amplitude_q_normalized=rf_amp_q_normed, n_events_q=int(n_events_q), ks_gue_q=float(cl.get('ks_u', np.nan)), ks_goe_q=float(cl.get('ks_o', np.nan)), ks_p_q=float(cl.get('ks_p', np.nan)), mass_lt_0_3_q=float(cl.get('mass03', np.nan)), rep_int_q=rep, F_T1_q=F1, F_T5_q=F5, n_pq_bands=len(a_list), underpowered=bool(n_events_q < min_events_per_q)))",
+      "+        rows.append(dict(q=int(q), rf_amplitude_q=rf_amp_q, rf_amplitude_q_normalized=rf_amp_q_normed, n_events_q=int(n_events_q), ks_gue_q=float(cl.get('ks_u', np.nan)), ks_goe_q=float(cl.get('ks_o', np.nan)), ks_p_q=float(cl.get('ks_p', np.nan)), mass_lt_0_3_q=float(cl.get('mass03', np.nan)), rep_int_q=rep, rep_int_signed_q=rep_signed, F_T1_q=F1, F_T5_q=F5, n_pq_bands=len(a_list), underpowered=bool(n_events_q < min_events_per_q)))",
+      "     return pd.DataFrame(rows)"
+     ]
+    },
+    {
+     "file": "arithmetic_toolkit.py",
+     "name": "joint_quadrant_diagnostic",
+     "in_graph_a": true,
+     "in_graph_b": true,
+     "at_a": true,
+     "at_b": true,
+     "strict_identical": true,
+     "identical_modulo_paths": true
+    },
+    {
+     "file": "arithmetic_toolkit.py",
+     "name": "mobius",
+     "in_graph_a": true,
+     "in_graph_b": true,
+     "at_a": true,
+     "at_b": true,
+     "strict_identical": true,
+     "identical_modulo_paths": true
+    },
+    {
+     "file": "arithmetic_toolkit.py",
+     "name": "pair_correlation_full",
+     "in_graph_a": true,
+     "in_graph_b": true,
+     "at_a": true,
+     "at_b": true,
+     "strict_identical": false,
+     "identical_modulo_paths": false,
+     "diff": [
+      "--- ce05def0",
+      "+++ fe917661",
+      "@@ -2,4 +2,10 @@",
+      "     t = np.sort(np.asarray(t_k, dtype=np.float64))",
+      "+    if t.size >= 2:",
+      "+        _sp = np.diff(t)",
+      "+        _sp = _sp[_sp > 0]",
+      "+        if _sp.size and (not 0.5 <= float(_sp.mean()) <= 2.0):",
+      "+            import warnings as _w",
+      "+            _w.warn(f\"pair_correlation_full: mean spacing is {float(_sp.mean()):.4g}, not ~1. The repulsion integral runs over r in [0,1] in the INPUT's units, so this window means a different number of mean-spacings than intended and the result is rate-contaminated. Unit-mean-normalise first. See R-137.\", RuntimeWarning, stacklevel=2)",
+      "     if t.size < 20:",
+      "-        return dict(r=[], R2=[], R2_GUE=[], repulsion_integral=0.0, error='insufficient')",
+      "+        return _ClipWarnDict(r=[], R2=[], R2_GUE=[], repulsion_integral=0.0, repulsion_integral_signed=0.0, error='insufficient')",
+      "     res = _pair_correlation_universality(t, r_max=r_max, n_bins=n_bins)",
+      "@@ -11,2 +17,3 @@",
+      "     I_rep = float(np.trapezoid(np.maximum(0, 1 - R2[mask]), r[mask])) if mask.any() else 0.0",
+      "-    return dict(r=r.tolist(), R2=R2.tolist(), R2_GUE=R2_gue.tolist(), repulsion_integral=I_rep, R2_at_0_1=float(R2[np.argmin(np.abs(r - 0.1))]) if r.size else 0, R2_at_0_5=float(R2[np.argmin(np.abs(r - 0.5))]) if r.size else 0, R2_at_1=float(R2[np.argmin(np.abs(r - 1.0))]) if r.size else 0)",
+      "+    I_rep_signed = float(np.trapezoid(1 - R2[mask], r[mask])) if mask.any() else 0.0",
+      "+    return _ClipWarnDict(r=r.tolist(), R2=R2.tolist(), R2_GUE=R2_gue.tolist(), repulsion_integral=I_rep, repulsion_integral_signed=I_rep_signed, R2_at_0_1=float(R2[np.argmin(np.abs(r - 0.1))]) if r.size else 0, R2_at_0_5=float(R2[np.argmin(np.abs(r - 0.5))]) if r.size else 0, R2_at_1=float(R2[np.argmin(np.abs(r - 1.0))]) if r.size else 0)"
+     ]
+    },
+    {
+     "file": "arithmetic_toolkit.py",
+     "name": "ramanujan_fourier",
+     "in_graph_a": true,
+     "in_graph_b": true,
+     "at_a": true,
+     "at_b": true,
+     "strict_identical": true,
+     "identical_modulo_paths": true
+    },
+    {
+     "file": "arithmetic_toolkit.py",
+     "name": "ramanujan_sum_array",
+     "in_graph_a": true,
+     "in_graph_b": true,
+     "at_a": true,
+     "at_b": true,
+     "strict_identical": true,
+     "identical_modulo_paths": true
+    },
+    {
+     "file": "phase22a/ars_classify.py",
+     "name": "<preamble>",
+     "in_graph_a": true,
+     "in_graph_b": true,
+     "at_a": true,
+     "at_b": true,
+     "strict_identical": true,
+     "identical_modulo_paths": true
+    },
+    {
+     "file": "phase22a/ars_classify.py",
+     "name": "JPF_CAP",
+     "in_graph_a": true,
+     "in_graph_b": true,
+     "at_a": true,
+     "at_b": true,
+     "strict_identical": true,
+     "identical_modulo_paths": true
+    },
+    {
+     "file": "phase22a/ars_classify.py",
+     "name": "MIN_EVENTS_PER_Q",
+     "in_graph_a": true,
+     "in_graph_b": true,
+     "at_a": true,
+     "at_b": true,
+     "strict_identical": true,
+     "identical_modulo_paths": true
+    },
+    {
+     "file": "phase22a/ars_classify.py",
+     "name": "Q_MAX",
+     "in_graph_a": true,
+     "in_graph_b": true,
+     "at_a": true,
+     "at_b": true,
+     "strict_identical": true,
+     "identical_modulo_paths": true
+    },
+    {
+     "file": "phase22a/ars_classify.py",
+     "name": "ROOT_DIR",
+     "in_graph_a": true,
+     "in_graph_b": true,
+     "at_a": true,
+     "at_b": true,
+     "strict_identical": true,
+     "identical_modulo_paths": true
+    },
+    {
+     "file": "phase22a/ars_classify.py",
+     "name": "THIS_DIR",
+     "in_graph_a": true,
+     "in_graph_b": true,
+     "at_a": true,
+     "at_b": true,
+     "strict_identical": true,
+     "identical_modulo_paths": true
+    },
+    {
+     "file": "phase22a/ars_classify.py",
+     "name": "classify",
+     "in_graph_a": true,
+     "in_graph_b": true,
+     "at_a": true,
+     "at_b": true,
+     "strict_identical": false,
+     "identical_modulo_paths": false,
+     "diff": [
+      "--- ce05def0",
+      "+++ fe917661",
+      "@@ -3,3 +3,3 @@",
+      "     if n_in < min_events_per_q:",
+      "-        return dict(primary='underpowered', rep_med=np.nan, ks_gue_med=np.nan, n_events_in=n_in, n_events_used=0, n_well=0, per_q=None)",
+      "+        return dict(primary='underpowered', rep_med=np.nan, rep_med_signed=np.nan, ks_gue_med=np.nan, n_events_in=n_in, n_events_used=0, n_well=0, per_q=None)",
+      "     ev_unit = unfold_unit_mean(events)",
+      "@@ -7,3 +7,3 @@",
+      "     if n_used < min_events_per_q:",
+      "-        return dict(primary='underpowered', rep_med=np.nan, ks_gue_med=np.nan, n_events_in=n_in, n_events_used=n_used, n_well=0, per_q=None)",
+      "+        return dict(primary='underpowered', rep_med=np.nan, rep_med_signed=np.nan, ks_gue_med=np.nan, n_events_in=n_in, n_events_used=n_used, n_well=0, per_q=None)",
+      "     j = joint_q_profile(ev_unit, q_max=q_max, min_events_per_q=min_events_per_q)",
+      "@@ -12,4 +12,5 @@",
+      "     if not len(well):",
+      "-        return dict(primary='underpowered', rep_med=np.nan, ks_gue_med=np.nan, n_events_in=n_in, n_events_used=n_used, n_well=0, per_q=qd if return_full else None)",
+      "+        return dict(primary='underpowered', rep_med=np.nan, rep_med_signed=np.nan, ks_gue_med=np.nan, n_events_in=n_in, n_events_used=n_used, n_well=0, per_q=qd if return_full else None)",
+      "     counts = well['quadrant'].value_counts()",
+      "-    return dict(primary=str(counts.idxmax()), rep_med=float(well['rep_int_q'].median()), ks_gue_med=float(well['ks_gue_q'].median()), n_events_in=n_in, n_events_used=n_used, n_well=int(len(well)), per_q=qd if return_full else None)",
+      "+    _signed = float(well['rep_int_signed_q'].median()) if 'rep_int_signed_q' in well.columns else float('nan')",
+      "+    return dict(primary=str(counts.idxmax()), rep_med=float(well['rep_int_q'].median()), rep_med_signed=_signed, ks_gue_med=float(well['ks_gue_q'].median()), n_events_in=n_in, n_events_used=n_used, n_well=int(len(well)), per_q=qd if return_full else None)"
+     ]
+    },
+    {
+     "file": "phase22a/ars_classify.py",
+     "name": "per_q_columns",
+     "in_graph_a": true,
+     "in_graph_b": true,
+     "at_a": true,
+     "at_b": true,
+     "strict_identical": true,
+     "identical_modulo_paths": true
+    },
+    {
+     "file": "phase22a/ars_classify.py",
+     "name": "unfold_unit_mean",
+     "in_graph_a": true,
+     "in_graph_b": true,
+     "at_a": true,
+     "at_b": true,
+     "strict_identical": true,
+     "identical_modulo_paths": true
+    },
+    {
+     "file": "phase22b/pass_a_recording_blocked.py",
+     "name": "<preamble>",
+     "in_graph_a": true,
+     "in_graph_b": true,
+     "at_a": true,
+     "at_b": true,
+     "strict_identical": true,
+     "identical_modulo_paths": true
+    },
+    {
+     "file": "phase22b/pass_a_recording_blocked.py",
+     "name": "N_MIN",
+     "in_graph_a": true,
+     "in_graph_b": true,
+     "at_a": true,
+     "at_b": true,
+     "strict_identical": true,
+     "identical_modulo_paths": true
+    },
+    {
+     "file": "phase22b/pass_a_recording_blocked.py",
+     "name": "OUT_DIR_22A",
+     "in_graph_a": true,
+     "in_graph_b": true,
+     "at_a": true,
+     "at_b": true,
+     "strict_identical": true,
+     "identical_modulo_paths": true
+    },
+    {
+     "file": "phase22b/pass_a_recording_blocked.py",
+     "name": "OUT_DIR_22B",
+     "in_graph_a": true,
+     "in_graph_b": true,
+     "at_a": true,
+     "at_b": true,
+     "strict_identical": true,
+     "identical_modulo_paths": true
+    },
+    {
+     "file": "phase22b/pass_a_recording_blocked.py",
+     "name": "ROOT_DIR",
+     "in_graph_a": true,
+     "in_graph_b": true,
+     "at_a": true,
+     "at_b": true,
+     "strict_identical": true,
+     "identical_modulo_paths": true
+    },
+    {
+     "file": "phase22b/pass_a_recording_blocked.py",
+     "name": "THIS_DIR",
+     "in_graph_a": true,
+     "in_graph_b": true,
+     "at_a": true,
+     "at_b": true,
+     "strict_identical": true,
+     "identical_modulo_paths": true
+    },
+    {
+     "file": "phase22b/pass_a_recording_blocked.py",
+     "name": "fisher_z",
+     "in_graph_a": true,
+     "in_graph_b": true,
+     "at_a": true,
+     "at_b": true,
+     "strict_identical": true,
+     "identical_modulo_paths": true
+    },
+    {
+     "file": "phase22b/pass_a_recording_blocked.py",
+     "name": "inv_fisher_z",
+     "in_graph_a": true,
+     "in_graph_b": true,
+     "at_a": true,
+     "at_b": true,
+     "strict_identical": true,
+     "identical_modulo_paths": true
+    },
+    {
+     "file": "phase22b/pass_a_recording_blocked.py",
+     "name": "meta_analyse",
+     "in_graph_a": true,
+     "in_graph_b": true,
+     "at_a": true,
+     "at_b": true,
+     "strict_identical": true,
+     "identical_modulo_paths": true
+    },
+    {
+     "file": "phase24/loader.py",
+     "name": "<preamble>",
+     "in_graph_a": true,
+     "in_graph_b": true,
+     "at_a": true,
+     "at_b": true,
+     "strict_identical": false,
+     "identical_modulo_paths": true
+    },
+    {
+     "file": "phase24/loader.py",
+     "name": "ALLEN_CACHE",
+     "in_graph_a": true,
+     "in_graph_b": true,
+     "at_a": true,
+     "at_b": true,
+     "strict_identical": false,
+     "identical_modulo_paths": true
+    },
+    {
+     "file": "phase24/loader.py",
+     "name": "AllenRecording",
+     "in_graph_a": true,
+     "in_graph_b": true,
+     "at_a": true,
+     "at_b": true,
+     "strict_identical": true,
+     "identical_modulo_paths": true
+    },
+    {
+     "file": "phase24/loader.py",
+     "name": "AllenRecording.concatenated_spikes_drifting",
+     "in_graph_a": true,
+     "in_graph_b": true,
+     "at_a": true,
+     "at_b": true,
+     "strict_identical": true,
+     "identical_modulo_paths": true
+    },
+    {
+     "file": "phase24/loader.py",
+     "name": "AllenRecording.n_spikes_per_unit",
+     "in_graph_a": true,
+     "in_graph_b": true,
+     "at_a": true,
+     "at_b": true,
+     "strict_identical": true,
+     "identical_modulo_paths": true
+    },
+    {
+     "file": "phase24/loader.py",
+     "name": "DEFAULT_AREA",
+     "in_graph_a": true,
+     "in_graph_b": true,
+     "at_a": true,
+     "at_b": true,
+     "strict_identical": true,
+     "identical_modulo_paths": true
+    },
+    {
+     "file": "phase24/loader.py",
+     "name": "allen_default_qc",
+     "in_graph_a": true,
+     "in_graph_b": true,
+     "at_a": true,
+     "at_b": true,
+     "strict_identical": true,
+     "identical_modulo_paths": true
+    },
+    {
+     "file": "phase24/loader.py",
+     "name": "load_session",
+     "in_graph_a": true,
+     "in_graph_b": true,
+     "at_a": true,
+     "at_b": true,
+     "strict_identical": true,
+     "identical_modulo_paths": true
+    },
+    {
+     "file": "phase24/run_h1.py",
+     "name": "<preamble>",
+     "in_graph_a": true,
+     "in_graph_b": true,
+     "at_a": true,
+     "at_b": true,
+     "strict_identical": true,
+     "identical_modulo_paths": true
+    },
+    {
+     "file": "phase24/run_h1.py",
+     "name": "DRIFTING_TRIAL_SEC",
+     "in_graph_a": true,
+     "in_graph_b": true,
+     "at_a": true,
+     "at_b": true,
+     "strict_identical": true,
+     "identical_modulo_paths": true
+    },
+    {
+     "file": "phase24/run_h1.py",
+     "name": "H1_MIN_SPIKES",
+     "in_graph_a": true,
+     "in_graph_b": true,
+     "at_a": true,
+     "at_b": true,
+     "strict_identical": true,
+     "identical_modulo_paths": true
+    },
+    {
+     "file": "phase24/run_h1.py",
+     "name": "N_PROC",
+     "in_graph_a": true,
+     "in_graph_b": true,
+     "at_a": true,
+     "at_b": true,
+     "strict_identical": true,
+     "identical_modulo_paths": true
+    },
+    {
+     "file": "phase24/run_h1.py",
+     "name": "OUT_DIR",
+     "in_graph_a": true,
+     "in_graph_b": true,
+     "at_a": true,
+     "at_b": true,
+     "strict_identical": true,
+     "identical_modulo_paths": true
+    },
+    {
+     "file": "phase24/run_h1.py",
+     "name": "ROOT_DIR",
+     "in_graph_a": true,
+     "in_graph_b": true,
+     "at_a": true,
+     "at_b": true,
+     "strict_identical": true,
+     "identical_modulo_paths": true
+    },
+    {
+     "file": "phase24/run_h1.py",
+     "name": "THIS_DIR",
+     "in_graph_a": true,
+     "in_graph_b": true,
+     "at_a": true,
+     "at_b": true,
+     "strict_identical": true,
+     "identical_modulo_paths": true
+    },
+    {
+     "file": "phase24/run_h1.py",
+     "name": "_classify_one",
+     "in_graph_a": true,
+     "in_graph_b": true,
+     "at_a": true,
+     "at_b": true,
+     "strict_identical": true,
+     "identical_modulo_paths": true
+    },
+    {
+     "file": "phase24/run_h1.py",
+     "name": "_partial_spearman",
+     "in_graph_a": true,
+     "in_graph_b": true,
+     "at_a": true,
+     "at_b": true,
+     "strict_identical": true,
+     "identical_modulo_paths": true
+    },
+    {
+     "file": "phase24/run_h1.py",
+     "name": "f1_f0_at_preferred",
+     "in_graph_a": true,
+     "in_graph_b": true,
+     "at_a": true,
+     "at_b": true,
+     "strict_identical": true,
+     "identical_modulo_paths": true
+    },
+    {
+     "file": "phase24/run_h1.py",
+     "name": "osi_dsi",
+     "in_graph_a": true,
+     "in_graph_b": true,
+     "at_a": true,
+     "at_b": true,
+     "strict_identical": true,
+     "identical_modulo_paths": true
+    },
+    {
+     "file": "phase24/run_h1.py",
+     "name": "per_direction_rate",
+     "in_graph_a": true,
+     "in_graph_b": true,
+     "at_a": true,
+     "at_b": true,
+     "strict_identical": true,
+     "identical_modulo_paths": true
+    },
+    {
+     "file": "phase24/run_meta_analysis.py",
+     "name": "<preamble>",
+     "in_graph_a": true,
+     "in_graph_b": true,
+     "at_a": true,
+     "at_b": true,
+     "strict_identical": false,
+     "identical_modulo_paths": true
+    },
+    {
+     "file": "phase24/run_meta_analysis.py",
+     "name": "CV_PATH",
+     "in_graph_a": true,
+     "in_graph_b": true,
+     "at_a": true,
+     "at_b": true,
+     "strict_identical": false,
+     "identical_modulo_paths": true
+    },
+    {
+     "file": "phase24/run_meta_analysis.py",
+     "name": "FUNC_PATH",
+     "in_graph_a": true,
+     "in_graph_b": true,
+     "at_a": true,
+     "at_b": true,
+     "strict_identical": false,
+     "identical_modulo_paths": true
+    },
+    {
+     "file": "phase24/run_meta_analysis.py",
+     "name": "OUT_DIR",
+     "in_graph_a": true,
+     "in_graph_b": true,
+     "at_a": true,
+     "at_b": true,
+     "strict_identical": false,
+     "identical_modulo_paths": true
+    },
+    {
+     "file": "phase24/run_meta_analysis.py",
+     "name": "ROOT_DIR",
+     "in_graph_a": true,
+     "in_graph_b": true,
+     "at_a": true,
+     "at_b": true,
+     "strict_identical": true,
+     "identical_modulo_paths": true
+    },
+    {
+     "file": "phase24/run_meta_analysis.py",
+     "name": "THIS_DIR",
+     "in_graph_a": true,
+     "in_graph_b": true,
+     "at_a": true,
+     "at_b": true,
+     "strict_identical": true,
+     "identical_modulo_paths": true
+    },
+    {
+     "file": "phase24/run_meta_analysis.py",
+     "name": "main",
+     "in_graph_a": true,
+     "in_graph_b": true,
+     "at_a": true,
+     "at_b": true,
+     "strict_identical": true,
+     "identical_modulo_paths": true
+    },
+    {
+     "file": "phase24/run_per_session_h1.py",
+     "name": "<preamble>",
+     "in_graph_a": true,
+     "in_graph_b": true,
+     "at_a": true,
+     "at_b": true,
+     "strict_identical": false,
+     "identical_modulo_paths": true
+    },
+    {
+     "file": "phase24/run_per_session_h1.py",
+     "name": "CANDIDATE_PATH",
+     "in_graph_a": true,
+     "in_graph_b": true,
+     "at_a": true,
+     "at_b": true,
+     "strict_identical": false,
+     "identical_modulo_paths": true
+    },
+    {
+     "file": "phase24/run_per_session_h1.py",
+     "name": "OUT_DIR",
+     "in_graph_a": true,
+     "in_graph_b": true,
+     "at_a": true,
+     "at_b": true,
+     "strict_identical": true,
+     "identical_modulo_paths": true
+    },
+    {
+     "file": "phase24/run_per_session_h1.py",
+     "name": "ROOT_DIR",
+     "in_graph_a": true,
+     "in_graph_b": true,
+     "at_a": true,
+     "at_b": true,
+     "strict_identical": true,
+     "identical_modulo_paths": true
+    },
+    {
+     "file": "phase24/run_per_session_h1.py",
+     "name": "THIS_DIR",
+     "in_graph_a": true,
+     "in_graph_b": true,
+     "at_a": true,
+     "at_b": true,
+     "strict_identical": true,
+     "identical_modulo_paths": true
+    },
+    {
+     "file": "phase24/run_per_session_h1.py",
+     "name": "main",
+     "in_graph_a": true,
+     "in_graph_b": true,
+     "at_a": true,
+     "at_b": true,
+     "strict_identical": false,
+     "identical_modulo_paths": true
+    },
+    {
+     "file": "phase24/run_per_session_h1.py",
+     "name": "process_session",
+     "in_graph_a": true,
+     "in_graph_b": true,
+     "at_a": true,
+     "at_b": true,
+     "strict_identical": false,
+     "identical_modulo_paths": true
+    },
+    {
+     "file": "pll_bank.py",
+     "name": "<preamble>",
+     "in_graph_a": true,
+     "in_graph_b": true,
+     "at_a": true,
+     "at_b": true,
+     "strict_identical": true,
+     "identical_modulo_paths": true
+    },
+    {
+     "file": "pll_bank.py",
+     "name": "farey_rationals",
+     "in_graph_a": true,
+     "in_graph_b": true,
+     "at_a": true,
+     "at_b": true,
+     "strict_identical": true,
+     "identical_modulo_paths": true
+    },
+    {
+     "file": "universality.py",
+     "name": "<preamble>",
+     "in_graph_a": true,
+     "in_graph_b": true,
+     "at_a": true,
+     "at_b": true,
+     "strict_identical": false,
+     "identical_modulo_paths": false,
+     "diff": [
+      "--- ce05def0",
+      "+++ fe917661",
+      "@@ -3 +3,2 @@",
+      " from dataclasses import dataclass",
+      "+ks_pvalue = _ks_pvalue"
+     ]
+    },
+    {
+     "file": "universality.py",
+     "name": "_ks_pvalue",
+     "in_graph_a": true,
+     "in_graph_b": false,
+     "at_a": true,
+     "at_b": true,
+     "strict_identical": true,
+     "identical_modulo_paths": true
+    },
+    {
+     "file": "universality.py",
+     "name": "nns_cdf_goe",
+     "in_graph_a": true,
+     "in_graph_b": true,
+     "at_a": true,
+     "at_b": true,
+     "strict_identical": true,
+     "identical_modulo_paths": true
+    },
+    {
+     "file": "universality.py",
+     "name": "nns_cdf_gue",
+     "in_graph_a": true,
+     "in_graph_b": true,
+     "at_a": true,
+     "at_b": true,
+     "strict_identical": true,
+     "identical_modulo_paths": true
+    },
+    {
+     "file": "universality.py",
+     "name": "nns_cdf_poisson",
+     "in_graph_a": true,
+     "in_graph_b": true,
+     "at_a": true,
+     "at_b": true,
+     "strict_identical": true,
+     "identical_modulo_paths": true
+    },
+    {
+     "file": "universality.py",
+     "name": "nns_gue",
+     "in_graph_a": true,
+     "in_graph_b": true,
+     "at_a": true,
+     "at_b": true,
+     "strict_identical": true,
+     "identical_modulo_paths": true
+    },
+    {
+     "file": "universality.py",
+     "name": "pair_correlation",
+     "in_graph_a": true,
+     "in_graph_b": true,
+     "at_a": true,
+     "at_b": true,
+     "strict_identical": true,
+     "identical_modulo_paths": true
+    }
+   ]
+  },
+  "chosen_rev": "ce05def0fd92a7588cf249103692ed01f25dcb97",
+  "chosen": "pre-de-identification (DEID_COMMIT^)",
+  "import_audit": {
+   "pin": {
+    "rev": "fe9176617e13f422d28e849532be0a61dc8a918b",
+    "archive": "/tmp/claude-1000/-home-combust-fmexplorer-criticality-tool/39344442-c36a-4258-938f-783a6294c9c4/scratchpad/legacy_run/h1_fe9176617e13",
+    "per_stage": {
+     "per_session": {
+      "arithmetic_toolkit": "arithmetic_toolkit.py",
+      "ars_classify": "phase22a/ars_classify.py",
+      "loader": "phase24/loader.py",
+      "pll_bank": "pll_bank.py",
+      "run_h1": "phase24/run_h1.py",
+      "run_per_session_h1": "phase24/run_per_session_h1.py",
+      "universality": "universality.py"
+     },
+     "meta": {
+      "pass_a_recording_blocked": "phase22b/pass_a_recording_blocked.py",
+      "run_meta_analysis": "phase24/run_meta_analysis.py"
+     }
+    },
+    "module_files": {
+     "arithmetic_toolkit": "arithmetic_toolkit.py",
+     "ars_classify": "phase22a/ars_classify.py",
+     "loader": "phase24/loader.py",
+     "pll_bank": "pll_bank.py",
+     "run_h1": "phase24/run_h1.py",
+     "run_per_session_h1": "phase24/run_per_session_h1.py",
+     "universality": "universality.py",
+     "pass_a_recording_blocked": "phase22b/pass_a_recording_blocked.py",
+     "run_meta_analysis": "phase24/run_meta_analysis.py"
+    },
+    "substitution": {
+     "phase24/run_per_session_h1.py": {
+      "blob": "e5a0c7db99f76c09fbd8d4658ecd7ed43816ebf7",
+      "sha256_before": "492907db9e576e125cb4c4f015f6d1128f617f27b1d0373c3f133dbf004f726c",
+      "sha256_after": "d6239be26f99596235cf400407871a1ec4645f97fcf08d1db869be7ae7213b80",
+      "lines": [
+       [
+        39,
+        "CANDIDATE_PATH = Path(os.path.expandvars(os.path.expanduser(\"$HOME/fmexplorer/allen_cache/phase24_candidate_sessions.csv\")))",
+        "CANDIDATE_PATH = Path(os.path.expandvars(os.path.expanduser(\"/home/combust/fmexplorer/allen_cache/phase24_candidate_sessions.csv\")))"
+       ],
+       [
+        45,
+        "    nwb_path = Path(os.path.expandvars(f'$HOME/fmexplorer/allen_cache/session_{sid}/session_{sid}.nwb'))",
+        "    nwb_path = Path(os.path.expandvars(f'/home/combust/fmexplorer/allen_cache/session_{sid}/session_{sid}.nwb'))"
+       ],
+       [
+        115,
+        "        nwb_path = Path(os.path.expandvars(f'$HOME/fmexplorer/allen_cache/session_{sid}/session_{sid}.nwb'))",
+        "        nwb_path = Path(os.path.expandvars(f'/home/combust/fmexplorer/allen_cache/session_{sid}/session_{sid}.nwb'))"
+       ]
+      ]
+     },
+     "phase24/run_meta_analysis.py": {
+      "blob": "8bdd4717467d8ab215fc96104ecead1a74ec2fbe",
+      "sha256_before": "e12f5a0da7ba7f754935c5ecd82f110539bb14e5fa7fe8078d8f8a08ddbda85c",
+      "sha256_after": "8b05be296271d99ab6bb0e9b923c5d105487a4443ec819391061d185664b617c",
+      "lines": [
+       [
+        35,
+        "CV_PATH = Path(os.path.expandvars(os.path.expanduser(\"$HOME/fmexplorer/criticality_tool/data/phase24_results/per_session_h1_crossval.parquet\")))",
+        "CV_PATH = Path(os.path.expandvars(os.path.expanduser(\"/tmp/claude-1000/-home-combust-fmexplorer-criticality-tool/39344442-c36a-4258-938f-783a6294c9c4/scratchpad/legacy_run/h1_fe9176617e13/data/phase24_results/per_session_h1_crossval.parquet\")))"
+       ],
+       [
+        36,
+        "FUNC_PATH = Path(os.path.expandvars(os.path.expanduser(\"$HOME/fmexplorer/criticality_tool/data/phase24_results/per_session_h1_functional.parquet\")))",
+        "FUNC_PATH = Path(os.path.expandvars(os.path.expanduser(\"/tmp/claude-1000/-home-combust-fmexplorer-criticality-tool/39344442-c36a-4258-938f-783a6294c9c4/scratchpad/legacy_run/h1_fe9176617e13/data/phase24_results/per_session_h1_functional.parquet\")))"
+       ],
+       [
+        37,
+        "OUT_DIR = Path(os.path.expandvars(os.path.expanduser(\"$HOME/fmexplorer/criticality_tool/data/phase24_results\")))",
+        "OUT_DIR = Path(os.path.expandvars(os.path.expanduser(\"/tmp/claude-1000/-home-combust-fmexplorer-criticality-tool/39344442-c36a-4258-938f-783a6294c9c4/scratchpad/legacy_run/h1_fe9176617e13/data/phase24_results\")))"
+       ]
+      ]
+     },
+     "phase24/loader.py": {
+      "blob": "3657114d22a2e15ece6e7180241289f53ab66ccc",
+      "sha256_before": "529c72fa9dac342f3c3a419e11f8b6e157fbf4b2d2e96842cdae5706a09d9fa6",
+      "sha256_after": "50bca3b8bef0661d91e418c5f84ef323c08239125efec8b4e98ac9ba305fefea",
+      "lines": [
+       [
+        49,
+        "ALLEN_CACHE = Path(os.path.expandvars('$HOME/fmexplorer/allen_cache')).expanduser()",
+        "ALLEN_CACHE = Path(os.path.expandvars('/home/combust/fmexplorer/allen_cache')).expanduser()"
+       ]
+      ]
+     }
+    }
+   },
+   "chosen": {
+    "rev": "ce05def0fd92a7588cf249103692ed01f25dcb97",
+    "archive": "/tmp/claude-1000/-home-combust-fmexplorer-criticality-tool/39344442-c36a-4258-938f-783a6294c9c4/scratchpad/legacy_run/h1_ce05def0fd92",
+    "per_stage": {
+     "per_session": {
+      "arithmetic_toolkit": "arithmetic_toolkit.py",
+      "ars_classify": "phase22a/ars_classify.py",
+      "loader": "phase24/loader.py",
+      "pll_bank": "pll_bank.py",
+      "run_h1": "phase24/run_h1.py",
+      "run_per_session_h1": "phase24/run_per_session_h1.py",
+      "universality": "universality.py"
+     },
+     "meta": {
+      "pass_a_recording_blocked": "phase22b/pass_a_recording_blocked.py",
+      "run_meta_analysis": "phase24/run_meta_analysis.py"
+     }
+    },
+    "module_files": {
+     "arithmetic_toolkit": "arithmetic_toolkit.py",
+     "ars_classify": "phase22a/ars_classify.py",
+     "loader": "phase24/loader.py",
+     "pll_bank": "pll_bank.py",
+     "run_h1": "phase24/run_h1.py",
+     "run_per_session_h1": "phase24/run_per_session_h1.py",
+     "universality": "universality.py",
+     "pass_a_recording_blocked": "phase22b/pass_a_recording_blocked.py",
+     "run_meta_analysis": "phase24/run_meta_analysis.py"
+    },
+    "substitution": {
+     "phase24/run_per_session_h1.py": {
+      "blob": "996dc451ead0b8dbf3235664eb633e2c4c8ce903",
+      "sha256_before": "5ca7334c7b966d60b41c2b800b8022aeb050a3131f33cdf6bdca528c269bb3f8",
+      "sha256_after": "5ca7334c7b966d60b41c2b800b8022aeb050a3131f33cdf6bdca528c269bb3f8",
+      "lines": []
+     },
+     "phase24/run_meta_analysis.py": {
+      "blob": "a29e8a06ef4f080f0a1237aedcc3e42856a34c39",
+      "sha256_before": "bef376f2f2124c4774d524d6036f9b97ad843d87a2e371333e273625c685ccad",
+      "sha256_after": "a883927648f3e922a133ce3719973cd491cbde59c6df4bb11db9ed46250d360b",
+      "lines": [
+       [
+        35,
+        "CV_PATH = Path('/home/combust/fmexplorer/criticality_tool/data/phase24_results/per_session_h1_crossval.parquet')",
+        "CV_PATH = Path('/tmp/claude-1000/-home-combust-fmexplorer-criticality-tool/39344442-c36a-4258-938f-783a6294c9c4/scratchpad/legacy_run/h1_ce05def0fd92/data/phase24_results/per_session_h1_crossval.parquet')"
+       ],
+       [
+        36,
+        "FUNC_PATH = Path('/home/combust/fmexplorer/criticality_tool/data/phase24_results/per_session_h1_functional.parquet')",
+        "FUNC_PATH = Path('/tmp/claude-1000/-home-combust-fmexplorer-criticality-tool/39344442-c36a-4258-938f-783a6294c9c4/scratchpad/legacy_run/h1_ce05def0fd92/data/phase24_results/per_session_h1_functional.parquet')"
+       ],
+       [
+        37,
+        "OUT_DIR = Path('/home/combust/fmexplorer/criticality_tool/data/phase24_results')",
+        "OUT_DIR = Path('/tmp/claude-1000/-home-combust-fmexplorer-criticality-tool/39344442-c36a-4258-938f-783a6294c9c4/scratchpad/legacy_run/h1_ce05def0fd92/data/phase24_results')"
+       ]
+      ]
+     },
+     "phase24/loader.py": {
+      "blob": "4656a6e60cc9e5196a44b4dcd096cbddbe6aa472",
+      "sha256_before": "e41d647fae8706a02882cdcd5fb5394193611a3a36cb550914fb60a1dc498d00",
+      "sha256_after": "e41d647fae8706a02882cdcd5fb5394193611a3a36cb550914fb60a1dc498d00",
+      "lines": []
+     }
+    }
+   }
+  },
+  "production": {
+   "per_file": {
+    "arithmetic_toolkit.py": {
+     "last_commit_at_or_before": "98d0b367a9deaa116692b5541bf9c8a3ea0d6cde 2026-05-07T23:56:03-07:00",
+     "commits_between": []
+    },
+    "phase22a/ars_classify.py": {
+     "last_commit_at_or_before": "1360a8263f37d203daf808e698ffa8db753d2f5c 2026-05-10T15:21:29-07:00",
+     "commits_between": []
+    },
+    "phase22b/pass_a_recording_blocked.py": {
+     "last_commit_at_or_before": "aea10f87fe0619d69472e027957adb04e6c78673 2026-05-10T15:21:29-07:00",
+     "commits_between": []
+    },
+    "phase24/loader.py": {
+     "last_commit_at_or_before": "29fd4edce04f72b0522f97ee9cb3c4d937bbc9ae 2026-05-10T15:21:29-07:00",
+     "commits_between": []
+    },
+    "phase24/run_h1.py": {
+     "last_commit_at_or_before": "29fd4edce04f72b0522f97ee9cb3c4d937bbc9ae 2026-05-10T15:21:29-07:00",
+     "commits_between": []
+    },
+    "phase24/run_meta_analysis.py": {
+     "last_commit_at_or_before": "6d004e3167dc54984f2f66d7a639f12459477ce7 2026-05-10T15:21:29-07:00",
+     "commits_between": []
+    },
+    "phase24/run_per_session_h1.py": {
+     "last_commit_at_or_before": "6d004e3167dc54984f2f66d7a639f12459477ce7 2026-05-10T15:21:29-07:00",
+     "commits_between": []
+    },
+    "pll_bank.py": {
+     "last_commit_at_or_before": "29992b407c37694c9ed805cde08693d6efe9c189 2026-05-07T13:19:51-07:00",
+     "commits_between": []
+    },
+    "universality.py": {
+     "last_commit_at_or_before": "29992b407c37694c9ed805cde08693d6efe9c189 2026-05-07T13:19:51-07:00",
+     "commits_between": []
+    }
+   },
+   "banked_mtime": null
+  },
+  "path_literals_at_pin": {
+   "phase24/run_per_session_h1.py": [
+    {
+     "line": 39,
+     "text": "CANDIDATE_PATH = Path(os.path.expandvars(os.path.expanduser(\"$HOME/fmexplorer/allen_cache/phase24_candidate_sessions.csv\")))",
+     "expanded": true
+    },
+    {
+     "line": 45,
+     "text": "nwb_path = Path(os.path.expandvars(f'$HOME/fmexplorer/allen_cache/session_{sid}/session_{sid}.nwb'))",
+     "expanded": true
+    },
+    {
+     "line": 115,
+     "text": "nwb_path = Path(os.path.expandvars(f'$HOME/fmexplorer/allen_cache/session_{sid}/session_{sid}.nwb'))",
+     "expanded": true
+    }
+   ],
+   "phase24/run_meta_analysis.py": [
+    {
+     "line": 35,
+     "text": "CV_PATH = Path(os.path.expandvars(os.path.expanduser(\"$HOME/fmexplorer/criticality_tool/data/phase24_results/per_session_h1_crossval.parquet\")))",
+     "expanded": true
+    },
+    {
+     "line": 36,
+     "text": "FUNC_PATH = Path(os.path.expandvars(os.path.expanduser(\"$HOME/fmexplorer/criticality_tool/data/phase24_results/per_session_h1_functional.parquet\")))",
+     "expanded": true
+    },
+    {
+     "line": 37,
+     "text": "OUT_DIR = Path(os.path.expandvars(os.path.expanduser(\"$HOME/fmexplorer/criticality_tool/data/phase24_results\")))",
+     "expanded": true
+    }
+   ],
+   "phase24/loader.py": [
+    {
+     "line": 49,
+     "text": "ALLEN_CACHE = Path(os.path.expandvars('$HOME/fmexplorer/allen_cache')).expanduser()",
+     "expanded": true
+    }
+   ]
+  }
+ },
+ "nwb": {
+  "732592105": {
+   "path": "/home/combust/fmexplorer/allen_cache/session_732592105/session_732592105.nwb",
+   "sha256": "4ded9d4d9e0947f02c50db6a853f8950195c012e49b9e26efedab6139aa869ca",
+   "pinned": "4ded9d4d9e0947f02c50db6a853f8950195c012e49b9e26efedab6139aa869ca",
+   "ok": true
+  },
+  "754312389": {
+   "path": "/home/combust/fmexplorer/allen_cache/session_754312389/session_754312389.nwb",
+   "sha256": "08904e57846251d7967c5cec90b9eb3caa6f66a552c2275672389f60147cc697",
+   "pinned": "08904e57846251d7967c5cec90b9eb3caa6f66a552c2275672389f60147cc697",
+   "ok": true
+  },
+  "791319847": {
+   "path": "/home/combust/fmexplorer/allen_cache/session_791319847/session_791319847.nwb",
+   "sha256": "4072b6fe238fe435f5a6c6a7bc7609eb24aaba2fa16cedc856252fd305d6b090",
+   "pinned": "4072b6fe238fe435f5a6c6a7bc7609eb24aaba2fa16cedc856252fd305d6b090",
+   "ok": true
+  },
+  "798911424": {
+   "path": "/home/combust/fmexplorer/allen_cache/session_798911424/session_798911424.nwb",
+   "sha256": "87a30e67747c3a83c02f369fa6ae6923f23e985f3c85716f9e085bcedeb6fb7c",
+   "pinned": "87a30e67747c3a83c02f369fa6ae6923f23e985f3c85716f9e085bcedeb6fb7c",
+   "ok": true
+  },
+  "760693773": {
+   "path": "/home/combust/fmexplorer/allen_cache/session_760693773/session_760693773.nwb",
+   "sha256": "aa993f1b5164307047f94e5e2376244075d2e68c5e49075bae795a68b6aa8272",
+   "pinned": "aa993f1b5164307047f94e5e2376244075d2e68c5e49075bae795a68b6aa8272",
+   "ok": true
+  },
+  "754829445": {
+   "path": "/home/combust/fmexplorer/allen_cache/session_754829445/session_754829445.nwb",
+   "sha256": "243347fbf161be9880ed51f21d203221cb3a5bb6a58f5e523de407338c4efccb",
+   "pinned": "243347fbf161be9880ed51f21d203221cb3a5bb6a58f5e523de407338c4efccb",
+   "ok": true
+  },
+  "762120172": {
+   "path": "/home/combust/fmexplorer/allen_cache/session_762120172/session_762120172.nwb",
+   "sha256": "d12502ad0ab2951b7be5df26e2f9e55ec6e4f8596da81437e6cc687e546e0d5a",
+   "pinned": "d12502ad0ab2951b7be5df26e2f9e55ec6e4f8596da81437e6cc687e546e0d5a",
+   "ok": true
+  },
+  "757216464": {
+   "path": "/home/combust/fmexplorer/allen_cache/session_757216464/session_757216464.nwb",
+   "sha256": "d310c8ba345c5445138cfe2ac35cd598ea115034fb60e75426170312c24bf557",
+   "pinned": "d310c8ba345c5445138cfe2ac35cd598ea115034fb60e75426170312c24bf557",
+   "ok": true
+  },
+  "797828357": {
+   "path": "/home/combust/fmexplorer/allen_cache/session_797828357/session_797828357.nwb",
+   "sha256": "0db3f3f2a7d8091c07de7d9289861af4f26197f695cecf4641e28569000bc6f2",
+   "pinned": "0db3f3f2a7d8091c07de7d9289861af4f26197f695cecf4641e28569000bc6f2",
+   "ok": true
+  },
+  "757970808": {
+   "path": "/home/combust/fmexplorer/allen_cache/session_757970808/session_757970808.nwb",
+   "sha256": "76abb05dcaf16b8df5841a20af527d6e7b0b216b244afcfee7fc929ac6cefce6",
+   "pinned": "76abb05dcaf16b8df5841a20af527d6e7b0b216b244afcfee7fc929ac6cefce6",
+   "ok": true
+  },
+  "755434585": {
+   "path": "/home/combust/fmexplorer/allen_cache/session_755434585/session_755434585.nwb",
+   "sha256": "1a50c37dd514ce753d7c0c0d64adc4ebd8233b9e49a5225b171e101ecfc07220",
+   "pinned": "1a50c37dd514ce753d7c0c0d64adc4ebd8233b9e49a5225b171e101ecfc07220",
+   "ok": true
+  },
+  "762602078": {
+   "path": "/home/combust/fmexplorer/allen_cache/session_762602078/session_762602078.nwb",
+   "sha256": "3284eeddd6237764bbc6d4c7d10e3bc6fa26edddb6e56ad6f836c12189a0164d",
+   "pinned": "3284eeddd6237764bbc6d4c7d10e3bc6fa26edddb6e56ad6f836c12189a0164d",
+   "ok": true
+  }
+ },
+ "inputs_sha256": {
+  "per_session_h1_ars.parquet": "88b6c6d439c2ce2dc3ac602e74c68381e38f76e01bf7bb499868aaca3c1c7cf7",
+  "per_session_h1_functional.parquet": "44d2af4946979af346c8971b5cad5ac0e893f18428663d85ee8c0be2a62eb3bf",
+  "per_session_h1_crossval.parquet": "adce86c02c7f781ced2d59f4d66772dc3085542945c3c450fa5f0a8965571da7",
+  "h1_meta_overall.parquet": "de60df115c8172818df0198287cd70e9b8af3b8fb45b418402805201d3891ad0",
+  "sessions_csv": "7be903836077f43b22d46956e59a59a7c6f439e8322d49afd1bf11d70fb1f164"
+ },
+ "substitution": {
+  "rev": "ce05def0fd92a7588cf249103692ed01f25dcb97",
+  "subs": [
+   [
+    "$HOME/fmexplorer/allen_cache",
+    "/home/combust/fmexplorer/allen_cache"
+   ],
+   [
+    "/home/combust/fmexplorer/allen_cache",
+    "/home/combust/fmexplorer/allen_cache"
+   ],
+   [
+    "$HOME/fmexplorer/criticality_tool/data/phase24_results",
+    "/tmp/claude-1000/-home-combust-fmexplorer-criticality-tool/39344442-c36a-4258-938f-783a6294c9c4/scratchpad/legacy_run/h1_ce05def0fd92/data/phase24_results"
+   ],
+   [
+    "/home/combust/fmexplorer/criticality_tool/data/phase24_results",
+    "/tmp/claude-1000/-home-combust-fmexplorer-criticality-tool/39344442-c36a-4258-938f-783a6294c9c4/scratchpad/legacy_run/h1_ce05def0fd92/data/phase24_results"
+   ]
+  ],
+  "files": {
+   "phase24/run_per_session_h1.py": {
+    "blob": "996dc451ead0b8dbf3235664eb633e2c4c8ce903",
+    "sha256_before": "5ca7334c7b966d60b41c2b800b8022aeb050a3131f33cdf6bdca528c269bb3f8",
+    "sha256_after": "5ca7334c7b966d60b41c2b800b8022aeb050a3131f33cdf6bdca528c269bb3f8",
+    "lines": []
+   },
+   "phase24/run_meta_analysis.py": {
+    "blob": "a29e8a06ef4f080f0a1237aedcc3e42856a34c39",
+    "sha256_before": "bef376f2f2124c4774d524d6036f9b97ad843d87a2e371333e273625c685ccad",
+    "sha256_after": "a883927648f3e922a133ce3719973cd491cbde59c6df4bb11db9ed46250d360b",
+    "lines": [
+     [
+      35,
+      "CV_PATH = Path('/home/combust/fmexplorer/criticality_tool/data/phase24_results/per_session_h1_crossval.parquet')",
+      "CV_PATH = Path('/tmp/claude-1000/-home-combust-fmexplorer-criticality-tool/39344442-c36a-4258-938f-783a6294c9c4/scratchpad/legacy_run/h1_ce05def0fd92/data/phase24_results/per_session_h1_crossval.parquet')"
+     ],
+     [
+      36,
+      "FUNC_PATH = Path('/home/combust/fmexplorer/criticality_tool/data/phase24_results/per_session_h1_functional.parquet')",
+      "FUNC_PATH = Path('/tmp/claude-1000/-home-combust-fmexplorer-criticality-tool/39344442-c36a-4258-938f-783a6294c9c4/scratchpad/legacy_run/h1_ce05def0fd92/data/phase24_results/per_session_h1_functional.parquet')"
+     ],
+     [
+      37,
+      "OUT_DIR = Path('/home/combust/fmexplorer/criticality_tool/data/phase24_results')",
+      "OUT_DIR = Path('/tmp/claude-1000/-home-combust-fmexplorer-criticality-tool/39344442-c36a-4258-938f-783a6294c9c4/scratchpad/legacy_run/h1_ce05def0fd92/data/phase24_results')"
+     ]
+    ]
+   },
+   "phase24/loader.py": {
+    "blob": "4656a6e60cc9e5196a44b4dcd096cbddbe6aa472",
+    "sha256_before": "e41d647fae8706a02882cdcd5fb5394193611a3a36cb550914fb60a1dc498d00",
+    "sha256_after": "e41d647fae8706a02882cdcd5fb5394193611a3a36cb550914fb60a1dc498d00",
+    "lines": []
+   }
+  },
+  "out_dir": "/tmp/claude-1000/-home-combust-fmexplorer-criticality-tool/39344442-c36a-4258-938f-783a6294c9c4/scratchpad/legacy_run/h1_ce05def0fd92/data/phase24_results"
+ },
+ "stage_per_session": {
+  "returncode": 0,
+  "log": "legacy_per_session.log",
+  "module_files": {
+   "__mp_main__": "phase24/run_per_session_h1.py",
+   "arithmetic_toolkit": "arithmetic_toolkit.py",
+   "ars_classify": "phase22a/ars_classify.py",
+   "loader": "phase24/loader.py",
+   "pll_bank": "pll_bank.py",
+   "run_h1": "phase24/run_h1.py",
+   "universality": "universality.py"
+  },
+  "session_errors": []
+ },
+ "stage_meta": {
+  "returncode": 0,
+  "log": "legacy_meta.log",
+  "module_files": {
+   "pass_a_recording_blocked": "phase22b/pass_a_recording_blocked.py"
+  },
+  "session_errors": []
+ },
+ "outputs_sha256": {
+  "per_session_h1_ars.parquet": "88b6c6d439c2ce2dc3ac602e74c68381e38f76e01bf7bb499868aaca3c1c7cf7",
+  "per_session_h1_functional.parquet": "44d2af4946979af346c8971b5cad5ac0e893f18428663d85ee8c0be2a62eb3bf",
+  "per_session_h1_crossval.parquet": "adce86c02c7f781ced2d59f4d66772dc3085542945c3c450fa5f0a8965571da7",
+  "h1_meta_overall.parquet": "de60df115c8172818df0198287cd70e9b8af3b8fb45b418402805201d3891ad0",
+  "h1_meta_by_cre.parquet": "d829628b834bace7ff5dbaf081017c56edd9f938f101a3c377b882ec37382fc3",
+  "h1_meta_by_rate_quartile.parquet": "3df2f1f0a9caeaff72759a37ac4558c552d3c3e2d64fc0a891e5ca0864562619"
+ },
+ "comparison": {
+  "units": {
+   "n_banked": 939,
+   "n_a0": 939,
+   "n_matched": 939,
+   "missing_in_a0": 0,
+   "extra_in_a0": 0,
+   "n_mismatch": 0,
+   "max_abs_diff": 0.0,
+   "mismatch_by_session": {},
+   "first_mismatches": [],
+   "pass": true
+  },
+  "meta": {
+   "fixed_rho": 0.36283725249789117,
+   "printed": 0.363,
+   "banked_printed": 0.363,
+   "n_sessions": 12,
+   "pass": true
+  },
+  "diagnostics": {
+   "per_session_h1_functional.parquet": {
+    "rows_banked": 1094,
+    "rows_a0": 1094,
+    "unmatched": 0,
+    "max_abs_diff": {
+     "mean_rate": 0.0,
+     "osi": 0.0
+    }
+   },
+   "per_session_h1_crossval.parquet": {
+    "rows_banked": 72,
+    "rows_a0": 72,
+    "unmatched": 0,
+    "max_abs_diff": {
+     "spearman_partial": 0.0,
+     "n_units": 0.0
+    }
+   }
+  },
+  "passed": true
+ },
+ "outcome": "PASS"
+}

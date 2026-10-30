@@ -1,0 +1,18 @@
+{
+ "d_GUE": NaN,
+ "label": "UNDERPOWERED",
+ "lattice": "NOT_EVALUATED",
+ "lattice_fired": null,
+ "n_min": 4000,
+ "n_qualifying": 0,
+ "n_segments": 0,
+ "readable": false,
+ "unfold": {
+  "conditions": 41,
+  "conditions_refused": {},
+  "segments": 0,
+  "trials_dropped_short": 628,
+  "trials_in": 628
+ },
+ "valid": null
+}

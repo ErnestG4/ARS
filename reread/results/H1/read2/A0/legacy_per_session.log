@@ -1,0 +1,75 @@
+================================================================================
+Phase 24 Full — per-session H1 cross-validation
+================================================================================
+  candidate sessions: 12
+
+
+--- session 732592105 (wt) ---
+  session 732592105 loaded: 111 V1 units
+  done in 41s
+
+--- session 754312389 (wt) ---
+  session 754312389 loaded: 106 V1 units
+  done in 36s
+
+--- session 791319847 (Vip) ---
+  session 791319847 loaded: 97 V1 units
+  done in 40s
+
+--- session 798911424 (Vip) ---
+  session 798911424 loaded: 94 V1 units
+  done in 35s
+
+--- session 760693773 (Sst) ---
+  session 760693773 loaded: 91 V1 units
+  done in 32s
+
+--- session 754829445 (wt) ---
+  session 754829445 loaded: 89 V1 units
+  done in 36s
+
+--- session 762120172 (Vip) ---
+  session 762120172 loaded: 87 V1 units
+  done in 36s
+
+--- session 757216464 (wt) ---
+  session 757216464 loaded: 87 V1 units
+  done in 36s
+
+--- session 797828357 (Pvalb) ---
+  session 797828357 loaded: 86 V1 units
+  done in 36s
+
+--- session 757970808 (wt) ---
+  session 757970808 loaded: 86 V1 units
+  done in 33s
+
+--- session 755434585 (Vip) ---
+  session 755434585 loaded: 80 V1 units
+  done in 32s
+
+--- session 762602078 (Sst) ---
+  session 762602078 loaded: 80 V1 units
+  done in 29s
+
+  → /tmp/claude-1000/-home-combust-fmexplorer-criticality-tool/39344442-c36a-4258-938f-783a6294c9c4/scratchpad/legacy_run/h1_ce05def0fd92/data/phase24_results/per_session_h1_ars.parquet
+  → /tmp/claude-1000/-home-combust-fmexplorer-criticality-tool/39344442-c36a-4258-938f-783a6294c9c4/scratchpad/legacy_run/h1_ce05def0fd92/data/phase24_results/per_session_h1_functional.parquet
+  → /tmp/claude-1000/-home-combust-fmexplorer-criticality-tool/39344442-c36a-4258-938f-783a6294c9c4/scratchpad/legacy_run/h1_ce05def0fd92/data/phase24_results/per_session_h1_crossval.parquet  (72 rows)
+
+Per-session OSI ↔ ks_gue_med partial correlations:
+ session_id cre_line  n_units  spearman_partial    p_partial
+  732592105       wt       91          0.417192 4.301292e-05
+  754312389       wt       89          0.313024 2.983396e-03
+  791319847      Vip       88          0.160661 1.371347e-01
+  798911424      Vip       81          0.600156 4.009989e-09
+  760693773      Sst       71          0.349641 3.008279e-03
+  754829445       wt       81          0.254636 2.264344e-02
+  762120172      Vip       73          0.374900 1.175855e-03
+  757216464       wt       77          0.326610 3.982486e-03
+  797828357    Pvalb       78          0.479671 1.014943e-05
+  757970808       wt       73          0.359005 1.955621e-03
+  755434585      Vip       71          0.173562 1.507448e-01
+  762602078      Sst       66          0.483551 4.495667e-05
+{"__mp_main__": "phase24/run_per_session_h1.py", "arithmetic_toolkit": "arithmetic_toolkit.py", "ars_classify": "phase22a/ars_classify.py", "loader": "phase24/loader.py", "pll_bank": "pll_bank.py", "run_h1": "phase24/run_h1.py", "universality": "universality.py"}
+
+--- stderr ---

@@ -58,3 +58,49 @@ harness fix is at 7b72b83.
 - **The per-segment construction is equivalent to the exact one for A2's segment-averaged binned S.** A2 may use it
   (Will 2026-10-29). Its cost is 6.1 CPU-h per readable unit, so **A2 still waits for Will's budget call** (≈ 900
   CPU-h for the shared design, ≈ 610 with 4 strata per session).
+
+### H1 A2 READ (2026-10-30): does not hold; uninformative beyond A1
+Read under H1_RULE.md with Amendments 1–4 (rule commit 72a53b4; code 14e534c). The calibrations are the shared
+session × stratum design: 26 subset units passed the radius check; 5 strata failed the verdict-level check, and
+those strata got per-unit GUE calibration (`calibrations_final.json`). **The double read is bit-identical** across
+1,892 files.
+
+| arm | sessions | meta-fixed ρ(d_GUE, OSI \| rate) | bootstrap 95% CI | sessions ρ > 0 | holds |
+|---|---|---|---|---|---|
+| A2 (governing, ≥ 20 readable units) | 3 (732592105, 754829445, 797828357) | **−0.009** | [−0.277, +0.253] | 1/3 | **no** |
+| A2, ≥ 5 readable (descriptive) | 12 | +0.031 | [−0.142, +0.192] | 6/12 | no |
+
+**Attribution unchanged:** A1, unfolding. A2 comes after A1, so it cannot move the attribution.
+
+**What limits the A2 reading (stated now, not interpreted away).**
+- **Only 3 of 12 sessions reach the legacy ≥ 20 readable units.** The other 9 are underpowered for A2. 221 of 939
+  units are readable (N_min 4,000); 717 read UNDERPOWERED and 1 is VOID (s757216464_u951802070, its own calibration).
+- **The sign-agreement clause cannot pass on 3 sessions as coded.** `decide()` uses agree_min = 9 as an absolute
+  count ("≥ 9 of the sessions readable in A2"). With 3 governing sessions, A2 could not have held, so that clause
+  is inert for A2.
+  - The verdict does not rest on it. A2 also fails on sign (−) and on the CI (it contains 0). A proportional reading
+    (≥ 75%, i.e. 3/3) fails too, at 1/3.
+  - The inert clause is recorded for Will. No amendment is made.
+- **The same subset does not carry the earlier arms either.** On A2's 3 governing sessions (`on_A2_readable_subset`):
+
+  | arm | ρ | CI |
+  |---|---|---|
+  | A0 | +0.289 | [+0.027, +0.545] (3/3 positive) |
+  | A0b | +0.174 | [−0.101, +0.440] |
+  | A1 | +0.053 | [−0.227, +0.339] |
+  | A1r | +0.043 | [−0.238, +0.318] |
+
+  A CI about 0.53 wide on 3 sessions cannot separate A2 from A1. **A2 adds no evidence beyond A1's.**
+- **Labels (descriptive; Amendment 1).** Every readable unit reads REJECT: 221/221, of which 127 have the lattice
+  NOT_EVALUATED and 94 have it computed. So d_GUE is a distance for units that no template accepts.
+- **Secondary partials (descriptive, not deciding), A2 governing:**
+
+  | partial on | ρ |
+  |---|---|
+  | mean rate (primary) | −0.009 |
+  | CV2 | −0.302 |
+  | rate variance across conditions | −0.433 (all 3 sessions negative; one at p = 0.006) |
+  | all three | −0.216 |
+
+  Not interpreted. The across-condition rate variance is the stimulus-driven structure that the A1 caveat says the
+  unfold does not fully remove.

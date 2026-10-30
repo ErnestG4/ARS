@@ -1,0 +1,81 @@
+{
+ "S_binned": [
+  1.373524691722053,
+  1.2864014464160776,
+  1.182257468088805,
+  1.0725421281408434,
+  0.9676172750549658,
+  0.8747055612436434,
+  0.797591712438898,
+  0.737194779761057,
+  0.6923769033738763
+ ],
+ "bins": [
+  [
+   1.55,
+   1.6
+  ],
+  [
+   1.6,
+   1.65
+  ],
+  [
+   1.65,
+   1.7
+  ],
+  [
+   1.7,
+   1.75
+  ],
+  [
+   1.75,
+   1.8
+  ],
+  [
+   1.8,
+   1.85
+  ],
+  [
+   1.85,
+   1.9
+  ],
+  [
+   1.9,
+   1.95
+  ],
+  [
+   1.95,
+   2.0
+  ]
+ ],
+ "counts": [
+  33,
+  34
+ ],
+ "d_GUE": NaN,
+ "f_lo": 1.541087301195172,
+ "label": "UNDERPOWERED",
+ "lattice": "NOT_EVALUATED",
+ "lattice_detail": {
+  "S_int": [
+   1.2771985843482123,
+   0.6722216868114715
+  ],
+  "median": NaN
+ },
+ "lattice_fired": null,
+ "lattice_inert": true,
+ "median_segment_span": 3.244462527283373,
+ "n_min": 4000,
+ "n_qualifying": 67,
+ "n_segments": 2,
+ "readable": false,
+ "unfold": {
+  "conditions": 41,
+  "conditions_refused": {},
+  "segments": 2,
+  "trials_dropped_short": 628,
+  "trials_in": 630
+ },
+ "valid": null
+}

@@ -1,0 +1,35 @@
+{
+ "S_binned": [],
+ "bins": [],
+ "counts": [
+  31,
+  30,
+  30
+ ],
+ "d_GUE": NaN,
+ "f_lo": 2.663188885858589,
+ "label": "UNDERPOWERED",
+ "lattice": "NOT_EVALUATED",
+ "lattice_detail": {
+  "S_int": [
+   0.5797609128551783,
+   0.6381425371564179
+  ],
+  "median": NaN
+ },
+ "lattice_fired": null,
+ "lattice_inert": true,
+ "median_segment_span": 1.877448507895843,
+ "n_min": 4000,
+ "n_qualifying": 91,
+ "n_segments": 3,
+ "readable": false,
+ "unfold": {
+  "conditions": 41,
+  "conditions_refused": {},
+  "segments": 3,
+  "trials_dropped_short": 627,
+  "trials_in": 630
+ },
+ "valid": null
+}

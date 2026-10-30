@@ -43,6 +43,200 @@
   "random_z": -0.0893600348944458,
   "tau2": 0.00530986009494487
  },
+ "on_A2_readable_subset": {
+  "bootstrap": {
+   "B": 10000,
+   "ci": [
+    -0.23776785234207143,
+    0.31824902155823015
+   ],
+   "median": 0.042013831643763794,
+   "n_nan": 0,
+   "seed": 20261023,
+   "sessions": [
+    732592105,
+    754829445,
+    797828357
+   ]
+  },
+  "decision": {
+   "agree_min": 9,
+   "agree_ok": false,
+   "ci_excludes_0": false,
+   "holds": false,
+   "n_agree": 3,
+   "n_sessions_counted": 3,
+   "sign_positive": true
+  },
+  "meta": {
+   "I2": 0.0,
+   "Q": 0.027475716710481796,
+   "fixed_rho": 0.04303894359330581,
+   "fixed_z": 0.043065547572781644,
+   "n_studies": 3,
+   "random_rho": 0.04303894359330581,
+   "random_z": 0.043065547572781644,
+   "tau2": 0.0
+  },
+  "per_session": [
+   {
+    "n_units": 21,
+    "p_partial": 0.9057310711248001,
+    "present": true,
+    "session_id": 732592105,
+    "spearman_partial": 0.02829748419822981
+   },
+   {
+    "n_units": 23,
+    "p_partial": 0.9072945530142262,
+    "present": true,
+    "session_id": 754829445,
+    "spearman_partial": 0.026362191522514417
+   },
+   {
+    "n_units": 23,
+    "p_partial": 0.7470895342690684,
+    "present": true,
+    "session_id": 797828357,
+    "spearman_partial": 0.07291760258213162
+   }
+  ],
+  "statistic": "ks_gue_A1r",
+  "unit_min": 20
+ },
+ "on_A2_readable_subset_ge5": {
+  "bootstrap": {
+   "B": 10000,
+   "ci": [
+    -0.10231335547126899,
+    0.23089851715303233
+   ],
+   "median": 0.06664655659075616,
+   "n_nan": 0,
+   "seed": 20261023,
+   "sessions": [
+    732592105,
+    754312389,
+    791319847,
+    798911424,
+    760693773,
+    754829445,
+    762120172,
+    757216464,
+    797828357,
+    757970808,
+    755434585,
+    762602078
+   ]
+  },
+  "decision": {
+   "agree_min": 9,
+   "agree_ok": false,
+   "ci_excludes_0": false,
+   "holds": false,
+   "n_agree": 7,
+   "n_sessions_counted": 12,
+   "sign_positive": true
+  },
+  "meta": {
+   "I2": 0.0,
+   "Q": 8.71099889252882,
+   "fixed_rho": 0.0698836898816695,
+   "fixed_z": 0.06999778876582959,
+   "n_studies": 12,
+   "random_rho": 0.0698836898816695,
+   "random_z": 0.06999778876582959,
+   "tau2": 0.0
+  },
+  "per_session": [
+   {
+    "n_units": 21,
+    "p_partial": 0.9057310711248001,
+    "present": true,
+    "session_id": 732592105,
+    "spearman_partial": 0.02829748419822981
+   },
+   {
+    "n_units": 17,
+    "p_partial": 0.4619086244326642,
+    "present": true,
+    "session_id": 754312389,
+    "spearman_partial": -0.19816552943903876
+   },
+   {
+    "n_units": 19,
+    "p_partial": 0.08125820477731249,
+    "present": true,
+    "session_id": 791319847,
+    "spearman_partial": 0.42178438487620246
+   },
+   {
+    "n_units": 16,
+    "p_partial": 0.164608480061327,
+    "present": true,
+    "session_id": 798911424,
+    "spearman_partial": 0.3781423808169934
+   },
+   {
+    "n_units": 18,
+    "p_partial": 0.8639736987058908,
+    "present": true,
+    "session_id": 760693773,
+    "spearman_partial": -0.04495412101295441
+   },
+   {
+    "n_units": 23,
+    "p_partial": 0.9072945530142262,
+    "present": true,
+    "session_id": 754829445,
+    "spearman_partial": 0.026362191522514417
+   },
+   {
+    "n_units": 19,
+    "p_partial": 0.3513210036540837,
+    "present": true,
+    "session_id": 762120172,
+    "spearman_partial": -0.23338144670281533
+   },
+   {
+    "n_units": 16,
+    "p_partial": 0.30762091257598057,
+    "present": true,
+    "session_id": 757216464,
+    "spearman_partial": 0.28251414806101804
+   },
+   {
+    "n_units": 23,
+    "p_partial": 0.7470895342690684,
+    "present": true,
+    "session_id": 797828357,
+    "spearman_partial": 0.07291760258213162
+   },
+   {
+    "n_units": 15,
+    "p_partial": 0.2566204181604441,
+    "present": true,
+    "session_id": 757970808,
+    "spearman_partial": 0.3251702577732605
+   },
+   {
+    "n_units": 15,
+    "p_partial": 0.8217377345015211,
+    "present": true,
+    "session_id": 755434585,
+    "spearman_partial": -0.06633551667118852
+   },
+   {
+    "n_units": 19,
+    "p_partial": 0.6839759680044102,
+    "present": true,
+    "session_id": 762602078,
+    "spearman_partial": -0.10308542324404436
+   }
+  ],
+  "statistic": "ks_gue_A1r",
+  "unit_min": 5
+ },
  "per_session": [
   {
    "n_units": 91,
