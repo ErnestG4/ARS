@@ -494,3 +494,37 @@ Implemented in reread/h1/ plus the single engine accessor in item 5. Tests are s
   - 222 qualified units; 37 (16.7%) lose more than 2×, so the floor split does NOT fire.
   - 75 jobs (48 stratum, 27 subset-unit), projected at 456.3 workstation-CPU-h.
 - **pytest:** reread/h1 `81 passed, 8 warnings in 77.61s`. The warnings are fork DeprecationWarnings from the worker test.
+
+## A2 option (b): the verdict-level equivalence check (`a2_verdict_check.py`); built, NOT run
+- **Criteria.** Will's criteria (verbatim) and the caller's operational reading (DECISIONS.md, 2026-10-30) are in the
+  docstring. Constants: AGREE_MIN 0.98, B_FRACTION 0.25, D23 200 splits ≥ 0.95, power m ∈ {2.5, 5, 10, 20, 40}%,
+  200 bootstrap re-draws, seed base 20261053.
+- **Implementation.**
+  - **Classification.** `classify` is the vectorised `verdict.decide(distances_d16(...), radii, lattice=False)`, tested
+    equal to the engine call row by row.
+  - **Integrity.** Every chunk is verified against the manifest. Each assembled calibration used (own and stratum) is
+    recomputed from its chunks and must match to 1e-12, or the run refuses.
+  - **D23.** For each split, a random half-split of the unit's own 2,000 calibration replicates gives two calibrations
+    of 1,000 each, compared on the 12,000 validation replicates. This is conservative: the real comparison is 2,000
+    against 2,000.
+  - **Power.**
+    - P1 scales every bin's variance by (1 + m); P2 multiplies bin b's variance by (1 + m s_b), with s_b = ±1 seeded
+      per unit and template.
+    - The planted change goes into the stratum calibration; its radii are unchanged.
+    - "Detected at ≥ 90%" means the fraction of units whose check fails at the smallest m that flips ≥ 5% of verdicts
+      (median over units) is ≥ 0.90. The median per-unit bootstrap detection is reported beside it.
+- **Selftest** (`--selftest`: a tiny synthetic manifest with 60 calibration and 40 validation rows, its chunks and job
+  calibrations, all in a temporary directory):
+  - Mechanics pass, and all three files are written.
+  - At these sizes the outcome is FAIL and D23 is 0. Halves of 30 calibration rows cannot reproduce a radius; this says
+    nothing at real size.
+  - On a synthetic surrogate at real size (2,000 calibration rows, 3 × 4,000 validation rows, 20 bins, ln S noise 0.03),
+    the D23 pass rate over 200 splits is 1.00 for 3 of 3 seeds. Templates that well separated make that surrogate easy.
+    The real number comes from the run.
+- **Run:** `/home/combust/fmexplorer/bin/python3 reread/h1/a2_verdict_check.py`. It writes
+  `reread/results/H1/A2_calibration/verdict_check/{result.json, power.json, d23.json}` and loads every chunk (about
+  0.4 GB).
+- **Tests:** `tests/test_verdict_check.py` has 7: classify equals decide; identical calibrations PASS; a large planted
+  mismatch FAILS ((B) and (A)); D23 mechanics and determinism; power-sweep mechanics; the selftest end to end; the
+  integrity refusal.
+- **pytest:** reread/h1 `88 passed, 8 warnings in 110.88s`.
