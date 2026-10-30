@@ -1,0 +1,36 @@
+{
+ "outcome": "FAIL",
+ "n_pass": 21,
+ "n_fail": 5,
+ "failing": [
+  "757216464:951801559",
+  "760693773:951788819",
+  "762120172:951870297",
+  "762120172:951871481",
+  "797828357:951091707"
+ ],
+ "skipped": [
+  {
+   "unit": "757216464:951802070",
+   "reason": "own calibration VOID",
+   "job": "s757216464_u951802070_f2c3218b71a"
+  }
+ ],
+ "d23": {
+  "min": 0.995,
+  "median": 1.0,
+  "passed": true
+ },
+ "power": {
+  "P1": {
+   "smallest_m_flipping_5pct": null,
+   "note": "no m in the grid flips >= 5%"
+  },
+  "P2": {
+   "smallest_m_flipping_5pct": 0.4,
+   "fraction_units_failing": 0.9230769230769231,
+   "median_boot_detection": 1.0,
+   "detected_at_90pct": true
+  }
+ }
+}

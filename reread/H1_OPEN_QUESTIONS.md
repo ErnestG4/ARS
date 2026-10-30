@@ -80,3 +80,28 @@ first-wave rule → verify → assemble → A2 read (double read on the workstat
   - (b) Add a committed d_GUE-specific check before reading: in each subset unit, d_GUE under its own calibration
     against the stratum's, with a stated tolerance and power. It is cheap, because the calibrations exist.
   - (c) Re-design for power (more calibration replicates). That is costly.
+
+## 2026-10-30: A2 verdict-level check (option b): FAIL for 5 of 26 subset units, so 5 strata go to per-unit verdict calibration
+`reread/results/H1/A2_calibration/verdict_check/`; the check was committed at 8ea8828 before it ran.
+- **D23:** P(PASS | exactly right), from 200 independent half-splits, minimum 0.995 and median 1.0.
+- **Power:**
+  - A random-sign per-bin variance mismatch (P2) flips ≥ 5% of verdicts first at **m = 40%**, where 92% of units
+    fail the check, so it is detected at ≥ 90%.
+  - A uniform variance scale (P1) flips < 5% even at 40%.
+- **21/26 pass**, most at ratio ≤ 0.16. **5 fail**, which means the real stratum-vs-unit differences exceed the
+  planted 20% random mismatches:
+
+  | stratum | failing unit | class agreement | median \|Δd\| / median distance to the boundary |
+  |---|---|---|---|
+  | 762120172:E1M0 | 951871481 | 72.0% | 1.19 |
+  | 760693773:E0M0 | 951788819 | 92.2% | 0.50 |
+  | 797828357:E1M0 | 951091707 | 98.9% | 0.45 |
+  | 762120172:E0M1 | 951870297 | 98.9% | 0.45 |
+  | 757216464:E1M1 | 951801559 | 96.4% | 0.34 |
+
+- **Per Will's rule, those 5 strata (25 units) go to per-unit calibration for the verdict statistic only.**
+  - Operational reading: d_GUE uses only the GUE template's per-bin means and variances, so "verdict statistic only"
+    means a **GUE-only calibration of 2,000 replicates** per unit.
+  - That is 20 new units (5 subset units already have own calibrations) at about 0.74 CPU-h each, **≈ 15 CPU-h**.
+  - Those units' descriptive labels keep the stratum calibration and are flagged.
+  - The other 43 strata read with their shared calibrations.
