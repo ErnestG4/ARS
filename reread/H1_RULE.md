@@ -192,3 +192,24 @@
   √(SE_unit² + SE_shared²), per template. That false-fails 0.75% per template and 2.2% per unit, so
   **P(≤ 10% fail | exact) ≈ 0.999**.
 - **A2 does not run until Will rules on the agreement criterion.**
+
+## Amendment 4 (2026-10-30, Will): A2 agreement criterion, its power check, and the f_lo rules — committed before A2 reads
+- **Agreement:** |c\*_shared − c\*_unit| ≤ **3 × √(SE_unit² + SE_shared²)** per template (bootstrap SEs, B = 1,000 over
+  each calibration's 2,000 distances).
+  - P(design passes | exactly equivalent) ≈ 0.999 (D23).
+  - The earlier "2 × the unit's SE" rule had P ≈ 0 when exactly right: a D23 failure in the design brief.
+- **Power (committed before A2 reads):** in each validation-subset unit, plant known threshold shifts. Each subset
+  unit's own calibration distances are scaled so its c\* moves by δ · c\*, with δ on a committed grid of 0.5%, 1%, 2%,
+  3%, 5%, 7.5% and 10%. Apply the agreement criterion, with 200 bootstrap re-draws per δ.
+  - Reported: the smallest δ detected at ≥ 90% (per template, median over the subset). This runs after the
+    calibration chunks exist and before any A2 read.
+- **f_lo:**
+  - **Gated (calibrated) readouts** use the **stratum maximum** of its units' floors.
+  - **Descriptive per-unit spectra** go down to each unit's own floor and are labelled **"uncalibrated below the
+    stratum f_lo"**.
+  - The **band lost per unit** is reported as stratum f_lo / unit f_lo.
+  - **If more than a quarter of the units lose more than a factor of 2** (ratio > 2), the strata containing those
+    units are **split by floor once** (at the stratum median of unit floors), before the manifest is built and
+    before reading.
+- **Compute (Will):** the workstation (12) and char (4) carry it. Spot starts extremely low (it is in heavy use by
+  others) and is scaled up only after its other load has eased and a 5-minute re-check confirms it.

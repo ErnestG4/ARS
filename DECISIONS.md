@@ -765,3 +765,16 @@ Filed verbatim:
 > Cost model and first-wave rule apply. Spot’s per-process slowdown is known (2.2× at 48 processes); size the worker count to match.
 > A2 reads under the readout rules already committed in the H1 rule (locking at family level per D18; LATTICE/REJECT not evaluated). Then the mechanistic report.
 > Nothing pushed without Will.
+
+## 2026-10-30 (night): A2 rulings (Will)
+
+Filed verbatim:
+
+> Agreement criterion: |c_shared − c_unit| ≤ 3 × SE of the difference (combining both calibrations’ SEs). Note that the earlier 2 × unit-SE rule had P(pass) ≈ 0 when exactly right (a D23 failure in the design brief).
+> Power: plant known threshold shifts in the subset units and report the smallest mismatch the criterion detects at ≥ 90%. Commit this before A2 reads.
+>
+> f_lo: the stratum maximum, confirmed for all calibrated (gated) readouts.
+> Descriptive per-unit spectra go down to each unit’s own floor, labelled “uncalibrated below the stratum f_lo”.
+> Report the band lost per unit. If more than a quarter of units lose more than a factor of 2 in low-frequency band, split those strata by floor once, before reading.
+>
+> Compute: OK we're going to set a timer for every 30 minutes until 8:30am. We'll do plan #2 where you keep it extremely low at first (it's in heavy use) but watch and see when the current jobs ease up. If you see they've eased, set a separate 5 minute timer and if it's still clear it's all yours. Should happen in the next few hours.
