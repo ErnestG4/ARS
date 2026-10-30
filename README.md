@@ -1,5 +1,10 @@
 # Arithmetic Resonance Spectrometer (ARS)
 
+> **Frozen. See `main`.** This `legacy` branch is the original ARS line as it stood on 2026-10-12
+> (`fe91766`, tagged `legacy-final`). It is kept so that every commit cited in this tree, in `PROVENANCE.md`
+> and by `verify_all.py`, still resolves. It receives no further changes. Current work is on `main` (ARSv2, the
+> rebuilt instrument). The spectral-arithmetic programme continues on the standalone `specarith` branch.
+
 Python implementation of a two-engine point-process classifier built on
 the Farey-rational phase-locked loop framework developed by M. Planat
 and collaborators (FEMTO-ST, 2002–2026).
