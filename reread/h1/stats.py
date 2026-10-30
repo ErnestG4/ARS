@@ -231,7 +231,8 @@ def secondary(df, stat, sessions=CF.SESSIONS):
 
 # ------------------------------------------------------------------------------------------------ mechanistic
 def mechanistic(units, records, readable_only=True):
-    """Segment-averaged binned S (D16 bins) per OSI tercile, terciles assigned within session, then averaged over
+    """Segment-averaged binned S (D16 bins; under a shared calibration the descriptive spectrum to each unit's own floor,
+    Amendment 4) per OSI tercile, terciles assigned within session, then averaged over
     units (equal weight). Also the K(tau) view (tau = f at unit density) and descriptive features: broad low-f excess
     (mean S over bins below 0.2 minus 1) and peaks (bins with S above 1.5x the tercile median and above both
     neighbours). Display only."""
@@ -246,7 +247,8 @@ def mechanistic(units, records, readable_only=True):
             a2 = by.get((int(row["session_id"]), int(row["unit_id"])))
             if not a2 or "S_binned" not in a2 or (readable_only and not a2.get("readable")):
                 continue
-            for (lo, hi), s in zip(a2["bins"], a2["S_binned"]):
+            sp = a2.get("descriptive_spectrum") or dict(bins=a2["bins"], S_binned=a2["S_binned"])   # Amendment 4
+            for (lo, hi), s in zip(sp["bins"], sp["S_binned"]):
                 acc[int(t)].setdefault((round(lo, 10), round(hi, 10)), []).append(s)
     out = {}
     for t, d in acc.items():

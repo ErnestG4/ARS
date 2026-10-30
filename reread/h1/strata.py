@@ -112,3 +112,47 @@ def subsets(units, n_min):
     q = qualified(units, n_min)
     return {sid: draw_subset([u["unit_id"] for u in q if u["session_id"] == sid], sid)
             for sid in sorted({u["session_id"] for u in q})}
+
+
+# ------------------------------------------------------------------------------------- Amendment 4: band loss
+BAND_LOSS_MAX = 2.0            # a unit "loses more than a factor of 2" when stratum f_lo / unit f_lo > 2
+BAND_LOSS_FRACTION = 0.25      # split by floor once if MORE than a quarter of the units do
+
+
+def band_loss(units, st):
+    """Per unit: stratum f_lo / unit f_lo (the band lost to the shared calibration), per stratum, and the fraction of
+    units with a ratio above 2."""
+    by = {(u["session_id"], u["unit_id"]): u for u in units}
+    per_unit, per_stratum = {}, {}
+    for sid, ss in st.items():
+        for lab, d in ss.items():
+            r = [d["f_lo"] / by[(sid, u)]["f_lo_unit"] for u in d["members"]]
+            for u, x in zip(d["members"], r):
+                per_unit[f"{sid}:{u}"] = dict(stratum=lab, f_lo_unit=by[(sid, u)]["f_lo_unit"], f_lo_stratum=d["f_lo"],
+                                              ratio=x)
+            per_stratum[f"{sid}:{lab}"] = dict(f_lo=d["f_lo"], n=len(r), ratio_max=max(r), ratio_median=float(np.median(r)),
+                                               n_ratio_gt2=int(sum(x > BAND_LOSS_MAX for x in r)))
+    n = len(per_unit)
+    k = sum(v["ratio"] > BAND_LOSS_MAX for v in per_unit.values())
+    return dict(per_unit=per_unit, per_stratum=per_stratum, n_units=n, n_ratio_gt2=k, fraction_ratio_gt2=k / max(n, 1))
+
+
+def split_by_floor(units, st):
+    """Amendment 4: split once, by floor, every stratum holding a unit with ratio > 2, at the stratum median of unit
+    floors (f0 = floor <= median, f1 = above). New medoids and f_lo per sub-stratum; empty halves dropped."""
+    by = {(u["session_id"], u["unit_id"]): u for u in units}
+    out = {}
+    for sid, ss in st.items():
+        out[sid] = {}
+        for lab, d in ss.items():
+            mem = [by[(sid, u)] for u in d["members"]]
+            if not any(d["f_lo"] / u["f_lo_unit"] > BAND_LOSS_MAX for u in mem):
+                out[sid][lab] = d
+                continue
+            med = float(np.median([u["f_lo_unit"] for u in mem]))
+            for h, sel in (("f0", [u for u in mem if u["f_lo_unit"] <= med]), ("f1", [u for u in mem if u["f_lo_unit"] > med])):
+                if sel:
+                    out[sid][f"{lab}.{h}"] = dict(members=[u["unit_id"] for u in sel], medoid=medoid(sel)["unit_id"],
+                                                  f_lo=stratum_f_lo(sel), e_median=d["e_median"], m_median=d["m_median"],
+                                                  split_from=lab, floor_median=med)
+    return out

@@ -465,3 +465,32 @@ Implemented in reread/h1/ plus the single engine accessor in item 5. Tests are s
   neutralise the cap; without that, the pytest process itself was capped at 3 GB and a later test hit a MemoryError.
 - **pytest:** reread/h1 `76 passed, 6 warnings in 77.58s`. The warnings are fork-in-a-multithreaded-process
   DeprecationWarnings from the worker test.
+
+## Amendment 4 (72a53b4): code side
+- **Agreement mode.** `diff_3se` is the default in `a2_assemble.assemble`, `power_check` and the CLI.
+  `will_2se_unit` stays selectable, for the record only.
+- **`--build` band loss and floor split** (`strata.band_loss`, `strata.split_by_floor`).
+  - For each unit: stratum f_lo / unit f_lo. Also reported: the per-stratum max and median, and the fraction of units
+    with a ratio above 2.
+  - If that fraction is MORE than 0.25, every stratum holding such a unit is split once, at the stratum median of unit
+    floors (f0 = floor ≤ median, f1 = above). Each sub-stratum gets a new medoid and f_lo, and empty halves are
+    dropped. The validation subset is unchanged; its units go to their new sub-stratum.
+  - `--build` writes the manifest plus `<out stem>_band_loss.json` (before and after the split, and whether it fired),
+    and prints the job count and the cost projection in workstation-equivalent CPU-h.
+- **Power check** (`a2_assemble.power_check`). It runs inside the assembly once the chunks exist, before any read, and
+  writes `power.json` (round 1) and `power_round<r>.json`.
+  - For each subset unit and template, 200 bootstrap re-draws of both calibrations (calibrate_d16 re-run each time).
+  - The unit's radius and SE are scaled by (1 + δ) for δ in {0.5, 1, 2, 3, 5, 7.5, 10}%. Detection means diff_3se
+    fails.
+  - Reported: the detection rate per δ (plus a δ = 0 baseline), the smallest δ detected at ≥ 90% per unit, and the
+    median over the subset per template (a unit with no δ reaching 90% counts as +∞).
+- **A2 read** (`arms.arm_a2` with `f_lo_cal`).
+  - Gated readouts use only the stratum-f_lo bins: binned S, distances, d_GUE and the label. The lattice detector reads
+    its own fixed band [0.5, 2), as before.
+  - `descriptive_spectrum` holds binned S down to the unit's own floor, with each bin labelled
+    "uncalibrated below the stratum f_lo" or "calibrated", and the band-loss ratio.
+  - The mechanistic report uses the descriptive spectrum where present.
+- **Smoke run of `build()` on the committed structures.json** (in memory, nothing written):
+  - 222 qualified units; 37 (16.7%) lose more than 2×, so the floor split does NOT fire.
+  - 75 jobs (48 stratum, 27 subset-unit), projected at 456.3 workstation-CPU-h.
+- **pytest:** reread/h1 `81 passed, 8 warnings in 77.61s`. The warnings are fork DeprecationWarnings from the worker test.

@@ -185,6 +185,14 @@ def arm_a2(trials, labels, session_id, unit_id, n_min, d30_fallback, n_cal=None,
                        lattice="NOT_EVALUATED", lattice_fired=None)
             return out
         f_lo = max(float(f_lo_cal), f_lo)
+        # Amendment 4: the DESCRIPTIVE spectrum goes down to the unit's own floor; bins below the stratum f_lo are
+        # labelled, and nothing gated (distances, d_GUE, label, lattice) reads them.
+        dbins, dSb = nmin.seg_binned(segs, out["f_lo_unit"])
+        out["descriptive_spectrum"] = dict(
+            f_lo_unit=out["f_lo_unit"], f_lo_stratum=float(f_lo_cal),
+            bins=[[float(a), float(b)] for a, b in dbins], S_binned=dSb.tolist(),
+            band=["uncalibrated below the stratum f_lo" if a < f_lo_cal else "calibrated" for a, b in dbins],
+            band_loss_ratio=float(f_lo_cal) / out["f_lo_unit"])
     bins, Sb = nmin.seg_binned(segs, f_lo)
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", RuntimeWarning)          # the inert case is recorded below, not hidden

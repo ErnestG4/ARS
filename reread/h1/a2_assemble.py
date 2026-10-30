@@ -7,10 +7,16 @@ validation rule: the acceptance of the 4,000 validation rows (d_T <= c*) must be
 >= 0.975, or that calibration is VOID. SE(c*) is a bootstrap over the 2,000 calibration replicates (B = 1,000; each
 resample re-runs calibrate_d16).
 
-AGREEMENT of each validation-subset unit's own calibration with its stratum's, per template. The mode is a REQUIRED
-parameter, because Will has not ruled:
-  will_2se_unit  |c*_shared - c*_unit| <= 2 SE_unit                          (Amendment 3 as written; D23 fails)
-  diff_3se       |c*_shared - c*_unit| <= 3 sqrt(SE_unit^2 + SE_shared^2)   (the proposed compliant variant)
+AGREEMENT of each validation-subset unit's own calibration with its stratum's, per template:
+  diff_3se       |c*_shared - c*_unit| <= 3 sqrt(SE_unit^2 + SE_shared^2)   (RULED, Amendment 4; the default)
+  will_2se_unit  |c*_shared - c*_unit| <= 2 SE_unit                          (Amendment 3 as written; D23 fails;
+                                                                             selectable for the record only)
+POWER (Amendment 4), computed once the calibration chunks exist and before any read, and written to DIR/power.json.
+For each subset unit and template, the unit's own calibration radius is shifted by delta (c* -> (1 + delta) c*, by
+scaling its calibration distances), for delta in {0.5, 1, 2, 3, 5, 7.5, 10}%. In each of 200 bootstrap re-draws
+(both calibrations' rows resampled; calibrate_d16 re-run), detection means the agreement criterion fails. Reported:
+the detection rate per delta, and the smallest delta detected at >= 90%, per template, as the median over the
+subset. A delta = 0 baseline (the actual shared-vs-own difference) is reported alongside.
 A unit agrees iff all three templates agree.
 
 Rounds:
@@ -42,6 +48,11 @@ from engine import verdict  # noqa: E402
 # ------------------------------------------------------------------------------------------------- per calibration
 def radius_boot_se(rows, bins, template, B=CF.AGREE_B, seed=None, chunk=50):
     """sd of c* over B bootstrap resamples of the calibration rows (calibrate_d16 re-run on each resample)."""
+    return float(radius_boot(rows, bins, template, B, seed, chunk).std(ddof=1))
+
+
+def radius_boot(rows, bins, template, B, seed=None, chunk=50):
+    """B bootstrap radii c*_b (calibrate_d16 re-run on each resample of the calibration rows)."""
     L = np.log(np.asarray(rows, float)) - np.log(verdict.template_bins(bins)[template])[None, :]
     n = L.shape[0]
     g = np.random.default_rng(seed)
@@ -52,7 +63,7 @@ def radius_boot_se(rows, bins, template, B=CF.AGREE_B, seed=None, chunk=50):
         v = Ls.var(axis=1, ddof=1)
         dmax = np.max(Ls ** 2 / v[:, None, :], axis=2)
         out.append(np.quantile(dmax, 0.99, axis=1))
-    return float(np.concatenate(out).std(ddof=1))
+    return np.concatenate(out)
 
 
 def calibration(cal_rows, val_rows, bins, template, boot_seed, B=CF.AGREE_B):
@@ -82,6 +93,45 @@ def job_calibrations(man, idx, jid, B=CF.AGREE_B):
                 valid=all(v["validation"]["passed"] for v in out.values()))
 
 
+def cal_rows(man, idx, jid, template):
+    return np.concatenate([idx[(jid, template, "cal", r0)]["rows"] for r0 in range(0, man["n_cal"], man["chunk"])])
+
+
+POWER_GRID = (0.005, 0.01, 0.02, 0.03, 0.05, 0.075, 0.10)
+
+
+def power_check(man, idx, cals, pairs, mode="diff_3se", draws=200, grid=POWER_GRID):
+    """pairs: {"<session>:<unit>": (shared job id, own job id)} over the validation subset. Returns the power record."""
+    per_unit = {}
+    for key, (sj, uj) in sorted(pairs.items()):
+        bins = [tuple(b) for b in cals[sj]["bins"]]
+        rows_t = {}
+        for t in man["templates"]:
+            seed = [CF.A2_SEED, 9, J.zlib.crc32(f"power|{key}|{t}".encode())]
+            g = np.random.default_rng(seed)
+            rs = radius_boot(cal_rows(man, idx, sj, t), bins, t, draws, int(g.integers(1 << 62)))
+            ru = radius_boot(cal_rows(man, idx, uj, t), bins, t, draws, int(g.integers(1 << 62)))
+            se_s, se_u = cals[sj]["templates"][t]["se"], cals[uj]["templates"][t]["se"]
+            rate = {}
+            for dlt in (0.0,) + tuple(grid):
+                cu, su = (1 + dlt) * ru, (1 + dlt) * se_u          # scaling the distances scales c* and its SE
+                tol = (2 * su if mode == "will_2se_unit" else 3 * np.hypot(se_s, su))
+                rate[repr(dlt)] = float(np.mean(np.abs(rs - cu) > tol))
+            hit = [d for d in grid if rate[repr(d)] >= 0.9]
+            rows_t[t] = dict(detection_rate=rate, smallest_delta_90=min(hit) if hit else None)
+        per_unit[key] = rows_t
+    summ = {}
+    for t in man["templates"]:
+        v = [per_unit[k][t]["smallest_delta_90"] for k in per_unit]
+        vv = np.array([np.inf if x is None else x for x in v])
+        med = float(np.median(vv)) if vv.size else None
+        summ[t] = dict(median_smallest_delta_90=(None if med is None or not np.isfinite(med) else med),
+                       n_units=len(v), n_never_90pct=int(sum(x is None for x in v)),
+                       median_detection_rate={repr(d): float(np.median([per_unit[k][t]["detection_rate"][repr(d)]
+                                                                        for k in per_unit])) for d in (0.0,) + grid})
+    return dict(mode=mode, draws=draws, grid=list(grid), per_template=summ, per_unit=per_unit)
+
+
 # ------------------------------------------------------------------------------------------------------ agreement
 def agrees(shared, own, mode):
     if mode not in CF.AGREE_MODES:
@@ -100,7 +150,7 @@ def missing(man, idx):
     return [t for t in J.tasks(man) if (t[0], t[1], t[2], t[3]) not in idx]
 
 
-def assemble(man, chunks, structures, mode, out, B=CF.AGREE_B):
+def assemble(man, chunks, structures, mode="diff_3se", out=None, B=CF.AGREE_B, power_draws=200):
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     idx = J.verify(man, chunks, load_rows=True)
@@ -128,10 +178,17 @@ def assemble(man, chunks, structures, mode, out, B=CF.AGREE_B):
                 continue
             sj, uj = J.stratum_job_id(sid, lab), J.unit_job_id(sid, uid, st[sid][lab]["f_lo"])
             checks[f"{sid}:{uid}"] = dict(stratum=lab, **agrees(cals[sj], cals[uj], mode))
+    pairs = {k: (J.stratum_job_id(int(k.split(":")[0]), v["stratum"]),
+                 J.unit_job_id(int(k.split(":")[0]), int(k.split(":")[1]), st[int(k.split(":")[0])][v["stratum"]]["f_lo"]))
+             for k, v in checks.items()}
+    power = power_check(man, idx, cals, pairs, mode, power_draws)
+    (out / f"power_round{max(rounds)}.json").write_text(json.dumps(power, indent=1, sort_keys=True) + "\n")
+    if max(rounds) == 1:
+        (out / "power.json").write_text(json.dumps(power, indent=1, sort_keys=True) + "\n")
     failing = {(int(k.split(":")[0]), v["stratum"]) for k, v in checks.items() if not v["passed"]}
     n_sub = sum(len(v) for v in sub.values())
     frac = sum(not v["passed"] for v in checks.values()) / max(n_sub, 1)
-    rec = dict(mode=mode, round=max(rounds), subset_units=n_sub, disagreeing=sorted(k for k, v in checks.items()
+    rec = dict(mode=mode, round=max(rounds), subset_units=n_sub, power=power["per_template"], disagreeing=sorted(k for k, v in checks.items()
                                                                                        if not v["passed"]),
                fraction_disagreeing=frac, checks=checks)
     new_jobs = {}
@@ -214,7 +271,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--jobs", required=True)
     ap.add_argument("--structures", required=True)
-    ap.add_argument("--agree-mode", required=True, choices=CF.AGREE_MODES)
+    ap.add_argument("--agree-mode", default="diff_3se", choices=CF.AGREE_MODES,
+                    help="diff_3se is ruled (Amendment 4); will_2se_unit only for the record")
     ap.add_argument("--out", required=True)
     ap.add_argument("--chunks", default=str(J.DEFAULT_CHUNKS))
     a = ap.parse_args()

@@ -78,7 +78,7 @@ def test_unit_structure_from_trials_in_stimulus_order():
 
 # ------------------------------------------------------------------------------------------------ manifest, chunks
 def _tiny_manifest(units, n=4, chunk=2, model=None):
-    man = J.build(units, 4000, n_cal=n, n_val=n, chunk=chunk,
+    man, _ = J.build(units, 4000, n_cal=n, n_val=n, chunk=chunk,
                   cost_model=dict(per_replicate_s=model or CF.COST_MODEL_S, machine_factor=CF.MACHINE_FACTOR,
                                   max_ratio=1.25))
     return man
@@ -274,3 +274,88 @@ def test_weighted_shares_partition_the_tasks():
     assert sorted(sum(parts, [])) == t and sum(map(len, parts)) == 100
     with pytest.raises(ValueError):
         J.share_of(t, "37/37")
+
+
+# --------------------------------------------------------------------------------------------- Amendment 4
+def _floor_units(step):
+    """One session, 20 qualified units; every `step`-th unit (0 = none) has a floor far below the others, so most
+    strata mix far and near floors."""
+    out = []
+    for i in range(20):
+        far = bool(step) and i % step == 0
+        out.append(_u(1, 100 + i, 4000 + 37 * i, [10, 10 + (i % 7), 10 - (i % 5)],
+                      f_lo=(0.06 if far else 0.15) + 0.001 * i))
+    return out
+
+
+def test_band_loss_report_and_floor_split():
+    for step, fired in ((5, False), (2, True)):
+        units = _floor_units(step)
+        man, loss = J.build(units, 4000)
+        assert loss["split_fired"] is fired and man["band_loss_summary"]["split_fired"] is fired
+        b = loss["before_split"]
+        assert b["n_units"] == 20 and set(b["per_unit"]) == {f"1:{100 + i}" for i in range(20)}
+        assert all(v["ratio"] >= 1 for v in b["per_unit"].values())
+        if fired:
+            assert b["fraction_ratio_gt2"] > 0.25
+            assert any(".f0" in l or ".f1" in l for l in man["strata"][1])
+            assert loss["after_split"]["fraction_ratio_gt2"] < b["fraction_ratio_gt2"]
+            for lab, d in man["strata"][1].items():               # new medoids and f_lo per sub-stratum
+                assert d["medoid"] in d["members"]
+                assert d["f_lo"] == max(u["f_lo_unit"] for u in units if u["unit_id"] in d["members"])
+        else:
+            assert b["fraction_ratio_gt2"] <= 0.25 and not any("." in l for l in man["strata"][1])
+        assert man["subsets"] == strata.subsets(units, 4000)      # the subset never changes
+        for uid in man["subsets"][1]:                             # its unit jobs sit in the (sub)stratum's f_lo
+            lab = next(l for l, d in man["strata"][1].items() if uid in d["members"])
+            assert J.unit_job_id(1, uid, man["strata"][1][lab]["f_lo"]) in man["jobs"]
+
+
+def test_projected_cost():
+    man, _ = J.build(_floor_units(0), 4000)
+    want = len(man["jobs"]) * (0.99 + 1.33 + 1.33) * 6000 / 3600
+    assert J.projected_cpu_h(man) == pytest.approx(want)
+
+
+def test_default_agreement_mode_is_the_ruled_one():
+    import inspect
+    assert inspect.signature(AS.assemble).parameters["mode"].default == "diff_3se"
+    assert inspect.signature(AS.power_check).parameters["mode"].default == "diff_3se"
+
+
+def test_power_check_detects_planted_shifts():
+    g = np.random.default_rng(3)
+    bins = [(0.15 + 0.05 * i, 0.2 + 0.05 * i) for i in range(10)]
+    T = verdict.template_bins(bins)["GUE"]
+    man = dict(templates=["GUE"], n_cal=2000, n_val=40, chunk=1000)
+    idx, cals = {}, {}
+    for jid in ("s1_E0M0", "s1_u5_fX"):
+        rows = T * g.lognormal(0, 0.03, (2000, 10))
+        for r0 in (0, 1000):
+            idx[(jid, "GUE", "cal", r0)] = dict(rows=rows[r0:r0 + 1000])
+        val = T * g.lognormal(0, 0.03, (40, 10))
+        cals[jid] = dict(bins=[list(b) for b in bins], templates={"GUE": AS.calibration(rows, val, bins, "GUE", 1, B=200)})
+    p = AS.power_check(man, idx, cals, {"1:5": ("s1_E0M0", "s1_u5_fX")}, draws=200,
+                       grid=(0.005, 0.02, 0.05, 0.10, 0.25, 0.5))
+    r = p["per_unit"]["1:5"]["GUE"]["detection_rate"]
+    assert r["0.0"] <= 0.2 and r["0.5"] >= 0.9 and r["0.5"] >= r["0.02"]
+    assert p["per_unit"]["1:5"]["GUE"]["smallest_delta_90"] is not None
+    assert p["per_template"]["GUE"]["median_smallest_delta_90"] == p["per_unit"]["1:5"]["GUE"]["smallest_delta_90"]
+
+
+def test_descriptive_spectrum_below_the_stratum_floor():
+    p = synth.presentation_table(n_rep=3, n_blank=4)
+    tr, lab, _ = data.presentation_trials(synth.gue_unit(p, np.random.default_rng(3), per_pres=60), p)
+    own = arms.arm_a2(tr, lab, 1, 2, n_min=10 ** 9, d30_fallback=False)["f_lo"]
+    f_lo = own * 2.5
+    bins = verdict.band_bins_d16(f_lo)
+    entry = dict(source_job="s1_E0M0", f_lo=f_lo, bins=[list(b) for b in bins],
+                 templates={t: dict(v=[1.0] * len(bins), radius=1e9, n=10, validation=dict(passed=True))
+                            for t in CF.CAL_TEMPLATES})
+    a2 = arms.arm_a2(tr, lab, 1, 2, n_min=1000, d30_fallback=False, calibrate_fn=AS.calibrate_fn_from({"1:2": entry}),
+                     f_lo_cal=f_lo)
+    d = a2["descriptive_spectrum"]
+    assert a2["bins"][0][0] >= f_lo - 1e-12                          # gated readouts: stratum f_lo bins only
+    assert d["bins"][0][0] < f_lo and d["band_loss_ratio"] == pytest.approx(2.5)
+    assert all((lab_ == "uncalibrated below the stratum f_lo") == (b[0] < f_lo) for b, lab_ in zip(d["bins"], d["band"]))
+    assert "uncalibrated below the stratum f_lo" in d["band"] and d["band"][-1] == "calibrated"

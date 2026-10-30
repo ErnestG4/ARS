@@ -93,6 +93,13 @@ def build(structures, n_min, n_cal=None, n_val=None, chunk=None, cost_model=None
     by = {(u["session_id"], u["unit_id"]): u for u in structures}
     st = strata.assign(structures, n_min)
     sub = strata.subsets(structures, n_min)
+    # Amendment 4: band lost per unit; split by floor once if more than a quarter of the units lose more than 2x
+    loss0 = strata.band_loss(structures, st)
+    fired = loss0["fraction_ratio_gt2"] > strata.BAND_LOSS_FRACTION
+    if fired:
+        st = strata.split_by_floor(structures, st)
+    loss = dict(before_split=loss0, split_fired=bool(fired),
+                after_split=strata.band_loss(structures, st) if fired else None)
     jobs = {}
     for sid, ss in st.items():
         for lab, d in ss.items():
@@ -107,7 +114,19 @@ def build(structures, n_min, n_cal=None, n_val=None, chunk=None, cost_model=None
                 chunk=int(chunk or CF.CHUNK_REPS), seed_base=CF.A2_SEED, templates=list(CF.CAL_TEMPLATES),
                 cost_model=cost_model or dict(per_replicate_s=CF.COST_MODEL_S, machine_factor=CF.MACHINE_FACTOR,
                                               max_ratio=CF.FIRST_WAVE_MAX_RATIO),
-                strata=st, subsets=sub, jobs=jobs, rounds=[1])
+                strata=st, subsets=sub, jobs=jobs, rounds=[1], band_loss_summary=dict(
+                    split_fired=loss["split_fired"], before=_loss_head(loss0),
+                    after=_loss_head(loss["after_split"]) if fired else None)), loss
+
+
+def _loss_head(l):
+    return {k: l[k] for k in ("n_units", "n_ratio_gt2", "fraction_ratio_gt2")}
+
+
+def projected_cpu_h(man, machine="workstation"):
+    """Cost-model projection in workstation-equivalent CPU-hours (COST_MODEL_S x replicates; machine factor 1)."""
+    per_job = sum(man["cost_model"]["per_replicate_s"][t] for t in man["templates"]) * (man["n_cal"] + man["n_val"])
+    return len(man["jobs"]) * per_job * man["cost_model"]["machine_factor"][machine] / 3600
 
 
 def tasks(man):
@@ -358,13 +377,20 @@ def main():
         return prepare(a.out)
     if a.build:
         st = json.loads(Path(a.structures).read_text())["units"]
-        man = build(st, CF.read_nmin())
+        man, loss = build(st, CF.read_nmin())
         from reread.h1 import arms
         d23 = arms.d23_check()
         man["d23_validation"] = dict(d23, n_calibrations=len(man["jobs"]),
                                      expected_void_calibrations=len(man["jobs"]) * (1 - d23["p_three_templates"]))
-        Path(a.out).write_text(json.dumps(man, indent=1) + "\n")
-        print(json.dumps(dict(jobs=len(man["jobs"]), chunks=len(tasks(man)), d23=man["d23_validation"]), indent=1))
+        out = Path(a.out)
+        loss_p = out.with_name(out.stem + "_band_loss.json")
+        man["band_loss_report"] = loss_p.name
+        out.write_text(json.dumps(man, indent=1) + "\n")
+        loss_p.write_text(json.dumps(loss, indent=1) + "\n")
+        n_kind = {k: sum(j["kind"] == k for j in man["jobs"].values()) for k in ("stratum", "unit")}
+        print(json.dumps(dict(jobs=len(man["jobs"]), by_kind=n_kind, chunks=len(tasks(man)),
+                              projected_workstation_cpu_h=projected_cpu_h(man), band_loss=man["band_loss_summary"],
+                              band_loss_report=str(loss_p), d23=man["d23_validation"]), indent=1))
         return 0
     man = json.loads(Path(a.jobs).read_text())
     if a.worker:
