@@ -778,3 +778,29 @@ Filed verbatim:
 > Report the band lost per unit. If more than a quarter of units lose more than a factor of 2 in low-frequency band, split those strata by floor once, before reading.
 >
 > Compute: OK we're going to set a timer for every 30 minutes until 8:30am. We'll do plan #2 where you keep it extremely low at first (it's in heavy use) but watch and see when the current jobs ease up. If you see they've eased, set a separate 5 minute timer and if it's still clear it's all yours. Should happen in the next few hours.
+
+## 2026-10-30: A2 option (b), the verdict-level equivalence check (Will)
+
+Filed verbatim:
+
+> A2: option (b), the verdict-level equivalence check. Synthetic only, committed before running.
+>
+> Data: each subset unit’s existing validation replicates (schedule-locked synthetic trains). Use no real spikes; doing so would be part of A2’s read.
+> Statistics: for each replicate, the distance to GUE and the verdict class under the unit’s own calibration and under its stratum’s.
+> Criteria (fixed now):
+> verdict-class agreement ≥ 98% per subset unit;
+> the median absolute difference in distance ≤ 0.25 of the median distance from the decision boundary.
+> Power: plant per-bin variance mismatches of known size (for example 5%, 10%, 20%). Report the smallest mismatch that flips ≥ 5% of verdicts, and confirm the check detects that size at ≥ 90%. Check the D23 pass probability when exactly right (≥ 0.95).
+> If it passes, read A2 with the shared calibrations. If it fails, report it; affected strata go to per-unit calibration for the verdict statistic only.
+> Record the radius-check limit: it resolves mismatches of only 15–20%, and it governs descriptive labels only.
+> Nothing pushed without Will.
+
+**Operational reading:**
+- "Validation replicates" are each subset unit's existing 4,000 × 3 template validation trains: per-segment Poisson,
+  GOE and GUE on the unit's own segment structure, in the session's actual stimulus order. Their binned S is
+  already in the calibration chunks. No real spikes are read.
+- Both calibrations use the same (stratum-f_lo) bins.
+- The verdict class is the D18 label from decide() with the lattice NOT_EVALUATED, as in A2.
+- The decision boundary for d_GUE is the GUE acceptance radius, so "distance from the boundary" is |d_GUE − r_GUE|.
+- **The radius-check limit is recorded:** the c\* agreement check resolves mismatches of only about 15–20%, and it
+  governs descriptive labels only.
