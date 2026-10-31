@@ -1,0 +1,245 @@
+"""Statistics of the mechanistic report (reread/H1_MECH_RULE.md §1-§3). Pure functions: no clock, no file IO.
+
+F1  z_b = (ln S̄_b − m_b) / s_b (m_b, s_b: the stratum's Poisson CALIBRATION mean and SD, ddof 1); B = mean of z over
+    the lowest 6 bins; fires iff B > c_B and z_b > 0 in >= 5 of those 6.
+F2  j = round(2W / 0.05), W = 6 / T_seg; p_b = min(z_b − z_{b−j}, z_b − z_{b+j}) over the testable bins (b ± j inside
+    the band); P = max p_b, reported with its argmax bin; fires iff P > c_P. No testable bin: unreadable, never absent.
+F3  C(f) = ln S(f) − median ln S(controls) at each named line, physical mode, λ̂_LOO Jarvis–Mitra subtraction (display).
+F4  contrast_profile(physical, f_base, f_max 2, rate λ̂_LOO, protocol lines) then lock_readout (fundamental UNVALIDATED).
+F5  segment-averaged physical S(f), one segment per presentation, K = 5, per-presentation λ̂_LOO (display, uncalibrated).
+Gates: threshold = q99.5 of the calibration values; a validation row passes iff k/n <= 1.5% and Wilson 99% upper
+<= 0.02 (gates/power.wilson_hi).
+"""
+from decimal import Decimal
+from fractions import Fraction
+from math import floor
+
+import numpy as np
+
+from engine import contrast, farey, sf, unfold
+from engine.sf import EngineRefusal
+from reread.h1.mech import config as CF
+import negatives as Ng  # noqa: E402
+import power  # noqa: E402  (gates/power.py)
+
+
+# ------------------------------------------------------------------------------------------------- intervals
+def wilson(k, n, z):
+    if n == 0:
+        return (float("nan"), float("nan"))
+    p = k / n
+    c = (p + z * z / (2 * n)) / (1 + z * z / n)
+    h = z * np.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / (1 + z * z / n)
+    return (float(c - h), float(c + h))
+
+
+def gate_row(k, n):
+    """The D22/D25 validation rule on k exceedances in n."""
+    hi = float(power.wilson_hi(k, n)) if n else float("nan")
+    ok = bool(n > 0 and k / n <= CF.RATE_MAX and hi <= CF.WILSON99_MAX)
+    return dict(exceed=int(k), n=int(n), rate=(k / n if n else float("nan")), wilson99_hi=hi, passed=ok,
+                outcome="PASS" if ok else "FAIL")
+
+
+def threshold(values):
+    """q99.5 of the calibration values (numpy's default linear quantile, as gates/g2_lock_d22)."""
+    v = np.asarray(values, float)
+    if v.size == 0 or np.isnan(v).any():
+        raise ValueError("no calibration values, or a NaN (refused) among them")
+    if np.all(np.isfinite(v)):
+        return float(np.quantile(v, CF.Q))
+    # F4: max_Ch = -inf for a read with nothing testable. numpy interpolates -inf - -inf = nan there; take the order
+    # statistic instead (the upper of the two the linear rule interpolates between; BUILD_NOTES I14). Finite inputs
+    # never reach this line, so every finite threshold is numpy's, as in gates/g2_lock_d22.
+    s = np.sort(v)
+    pos = CF.Q * (s.size - 1)
+    lo, hi = int(np.floor(pos)), int(np.ceil(pos))
+    if np.isfinite(s[lo]) and np.isfinite(s[hi]):
+        return float(s[lo] + (s[hi] - s[lo]) * (pos - lo))
+    return float(s[hi])
+
+
+def proportion(k, n):
+    lo, hi = wilson(k, n, CF.Z95)
+    return dict(k=int(k), n=int(n), p=(k / n if n else float("nan")), wilson95=[lo, hi])
+
+
+# --------------------------------------------------------------------------------------------------- F1 / F2
+def calibration_moments(cal_rows):
+    L = np.log(np.asarray(cal_rows, float))
+    return L.mean(axis=0), L.std(axis=0, ddof=1)
+
+
+def zscores(rows, m, s):
+    return (np.log(np.asarray(rows, float)) - m) / s
+
+
+def f1_stat(z):
+    """B and the positive-bin count over the low band, per row. Fewer than 6 bins: unreadable (ValueError)."""
+    z = np.atleast_2d(np.asarray(z, float))
+    if z.shape[1] < CF.LOW_BAND_BINS:
+        raise ValueError(f"{z.shape[1]} bins < the low band's {CF.LOW_BAND_BINS}: F1 unreadable")
+    lb = z[:, :CF.LOW_BAND_BINS]
+    return lb.mean(axis=1), (lb > 0).sum(axis=1)
+
+
+def f1_fires(B, npos, c_B):
+    return (np.asarray(B) > c_B) & (np.asarray(npos) >= CF.LOW_BAND_MIN_POS)
+
+
+def f2_offset(T_seg):
+    """j = round(2W / 0.05) with W = 6 / T_seg, rounded half up (no stratum sits on a half; BUILD_NOTES I5)."""
+    W = CF.W_NUM / float(T_seg)
+    return int(floor(2 * W / CF.BIN + 0.5))
+
+
+def f2_testable(n_bins, j):
+    return list(range(j, n_bins - j)) if j >= 1 else []
+
+
+def f2_stat(z, j):
+    """(P, argmax bin index) per row; (None, None) when no bin is testable (unreadable, not absent)."""
+    z = np.atleast_2d(np.asarray(z, float))
+    tb = f2_testable(z.shape[1], j)
+    if not tb:
+        return None, None
+    b = np.array(tb)
+    p = np.minimum(z[:, b] - z[:, b - j], z[:, b] - z[:, b + j])
+    a = np.argmax(p, axis=1)
+    return p[np.arange(p.shape[0]), a], b[a]
+
+
+def f2_fires(P, c_P):
+    return np.asarray(P) > c_P
+
+
+def bin_centres(bins):
+    return [0.5 * (float(a) + float(b)) for a, b in bins]
+
+
+def nearest_testable(bins, testable, target):
+    """The testable bin whose centre is nearest `target`; an exact tie goes to the LOWER centre (BUILD_NOTES Q4:
+    every target 0.8, 1.1, 1.4 sits exactly on a bin edge, so this rule decides f_p)."""
+    if not testable:
+        return None
+    cen = bin_centres(bins)
+    t = Decimal(repr(float(target)))
+    key = lambda b: (abs(Decimal(repr(round(cen[b], 10))) - t), cen[b])  # noqa: E731
+    return min(testable, key=key)
+
+
+def size90(sizes, rates):
+    for s, r in sorted(zip(sizes, rates)):
+        if r >= CF.POWER_LEVEL:
+            return s
+    return None
+
+
+# ------------------------------------------------------------------------------------------------------- F4
+def lam_loo(tab, t):
+    return Ng.lam_loo_grid(tab.sc, t, CF.F_MAX)
+
+
+def profile_loo(t, tab):
+    """Arm (ii), exactly as gates/g2_lock_d22.task reads its 'loo' family."""
+    sc = tab.sc
+    return contrast.contrast_profile(t, "physical", f_base=sc["f_base"], f_max=CF.F_MAX, rate=Ng.lam_loo_grid(sc, t, CF.F_MAX),
+                                     protocol_lines=tab.lines)
+
+
+def profile_const(t, tab):
+    """D22's Poisson / gamma(4) families: constant-rate read (gates/g2_lock_d22.task, the non-loo branch)."""
+    sc = tab.sc
+    return contrast.contrast_profile(t, "physical", f_base=sc["f_base"], f_max=CF.F_MAX, protocol_lines=tab.lines)
+
+
+def f4_row(cp, f0=None):
+    """[max_Ch, n_testable, m_lock, m_f0, f0_testable]. max_Ch (−inf if none) is what the D22 threshold is calibrated
+    and validated on; locked at threshold c iff m_lock > c (lock_readout: some row with C_h > c and all harmonics
+    positive); detected at c iff m_f0 > c (some family holds a member of {n f0}; gates/g4_sched_d22's consistency)."""
+    mx = cp["max_Ch"] if cp["max_Ch"] is not None else -np.inf
+    pos = [r["C_h"] for r in cp["rows"] if r["all_harmonics_positive"]]
+    m_lock = max(pos) if pos else -np.inf
+    if f0 is None:
+        return [mx, float(cp["n_testable"]), m_lock, np.nan, np.nan]
+    f0 = Fraction(*f0)
+    mf = [r["C_h"] for r in cp["rows"] if (Fraction(r["frac"]) / f0).denominator == 1 and r["all_harmonics_positive"]]
+    return [mx, float(cp["n_testable"]), m_lock, max(mf) if mf else -np.inf,
+            float(f"{f0.numerator}/{f0.denominator}" in cp["testable"])]
+
+
+def f4_read(t, tab, threshold_):
+    cp = profile_loo(t, tab)
+    lr = contrast.lock_readout(cp, threshold_)
+    return cp, lr
+
+
+def families_detect(lr, f0):
+    f0 = Fraction(*f0)
+    return any((Fraction(m) / f0).denominator == 1 for fam in lr["families"] for m in fam["members"])
+
+
+# ------------------------------------------------------------------------------------------------------- F3
+def f3_contrasts(t, tab, rate=None):
+    """C(f) at each named line <= 2 Hz with the engine's controls (farey.controls on the read's own Farey set, as
+    contrast_profile builds them; BUILD_NOTES I8). Display only."""
+    sc = tab.sc
+    rate = Ng.lam_loo_grid(sc, t, CF.F_MAX) if rate is None else rate
+    T = float(t[-1] - t[0])
+    K = 5
+    W = farey.resolution_width(T, K)
+    fb = float(sc["f_base"])
+    lo = max(0.0, 5.0 / T)
+    pts = farey.farey(farey.q_max(T * fb, K), lo / fb, CF.F_MAX / fb)
+    rows, need = [], []
+    for L in [float(x) for x in tab.lines]:
+        if L < lo or L > CF.F_MAX:
+            rows.append(dict(f=L, status="outside [5/T, f_max]"))
+            continue
+        ctrl = farey.controls(L / fb, pts, W / fb, lo / fb, CF.F_MAX / fb, 1) * fb
+        if ctrl.size < contrast.M_MIN:
+            rows.append(dict(f=L, status="fewer than M_MIN controls", n_controls=int(ctrl.size)))
+            continue
+        rows.append(dict(f=L, status="read", n_controls=int(ctrl.size)))
+        need.append((len(rows) - 1, L, ctrl))
+    if need:
+        freqs = np.concatenate([[L for _, L, _ in need]] + [c for _, _, c in need])
+        S = sf.structure_factor_rate(t, freqs, rate[0], rate[1], K=K)
+        pos = len(need)
+        for k, (i, L, c) in enumerate(need):
+            lc = float(np.median(np.log(S[pos:pos + c.size])))
+            pos += c.size
+            rows[i].update(S=float(S[k]), C=float(np.log(S[k]) - lc))
+    above = [dict(d, note=CF.F3_ABOVE_NOTE, read=False) for d in tab.tf_lines_above()]
+    declared = set(float(x) for x in Ng.named_lines(sc, CF.F_MAX))
+    for r in rows:
+        r["declared_D17"] = r["f"] in declared
+    return dict(lines=rows, above_2Hz=above, W=W, T=T, f_base=fb, mode="physical", rate="lambda_LOO (arm ii)")
+
+
+# ------------------------------------------------------------------------------------------------------- F5
+def f5_spectrum(trials, labels, freqs=CF.F5_FREQS, K=CF.F5_K):
+    """Per presentation with >= 30 events (A2's segments), per condition as psth_by_condition (a refused condition
+    costs only itself): S(f) under that presentation's λ̂_LOO (engine.unfold.psth_loo_rates), on the record
+    [0, duration]. λ̂ is linearly interpolated from its own grid onto a grid with >= 8.5 points per period at the
+    highest f (BUILD_NOTES I10; the accessor's grid alone is refused above about 18 Hz). Returns the mean S."""
+    freqs = np.asarray(freqs, float)
+    dt = 1.0 / (8.5 * float(freqs.max()))
+    labels = list(labels)
+    acc, n, refused = np.zeros(freqs.size), 0, {}
+    for lab in sorted(set(labels)):
+        idx = [i for i, l in enumerate(labels) if l == lab]
+        sub = [trials[i] for i in idx]
+        try:
+            rates = unfold.psth_loo_rates(sub, [lab] * len(sub), k_p=CF.K_P, n_seg_min=CF.N_SEG_MIN)
+        except EngineRefusal as e:
+            refused[lab] = str(e)
+            continue
+        for r in rates:
+            ev, dur = sub[r["trial"]]
+            gf = np.linspace(0.0, dur, int(np.ceil(dur / dt)) + 1)
+            lf = np.interp(gf, r["grid"], r["lam"])
+            acc += sf.structure_factor_rate(np.asarray(ev, float), freqs, gf, lf, K=K, record=(0.0, dur))
+            n += 1
+    return dict(f=freqs.tolist(), S=(acc / n).tolist() if n else None, n_segments=n, conditions_refused=refused,
+                K=K, label=CF.F5_LABEL)
