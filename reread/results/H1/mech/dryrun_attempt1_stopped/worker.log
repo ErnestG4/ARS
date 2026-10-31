@@ -1,0 +1,23 @@
+{"block": "F12member", "checkpoint": "25% complete", "ratio": 0.497, "done": 1, "of": 4}
+{"block": "F12conf", "checkpoint": "25% complete", "ratio": 0.621, "done": 5, "of": 20}
+{"block": "F12null", "checkpoint": "25% complete", "ratio": 0.96, "done": 2, "of": 8}
+{"block": "F12member", "checkpoint": "50% complete", "ratio": 0.927, "done": 2, "of": 4}
+{"block": "F12power", "checkpoint": "first wave", "ratio": 0.769, "done": 12, "of": 64}
+{"block": "F12power", "checkpoint": "25% complete", "ratio": 0.806, "done": 16, "of": 64}
+{"block": "F12power", "checkpoint": "50% complete", "ratio": 0.931, "done": 32, "of": 64}
+{"block": "F12null", "checkpoint": "50% complete", "ratio": 0.991, "done": 4, "of": 8}
+{"block": "F12conf", "checkpoint": "50% complete", "ratio": 1.932, "done": 10, "of": 20}
+{"block": "F4conf", "checkpoint": "25% complete", "ratio": 1.346, "done": 5, "of": 20}
+{"block": "F4null", "checkpoint": "25% complete", "ratio": 1.284, "done": 6, "of": 24}
+{"block": "F4member", "checkpoint": "25% complete", "ratio": 1.85, "done": 1, "of": 4}
+{"block": "F4conf", "checkpoint": "50% complete", "ratio": 1.762, "done": 10, "of": 20}
+{"block": "F4member", "checkpoint": "50% complete", "ratio": 2.075, "done": 2, "of": 4}
+{"block": "F4power", "checkpoint": "25% complete", "ratio": 1.809, "done": 12, "of": 48}
+{"block": "F12member", "checkpoint": "75% complete", "ratio": 0.842, "done": 3, "of": 4}
+{"block": "F12null", "checkpoint": "75% complete", "ratio": 1.089, "done": 6, "of": 8}
+{"block": "F12power", "checkpoint": "75% complete", "ratio": 0.903, "done": 48, "of": 64}
+STOPPED (first-wave rule): {"machine": "workstation", "block": "F12conf", "checkpoint": "50% complete", "ratio": 1.9323064832741188, "measured_s": 260.86137524200603, "model_s": 135.0, "chunks_this_run": 10, "max_ratio": 1.25}
+STOPPED (first-wave rule): {"machine": "workstation", "block": "F4conf", "checkpoint": "25% complete", "ratio": 1.346135328650578, "measured_s": 242.30435915710405, "model_s": 180.0, "chunks_this_run": 5, "max_ratio": 1.25}
+STOPPED (first-wave rule): {"machine": "workstation", "block": "F4null", "checkpoint": "25% complete", "ratio": 1.2843590698617777, "measured_s": 277.421559090144, "model_s": 216.0, "chunks_this_run": 6, "max_ratio": 1.25}
+STOPPED (first-wave rule): {"machine": "workstation", "block": "F4member", "checkpoint": "25% complete", "ratio": 1.8502686784453948, "measured_s": 66.60967242403422, "model_s": 36.0, "chunks_this_run": 1, "max_ratio": 1.25}
+STOPPED (first-wave rule): {"machine": "workstation", "block": "F4power", "checkpoint": "25% complete", "ratio": 1.808721114851694, "measured_s": 781.3675216159318, "model_s": 432.0, "chunks_this_run": 12, "max_ratio": 1.25}

@@ -1,0 +1,10 @@
+{
+ "machine": "workstation",
+ "block": "F4power",
+ "checkpoint": "25% complete",
+ "ratio": 1.808721114851694,
+ "measured_s": 781.3675216159318,
+ "model_s": 432.0,
+ "chunks_this_run": 12,
+ "max_ratio": 1.25
+}
