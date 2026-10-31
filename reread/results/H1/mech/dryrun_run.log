@@ -1,0 +1,6 @@
+worker exit=0
+{"chunks_verified": 192, "missing": 0, "first_missing": []}
+{"sections": {"F12null": true, "F4null": true, "member": true, "confounds": true, "power": true}, "chunks_missing": 0}
+cmp: 5 files, 5 identical, 0 differ, 0 unpaired
+{"F1": {"VOID": 4}, "F2": {"VOID": 4}, "F4": {"INAPPLICABLE": 4}}
+doubleread exit=0

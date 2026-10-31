@@ -1,0 +1,92 @@
+{
+ "F5_label": "uncalibrated, not read for any verdict",
+ "assembled": {
+  "chunks_missing": 0,
+  "code_sha256": "db4d494b3f582f341a7764357c37c49d3dcfb7e2ef7c260155fe2483cb03f4d7",
+  "complete": true,
+  "d23_rule_table": "\u00a74 (simulated 2026-10-31; not recomputed here)",
+  "files": {
+   "confounds.json": "5b432f9b2f06c8e5f4c88ee6aeb1d4585ccc81ed0538a315b3a79f2c977dfec2",
+   "gates_F12.json": "c654985ebd9ef0416c14dfe86535f3e52d4c9313e4d2b87aed689cd807ae468a",
+   "gates_F4.json": "92de06941a46da43b03d035004771ce325526b229a7de1380a7416b85f4ae486",
+   "member_check.json": "c5d427c7af6ae7778773fc55608330e7b98ba3dd31aabcd8faa9ab6b48fb9b54",
+   "power.json": "c54dbfaa675494d91ea9ad6e1bece6dec32b493ffc89a1b24514101b99f64718",
+   "thresholds_F12.json": "758aeeda05b12a2e12e33d060d81e4fc25a1cc1c2ce2515151eb3b9a35798bcc"
+  },
+  "manifest_sha256": "12ae9a511fa6d0d8a1f50be1e0fdfdfbcd74183fad28ce1b9b002462842f00a5",
+  "sections": {
+   "F12null": true,
+   "F4null": true,
+   "confounds": true,
+   "member": true,
+   "power": true
+  }
+ },
+ "f5": {
+  "mode": "run",
+  "reason": "stand-in read: F5 set on the command line"
+ },
+ "features": {
+  "F1": {
+   "descriptive": "no count clause decides anything (rule \u00a70)",
+   "label_counts": {
+    "VOID": 4
+   },
+   "proportions": {
+    "osi_tercile": {},
+    "session": {},
+    "stratum": {}
+   }
+  },
+  "F2": {
+   "descriptive": "no count clause decides anything (rule \u00a70)",
+   "label_counts": {
+    "VOID": 4
+   },
+   "proportions": {
+    "osi_tercile": {},
+    "session": {},
+    "stratum": {}
+   }
+  },
+  "F4": {
+   "descriptive": "no count clause decides anything (rule \u00a70)",
+   "label_counts": {
+    "INAPPLICABLE": 4
+   },
+   "proportions": {
+    "osi_tercile": {},
+    "session": {},
+    "stratum": {}
+   }
+  }
+ },
+ "listed_not_read": null,
+ "manifest_sha256": "12ae9a511fa6d0d8a1f50be1e0fdfdfbcd74183fad28ce1b9b002462842f00a5",
+ "mode": "standin",
+ "n_units": 4,
+ "osi_tercile_edges": [
+  0.15,
+  0.5
+ ],
+ "preflight": {
+  "code_commit": "a4f9426a06f47a376f2cf6518972922be2b87676",
+  "d30_fallback": false,
+  "environment": {
+   "executable": "/home/combust/fmexplorer/bin/python3",
+   "machine": "DESKTOP-VTRRUTO",
+   "mpmath": "1.3.0",
+   "numpy": "2.4.4",
+   "pandas": "2.3.3",
+   "pynwb": "3.1.3",
+   "python": "3.12.3",
+   "scipy": "1.17.1"
+  },
+  "mech_rule_commit": "4b6268e61b5260fb26ed11fa819657087bfb1172",
+  "rule_commit": "72a53b4dcb2ab8e01223690ef23fb24ecc69975e",
+  "rule_sha256": "2c6f2df19b9cafda5061ed254de3364a806366c9b0e77f3522830cf6b9e7e71e",
+  "seal_commit": "38059812eff1aab16dd06739fa76d2a9c41c3c04",
+  "seal_sha256": "f26116692afcb1ffb059c9128734a3547747bd65f9d3d67bf520469ce96ba99c",
+  "uncertified": []
+ }
+}

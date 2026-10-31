@@ -3721,6 +3721,7 @@
   "n_segments": 483
  },
  "epoch": {
+  "lambda_empty_pool_presentations": 0,
   "n_events": 65750,
   "t0": 1585.8607512503477,
   "t1": 5398.045428611536,

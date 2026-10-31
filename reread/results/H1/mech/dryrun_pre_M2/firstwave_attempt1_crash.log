@@ -1,0 +1,45 @@
+concurrent.futures.process._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/concurrent/futures/process.py", line 263, in _process_worker
+    r = call_item.fn(*call_item.args, **call_item.kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/combust/fmexplorer/ARSv2/reread/h1/mech/jobs.py", line 233, in compute_chunk
+    arr = chunk_arrays(job, r0, r1, machine, csha, env)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/combust/fmexplorer/ARSv2/reread/h1/mech/jobs.py", line 218, in chunk_arrays
+    row, ax = BK.compute_rep(job, r)
+              ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/combust/fmexplorer/ARSv2/reread/h1/mech/blocks.py", line 110, in compute_rep
+    return f12_rep(job, r) if job["feature"] == "F12" else f4_rep(job, r)
+                                                           ^^^^^^^^^^^^^^
+  File "/home/combust/fmexplorer/ARSv2/reread/h1/mech/blocks.py", line 102, in f4_rep
+    cp = ST.profile_loo(t, tab) if how == "loo" else ST.profile_const(t, tab)
+         ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/combust/fmexplorer/ARSv2/reread/h1/mech/stats.py", line 146, in profile_loo
+    return contrast.contrast_profile(t, "physical", f_base=sc["f_base"], f_max=CF.F_MAX, rate=Ng.lam_loo_grid(sc, t, CF.F_MAX),
+                                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/combust/fmexplorer/ARSv2/gates/negatives.py", line 116, in lam_loo_grid
+    raise ValueError(f"presentation {i}: no other presentation of its condition")
+ValueError: presentation 0: no other presentation of its condition
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/combust/fmexplorer/ARSv2/reread/h1/mech/firstwave.py", line 132, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/combust/fmexplorer/ARSv2/reread/h1/mech/firstwave.py", line 128, in main
+    return run(J.load_manifest(a.jobs), a.machine, a.workers, a.chunks, a.f5)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/combust/fmexplorer/ARSv2/reread/h1/mech/firstwave.py", line 75, in run
+    timings[b] = f.result()[1]
+                 ^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+ValueError: presentation 0: no other presentation of its condition
+firstwave exit=1 (5 = a block over 1.25x its model, or F4 over 1.25 x 654 CPU-h: stop and report)

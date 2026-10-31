@@ -1,0 +1,6 @@
+{"block": "F12null", "checkpoint": "first wave", "ratio": 0.357, "done": 13, "of": 9216}
+{"block": "F12null", "checkpoint": "25% complete", "ratio": 0.561, "done": 2304, "of": 9216}
+{"block": "F12null", "checkpoint": "50% complete", "ratio": 0.559, "done": 4608, "of": 9216}
+{"block": "F12null", "checkpoint": "75% complete", "ratio": 0.56, "done": 6912, "of": 9216}
+block F12null exit=0
+{"block": "F4null", "checkpoint": "first wave", "ratio": 1.246, "done": 17, "of": 13824}
