@@ -150,8 +150,10 @@ Each gate below is one calibrated gate in D23's sense, and each meets ≥ 0.95.
 
 ## 5. Order, seeds, machines, cost
 **Order.**
-0. **§9.F dry run.** The exact launcher on a cheap input (2 strata, 2 groups, 20 replicates per block, 4 units),
-   then both reads and the `cmp`. Its `cmp` line is committed before step 1.
+0. **§9.F dry run.** The exact launcher on a cheap input (2 strata, 2 groups, 20 replicates per block), then both
+   reads and the `cmp`. The read runs on **4 synthetic stand-in units**: Poisson trains placed on real session tables,
+   through the real data path. **No real spikes are used** (corrected at fd7543d+1, before any compute; the first text
+   said "4 units", which would have read real spikes before the gates). Its `cmp` line is committed before step 1.
 1. **First wave** (both machines). One chunk of each block, timed. F5 is timed on 10 units, synthetic λ̂ inputs only.
 2. F1/F2 nulls and gates.
 3. F4 nulls and gates.
