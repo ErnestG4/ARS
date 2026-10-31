@@ -50,6 +50,8 @@ DEAD_TIME = 0.1                                           # "gamma(4) (dead time
 F5_FREQS = tuple(float(f) for f in range(1, 101))         # "f = 1, 2, …, 100 Hz"
 F5_K = 5                                                  # "K = 5 (W = 3 Hz at 2 s)"
 F5_LABEL = "uncalibrated, not read for any verdict"
+# H1_MECH_RULE Correction M1, Q11 (open for Will): carried on every F3 and F4 output until he rules
+GAP_LABEL = ("gaps (~2/3 of the record) hold other stimuli, read at one constant rate; not in the null")
 F5_MAX_CPU_H = 5.0                                        # "If 221 units project to > 5 CPU-h, F5 is skipped"
 F5_N_TIMED = 10
 N_READ_UNITS = 221

@@ -175,6 +175,9 @@ def read_unit(args):
     except (EngineRefusal, ValueError) as e:
         rec["F3"] = rec.get("F3") or dict(label="REFUSED", reason=str(e))
         rec["F4"] = dict(label="REFUSED", reason=str(e))
+    for k in ("F3", "F4"):
+        if isinstance(rec.get(k), dict):
+            rec[k]["gap_caveat"] = CF.GAP_LABEL
     if ctx["f5"] == "run":
         rec["F5"] = ST.f5_spectrum(trials, labels)
         rec["F5"]["marked_lines"] = [d["f"] for d in tab.tf_lines_above(0.0, CF.F5_FREQS[-1])]
