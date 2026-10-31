@@ -171,15 +171,120 @@ def lam_loo_grid_m2(sc, t, f_max, k_p=20):
     return grid, lam, n_empty
 
 
+def lam_loo_grid_m4(sc, t, f_max, gm, k_p=20, trunc=CF.M4_KERNEL_TRUNC, excise_movies=False):
+    """Correction M4 (H1_MECH_RULE, Will 2026-10-31): lambda_LOO with the gap model of reread/h1/mech/gaps.py.
+
+    Inside presentations: lam_loo_grid_m2 exactly (so the sealed function's bytes wherever no pool is empty).
+    Outside presentations, instead of ONE pooled constant rate:
+      dg_isi  one constant rate per drifting-grating block = events / seconds over that block's inter-presentation gaps
+      const   each spontaneous piece (or sliver) at its own constant rate = its events / its seconds
+      movie   leave-one-repeat-out PSTH over the other repeats of the same movie in the epoch: the sealed kernel
+              (Gaussian, width = k_p x median repeat duration / pool size, normalised by the number of other repeats),
+              summed over pool events within `trunc` widths (the omitted terms are < exp(-trunc^2 / 2) each);
+              an empty pool gives 0 (M2's convention)
+    excise_movies (M4b, the pre-authorised fallback): the rate is 0 on every movie repeat; the caller removes the
+    events there (m4_read_inputs), so movie time contributes nothing to the read.
+    gm None: lam_loo_grid_m2's output, unchanged (tests/test_m4.py pins byte identity with the sealed function).
+    Grid points outside every presentation and every segment (only the grid's last point past t1) keep the pooled
+    constant, as the sealed function sets them. Returns (grid, rate, n_empty_pool_presentations, record)."""
+    grid, lam, n_empty = lam_loo_grid_m2(sc, t, f_max, k_p)
+    if gm is None:
+        return grid, lam, n_empty, dict(gap_model=None)
+    from reread.h1.mech import gaps as GP
+    t = np.sort(np.asarray(t, float))
+    seg_of = GP.segment_index(gm, grid)
+    cnt = GP.counts(gm, t)
+    rate = {k: (n / s if s > 0 else 0.0) for k, (n, s) in cnt.items()}
+    n_movie_empty = 0
+    movies = {}
+    for k, s in enumerate(gm.segments):
+        if s["kind"] == "movie":
+            movies.setdefault(s["movie"], []).append(k)
+    for k, s in enumerate(gm.segments):
+        if s["kind"] != "movie":
+            lam[seg_of == k] = rate[GP.rate_key(s, k)]
+    for name, ks in movies.items():
+        if excise_movies:
+            for k in ks:
+                lam[seg_of == k] = 0.0
+            continue
+        segs = [gm.segments[k] for k in ks]
+        rel = [t[(t >= s["a"]) & (t < s["b"])] - s["rel0"] for s in segs]
+        dur = float(np.median([s["b"] - s["rel0"] for s in segs]))
+        for i, (k, s) in enumerate(zip(ks, segs)):
+            m = seg_of == k
+            if not m.any():
+                continue
+            n_o = len(segs) - 1
+            pool = np.sort(np.concatenate([rel[j] for j in range(len(segs)) if j != i])) if n_o else np.zeros(0)
+            if n_o == 0:
+                raise ValueError(f"{name}: one repeat in the epoch, no leave-one-out pool")
+            if pool.size == 0:
+                lam[m] = 0.0
+                n_movie_empty += 1
+                continue
+            bw = k_p * dur / pool.size
+            u = grid[m] - s["rel0"]
+            out = np.empty(u.size)
+            for b0 in range(0, u.size, 256):
+                ub = u[b0:b0 + 256]
+                lo = np.searchsorted(pool, ub[0] - trunc * bw, side="left")
+                hi = np.searchsorted(pool, ub[-1] + trunc * bw, side="right")
+                z = (ub[:, None] - pool[None, lo:hi]) / bw
+                out[b0:b0 + 256] = np.exp(-0.5 * z * z).sum(axis=1)
+            lam[m] = out / (np.sqrt(2 * np.pi) * bw * n_o)
+    rec = dict(gap_model=gm.session_id, n_grid_outside_segments=int(((seg_of < 0) & ~_inside(sc, grid)).sum()),
+               movie_empty_pool_repeats=n_movie_empty, n_rate_units=len(rate))
+    return grid, lam, n_empty, rec
+
+
+def _inside(sc, grid):
+    i = np.searchsorted(sc["start"], grid, side="right") - 1
+    return (i >= 0) & (grid < sc["stop"][np.clip(i, 0, None)])
+
+
+def gap_model_of(tab):
+    """The M4 gap model of a table (None for a table built without one, e.g. a test's stand-in)."""
+    from reread.h1.mech import gaps as GP
+    return GP.gap_model(tab.session_id, tab.first_n)
+
+
+def excise(tab, t):
+    """M4b: the events outside every movie repeat of the table's gap model."""
+    from reread.h1.mech import gaps as GP
+    gm = gap_model_of(tab)
+    t = np.asarray(t, float)
+    seg = GP.segment_index(gm, t)
+    mv = np.array([s["kind"] == "movie" for s in gm.segments] + [False])     # index -1 -> the appended False
+    return t[~mv[seg]]
+
+
+def m4_read_inputs(tab, t, model=None):
+    """(train used, (grid, rate), n_empty_pool_presentations, record) for model 'm4' (Correction M4), 'm4b' (M4b:
+    movie repeats excised) or 'm2' (pre-M4, the witness only). Default: CF.M4_MODEL."""
+    model = model or CF.M4_MODEL
+    if model == "m2":
+        g_, l_, n_e = lam_loo_grid_m2(tab.sc, t, CF.F_MAX)
+        return t, (g_, l_), n_e, dict(model="m2")
+    if model not in ("m4", "m4b"):
+        raise ValueError(model)
+    tt = excise(tab, t) if model == "m4b" else t
+    g_, l_, n_e, rec = lam_loo_grid_m4(tab.sc, tt, CF.F_MAX, gap_model_of(tab), excise_movies=(model == "m4b"))
+    return tt, (g_, l_), n_e, dict(rec, model=model, events_excised=int(len(t) - len(tt)))
+
+
 def lam_loo(tab, t):
-    g, lam, _ = lam_loo_grid_m2(tab.sc, t, CF.F_MAX)
-    return g, lam
+    """Every F3 / F4 lambda_LOO since Correction M4 (CF.M4_MODEL; under 'm4b' pass a train already excised)."""
+    _, rate, _, _ = m4_read_inputs(tab, t)
+    return rate
 
 
-def profile_loo(t, tab):
-    """Arm (ii), exactly as gates/g2_lock_d22.task reads its 'loo' family."""
+def profile_loo(t, tab, model=None):
+    """Arm (ii), as gates/g2_lock_d22.task reads its 'loo' family, with lambda_LOO from m4_read_inputs (default
+    CF.M4_MODEL for every production read; 'm2' / 'm4' / 'm4b' named explicitly by the M4 witness)."""
     sc = tab.sc
-    return contrast.contrast_profile(t, "physical", f_base=sc["f_base"], f_max=CF.F_MAX, rate=lam_loo(tab, t),
+    tt, rate, _, _ = m4_read_inputs(tab, t, model)
+    return contrast.contrast_profile(tt, "physical", f_base=sc["f_base"], f_max=CF.F_MAX, rate=rate,
                                      protocol_lines=tab.lines)
 
 

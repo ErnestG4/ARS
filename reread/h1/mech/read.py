@@ -164,9 +164,9 @@ def read_unit(args):
     te = u[(u >= tab.sc["t0"]) & (u <= tab.sc["t1"])]
     rec["epoch"] = dict(t0=tab.sc["t0"], t1=tab.sc["t1"], n_events=int(te.size), ties_dropped=int(len(spikes) - u.size))
     try:
-        g_, l_, n_empty = ST.lam_loo_grid_m2(tab.sc, te, CF.F_MAX)
-        rate = (g_, l_)
+        te, rate, n_empty, m4rec = ST.m4_read_inputs(tab, te)          # Correction M4 (CF.M4_MODEL)
         rec["epoch"]["lambda_empty_pool_presentations"] = int(n_empty)   # Correction M2
+        rec["epoch"]["lambda_m4"] = m4rec
         rec["F3"] = ST.f3_contrasts(te, tab, rate)
         c_star = float(G["gates_F4.json"]["groups"][ctx["group"]]["c_star"])    # "-inf" is stored as a string
         cp, lr = ST.f4_read(te, tab, c_star)
@@ -179,7 +179,7 @@ def read_unit(args):
         rec["F4"] = dict(label="REFUSED", reason=str(e))
     for k in ("F3", "F4"):
         if isinstance(rec.get(k), dict):
-            rec[k]["gap_caveat"] = CF.GAP_LABEL
+            rec[k]["gap_caveat"] = CF.GAP_LABEL_M4B if CF.M4_MODEL == "m4b" else CF.GAP_LABEL_M4
     if ctx["f5"] == "run":
         rec["F5"] = ST.f5_spectrum(trials, labels)
         rec["F5"]["marked_lines"] = [d["f"] for d in tab.tf_lines_above(0.0, CF.F5_FREQS[-1])]

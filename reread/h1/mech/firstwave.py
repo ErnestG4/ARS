@@ -53,6 +53,41 @@ def f4_cell_chunks(man):
     return out
 
 
+def job_rate(job):
+    """The cost covariate of an F4 job (Correction M4's stratified first wave): its medoid's (or member's) mean rate
+    over the drifting-grating span, from the manifest's rates (counts only)."""
+    return float(job["rates"]["span_rate"])
+
+
+def f4_strata_chunks(man):
+    """Correction M4 (cost; supersedes M3's one-job-per-cell sampling, which timed only the sparsest group): per F4
+    block and cell, the first chunk of the jobs at the cheapest, median and most expensive cost covariate (job_rate;
+    the median is the lower middle job), with the cell's replicate weight and every job's covariate."""
+    out = {}
+    for b in CF.F4_BLOCKS:
+        cells = {}
+        for j in sorted(j for j, v in man["jobs"].items() if v["block"] == b):
+            cells.setdefault(man["jobs"][j]["cell"], []).append(j)
+        res = {}
+        for c, js in cells.items():
+            srt = sorted(js, key=lambda j: (job_rate(man["jobs"][j]), j))
+            pick = sorted({srt[0], srt[(len(srt) - 1) // 2], srt[-1]}, key=srt.index)
+            res[c] = dict(firsts=[(j, 0, min(man["jobs"][j]["n"], man["chunk"])) for j in pick],
+                          weight=sum(man["jobs"][j]["n"] for j in js),
+                          jobs={j: dict(rate=job_rate(man["jobs"][j]), n=man["jobs"][j]["n"]) for j in js})
+        if res:
+            out[b] = res
+    return out
+
+
+def cell_model(points, rate):
+    """s per replicate at a job's covariate: linear interpolation through the measured points (flat outside)."""
+    xs = np.array([p[0] for p in points], float)
+    ys = np.array([p[1] for p in points], float)
+    o = np.argsort(xs, kind="stable")
+    return float(np.interp(rate, xs[o], ys[o]))
+
+
 def f5_unit(args):
     i, sid, cond, first_n = args
     from reread.h1 import data as D
@@ -82,9 +117,9 @@ def run(man, machine, workers, chunks, do_f5=False):
     done = J.verify(man, chunks)
     env, csha = J.versions(), man["code_sha256"]
     fc = {b: t for b, t in first_chunks(man).items() if b not in CF.F4_BLOCKS}
-    f4c = f4_cell_chunks(man)
+    f4c = f4_strata_chunks(man)
     want = dict(fc)
-    want.update({(b, c): v["first"] for b, cells in f4c.items() for c, v in cells.items()})
+    want.update({(b, c, t[0]): t for b, cells in f4c.items() for c, v in cells.items() for t in v["firsts"]})
     todo = {k: t for k, t in want.items() if (t[0], t[1]) not in done}
     got = {}
     with ProcessPoolExecutor(max_workers=workers) as ex:
@@ -101,23 +136,36 @@ def run(man, machine, workers, chunks, do_f5=False):
             if s.exists():
                 got[k] = json.loads(s.read_text())
     timings = {b: got[b] for b in fc if b in got}
-    for b, cells in f4c.items():                       # M3: the replicate-weighted mean over the block's cells
-        if all((b, c) in got for c in cells):
-            per = {c: got[(b, c)]["wall_s"] / (got[(b, c)]["r1"] - got[(b, c)]["r0"]) for c in cells}
-            w = {c: cells[c]["weight"] for c in cells}
-            mean = sum(per[c] * w[c] for c in cells) / sum(w.values())
-            timings[b] = dict(job_id=f"{len(cells)} cells", r0=0, r1=1, wall_s=mean,
-                              cells={c: dict(s_per_rep=per[c], replicates=w[c], job_id=got[(b, c)]["job_id"])
-                                     for c in cells})
+    for b, cells in f4c.items():                       # M4: per cell, 3 strata; the block model sums every job's
+        keys = [(b, c, t[0]) for c, v in cells.items() for t in v["firsts"]]      # interpolated model
+        if all(k in got for k in keys):
+            cm = {}
+            tot_s = tot_n = 0.0
+            for c, v in cells.items():
+                pts = [[v["jobs"][t[0]]["rate"], got[(b, c, t[0])]["wall_s"] / (t[2] - t[1]), t[0]] for t in v["firsts"]]
+                for j, jv in v["jobs"].items():
+                    tot_s += cell_model(pts, jv["rate"]) * jv["n"]
+                    tot_n += jv["n"]
+                cm[c] = dict(points=pts, replicates=v["weight"])
+            timings[b] = dict(job_id=f"{len(cells)} cells x 3 strata", r0=0, r1=1, wall_s=tot_s / tot_n, cells=cm)
     fac = CF.MACHINE_FACTOR[machine]
     rep = dict(machine=machine, workers=workers, blocks={}, rule="§5 first-wave rule (round 84)")
+    if fac is None:                                   # Correction M4 (spot): the factor is this wave's measurement,
+        f12 = [b for b in timings if b not in CF.F4_BLOCKS]          # mean of measured / model over the F1/F2 blocks
+        fac = float(np.mean([timings[b]["wall_s"] / (timings[b]["r1"] - timings[b]["r0"]) / CF.COST_MODEL_S[b]
+                             for b in f12]))
+        rep["machine_factor_measured"] = fac
+        rep["machine_factor_note"] = ("measured by this wave (F1/F2 chunks): its F1/F2 ratios are 1 by construction; "
+                                      "the 25/50/75% checkpoints still apply")
     for b, t in sorted(timings.items()):
         s = t["wall_s"] / (t["r1"] - t["r0"])
         model = CF.COST_MODEL_S[b] * fac
         row = dict(job_id=t["job_id"], replicates=t["r1"] - t["r0"], measured_s_per_rep=s, model_s_per_rep=model,
                    ratio=s / model)
         if "cells" in t:
-            row.update(replicates=None, cells=t["cells"], method="Correction M3: replicate-weighted mean of one chunk per cell")
+            row.update(replicates=None, cells=t["cells"],
+                       method=("Correction M4: per cell, the cheapest / median / most expensive job by medoid span "
+                               "rate; each job's model interpolated in its rate; block = replicate-weighted mean"))
         if b in CF.F4_BLOCKS:
             row["note"] = "the F4 model is replaced by this measurement"
         else:

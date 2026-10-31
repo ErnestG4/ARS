@@ -1,0 +1,5 @@
+{
+ "decision": "run",
+ "reason": "first wave: 221 units project within 5 CPU-h",
+ "sidecar": "workstation.timing.json"
+}

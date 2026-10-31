@@ -81,7 +81,7 @@ def test_gamma_renewal_low_f_S_trends_to_cv2():
 # ---------------------------------------------------------------------------------------------- physical
 def _rates(tab, base=12.0, a=0.6):
     cond = {lab: base * (1 + a * np.cos(np.deg2rad(o))) for lab, o in zip(tab.labels, tab.sc["ori"]) if lab != "blank"}
-    return dict(cond_rates=cond, blank_rate=4.0, between_rate=3.0, span_rate=5.0)
+    return dict(cond_rates=cond, blank_rate=4.0, between_rate=3.0, span_rate=5.0, gap_rates=gen.uniform_gap_rates(tab, 3.0))
 
 
 def _counts(tab, t):

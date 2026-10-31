@@ -92,7 +92,7 @@ def test_size90():
 def train_tab():
     tab = TB.load_table(754312389)
     cond = {lab: 3.0 + 2.0 * np.cos(np.deg2rad(o)) for lab, o in zip(tab.labels, tab.sc["ori"]) if lab != "blank"}
-    t = gen.sched_train(tab, dict(cond_rates=cond, blank_rate=2.0, between_rate=1.5), np.random.default_rng([3, 1]))
+    t = gen.sched_train(tab, dict(cond_rates=cond, blank_rate=2.0, between_rate=1.5, gap_rates=gen.uniform_gap_rates(tab, 1.5)), np.random.default_rng([3, 1]))
     return t, tab
 
 
@@ -106,9 +106,10 @@ def test_f4_read_is_byte_identical_to_g2_lock_d22_arm_ii(train_tab):
     lines = Ng.named_lines_d20(sc, G.FMAX)                         # G.ctx's lines, on this session
     ref = contrast.contrast_profile(t, "physical", f_base=sc["f_base"], f_max=G.FMAX, rate=Ng.lam_loo_grid(sc, t, G.FMAX),
                                     protocol_lines=lines)
-    got = ST.profile_loo(t, tab)
+    got = ST.profile_loo(t, tab, model="m2")          # pre-M4 lambda: byte-identical to the sealed arm (ii)
     assert np.asarray(tab.lines).tobytes() == np.asarray(lines).tobytes()
     assert repr(ref) == repr(got)
+    assert repr(ST.profile_loo(t, tab)) != repr(ref)  # Correction M4 changes the gap part of lambda (the red path)
     assert ref["n_testable"] > 0
     assert np.array([r["C_h"] for r in ref["rows"]]).tobytes() == np.array([r["C_h"] for r in got["rows"]]).tobytes()
     row = ST.f4_row(got)

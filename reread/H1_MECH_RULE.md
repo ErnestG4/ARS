@@ -286,3 +286,105 @@ informed and may overrule it before the data read.
   F4power 12. The block's model is the **replicate-weighted mean**.
 - The F1/F2 blocks are unchanged: one chunk each, with ratios 0.29–0.39.
 - `firstwave.py` is not in the chunk code hash, so no chunk is invalidated.
+
+## Correction M4 (Will 2026-10-31, after the reboot; before any real read and before any M4 replicate)
+Closes Q11 (M1) for everything M4 covers. Will's decisions (a)–(d), verbatim in substance:
+(a) `lam_loo_grid_m4` changes λ̂ **in the read** as well as in the generators;
+(b) one rate per DG block for the ~1 s inter-presentation gaps;
+(c) a leave-one-out PSTH across movie repeats, and the witness has a movie-locked arm. Fallback, only if the witness
+fails: excise the movie blocks (M4b) and re-check N_min per unit after excision;
+(d) leave one repeat out within each movie (NM1: 10 repeats in its one epoch block; NM3: 5 per block, pooled across
+its two blocks). No spike outside the epoch is read.
+Spontaneous pieces are each at their own constant rate.
+
+**Gap model** (`reread/h1/mech/gaps.py`; timing only, from the stimulus CSVs, sha256-checked against the MANIFEST).
+The epoch minus its presentations is partitioned, the same way in all 12 sessions:
+`DG[2] | const 31 s | NM3[3] 5×120.1 s | const 30 s | NM1[4] 10×30.0 s | const 30 s | DG[5] | const 301 s | NM3[6] 5×120.1 s | const 30 s | DG[7]`.
+The partition covers the gap time exactly (`tests/test_m4.py`).
+- `dg_isi`: a DG block's inter-presentation gaps, one constant rate per block = events / seconds over those gaps.
+- `const`: each other maximal interval between DG blocks, at its own constant rate.
+- `movie`: each repeat (NM1 900 frames, NM3 3,600 frames). λ̂ is the sealed kernel (width k_p × median repeat duration
+  / pool size, k_p = 20) over the other repeats of the same movie, normalised by their number. It is summed within
+  8 widths (each omitted term is < e⁻³²). An empty pool gives 0, as in M2.
+
+**λ̂ (read side).** `stats.lam_loo_grid_m4`. Inside presentations it is `lam_loo_grid_m2` byte for byte. Outside them
+it follows the gap model above. With no gap model it returns M2's output, which is byte-identical to the sealed
+function wherever no pool is empty; `tests/test_m4.py` pins both. **Interpretation recorded:** "byte-identical to
+sealed when every gap rate is equal" is implemented as these two pins. Per-piece in-sample rates equal to the pooled
+one cannot be byte-equal in floating point. Every F3 and F4 read uses it: nulls, confounds, power, member check and the
+data read (`stats.m4_read_inputs`, model `CF.M4_MODEL`).
+
+**Generators.** `gen.table_train_m4`. Presentations are drawn exactly as `table_train` draws them, in the same order;
+then each gap segment at its rate unit's rate: one per DG block's gaps, per const piece and per movie block. These
+rates are counts only, the M1 reading. **Production nulls carry no movie-locked profile:** the read's leave-one-out
+PSTH is what removes movie-locked structure, and W2 tests exactly that. The F1/F2 paths are unchanged; they keep
+`table_train`.
+
+**Witness** (`reread/h1/mech/witness_m4.py`). Every number below is fixed here, before the witness runs.
+- **Inputs.** Synthetic trains on session 754312389's table. Condition rate 5 (1 + 0.5 cos ori) Hz, blank 5 Hz,
+  schedule depth 0.5.
+- **Arms.**
+  - W1a: DG gaps × (1, 0.5, 2); const pieces × 2, × 0.5, … in time order.
+  - W1b: NM3[3] × 0.5, NM1[4] × 2, NM3[6] × 2.
+  - W2: uniform 5 Hz plus a movie-locked profile per movie: Gaussian-smoothed white noise, σ = 0.05 s, w = clip(x / 3 SD,
+    ±1), depth 1.
+- **Nulls.** Each arm has its matched-constant null: one pooled gap rate equal to the arm's time-weighted mean, so the
+  expected event counts match. This is the pre-M4 pipeline's null for such data.
+- **Reads.** max_Ch under λ̂ `m2` (pre-M4), `m4` and `m4b` (movie repeats excised: their events removed and λ̂ = 0
+  there), on the same trains. 800 per arm.
+- **Rule.**
+  - The threshold is the q95 of the matched null's reads under the same model.
+  - FIRES (m2): Wilson 99% lower bound > 0.10. CLEAN: Wilson 99% upper bound ≤ 0.125.
+  - Verdicts: PASS = FIRES and CLEAN; INERT = CLEAN without FIRES (the old model shows nothing to remove); FAIL = not
+    CLEAN.
+  - P(all three arms CLEAN | exact) = 0.9995 (10,000 simulations); P(FIRES | exact) = 0.
+- **W0, F1/F2 gap immunity.** 20 completed F1/F2 null chunks (picked by seed [20261072, 0]) are recomputed under the M4
+  code. Their rows and aux must match byte for byte. The test `test_f12_reads_are_gap_independent` is its unit form:
+  changing the gap rate changes nothing, while changing the presentation rate does.
+- **Decision.**
+  - Every arm PASS or INERT under m4: production uses m4.
+  - A movie arm (W1b or W2) FAIL under m4: M4b, provided all three arms are PASS or INERT under m4b. N_min is then
+    re-checked per unit after excision.
+  - Otherwise, stop and report to Will.
+
+**What is redone.** F1/F2 read only in-presentation spikes (the U and G arms generate gaps and discard them), so every
+F1/F2 block is gap-independent.
+- Completed F1/F2 chunks under the pre-M4 code sha are **kept** (manifest `kept_code_sha256`), provided W0 passes.
+- **Every F4 block is redone on fresh seed bases:** 20261067 (F4 cal), 20261068 (F4 val), 20261069 (conf), 20261070
+  (power), 20261071 (member).
+- The witness uses seed base 20261072.
+- The pre-M4 F4 chunks (F4null 8,275 replicates, plus the first-wave chunks) are archived, never merged.
+- The §2b member check is F1/F2 plus F4. Its F4 part is redone; its F1/F2 part is unaffected.
+
+**D23.** The F4 gate structure is unchanged (q99.5 of 2,000, 3 families, one set, 4,000 validation), and `gates/power.py`
+simulates the rule from order statistics without the generator. So §4's figures stand: 0.9997 each, 0.993 jointly. The
+re-run is recorded at the first wave.
+
+**Labels.** `GAP_LABEL_M4` replaces the Q11 label on every F3 and F4 output. It keeps only what M4 cannot cover: rate
+changes inside a piece, and movie-locked structure finer than the PSTH kernel. Under M4b the movie part reads
+"excised".
+
+**Cost (supersedes M3's sampling; TOOLKIT §9.H).**
+- Per F4 block and cell, the first wave times the cheapest, median and most expensive job, by the medoid's (or member's)
+  mean rate over the span (counts only).
+- Each job's model is interpolated in that rate, flat outside the measured range. The worker checks every chunk
+  against its own job's model.
+- The F4 projection (workstation-equivalent) is compared with 1.25 × 654 = 817.5 CPU-h. Above it: stop and report.
+
+**Machines (Will 2026-10-31).** The workstation, spot and char, char once Will confirms it is up and its chunks are
+merged and verified.
+- Spot's factor is measured by its own first wave.
+- Any machine can be drained gracefully (`chunks/DRAIN_<machine>`): in-flight chunks finish and nothing new starts.
+- Shares are residues mod 60, so work can be reassigned without recomputing anything.
+
+**Order.**
+1. This commit seals M4.
+2. Witness and W0.
+3. The decision above.
+4. Real gap counts (`structures.py --prepare-gap-rates`, counts only).
+5. The M4 manifest.
+6. The stratified first wave on each machine.
+7. Production.
+8. The double read and `cmp` (as rehearsed in §9.F), then the report.
+
+Nothing is pushed without Will.

@@ -52,6 +52,15 @@ F5_K = 5                                                  # "K = 5 (W = 3 Hz at 
 F5_LABEL = "uncalibrated, not read for any verdict"
 # H1_MECH_RULE Correction M1, Q11 (open for Will): carried on every F3 and F4 output until he rules
 GAP_LABEL = ("gaps (~2/3 of the record) hold other stimuli, read at one constant rate; not in the null")
+# Correction M4 (Will 2026-10-31): the gap model (reread/h1/mech/gaps.py). GAP_LABEL is superseded on every F3/F4
+# output by GAP_LABEL_M4, which keeps only what M4 cannot cover.
+GAP_LABEL_M4 = ("gaps modelled per Correction M4 (one rate per DG block's inter-presentation gaps, per spontaneous "
+                "piece, per movie block; movie repeats read by leave-one-repeat-out PSTH); rate changes inside a "
+                "piece, and movie-locked structure finer than the PSTH kernel, are not in the null")
+GAP_LABEL_M4B = ("gaps modelled per Correction M4b (one rate per DG block's inter-presentation gaps and per spontaneous "
+                 "piece; movie repeats excised from the read); rate changes inside a piece are not in the null")
+M4_MODEL = "m4"                                           # "m4b" (movie repeats excised) only if the M4 witness fails
+M4_KERNEL_TRUNC = 8.0                                     # movie PSTH kernel summed within 8 widths (gaps.py)
 F5_MAX_CPU_H = 5.0                                        # "If 221 units project to > 5 CPU-h, F5 is skipped"
 F5_N_TIMED = 10
 N_READ_UNITS = 221
@@ -82,11 +91,16 @@ POWER_LEVEL = 0.9                                         # "size₉₀ (the sma
 # ---------------------------------------------------------------------------------------------- §5 seeds
 SEED = {"F12.cal": 20261060, "F12.val": 20261061, "F4.cal": 20261062, "F4.val": 20261063, "conf": 20261064,
         "power": 20261065, "member": 20261066}
+# Correction M4: every F4 block is redone on FRESH seed bases (the pre-M4 F4 chunks are archived, never merged).
+# The F1/F2 bases above are unchanged: F1/F2 read only in-presentation spikes and are gap-independent.
+SEED_F4_M4 = {"F4.cal": 20261067, "F4.val": 20261068, "conf": 20261069, "power": 20261070, "member": 20261071}
+SEED_M4_WITNESS = 20261072
 TAG_PREFIX = "H1.MECH."                                   # seed words [base, crc32(TAG_PREFIX + cell), session, idx, r]
 
 # ---------------------------------------------------------------------------------------------- §5 machines, cost
-MACHINES = {"workstation": 12, "char": 4}                 # "the workstation (12 workers) and char (4 workers)"
-MACHINE_FACTOR = {"workstation": 1.0, "char": 1.3}        # "char's factor is 1.3"
+MACHINES = {"workstation": 12, "char": 4, "spot": None}   # spot added by Will 2026-10-31 (Correction M4); workers sized
+MACHINE_FACTOR = {"workstation": 1.0, "char": 1.3, "spot": None}   # to its free cores; spot's factor (None) is measured
+                                                          # by its own first wave (firstwave.py, F1/F2 chunks)
 CHUNK = 25                                                # replicates per chunk (A2's CHUNK_REPS)
 # s per replicate, workstation (the committed cost model; F4 = the D22-derived estimate until measured)
 COST_MODEL_S = {"F12null": 0.99, "F12member": 0.99, "F12conf": 1.35, "F12power": 0.99,

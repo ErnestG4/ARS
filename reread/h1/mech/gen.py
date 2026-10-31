@@ -104,6 +104,47 @@ def table_train(tab, cond_rates, blank_rate, between_rate, m, g, gain=None):
     return Ng.dedup(np.concatenate(pieces))
 
 
+def table_train_m4(tab, cond_rates, blank_rate, gap_rates, m, g, gain=None, gm=None, movie_profile=None):
+    """Correction M4's generator: table_train's presentations, drawn identically and in the same order, then the gap
+    segments of the session's M4 gap model (gaps.py) in time order, each at its own rate gap_rates[rate_key]
+    (one per DG block's inter-presentation gaps, per const piece, per movie block). movie_profile (the M4 witness only):
+    {movie: (w, dt, depth)} makes a movie repeat's rate r (1 + depth w((t - repeat start) / dt)), w on a grid of step
+    dt with max |w| = 1, by thinning from r (1 + depth). Production nulls carry no movie profile: the read's
+    leave-one-repeat-out PSTH is what the witness tests against movie-locked structure."""
+    from reread.h1.mech import gaps as GP
+    gm = gm or GP.gap_model(tab.session_id, tab.first_n)
+    sc = tab.sc
+    pieces = []
+    for i, (s, e, lab, tf) in enumerate(zip(sc["start"], sc["stop"], tab.labels, sc["tf"])):
+        r = float(blank_rate if lab == "blank" else cond_rates[lab])
+        if gain is not None:
+            r *= float(gain[i])
+        dur = float(e - s)
+        if lab == "blank" or m == 0:
+            k = g.poisson(r * dur)
+            pieces.append(s + g.uniform(0.0, dur, k))
+        else:
+            k = g.poisson(r * (1.0 + m) * dur)
+            u = g.uniform(0.0, dur, k)
+            keep = g.uniform(size=k) * (1.0 + m) < 1.0 + m * np.cos(2 * np.pi * tf * u)
+            pieces.append(s + u[keep])
+    for j, seg in enumerate(gm.segments):
+        a, b = seg["a"], seg["b"]
+        r = float(gap_rates[GP.rate_key(seg, j)])
+        prof = (movie_profile or {}).get(seg.get("movie")) if seg["kind"] == "movie" else None
+        if prof is None:
+            k = g.poisson(r * (b - a))
+            pieces.append(a + g.uniform(0.0, b - a, k))
+        else:
+            w, dt, depth = prof
+            k = g.poisson(r * (1.0 + depth) * (b - a))
+            u = g.uniform(a, b, k)
+            wi = w[np.clip(((u - seg["rel0"]) / dt).astype(int), 0, w.size - 1)]
+            keep = g.uniform(size=k) * (1.0 + depth) < 1.0 + depth * wi
+            pieces.append(u[keep])
+    return Ng.dedup(np.concatenate(pieces))
+
+
 def table_rate_integral(tab, cond_rates, blank_rate, between_rate, m):
     """Expected count per presentation and per gap of table_train (the known answer):
     ∫ r (1 + m cos 2π TF u) du over [0, dur) = r (dur + m sin(2π TF dur) / (2π TF))."""
@@ -120,8 +161,25 @@ def table_rate_integral(tab, cond_rates, blank_rate, between_rate, m):
 
 
 def sched_train(tab, rates, g):
-    """F4's schedule-locked family on a unit's rates (rates: dict with cond_rates, blank_rate, between_rate)."""
-    return table_train(tab, rates["cond_rates"], rates["blank_rate"], rates["between_rate"], CF.SCHED_DEPTH, g)
+    """F4's schedule-locked family on a unit's rates. Since Correction M4 the gaps follow the unit's M4 gap rates
+    (rates["gap_rates"], counts only); a rates dict without them is refused (no F4 job may fall back silently)."""
+    if "gap_rates" not in rates:
+        raise ValueError("F4 rates without gap_rates: Correction M4 requires the per-segment gap rates")
+    return table_train_m4(tab, rates["cond_rates"], rates["blank_rate"], rates["gap_rates"], CF.SCHED_DEPTH, g)
+
+
+def uniform_gap_rates(tab, r):
+    """Every M4 rate unit of the table's gap model at r Hz (tests and synthetic inputs)."""
+    from reread.h1.mech import gaps as GP
+    gm = GP.gap_model(tab.session_id, tab.first_n)
+    return {GP.rate_key(s, k): float(r) for k, s in enumerate(gm.segments)}
+
+
+def f4_table_train(tab, rates, m, g, gain=None):
+    """F4's U and G confound trains under M4 (as table_train, gaps at the unit's M4 gap rates)."""
+    if "gap_rates" not in rates:
+        raise ValueError("F4 rates without gap_rates: Correction M4 requires the per-segment gap rates")
+    return table_train_m4(tab, rates["cond_rates"], rates["blank_rate"], rates["gap_rates"], m, g, gain)
 
 
 def span_poisson(tab, rate, g):

@@ -24,8 +24,9 @@ def prepare(out, first_n=None, n=20, chunk=10):
     info = SS.build_standin(out, first_n)
     a2 = SS.load_a2(out / "standin_structures.json", out / "standin_jobs.json")
     rates = json.loads((out / "standin_rates.json").read_text())["rates"]
+    gap_rates = json.loads((out / "standin_gap_rates.json").read_text())["gap_rates"]     # Correction M4
     man = J.build_manifest(a2, rates, n={k: n for k in ("cal", "val", "conf", "power", "member")}, chunk=chunk,
-                           tag_prefix=DRY_PREFIX, first_n=first_n, kind="dryrun")
+                           tag_prefix=DRY_PREFIX, first_n=first_n, kind="dryrun", gap_rates=gap_rates)
     man["inputs"]["rates"], man["inputs"]["rates_sha256"] = str(out / "standin_rates.json"), \
         SS.sha_file(out / "standin_rates.json")
     # The dry run tests the pipeline and the cmp (TOOLKIT §9.F), not cost: its stand-ins (14-26 Hz on the full table)

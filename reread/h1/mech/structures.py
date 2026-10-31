@@ -190,6 +190,40 @@ def prepare_rates(out, ruling, a2=None, data_root=None, stimulus_dir=None):
     return 0
 
 
+def gap_summary(spikes, tab):
+    """Correction M4: the unit's per-segment gap counts and rates (gaps.counts; COUNTS ONLY, inside the epoch)."""
+    from reread.h1.mech import gaps as GP
+    u = Ng.dedup(np.sort(np.asarray(spikes, float)))
+    te = u[(u >= tab.sc["t0"]) & (u <= tab.sc["t1"])]
+    gm = GP.gap_model(tab.session_id, tab.first_n)
+    c = GP.counts(gm, te)
+    return dict(gap_counts={k: [int(n), float(sec)] for k, (n, sec) in sorted(c.items())},
+                gap_rates={k: (n / sec if sec > 0 else 0.0) for k, (n, sec) in sorted(c.items())},
+                gap_model=gm.record())
+
+
+def prepare_gap_rates(out, ruling, a2=None, data_root=None, stimulus_dir=None):
+    """REAL DATA (counts only), Correction M4: per-segment gap rates of the 222 N_min-qualified units. Run only after
+    M4 is committed (sealed). Refuses without a ruling string, which it records."""
+    if not ruling or not ruling.strip():
+        raise SystemExit("REFUSED: --prepare-gap-rates reads real spikes; pass --ruling '<Will's ruling>'")
+    from reread.h1 import config as H1, run_h1 as R
+    pre = R.preflight()
+    a2 = a2 or load_a2()
+    data_root = Path(data_root or H1.ALLEN_CACHE)
+    man = D.manifest(Path(stimulus_dir or H1.STIMULUS) / "MANIFEST.json")
+    rows = {}
+    for sid in sorted(a2["strata"]):
+        uids = sorted({int(u) for d in a2["strata"][sid].values() for u in d["members"]})
+        tab = TB.load_table(sid)
+        sp, rec = D.load_spikes(data_root / f"session_{sid}" / f"session_{sid}.nwb", uids, man[f"session_{sid}"]["nwb_sha256"])
+        for u in uids:
+            rows[f"{sid}:{u}"] = gap_summary(sp[u], tab)
+    Path(out).write_text(json.dumps(dict(ruling=ruling, preflight=pre, inputs=a2["inputs"], gap_rates=rows), indent=1,
+                                    sort_keys=True, default=float) + "\n")
+    return 0
+
+
 # ------------------------------------------------------------------------------------------------- stand-ins
 STANDIN_SESSION = 754312389            # the D22 instance
 # (base Hz, tuning amplitude, preferred orientation): two low-count weakly tuned and two high-count strongly tuned
@@ -245,6 +279,10 @@ def build_standin(out_dir, first_n=None, session_id=STANDIN_SESSION, n_min=0):
     (out_dir / "standin_structures.json").write_text(json.dumps(dict(units=units), indent=1) + "\n")
     (out_dir / "standin_jobs.json").write_text(json.dumps(dict(n_min=n_min, strata=st, subsets=sub, jobs=jobs),
                                                           indent=1) + "\n")
+    (out_dir / "standin_gap_rates.json").write_text(json.dumps(dict(
+        ruling="synthetic stand-ins (dry run)",
+        gap_rates={f"{session_id}:{uid}": gap_summary(t, tab) for uid, (t, _) in sorted(trains.items())}),
+        indent=1, sort_keys=True, default=float) + "\n")
     (out_dir / "standin_rates.json").write_text(json.dumps(dict(ruling="synthetic stand-ins (dry run)", rates=rates),
                                                            indent=1, sort_keys=True, default=float) + "\n")
     # A2's validity file: every stand-in valid except none; the VOID rule is not exercised by stand-ins
@@ -255,6 +293,7 @@ def build_standin(out_dir, first_n=None, session_id=STANDIN_SESSION, n_min=0):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--prepare-rates", action="store_true", help="REAL DATA (not run in the build; BUILD_NOTES Q1)")
+    ap.add_argument("--prepare-gap-rates", action="store_true", help="REAL DATA, counts only (Correction M4)")
     ap.add_argument("--ruling", default="")
     ap.add_argument("--out", default=str(CF.RATES_DEFAULT))
     ap.add_argument("--standin", help="build the dry-run stand-in inputs into this directory")
@@ -264,6 +303,9 @@ def main():
     if a.prepare_rates:
         Path(a.out).parent.mkdir(parents=True, exist_ok=True)
         return prepare_rates(a.out, a.ruling)
+    if a.prepare_gap_rates:
+        Path(a.out).parent.mkdir(parents=True, exist_ok=True)
+        return prepare_gap_rates(a.out, a.ruling)
     if a.standin:
         print(json.dumps(build_standin(a.standin, a.first_n), indent=1, default=float))
         return 0

@@ -84,10 +84,10 @@ def f4_train(job, g, tab):
     if k == "sched":
         return gen.sched_train(tab, rt, g), "loo"
     if k == "U":
-        return gen.table_train(tab, rt["cond_rates"], rt["blank_rate"], rt["between_rate"], job["m"], g), "loo"
+        return gen.f4_table_train(tab, rt, job["m"], g), "loo"
     if k == "G":
         gn = gen.gains(len(tab.labels), g)
-        return gen.table_train(tab, rt["cond_rates"], rt["blank_rate"], rt["between_rate"], 0.0, g, gn), "loo"
+        return gen.f4_table_train(tab, rt, 0.0, g, gn), "loo"
     if k == "plant":
         t = gen.sched_train(tab, rt, g)
         return gen.plant_lock(t, tab, g, tuple(job["frac"]), job["eps"]), "loo"

@@ -281,3 +281,31 @@ Workstation DESKTOP-VTRRUTO (Ryzen 9 5900X), one process, process CPU seconds. T
    null family itself. R at shape 4, if read at a constant rate like D22's family, would be the gamma(4) null itself.
 5. **Q11:** the "drifting-grating epoch" contains about 2,000 s of other stimuli between its three blocks, all read
    against one constant rate.
+
+## Correction M4 (2026-10-31; H1_MECH_RULE "Correction M4")
+- **New modules.** `gaps.py` (the gap model, timing only) and `witness_m4.py` (the synthetic witness and the F1/F2
+  recompute W0).
+- **New functions.** `stats.lam_loo_grid_m4`, `stats.m4_read_inputs` (models m2, m4, m4b), `gen.table_train_m4`,
+  `gen.f4_table_train`, and `structures.prepare_gap_rates` (real data, counts only).
+- **F4 paths.** Every F4 path refuses a rates dict without `gap_rates`. The F1/F2 paths are untouched: they keep
+  `gen.table_train` and their job dicts are unchanged, so their structure shas are too.
+- **I15 (interpretation).** "Byte-identical to sealed when every gap rate is equal" is implemented as two pins in
+  `tests/test_m4.py`:
+  - gap model None gives M2's output, which is the sealed function's;
+  - inside presentations, M4 is always the sealed function's.
+  Per-piece in-sample rates cannot be byte-equal to the pooled constant in floating point.
+- **I16 (the witness's nulls).** The first witness draft compared every arm with one 5 Hz null. Its smoke run (n = 50)
+  showed the arms' max_Ch medians shifted under m2 and m4 alike. The W1 arms change the expected gap event count as well
+  as how it is distributed, and max_Ch depends on the count. Each arm now has a matched-constant null (one pooled gap
+  rate at the arm's time-weighted mean), which is the pre-M4 pipeline's null for such data. This was fixed before the
+  witness was sealed; the smoke outputs are not used.
+- **I17 (movie kernel).** The sealed k_p = 20 rule applies with dur = the median repeat duration. It is summed within 8
+  kernel widths for cost (each omitted term is < e⁻³²). M4 costs about the same per read as M2 (2.7 s against 2.5–4.0 s
+  on a witness train).
+- **Cost (TOOLKIT §9.H).** `firstwave.f4_strata_chunks` and `cell_model`. The worker's 1.25× check uses each job's
+  interpolated model. Spot's factor is measured by its own first wave, which runs into a separate chunks directory
+  (timing only, never merged), so it computes no duplicate of a production chunk.
+- **Continuity.**
+  - `chunks/DRAIN_<machine>` drains a worker gracefully (exit 7).
+  - `runs/mech_run.sh` is the resumable launcher for all three machines, with shares as residues mod 60.
+  - `runs/mech_sync.sh` pulls remote chunks every 20 min.

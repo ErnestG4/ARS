@@ -17,6 +17,10 @@ written with fixed zip timestamps, so the same seed words give the same bytes. C
 CPU seconds go to the sidecar <chunk>.timing.json, which nothing compares. Chunks are not a double-read output: the
 cmp'd outputs are the data read's files (read.py).
 
+DRAIN (Correction M4, for changing compute): touch chunks/DRAIN_<machine> and that machine's worker starts no new
+chunk, lets its in-flight chunks finish and exits 7; delete the file and rerun the same command to resume. Nothing
+computed is lost; a kill loses at most the in-flight chunks (one per worker).
+
 FIRST-WAVE RULE (rule §5, round 84's). Per block, ratio = measured wall seconds / model seconds over the chunks this
 run completed; the model is COST_MODEL_S x MACHINE_FACTOR, except that an F4 block's model is the first-wave
 measurement once firstwave/<machine>.timing.json records it. The check runs after the block's first wave (its first
@@ -42,7 +46,7 @@ from reread.h1.mech import config as CF  # noqa: E402
 
 DEFAULT_CHUNKS = CF.OUT / "chunks"
 CODE_FILES = ("reread/h1/mech/config.py", "reread/h1/mech/tables.py", "reread/h1/mech/gen.py", "reread/h1/mech/stats.py",
-              "reread/h1/mech/blocks.py", "reread/h1/mech/jobs.py", "reread/h1/config.py", "reread/h1/data.py",
+              "reread/h1/mech/blocks.py", "reread/h1/mech/jobs.py", "reread/h1/mech/gaps.py", "reread/h1/config.py", "reread/h1/data.py",
               "reread/h1/arms.py", "reread/h1/strata.py", "gates/nmin.py", "gates/negatives.py", "gates/power.py",
               "engine/sf.py", "engine/unfold.py", "engine/verdict.py", "engine/farey.py", "engine/contrast.py",
               "engine/protocol.py", "engine/rigidity.py", "engine/refs.py")
@@ -76,7 +80,7 @@ def _fmt(x):
 
 
 def build_manifest(a2, rates=None, n=None, chunk=CF.CHUNK, tag_prefix=CF.TAG_PREFIX, first_n=None, kind="production",
-                   inputs=None):
+                   inputs=None, gap_rates=None, kept_code_sha256=None):
     """a2: structures.load_a2(...); rates: {"sid:uid": summary} or None (jobs that need rates are then omitted and
     listed in `omitted_pending_rates`). n: replicate counts per role (default: the rule's)."""
     from reread.h1.mech import structures as SS
@@ -87,6 +91,13 @@ def build_manifest(a2, rates=None, n=None, chunk=CF.CHUNK, tag_prefix=CF.TAG_PRE
 
     def rt(sid, uid):
         return SS.rates_of(rates, sid, uid) if rates is not None and f"{sid}:{uid}" in rates else None
+
+    def rt4(sid, uid):
+        """F4 jobs (Correction M4): the unit's rates plus its M4 gap rates; None (job omitted) without both."""
+        r = rt(sid, uid)
+        if r is None or gap_rates is None or f"{sid}:{uid}" not in gap_rates:
+            return None
+        return dict(r, gap_rates=gap_rates[f"{sid}:{uid}"]["gap_rates"])
 
     def add(block, cell, struct, n_, base, needs_rates=False, member=None, **kw):
         sid = struct["session_id"]
@@ -128,28 +139,29 @@ def build_manifest(a2, rates=None, n=None, chunk=CF.CHUNK, tag_prefix=CF.TAG_PRE
             gen="poisson", counts=m["counts"], f_lo=s["f_lo"], n_bins=s["n_bins"])
     by4 = {g["struct_id"]: g for g in f4}
     for g4 in f4:
-        r_med = rt(g4["session_id"], g4["medoid"])
+        r_med = rt4(g4["session_id"], g4["medoid"])
         com = dict(feature="F4", rates=r_med, medoid=g4["medoid"])
         for role in ("cal", "val"):
-            base = CF.SEED[f"F4.{role}"]
+            base = CF.SEED_F4_M4[f"F4.{role}"]
             add("F4null", f"F4.{role}.poisson", g4, n[role], base, True, gen="poisson", **com)
             add("F4null", f"F4.{role}.gamma4", g4, n[role], base, True, gen="gamma", shape=CF.GAMMA_SHAPE_F4, read="const",
                 **com)
             add("F4null", f"F4.{role}.sched", g4, n[role], base, True, gen="sched", **com)
         for m_ in CF.U_DEPTHS:
-            add("F4conf", f"F4.conf.U{_fmt(m_)}", g4, n["conf"], CF.SEED["conf"], True, gen="U", m=m_, **com)
+            add("F4conf", f"F4.conf.U{_fmt(m_)}", g4, n["conf"], CF.SEED_F4_M4["conf"], True, gen="U", m=m_, **com)
         for k in CF.R_SHAPES:
-            add("F4conf", f"F4.conf.R{k}", g4, n["conf"], CF.SEED["conf"], True, gen="gamma", shape=k, read="loo", **com)
-        add("F4conf", "F4.conf.G", g4, n["conf"], CF.SEED["conf"], True, gen="G", **com)
+            add("F4conf", f"F4.conf.R{k}", g4, n["conf"], CF.SEED_F4_M4["conf"], True, gen="gamma", shape=k, read="loo",
+                **com)
+        add("F4conf", "F4.conf.G", g4, n["conf"], CF.SEED_F4_M4["conf"], True, gen="G", **com)
         for (a, q) in CF.F4_FRACS:
             for e in CF.F4_EPS:
-                add("F4power", f"F4.power.{a}-{q}.e{_fmt(e)}", g4, n["power"], CF.SEED["power"], True, gen="plant",
+                add("F4power", f"F4.power.{a}-{q}.e{_fmt(e)}", g4, n["power"], CF.SEED_F4_M4["power"], True, gen="plant",
                     frac=[a, q], eps=e, **com)
     for m in mem:
         g4 = by4[m["group"]]
-        add("F4member", "F4.member", g4, n["member"], CF.SEED["member"], True, member=m["unit_id"], feature="F4",
-            gen="sched", rates=rt(m["session_id"], m["unit_id"]), medoid=g4["medoid"])
-    return dict(version=1, kind=kind, rule=str(CF.RULE.relative_to(CF.ROOT)), rule_commit=CF.RULE_COMMIT,
+        add("F4member", "F4.member", g4, n["member"], CF.SEED_F4_M4["member"], True, member=m["unit_id"], feature="F4",
+            gen="sched", rates=rt4(m["session_id"], m["unit_id"]), medoid=g4["medoid"])
+    return dict(version=2, kind=kind, correction="M4", kept_code_sha256=kept_code_sha256 or {}, rule=str(CF.RULE.relative_to(CF.ROOT)), rule_commit=CF.RULE_COMMIT,
                 tag_prefix=tag_prefix, n=n, chunk=int(chunk), first_n=first_n, inputs=inputs or a2["inputs"],
                 cost_model=dict(per_replicate_s=CF.COST_MODEL_S, machine_factor=CF.MACHINE_FACTOR,
                                 max_ratio=CF.FIRST_WAVE_MAX_RATIO),
@@ -256,6 +268,7 @@ def verify(man, chunks, load_rows=False):
             raise RuntimeError(f"duplicate chunk {key}: {seen[key]} and {p}")
         seen[key] = p
     csha = man.get("code_sha256")
+    kept = man.get("kept_code_sha256", {})        # Correction M4: {block: [pre-M4 code sha]} for gap-independent blocks
     idx = {}
     for p in files:
         jid, r0, machine = parse_name(p)
@@ -268,7 +281,7 @@ def verify(man, chunks, load_rows=False):
             raise RuntimeError(f"{p}: r0 {r0} is not a chunk start of {jid}")
         want = dict(job_id=jid, block=job["block"], cell=job["cell"], r0=r0, r1=r1, machine=machine,
                     structure_sha256=job["structure_sha256"], seed_words=[BK.seed_words(job, r) for r in range(r0, r1)])
-        if csha:
+        if csha and meta.get("code_sha256") not in kept.get(job["block"], []):
             want["code_sha256"] = csha
         bad = {k: (meta.get(k), v) for k, v in want.items() if meta.get(k) != v}
         if rows.shape != (r1 - r0, BK.row_width(job)) or aux.shape != (r1 - r0, BK.N_AUX):
@@ -302,20 +315,36 @@ def job_rows(man, idx, jid):
 
 # --------------------------------------------------------------------------------------------------------- worker
 def firstwave_models(chunks, machine):
-    """F4 blocks: the first-wave measurement replaces the model (rule §5)."""
+    """F4 blocks: the first-wave measurement replaces the model (rule §5). Since Correction M4 a block entry may carry
+    per-cell points [[rate, s_per_rep, job_id], ...]: a job's model is then interpolated in its rate."""
     p = Path(chunks).parent / "firstwave" / f"{machine}.timing.json"
     if not p.exists():
         return {}
     fw = json.loads(p.read_text())
-    return {b: v["measured_s_per_rep"] for b, v in fw.get("blocks", {}).items() if b in CF.F4_BLOCKS
-            and v.get("measured_s_per_rep")}
+    out = {b: dict(mean=v["measured_s_per_rep"], cells={c: cv["points"] for c, cv in v.get("cells", {}).items()
+                                                         if isinstance(cv, dict) and "points" in cv})
+           for b, v in fw.get("blocks", {}).items() if b in CF.F4_BLOCKS and v.get("measured_s_per_rep")}
+    if fw.get("machine_factor_measured") is not None:
+        out["_machine_factor"] = fw["machine_factor_measured"]
+    return out
 
 
-def model_s_per_rep(man, block, machine, fw=None):
+def model_s_per_rep(man, block, machine, fw=None, job=None):
     if fw and block in fw:
-        return fw[block]
+        e = fw[block]
+        if not isinstance(e, dict):
+            return e
+        if job is not None and job["cell"] in e["cells"]:
+            from reread.h1.mech import firstwave as FW
+            return FW.cell_model(e["cells"][job["cell"]], FW.job_rate(job))
+        return e["mean"]
     cm = man["cost_model"]
-    return cm["per_replicate_s"][block] * cm["machine_factor"][machine]
+    fac = cm["machine_factor"][machine]
+    if fac is None:                                   # Correction M4: measured by the machine's own first wave
+        fac = (fw or {}).get("_machine_factor")
+        if fac is None:
+            raise SystemExit(f"machine {machine!r}: its factor is measured by its first wave, which has not run")
+    return cm["per_replicate_s"][block] * fac
 
 
 def worker(man, machine, workers, chunks=DEFAULT_CHUNKS, blocks=None, job_range=None, share="0/1",
@@ -323,7 +352,7 @@ def worker(man, machine, workers, chunks=DEFAULT_CHUNKS, blocks=None, job_range=
     from gates import common as C
     chunks = Path(chunks)
     if machine not in man["cost_model"]["machine_factor"]:
-        raise SystemExit(f"machine {machine!r} has no cost-model factor")
+        raise SystemExit(f"machine {machine!r} has no cost-model factor entry")
     blocks = list(blocks or CF.BLOCKS)
     stopped = [b for b in blocks if (chunks / f"STOP_{machine}_{b}.json").exists()]
     if stopped:
@@ -346,7 +375,15 @@ def worker(man, machine, workers, chunks=DEFAULT_CHUNKS, blocks=None, job_range=
     pending = {}
     queue = list(todo)
     with ProcessPoolExecutor(max_workers=workers) as ex:
+        drain = chunks / f"DRAIN_{machine}"
+        drained = []
+
         def submit():
+            if drain.exists():                         # graceful stop: in-flight chunks finish, nothing new starts
+                if not drained:
+                    drained.append(True)
+                    print(f"DRAIN: {drain} present; finishing {len(pending)} in-flight chunks", file=sys.stderr, flush=True)
+                return
             while queue:
                 t = queue.pop(0)
                 if blk(t) in stops:
@@ -366,7 +403,7 @@ def worker(man, machine, workers, chunks=DEFAULT_CHUNKS, blocks=None, job_range=
                 meta, timing = f.result()
                 a = acc[b]
                 a[0] += timing["wall_s"]
-                a[1] += model_s_per_rep(man, b, machine, fw) * (t[2] - t[1])
+                a[1] += model_s_per_rep(man, b, machine, fw, man["jobs"][t[0]]) * (t[2] - t[1])
                 a[2] += 1
                 ratio = a[0] / a[1]
                 hit = "first wave" if a[2] == workers else None
@@ -387,7 +424,9 @@ def worker(man, machine, workers, chunks=DEFAULT_CHUNKS, blocks=None, job_range=
         p = chunks / f"STOP_{machine}_{b}.json"
         p.write_text(json.dumps(rec, indent=1) + "\n")
         print(f"STOPPED (first-wave rule): {json.dumps(rec)}", file=sys.stderr)
-    return 5 if stops else 0
+    if stops:
+        return 5
+    return 7 if drained else 0
 
 
 def status(man, chunks=DEFAULT_CHUNKS):
@@ -404,8 +443,12 @@ def status(man, chunks=DEFAULT_CHUNKS):
         d = by_m.setdefault(t["machine"], {}).setdefault(t["block"], [0.0, 0])
         d[0] += t["wall_s"]
         d[1] += t["r1"] - t["r0"]
-    cost = {m: {b: dict(s_per_rep=v[0] / v[1], model=model_s_per_rep(man, b, m, firstwave_models(chunks, m)),
-                        ratio=v[0] / v[1] / model_s_per_rep(man, b, m, firstwave_models(chunks, m)))
+    def _m(b, m):
+        e = model_s_per_rep(man, b, m, firstwave_models(chunks, m)) if m in man["cost_model"]["machine_factor"] else None
+        return e
+
+    cost = {m: {b: dict(s_per_rep=v[0] / v[1], model=_m(b, m),
+                        ratio=(v[0] / v[1] / _m(b, m)) if _m(b, m) else None)
                 for b, v in d.items()} for m, d in by_m.items()}
     return dict(blocks=out, cost=cost, stop_records=sorted(p.name for p in Path(chunks).glob("STOP_*.json")))
 
@@ -424,6 +467,8 @@ def main():
     for f in ("--build", "--worker", "--verify", "--status"):
         ap.add_argument(f, action="store_true")
     ap.add_argument("--rates", help="--build: the rates file (structures.py --prepare-rates; BUILD_NOTES Q1)")
+    ap.add_argument("--gap-rates", help="--build: the M4 gap-rates file (structures.py --prepare-gap-rates)")
+    ap.add_argument("--keep-f12-code-sha", help="--build: the pre-M4 code sha whose F1/F2 chunks are kept (M4)")
     ap.add_argument("--structures", default=str(CF.A2_STRUCTURES))
     ap.add_argument("--a2-jobs", default=str(CF.A2_JOBS))
     ap.add_argument("--out")
@@ -440,9 +485,13 @@ def main():
         a2 = SS.load_a2(a.structures, a.a2_jobs)
         SS.check_void()
         rates = json.loads(Path(a.rates).read_text())["rates"] if a.rates else None
-        man = build_manifest(a2, rates)
+        gr = json.loads(Path(a.gap_rates).read_text())["gap_rates"] if a.gap_rates else None
+        kept = ({b: [a.keep_f12_code_sha] for b in CF.BLOCKS if b.startswith("F12")} if a.keep_f12_code_sha else None)
+        man = build_manifest(a2, rates, gap_rates=gr, kept_code_sha256=kept)
         if a.rates:
             man["inputs"]["rates"], man["inputs"]["rates_sha256"] = a.rates, SS.sha_file(a.rates)
+        if a.gap_rates:
+            man["inputs"]["gap_rates"], man["inputs"]["gap_rates_sha256"] = a.gap_rates, SS.sha_file(a.gap_rates)
         write_manifest(man, a.out or a.jobs)
         print(json.dumps(dict(jobs=len(man["jobs"]), by_block=man["n_jobs_by_block"],
                               replicates=man["replicates_by_block"], omitted=len(man["omitted_pending_rates"])), indent=1))
