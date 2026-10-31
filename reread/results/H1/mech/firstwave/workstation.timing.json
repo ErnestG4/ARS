@@ -1,0 +1,283 @@
+{
+ "F4_projection": {
+  "limit_cpu_h": 817.5,
+  "replicates": {
+   "F4conf": 60000,
+   "F4member": 104000,
+   "F4null": 432000,
+   "F4power": 57600
+  },
+  "rows_not_projected": [],
+  "stop_before_step3": false,
+  "workstation_equivalent_cpu_h": 310.90514079608334
+ },
+ "F5": {
+  "limit_cpu_h": 5.0,
+  "mean_s_per_unit": 5.457369999692309,
+  "projected_cpu_h_221": 0.33502188053666676,
+  "skip": false,
+  "units": [
+   {
+    "n_segments": 123,
+    "session_id": 732592105,
+    "unit": 0,
+    "wall_s": 3.2172001450089738
+   },
+   {
+    "n_segments": 124,
+    "session_id": 732592105,
+    "unit": 1,
+    "wall_s": 4.131865267059766
+   },
+   {
+    "n_segments": 499,
+    "session_id": 732592105,
+    "unit": 2,
+    "wall_s": 14.204321352997795
+   },
+   {
+    "n_segments": 259,
+    "session_id": 732592105,
+    "unit": 3,
+    "wall_s": 7.644425642909482
+   },
+   {
+    "n_segments": 137,
+    "session_id": 754312389,
+    "unit": 4,
+    "wall_s": 3.742192158009857
+   },
+   {
+    "n_segments": 117,
+    "session_id": 754312389,
+    "unit": 5,
+    "wall_s": 3.249140338972211
+   },
+   {
+    "n_segments": 158,
+    "session_id": 754312389,
+    "unit": 6,
+    "wall_s": 3.9875651380280033
+   },
+   {
+    "n_segments": 131,
+    "session_id": 754312389,
+    "unit": 7,
+    "wall_s": 3.7068698200164363
+   },
+   {
+    "n_segments": 287,
+    "session_id": 754829445,
+    "unit": 8,
+    "wall_s": 7.1715523129096255
+   },
+   {
+    "n_segments": 133,
+    "session_id": 754829445,
+    "unit": 9,
+    "wall_s": 3.5185678210109472
+   }
+  ]
+ },
+ "blocks": {
+  "F12conf": {
+   "job_id": "F12.conf.G__s732592105_E0M0",
+   "measured_s_per_rep": 0.5263371364818886,
+   "model_s_per_rep": 1.35,
+   "ratio": 0.38987936035695453,
+   "replicates": 25,
+   "stop": false
+  },
+  "F12member": {
+   "job_id": "F12.member__s732592105_u915960371",
+   "measured_s_per_rep": 0.2908641736814752,
+   "model_s_per_rep": 0.99,
+   "ratio": 0.29380219563785376,
+   "replicates": 25,
+   "stop": false
+  },
+  "F12null": {
+   "job_id": "F12.cal__s732592105_E0M0",
+   "measured_s_per_rep": 0.3531330931186676,
+   "model_s_per_rep": 0.99,
+   "ratio": 0.3567000940592602,
+   "replicates": 25,
+   "stop": false
+  },
+  "F12power": {
+   "job_id": "F12.power.F1.e0.05__s732592105_E0M0",
+   "measured_s_per_rep": 0.3488102424796671,
+   "model_s_per_rep": 0.99,
+   "ratio": 0.35233357826229,
+   "replicates": 25,
+   "stop": false
+  },
+  "F4conf": {
+   "cells": {
+    "F4.conf.G": {
+     "job_id": "F4.conf.G__s732592105_E0",
+     "replicates": 12000,
+     "s_per_rep": 1.7470472261169925
+    },
+    "F4.conf.R2": {
+     "job_id": "F4.conf.R2__s732592105_E0",
+     "replicates": 12000,
+     "s_per_rep": 1.6162982869986444
+    },
+    "F4.conf.R4": {
+     "job_id": "F4.conf.R4__s732592105_E0",
+     "replicates": 12000,
+     "s_per_rep": 1.7992138975625858
+    },
+    "F4.conf.U0.5": {
+     "job_id": "F4.conf.U0.5__s732592105_E0",
+     "replicates": 12000,
+     "s_per_rep": 2.6125574332801627
+    },
+    "F4.conf.U1": {
+     "job_id": "F4.conf.U1__s732592105_E0",
+     "replicates": 12000,
+     "s_per_rep": 2.561816561920568
+    }
+   },
+   "job_id": "5 cells",
+   "measured_s_per_rep": 2.067386681175791,
+   "method": "Correction M3: replicate-weighted mean of one chunk per cell",
+   "model_s_per_rep": 3.6,
+   "note": "the F4 model is replaced by this measurement",
+   "ratio": 0.5742740781043864,
+   "replicates": null
+  },
+  "F4member": {
+   "cells": {
+    "F4.member": {
+     "job_id": "F4.member__s732592105_u915960371",
+     "replicates": 104000,
+     "s_per_rep": 3.6251886393595485
+    }
+   },
+   "job_id": "1 cells",
+   "measured_s_per_rep": 3.6251886393595485,
+   "method": "Correction M3: replicate-weighted mean of one chunk per cell",
+   "model_s_per_rep": 3.6,
+   "note": "the F4 model is replaced by this measurement",
+   "ratio": 1.0069968442665411,
+   "replicates": null
+  },
+  "F4null": {
+   "cells": {
+    "F4.cal.gamma4": {
+     "job_id": "F4.cal.gamma4__s732592105_E0",
+     "replicates": 48000,
+     "s_per_rep": 0.36235851716250184
+    },
+    "F4.cal.poisson": {
+     "job_id": "F4.cal.poisson__s732592105_E0",
+     "replicates": 48000,
+     "s_per_rep": 0.3935947685968131
+    },
+    "F4.cal.sched": {
+     "job_id": "F4.cal.sched__s732592105_E0",
+     "replicates": 48000,
+     "s_per_rep": 2.5206822411203755
+    },
+    "F4.val.gamma4": {
+     "job_id": "F4.val.gamma4__s732592105_E0",
+     "replicates": 96000,
+     "s_per_rep": 0.4302914297999814
+    },
+    "F4.val.poisson": {
+     "job_id": "F4.val.poisson__s732592105_E0",
+     "replicates": 96000,
+     "s_per_rep": 0.4050221466412768
+    },
+    "F4.val.sched": {
+     "job_id": "F4.val.sched__s732592105_E0",
+     "replicates": 96000,
+     "s_per_rep": 2.58715776307974
+    }
+   },
+   "job_id": "6 cells",
+   "measured_s_per_rep": 1.1246198006579653,
+   "method": "Correction M3: replicate-weighted mean of one chunk per cell",
+   "model_s_per_rep": 3.6,
+   "note": "the F4 model is replaced by this measurement",
+   "ratio": 0.312394389071657,
+   "replicates": null
+  },
+  "F4power": {
+   "cells": {
+    "F4.power.1-2.e0.02": {
+     "job_id": "F4.power.1-2.e0.02__s732592105_E0",
+     "replicates": 4800,
+     "s_per_rep": 1.898681000280194
+    },
+    "F4.power.1-2.e0.05": {
+     "job_id": "F4.power.1-2.e0.05__s732592105_E0",
+     "replicates": 4800,
+     "s_per_rep": 2.3949801676394418
+    },
+    "F4.power.1-2.e0.1": {
+     "job_id": "F4.power.1-2.e0.1__s732592105_E0",
+     "replicates": 4800,
+     "s_per_rep": 2.782378783724271
+    },
+    "F4.power.1-2.e0.2": {
+     "job_id": "F4.power.1-2.e0.2__s732592105_E0",
+     "replicates": 4800,
+     "s_per_rep": 2.7751829922385514
+    },
+    "F4.power.1-3.e0.02": {
+     "job_id": "F4.power.1-3.e0.02__s732592105_E0",
+     "replicates": 4800,
+     "s_per_rep": 2.6844196077203377
+    },
+    "F4.power.1-3.e0.05": {
+     "job_id": "F4.power.1-3.e0.05__s732592105_E0",
+     "replicates": 4800,
+     "s_per_rep": 2.5124346860405056
+    },
+    "F4.power.1-3.e0.1": {
+     "job_id": "F4.power.1-3.e0.1__s732592105_E0",
+     "replicates": 4800,
+     "s_per_rep": 2.556313090720214
+    },
+    "F4.power.1-3.e0.2": {
+     "job_id": "F4.power.1-3.e0.2__s732592105_E0",
+     "replicates": 4800,
+     "s_per_rep": 2.1184104561991988
+    },
+    "F4.power.2-5.e0.02": {
+     "job_id": "F4.power.2-5.e0.02__s732592105_E0",
+     "replicates": 4800,
+     "s_per_rep": 2.1855291020777075
+    },
+    "F4.power.2-5.e0.05": {
+     "job_id": "F4.power.2-5.e0.05__s732592105_E0",
+     "replicates": 4800,
+     "s_per_rep": 1.8837941531604157
+    },
+    "F4.power.2-5.e0.1": {
+     "job_id": "F4.power.2-5.e0.1__s732592105_E0",
+     "replicates": 4800,
+     "s_per_rep": 1.941082662041299
+    },
+    "F4.power.2-5.e0.2": {
+     "job_id": "F4.power.2-5.e0.2__s732592105_E0",
+     "replicates": 4800,
+     "s_per_rep": 1.841779468515888
+    }
+   },
+   "job_id": "12 cells",
+   "measured_s_per_rep": 2.297915514196502,
+   "method": "Correction M3: replicate-weighted mean of one chunk per cell",
+   "model_s_per_rep": 3.6,
+   "note": "the F4 model is replaced by this measurement",
+   "ratio": 0.6383098650545839,
+   "replicates": null
+  }
+ },
+ "machine": "workstation",
+ "rule": "\u00a75 first-wave rule (round 84)",
+ "workers": 12
+}
