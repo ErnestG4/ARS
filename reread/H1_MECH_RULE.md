@@ -253,3 +253,25 @@ informed and may overrule it before the data read.
     therefore **not in any F4 null**.
   - Until Will rules, every F3 and F4 output carries the label **"gaps (≈ 2/3 of the record) hold other stimuli, read
     at one constant rate; not in the null"**.
+
+## Correction M2 (2026-10-31, at the first wave; before any F4 replicate counts and before any real read)
+- **Found.** The first wave crashed in the F4 null.
+  - The sealed builder `gates/negatives.lam_loo_grid` (D22's arm (ii)) **refuses** any presentation whose
+    condition-mates hold no event: its kernel width divides by the pool size.
+  - D22's rate model is ≥ 4 Hz everywhere, so its gate never met this case.
+  - Real units are selective. 13 of the 222 have a condition, or the blank, with **zero** events. Example: group
+    732592105_E0's medoid has 0 Hz in 12 conditions and a blank rate of 0. 26 have a condition expecting < 3 pooled
+    events.
+  - So the rule as written could calibrate neither those groups' nulls nor those units' F4 reads.
+- **Correction.** `reread/h1/mech/stats.lam_loo_grid_m2`, used for **every** λ̂_LOO in F3/F4: the nulls, confounds,
+  power, member check and data read.
+  - Where a presentation's condition pool is empty, its leave-one-out rate is **0** (the PSTH of an empty pool).
+  - Otherwise it is the sealed function, operation for operation. `tests/test_m2.py` pins byte identity when no pool
+    is empty, and shows the sealed function refusing where M2 returns 0.
+  - Each unit's read records `lambda_empty_pool_presentations`.
+- **What certifies it.** The F4 gates (§1, §2b) calibrate and validate the construction **as used**. D22's sealed
+  validation does not cover the empty-pool branch, and that is recorded.
+- **Consequence.** The first-wave chunks computed before M2 carry the old code sha. They are deleted and recomputed,
+  and the §9.F dry run is re-run on the new code.
+- Will is informed and may overrule before the data read. The fail-closed alternative is F4 REFUSED for those units,
+  but the calibration crash would still need a fix.

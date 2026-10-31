@@ -136,14 +136,50 @@ def size90(sizes, rates):
 
 
 # ------------------------------------------------------------------------------------------------------- F4
+def lam_loo_grid_m2(sc, t, f_max, k_p=20):
+    """gates/negatives.lam_loo_grid with one change (H1_MECH_RULE Correction M2): where the other presentations of a
+    presentation's condition hold no event, the sealed function refuses (its kernel width divides by the pool size);
+    here the leave-one-out rate inside that presentation is 0, the PSTH of an empty pool. Every other operation is the
+    sealed function's, in its order, so the output is byte-identical whenever no pool is empty
+    (tests/test_m2.py pins it). Returns (grid, rate, n_empty_pool_presentations)."""
+    dt = 1.0 / (8.5 * f_max)
+    grid = np.arange(sc["t0"], sc["t1"] + dt, dt)
+    inside = np.zeros(grid.size, bool)
+    lam = np.empty(grid.size)
+    key = [("blank",) if np.isnan(o) else (o, f) for o, f in zip(sc["ori"], sc["tf"])]
+    rel = [t[(t >= s) & (t < e)] - s for s, e in zip(sc["start"], sc["stop"])]
+    dur = float(np.median(sc["stop"] - sc["start"]))
+    n_empty = 0
+    for i, (s, e) in enumerate(zip(sc["start"], sc["stop"])):
+        others = [rel[j] for j in range(len(rel)) if j != i and key[j] == key[i]]
+        m = (grid >= s) & (grid < e)
+        inside |= m
+        pool = np.concatenate(others) if others else np.zeros(0)
+        if not others:
+            raise ValueError(f"presentation {i}: no other presentation of its condition")
+        if pool.size == 0:
+            lam[m] = 0.0
+            n_empty += 1
+            continue
+        bw = k_p * dur / pool.size
+        u = grid[m] - s
+        z = (u[:, None] - pool[None, :]) / bw
+        lam[m] = np.exp(-0.5 * z * z).sum(axis=1) / (np.sqrt(2 * np.pi) * bw * len(others))
+    out_ev = t.size - sum(r.size for r in rel)
+    out_time = (sc["t1"] - sc["t0"]) - float(np.sum(sc["stop"] - sc["start"]))
+    lam[~inside] = out_ev / out_time
+    return grid, lam, n_empty
+
+
 def lam_loo(tab, t):
-    return Ng.lam_loo_grid(tab.sc, t, CF.F_MAX)
+    g, lam, _ = lam_loo_grid_m2(tab.sc, t, CF.F_MAX)
+    return g, lam
 
 
 def profile_loo(t, tab):
     """Arm (ii), exactly as gates/g2_lock_d22.task reads its 'loo' family."""
     sc = tab.sc
-    return contrast.contrast_profile(t, "physical", f_base=sc["f_base"], f_max=CF.F_MAX, rate=Ng.lam_loo_grid(sc, t, CF.F_MAX),
+    return contrast.contrast_profile(t, "physical", f_base=sc["f_base"], f_max=CF.F_MAX, rate=lam_loo(tab, t),
                                      protocol_lines=tab.lines)
 
 
@@ -184,7 +220,7 @@ def f3_contrasts(t, tab, rate=None):
     """C(f) at each named line <= 2 Hz with the engine's controls (farey.controls on the read's own Farey set, as
     contrast_profile builds them; BUILD_NOTES I8). Display only."""
     sc = tab.sc
-    rate = Ng.lam_loo_grid(sc, t, CF.F_MAX) if rate is None else rate
+    rate = lam_loo(tab, t) if rate is None else rate
     T = float(t[-1] - t[0])
     K = 5
     W = farey.resolution_width(T, K)
