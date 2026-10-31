@@ -1,0 +1,21 @@
+{
+ "n": 800,
+ "arms": [
+  "null",
+  "null_W1a",
+  "null_W1b",
+  "W1a",
+  "W1b",
+  "W2"
+ ],
+ "models": [
+  "m2",
+  "m4",
+  "m4b"
+ ],
+ "sid": 754312389,
+ "q": 0.95,
+ "fire_lo": 0.1,
+ "clean_hi": 0.125,
+ "chunk": 25
+}
