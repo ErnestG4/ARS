@@ -1,0 +1,17 @@
+{
+ "joint_24_groups": 0.9928247854379681,
+ "note": "gates/power.py simulates order statistics only; the generator (changed by M4) does not enter",
+ "per_group": {
+  "dominant": 0.9997,
+  "exchangeable": 1.0,
+  "k_max": 57,
+  "min": 0.9997,
+  "n_cal": 2000,
+  "n_fam": 3,
+  "n_sets": 1,
+  "n_val": 4000,
+  "q": 0.995,
+  "sims": 20000
+ },
+ "rule": "H1_MECH_RULE \u00a74 / Correction M4: F4 null gates, per group q99.5 of 2,000, 3 families, 1 set, 4,000 validation"
+}

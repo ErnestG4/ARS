@@ -2,24 +2,24 @@
  "complete": true,
  "groups": {
   "s754312389_E0": {
-   "c_star": 1.2283399404902313,
+   "c_star": 1.124869117032779,
    "fundamental_status": "UNVALIDATED (D20)",
    "medoid": 900000000,
    "outcome": "FAIL",
    "q995": {
-    "gamma4": 1.0592889986331466,
-    "poisson": 1.2283399404902313,
-    "sched": 1.0951045530819004
+    "gamma4": 1.0607180356478698,
+    "poisson": 1.0823713301046176,
+    "sched": 1.124869117032779
    },
    "validation": {
     "gamma4": {
-     "exceed": 1,
+     "exceed": 0,
      "n": 20,
      "outcome": "FAIL",
      "passed": false,
-     "rate": 0.05,
+     "rate": 0.0,
      "refused": 0,
-     "wilson99_hi": 0.318293175197997
+     "wilson99_hi": 0.24910114516115206
     },
     "poisson": {
      "exceed": 0,
@@ -31,25 +31,25 @@
      "wilson99_hi": 0.24910114516115206
     },
     "sched": {
-     "exceed": 0,
+     "exceed": 2,
      "n": 20,
      "outcome": "FAIL",
      "passed": false,
-     "rate": 0.0,
+     "rate": 0.1,
      "refused": 0,
-     "wilson99_hi": 0.24910114516115206
+     "wilson99_hi": 0.37949407617596626
     }
    }
   },
   "s754312389_E1": {
-   "c_star": 1.2571180211814277,
+   "c_star": 1.3024893549933574,
    "fundamental_status": "UNVALIDATED (D20)",
    "medoid": 900000002,
    "outcome": "FAIL",
    "q995": {
-    "gamma4": 1.20625099999401,
-    "poisson": 1.153283422721849,
-    "sched": 1.2571180211814277
+    "gamma4": 1.245854949245742,
+    "poisson": 1.1128485008849425,
+    "sched": 1.3024893549933574
    },
    "validation": {
     "gamma4": {

@@ -1,8 +1,10 @@
 {
  "chunk": 10,
+ "correction": "M4",
  "cost_model": {
   "machine_factor": {
    "char": 1.3,
+   "spot": null,
    "workstation": 1.0
   },
   "max_ratio": Infinity,
@@ -19991,7 +19993,7 @@
    "tag": "H1.MECH.DRYRUN.F12.val"
   },
   "F4.cal.gamma4__s754312389_E0": {
-   "base": 20261062,
+   "base": 20261067,
    "block": "F4null",
    "cell": "F4.cal.gamma4",
    "feature": "F4",
@@ -20046,6 +20048,19 @@
      "ori=90|tf=4": 12.356332653790977,
      "ori=90|tf=8": 12.556106980695821
     },
+    "gap_rates": {
+     "const:199": 6.671835966751663,
+     "const:205": 7.327205347261107,
+     "const:216": 6.76101445857932,
+     "const:416": 6.947678805275386,
+     "const:422": 6.461265049085753,
+     "dg_isi:2.0": 7.260262321199505,
+     "dg_isi:5.0": 6.994164007652335,
+     "dg_isi:7.0": 7.120684557779834,
+     "movie:natural_movie_one:4.0": 7.203976994967092,
+     "movie:natural_movie_three:3.0": 6.940863526353345,
+     "movie:natural_movie_three:6.0": 6.910888702985053
+    },
     "in_presentation_rate": 13.916931682448304,
     "span_rate": 9.290997944128245
    },
@@ -20053,11 +20068,11 @@
    "session_id": 754312389,
    "shape": 4,
    "struct_id": "s754312389_E0",
-   "structure_sha256": "110332140c8b7fde47f3ac6253d7cf13fab4f8c8cf0d1d684431cdfedd9f137b",
+   "structure_sha256": "e7bfe2a13d9bc3e3bc1cda0e097bf712ef56695a7daf5fb492150973bdb19752",
    "tag": "H1.MECH.DRYRUN.F4.cal.gamma4"
   },
   "F4.cal.gamma4__s754312389_E1": {
-   "base": 20261062,
+   "base": 20261067,
    "block": "F4null",
    "cell": "F4.cal.gamma4",
    "feature": "F4",
@@ -20112,6 +20127,19 @@
      "ori=90|tf=4": 37.13560891907531,
      "ori=90|tf=8": 35.0372003811459
     },
+    "gap_rates": {
+     "const:199": 12.570125734459657,
+     "const:205": 12.123194301832013,
+     "const:216": 12.389642259071461,
+     "const:416": 11.701179067652047,
+     "const:422": 11.890059909915534,
+     "dg_isi:2.0": 11.819265217222432,
+     "dg_isi:5.0": 11.964890761116665,
+     "dg_isi:7.0": 12.42192949509754,
+     "movie:natural_movie_one:4.0": 11.916703508087034,
+     "movie:natural_movie_three:3.0": 12.109875135230691,
+     "movie:natural_movie_three:6.0": 11.698552563486746
+    },
     "in_presentation_rate": 23.8839923272741,
     "span_rate": 15.892724284789345
    },
@@ -20119,11 +20147,11 @@
    "session_id": 754312389,
    "shape": 4,
    "struct_id": "s754312389_E1",
-   "structure_sha256": "f4239d404b75a359696b39f92c3bd2917855f8e9197e688fce7c75f213a47e47",
+   "structure_sha256": "2ed14feed02fa159410349d0ba612b645fc6a03d5cd04b53b23a5bd61f5e0ed3",
    "tag": "H1.MECH.DRYRUN.F4.cal.gamma4"
   },
   "F4.cal.poisson__s754312389_E0": {
-   "base": 20261062,
+   "base": 20261067,
    "block": "F4null",
    "cell": "F4.cal.poisson",
    "feature": "F4",
@@ -20178,16 +20206,29 @@
      "ori=90|tf=4": 12.356332653790977,
      "ori=90|tf=8": 12.556106980695821
     },
+    "gap_rates": {
+     "const:199": 6.671835966751663,
+     "const:205": 7.327205347261107,
+     "const:216": 6.76101445857932,
+     "const:416": 6.947678805275386,
+     "const:422": 6.461265049085753,
+     "dg_isi:2.0": 7.260262321199505,
+     "dg_isi:5.0": 6.994164007652335,
+     "dg_isi:7.0": 7.120684557779834,
+     "movie:natural_movie_one:4.0": 7.203976994967092,
+     "movie:natural_movie_three:3.0": 6.940863526353345,
+     "movie:natural_movie_three:6.0": 6.910888702985053
+    },
     "in_presentation_rate": 13.916931682448304,
     "span_rate": 9.290997944128245
    },
    "session_id": 754312389,
    "struct_id": "s754312389_E0",
-   "structure_sha256": "8791ec3d5659fe447904d54123576a03c69505b061065ac8c277040cdddb3144",
+   "structure_sha256": "f0c9f4439c84f740776fd0dcee3221f3b5d0deffa0d3bbad260c235fc6e92531",
    "tag": "H1.MECH.DRYRUN.F4.cal.poisson"
   },
   "F4.cal.poisson__s754312389_E1": {
-   "base": 20261062,
+   "base": 20261067,
    "block": "F4null",
    "cell": "F4.cal.poisson",
    "feature": "F4",
@@ -20242,16 +20283,29 @@
      "ori=90|tf=4": 37.13560891907531,
      "ori=90|tf=8": 35.0372003811459
     },
+    "gap_rates": {
+     "const:199": 12.570125734459657,
+     "const:205": 12.123194301832013,
+     "const:216": 12.389642259071461,
+     "const:416": 11.701179067652047,
+     "const:422": 11.890059909915534,
+     "dg_isi:2.0": 11.819265217222432,
+     "dg_isi:5.0": 11.964890761116665,
+     "dg_isi:7.0": 12.42192949509754,
+     "movie:natural_movie_one:4.0": 11.916703508087034,
+     "movie:natural_movie_three:3.0": 12.109875135230691,
+     "movie:natural_movie_three:6.0": 11.698552563486746
+    },
     "in_presentation_rate": 23.8839923272741,
     "span_rate": 15.892724284789345
    },
    "session_id": 754312389,
    "struct_id": "s754312389_E1",
-   "structure_sha256": "e615264da5175743bdda56faf7fe0551153455aa393a079cf196b4c6a9067e67",
+   "structure_sha256": "08ecf8b1201f8b5d711dab8ecdf200f5bdd61c2e5daf3dd7e183ef5164adadab",
    "tag": "H1.MECH.DRYRUN.F4.cal.poisson"
   },
   "F4.cal.sched__s754312389_E0": {
-   "base": 20261062,
+   "base": 20261067,
    "block": "F4null",
    "cell": "F4.cal.sched",
    "feature": "F4",
@@ -20306,16 +20360,29 @@
      "ori=90|tf=4": 12.356332653790977,
      "ori=90|tf=8": 12.556106980695821
     },
+    "gap_rates": {
+     "const:199": 6.671835966751663,
+     "const:205": 7.327205347261107,
+     "const:216": 6.76101445857932,
+     "const:416": 6.947678805275386,
+     "const:422": 6.461265049085753,
+     "dg_isi:2.0": 7.260262321199505,
+     "dg_isi:5.0": 6.994164007652335,
+     "dg_isi:7.0": 7.120684557779834,
+     "movie:natural_movie_one:4.0": 7.203976994967092,
+     "movie:natural_movie_three:3.0": 6.940863526353345,
+     "movie:natural_movie_three:6.0": 6.910888702985053
+    },
     "in_presentation_rate": 13.916931682448304,
     "span_rate": 9.290997944128245
    },
    "session_id": 754312389,
    "struct_id": "s754312389_E0",
-   "structure_sha256": "22008f173dabcf3227c3e8e0b104c2afeee1eec9081752a19956acf2fdeda9c5",
+   "structure_sha256": "1d0bb78e2ec5b39ec8c438b6bbf68cb836b60f944d7066e4c53243b553b6a58f",
    "tag": "H1.MECH.DRYRUN.F4.cal.sched"
   },
   "F4.cal.sched__s754312389_E1": {
-   "base": 20261062,
+   "base": 20261067,
    "block": "F4null",
    "cell": "F4.cal.sched",
    "feature": "F4",
@@ -20370,16 +20437,29 @@
      "ori=90|tf=4": 37.13560891907531,
      "ori=90|tf=8": 35.0372003811459
     },
+    "gap_rates": {
+     "const:199": 12.570125734459657,
+     "const:205": 12.123194301832013,
+     "const:216": 12.389642259071461,
+     "const:416": 11.701179067652047,
+     "const:422": 11.890059909915534,
+     "dg_isi:2.0": 11.819265217222432,
+     "dg_isi:5.0": 11.964890761116665,
+     "dg_isi:7.0": 12.42192949509754,
+     "movie:natural_movie_one:4.0": 11.916703508087034,
+     "movie:natural_movie_three:3.0": 12.109875135230691,
+     "movie:natural_movie_three:6.0": 11.698552563486746
+    },
     "in_presentation_rate": 23.8839923272741,
     "span_rate": 15.892724284789345
    },
    "session_id": 754312389,
    "struct_id": "s754312389_E1",
-   "structure_sha256": "b7d55470d6f18c4a89fa9c1b75b66fbe8ff48f860ba07b8c3a60c71dbdb5678c",
+   "structure_sha256": "8f3612eec6dede5de386651f3804309c07fa1514793a7bf5113c54d3fa3d8a3e",
    "tag": "H1.MECH.DRYRUN.F4.cal.sched"
   },
   "F4.conf.G__s754312389_E0": {
-   "base": 20261064,
+   "base": 20261069,
    "block": "F4conf",
    "cell": "F4.conf.G",
    "feature": "F4",
@@ -20434,16 +20514,29 @@
      "ori=90|tf=4": 12.356332653790977,
      "ori=90|tf=8": 12.556106980695821
     },
+    "gap_rates": {
+     "const:199": 6.671835966751663,
+     "const:205": 7.327205347261107,
+     "const:216": 6.76101445857932,
+     "const:416": 6.947678805275386,
+     "const:422": 6.461265049085753,
+     "dg_isi:2.0": 7.260262321199505,
+     "dg_isi:5.0": 6.994164007652335,
+     "dg_isi:7.0": 7.120684557779834,
+     "movie:natural_movie_one:4.0": 7.203976994967092,
+     "movie:natural_movie_three:3.0": 6.940863526353345,
+     "movie:natural_movie_three:6.0": 6.910888702985053
+    },
     "in_presentation_rate": 13.916931682448304,
     "span_rate": 9.290997944128245
    },
    "session_id": 754312389,
    "struct_id": "s754312389_E0",
-   "structure_sha256": "641213a5f131d56bc7492b47d7ca98e125ebbbd4ddb425499f606337c79e7c1c",
+   "structure_sha256": "b829a56cf3afca25b4dc7cbc930dc7bbc72d96cab190ae35cd8618558bcc9341",
    "tag": "H1.MECH.DRYRUN.F4.conf.G"
   },
   "F4.conf.G__s754312389_E1": {
-   "base": 20261064,
+   "base": 20261069,
    "block": "F4conf",
    "cell": "F4.conf.G",
    "feature": "F4",
@@ -20498,16 +20591,29 @@
      "ori=90|tf=4": 37.13560891907531,
      "ori=90|tf=8": 35.0372003811459
     },
+    "gap_rates": {
+     "const:199": 12.570125734459657,
+     "const:205": 12.123194301832013,
+     "const:216": 12.389642259071461,
+     "const:416": 11.701179067652047,
+     "const:422": 11.890059909915534,
+     "dg_isi:2.0": 11.819265217222432,
+     "dg_isi:5.0": 11.964890761116665,
+     "dg_isi:7.0": 12.42192949509754,
+     "movie:natural_movie_one:4.0": 11.916703508087034,
+     "movie:natural_movie_three:3.0": 12.109875135230691,
+     "movie:natural_movie_three:6.0": 11.698552563486746
+    },
     "in_presentation_rate": 23.8839923272741,
     "span_rate": 15.892724284789345
    },
    "session_id": 754312389,
    "struct_id": "s754312389_E1",
-   "structure_sha256": "871f215616c9e5e7f56d642af5f860d900a2927ab42ae43a057d422b80374b63",
+   "structure_sha256": "e05da12b0ec12dbdddc4bfa36cd07d9980d51c6ba922c8bda54ba6aca8d5a6a3",
    "tag": "H1.MECH.DRYRUN.F4.conf.G"
   },
   "F4.conf.R2__s754312389_E0": {
-   "base": 20261064,
+   "base": 20261069,
    "block": "F4conf",
    "cell": "F4.conf.R2",
    "feature": "F4",
@@ -20562,6 +20668,19 @@
      "ori=90|tf=4": 12.356332653790977,
      "ori=90|tf=8": 12.556106980695821
     },
+    "gap_rates": {
+     "const:199": 6.671835966751663,
+     "const:205": 7.327205347261107,
+     "const:216": 6.76101445857932,
+     "const:416": 6.947678805275386,
+     "const:422": 6.461265049085753,
+     "dg_isi:2.0": 7.260262321199505,
+     "dg_isi:5.0": 6.994164007652335,
+     "dg_isi:7.0": 7.120684557779834,
+     "movie:natural_movie_one:4.0": 7.203976994967092,
+     "movie:natural_movie_three:3.0": 6.940863526353345,
+     "movie:natural_movie_three:6.0": 6.910888702985053
+    },
     "in_presentation_rate": 13.916931682448304,
     "span_rate": 9.290997944128245
    },
@@ -20569,11 +20688,11 @@
    "session_id": 754312389,
    "shape": 2,
    "struct_id": "s754312389_E0",
-   "structure_sha256": "d8e92d82f0bbf987e36c3d7f92afbbb9d6592641d931c122e19e4bd5634a46f1",
+   "structure_sha256": "9544d036002bca782fb526ec4edfb6a9b22d089946d6ad454388ab359c351214",
    "tag": "H1.MECH.DRYRUN.F4.conf.R2"
   },
   "F4.conf.R2__s754312389_E1": {
-   "base": 20261064,
+   "base": 20261069,
    "block": "F4conf",
    "cell": "F4.conf.R2",
    "feature": "F4",
@@ -20628,6 +20747,19 @@
      "ori=90|tf=4": 37.13560891907531,
      "ori=90|tf=8": 35.0372003811459
     },
+    "gap_rates": {
+     "const:199": 12.570125734459657,
+     "const:205": 12.123194301832013,
+     "const:216": 12.389642259071461,
+     "const:416": 11.701179067652047,
+     "const:422": 11.890059909915534,
+     "dg_isi:2.0": 11.819265217222432,
+     "dg_isi:5.0": 11.964890761116665,
+     "dg_isi:7.0": 12.42192949509754,
+     "movie:natural_movie_one:4.0": 11.916703508087034,
+     "movie:natural_movie_three:3.0": 12.109875135230691,
+     "movie:natural_movie_three:6.0": 11.698552563486746
+    },
     "in_presentation_rate": 23.8839923272741,
     "span_rate": 15.892724284789345
    },
@@ -20635,11 +20767,11 @@
    "session_id": 754312389,
    "shape": 2,
    "struct_id": "s754312389_E1",
-   "structure_sha256": "077ee106882ed8578942c7b8b563f1014922e8ce317826ac48599ff8397e9840",
+   "structure_sha256": "8a8bf192bda207305fb4787009c65874aeddb11e6e61b170b8613de0c97dc70c",
    "tag": "H1.MECH.DRYRUN.F4.conf.R2"
   },
   "F4.conf.R4__s754312389_E0": {
-   "base": 20261064,
+   "base": 20261069,
    "block": "F4conf",
    "cell": "F4.conf.R4",
    "feature": "F4",
@@ -20694,6 +20826,19 @@
      "ori=90|tf=4": 12.356332653790977,
      "ori=90|tf=8": 12.556106980695821
     },
+    "gap_rates": {
+     "const:199": 6.671835966751663,
+     "const:205": 7.327205347261107,
+     "const:216": 6.76101445857932,
+     "const:416": 6.947678805275386,
+     "const:422": 6.461265049085753,
+     "dg_isi:2.0": 7.260262321199505,
+     "dg_isi:5.0": 6.994164007652335,
+     "dg_isi:7.0": 7.120684557779834,
+     "movie:natural_movie_one:4.0": 7.203976994967092,
+     "movie:natural_movie_three:3.0": 6.940863526353345,
+     "movie:natural_movie_three:6.0": 6.910888702985053
+    },
     "in_presentation_rate": 13.916931682448304,
     "span_rate": 9.290997944128245
    },
@@ -20701,11 +20846,11 @@
    "session_id": 754312389,
    "shape": 4,
    "struct_id": "s754312389_E0",
-   "structure_sha256": "19c46468b55ae3dff113e535cefee0cd163f056408bbe031d84a84c75084f31f",
+   "structure_sha256": "2c7137b3925092c475bff95faf8c3e6bff3e7c51d6b8969a1c120efe904316b5",
    "tag": "H1.MECH.DRYRUN.F4.conf.R4"
   },
   "F4.conf.R4__s754312389_E1": {
-   "base": 20261064,
+   "base": 20261069,
    "block": "F4conf",
    "cell": "F4.conf.R4",
    "feature": "F4",
@@ -20760,6 +20905,19 @@
      "ori=90|tf=4": 37.13560891907531,
      "ori=90|tf=8": 35.0372003811459
     },
+    "gap_rates": {
+     "const:199": 12.570125734459657,
+     "const:205": 12.123194301832013,
+     "const:216": 12.389642259071461,
+     "const:416": 11.701179067652047,
+     "const:422": 11.890059909915534,
+     "dg_isi:2.0": 11.819265217222432,
+     "dg_isi:5.0": 11.964890761116665,
+     "dg_isi:7.0": 12.42192949509754,
+     "movie:natural_movie_one:4.0": 11.916703508087034,
+     "movie:natural_movie_three:3.0": 12.109875135230691,
+     "movie:natural_movie_three:6.0": 11.698552563486746
+    },
     "in_presentation_rate": 23.8839923272741,
     "span_rate": 15.892724284789345
    },
@@ -20767,11 +20925,11 @@
    "session_id": 754312389,
    "shape": 4,
    "struct_id": "s754312389_E1",
-   "structure_sha256": "c33e0ec3ed9f121b247ca7bbb557db6a53515f745f5363db7b64c4bc14903c41",
+   "structure_sha256": "ff90205ade8c9af700f88af6134f9ae4881a7e64b98a3a30b8a9dac4cb5aeef3",
    "tag": "H1.MECH.DRYRUN.F4.conf.R4"
   },
   "F4.conf.U0.5__s754312389_E0": {
-   "base": 20261064,
+   "base": 20261069,
    "block": "F4conf",
    "cell": "F4.conf.U0.5",
    "feature": "F4",
@@ -20827,16 +20985,29 @@
      "ori=90|tf=4": 12.356332653790977,
      "ori=90|tf=8": 12.556106980695821
     },
+    "gap_rates": {
+     "const:199": 6.671835966751663,
+     "const:205": 7.327205347261107,
+     "const:216": 6.76101445857932,
+     "const:416": 6.947678805275386,
+     "const:422": 6.461265049085753,
+     "dg_isi:2.0": 7.260262321199505,
+     "dg_isi:5.0": 6.994164007652335,
+     "dg_isi:7.0": 7.120684557779834,
+     "movie:natural_movie_one:4.0": 7.203976994967092,
+     "movie:natural_movie_three:3.0": 6.940863526353345,
+     "movie:natural_movie_three:6.0": 6.910888702985053
+    },
     "in_presentation_rate": 13.916931682448304,
     "span_rate": 9.290997944128245
    },
    "session_id": 754312389,
    "struct_id": "s754312389_E0",
-   "structure_sha256": "144275205b4ae0b62c70b86b665daa0cb01bd428f3d6421bac04fc5ee29d127d",
+   "structure_sha256": "f2ef9d2acd6b6ed44563519dbd22e5bc1732c0108f9b93163692a4c92f1ed8ad",
    "tag": "H1.MECH.DRYRUN.F4.conf.U0.5"
   },
   "F4.conf.U0.5__s754312389_E1": {
-   "base": 20261064,
+   "base": 20261069,
    "block": "F4conf",
    "cell": "F4.conf.U0.5",
    "feature": "F4",
@@ -20892,16 +21063,29 @@
      "ori=90|tf=4": 37.13560891907531,
      "ori=90|tf=8": 35.0372003811459
     },
+    "gap_rates": {
+     "const:199": 12.570125734459657,
+     "const:205": 12.123194301832013,
+     "const:216": 12.389642259071461,
+     "const:416": 11.701179067652047,
+     "const:422": 11.890059909915534,
+     "dg_isi:2.0": 11.819265217222432,
+     "dg_isi:5.0": 11.964890761116665,
+     "dg_isi:7.0": 12.42192949509754,
+     "movie:natural_movie_one:4.0": 11.916703508087034,
+     "movie:natural_movie_three:3.0": 12.109875135230691,
+     "movie:natural_movie_three:6.0": 11.698552563486746
+    },
     "in_presentation_rate": 23.8839923272741,
     "span_rate": 15.892724284789345
    },
    "session_id": 754312389,
    "struct_id": "s754312389_E1",
-   "structure_sha256": "139af6cc35ff0f712e6293443da8eba467f5555372027177df0319824cbe05a2",
+   "structure_sha256": "eeac94efaa598824794e0c3171cd9f8ce22c8c3cf2aed7211aa64c0a955a5d02",
    "tag": "H1.MECH.DRYRUN.F4.conf.U0.5"
   },
   "F4.conf.U1__s754312389_E0": {
-   "base": 20261064,
+   "base": 20261069,
    "block": "F4conf",
    "cell": "F4.conf.U1",
    "feature": "F4",
@@ -20957,16 +21141,29 @@
      "ori=90|tf=4": 12.356332653790977,
      "ori=90|tf=8": 12.556106980695821
     },
+    "gap_rates": {
+     "const:199": 6.671835966751663,
+     "const:205": 7.327205347261107,
+     "const:216": 6.76101445857932,
+     "const:416": 6.947678805275386,
+     "const:422": 6.461265049085753,
+     "dg_isi:2.0": 7.260262321199505,
+     "dg_isi:5.0": 6.994164007652335,
+     "dg_isi:7.0": 7.120684557779834,
+     "movie:natural_movie_one:4.0": 7.203976994967092,
+     "movie:natural_movie_three:3.0": 6.940863526353345,
+     "movie:natural_movie_three:6.0": 6.910888702985053
+    },
     "in_presentation_rate": 13.916931682448304,
     "span_rate": 9.290997944128245
    },
    "session_id": 754312389,
    "struct_id": "s754312389_E0",
-   "structure_sha256": "60b8892931ca4ea997da6540ef3ed13d2975c2d32016c6035a55cc31a9b54400",
+   "structure_sha256": "6462d5a53fbeba0f72c35c546fe150aab73c4ae12bb7577e9f905118fe07f9e9",
    "tag": "H1.MECH.DRYRUN.F4.conf.U1"
   },
   "F4.conf.U1__s754312389_E1": {
-   "base": 20261064,
+   "base": 20261069,
    "block": "F4conf",
    "cell": "F4.conf.U1",
    "feature": "F4",
@@ -21022,16 +21219,29 @@
      "ori=90|tf=4": 37.13560891907531,
      "ori=90|tf=8": 35.0372003811459
     },
+    "gap_rates": {
+     "const:199": 12.570125734459657,
+     "const:205": 12.123194301832013,
+     "const:216": 12.389642259071461,
+     "const:416": 11.701179067652047,
+     "const:422": 11.890059909915534,
+     "dg_isi:2.0": 11.819265217222432,
+     "dg_isi:5.0": 11.964890761116665,
+     "dg_isi:7.0": 12.42192949509754,
+     "movie:natural_movie_one:4.0": 11.916703508087034,
+     "movie:natural_movie_three:3.0": 12.109875135230691,
+     "movie:natural_movie_three:6.0": 11.698552563486746
+    },
     "in_presentation_rate": 23.8839923272741,
     "span_rate": 15.892724284789345
    },
    "session_id": 754312389,
    "struct_id": "s754312389_E1",
-   "structure_sha256": "7c4eea83eed90af6a10693c8a03d8dedcf1a3c93bd4696fffe7ef9aa4e352d07",
+   "structure_sha256": "6f5069aee6d2d7c3af916ec15c0557da2ab1764ee585c8bd4f9d49fed6018ea9",
    "tag": "H1.MECH.DRYRUN.F4.conf.U1"
   },
   "F4.member__s754312389_u900000000": {
-   "base": 20261066,
+   "base": 20261071,
    "block": "F4member",
    "cell": "F4.member",
    "feature": "F4",
@@ -21086,17 +21296,30 @@
      "ori=90|tf=4": 12.356332653790977,
      "ori=90|tf=8": 12.556106980695821
     },
+    "gap_rates": {
+     "const:199": 6.671835966751663,
+     "const:205": 7.327205347261107,
+     "const:216": 6.76101445857932,
+     "const:416": 6.947678805275386,
+     "const:422": 6.461265049085753,
+     "dg_isi:2.0": 7.260262321199505,
+     "dg_isi:5.0": 6.994164007652335,
+     "dg_isi:7.0": 7.120684557779834,
+     "movie:natural_movie_one:4.0": 7.203976994967092,
+     "movie:natural_movie_three:3.0": 6.940863526353345,
+     "movie:natural_movie_three:6.0": 6.910888702985053
+    },
     "in_presentation_rate": 13.916931682448304,
     "span_rate": 9.290997944128245
    },
    "session_id": 754312389,
    "struct_id": "s754312389_E0",
-   "structure_sha256": "e77c4fd68b601fb2801ada96441f6ea39904913d745dcabf3fb39920dc2b2fae",
+   "structure_sha256": "c73164e6b50c0d85632b75f3153e7007e6b895661563f5bd61a29d72d5f48295",
    "tag": "H1.MECH.DRYRUN.F4.member.u900000000",
    "unit_id": 900000000
   },
   "F4.member__s754312389_u900000002": {
-   "base": 20261066,
+   "base": 20261071,
    "block": "F4member",
    "cell": "F4.member",
    "feature": "F4",
@@ -21151,17 +21374,30 @@
      "ori=90|tf=4": 37.13560891907531,
      "ori=90|tf=8": 35.0372003811459
     },
+    "gap_rates": {
+     "const:199": 12.570125734459657,
+     "const:205": 12.123194301832013,
+     "const:216": 12.389642259071461,
+     "const:416": 11.701179067652047,
+     "const:422": 11.890059909915534,
+     "dg_isi:2.0": 11.819265217222432,
+     "dg_isi:5.0": 11.964890761116665,
+     "dg_isi:7.0": 12.42192949509754,
+     "movie:natural_movie_one:4.0": 11.916703508087034,
+     "movie:natural_movie_three:3.0": 12.109875135230691,
+     "movie:natural_movie_three:6.0": 11.698552563486746
+    },
     "in_presentation_rate": 23.8839923272741,
     "span_rate": 15.892724284789345
    },
    "session_id": 754312389,
    "struct_id": "s754312389_E1",
-   "structure_sha256": "b7730a65462a707ad3fb824a8ddb7f36f06e3649d8a0b0dcc7b5c763abca9a4f",
+   "structure_sha256": "ab15640d5e8ef1e48c20b6aae378524c0365153b16dcd0ca246c287b53e34da4",
    "tag": "H1.MECH.DRYRUN.F4.member.u900000002",
    "unit_id": 900000002
   },
   "F4.power.1-2.e0.02__s754312389_E0": {
-   "base": 20261065,
+   "base": 20261070,
    "block": "F4power",
    "cell": "F4.power.1-2.e0.02",
    "eps": 0.02,
@@ -21221,16 +21457,29 @@
      "ori=90|tf=4": 12.356332653790977,
      "ori=90|tf=8": 12.556106980695821
     },
+    "gap_rates": {
+     "const:199": 6.671835966751663,
+     "const:205": 7.327205347261107,
+     "const:216": 6.76101445857932,
+     "const:416": 6.947678805275386,
+     "const:422": 6.461265049085753,
+     "dg_isi:2.0": 7.260262321199505,
+     "dg_isi:5.0": 6.994164007652335,
+     "dg_isi:7.0": 7.120684557779834,
+     "movie:natural_movie_one:4.0": 7.203976994967092,
+     "movie:natural_movie_three:3.0": 6.940863526353345,
+     "movie:natural_movie_three:6.0": 6.910888702985053
+    },
     "in_presentation_rate": 13.916931682448304,
     "span_rate": 9.290997944128245
    },
    "session_id": 754312389,
    "struct_id": "s754312389_E0",
-   "structure_sha256": "23daa151a40979acb69c0fd630ba239b0e6313e76135301a4740ec861f584fa6",
+   "structure_sha256": "8149139b876b6befd77705d8ebf17c99b179163414e074049fad25023ca13e57",
    "tag": "H1.MECH.DRYRUN.F4.power.1-2.e0.02"
   },
   "F4.power.1-2.e0.02__s754312389_E1": {
-   "base": 20261065,
+   "base": 20261070,
    "block": "F4power",
    "cell": "F4.power.1-2.e0.02",
    "eps": 0.02,
@@ -21290,16 +21539,29 @@
      "ori=90|tf=4": 37.13560891907531,
      "ori=90|tf=8": 35.0372003811459
     },
+    "gap_rates": {
+     "const:199": 12.570125734459657,
+     "const:205": 12.123194301832013,
+     "const:216": 12.389642259071461,
+     "const:416": 11.701179067652047,
+     "const:422": 11.890059909915534,
+     "dg_isi:2.0": 11.819265217222432,
+     "dg_isi:5.0": 11.964890761116665,
+     "dg_isi:7.0": 12.42192949509754,
+     "movie:natural_movie_one:4.0": 11.916703508087034,
+     "movie:natural_movie_three:3.0": 12.109875135230691,
+     "movie:natural_movie_three:6.0": 11.698552563486746
+    },
     "in_presentation_rate": 23.8839923272741,
     "span_rate": 15.892724284789345
    },
    "session_id": 754312389,
    "struct_id": "s754312389_E1",
-   "structure_sha256": "586cd9379ed4d92f0a55a62b831242a91f2c2d0ab34fa5f8f46f2ae93a6b7665",
+   "structure_sha256": "a76ab96a5f86603841d78e25889eb93adc710e46981a02abf37243df26a742cc",
    "tag": "H1.MECH.DRYRUN.F4.power.1-2.e0.02"
   },
   "F4.power.1-2.e0.05__s754312389_E0": {
-   "base": 20261065,
+   "base": 20261070,
    "block": "F4power",
    "cell": "F4.power.1-2.e0.05",
    "eps": 0.05,
@@ -21359,16 +21621,29 @@
      "ori=90|tf=4": 12.356332653790977,
      "ori=90|tf=8": 12.556106980695821
     },
+    "gap_rates": {
+     "const:199": 6.671835966751663,
+     "const:205": 7.327205347261107,
+     "const:216": 6.76101445857932,
+     "const:416": 6.947678805275386,
+     "const:422": 6.461265049085753,
+     "dg_isi:2.0": 7.260262321199505,
+     "dg_isi:5.0": 6.994164007652335,
+     "dg_isi:7.0": 7.120684557779834,
+     "movie:natural_movie_one:4.0": 7.203976994967092,
+     "movie:natural_movie_three:3.0": 6.940863526353345,
+     "movie:natural_movie_three:6.0": 6.910888702985053
+    },
     "in_presentation_rate": 13.916931682448304,
     "span_rate": 9.290997944128245
    },
    "session_id": 754312389,
    "struct_id": "s754312389_E0",
-   "structure_sha256": "c42d706a5fb0847669117ca0462b15ea8ecd728a9186ac11aea54f54ab2c2bf0",
+   "structure_sha256": "6b49beb58a97077cfaafbcd1a7a4a32d0aa72601567b699f10bef04c1325ab2d",
    "tag": "H1.MECH.DRYRUN.F4.power.1-2.e0.05"
   },
   "F4.power.1-2.e0.05__s754312389_E1": {
-   "base": 20261065,
+   "base": 20261070,
    "block": "F4power",
    "cell": "F4.power.1-2.e0.05",
    "eps": 0.05,
@@ -21428,16 +21703,29 @@
      "ori=90|tf=4": 37.13560891907531,
      "ori=90|tf=8": 35.0372003811459
     },
+    "gap_rates": {
+     "const:199": 12.570125734459657,
+     "const:205": 12.123194301832013,
+     "const:216": 12.389642259071461,
+     "const:416": 11.701179067652047,
+     "const:422": 11.890059909915534,
+     "dg_isi:2.0": 11.819265217222432,
+     "dg_isi:5.0": 11.964890761116665,
+     "dg_isi:7.0": 12.42192949509754,
+     "movie:natural_movie_one:4.0": 11.916703508087034,
+     "movie:natural_movie_three:3.0": 12.109875135230691,
+     "movie:natural_movie_three:6.0": 11.698552563486746
+    },
     "in_presentation_rate": 23.8839923272741,
     "span_rate": 15.892724284789345
    },
    "session_id": 754312389,
    "struct_id": "s754312389_E1",
-   "structure_sha256": "e4bb9f32c1cb335b778fa72c925fcff640666cbbf850c3f58e48860cf40dc9a0",
+   "structure_sha256": "a9bf09f97bb60dee8e52a39b1d82e34b5a70fbcfc7a2f2b095ecc52addd8ebc1",
    "tag": "H1.MECH.DRYRUN.F4.power.1-2.e0.05"
   },
   "F4.power.1-2.e0.1__s754312389_E0": {
-   "base": 20261065,
+   "base": 20261070,
    "block": "F4power",
    "cell": "F4.power.1-2.e0.1",
    "eps": 0.1,
@@ -21497,16 +21785,29 @@
      "ori=90|tf=4": 12.356332653790977,
      "ori=90|tf=8": 12.556106980695821
     },
+    "gap_rates": {
+     "const:199": 6.671835966751663,
+     "const:205": 7.327205347261107,
+     "const:216": 6.76101445857932,
+     "const:416": 6.947678805275386,
+     "const:422": 6.461265049085753,
+     "dg_isi:2.0": 7.260262321199505,
+     "dg_isi:5.0": 6.994164007652335,
+     "dg_isi:7.0": 7.120684557779834,
+     "movie:natural_movie_one:4.0": 7.203976994967092,
+     "movie:natural_movie_three:3.0": 6.940863526353345,
+     "movie:natural_movie_three:6.0": 6.910888702985053
+    },
     "in_presentation_rate": 13.916931682448304,
     "span_rate": 9.290997944128245
    },
    "session_id": 754312389,
    "struct_id": "s754312389_E0",
-   "structure_sha256": "fe926e366cef8b0937ee2c955d12dd388f60f1e3d7e220bd3e248092fbeaf5ab",
+   "structure_sha256": "8c87d5466e4a582fe67a61825991ee5ae7870a01eb20466e51d67b97499542c1",
    "tag": "H1.MECH.DRYRUN.F4.power.1-2.e0.1"
   },
   "F4.power.1-2.e0.1__s754312389_E1": {
-   "base": 20261065,
+   "base": 20261070,
    "block": "F4power",
    "cell": "F4.power.1-2.e0.1",
    "eps": 0.1,
@@ -21566,16 +21867,29 @@
      "ori=90|tf=4": 37.13560891907531,
      "ori=90|tf=8": 35.0372003811459
     },
+    "gap_rates": {
+     "const:199": 12.570125734459657,
+     "const:205": 12.123194301832013,
+     "const:216": 12.389642259071461,
+     "const:416": 11.701179067652047,
+     "const:422": 11.890059909915534,
+     "dg_isi:2.0": 11.819265217222432,
+     "dg_isi:5.0": 11.964890761116665,
+     "dg_isi:7.0": 12.42192949509754,
+     "movie:natural_movie_one:4.0": 11.916703508087034,
+     "movie:natural_movie_three:3.0": 12.109875135230691,
+     "movie:natural_movie_three:6.0": 11.698552563486746
+    },
     "in_presentation_rate": 23.8839923272741,
     "span_rate": 15.892724284789345
    },
    "session_id": 754312389,
    "struct_id": "s754312389_E1",
-   "structure_sha256": "8d3de372b1397715e89c56ce7f3d485df26880eb27e1a61f388a074bb5ed8923",
+   "structure_sha256": "d36edfe51ec1fbfdaeababd1901c43269815936d7dd3f46ae51fe87870f3a928",
    "tag": "H1.MECH.DRYRUN.F4.power.1-2.e0.1"
   },
   "F4.power.1-2.e0.2__s754312389_E0": {
-   "base": 20261065,
+   "base": 20261070,
    "block": "F4power",
    "cell": "F4.power.1-2.e0.2",
    "eps": 0.2,
@@ -21635,16 +21949,29 @@
      "ori=90|tf=4": 12.356332653790977,
      "ori=90|tf=8": 12.556106980695821
     },
+    "gap_rates": {
+     "const:199": 6.671835966751663,
+     "const:205": 7.327205347261107,
+     "const:216": 6.76101445857932,
+     "const:416": 6.947678805275386,
+     "const:422": 6.461265049085753,
+     "dg_isi:2.0": 7.260262321199505,
+     "dg_isi:5.0": 6.994164007652335,
+     "dg_isi:7.0": 7.120684557779834,
+     "movie:natural_movie_one:4.0": 7.203976994967092,
+     "movie:natural_movie_three:3.0": 6.940863526353345,
+     "movie:natural_movie_three:6.0": 6.910888702985053
+    },
     "in_presentation_rate": 13.916931682448304,
     "span_rate": 9.290997944128245
    },
    "session_id": 754312389,
    "struct_id": "s754312389_E0",
-   "structure_sha256": "8927b96f4db7699d24f8a44095abc27aa39900b134d440f1bff30b57b2a9110d",
+   "structure_sha256": "6af026f43d2b3ea6fd4a70fad1958300b9727e3a528032efae690d50d3551a97",
    "tag": "H1.MECH.DRYRUN.F4.power.1-2.e0.2"
   },
   "F4.power.1-2.e0.2__s754312389_E1": {
-   "base": 20261065,
+   "base": 20261070,
    "block": "F4power",
    "cell": "F4.power.1-2.e0.2",
    "eps": 0.2,
@@ -21704,16 +22031,29 @@
      "ori=90|tf=4": 37.13560891907531,
      "ori=90|tf=8": 35.0372003811459
     },
+    "gap_rates": {
+     "const:199": 12.570125734459657,
+     "const:205": 12.123194301832013,
+     "const:216": 12.389642259071461,
+     "const:416": 11.701179067652047,
+     "const:422": 11.890059909915534,
+     "dg_isi:2.0": 11.819265217222432,
+     "dg_isi:5.0": 11.964890761116665,
+     "dg_isi:7.0": 12.42192949509754,
+     "movie:natural_movie_one:4.0": 11.916703508087034,
+     "movie:natural_movie_three:3.0": 12.109875135230691,
+     "movie:natural_movie_three:6.0": 11.698552563486746
+    },
     "in_presentation_rate": 23.8839923272741,
     "span_rate": 15.892724284789345
    },
    "session_id": 754312389,
    "struct_id": "s754312389_E1",
-   "structure_sha256": "2069e530f5c56eef51bb202b6dfa7c5a268646283dbbbc66d2e045931088bc8a",
+   "structure_sha256": "f54482c2bf7d1528f6fd999fbb3d6ec5569dfe7fc61bd37ca146549fbcaf883c",
    "tag": "H1.MECH.DRYRUN.F4.power.1-2.e0.2"
   },
   "F4.power.1-3.e0.02__s754312389_E0": {
-   "base": 20261065,
+   "base": 20261070,
    "block": "F4power",
    "cell": "F4.power.1-3.e0.02",
    "eps": 0.02,
@@ -21773,16 +22113,29 @@
      "ori=90|tf=4": 12.356332653790977,
      "ori=90|tf=8": 12.556106980695821
     },
+    "gap_rates": {
+     "const:199": 6.671835966751663,
+     "const:205": 7.327205347261107,
+     "const:216": 6.76101445857932,
+     "const:416": 6.947678805275386,
+     "const:422": 6.461265049085753,
+     "dg_isi:2.0": 7.260262321199505,
+     "dg_isi:5.0": 6.994164007652335,
+     "dg_isi:7.0": 7.120684557779834,
+     "movie:natural_movie_one:4.0": 7.203976994967092,
+     "movie:natural_movie_three:3.0": 6.940863526353345,
+     "movie:natural_movie_three:6.0": 6.910888702985053
+    },
     "in_presentation_rate": 13.916931682448304,
     "span_rate": 9.290997944128245
    },
    "session_id": 754312389,
    "struct_id": "s754312389_E0",
-   "structure_sha256": "ba8ec46fd2a29e495d3d2e400f2239a927041f235d6d3120a08ab763afddc05b",
+   "structure_sha256": "a02826800b314045ad145f9ccfecc647d5d57d4276bea814ba985ef50f7e062c",
    "tag": "H1.MECH.DRYRUN.F4.power.1-3.e0.02"
   },
   "F4.power.1-3.e0.02__s754312389_E1": {
-   "base": 20261065,
+   "base": 20261070,
    "block": "F4power",
    "cell": "F4.power.1-3.e0.02",
    "eps": 0.02,
@@ -21842,16 +22195,29 @@
      "ori=90|tf=4": 37.13560891907531,
      "ori=90|tf=8": 35.0372003811459
     },
+    "gap_rates": {
+     "const:199": 12.570125734459657,
+     "const:205": 12.123194301832013,
+     "const:216": 12.389642259071461,
+     "const:416": 11.701179067652047,
+     "const:422": 11.890059909915534,
+     "dg_isi:2.0": 11.819265217222432,
+     "dg_isi:5.0": 11.964890761116665,
+     "dg_isi:7.0": 12.42192949509754,
+     "movie:natural_movie_one:4.0": 11.916703508087034,
+     "movie:natural_movie_three:3.0": 12.109875135230691,
+     "movie:natural_movie_three:6.0": 11.698552563486746
+    },
     "in_presentation_rate": 23.8839923272741,
     "span_rate": 15.892724284789345
    },
    "session_id": 754312389,
    "struct_id": "s754312389_E1",
-   "structure_sha256": "c27712fe3fb50cd95c8ae45f128372ae0e3c4f73d3fbda3463c9386ed22f1779",
+   "structure_sha256": "04362aa298613021ab942683e7abce6679335641b0468b1e60b47cdda3cb345f",
    "tag": "H1.MECH.DRYRUN.F4.power.1-3.e0.02"
   },
   "F4.power.1-3.e0.05__s754312389_E0": {
-   "base": 20261065,
+   "base": 20261070,
    "block": "F4power",
    "cell": "F4.power.1-3.e0.05",
    "eps": 0.05,
@@ -21911,16 +22277,29 @@
      "ori=90|tf=4": 12.356332653790977,
      "ori=90|tf=8": 12.556106980695821
     },
+    "gap_rates": {
+     "const:199": 6.671835966751663,
+     "const:205": 7.327205347261107,
+     "const:216": 6.76101445857932,
+     "const:416": 6.947678805275386,
+     "const:422": 6.461265049085753,
+     "dg_isi:2.0": 7.260262321199505,
+     "dg_isi:5.0": 6.994164007652335,
+     "dg_isi:7.0": 7.120684557779834,
+     "movie:natural_movie_one:4.0": 7.203976994967092,
+     "movie:natural_movie_three:3.0": 6.940863526353345,
+     "movie:natural_movie_three:6.0": 6.910888702985053
+    },
     "in_presentation_rate": 13.916931682448304,
     "span_rate": 9.290997944128245
    },
    "session_id": 754312389,
    "struct_id": "s754312389_E0",
-   "structure_sha256": "95f5f0745c6f1be99dee6d80bd189c1ebbedc0ce1915013aed426309929d5f88",
+   "structure_sha256": "863aa03a3899bd1084a6884d35fa7a6c4c5acb521f24c584477762e4c97c2b1d",
    "tag": "H1.MECH.DRYRUN.F4.power.1-3.e0.05"
   },
   "F4.power.1-3.e0.05__s754312389_E1": {
-   "base": 20261065,
+   "base": 20261070,
    "block": "F4power",
    "cell": "F4.power.1-3.e0.05",
    "eps": 0.05,
@@ -21980,16 +22359,29 @@
      "ori=90|tf=4": 37.13560891907531,
      "ori=90|tf=8": 35.0372003811459
     },
+    "gap_rates": {
+     "const:199": 12.570125734459657,
+     "const:205": 12.123194301832013,
+     "const:216": 12.389642259071461,
+     "const:416": 11.701179067652047,
+     "const:422": 11.890059909915534,
+     "dg_isi:2.0": 11.819265217222432,
+     "dg_isi:5.0": 11.964890761116665,
+     "dg_isi:7.0": 12.42192949509754,
+     "movie:natural_movie_one:4.0": 11.916703508087034,
+     "movie:natural_movie_three:3.0": 12.109875135230691,
+     "movie:natural_movie_three:6.0": 11.698552563486746
+    },
     "in_presentation_rate": 23.8839923272741,
     "span_rate": 15.892724284789345
    },
    "session_id": 754312389,
    "struct_id": "s754312389_E1",
-   "structure_sha256": "eee3fb91d64f796f9bd8c285e25ecff02b54fe45bb8f0a59674a1b0fbf0291be",
+   "structure_sha256": "e56cc5cf7e0e42a160a00271c5252a8a701ba3a1381930deff4849b7636f54db",
    "tag": "H1.MECH.DRYRUN.F4.power.1-3.e0.05"
   },
   "F4.power.1-3.e0.1__s754312389_E0": {
-   "base": 20261065,
+   "base": 20261070,
    "block": "F4power",
    "cell": "F4.power.1-3.e0.1",
    "eps": 0.1,
@@ -22049,16 +22441,29 @@
      "ori=90|tf=4": 12.356332653790977,
      "ori=90|tf=8": 12.556106980695821
     },
+    "gap_rates": {
+     "const:199": 6.671835966751663,
+     "const:205": 7.327205347261107,
+     "const:216": 6.76101445857932,
+     "const:416": 6.947678805275386,
+     "const:422": 6.461265049085753,
+     "dg_isi:2.0": 7.260262321199505,
+     "dg_isi:5.0": 6.994164007652335,
+     "dg_isi:7.0": 7.120684557779834,
+     "movie:natural_movie_one:4.0": 7.203976994967092,
+     "movie:natural_movie_three:3.0": 6.940863526353345,
+     "movie:natural_movie_three:6.0": 6.910888702985053
+    },
     "in_presentation_rate": 13.916931682448304,
     "span_rate": 9.290997944128245
    },
    "session_id": 754312389,
    "struct_id": "s754312389_E0",
-   "structure_sha256": "2eb9e59457187f006784653388540ca0da2406c56259ecd85b2c8019b0bbfc50",
+   "structure_sha256": "29b6d86eb25c7c2add1d4b0cae7cea26e37db2e27c2ad637aad3bbcb375da731",
    "tag": "H1.MECH.DRYRUN.F4.power.1-3.e0.1"
   },
   "F4.power.1-3.e0.1__s754312389_E1": {
-   "base": 20261065,
+   "base": 20261070,
    "block": "F4power",
    "cell": "F4.power.1-3.e0.1",
    "eps": 0.1,
@@ -22118,16 +22523,29 @@
      "ori=90|tf=4": 37.13560891907531,
      "ori=90|tf=8": 35.0372003811459
     },
+    "gap_rates": {
+     "const:199": 12.570125734459657,
+     "const:205": 12.123194301832013,
+     "const:216": 12.389642259071461,
+     "const:416": 11.701179067652047,
+     "const:422": 11.890059909915534,
+     "dg_isi:2.0": 11.819265217222432,
+     "dg_isi:5.0": 11.964890761116665,
+     "dg_isi:7.0": 12.42192949509754,
+     "movie:natural_movie_one:4.0": 11.916703508087034,
+     "movie:natural_movie_three:3.0": 12.109875135230691,
+     "movie:natural_movie_three:6.0": 11.698552563486746
+    },
     "in_presentation_rate": 23.8839923272741,
     "span_rate": 15.892724284789345
    },
    "session_id": 754312389,
    "struct_id": "s754312389_E1",
-   "structure_sha256": "981126f28b736da00f871b1897be7e3b322ec80a7cf341f753ae77628816dc0c",
+   "structure_sha256": "f6b4f7e33304534df9fb9f9f05f86d2153756dc6e162051bbae321aa4e25139d",
    "tag": "H1.MECH.DRYRUN.F4.power.1-3.e0.1"
   },
   "F4.power.1-3.e0.2__s754312389_E0": {
-   "base": 20261065,
+   "base": 20261070,
    "block": "F4power",
    "cell": "F4.power.1-3.e0.2",
    "eps": 0.2,
@@ -22187,16 +22605,29 @@
      "ori=90|tf=4": 12.356332653790977,
      "ori=90|tf=8": 12.556106980695821
     },
+    "gap_rates": {
+     "const:199": 6.671835966751663,
+     "const:205": 7.327205347261107,
+     "const:216": 6.76101445857932,
+     "const:416": 6.947678805275386,
+     "const:422": 6.461265049085753,
+     "dg_isi:2.0": 7.260262321199505,
+     "dg_isi:5.0": 6.994164007652335,
+     "dg_isi:7.0": 7.120684557779834,
+     "movie:natural_movie_one:4.0": 7.203976994967092,
+     "movie:natural_movie_three:3.0": 6.940863526353345,
+     "movie:natural_movie_three:6.0": 6.910888702985053
+    },
     "in_presentation_rate": 13.916931682448304,
     "span_rate": 9.290997944128245
    },
    "session_id": 754312389,
    "struct_id": "s754312389_E0",
-   "structure_sha256": "96966903c7b3ed3c46537fe2a98abebd7ffd08bd586506bef41223ffa9446b87",
+   "structure_sha256": "beca944ec8e1f77218c85c970580e5c1734aaa923b4bdc73d4209d5c51d0fb95",
    "tag": "H1.MECH.DRYRUN.F4.power.1-3.e0.2"
   },
   "F4.power.1-3.e0.2__s754312389_E1": {
-   "base": 20261065,
+   "base": 20261070,
    "block": "F4power",
    "cell": "F4.power.1-3.e0.2",
    "eps": 0.2,
@@ -22256,16 +22687,29 @@
      "ori=90|tf=4": 37.13560891907531,
      "ori=90|tf=8": 35.0372003811459
     },
+    "gap_rates": {
+     "const:199": 12.570125734459657,
+     "const:205": 12.123194301832013,
+     "const:216": 12.389642259071461,
+     "const:416": 11.701179067652047,
+     "const:422": 11.890059909915534,
+     "dg_isi:2.0": 11.819265217222432,
+     "dg_isi:5.0": 11.964890761116665,
+     "dg_isi:7.0": 12.42192949509754,
+     "movie:natural_movie_one:4.0": 11.916703508087034,
+     "movie:natural_movie_three:3.0": 12.109875135230691,
+     "movie:natural_movie_three:6.0": 11.698552563486746
+    },
     "in_presentation_rate": 23.8839923272741,
     "span_rate": 15.892724284789345
    },
    "session_id": 754312389,
    "struct_id": "s754312389_E1",
-   "structure_sha256": "23f647b5ed5571cce7ab511da72ffedae7a7066d35f2398cdbef3131c6dbee5f",
+   "structure_sha256": "aca420ffeede5384b229fdc3526d730f5e5b30ba6b38dc00b1c522d34f73c39f",
    "tag": "H1.MECH.DRYRUN.F4.power.1-3.e0.2"
   },
   "F4.power.2-5.e0.02__s754312389_E0": {
-   "base": 20261065,
+   "base": 20261070,
    "block": "F4power",
    "cell": "F4.power.2-5.e0.02",
    "eps": 0.02,
@@ -22325,16 +22769,29 @@
      "ori=90|tf=4": 12.356332653790977,
      "ori=90|tf=8": 12.556106980695821
     },
+    "gap_rates": {
+     "const:199": 6.671835966751663,
+     "const:205": 7.327205347261107,
+     "const:216": 6.76101445857932,
+     "const:416": 6.947678805275386,
+     "const:422": 6.461265049085753,
+     "dg_isi:2.0": 7.260262321199505,
+     "dg_isi:5.0": 6.994164007652335,
+     "dg_isi:7.0": 7.120684557779834,
+     "movie:natural_movie_one:4.0": 7.203976994967092,
+     "movie:natural_movie_three:3.0": 6.940863526353345,
+     "movie:natural_movie_three:6.0": 6.910888702985053
+    },
     "in_presentation_rate": 13.916931682448304,
     "span_rate": 9.290997944128245
    },
    "session_id": 754312389,
    "struct_id": "s754312389_E0",
-   "structure_sha256": "2b7561e72e06b5f52c2b204218b9c2ccba0721af47e0cca82a6e7956ce9fa61b",
+   "structure_sha256": "2931b67780206198513e3a478fb72f0131b904355515122b9a0a6c6acc903792",
    "tag": "H1.MECH.DRYRUN.F4.power.2-5.e0.02"
   },
   "F4.power.2-5.e0.02__s754312389_E1": {
-   "base": 20261065,
+   "base": 20261070,
    "block": "F4power",
    "cell": "F4.power.2-5.e0.02",
    "eps": 0.02,
@@ -22394,16 +22851,29 @@
      "ori=90|tf=4": 37.13560891907531,
      "ori=90|tf=8": 35.0372003811459
     },
+    "gap_rates": {
+     "const:199": 12.570125734459657,
+     "const:205": 12.123194301832013,
+     "const:216": 12.389642259071461,
+     "const:416": 11.701179067652047,
+     "const:422": 11.890059909915534,
+     "dg_isi:2.0": 11.819265217222432,
+     "dg_isi:5.0": 11.964890761116665,
+     "dg_isi:7.0": 12.42192949509754,
+     "movie:natural_movie_one:4.0": 11.916703508087034,
+     "movie:natural_movie_three:3.0": 12.109875135230691,
+     "movie:natural_movie_three:6.0": 11.698552563486746
+    },
     "in_presentation_rate": 23.8839923272741,
     "span_rate": 15.892724284789345
    },
    "session_id": 754312389,
    "struct_id": "s754312389_E1",
-   "structure_sha256": "acb87497200f56e2321aa2f2c727c575bfb4f4ef93e29dd5f7350ac9c67ee669",
+   "structure_sha256": "b77f8375b2ca9fd730e1afa23f7e02dd5391a15d721f967ae59999304d48d2fd",
    "tag": "H1.MECH.DRYRUN.F4.power.2-5.e0.02"
   },
   "F4.power.2-5.e0.05__s754312389_E0": {
-   "base": 20261065,
+   "base": 20261070,
    "block": "F4power",
    "cell": "F4.power.2-5.e0.05",
    "eps": 0.05,
@@ -22463,16 +22933,29 @@
      "ori=90|tf=4": 12.356332653790977,
      "ori=90|tf=8": 12.556106980695821
     },
+    "gap_rates": {
+     "const:199": 6.671835966751663,
+     "const:205": 7.327205347261107,
+     "const:216": 6.76101445857932,
+     "const:416": 6.947678805275386,
+     "const:422": 6.461265049085753,
+     "dg_isi:2.0": 7.260262321199505,
+     "dg_isi:5.0": 6.994164007652335,
+     "dg_isi:7.0": 7.120684557779834,
+     "movie:natural_movie_one:4.0": 7.203976994967092,
+     "movie:natural_movie_three:3.0": 6.940863526353345,
+     "movie:natural_movie_three:6.0": 6.910888702985053
+    },
     "in_presentation_rate": 13.916931682448304,
     "span_rate": 9.290997944128245
    },
    "session_id": 754312389,
    "struct_id": "s754312389_E0",
-   "structure_sha256": "59f79ce8072f2af70fb801480faf7d824c6a92f3d8aa1873a846514807f82d74",
+   "structure_sha256": "8a29a1676a17e9a3c11bdbc3f8c0ed9355f1428cec83550b1613bb09c4b9a8c3",
    "tag": "H1.MECH.DRYRUN.F4.power.2-5.e0.05"
   },
   "F4.power.2-5.e0.05__s754312389_E1": {
-   "base": 20261065,
+   "base": 20261070,
    "block": "F4power",
    "cell": "F4.power.2-5.e0.05",
    "eps": 0.05,
@@ -22532,16 +23015,29 @@
      "ori=90|tf=4": 37.13560891907531,
      "ori=90|tf=8": 35.0372003811459
     },
+    "gap_rates": {
+     "const:199": 12.570125734459657,
+     "const:205": 12.123194301832013,
+     "const:216": 12.389642259071461,
+     "const:416": 11.701179067652047,
+     "const:422": 11.890059909915534,
+     "dg_isi:2.0": 11.819265217222432,
+     "dg_isi:5.0": 11.964890761116665,
+     "dg_isi:7.0": 12.42192949509754,
+     "movie:natural_movie_one:4.0": 11.916703508087034,
+     "movie:natural_movie_three:3.0": 12.109875135230691,
+     "movie:natural_movie_three:6.0": 11.698552563486746
+    },
     "in_presentation_rate": 23.8839923272741,
     "span_rate": 15.892724284789345
    },
    "session_id": 754312389,
    "struct_id": "s754312389_E1",
-   "structure_sha256": "61a344ba974eb7ada294bbac8909914c2ad66106758e507dadb023fb387a2216",
+   "structure_sha256": "e898b1c80ee40d64e8447ad71298903aade46cfe02bf2b157230fa9b585f824a",
    "tag": "H1.MECH.DRYRUN.F4.power.2-5.e0.05"
   },
   "F4.power.2-5.e0.1__s754312389_E0": {
-   "base": 20261065,
+   "base": 20261070,
    "block": "F4power",
    "cell": "F4.power.2-5.e0.1",
    "eps": 0.1,
@@ -22601,16 +23097,29 @@
      "ori=90|tf=4": 12.356332653790977,
      "ori=90|tf=8": 12.556106980695821
     },
+    "gap_rates": {
+     "const:199": 6.671835966751663,
+     "const:205": 7.327205347261107,
+     "const:216": 6.76101445857932,
+     "const:416": 6.947678805275386,
+     "const:422": 6.461265049085753,
+     "dg_isi:2.0": 7.260262321199505,
+     "dg_isi:5.0": 6.994164007652335,
+     "dg_isi:7.0": 7.120684557779834,
+     "movie:natural_movie_one:4.0": 7.203976994967092,
+     "movie:natural_movie_three:3.0": 6.940863526353345,
+     "movie:natural_movie_three:6.0": 6.910888702985053
+    },
     "in_presentation_rate": 13.916931682448304,
     "span_rate": 9.290997944128245
    },
    "session_id": 754312389,
    "struct_id": "s754312389_E0",
-   "structure_sha256": "96a051d4fa69e94272e7a2bd2a3232088406d61e19ee76f501fd4d354d01982e",
+   "structure_sha256": "fbb51a6f8096d274eab98fd8d3ebb2545e2775f31aaa86ffe64c14bdce6d57a3",
    "tag": "H1.MECH.DRYRUN.F4.power.2-5.e0.1"
   },
   "F4.power.2-5.e0.1__s754312389_E1": {
-   "base": 20261065,
+   "base": 20261070,
    "block": "F4power",
    "cell": "F4.power.2-5.e0.1",
    "eps": 0.1,
@@ -22670,16 +23179,29 @@
      "ori=90|tf=4": 37.13560891907531,
      "ori=90|tf=8": 35.0372003811459
     },
+    "gap_rates": {
+     "const:199": 12.570125734459657,
+     "const:205": 12.123194301832013,
+     "const:216": 12.389642259071461,
+     "const:416": 11.701179067652047,
+     "const:422": 11.890059909915534,
+     "dg_isi:2.0": 11.819265217222432,
+     "dg_isi:5.0": 11.964890761116665,
+     "dg_isi:7.0": 12.42192949509754,
+     "movie:natural_movie_one:4.0": 11.916703508087034,
+     "movie:natural_movie_three:3.0": 12.109875135230691,
+     "movie:natural_movie_three:6.0": 11.698552563486746
+    },
     "in_presentation_rate": 23.8839923272741,
     "span_rate": 15.892724284789345
    },
    "session_id": 754312389,
    "struct_id": "s754312389_E1",
-   "structure_sha256": "712bb8667bd7130e8d3a6ae927293432ad817c4210e0f9ffc8e8dd59aad936f4",
+   "structure_sha256": "eb5b517edfe0a76ea0382192bebab6f7b65cfe37f24d8c781dc4f939a4ff1daf",
    "tag": "H1.MECH.DRYRUN.F4.power.2-5.e0.1"
   },
   "F4.power.2-5.e0.2__s754312389_E0": {
-   "base": 20261065,
+   "base": 20261070,
    "block": "F4power",
    "cell": "F4.power.2-5.e0.2",
    "eps": 0.2,
@@ -22739,16 +23261,29 @@
      "ori=90|tf=4": 12.356332653790977,
      "ori=90|tf=8": 12.556106980695821
     },
+    "gap_rates": {
+     "const:199": 6.671835966751663,
+     "const:205": 7.327205347261107,
+     "const:216": 6.76101445857932,
+     "const:416": 6.947678805275386,
+     "const:422": 6.461265049085753,
+     "dg_isi:2.0": 7.260262321199505,
+     "dg_isi:5.0": 6.994164007652335,
+     "dg_isi:7.0": 7.120684557779834,
+     "movie:natural_movie_one:4.0": 7.203976994967092,
+     "movie:natural_movie_three:3.0": 6.940863526353345,
+     "movie:natural_movie_three:6.0": 6.910888702985053
+    },
     "in_presentation_rate": 13.916931682448304,
     "span_rate": 9.290997944128245
    },
    "session_id": 754312389,
    "struct_id": "s754312389_E0",
-   "structure_sha256": "51a8e88ab79aaae9760cb83e79ac4d9467c50d8e75cb78c80992167688e04a6f",
+   "structure_sha256": "e565d37333a21857b08462abe9877c62f75a88a7b2402e6140301c2fef5e936b",
    "tag": "H1.MECH.DRYRUN.F4.power.2-5.e0.2"
   },
   "F4.power.2-5.e0.2__s754312389_E1": {
-   "base": 20261065,
+   "base": 20261070,
    "block": "F4power",
    "cell": "F4.power.2-5.e0.2",
    "eps": 0.2,
@@ -22808,16 +23343,29 @@
      "ori=90|tf=4": 37.13560891907531,
      "ori=90|tf=8": 35.0372003811459
     },
+    "gap_rates": {
+     "const:199": 12.570125734459657,
+     "const:205": 12.123194301832013,
+     "const:216": 12.389642259071461,
+     "const:416": 11.701179067652047,
+     "const:422": 11.890059909915534,
+     "dg_isi:2.0": 11.819265217222432,
+     "dg_isi:5.0": 11.964890761116665,
+     "dg_isi:7.0": 12.42192949509754,
+     "movie:natural_movie_one:4.0": 11.916703508087034,
+     "movie:natural_movie_three:3.0": 12.109875135230691,
+     "movie:natural_movie_three:6.0": 11.698552563486746
+    },
     "in_presentation_rate": 23.8839923272741,
     "span_rate": 15.892724284789345
    },
    "session_id": 754312389,
    "struct_id": "s754312389_E1",
-   "structure_sha256": "25bb975ed64614b9ac373179e0b293b97a25f2dba74c2895b87ddcc7416546a1",
+   "structure_sha256": "f4437b421a0f8f4cc8186384fe23feee3cf3b29740e97a7d43ae9058e5bee64c",
    "tag": "H1.MECH.DRYRUN.F4.power.2-5.e0.2"
   },
   "F4.val.gamma4__s754312389_E0": {
-   "base": 20261063,
+   "base": 20261068,
    "block": "F4null",
    "cell": "F4.val.gamma4",
    "feature": "F4",
@@ -22872,6 +23420,19 @@
      "ori=90|tf=4": 12.356332653790977,
      "ori=90|tf=8": 12.556106980695821
     },
+    "gap_rates": {
+     "const:199": 6.671835966751663,
+     "const:205": 7.327205347261107,
+     "const:216": 6.76101445857932,
+     "const:416": 6.947678805275386,
+     "const:422": 6.461265049085753,
+     "dg_isi:2.0": 7.260262321199505,
+     "dg_isi:5.0": 6.994164007652335,
+     "dg_isi:7.0": 7.120684557779834,
+     "movie:natural_movie_one:4.0": 7.203976994967092,
+     "movie:natural_movie_three:3.0": 6.940863526353345,
+     "movie:natural_movie_three:6.0": 6.910888702985053
+    },
     "in_presentation_rate": 13.916931682448304,
     "span_rate": 9.290997944128245
    },
@@ -22879,11 +23440,11 @@
    "session_id": 754312389,
    "shape": 4,
    "struct_id": "s754312389_E0",
-   "structure_sha256": "8b2348feb5160fc95550138ce2cdd3c4b100407cefbb1f6886f184c5e7a84bbe",
+   "structure_sha256": "4c4605e4da115e74b1fbf1b67939cd72a8ab9abe77441bc138be2a4f6304d979",
    "tag": "H1.MECH.DRYRUN.F4.val.gamma4"
   },
   "F4.val.gamma4__s754312389_E1": {
-   "base": 20261063,
+   "base": 20261068,
    "block": "F4null",
    "cell": "F4.val.gamma4",
    "feature": "F4",
@@ -22938,6 +23499,19 @@
      "ori=90|tf=4": 37.13560891907531,
      "ori=90|tf=8": 35.0372003811459
     },
+    "gap_rates": {
+     "const:199": 12.570125734459657,
+     "const:205": 12.123194301832013,
+     "const:216": 12.389642259071461,
+     "const:416": 11.701179067652047,
+     "const:422": 11.890059909915534,
+     "dg_isi:2.0": 11.819265217222432,
+     "dg_isi:5.0": 11.964890761116665,
+     "dg_isi:7.0": 12.42192949509754,
+     "movie:natural_movie_one:4.0": 11.916703508087034,
+     "movie:natural_movie_three:3.0": 12.109875135230691,
+     "movie:natural_movie_three:6.0": 11.698552563486746
+    },
     "in_presentation_rate": 23.8839923272741,
     "span_rate": 15.892724284789345
    },
@@ -22945,11 +23519,11 @@
    "session_id": 754312389,
    "shape": 4,
    "struct_id": "s754312389_E1",
-   "structure_sha256": "bff4b256689bb29e0e4bf7aa81d9d3cc7a5e6656c90413e6929fb1c00eba7bd1",
+   "structure_sha256": "8252921ca99cd16cc3a2467e2aced58c986876701658408dcc940e035f67877f",
    "tag": "H1.MECH.DRYRUN.F4.val.gamma4"
   },
   "F4.val.poisson__s754312389_E0": {
-   "base": 20261063,
+   "base": 20261068,
    "block": "F4null",
    "cell": "F4.val.poisson",
    "feature": "F4",
@@ -23004,16 +23578,29 @@
      "ori=90|tf=4": 12.356332653790977,
      "ori=90|tf=8": 12.556106980695821
     },
+    "gap_rates": {
+     "const:199": 6.671835966751663,
+     "const:205": 7.327205347261107,
+     "const:216": 6.76101445857932,
+     "const:416": 6.947678805275386,
+     "const:422": 6.461265049085753,
+     "dg_isi:2.0": 7.260262321199505,
+     "dg_isi:5.0": 6.994164007652335,
+     "dg_isi:7.0": 7.120684557779834,
+     "movie:natural_movie_one:4.0": 7.203976994967092,
+     "movie:natural_movie_three:3.0": 6.940863526353345,
+     "movie:natural_movie_three:6.0": 6.910888702985053
+    },
     "in_presentation_rate": 13.916931682448304,
     "span_rate": 9.290997944128245
    },
    "session_id": 754312389,
    "struct_id": "s754312389_E0",
-   "structure_sha256": "edc8da0b77a41b39fa10570b3e0b9f30111e43496044e45e38545b4e9f3cb8f6",
+   "structure_sha256": "a7780fe1f090374bb5bda15e45f6226a41701f89a2561aeeed46a796e80627db",
    "tag": "H1.MECH.DRYRUN.F4.val.poisson"
   },
   "F4.val.poisson__s754312389_E1": {
-   "base": 20261063,
+   "base": 20261068,
    "block": "F4null",
    "cell": "F4.val.poisson",
    "feature": "F4",
@@ -23068,16 +23655,29 @@
      "ori=90|tf=4": 37.13560891907531,
      "ori=90|tf=8": 35.0372003811459
     },
+    "gap_rates": {
+     "const:199": 12.570125734459657,
+     "const:205": 12.123194301832013,
+     "const:216": 12.389642259071461,
+     "const:416": 11.701179067652047,
+     "const:422": 11.890059909915534,
+     "dg_isi:2.0": 11.819265217222432,
+     "dg_isi:5.0": 11.964890761116665,
+     "dg_isi:7.0": 12.42192949509754,
+     "movie:natural_movie_one:4.0": 11.916703508087034,
+     "movie:natural_movie_three:3.0": 12.109875135230691,
+     "movie:natural_movie_three:6.0": 11.698552563486746
+    },
     "in_presentation_rate": 23.8839923272741,
     "span_rate": 15.892724284789345
    },
    "session_id": 754312389,
    "struct_id": "s754312389_E1",
-   "structure_sha256": "decab2e64e38301493b12e8bbb8c46850f0f6c29567e6d023feadccb0d51fcd7",
+   "structure_sha256": "1706d2644d2ea442278e85ae81f277163722b3100fc65205ac9f3157402a246f",
    "tag": "H1.MECH.DRYRUN.F4.val.poisson"
   },
   "F4.val.sched__s754312389_E0": {
-   "base": 20261063,
+   "base": 20261068,
    "block": "F4null",
    "cell": "F4.val.sched",
    "feature": "F4",
@@ -23132,16 +23732,29 @@
      "ori=90|tf=4": 12.356332653790977,
      "ori=90|tf=8": 12.556106980695821
     },
+    "gap_rates": {
+     "const:199": 6.671835966751663,
+     "const:205": 7.327205347261107,
+     "const:216": 6.76101445857932,
+     "const:416": 6.947678805275386,
+     "const:422": 6.461265049085753,
+     "dg_isi:2.0": 7.260262321199505,
+     "dg_isi:5.0": 6.994164007652335,
+     "dg_isi:7.0": 7.120684557779834,
+     "movie:natural_movie_one:4.0": 7.203976994967092,
+     "movie:natural_movie_three:3.0": 6.940863526353345,
+     "movie:natural_movie_three:6.0": 6.910888702985053
+    },
     "in_presentation_rate": 13.916931682448304,
     "span_rate": 9.290997944128245
    },
    "session_id": 754312389,
    "struct_id": "s754312389_E0",
-   "structure_sha256": "3339bb2f467362444ddced06eacb9aeafb1807861f509f8c0a1b317c66bc3d53",
+   "structure_sha256": "adc55a0a79d10ff6617d7e3ad05e9cba8834cd804b587cdef213a861d5f7b79c",
    "tag": "H1.MECH.DRYRUN.F4.val.sched"
   },
   "F4.val.sched__s754312389_E1": {
-   "base": 20261063,
+   "base": 20261068,
    "block": "F4null",
    "cell": "F4.val.sched",
    "feature": "F4",
@@ -23196,15 +23809,29 @@
      "ori=90|tf=4": 37.13560891907531,
      "ori=90|tf=8": 35.0372003811459
     },
+    "gap_rates": {
+     "const:199": 12.570125734459657,
+     "const:205": 12.123194301832013,
+     "const:216": 12.389642259071461,
+     "const:416": 11.701179067652047,
+     "const:422": 11.890059909915534,
+     "dg_isi:2.0": 11.819265217222432,
+     "dg_isi:5.0": 11.964890761116665,
+     "dg_isi:7.0": 12.42192949509754,
+     "movie:natural_movie_one:4.0": 11.916703508087034,
+     "movie:natural_movie_three:3.0": 12.109875135230691,
+     "movie:natural_movie_three:6.0": 11.698552563486746
+    },
     "in_presentation_rate": 23.8839923272741,
     "span_rate": 15.892724284789345
    },
    "session_id": 754312389,
    "struct_id": "s754312389_E1",
-   "structure_sha256": "8b39130ab2b423bd9a0c6b5a72b6ce95a18650731e4322abce6774069b070b56",
+   "structure_sha256": "34e9c54527345c777978b06ecbe5478c5c45e88c34e8e9b40bab4332df3d14fb",
    "tag": "H1.MECH.DRYRUN.F4.val.sched"
   }
  },
+ "kept_code_sha256": {},
  "kind": "dryrun",
  "members": [
   {
@@ -23985,5 +24612,5 @@
  "rule": "reread/H1_MECH_RULE.md",
  "rule_commit": "123395d",
  "tag_prefix": "H1.MECH.DRYRUN.",
- "version": 1
+ "version": 2
 }

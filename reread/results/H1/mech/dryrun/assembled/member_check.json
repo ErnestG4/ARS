@@ -19,12 +19,12 @@
     "wilson99_hi": 0.318293175197997
    },
    "F4": {
-    "exceed": 0,
+    "exceed": 1,
     "n": 20,
     "outcome": "FAIL",
     "passed": false,
-    "rate": 0.0,
-    "wilson99_hi": 0.24910114516115206
+    "rate": 0.05,
+    "wilson99_hi": 0.318293175197997
    },
    "group": "s754312389_E0",
    "stratum": "s754312389_E0M0"

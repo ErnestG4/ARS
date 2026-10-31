@@ -2,18 +2,18 @@
  "F5_label": "uncalibrated, not read for any verdict",
  "assembled": {
   "chunks_missing": 0,
-  "code_sha256": "ee7ac40ea6ddc32fefb7d365b1bf97a7c51ac2b2f8c705baf53e841ea7a22484",
+  "code_sha256": "9bae28c6be77b7d5509b30449e9b7a5f560166ff1c16afb1f9c574a54da32de2",
   "complete": true,
   "d23_rule_table": "\u00a74 (simulated 2026-10-31; not recomputed here)",
   "files": {
-   "confounds.json": "5b432f9b2f06c8e5f4c88ee6aeb1d4585ccc81ed0538a315b3a79f2c977dfec2",
+   "confounds.json": "5cd6f69b3c9d8c1eb9b20db9c8473cb9bb095132533e1cc704c94e836ca5e4ac",
    "gates_F12.json": "c654985ebd9ef0416c14dfe86535f3e52d4c9313e4d2b87aed689cd807ae468a",
-   "gates_F4.json": "92de06941a46da43b03d035004771ce325526b229a7de1380a7416b85f4ae486",
-   "member_check.json": "c5d427c7af6ae7778773fc55608330e7b98ba3dd31aabcd8faa9ab6b48fb9b54",
-   "power.json": "c54dbfaa675494d91ea9ad6e1bece6dec32b493ffc89a1b24514101b99f64718",
+   "gates_F4.json": "b96291765fd4b0026cd622ecd9e8d626b20be19dc62adc50423e51a9a3a7416b",
+   "member_check.json": "110aaced71e5bf4a7c20e2ee2823b2453265366fb700394a9244c009302443d3",
+   "power.json": "d9001ce883beb70e19584796612c90c47d374447cdf6142068cd89fdf5306653",
    "thresholds_F12.json": "758aeeda05b12a2e12e33d060d81e4fc25a1cc1c2ce2515151eb3b9a35798bcc"
   },
-  "manifest_sha256": "12ae9a511fa6d0d8a1f50be1e0fdfdfbcd74183fad28ce1b9b002462842f00a5",
+  "manifest_sha256": "6effc97532cba023ee20319b4547373c2f866b2fca1def5b6c4807ca1cec964e",
   "sections": {
    "F12null": true,
    "F4null": true,
@@ -62,7 +62,7 @@
   }
  },
  "listed_not_read": null,
- "manifest_sha256": "12ae9a511fa6d0d8a1f50be1e0fdfdfbcd74183fad28ce1b9b002462842f00a5",
+ "manifest_sha256": "6effc97532cba023ee20319b4547373c2f866b2fca1def5b6c4807ca1cec964e",
  "mode": "standin",
  "n_units": 4,
  "osi_tercile_edges": [
@@ -70,7 +70,7 @@
   0.5
  ],
  "preflight": {
-  "code_commit": "d8d76f4df7e738771962e0ed40a3c1c5b9c1f9c1",
+  "code_commit": "1f948bcf3a0dc748691a34a1ede01d4f970b838e",
   "d30_fallback": false,
   "environment": {
    "executable": "/home/combust/fmexplorer/bin/python3",
@@ -82,7 +82,7 @@
    "python": "3.12.3",
    "scipy": "1.17.1"
   },
-  "mech_rule_commit": "d8d76f4df7e738771962e0ed40a3c1c5b9c1f9c1",
+  "mech_rule_commit": "1f948bcf3a0dc748691a34a1ede01d4f970b838e",
   "rule_commit": "72a53b4dcb2ab8e01223690ef23fb24ecc69975e",
   "rule_sha256": "2c6f2df19b9cafda5061ed254de3364a806366c9b0e77f3522830cf6b9e7e71e",
   "seal_commit": "38059812eff1aab16dd06739fa76d2a9c41c3c04",

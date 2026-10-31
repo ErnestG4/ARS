@@ -1,0 +1,22 @@
+{
+ "chunks_missing": 0,
+ "code_sha256": "ee7ac40ea6ddc32fefb7d365b1bf97a7c51ac2b2f8c705baf53e841ea7a22484",
+ "complete": true,
+ "d23_rule_table": "\u00a74 (simulated 2026-10-31; not recomputed here)",
+ "files": {
+  "confounds.json": "5b432f9b2f06c8e5f4c88ee6aeb1d4585ccc81ed0538a315b3a79f2c977dfec2",
+  "gates_F12.json": "c654985ebd9ef0416c14dfe86535f3e52d4c9313e4d2b87aed689cd807ae468a",
+  "gates_F4.json": "92de06941a46da43b03d035004771ce325526b229a7de1380a7416b85f4ae486",
+  "member_check.json": "c5d427c7af6ae7778773fc55608330e7b98ba3dd31aabcd8faa9ab6b48fb9b54",
+  "power.json": "c54dbfaa675494d91ea9ad6e1bece6dec32b493ffc89a1b24514101b99f64718",
+  "thresholds_F12.json": "758aeeda05b12a2e12e33d060d81e4fc25a1cc1c2ce2515151eb3b9a35798bcc"
+ },
+ "manifest_sha256": "12ae9a511fa6d0d8a1f50be1e0fdfdfbcd74183fad28ce1b9b002462842f00a5",
+ "sections": {
+  "F12null": true,
+  "F4null": true,
+  "confounds": true,
+  "member": true,
+  "power": true
+ }
+}

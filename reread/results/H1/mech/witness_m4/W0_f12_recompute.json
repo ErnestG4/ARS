@@ -1,0 +1,127 @@
+{
+ "k": 20,
+ "all_identical": true,
+ "new_code": "9bae28c6be77b7d5509b30449e9b7a5f560166ff1c16afb1f9c574a54da32de2",
+ "chunks": [
+  {
+   "chunk": "F12.cal__s754829445_E1M0/00875__workstation.npz",
+   "machine": "workstation",
+   "old_code": "ee7ac40ea6ddc32fefb7d365b1bf97a7c51ac2b2f8c705baf53e841ea7a22484",
+   "identical": true
+  },
+  {
+   "chunk": "F12.cal__s755434585_E1M1/01000__workstation.npz",
+   "machine": "workstation",
+   "old_code": "ee7ac40ea6ddc32fefb7d365b1bf97a7c51ac2b2f8c705baf53e841ea7a22484",
+   "identical": true
+  },
+  {
+   "chunk": "F12.cal__s760693773_E1M0/01475__workstation.npz",
+   "machine": "workstation",
+   "old_code": "ee7ac40ea6ddc32fefb7d365b1bf97a7c51ac2b2f8c705baf53e841ea7a22484",
+   "identical": true
+  },
+  {
+   "chunk": "F12.cal__s762120172_E1M1/01900__workstation.npz",
+   "machine": "workstation",
+   "old_code": "ee7ac40ea6ddc32fefb7d365b1bf97a7c51ac2b2f8c705baf53e841ea7a22484",
+   "identical": true
+  },
+  {
+   "chunk": "F12.cal__s762602078_E1M1/01400__workstation.npz",
+   "machine": "workstation",
+   "old_code": "ee7ac40ea6ddc32fefb7d365b1bf97a7c51ac2b2f8c705baf53e841ea7a22484",
+   "identical": true
+  },
+  {
+   "chunk": "F12.cal__s791319847_E1M1/00500__workstation.npz",
+   "machine": "workstation",
+   "old_code": "ee7ac40ea6ddc32fefb7d365b1bf97a7c51ac2b2f8c705baf53e841ea7a22484",
+   "identical": true
+  },
+  {
+   "chunk": "F12.cal__s791319847_E1M1/01725__workstation.npz",
+   "machine": "workstation",
+   "old_code": "ee7ac40ea6ddc32fefb7d365b1bf97a7c51ac2b2f8c705baf53e841ea7a22484",
+   "identical": true
+  },
+  {
+   "chunk": "F12.val__s732592105_E1M1/00175__workstation.npz",
+   "machine": "workstation",
+   "old_code": "ee7ac40ea6ddc32fefb7d365b1bf97a7c51ac2b2f8c705baf53e841ea7a22484",
+   "identical": true
+  },
+  {
+   "chunk": "F12.val__s732592105_E1M1/02675__workstation.npz",
+   "machine": "workstation",
+   "old_code": "ee7ac40ea6ddc32fefb7d365b1bf97a7c51ac2b2f8c705baf53e841ea7a22484",
+   "identical": true
+  },
+  {
+   "chunk": "F12.val__s754312389_E0M1/02050__workstation.npz",
+   "machine": "workstation",
+   "old_code": "ee7ac40ea6ddc32fefb7d365b1bf97a7c51ac2b2f8c705baf53e841ea7a22484",
+   "identical": true
+  },
+  {
+   "chunk": "F12.val__s754312389_E1M1/00375__workstation.npz",
+   "machine": "workstation",
+   "old_code": "ee7ac40ea6ddc32fefb7d365b1bf97a7c51ac2b2f8c705baf53e841ea7a22484",
+   "identical": true
+  },
+  {
+   "chunk": "F12.val__s754312389_E1M1/03400__workstation.npz",
+   "machine": "workstation",
+   "old_code": "ee7ac40ea6ddc32fefb7d365b1bf97a7c51ac2b2f8c705baf53e841ea7a22484",
+   "identical": true
+  },
+  {
+   "chunk": "F12.val__s757216464_E1M0/03500__workstation.npz",
+   "machine": "workstation",
+   "old_code": "ee7ac40ea6ddc32fefb7d365b1bf97a7c51ac2b2f8c705baf53e841ea7a22484",
+   "identical": true
+  },
+  {
+   "chunk": "F12.val__s760693773_E1M0/01175__workstation.npz",
+   "machine": "workstation",
+   "old_code": "ee7ac40ea6ddc32fefb7d365b1bf97a7c51ac2b2f8c705baf53e841ea7a22484",
+   "identical": true
+  },
+  {
+   "chunk": "F12.val__s762120172_E0M0/01750__workstation.npz",
+   "machine": "workstation",
+   "old_code": "ee7ac40ea6ddc32fefb7d365b1bf97a7c51ac2b2f8c705baf53e841ea7a22484",
+   "identical": true
+  },
+  {
+   "chunk": "F12.val__s762602078_E0M0/02050__workstation.npz",
+   "machine": "workstation",
+   "old_code": "ee7ac40ea6ddc32fefb7d365b1bf97a7c51ac2b2f8c705baf53e841ea7a22484",
+   "identical": true
+  },
+  {
+   "chunk": "F12.val__s791319847_E0M1/02150__workstation.npz",
+   "machine": "workstation",
+   "old_code": "ee7ac40ea6ddc32fefb7d365b1bf97a7c51ac2b2f8c705baf53e841ea7a22484",
+   "identical": true
+  },
+  {
+   "chunk": "F12.val__s791319847_E1M1/02875__workstation.npz",
+   "machine": "workstation",
+   "old_code": "ee7ac40ea6ddc32fefb7d365b1bf97a7c51ac2b2f8c705baf53e841ea7a22484",
+   "identical": true
+  },
+  {
+   "chunk": "F12.val__s791319847_E1M1/03475__workstation.npz",
+   "machine": "workstation",
+   "old_code": "ee7ac40ea6ddc32fefb7d365b1bf97a7c51ac2b2f8c705baf53e841ea7a22484",
+   "identical": true
+  },
+  {
+   "chunk": "F12.val__s798911424_E1M0/01750__workstation.npz",
+   "machine": "workstation",
+   "old_code": "ee7ac40ea6ddc32fefb7d365b1bf97a7c51ac2b2f8c705baf53e841ea7a22484",
+   "identical": true
+  }
+ ]
+}
