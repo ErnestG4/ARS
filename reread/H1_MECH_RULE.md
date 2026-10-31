@@ -275,3 +275,14 @@ informed and may overrule it before the data read.
   and the §9.F dry run is re-run on the new code.
 - Will is informed and may overrule before the data read. The fail-closed alternative is F4 REFUSED for those units,
   but the calibration crash would still need a fix.
+
+## Correction M3 (2026-10-31, at the first wave; to the cost measurement only, no statistic)
+- **Found.** §5's "one chunk of each block" mis-measures the F4 blocks, which mix job kinds of very different cost.
+  - F4null's first job is the constant-rate Poisson family, at 0.36 s per replicate. Its schedule-locked third is read
+    through λ̂_LOO at about 2.5 s.
+  - So the first wave projected F4 at 208 CPU-h. The 1.25× rule would then have stopped F4null spuriously once its
+    λ̂_LOO jobs ran.
+- **Correction.** Per F4 block, the first wave times the first chunk of **every cell**: F4null 6, F4member 1, F4conf 5,
+  F4power 12. The block's model is the **replicate-weighted mean**.
+- The F1/F2 blocks are unchanged: one chunk each, with ratios 0.29–0.39.
+- `firstwave.py` is not in the chunk code hash, so no chunk is invalidated.

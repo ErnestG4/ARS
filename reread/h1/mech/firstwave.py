@@ -36,6 +36,23 @@ def first_chunks(man):
     return out
 
 
+def f4_cell_chunks(man):
+    """Correction M3: an F4 block mixes job kinds of very different cost (constant-rate Poisson / gamma(4) reads at
+    ~0.4 s, lambda_LOO reads at ~2.5 s), so one chunk of the block's first job does not measure the block. Per F4 block:
+    the first chunk of the first job of EVERY cell, and the cell's replicate weight in the block."""
+    out = {}
+    for b in CF.F4_BLOCKS:
+        cells = {}
+        for j in sorted(j for j, v in man["jobs"].items() if v["block"] == b):
+            c = man["jobs"][j]["cell"]
+            if c not in cells:
+                cells[c] = dict(first=(j, 0, min(man["jobs"][j]["n"], man["chunk"])), weight=0)
+            cells[c]["weight"] += man["jobs"][j]["n"]
+        if cells:
+            out[b] = cells
+    return out
+
+
 def f5_unit(args):
     i, sid, cond, first_n = args
     from reread.h1 import data as D
@@ -64,22 +81,34 @@ def run(man, machine, workers, chunks, do_f5=False):
     man = dict(man, code_sha256=J.code_sha())
     done = J.verify(man, chunks)
     env, csha = J.versions(), man["code_sha256"]
-    fc = first_chunks(man)
-    todo = {b: t for b, t in fc.items() if (t[0], t[1]) not in done}
-    timings = {}
+    fc = {b: t for b, t in first_chunks(man).items() if b not in CF.F4_BLOCKS}
+    f4c = f4_cell_chunks(man)
+    want = dict(fc)
+    want.update({(b, c): v["first"] for b, cells in f4c.items() for c, v in cells.items()})
+    todo = {k: t for k, t in want.items() if (t[0], t[1]) not in done}
+    got = {}
     with ProcessPoolExecutor(max_workers=workers) as ex:
-        futs = {b: ex.submit(J.compute_chunk, (man["jobs"][t[0]], t[1], t[2], machine, str(chunks), env, csha))
-                for b, t in todo.items()}
+        futs = {k: ex.submit(J.compute_chunk, (man["jobs"][t[0]], t[1], t[2], machine, str(chunks), env, csha))
+                for k, t in todo.items()}
         f5f = [ex.submit(f5_unit, a) for a in f5_units(man)] if do_f5 else []
-        for b, f in futs.items():
-            timings[b] = f.result()[1]
+        for k, f in futs.items():
+            got[k] = f.result()[1]
         f5t = [f.result() for f in f5f]
-    for b, t in fc.items():
-        if b not in timings:
+    for k, t in want.items():
+        if k not in got:
             p = J.chunk_path(chunks, t[0], t[1], machine)
             s = p.with_name(p.name[:-4] + ".timing.json")
             if s.exists():
-                timings[b] = json.loads(s.read_text())
+                got[k] = json.loads(s.read_text())
+    timings = {b: got[b] for b in fc if b in got}
+    for b, cells in f4c.items():                       # M3: the replicate-weighted mean over the block's cells
+        if all((b, c) in got for c in cells):
+            per = {c: got[(b, c)]["wall_s"] / (got[(b, c)]["r1"] - got[(b, c)]["r0"]) for c in cells}
+            w = {c: cells[c]["weight"] for c in cells}
+            mean = sum(per[c] * w[c] for c in cells) / sum(w.values())
+            timings[b] = dict(job_id=f"{len(cells)} cells", r0=0, r1=1, wall_s=mean,
+                              cells={c: dict(s_per_rep=per[c], replicates=w[c], job_id=got[(b, c)]["job_id"])
+                                     for c in cells})
     fac = CF.MACHINE_FACTOR[machine]
     rep = dict(machine=machine, workers=workers, blocks={}, rule="§5 first-wave rule (round 84)")
     for b, t in sorted(timings.items()):
@@ -87,6 +116,8 @@ def run(man, machine, workers, chunks, do_f5=False):
         model = CF.COST_MODEL_S[b] * fac
         row = dict(job_id=t["job_id"], replicates=t["r1"] - t["r0"], measured_s_per_rep=s, model_s_per_rep=model,
                    ratio=s / model)
+        if "cells" in t:
+            row.update(replicates=None, cells=t["cells"], method="Correction M3: replicate-weighted mean of one chunk per cell")
         if b in CF.F4_BLOCKS:
             row["note"] = "the F4 model is replaced by this measurement"
         else:
