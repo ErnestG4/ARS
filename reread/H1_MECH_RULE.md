@@ -212,3 +212,44 @@ Seed words are [base, crc32(block tag), session, stratum or group index, replica
 3. Locking: 24 calibration groups (session × event count).
 4. Gamma: F5, display only, ≤ ~5 CPU-h, or skipped.
 5. Machines: the workstation and char.
+
+## Correction M1 (2026-10-31, at build review; before any replicate or any spectral statistic of real spikes)
+Labelled a correction: it resolves a contradiction in this rule's own text, and nothing has computed. Will is
+informed and may overrule it before the data read.
+
+- **Q1, rates before the gates.**
+  - §1 F4 and §2 build the nulls from **the medoid's** per-condition, blank, between-presentation and span rates (and
+    each member's, §2b). These can only come from the real trains, so §0's "no real spike is read until every gate
+    has passed" contradicts the rule's own construction.
+  - **Resolved, following A2's `--prepare` precedent:** `structures.py --prepare-rates` reads the 222 qualified
+    units' trains for **window counts only**. It is checked against A2's structures.json.
+  - No spike time enters a spacing, spectral or contrast statistic before the gates. §0's clause is read as **"no
+    spectral, spacing or contrast statistic of real spikes is computed before the gates"**.
+- **Q2.** The validation and member gates count threshold exceedance (B > c_B; P > c_P), which is what the threshold
+  is the quantile of. F1's full fire rate (with the ≥ 5/6 clause) is reported beside it.
+- **Q3.** UNPOWERED iff **any** cell at the largest planted size is detected < 90% (conservative). size₉₀ is reported
+  per cell.
+- **Q4.** "Nearest testable bin centre" ties in every stratum (the targets sit on bin edges). Take the **lower** centre:
+  0.775, 1.075, 1.375.
+- **Q5.** F2 power detection = F2 fires at any testable bin. Whether the argmax lies within one bin of f_p is reported.
+- **Q6.**
+  - For F4, U at m = 0.5 **is** the schedule-locked null family by construction, so it cannot fire above nominal. It is
+    reported **INAPPLICABLE** (a dead arm), not as "does not fire".
+  - R is read through λ̂_LOO, as the data are.
+- **Q7.** G's gain applies to every presentation, blanks included, and not to the gaps.
+- **Q8.** Each F4 member uses its own blank, between-presentation and per-condition rates.
+- **Q9.** UNPOWERED wins over a firing unit. The statistic stays in the record.
+- **Q10.** `invalid_times` intervals inside the epoch are ignored, as in A2. They are listed in the output.
+- **Q12.** "Oscillation" is the reading for an F2 positive only where no confound is flagged, as with F1. F4 has no
+  reading name: it reports families.
+- **F5.** The sealed `structure_factor_rate` refuses 1–100 Hz on the accessor's own λ̂ grid (steps of about 7 ms). F5
+  therefore uses a declared linear resampling of λ̂_LOO.
+  - It is display only and stays labelled "uncalibrated, not read for any verdict".
+  - The resampled λ̂ still cannot carry modulation above about 18 Hz, so the m·TF lines remain marked.
+- **Q11, open for Will (it does not block the gates; it governs how F3/F4 are labelled at the read).**
+  - The drifting-grating epoch (about 3,812 s) holds 1,261 s of presentations. Its two ~992 s inter-block gaps carry
+    other stimuli.
+  - λ̂_LOO, and every F4 null family, treat all gaps as **one constant rate**. Real between-block rate changes are
+    therefore **not in any F4 null**.
+  - Until Will rules, every F3 and F4 output carries the label **"gaps (≈ 2/3 of the record) hold other stimuli, read
+    at one constant rate; not in the null"**.
