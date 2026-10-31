@@ -827,3 +827,23 @@ Filed verbatim:
 - The mechanistic report is designed and committed as a plan (`reread/H1_MECH_PLAN.md`). Nothing computes, and no
   calibration runs, until Will releases compute. The D23 pass probabilities of its structures are simulated now: a
   few seconds of `gates/power.py` on the workstation.
+
+## 2026-10-31: mechanistic report decisions (Will)
+
+Filed verbatim:
+
+> Mechanistic report decisions:
+>
+> Units: the 221 readable only.
+> Seeds: fresh for the F1/F2 baselines.
+> Locking: 24 calibration groups (session × event count).
+> Gamma: a display-only uncalibrated full-frequency spectrum, if it costs ≤ ~5 CPU-h. Each figure is labelled “uncalibrated, not read for any verdict”. Otherwise skip it.
+> Run now on spot and char. Measure locking’s per-read time in the first wave; the cost model and first-wave rule apply. Coexist with GEO1’s small Peter-seal job on spot, sizing workers to the free cores.
+> Double read and cmp as usual, with timings in a sidecar (§9.F). Nothing pushed without Will.
+>
+> Spot is very busy atm so actually it would be best to use this machine and char.
+
+**Operational reading:**
+- Compute runs on the workstation and char only. Spot is not used, so GEO1's spot job is untouched.
+- The rule is `reread/H1_MECH_RULE.md`: the plan (37d6973) with these choices filed. One addition is flagged in it, a
+  member check of the shared nulls, made before any compute.

@@ -1,0 +1,212 @@
+# H1 mechanistic report: RULE (2026-10-31). Committed before any computation
+
+This is `reread/H1_MECH_PLAN.md` (37d6973) with Will's choices filed (DECISIONS.md 2026-10-31). There is one
+addition, made at this commit and before any compute, flagged **[ADDED]** in §2b. Every number below is fixed now.
+
+**Sequence.** Code is written next. Its known-answer tests must pass before any synthetic replicate runs. No real spike
+is read until every gate in §4 has passed or been filed.
+
+## 0. Scope
+- **It is descriptive.** No hypothesis is decided, so no count clause decides anything. Every cross-unit summary is a
+  proportion with a Wilson 95% interval: per stratum, per session and per OSI tercile. A test would need its own rule,
+  written under the standing count-clause lesson (REREAD_FINDINGS).
+- **Units: the 221 A2-readable units only** (Will). ≥ N_min = 4,000 qualifying events, on A2's session × stratum
+  structures (`reread/results/H1/A2_calibration/structures.json`, JOBS.json `strata`).
+  - The 717 units below N_min and the VOID unit (s757216464_u951802070) are listed, not read: the power limit.
+- **Data.**
+  - Unfolded features (F1, F2): A2's PSTH segments (per presentation, ≥ 30 events), read on the stratum's D16 bins
+    [f_lo, 2] in cycles per mean spacing, exactly as A2 read them.
+  - Physical features (F3, F4, F5): the unit's spike times over the drifting-grating epoch, plus the session's
+    presentation table, read in physical mode with λ̂_LOO (D14, D19, D20).
+- **Engine.** As sealed (`engine-v2-seal`), plus the read-only `psth_loo_rates` accessor (SEAL_AMENDMENTS.json).
+  - New code lives in `reread/h1/mech/`, not in `engine/`.
+  - Pinned environment as in H1_RULE.
+- **Labels.** LATTICE/REJECT are not evaluated (Amendment 1). Families are named by members; fundamentals are
+  UNVALIDATED (D20).
+
+## 1. Features
+- **Gated thresholds** are the **q99.5 of 2,000 calibration replicates**.
+- **Validation** uses **4,000 replicates** on disjoint seeds. It passes iff the exceedance rate is ≤ 1.5% with Wilson
+  99% upper ≤ 0.02 (the D22/D25 rule; k ≤ 57).
+
+### F1. Broad low-f excess ("bursts")
+- **Object.** The unit's segment-averaged ln S̄_b on the stratum's D16 bins (A2's object, before the distance).
+- **Statistic.**
+  - z_b = (ln S̄_b − m_b) / s_b, with m_b and s_b the per-bin mean and SD (ddof 1) of the stratum's Poisson
+    **calibration** replicates.
+  - B = the mean of z_b over the **low band**: the stratum's lowest 6 bins.
+  - F1 fires iff B > c_B **and** z_b > 0 in ≥ 5 of the 6 low-band bins.
+- **Null.** Per-segment Poisson on the stratum medoid's segment structure (`gates/nmin.seg_template('Poisson', …)`;
+  A2's construction).
+- **Name.** "Broad low-f excess". "Bursts" is the reading only where no constructed confound (§2) also fires.
+
+### F2. Peaks ("oscillation")
+- **Object.** As F1.
+- **Statistic.**
+  - Let W be the stratum's median-segment W = 6 / T_seg (T_seg = the medoid's median segment count), and
+    j = round(2W / 0.05) bins.
+  - p_b = min(z_b − z_{b−j}, z_b − z_{b+j}).
+  - P = the max of p_b over the testable bins: those b with both b − j and b + j inside the band.
+  - F2 fires iff P > c_P. It reports the argmax bin.
+- **Testable bins** are published per stratum. A peak outside them is **unreadable, not absent** (D18(4)).
+- **Physical coverage, descriptive only.** The bin centre × the unit's in-presentation mean rate, warped by the
+  unfold. Each unit's covered Hz range is published.
+- **Null.** As F1. c_B and c_P come from the same calibration replicates.
+
+### F3. Protocol lines (named; display only)
+- **Lines.**
+  - The D20 timing lines of the session's drifting-grating table (`engine.protocol.timing_lines`, timing only), at
+    f_max = 2 Hz.
+  - ∪ D17's k·f_base and m·TF in band.
+  - f_base = 1 / (median start-to-start interval).
+- **Per unit.** The physical-mode contrast C(f) at every named line, under the λ̂_LOO Jarvis–Mitra subtraction (arm
+  (ii), as `gates/g2_lock_d22.py` reads arm (ii)). Arm (i) is not permitted (D19).
+- **Above 2 Hz.** The TF lines above 2 Hz are listed and marked "outside the gated band; λ̂_LOO cannot carry
+  modulation above about half its grid rate (D21(a))". They are not read.
+- No threshold.
+
+### F4. Locking (family level, D18)
+- **Read.** `contrast.contrast_profile(mode="physical", f_base, f_max=2, rate=λ̂_LOO, protocol_lines=F3's list)`, then
+  `lock_readout(cp, c*_g)`.
+  - It publishes the families, the testable set and the unreadable fractions with their reasons.
+  - The fundamental is UNVALIDATED.
+- **Calibration groups: 24 = session × event-count half** (Will). The halves are A2's E0 and E1: E0M0 ∪ E0M1, and
+  E1M0 ∪ E1M1.
+  - **Group medoid:** the member whose qualifying-event count is nearest the group median (ties: the lower unit_id).
+  - The VOID unit is not a member.
+- **Threshold c*_g.** The D22 design on the group:
+  - three families: Poisson and gamma(4) (dead time 0.1) at the session's drifting-grating span and the medoid's mean
+    rate over that span; and **schedule-locked** trains on the session's **actual** table, read through λ̂_LOO exactly
+    as the data are;
+  - schedule-locked train = inhomogeneous Poisson whose rate is the medoid's per-(orientation, TF) mean in-presentation
+    rate × (1 + 0.5 cos 2π·TF·(t − start)) during presentations (blank = its blank rate), and the medoid's mean
+    between-presentation rate outside them;
+  - q99.5 over the 3 families, 2,000 calibration per family, **one calibration set**, 4,000 validation per family.
+
+### F5. Full-frequency spectrum (gamma; **display only**, Will 2026-10-31)
+- Per unit: the segment-averaged physical S(f), with one segment per presentation and K = 5 (W = 3 Hz at 2 s).
+- Read under the per-presentation λ̂_LOO Jarvis–Mitra subtraction, at f = 1, 2, …, 100 Hz. The m·TF lines are marked.
+- **Every figure and table is labelled "uncalibrated, not read for any verdict".**
+- **Cost gate.** The first wave times it on 10 units. If 221 units project to > 5 CPU-h, F5 is skipped and recorded
+  as skipped.
+
+## 2. Constructed confounds (reported, not gated; each must be able to fire)
+Each confound is built and read through F1, F2 and F4 at their thresholds: 500 replicates per arm per stratum for F1
+and F2, and per group for F4.
+- **U, unfold residue.**
+  - Inhomogeneous Poisson with the medoid's per-condition mean rates and a within-presentation TF modulation of depth
+    m ∈ {0.5, 1.0}, on the session's actual table.
+  - For F1/F2 it is read through `psth_unfold` (k_p = 20) and segmented as in A2. For F4 it is read through λ̂_LOO.
+- **R, renewal regularity.** Gamma renewal of shape 2 and 4 per segment, with dead time 0.1.
+  - F1/F2: per-segment, on the medoid's counts.
+  - F4: whole-train, at the group span and rate.
+- **G, trial gain.** As U at m = 0, with a per-presentation gain ~ Gamma(shape 1/0.3², mean 1).
+- **Labelling.** Where a confound's fire rate has Wilson 95% lower bound > 0.015, that stratum's (or group's)
+  positives carry **"not separated from ⟨arm⟩"**.
+
+## 2b. [ADDED at rule commit] Member check of the shared nulls
+- **Why.** A2's verdict-level check failed for 5 of 26 strata under a shared calibration (72ff89a). A stratum or group
+  threshold is validated on its medoid's structure only, so this checks it on the members.
+- **Who.** A2's validation subset: the 26 units, max(2, ⌈0.1 n_s⌉) per session (JOBS.json `subsets`). Each is checked
+  against its own stratum (F1, F2) and its own group (F4).
+- **What.** 4,000 replicates on the member's **own** structure:
+  - Poisson segments on its own segment counts, for F1 and F2;
+  - the schedule-locked family with its own per-condition rates, for F4.
+  - Same pass rule: exceedance of the stratum's c_B / c_P (or the group's c*_g) ≤ 1.5%, with Wilson 99% upper ≤ 0.02.
+- **If a member fails,** that feature reads **VOID for every unit of that stratum (or group)**: "shared null not valid
+  for its members". It is reported, and nothing is re-calibrated per unit without Will.
+
+## 3. Power preconditions
+200 replicates per cell per stratum (F1, F2) or group (F4). Reported: detection per cell with Wilson intervals, and
+size₉₀ (the smallest planted size detected at ≥ 90%).
+- **F1.** Each event of a Poisson segment, with probability ε, gains 2 children at independent Exp(mean 0.05) offsets
+  (in mean spacings). Segment counts are restored by uniform thinning. ε ∈ {0.05, 0.1, 0.2, 0.4}.
+- **F2.** Within-segment rate 1 + d·cos(2π f_p x) in unfolded time (thinning from a rate-(1 + d) Poisson), with segment
+  counts restored by thinning.
+  - f_p is the testable bin centre nearest to 0.8, 1.1 and 1.4.
+  - d ∈ {0.1, 0.2, 0.4, 0.8}.
+- **F4.** G4.family's planting on the group's schedule-locked train.
+  - Fractions {1/2, 1/3, 2/5}, κ = 4, ε ∈ {0.02, 0.05, 0.1, 0.2}.
+  - Detection at family level: some family contains a member of {n·f0}.
+- **Precondition.**
+  - Where the largest planted size is detected < 90%, the feature reads **UNPOWERED** for that structure.
+  - Otherwise, a non-firing unit reads "not detected; size₉₀ = x here".
+- **Witness.** The largest planted size of each feature must fire at ≥ 90% in at least one structure. If not, the
+  feature is INAPPLICABLE for the report.
+
+## 4. D23 (simulated 2026-10-31, `gates/power.py`, 20,000 simulations, seed (20261028, 1))
+Each gate below is one calibrated gate in D23's sense, and each meets ≥ 0.95.
+
+| gate | structure | P(PASS \| exact) |
+|---|---|---|
+| F1+F2 null gates, all strata jointly (≤ 48 × 2) | per stratum: q99.5 of 2,000, 1 family, 1 set, 4,000 validation | 0.9997 each; **0.972 jointly** |
+| F4 null gates, all 24 groups jointly | per group: max of 3 families, 1 set, 4,000 each (dominant case) | 0.9997 each; **0.993 jointly** |
+| member check, all jointly (26 × F1, F2, F4) | a member's 4,000 against a 2,000-calibrated threshold | 0.9997 each; **0.977 jointly** |
+| (disclosed) every gate together | product | 0.942 |
+
+- At 2,000 member replicates the member check would be 0.986 each and **0.34 jointly**: it fails D23 and is not used.
+- **A failed gate** is "FAIL as sealed" for that structure. The feature reads VOID there, with attribution. Nothing is
+  re-run without Will.
+
+## 5. Order, seeds, machines, cost
+**Order.**
+0. **§9.F dry run.** The exact launcher on a cheap input (2 strata, 2 groups, 20 replicates per block, 4 units),
+   then both reads and the `cmp`. Its `cmp` line is committed before step 1.
+1. **First wave** (both machines). One chunk of each block, timed. F5 is timed on 10 units, synthetic λ̂ inputs only.
+2. F1/F2 nulls and gates.
+3. F4 nulls and gates.
+4. Member check, confounds and power.
+5. **Data read** (real spikes), only after every gate has passed or been filed.
+   - **The double read:** two separate processes, then `cmp` of every output file.
+   - Timings go to `*.timing.json` sidecars, never into a cmp'd file.
+   - No verdict line is printed before the cmp passes.
+6. Report.
+
+**Seed bases** (unused at 37d6973):
+
+| base | use |
+|---|---|
+| 20261060 | F1/F2 calibration |
+| 20261061 | F1/F2 validation |
+| 20261062 | F4 calibration |
+| 20261063 | F4 validation |
+| 20261064 | confound arms |
+| 20261065 | power arms |
+| 20261066 | member check |
+
+Seed words are [base, crc32(block tag), session, stratum or group index, replicate].
+
+**Machines (Will 2026-10-31): the workstation (12 workers) and char (4 workers). Spot is not used.**
+- Chunks are self-describing .npz files: seed words, structure sha256, code sha256, machine. They are merged by rsync,
+  as in A2.
+
+**Cost model** (committed; the F4 entry is the D22-derived estimate, to be replaced by the first-wave measurement):
+
+| block | replicates | s per replicate (workstation) | CPU-h |
+|---|---|---|---|
+| F1/F2 null | ≤ 48 × 6,000 | 0.99 (A2, measured) | 79 |
+| F1/F2 member check | 26 × 4,000 | 0.99 | 29 |
+| F1/F2 confounds U, R, G | 48 × 500 × 5 | 1.35 (U unmeasured) | 45 |
+| F1/F2 power | 48 × 200 × 16 | 0.99 | 43 |
+| F4 null | 24 × 18,000 | 3.6 (D22-derived) | 432 |
+| F4 member check | 26 × 4,000 | 3.6 | 104 |
+| F4 confounds | 24 × 500 × 5 | 3.6 | 60 |
+| F4 power | 24 × 2,400 | 3.6 | 58 |
+| F5 + data reads | 221 × 2 | — | ≤ 7 |
+| **total** | | | **≈ 857** |
+
+- char's factor is 1.3.
+
+**First-wave rule (round 84's).**
+- If any block's measured s per replicate is > 1.25× its model, **stop that block and report**. The block's model is
+  the F4 entry once measured.
+- **The F4 model is replaced** by the first-wave measurement. If F4 then projects above 1.25 × 654 CPU-h (its four
+  rows), stop and report before step 3.
+- Checks at the first wave and at 25%, 50% and 75% of each block.
+
+## 6. Choices filed (Will 2026-10-31)
+1. Units: the 221 readable only.
+2. Seeds: fresh for the F1/F2 baselines.
+3. Locking: 24 calibration groups (session × event count).
+4. Gamma: F5, display only, ≤ ~5 CPU-h, or skipped.
+5. Machines: the workstation and char.
