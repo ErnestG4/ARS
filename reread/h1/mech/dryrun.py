@@ -28,6 +28,11 @@ def prepare(out, first_n=None, n=20, chunk=10):
                            tag_prefix=DRY_PREFIX, first_n=first_n, kind="dryrun")
     man["inputs"]["rates"], man["inputs"]["rates_sha256"] = str(out / "standin_rates.json"), \
         SS.sha_file(out / "standin_rates.json")
+    # The dry run tests the pipeline and the cmp (TOOLKIT §9.F), not cost: its stand-ins (14-26 Hz on the full table)
+    # are not production structures, so the first-wave stop is disabled here (the first 2026-10-31 dry run stopped on
+    # it). Timings still go to the sidecars. Production manifests keep max_ratio = 1.25.
+    man["cost_model"]["max_ratio"] = float("inf")
+    man["cost_model"]["note"] = "dry run: first-wave stop disabled (not a cost measurement)"
     J.write_manifest(man, out / "MECH_JOBS.json")
     return dict(info, jobs=len(man["jobs"]), by_block=man["n_jobs_by_block"], omitted=man["omitted_pending_rates"],
                 f12=[s["struct_id"] for s in man["f12"]], f4=[g["struct_id"] for g in man["f4"]],
