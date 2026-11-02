@@ -16,7 +16,7 @@ what stops it, and what Claude does about each event. Nothing here changes a has
 
 - **Shares** are residues mod 60, split by each machine's expected worker-hours at launch and written into the run log.
   Reassigning means draining the machine and relaunching with new residues. Two machines never run the same residue.
-- **Launch:** `runs/mech_run.sh MACHINE WORKERS SHARE [BLOCKS]` on each machine, in tmux session `claude` (window
+- **Launch:** `bash runs/mech_run.sh MACHINE WORKERS SHARE [BLOCKS]` (the scripts are not executable in git) on each machine, in tmux session `claude` (window
   `m4prod`), plus `runs/mech_sync.sh 1200 spot char` on the workstation (window `m4sync`).
 
 ## 2. Guards in the code (no one has to watch for these)
