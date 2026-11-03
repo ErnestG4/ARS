@@ -45,6 +45,21 @@ while true; do
       [ "$cl" = 0 ] && [ "$(cat $S/charL 2>/dev/null)" != 0 ] && echo "[char] no launcher running"
       echo $cl > $S/charL
     fi
+    if [ -n "$WATCH_SPOT" ]; then                  # spot (added 2026-11-03): its blocks log, STOP records, launcher
+      out=$(timeout 60 ssh -o BatchMode=yes -o ConnectTimeout=10 spot 'M=~/tmp/claude/ARSv2/reread/results/H1/mech; echo "##blk"; cat $M/spot_m4_blocks.log 2>/dev/null; echo "##stop"; ls $M/chunks/STOP_* 2>/dev/null; echo "##L $(ps -u combust -o args | grep -c "bash runs/[m]ech_run.sh spot")"')
+      if [ $? -ne 0 ]; then
+        u=$(( $(cat $S/spot_down 2>/dev/null || echo 0) + 1 )); echo $u > $S/spot_down
+        [ $u -eq 3 ] && echo "[spot] unreachable for 15 min"
+      else
+        [ "$(cat $S/spot_down 2>/dev/null || echo 0)" -ge 3 ] && echo "[spot] reachable again"; echo 0 > $S/spot_down
+        printf '%s\n' "$out" | sed -n '/^##blk/,/^##stop/p' | grep -v '^##' | newlines spot
+        for b in $(printf '%s\n' "$out" | sed -n '/^##stop/,/^##L/p' | grep STOP_); do
+          n=$(basename $b); [ -e $S/seen_spot_$n ] || { echo "[spot STOP] $n"; touch $S/seen_spot_$n; }; done
+        sl=$(printf '%s\n' "$out" | sed -n 's/^##L //p')
+        [ "$sl" = 0 ] && [ "$(cat $S/spotL 2>/dev/null)" != 0 ] && echo "[spot] no launcher running"
+        echo $sl > $S/spotL
+      fi
+    fi
   fi
   i=$((i + 1)); sleep 60
 done
