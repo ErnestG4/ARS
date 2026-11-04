@@ -402,7 +402,7 @@ def worker(man, machine, workers, chunks=DEFAULT_CHUNKS, blocks=None, job_range=
                 b = blk(t)
                 meta, timing = f.result()
                 a = acc[b]
-                a[0] += timing["wall_s"]
+                a[0] += timing["cpu_s" if machine in CF.CPU_TIMED_MACHINES else "wall_s"]
                 a[1] += model_s_per_rep(man, b, machine, fw, man["jobs"][t[0]]) * (t[2] - t[1])
                 a[2] += 1
                 ratio = a[0] / a[1]
