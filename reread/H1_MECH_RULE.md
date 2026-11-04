@@ -516,3 +516,42 @@ Above 1.25 × the new estimate, the run stops again and writes a new STOP record
 
 **STOP record.** `chunks/STOP_workstation_F12conf.json` has moved to `stop_records_resolved/` under Will's approval
 to resume. It is unchanged.
+
+## Correction M7 (Will 2026-11-04, during M4 production; before any real read)
+Will: "since we're sharing spot we need to relax our timing stuff especially when it costs us time", after spot's
+F4member 6-17/60 stopped at its first wave (01:52; wall ratio 1.943). Spot's load average was ~70 on 56 cores, and our
+pq-fill scope runs at CPUWeight=idle.
+
+**The change.** On machines in `config.CPU_TIMED_MACHINES` (spot only), the worker's first-wave and checkpoint cost
+check sums each chunk's CPU time (`timing["cpu_s"]`, the pool worker's process time) instead of its wall time. Every
+other machine still uses wall time. The model, `max_ratio` 1.25, the checkpoints, the STOP mechanism and every
+computed value are unchanged. Chunk contents do not depend on it: timing is a sidecar.
+
+**Why CPU time, not a higher limit.** CPU time still catches a real cost overrun, while contention from other users
+cannot trigger it. Spot's first-wave model is its own wall-time measurement, taken when spot was nearly idle (e.g.
+291 s wall against 289 s CPU for one F4member chunk), so CPU time compares like with like. On the stopped run's 6
+chunks, CPU time gives a ratio of **1.11** (1,687 s against 1,518 s), inside the limit. Shared cores still inflate
+CPU time somewhat (~23% on one job), so a check by CPU time stays conservative.
+
+**Diff guard.** `git diff 7c14a75 eb250a2 -- <CODE_FILES>`:
+```
+--- a/reread/h1/mech/config.py
++++ b/reread/h1/mech/config.py
+@@ -112,6 +112,7 @@
+ WORKER_GB = 4.5
++CPU_TIMED_MACHINES = ("spot",)                           # M7: cost checks on shared machines use CPU time
+--- a/reread/h1/mech/jobs.py
++++ b/reread/h1/mech/jobs.py
+@@ -402,7 +402,7 @@ def worker(...)
+-                a[0] += timing["wall_s"]
++                a[0] += timing["cpu_s" if machine in CF.CPU_TIMED_MACHINES else "wall_s"]
+```
+- numstat: `1 0 config.py`, `1 1 jobs.py`. Those are the only `.py` changes since 7c14a75.
+- Hashed files are clean.
+- The blob sha equals the live sha, `2f11bdcef1888158561d206734622ef3beddf978197e47bbb4ec7a4a516682cf`.
+- `kept_code_sha256` holds M4, M5, M6 and M7 for every block.
+- The manifest sha changes from `f88a69e4…` to `5d49a456…`.
+
+**STOP record.** `STOP_spot_F4member.json` moves, unchanged, to `stop_records_resolved/` on spot and on the
+workstation (the sync had copied it) under this ruling. Spot's 6-17/60 F4member is requeued under M7 at 6 workers in
+32 GB. The rule restarts with that run.

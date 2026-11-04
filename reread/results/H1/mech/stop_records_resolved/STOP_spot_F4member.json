@@ -1,0 +1,10 @@
+{
+ "machine": "spot",
+ "block": "F4member",
+ "checkpoint": "first wave",
+ "ratio": 1.9425071529641753,
+ "measured_s": 2949.396178337047,
+ "model_s": 1518.3450798811248,
+ "chunks_this_run": 6,
+ "max_ratio": 1.25
+}
