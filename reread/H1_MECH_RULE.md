@@ -555,3 +555,38 @@ CPU time somewhat (~23% on one job), so a check by CPU time stays conservative.
 **STOP record.** `STOP_spot_F4member.json` moves, unchanged, to `stop_records_resolved/` on spot and on the
 workstation (the sync had copied it) under this ruling. Spot's 6-17/60 F4member is requeued under M7 at 6 workers in
 32 GB. The rule restarts with that run.
+
+## Correction M8 (Will 2026-11-04, during M4 production; before any real read)
+Moves F4member residues 12-17/60 from spot to char. Spot was running at ~33 chunks/h under load 60–93 at idle priority.
+No code or manifest change: code sha `2f11bdce…` (M7), manifest `5d49a456…`.
+
+**Drain.** DRAIN_spot was set at 10:36:55. Spot's in-flight chunks (5) finished and F4member exited 7 at
+**10:46:56**: the handoff time. No 12-17 chunk was started after it. The DRAIN file drains a whole machine, not one
+residue range, so spot stopped entirely and is relaunched on 6-11/60.
+
+**Lists** (`reread/results/H1/mech/m8_handoff/M8_F4member_12-17_handoff.json`). After a manual pull of spot's chunks
+into the workstation store (10:47:22) and a full verify (51,020 chunks), at 10:48:01:
+- 12-17/60 holds 420 chunks.
+- **186 completed:** 185 by spot, 1 by the workstation. Listed by job and r0.
+- **234 missing:** listed, assigned to char.
+- Spot keeps 6-11/60: 233 of 420 to do.
+
+**Char.**
+- Code: M5–M7 deployed (config.py, jobs.py) with the manifest; sha checked on char, and by its wrapper
+  `runs/remote/char_f4member_m8.sh`.
+- Store: seeded with the 186 completed chunks. Char's own worker logic over its own verified store (10,375 chunks)
+  lists exactly the 234 missing chunks.
+- Workers: 22 GB RAM, so 3 workers (3 × 4.5 + 1 = 14.5 GB, 7.5 GB headroom); 4 would leave 3 GB.
+- Cost check: wall time against char's own first-wave per-chunk estimate, as on the workstation. Char is not in
+  `CPU_TIMED_MACHINES`.
+- Leak watch on.
+- **Stability:** char is native Ubuntu, not Windows. `/var/run/reboot-required` is set by an installed kernel
+  (7.0.0-42, since 11-03 06:36), but unattended-upgrades has no `Automatic-Reboot` set (default off) and no shutdown
+  is scheduled. Char reboots only if someone reboots it, which would lose only in-flight chunks.
+
+**Duplicates.** If any (job, r0) ends up computed on two machines, the two copies are cmp'd. Byte-identical: one is
+kept and the other is archived, both recorded. Any mismatch stops F4member and is reported to Will. `verify()` raises on
+a duplicate key, so none can pass unnoticed into a read.
+
+**Tonight.** F12conf resumes on the workstation at 22:37. When it finishes, the workstation takes whatever F4member
+chunks remain on spot and char, by the same drain-and-list step.
