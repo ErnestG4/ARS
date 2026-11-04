@@ -1,0 +1,131 @@
+{
+ "m5_sha": "970214c6860b6861f6b3022973e67d0bbbc8aac6d78265fbe14631e6c98e9756",
+ "workers": 6,
+ "worker_gb": 4.5,
+ "verified_before": 46809,
+ "chunks": [
+  {
+   "job": "F4.member__s797828357_u951091707",
+   "r0": 100,
+   "identical": true,
+   "wall_s": 318.4
+  },
+  {
+   "job": "F4.member__s798911424_u951102686",
+   "r0": 150,
+   "identical": true,
+   "wall_s": 115.7
+  },
+  {
+   "job": "F4.member__s798911424_u951104192",
+   "r0": 150,
+   "identical": true,
+   "wall_s": 113.5
+  },
+  {
+   "job": "F4.member__s732592105_u915960371",
+   "r0": 175,
+   "identical": true,
+   "wall_s": 130.2
+  },
+  {
+   "job": "F4.member__s732592105_u915960474",
+   "r0": 175,
+   "identical": true,
+   "wall_s": 53.3
+  },
+  {
+   "job": "F4.member__s732592105_u915960732",
+   "r0": 175,
+   "identical": true,
+   "wall_s": 257.7
+  },
+  {
+   "job": "F4.member__s754312389_u951795212",
+   "r0": 175,
+   "identical": true,
+   "wall_s": 86.9
+  },
+  {
+   "job": "F4.member__s754829445_u951765611",
+   "r0": 225,
+   "identical": true,
+   "wall_s": 164.4
+  },
+  {
+   "job": "F4.member__s754829445_u951765661",
+   "r0": 225,
+   "identical": true,
+   "wall_s": 128.7
+  },
+  {
+   "job": "F4.member__s755434585_u951845524",
+   "r0": 225,
+   "identical": true,
+   "wall_s": 80.8
+  },
+  {
+   "job": "F4.member__s755434585_u951845707",
+   "r0": 225,
+   "identical": true,
+   "wall_s": 123.8
+  },
+  {
+   "job": "F4.member__s757216464_u951801559",
+   "r0": 225,
+   "identical": true,
+   "wall_s": 196.7
+  },
+  {
+   "job": "F4.member__s757970808_u951836783",
+   "r0": 225,
+   "identical": true,
+   "wall_s": 94.5
+  },
+  {
+   "job": "F4.member__s760693773_u951790359",
+   "r0": 275,
+   "identical": true,
+   "wall_s": 101.2
+  },
+  {
+   "job": "F4.member__s762120172_u951870297",
+   "r0": 275,
+   "identical": true,
+   "wall_s": 104.6
+  },
+  {
+   "job": "F4.member__s762120172_u951871481",
+   "r0": 275,
+   "identical": true,
+   "wall_s": 83.9
+  },
+  {
+   "job": "F4.member__s762602078_u951844710",
+   "r0": 275,
+   "identical": true,
+   "wall_s": 62.9
+  },
+  {
+   "job": "F4.member__s762602078_u951844737",
+   "r0": 275,
+   "identical": true,
+   "wall_s": 94.4
+  },
+  {
+   "job": "F4.member__s791319847_u951062088",
+   "r0": 275,
+   "identical": true,
+   "wall_s": 111.0
+  },
+  {
+   "job": "F4.member__s797828357_u951091825",
+   "r0": 325,
+   "identical": true,
+   "wall_s": 145.1
+  }
+ ],
+ "all_identical": true,
+ "cmp_tool": "filecmp.cmp(shallow=False) + cmp(1) below",
+ "verified_after": 46829
+}
