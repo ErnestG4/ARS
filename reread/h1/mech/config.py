@@ -111,7 +111,7 @@ F4_BLOCKS = ("F4null", "F4member", "F4conf", "F4power")
 F4_MODEL_CPU_H = 654                                      # "1.25 × 654 CPU-h (its four rows)"
 FIRST_WAVE_MAX_RATIO = 1.25
 CHECKPOINTS = (0.25, 0.5, 0.75)
-WORKER_GB = 3.0
+WORKER_GB = 4.5
 
 BLOCKS = ("F12null", "F12member", "F12conf", "F12power", "F4null", "F4member", "F4conf", "F4power")
 
