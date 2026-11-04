@@ -103,7 +103,7 @@ MACHINE_FACTOR = {"workstation": 1.0, "char": 1.3, "spot": None}   # to its free
                                                           # by its own first wave (firstwave.py, F1/F2 chunks)
 CHUNK = 25                                                # replicates per chunk (A2's CHUNK_REPS)
 # s per replicate, workstation (the committed cost model; F4 = the D22-derived estimate until measured)
-COST_MODEL_S = {"F12null": 0.99, "F12member": 0.99, "F12conf": 1.35, "F12power": 0.99,
+COST_MODEL_S = {"F12null": 0.99, "F12member": 0.99, "F12conf": 1.785, "F12power": 0.99,
                 "F4null": 3.6, "F4member": 3.6, "F4conf": 3.6, "F4power": 3.6}
 COST_MODEL_CPU_H = {"F12null": 79, "F12member": 29, "F12conf": 45, "F12power": 43, "F4null": 432, "F4member": 104,
                     "F4conf": 60, "F4power": 58, "F5+reads": 7}
