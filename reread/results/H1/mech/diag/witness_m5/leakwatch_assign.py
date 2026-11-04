@@ -7,20 +7,20 @@ segs = collections.defaultdict(list)
 for r in L:
     if r['kind'] == 'seg': segs[r['pid']].append(r)
 chunks = sorted((r for r in L if r['kind'] == 'chunk' and r['wall_s']), key=lambda r: r['t_end'])
-t_start0 = min((s['t0'] for v in segs.values() for s in v), default=0)
-last = {pid: None for pid in segs}          # end time of the worker's last assigned chunk
-out, unassigned = collections.defaultdict(list), 0
-for c in chunks:
-    s0 = c['t_end'] - c['wall_s']
-    cand = [pid for pid, v in segs.items() if any(abs(s['t1'] - c['t_end']) <= 3 for s in v)]
-    def gap(pid): return abs((last[pid] if last[pid] is not None else s0) - s0)
-    cand = sorted(cand, key=gap)
-    if not cand or gap(cand[0]) > 5: unassigned += 1; continue
-    pid = cand[0]; last[pid] = c['t_end']
-    inside = [s for s in segs[pid] if s0 - 1 < s['t1'] <= c['t_end'] + 3]
-    out[pid].append(dict(chunk=c['chunk'], t_end=c['t_end'], peak_rss_gb=max((s['hwm_gb'] for s in inside), default=None),
-                         vmsize_max_gb=max((s['vmsize_max_gb'] for s in inside), default=None)))
-print(f"chunks {len(chunks)}, assigned {sum(map(len, out.values()))}, unassigned {unassigned}")
+first = {pid: min(x['t0'] for x in v) for pid, v in segs.items()}
+out, unassigned, ambiguous = collections.defaultdict(list), 0, 0
+for c in chunks:                             # a chunk belongs to the worker that blocked at both its start and its end
+    s0, e = c['t_end'] - c['wall_s'], c['t_end']
+    def d(pid, t): return min(abs(x['t1'] - t) for x in segs[pid])
+    cand = [(d(pid, e) + (0 if s0 <= first[pid] + 3 else d(pid, s0)), pid) for pid in segs]
+    cand = sorted(x for x in cand if x[0] <= 6)
+    if not cand: unassigned += 1; continue
+    ambiguous += len(cand) > 1 and cand[1][0] - cand[0][0] < 1
+    pid = cand[0][1]
+    inside = [x for x in segs[pid] if s0 + 0.5 < x['t1'] <= e + 3]
+    out[pid].append(dict(chunk=c['chunk'], t_end=e, peak_rss_gb=max((x['hwm_gb'] for x in inside), default=None),
+                         vmsize_max_gb=max((x['vmsize_max_gb'] for x in inside), default=None)))
+print(f"chunks {len(chunks)}, assigned {sum(map(len, out.values()))}, unassigned {unassigned}, near-ties {ambiguous}")
 for pid, v in sorted(out.items()):
     y = np.array([x['peak_rss_gb'] for x in v if x['peak_rss_gb'] is not None]); vs = np.array([x['vmsize_max_gb'] for x in v if x['vmsize_max_gb'] is not None])
     sl = np.polyfit(np.arange(len(y)), y, 1)[0] if len(y) > 2 else float('nan')
