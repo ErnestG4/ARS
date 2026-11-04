@@ -388,3 +388,73 @@ merged and verified.
 8. The double read and `cmp` (as rehearsed in §9.F), then the report.
 
 Nothing is pushed without Will.
+
+## Correction M5 (Will 2026-11-03, during M4 production; before any real read)
+Raises the per-worker memory limit. No statistic, seed, replicate or read changes.
+
+**The change.** `reread/h1/mech/config.py`: `WORKER_GB` 3.0 → 4.5 (commit `cc2b43f`). `jobs.compute_chunk` sets it as each
+pool worker's soft RLIMIT_AS (`gates.common.cap_memory`).
+
+**Reason.** On 11-03, F4member chunks in residues 0-23 failed with `_ArrayMemoryError` (an 802–806 MiB float128 array in
+`engine/sf.py:frac_phase`) on the workstation (19:53) and on spot (21:20), at 10 and 24 workers. The cause is the 3 GB
+cap, not machine memory. A probe of the first 20 to-do workstation chunks, each in a fresh spawned process under 3 GB
+(`reread/results/H1/mech/diag/probe_f4member_2026-11-03.py` → `probe_f4member_cap3gb_2026-11-03.jsonl`), passed 20/20,
+with VmPeak 1.32–2.89 GB. The maximum was `F4.member__s797828357_u951091707` r0=100, the first chunk in the workstation's
+queue. Production workers fork from a parent that already holds the manifest and imports, and each runs several
+chunks, so they start from a higher baseline. That baseline pushes the heaviest chunks past 3 GB. The F4member chunks in
+residues 24-59 had all completed under the same cap.
+
+**Effect.** The limit only decides whether a chunk runs. It does not enter any computed value: rows, aux and meta are
+unchanged apart from the code sha the chunk is stamped with.
+
+**Diff guard** (before the hash was recorded). The pinned code is commit `1f948bc` (Correction M4 sealed), whose
+`CODE_FILES` hash to the M4 sha `9bae28c6be77…` that every M4 chunk carries. The manifest records only `rule_commit`
+`123395d`, which predates the mech code, so 1f948bc is the base. `git diff 1f948bc cc2b43f -- <CODE_FILES>`:
+```
+diff --git a/reread/h1/mech/config.py b/reread/h1/mech/config.py
+index a7f4a97..893a2ed 100644
+--- a/reread/h1/mech/config.py
++++ b/reread/h1/mech/config.py
+@@ -111,7 +111,7 @@ F4_BLOCKS = ("F4null", "F4member", "F4conf", "F4power")
+ F4_MODEL_CPU_H = 654                                      # "1.25 × 654 CPU-h (its four rows)"
+ FIRST_WAVE_MAX_RATIO = 1.25
+ CHECKPOINTS = (0.25, 0.5, 0.75)
+-WORKER_GB = 3.0
++WORKER_GB = 4.5
+ 
+ BLOCKS = ("F12null", "F12member", "F12conf", "F12power", "F4null", "F4member", "F4conf", "F4power")
+ 
+```
+- numstat: `1 1 reread/h1/mech/config.py`, the only hashed file changed.
+- The only `.py` changed anywhere in the repo between the two commits is `config.py`. The other changes since 1f948bc
+  are monitoring shell scripts and run logs, none hashed.
+- `git status --porcelain -- <CODE_FILES>` is empty.
+- The sha from cc2b43f's blobs equals the live `code_sha()`, which is
+  `970214c6860b6861f6b3022973e67d0bbbc8aac6d78265fbe14631e6c98e9756`.
+
+**Hashes.** `MECH_JOBS.json` `kept_code_sha256` holds, for every block, the M4 sha (`9bae28c6…`) and the M5 sha (`970214c6…`),
+with F1/F2 keeping the pre-M4 `ee7ac40e…`. The worker stamps chunks with the live sha, and `verify()` accepts only the
+live sha or a kept one, so the M4 entry is what keeps every completed M4 chunk valid under the M5 code. The new key
+`correction_m5` records both shas and commits. The manifest sha changes from `8fd909c7…` to `aeabda30…`. Writing the
+manifest with `write_manifest` round-trips the old file byte for byte, so the kept lists and `correction_m5` are the
+whole change.
+
+**Witness** (before the main F4member run; `reread/results/H1/mech/diag/witness_m5/`).
+- Will's text compares against the probe's outputs in `diag/`, but the probe kept no outputs: it recorded memory only.
+  So, before the edit and under the M4 tree, `m5_ref.py` computed the same 20 chunks: fresh spawned processes, the old
+  3.0 GB cap, the production writer (`save_npz`, `chunk_path`, machine `workstation`, `versions()`), meta labelled with
+  the M5 sha. Output: `ref/`.
+- `m5_witness.py` then computes them with the production path under M5. That is `jobs.compute_chunk` in a fork pool
+  like `jobs.worker`'s, the 4.5 GB cap from config, the live sha, writing into the production store.
+- Each chunk is compared whole-file against `ref/` (`filecmp` without shallow, and `cmp`). All 20 must be byte-identical.
+  The store must verify before and after against the M5 manifest. Any mismatch stops F4member and is reported to Will.
+
+**Memory budget.** Workers × 4.5 GB plus the parent must fit in RAM with headroom; the worker count is lowered where it
+does not fit.
+- Workstation: 38 GB visible to WSL. 6 × 4.5 + ~1 = 28 GB, leaving about 10 GB, so 6 workers.
+- Spot: the pq-fill MemoryMax of its task is the RAM bound.
+- Char: its F4member share (42-59) is complete.
+
+**Leak watch.** `diag/witness_m5/leakwatch.py` logs each pool worker's peak RSS per chunk (VmHWM, reset at each chunk
+boundary) and the largest sampled VmSize. A steady rise from chunk to chunk within a worker is flagged in the morning
+report. It does not block the run.

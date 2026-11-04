@@ -1,6 +1,18 @@
 {
  "chunk": 25,
  "correction": "M4",
+ "correction_m5": {
+  "code_commit_m4": "1f948bc",
+  "code_commit_m5": "cc2b43f",
+  "code_sha256_m4": "9bae28c6be77b7d5509b30449e9b7a5f560166ff1c16afb1f9c574a54da32de2",
+  "code_sha256_m5": "970214c6860b6861f6b3022973e67d0bbbc8aac6d78265fbe14631e6c98e9756",
+  "rule": "reread/H1_MECH_RULE.md#correction-m5",
+  "ruling": "Will 2026-11-03",
+  "worker_gb": [
+   3.0,
+   4.5
+  ]
+ },
  "cost_model": {
   "machine_factor": {
    "char": 1.3,
@@ -382446,16 +382458,40 @@
  },
  "kept_code_sha256": {
   "F12conf": [
-   "ee7ac40ea6ddc32fefb7d365b1bf97a7c51ac2b2f8c705baf53e841ea7a22484"
+   "ee7ac40ea6ddc32fefb7d365b1bf97a7c51ac2b2f8c705baf53e841ea7a22484",
+   "9bae28c6be77b7d5509b30449e9b7a5f560166ff1c16afb1f9c574a54da32de2",
+   "970214c6860b6861f6b3022973e67d0bbbc8aac6d78265fbe14631e6c98e9756"
   ],
   "F12member": [
-   "ee7ac40ea6ddc32fefb7d365b1bf97a7c51ac2b2f8c705baf53e841ea7a22484"
+   "ee7ac40ea6ddc32fefb7d365b1bf97a7c51ac2b2f8c705baf53e841ea7a22484",
+   "9bae28c6be77b7d5509b30449e9b7a5f560166ff1c16afb1f9c574a54da32de2",
+   "970214c6860b6861f6b3022973e67d0bbbc8aac6d78265fbe14631e6c98e9756"
   ],
   "F12null": [
-   "ee7ac40ea6ddc32fefb7d365b1bf97a7c51ac2b2f8c705baf53e841ea7a22484"
+   "ee7ac40ea6ddc32fefb7d365b1bf97a7c51ac2b2f8c705baf53e841ea7a22484",
+   "9bae28c6be77b7d5509b30449e9b7a5f560166ff1c16afb1f9c574a54da32de2",
+   "970214c6860b6861f6b3022973e67d0bbbc8aac6d78265fbe14631e6c98e9756"
   ],
   "F12power": [
-   "ee7ac40ea6ddc32fefb7d365b1bf97a7c51ac2b2f8c705baf53e841ea7a22484"
+   "ee7ac40ea6ddc32fefb7d365b1bf97a7c51ac2b2f8c705baf53e841ea7a22484",
+   "9bae28c6be77b7d5509b30449e9b7a5f560166ff1c16afb1f9c574a54da32de2",
+   "970214c6860b6861f6b3022973e67d0bbbc8aac6d78265fbe14631e6c98e9756"
+  ],
+  "F4conf": [
+   "9bae28c6be77b7d5509b30449e9b7a5f560166ff1c16afb1f9c574a54da32de2",
+   "970214c6860b6861f6b3022973e67d0bbbc8aac6d78265fbe14631e6c98e9756"
+  ],
+  "F4member": [
+   "9bae28c6be77b7d5509b30449e9b7a5f560166ff1c16afb1f9c574a54da32de2",
+   "970214c6860b6861f6b3022973e67d0bbbc8aac6d78265fbe14631e6c98e9756"
+  ],
+  "F4null": [
+   "9bae28c6be77b7d5509b30449e9b7a5f560166ff1c16afb1f9c574a54da32de2",
+   "970214c6860b6861f6b3022973e67d0bbbc8aac6d78265fbe14631e6c98e9756"
+  ],
+  "F4power": [
+   "9bae28c6be77b7d5509b30449e9b7a5f560166ff1c16afb1f9c574a54da32de2",
+   "970214c6860b6861f6b3022973e67d0bbbc8aac6d78265fbe14631e6c98e9756"
   ]
  },
  "kind": "production",
