@@ -99,7 +99,7 @@ TAG_PREFIX = "H1.MECH."                                   # seed words [base, cr
 
 # ---------------------------------------------------------------------------------------------- §5 machines, cost
 MACHINES = {"workstation": 12, "char": 4, "spot": None}   # spot added by Will 2026-10-31 (Correction M4); workers sized
-MACHINE_FACTOR = {"workstation": 1.0, "char": 1.3, "spot": None}   # to its free cores; spot's factor (None) is measured
+MACHINE_FACTOR = {"workstation": 1.0, "char": 0.896, "spot": None}   # to its free cores; spot's factor (None) is measured
                                                           # by its own first wave (firstwave.py, F1/F2 chunks)
 CHUNK = 25                                                # replicates per chunk (A2's CHUNK_REPS)
 # s per replicate, workstation (the committed cost model; F4 = the D22-derived estimate until measured)
