@@ -1,17 +1,18 @@
 """Correction M5 leak watch, v2 (Will 2026-11-03): each F4member worker's peak memory per chunk, so a rise from chunk to
 chunk within a worker can be flagged. Read-only on the computation.
-  python leakwatch.py PATTERN OUT.jsonl CHUNKS_DIR MACHINE
+  python leakwatch.py PATTERN OUT.jsonl CHUNKS_DIR MACHINE [DIR_PREFIX]
 WSL has no /proc/PID/io, so chunk boundaries are not seen directly. Every 1 s this samples each pool worker (python
 processes whose cmdline holds PATTERN, with a matched parent). At each rise in voluntary_ctxt_switches, i.e. when a
 CPU-bound worker blocked (it does so when it hands back a result and waits for the next task, plus a few spurious ones),
 it logs a segment {pid, t0, t1, hwm_gb (exact peak RSS over the segment), vmsize_max_gb (sampled; RLIMIT_AS bounds
 VmSize)} and resets the high-water mark (/proc/PID/clear_refs '5'). It also logs every new <MACHINE> F4member chunk
-{chunk, t_end (mtime), wall_s (sidecar)}. leakwatch_assign.py matches chunks to workers by continuity: a worker's next
+{chunk, t_end (mtime), wall_s (sidecar)} (default prefix F4.member). leakwatch_assign.py matches chunks to workers by continuity: a worker's next
 chunk starts where its previous one ended."""
 import os, sys, time, json
 from pathlib import Path
 pat, out, chunks, mach = sys.argv[1], sys.argv[2], Path(sys.argv[3]), sys.argv[4]
-dirs = [d for d in chunks.iterdir() if d.name.startswith('F4.member')]
+prefix = sys.argv[5] if len(sys.argv) > 5 else 'F4.member'   # M9: chunk-dir prefix (e.g. F12.conf)
+dirs = [d for d in chunks.iterdir() if d.name.startswith(prefix)]
 def procs():
     r = {}
     for p in os.listdir('/proc'):

@@ -590,3 +590,65 @@ a duplicate key, so none can pass unnoticed into a read.
 
 **Tonight.** F12conf resumes on the workstation at 22:37. When it finishes, the workstation takes whatever F4member
 chunks remain on spot and char, by the same drain-and-list step.
+
+## Correction M9 (Will 2026-11-04, during M4 production; before any real read)
+Splits the rest of F12conf between the workstation and char, starting now instead of at the nightly start.
+
+**Nightly start disabled.** The session cron that would have relaunched F12conf on the workstation at 22:20
+(`04a5bf8d`) was deleted at 14:2x on 11-04. Only the 08:28 morning drain remains; it does nothing without a running
+workstation launcher.
+
+**Cross-machine witness** (`reread/results/H1/mech/diag/witness_m9/`, `W_m9_cross.json`). Two missing chunks,
+`F12.conf.G__s732592105_E0M0` and `F12.conf.R2__s732592105_E0M0`, both r0=375, were run with the production
+`compute_chunk` (M7 code, sha 2f11bdce) on both machines.
+- The workstation is Python 3.12.3, numpy 2.4.4. Its copies went into the production store.
+- Char is Python 3.14.4, numpy 2.5.3. It ran twice into diag dirs outside its store: (a) with its own labels, and (b)
+  with the workstation's machine and environment labels.
+- Every chunk's meta records its machine and environment, so whole-file identity across machines is possible only
+  with equal labels.
+- Results:
+  - (b) is **byte-identical, whole file (`cmp`)**, to the workstation's copy, for both chunks.
+  - (a) has byte-identical `rows.npy` and `aux.npy`. Its meta differs only in `machine` and `environment`.
+- **Kept:** the workstation's copies, in the store. Char's copies stay in diag and are never merged.
+- Timing: the workstation took 10.1 / 6.9 s; char took 14.5 / 9.2 s (2 workers each, otherwise idle).
+
+**Split** (`reread/results/H1/mech/m9_split/M9_F12conf_split.json`, listed 2026-11-04T14:48:29-0800 after a full
+verify of 51,489 chunks). 1,279 chunks are missing, in two fixed sets with no overlap:
+- **Workstation:** residues 0-43/60, **928 chunks** (23,200 replicates).
+- **Char:** residues 44-59/60, **351 chunks** (8,775 replicates).
+
+Char's store was seeded with the 929 completed chunks of 44-59. Each machine's worker, run over its own verified
+store, lists exactly its set.
+
+**Cost.**
+- The workstation keeps 1.785 s per replicate (factor 1.0).
+- Char gets its own baseline. Its F4-measured rate is the median per-job wall-per-replicate ratio char/workstation over
+  the 314 F4 jobs both ran (r0 > 0): **0.896** (IQR 0.872–0.931). So its F12conf baseline is 1.785 × 0.896 = **1.60 s**.
+- Char's factor changes, 1.3 → 0.896, in the manifest's `cost_model.machine_factor` and in its hashed source
+  `config.MACHINE_FACTOR` (commit `decf553`). It affects only F1/F2 blocks on char, and F12conf is the only one with
+  work left.
+- The usual stop: above 1.25 × baseline at the first wave or the 25/50/75% checkpoints. Wall time, since char is not
+  shared.
+
+**Diff guard.** `git diff eb250a2 decf553 -- <CODE_FILES>`:
+```
+-MACHINE_FACTOR = {"workstation": 1.0, "char": 1.3, "spot": None}   # to its free cores; spot's factor (None) is measured
++MACHINE_FACTOR = {"workstation": 1.0, "char": 0.896, "spot": None}   # to its free cores; spot's factor (None) is measured
+```
+- numstat: `1 1 reread/h1/mech/config.py`. The only other `.py` changed since eb250a2 is `runs/mech_dupcheck.py`,
+  which is not hashed and not imported.
+- Hashed files are clean.
+- The blob sha equals the live sha, `027543d417280e6e35085110cf6e5b8149458021b6263ae3e6eb5256a7ba7e63`.
+- Kept for every block: M4, M5, M6, M7, M9.
+- The manifest sha changes from `5d49a456…` to `0205d14c…`.
+
+**Workers and leak watch.**
+- Workstation: 6 workers (6 × 4.5 + 1 = 28 of 38 GB).
+- Char: 3 workers (14.5 of 22 GB).
+- The leak watch runs on both, now taking a chunk-dir prefix (`F12.conf`).
+
+**Finish.** When both sets are done:
+1. A final pull and a full verify.
+2. `runs/mech_dupcheck.py`.
+3. Confirmation that no chunk is missing in any block.
+4. A report to Will before the gate assembly and the double read with cmp.

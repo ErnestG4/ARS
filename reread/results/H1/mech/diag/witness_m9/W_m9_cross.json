@@ -1,0 +1,32 @@
+[
+ {
+  "job": "F12.conf.G__s732592105_E0M0",
+  "r0": 375,
+  "members": [
+   "aux.npy",
+   "meta.npy",
+   "rows.npy"
+  ],
+  "aux.npy_identical": true,
+  "meta_differs_in": [
+   "environment",
+   "machine"
+  ],
+  "rows.npy_identical": true
+ },
+ {
+  "job": "F12.conf.R2__s732592105_E0M0",
+  "r0": 375,
+  "members": [
+   "aux.npy",
+   "meta.npy",
+   "rows.npy"
+  ],
+  "aux.npy_identical": true,
+  "meta_differs_in": [
+   "environment",
+   "machine"
+  ],
+  "rows.npy_identical": true
+ }
+]
