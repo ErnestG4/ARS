@@ -458,3 +458,61 @@ does not fit.
 **Leak watch.** `diag/witness_m5/leakwatch.py` logs each pool worker's peak RSS per chunk (VmHWM, reset at each chunk
 boundary) and the largest sampled VmSize. A steady rise from chunk to chunk within a worker is flagged in the morning
 report. It does not block the run.
+
+## Correction M6 (Will 2026-11-04, during M4 production; before any real read)
+Resumes F12conf, which has been held since its cost STOP on 11-02 (ratio 1.319 at the workstation's 25% checkpoint).
+
+**The change.** Only the per-replicate cost constant of F12conf, 1.35 → **1.785 s**:
+- in the manifest's `cost_model.per_replicate_s`, the value the worker's cost check reads (`jobs.model_s_per_rep`);
+- in its hashed source, `config.COST_MODEL_S` (commit `7c14a75`). `build_manifest` and `firstwave.py` read it; neither
+  runs again in this production.
+
+Replicate counts, `max_ratio` 1.25, the checkpoints and the verdict code are unchanged. `COST_MODEL_CPU_H` is unchanged:
+no code reads it.
+
+**Basis.** 1.785 s is the workstation's measured mean over the 1,199 F12conf chunks of its run that stopped, all five
+arms in round-robin order. By arm: G 2.38, U0.5 2.66, U1 2.78, R2 0.56, R4 0.55. The 1.35 came from a first wave that
+timed one job (TOOLKIT §9.H; M4 fixed this for F4 only).
+
+**Diff guard** (M5 treatment). `git diff cc2b43f 7c14a75 -- <CODE_FILES>`:
+```
+diff --git a/reread/h1/mech/config.py b/reread/h1/mech/config.py
+index 893a2ed..abd3581 100644
+--- a/reread/h1/mech/config.py
++++ b/reread/h1/mech/config.py
+@@ -103,7 +103,7 @@ MACHINE_FACTOR = {"workstation": 1.0, "char": 1.3, "spot": None}   # to its free
+                                                           # by its own first wave (firstwave.py, F1/F2 chunks)
+ CHUNK = 25                                                # replicates per chunk (A2's CHUNK_REPS)
+ # s per replicate, workstation (the committed cost model; F4 = the D22-derived estimate until measured)
+-COST_MODEL_S = {"F12null": 0.99, "F12member": 0.99, "F12conf": 1.35, "F12power": 0.99,
++COST_MODEL_S = {"F12null": 0.99, "F12member": 0.99, "F12conf": 1.785, "F12power": 0.99,
+                 "F4null": 3.6, "F4member": 3.6, "F4conf": 3.6, "F4power": 3.6}
+ COST_MODEL_CPU_H = {"F12null": 79, "F12member": 29, "F12conf": 45, "F12power": 43, "F4null": 432, "F4member": 104,
+                     "F4conf": 60, "F4power": 58, "F5+reads": 7}
+```
+- numstat: `1 1 reread/h1/mech/config.py`.
+- The other `.py` files changed since cc2b43f are M5's diagnostic scripts under `diag/`: not hashed, never imported
+  by the computation.
+- Hashed files are clean.
+- The sha from 7c14a75's blobs equals the live sha, `8f34652a6e49b9ce1bbb88de363c7854fb1fa116f0fc8f93fa089742d8d2a1d5`.
+- `kept_code_sha256` holds M4 `9bae28c6…`, M5 `970214c6…` and M6 `8f34652a…` for every block, plus pre-M4 `ee7ac40e…`
+  for F1/F2. The new key `correction_m6` records the change.
+- The manifest sha changes from `aeabda30…` to `f88a69e4…`.
+
+**Core-hours and finish** (stated before resuming).
+- F12conf total at 1.785 s: 120,000 × 1.785 s = **59.5 workstation core-hours** (45.0 at 1.35).
+- Done and verified: 1,211 chunks, 30,275 replicates.
+- Remaining: 89,725 replicates = **44.5 core-hours**.
+- It runs on the workstation, where the machine factor is exactly 1.0, so the new estimate is the measurement itself.
+  On spot the estimate would carry spot's stored factor 0.7355. That factor was computed against the old 1.35, and
+  recomputed against 1.785 it would be about 0.675; running there would bring in a second, derived change.
+- The run starts at 6 workers (M5 budget) after the workstation's F4member 18-23/60 (about 05:00 on 11-04). About
+  20 core-hours fit before the 08:28 drain; the remaining ~24 take about 4 h the next night.
+- **Projected finish: about 03:00 on 11-05**, if the workstation runs that night.
+
+**First-wave rule.** It restarts against the new estimate. The worker's accumulator is per run, and its first-wave
+check falls at the run's first `workers` chunks. Then come the 50% and 75% checkpoints of the share; 25% has passed.
+Above 1.25 × the new estimate, the run stops again and writes a new STOP record.
+
+**STOP record.** `chunks/STOP_workstation_F12conf.json` has moved to `stop_records_resolved/` under Will's approval
+to resume. It is unchanged.
