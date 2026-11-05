@@ -1,0 +1,744 @@
+{"kind": "seg", "pid": 129406, "t0": 1793832640.5, "t1": 1793832641.5, "hwm_gb": 0.139, "vmsize_max_gb": 0.319, "dvcs": 8}
+{"kind": "seg", "pid": 129409, "t0": 1793832640.5, "t1": 1793832641.5, "hwm_gb": 0.145, "vmsize_max_gb": 0.325, "dvcs": 9}
+{"kind": "seg", "pid": 129410, "t0": 1793832640.5, "t1": 1793832641.5, "hwm_gb": 0.148, "vmsize_max_gb": 0.328, "dvcs": 1}
+{"kind": "seg", "pid": 129410, "t0": 1793832641.5, "t1": 1793832652.6, "hwm_gb": 0.156, "vmsize_max_gb": 0.336, "dvcs": 1}
+{"kind": "seg", "pid": 129406, "t0": 1793832641.5, "t1": 1793832656.6, "hwm_gb": 0.167, "vmsize_max_gb": 0.323, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s757970808_E0M0/00350__char.npz", "t_end": 1793832655.9, "wall_s": 14.951574820966925}
+{"kind": "seg", "pid": 129409, "t0": 1793832641.5, "t1": 1793832662.7, "hwm_gb": 0.149, "vmsize_max_gb": 0.328, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s757970808_E0M1/00350__char.npz", "t_end": 1793832662.0, "wall_s": 21.044803478987888}
+{"kind": "seg", "pid": 129406, "t0": 1793832656.6, "t1": 1793832672.7, "hwm_gb": 0.172, "vmsize_max_gb": 0.334, "dvcs": 1}
+{"kind": "seg", "pid": 129406, "t0": 1793832672.7, "t1": 1793832682.8, "hwm_gb": 0.174, "vmsize_max_gb": 0.343, "dvcs": 1}
+{"kind": "seg", "pid": 129409, "t0": 1793832662.7, "t1": 1793832686.8, "hwm_gb": 0.15, "vmsize_max_gb": 0.33, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s760693773_E0M0/00350__char.npz", "t_end": 1793832686.2, "wall_s": 24.194794999959413}
+{"kind": "seg", "pid": 129410, "t0": 1793832652.6, "t1": 1793832702.9, "hwm_gb": 0.167, "vmsize_max_gb": 0.346, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s757970808_E1M0/00350__char.npz", "t_end": 1793832702.7, "wall_s": 61.79203867801698}
+{"kind": "seg", "pid": 129406, "t0": 1793832682.8, "t1": 1793832705.9, "hwm_gb": 0.175, "vmsize_max_gb": 0.353, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s757970808_E1M1/00350__char.npz", "t_end": 1793832705.8, "wall_s": 49.89265968097607}
+{"kind": "seg", "pid": 129409, "t0": 1793832686.8, "t1": 1793832710.9, "hwm_gb": 0.151, "vmsize_max_gb": 0.331, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s760693773_E0M1/00350__char.npz", "t_end": 1793832710.7, "wall_s": 24.538991807959974}
+{"kind": "seg", "pid": 129409, "t0": 1793832710.9, "t1": 1793832732.0, "hwm_gb": 0.151, "vmsize_max_gb": 0.331, "dvcs": 1}
+{"kind": "seg", "pid": 129409, "t0": 1793832732.0, "t1": 1793832734.1, "hwm_gb": 0.18, "vmsize_max_gb": 0.342, "dvcs": 1}
+{"kind": "seg", "pid": 129410, "t0": 1793832702.9, "t1": 1793832734.1, "hwm_gb": 0.176, "vmsize_max_gb": 0.346, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s762120172_E0M0/00350__char.npz", "t_end": 1793832731.3, "wall_s": 20.56062129099155}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s762120172_E0M1/00350__char.npz", "t_end": 1793832733.4, "wall_s": 2.0996247340226546}
+{"kind": "seg", "pid": 129406, "t0": 1793832705.9, "t1": 1793832751.2, "hwm_gb": 0.167, "vmsize_max_gb": 0.347, "dvcs": 1}
+{"kind": "seg", "pid": 129409, "t0": 1793832734.1, "t1": 1793832754.2, "hwm_gb": 0.196, "vmsize_max_gb": 0.358, "dvcs": 2}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s760693773_E1M1/00350__char.npz", "t_end": 1793832750.5, "wall_s": 44.71382211096352}
+{"kind": "seg", "pid": 129409, "t0": 1793832754.2, "t1": 1793832765.2, "hwm_gb": 0.187, "vmsize_max_gb": 0.359, "dvcs": 1}
+{"kind": "seg", "pid": 129409, "t0": 1793832765.2, "t1": 1793832795.4, "hwm_gb": 0.189, "vmsize_max_gb": 0.358, "dvcs": 1}
+{"kind": "seg", "pid": 129406, "t0": 1793832751.2, "t1": 1793832805.5, "hwm_gb": 0.194, "vmsize_max_gb": 0.359, "dvcs": 1}
+{"kind": "seg", "pid": 129410, "t0": 1793832734.1, "t1": 1793832826.6, "hwm_gb": 0.174, "vmsize_max_gb": 0.348, "dvcs": 1}
+{"kind": "seg", "pid": 129406, "t0": 1793832805.5, "t1": 1793832833.6, "hwm_gb": 0.194, "vmsize_max_gb": 0.37, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s762120172_E1M1/00350__char.npz", "t_end": 1793832833.3, "wall_s": 82.78571485198336}
+{"kind": "seg", "pid": 129410, "t0": 1793832826.6, "t1": 1793832841.6, "hwm_gb": 0.171, "vmsize_max_gb": 0.342, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s760693773_E1M0/00350__char.npz", "t_end": 1793832841.6, "wall_s": 138.89478327799588}
+{"kind": "seg", "pid": 129406, "t0": 1793832833.6, "t1": 1793832848.7, "hwm_gb": 0.153, "vmsize_max_gb": 0.332, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s762602078_E0M0/00350__char.npz", "t_end": 1793832848.0, "wall_s": 14.765700453019235}
+{"kind": "seg", "pid": 129410, "t0": 1793832841.6, "t1": 1793832852.7, "hwm_gb": 0.154, "vmsize_max_gb": 0.333, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s762602078_E0M1/00350__char.npz", "t_end": 1793832851.8, "wall_s": 10.192049539007712}
+{"kind": "seg", "pid": 129406, "t0": 1793832848.7, "t1": 1793832878.8, "hwm_gb": 0.153, "vmsize_max_gb": 0.332, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s762602078_E1M0/00350__char.npz", "t_end": 1793832878.0, "wall_s": 29.95553293300327}
+{"kind": "seg", "pid": 129410, "t0": 1793832852.7, "t1": 1793832892.9, "hwm_gb": 0.155, "vmsize_max_gb": 0.334, "dvcs": 1}
+{"kind": "seg", "pid": 129406, "t0": 1793832878.8, "t1": 1793832893.9, "hwm_gb": 0.153, "vmsize_max_gb": 0.332, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s762602078_E1M1/00350__char.npz", "t_end": 1793832892.3, "wall_s": 40.52007942303317}
+{"kind": "chunk", "chunk": "F12.conf.U1__s762602078_E0M0/00350__char.npz", "t_end": 1793832893.1, "wall_s": 15.099019825982396}
+{"kind": "seg", "pid": 129409, "t0": 1793832795.4, "t1": 1793832898.0, "hwm_gb": 0.192, "vmsize_max_gb": 0.362, "dvcs": 2}
+{"kind": "seg", "pid": 129410, "t0": 1793832892.9, "t1": 1793832903.0, "hwm_gb": 0.155, "vmsize_max_gb": 0.334, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U1__s762602078_E0M1/00350__char.npz", "t_end": 1793832902.6, "wall_s": 10.292938074970152}
+{"kind": "seg", "pid": 129406, "t0": 1793832893.9, "t1": 1793832924.1, "hwm_gb": 0.153, "vmsize_max_gb": 0.332, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U1__s762602078_E1M0/00350__char.npz", "t_end": 1793832923.4, "wall_s": 30.291439900000114}
+{"kind": "seg", "pid": 129406, "t0": 1793832924.1, "t1": 1793832931.1, "hwm_gb": 0.153, "vmsize_max_gb": 0.332, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U1__s791319847_E0M0/00350__char.npz", "t_end": 1793832931.0, "wall_s": 7.625479948997963}
+{"kind": "seg", "pid": 129409, "t0": 1793832898.0, "t1": 1793832939.2, "hwm_gb": 0.189, "vmsize_max_gb": 0.354, "dvcs": 1}
+{"kind": "seg", "pid": 129409, "t0": 1793832939.2, "t1": 1793832943.2, "hwm_gb": 0.175, "vmsize_max_gb": 0.354, "dvcs": 1}
+{"kind": "seg", "pid": 129410, "t0": 1793832903.0, "t1": 1793832944.2, "hwm_gb": 0.157, "vmsize_max_gb": 0.336, "dvcs": 1}
+{"kind": "seg", "pid": 129406, "t0": 1793832931.1, "t1": 1793832945.2, "hwm_gb": 0.153, "vmsize_max_gb": 0.332, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s762120172_E1M0/00350__char.npz", "t_end": 1793832942.6, "wall_s": 209.1948353939806}
+{"kind": "chunk", "chunk": "F12.conf.U1__s762602078_E1M1/00350__char.npz", "t_end": 1793832943.4, "wall_s": 40.76765017298749}
+{"kind": "chunk", "chunk": "F12.conf.U1__s791319847_E0M1/00350__char.npz", "t_end": 1793832944.8, "wall_s": 13.828409700014163}
+{"kind": "chunk", "chunk": "F12.conf.U1__s797828357_E0M0/00350__char.npz", "t_end": 1793832965.2, "wall_s": 20.36770995997358}
+{"kind": "chunk", "chunk": "F12.conf.U1__s797828357_E0M1/00350__char.npz", "t_end": 1793832996.3, "wall_s": 31.10488257498946}
+{"kind": "seg", "pid": 129409, "t0": 1793832943.2, "t1": 1793833004.5, "hwm_gb": 0.162, "vmsize_max_gb": 0.341, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U1__s791319847_E1M0/00350__char.npz", "t_end": 1793833004.5, "wall_s": 61.97797500499291}
+{"kind": "seg", "pid": 129410, "t0": 1793832944.2, "t1": 1793833006.6, "hwm_gb": 0.162, "vmsize_max_gb": 0.341, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U1__s791319847_E1M1/00350__char.npz", "t_end": 1793833006.3, "wall_s": 62.895437436993234}
+{"kind": "seg", "pid": 129410, "t0": 1793833006.6, "t1": 1793833012.6, "hwm_gb": 0.162, "vmsize_max_gb": 0.341, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U1__s798911424_E0M0/00350__char.npz", "t_end": 1793833012.0, "wall_s": 5.688119826023467}
+{"kind": "seg", "pid": 129410, "t0": 1793833012.6, "t1": 1793833023.6, "hwm_gb": 0.162, "vmsize_max_gb": 0.341, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U1__s798911424_E0M1/00350__char.npz", "t_end": 1793833022.7, "wall_s": 10.77397777698934}
+{"kind": "seg", "pid": 129410, "t0": 1793833023.6, "t1": 1793833051.8, "hwm_gb": 0.164, "vmsize_max_gb": 0.343, "dvcs": 3}
+{"kind": "seg", "pid": 129409, "t0": 1793833004.5, "t1": 1793833061.9, "hwm_gb": 0.371, "vmsize_max_gb": 0.548, "dvcs": 1}
+{"kind": "seg", "pid": 129406, "t0": 1793832945.2, "t1": 1793833087.0, "hwm_gb": 0.217, "vmsize_max_gb": 0.375, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U1__s797828357_E1M0/00350__char.npz", "t_end": 1793833086.1, "wall_s": 89.8022430150304}
+{"kind": "seg", "pid": 129410, "t0": 1793833051.8, "t1": 1793833106.1, "hwm_gb": 0.167, "vmsize_max_gb": 0.346, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U1__s798911424_E1M0/00350__char.npz", "t_end": 1793833105.2, "wall_s": 82.44769009796437}
+{"kind": "seg", "pid": 129410, "t0": 1793833106.1, "t1": 1793833116.2, "hwm_gb": 0.148, "vmsize_max_gb": 0.327, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.G__s798911424_E0M0/00375__char.npz", "t_end": 1793833115.4, "wall_s": 10.202238806989044}
+{"kind": "seg", "pid": 129410, "t0": 1793833116.2, "t1": 1793833126.2, "hwm_gb": 0.16, "vmsize_max_gb": 0.339, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.G__s798911424_E0M1/00375__char.npz", "t_end": 1793833125.8, "wall_s": 10.423306492972188}
+{"kind": "seg", "pid": 129409, "t0": 1793833061.9, "t1": 1793833143.3, "hwm_gb": 0.371, "vmsize_max_gb": 0.55, "dvcs": 3}
+{"kind": "seg", "pid": 129406, "t0": 1793833087.0, "t1": 1793833161.4, "hwm_gb": 0.242, "vmsize_max_gb": 0.4, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U1__s798911424_E1M1/00350__char.npz", "t_end": 1793833160.5, "wall_s": 74.43332104501314}
+{"kind": "seg", "pid": 129409, "t0": 1793833143.3, "t1": 1793833191.6, "hwm_gb": 0.374, "vmsize_max_gb": 0.552, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U1__s797828357_E1M1/00350__char.npz", "t_end": 1793833190.8, "wall_s": 186.2561870989739}
+{"kind": "seg", "pid": 129410, "t0": 1793833126.2, "t1": 1793833193.6, "hwm_gb": 0.171, "vmsize_max_gb": 0.35, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.G__s798911424_E1M0/00375__char.npz", "t_end": 1793833193.4, "wall_s": 67.6166465569986}
+{"kind": "seg", "pid": 129409, "t0": 1793833191.6, "t1": 1793833199.6, "hwm_gb": 0.164, "vmsize_max_gb": 0.343, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R2__s732592105_E0M1/00375__char.npz", "t_end": 1793833198.8, "wall_s": 8.035998138017021}
+{"kind": "seg", "pid": 129409, "t0": 1793833199.6, "t1": 1793833217.7, "hwm_gb": 0.164, "vmsize_max_gb": 0.343, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R2__s732592105_E1M1/00375__char.npz", "t_end": 1793833217.0, "wall_s": 18.141808815998957}
+{"kind": "seg", "pid": 129410, "t0": 1793833193.6, "t1": 1793833223.8, "hwm_gb": 0.162, "vmsize_max_gb": 0.341, "dvcs": 1}
+{"kind": "seg", "pid": 129409, "t0": 1793833217.7, "t1": 1793833225.8, "hwm_gb": 0.164, "vmsize_max_gb": 0.343, "dvcs": 1}
+{"kind": "seg", "pid": 129406, "t0": 1793833161.4, "t1": 1793833226.8, "hwm_gb": 0.249, "vmsize_max_gb": 0.404, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.G__s798911424_E1M1/00375__char.npz", "t_end": 1793833226.5, "wall_s": 65.9401858660276}
+{"kind": "chunk", "chunk": "F12.conf.R2__s732592105_E1M0/00375__char.npz", "t_end": 1793833223.1, "wall_s": 29.623871141986456}
+{"kind": "chunk", "chunk": "F12.conf.R2__s754312389_E0M0/00375__char.npz", "t_end": 1793833225.0, "wall_s": 8.053411683999002}
+{"kind": "seg", "pid": 129410, "t0": 1793833223.8, "t1": 1793833230.8, "hwm_gb": 0.162, "vmsize_max_gb": 0.341, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R2__s754312389_E0M1/00375__char.npz", "t_end": 1793833230.4, "wall_s": 7.296731190988794}
+{"kind": "seg", "pid": 129409, "t0": 1793833225.8, "t1": 1793833235.8, "hwm_gb": 0.164, "vmsize_max_gb": 0.343, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R2__s754312389_E1M0/00375__char.npz", "t_end": 1793833235.1, "wall_s": 10.044930967967957}
+{"kind": "seg", "pid": 129406, "t0": 1793833226.8, "t1": 1793833237.8, "hwm_gb": 0.162, "vmsize_max_gb": 0.341, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R2__s754312389_E1M1/00375__char.npz", "t_end": 1793833237.3, "wall_s": 10.791728134965524}
+{"kind": "seg", "pid": 129409, "t0": 1793833235.8, "t1": 1793833243.9, "hwm_gb": 0.164, "vmsize_max_gb": 0.343, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R2__s754829445_E0M1/00375__char.npz", "t_end": 1793833243.6, "wall_s": 8.511543120024726}
+{"kind": "chunk", "chunk": "F12.conf.R2__s754829445_E0M0/00375__char.npz", "t_end": 1793833247.3, "wall_s": 16.896360431041103}
+{"kind": "seg", "pid": 129409, "t0": 1793833243.9, "t1": 1793833260.0, "hwm_gb": 0.164, "vmsize_max_gb": 0.343, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R2__s754829445_E1M1/00375__char.npz", "t_end": 1793833259.4, "wall_s": 15.828918672981672}
+{"kind": "seg", "pid": 129410, "t0": 1793833230.8, "t1": 1793833265.0, "hwm_gb": 0.162, "vmsize_max_gb": 0.341, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R4__s754829445_E0M0/00375__char.npz", "t_end": 1793833264.2, "wall_s": 16.910143486980814}
+{"kind": "seg", "pid": 129406, "t0": 1793833237.8, "t1": 1793833268.0, "hwm_gb": 0.162, "vmsize_max_gb": 0.341, "dvcs": 1}
+{"kind": "seg", "pid": 129409, "t0": 1793833260.0, "t1": 1793833268.0, "hwm_gb": 0.164, "vmsize_max_gb": 0.343, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R2__s754829445_E1M0/00375__char.npz", "t_end": 1793833267.4, "wall_s": 30.11282261897577}
+{"kind": "chunk", "chunk": "F12.conf.R4__s754829445_E0M1/00375__char.npz", "t_end": 1793833267.9, "wall_s": 8.510738587996457}
+{"kind": "seg", "pid": 129409, "t0": 1793833268.0, "t1": 1793833283.1, "hwm_gb": 0.164, "vmsize_max_gb": 0.343, "dvcs": 1}
+{"kind": "seg", "pid": 129406, "t0": 1793833268.0, "t1": 1793833284.1, "hwm_gb": 0.162, "vmsize_max_gb": 0.341, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R4__s754829445_E1M1/00375__char.npz", "t_end": 1793833283.2, "wall_s": 15.772173482982907}
+{"kind": "chunk", "chunk": "F12.conf.R4__s755434585_E0M0/00375__char.npz", "t_end": 1793833282.4, "wall_s": 14.429153295001015}
+{"kind": "seg", "pid": 129409, "t0": 1793833283.1, "t1": 1793833290.1, "hwm_gb": 0.164, "vmsize_max_gb": 0.343, "dvcs": 2}
+{"kind": "chunk", "chunk": "F12.conf.R4__s755434585_E0M1/00375__char.npz", "t_end": 1793833289.4, "wall_s": 6.997801224002615}
+{"kind": "seg", "pid": 129410, "t0": 1793833265.0, "t1": 1793833295.1, "hwm_gb": 0.162, "vmsize_max_gb": 0.341, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R4__s754829445_E1M0/00375__char.npz", "t_end": 1793833294.3, "wall_s": 30.10660487401765}
+{"kind": "seg", "pid": 129406, "t0": 1793833284.1, "t1": 1793833311.2, "hwm_gb": 0.162, "vmsize_max_gb": 0.341, "dvcs": 1}
+{"kind": "seg", "pid": 129410, "t0": 1793833295.1, "t1": 1793833311.2, "hwm_gb": 0.162, "vmsize_max_gb": 0.341, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R4__s755434585_E1M0/00375__char.npz", "t_end": 1793833310.3, "wall_s": 27.15751863794867}
+{"kind": "chunk", "chunk": "F12.conf.R4__s757216464_E0M0/00375__char.npz", "t_end": 1793833311.2, "wall_s": 16.911862563050818}
+{"kind": "seg", "pid": 129406, "t0": 1793833311.2, "t1": 1793833317.3, "hwm_gb": 0.162, "vmsize_max_gb": 0.341, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R4__s757216464_E0M1/00375__char.npz", "t_end": 1793833316.8, "wall_s": 6.429633931024}
+{"kind": "seg", "pid": 129409, "t0": 1793833290.1, "t1": 1793833319.3, "hwm_gb": 0.164, "vmsize_max_gb": 0.343, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R4__s755434585_E1M1/00375__char.npz", "t_end": 1793833318.7, "wall_s": 29.305908216978423}
+{"kind": "seg", "pid": 129409, "t0": 1793833319.3, "t1": 1793833327.3, "hwm_gb": 0.164, "vmsize_max_gb": 0.343, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R4__s757970808_E0M0/00375__char.npz", "t_end": 1793833326.9, "wall_s": 8.233710255997721}
+{"kind": "seg", "pid": 129409, "t0": 1793833327.3, "t1": 1793833334.3, "hwm_gb": 0.164, "vmsize_max_gb": 0.343, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R4__s757970808_E0M1/00375__char.npz", "t_end": 1793833333.6, "wall_s": 6.6654128530062735}
+{"kind": "seg", "pid": 129410, "t0": 1793833311.2, "t1": 1793833338.4, "hwm_gb": 0.162, "vmsize_max_gb": 0.341, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R4__s757216464_E1M0/00375__char.npz", "t_end": 1793833337.9, "wall_s": 26.715681235014927}
+{"kind": "seg", "pid": 129406, "t0": 1793833317.3, "t1": 1793833352.4, "hwm_gb": 0.162, "vmsize_max_gb": 0.341, "dvcs": 1}
+{"kind": "seg", "pid": 129410, "t0": 1793833338.4, "t1": 1793833352.4, "hwm_gb": 0.162, "vmsize_max_gb": 0.341, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R4__s757216464_E1M1/00375__char.npz", "t_end": 1793833351.6, "wall_s": 34.88253529404756}
+{"kind": "chunk", "chunk": "F12.conf.R4__s757970808_E1M1/00375__char.npz", "t_end": 1793833352.1, "wall_s": 14.228878349007573}
+{"kind": "seg", "pid": 129409, "t0": 1793833334.3, "t1": 1793833355.4, "hwm_gb": 0.164, "vmsize_max_gb": 0.343, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R4__s757970808_E1M0/00375__char.npz", "t_end": 1793833355.3, "wall_s": 21.731802205031272}
+{"kind": "seg", "pid": 129406, "t0": 1793833352.4, "t1": 1793833366.5, "hwm_gb": 0.162, "vmsize_max_gb": 0.341, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s757970808_E0M0/00375__char.npz", "t_end": 1793833366.5, "wall_s": 14.84641376696527}
+{"kind": "seg", "pid": 129410, "t0": 1793833352.4, "t1": 1793833372.5, "hwm_gb": 0.162, "vmsize_max_gb": 0.341, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s757970808_E0M1/00375__char.npz", "t_end": 1793833372.2, "wall_s": 20.059665973007213}
+{"kind": "seg", "pid": 129410, "t0": 1793833372.5, "t1": 1793833396.7, "hwm_gb": 0.162, "vmsize_max_gb": 0.341, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s760693773_E0M0/00375__char.npz", "t_end": 1793833396.4, "wall_s": 24.25110534997657}
+{"kind": "seg", "pid": 129406, "t0": 1793833366.5, "t1": 1793833416.8, "hwm_gb": 0.178, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "seg", "pid": 129409, "t0": 1793833355.4, "t1": 1793833417.8, "hwm_gb": 0.164, "vmsize_max_gb": 0.343, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s757970808_E1M0/00375__char.npz", "t_end": 1793833417.1, "wall_s": 61.77997169800801}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s757970808_E1M1/00375__char.npz", "t_end": 1793833415.9, "wall_s": 49.44458362599835}
+{"kind": "seg", "pid": 129410, "t0": 1793833396.7, "t1": 1793833421.8, "hwm_gb": 0.163, "vmsize_max_gb": 0.341, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s760693773_E0M1/00375__char.npz", "t_end": 1793833421.0, "wall_s": 24.582497922994662}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s762120172_E0M0/00375__char.npz", "t_end": 1793833441.8, "wall_s": 20.79284035396995}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s762120172_E0M1/00375__char.npz", "t_end": 1793833443.9, "wall_s": 2.0992250139825046}
+{"kind": "seg", "pid": 129409, "t0": 1793833417.8, "t1": 1793833461.0, "hwm_gb": 0.17, "vmsize_max_gb": 0.345, "dvcs": 1}
+{"kind": "seg", "pid": 129409, "t0": 1793833461.0, "t1": 1793833463.0, "hwm_gb": 0.169, "vmsize_max_gb": 0.343, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s760693773_E1M1/00375__char.npz", "t_end": 1793833462.2, "wall_s": 45.1307822529925}
+{"kind": "seg", "pid": 129410, "t0": 1793833421.8, "t1": 1793833502.3, "hwm_gb": 0.192, "vmsize_max_gb": 0.365, "dvcs": 1}
+{"kind": "seg", "pid": 129409, "t0": 1793833463.0, "t1": 1793833545.5, "hwm_gb": 0.213, "vmsize_max_gb": 0.374, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s762120172_E1M1/00375__char.npz", "t_end": 1793833545.4, "wall_s": 83.17061202897457}
+{"kind": "seg", "pid": 129406, "t0": 1793833416.8, "t1": 1793833554.5, "hwm_gb": 0.178, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s760693773_E1M0/00375__char.npz", "t_end": 1793833553.6, "wall_s": 137.67681027099025}
+{"kind": "seg", "pid": 129409, "t0": 1793833545.5, "t1": 1793833561.6, "hwm_gb": 0.151, "vmsize_max_gb": 0.33, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s762602078_E0M0/00375__char.npz", "t_end": 1793833560.7, "wall_s": 15.345563244016375}
+{"kind": "seg", "pid": 129406, "t0": 1793833554.5, "t1": 1793833564.6, "hwm_gb": 0.178, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s762602078_E0M1/00375__char.npz", "t_end": 1793833564.1, "wall_s": 10.506055627018213}
+{"kind": "seg", "pid": 129409, "t0": 1793833561.6, "t1": 1793833591.7, "hwm_gb": 0.151, "vmsize_max_gb": 0.33, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s762602078_E1M0/00375__char.npz", "t_end": 1793833590.9, "wall_s": 30.119007000990678}
+{"kind": "seg", "pid": 129410, "t0": 1793833502.3, "t1": 1793833604.8, "hwm_gb": 0.21, "vmsize_max_gb": 0.372, "dvcs": 1}
+{"kind": "seg", "pid": 129406, "t0": 1793833564.6, "t1": 1793833605.8, "hwm_gb": 0.178, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "seg", "pid": 129409, "t0": 1793833591.7, "t1": 1793833606.8, "hwm_gb": 0.151, "vmsize_max_gb": 0.33, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s762602078_E1M1/00375__char.npz", "t_end": 1793833605.1, "wall_s": 41.030540041974746}
+{"kind": "chunk", "chunk": "F12.conf.U1__s762602078_E0M0/00375__char.npz", "t_end": 1793833606.1, "wall_s": 15.21911424701102}
+{"kind": "seg", "pid": 129406, "t0": 1793833605.8, "t1": 1793833615.9, "hwm_gb": 0.178, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U1__s762602078_E0M1/00375__char.npz", "t_end": 1793833615.8, "wall_s": 10.609200874983799}
+{"kind": "seg", "pid": 129409, "t0": 1793833606.8, "t1": 1793833637.0, "hwm_gb": 0.151, "vmsize_max_gb": 0.33, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U1__s762602078_E1M0/00375__char.npz", "t_end": 1793833636.1, "wall_s": 30.01243320904905}
+{"kind": "seg", "pid": 129409, "t0": 1793833637.0, "t1": 1793833644.0, "hwm_gb": 0.151, "vmsize_max_gb": 0.33, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U1__s791319847_E0M0/00375__char.npz", "t_end": 1793833643.7, "wall_s": 7.620549926010426}
+{"kind": "seg", "pid": 129410, "t0": 1793833604.8, "t1": 1793833653.1, "hwm_gb": 0.209, "vmsize_max_gb": 0.358, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s762120172_E1M0/00375__char.npz", "t_end": 1793833652.5, "wall_s": 208.59736432199134}
+{"kind": "seg", "pid": 129410, "t0": 1793833653.1, "t1": 1793833656.1, "hwm_gb": 0.159, "vmsize_max_gb": 0.338, "dvcs": 1}
+{"kind": "seg", "pid": 129406, "t0": 1793833615.9, "t1": 1793833657.1, "hwm_gb": 0.178, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "seg", "pid": 129409, "t0": 1793833644.0, "t1": 1793833658.1, "hwm_gb": 0.151, "vmsize_max_gb": 0.33, "dvcs": 2}
+{"kind": "chunk", "chunk": "F12.conf.U1__s762602078_E1M1/00375__char.npz", "t_end": 1793833656.6, "wall_s": 40.8552330469829}
+{"kind": "chunk", "chunk": "F12.conf.U1__s791319847_E0M1/00375__char.npz", "t_end": 1793833657.7, "wall_s": 13.981790485966485}
+{"kind": "seg", "pid": 129409, "t0": 1793833658.1, "t1": 1793833679.2, "hwm_gb": 0.153, "vmsize_max_gb": 0.332, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U1__s797828357_E0M0/00375__char.npz", "t_end": 1793833678.5, "wall_s": 20.84089482796844}
+{"kind": "seg", "pid": 129409, "t0": 1793833679.2, "t1": 1793833711.4, "hwm_gb": 0.174, "vmsize_max_gb": 0.332, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U1__s797828357_E0M1/00375__char.npz", "t_end": 1793833710.8, "wall_s": 32.25180193199776}
+{"kind": "seg", "pid": 129410, "t0": 1793833656.1, "t1": 1793833715.4, "hwm_gb": 0.16, "vmsize_max_gb": 0.338, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U1__s791319847_E1M0/00375__char.npz", "t_end": 1793833715.4, "wall_s": 62.884279050980695}
+{"kind": "seg", "pid": 129406, "t0": 1793833657.1, "t1": 1793833722.5, "hwm_gb": 0.178, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U1__s791319847_E1M1/00375__char.npz", "t_end": 1793833722.0, "wall_s": 65.43104090495035}
+{"kind": "seg", "pid": 129406, "t0": 1793833722.5, "t1": 1793833728.5, "hwm_gb": 0.178, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U1__s798911424_E0M0/00375__char.npz", "t_end": 1793833727.8, "wall_s": 5.792286692012567}
+{"kind": "seg", "pid": 129406, "t0": 1793833728.5, "t1": 1793833738.6, "hwm_gb": 0.178, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U1__s798911424_E0M1/00375__char.npz", "t_end": 1793833738.3, "wall_s": 10.50792221701704}
+{"kind": "seg", "pid": 129409, "t0": 1793833711.4, "t1": 1793833788.9, "hwm_gb": 0.178, "vmsize_max_gb": 0.355, "dvcs": 3}
+{"kind": "seg", "pid": 129409, "t0": 1793833788.9, "t1": 1793833801.9, "hwm_gb": 0.214, "vmsize_max_gb": 0.393, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U1__s797828357_E1M0/00375__char.npz", "t_end": 1793833801.3, "wall_s": 90.54856812499929}
+{"kind": "seg", "pid": 129406, "t0": 1793833738.6, "t1": 1793833821.0, "hwm_gb": 0.178, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U1__s798911424_E1M0/00375__char.npz", "t_end": 1793833820.1, "wall_s": 81.70872721797787}
+{"kind": "seg", "pid": 129406, "t0": 1793833821.0, "t1": 1793833831.1, "hwm_gb": 0.178, "vmsize_max_gb": 0.356, "dvcs": 2}
+{"kind": "chunk", "chunk": "F12.conf.G__s798911424_E0M0/00400__char.npz", "t_end": 1793833830.2, "wall_s": 10.109563542006072}
+{"kind": "seg", "pid": 129406, "t0": 1793833831.1, "t1": 1793833841.2, "hwm_gb": 0.178, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.G__s798911424_E0M1/00400__char.npz", "t_end": 1793833840.3, "wall_s": 10.130516913952306}
+{"kind": "seg", "pid": 129409, "t0": 1793833801.9, "t1": 1793833876.4, "hwm_gb": 0.243, "vmsize_max_gb": 0.4, "dvcs": 2}
+{"kind": "chunk", "chunk": "F12.conf.U1__s798911424_E1M1/00375__char.npz", "t_end": 1793833876.3, "wall_s": 74.95162465801695}
+{"kind": "seg", "pid": 129410, "t0": 1793833715.4, "t1": 1793833902.5, "hwm_gb": 0.385, "vmsize_max_gb": 0.561, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U1__s797828357_E1M1/00375__char.npz", "t_end": 1793833901.7, "wall_s": 186.3210458130343}
+{"kind": "seg", "pid": 129406, "t0": 1793833841.2, "t1": 1793833908.5, "hwm_gb": 0.178, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.G__s798911424_E1M0/00400__char.npz", "t_end": 1793833908.4, "wall_s": 68.06738023000071}
+{"kind": "seg", "pid": 129410, "t0": 1793833902.5, "t1": 1793833911.5, "hwm_gb": 0.154, "vmsize_max_gb": 0.333, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R2__s732592105_E0M0/00400__char.npz", "t_end": 1793833911.3, "wall_s": 9.55886357196141}
+{"kind": "seg", "pid": 129406, "t0": 1793833908.5, "t1": 1793833916.6, "hwm_gb": 0.178, "vmsize_max_gb": 0.356, "dvcs": 2}
+{"kind": "chunk", "chunk": "F12.conf.R2__s732592105_E0M1/00400__char.npz", "t_end": 1793833916.3, "wall_s": 7.9452196169877425}
+{"kind": "seg", "pid": 129406, "t0": 1793833916.6, "t1": 1793833934.7, "hwm_gb": 0.178, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R2__s732592105_E1M1/00400__char.npz", "t_end": 1793833934.4, "wall_s": 18.073409892967902}
+{"kind": "seg", "pid": 129410, "t0": 1793833911.5, "t1": 1793833941.7, "hwm_gb": 0.154, "vmsize_max_gb": 0.333, "dvcs": 1}
+{"kind": "seg", "pid": 129406, "t0": 1793833934.7, "t1": 1793833942.7, "hwm_gb": 0.178, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "seg", "pid": 129409, "t0": 1793833876.4, "t1": 1793833942.7, "hwm_gb": 0.231, "vmsize_max_gb": 0.4, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.G__s798911424_E1M1/00400__char.npz", "t_end": 1793833942.4, "wall_s": 66.1022476159851}
+{"kind": "chunk", "chunk": "F12.conf.R2__s732592105_E1M0/00400__char.npz", "t_end": 1793833940.9, "wall_s": 29.656161268998403}
+{"kind": "chunk", "chunk": "F12.conf.R2__s754312389_E0M0/00400__char.npz", "t_end": 1793833942.4, "wall_s": 8.015755284985062}
+{"kind": "seg", "pid": 129410, "t0": 1793833941.7, "t1": 1793833948.7, "hwm_gb": 0.154, "vmsize_max_gb": 0.333, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R2__s754312389_E0M1/00400__char.npz", "t_end": 1793833948.2, "wall_s": 7.283299964969046}
+{"kind": "seg", "pid": 129409, "t0": 1793833942.7, "t1": 1793833952.8, "hwm_gb": 0.16, "vmsize_max_gb": 0.338, "dvcs": 1}
+{"kind": "seg", "pid": 129406, "t0": 1793833942.7, "t1": 1793833953.8, "hwm_gb": 0.178, "vmsize_max_gb": 0.356, "dvcs": 2}
+{"kind": "chunk", "chunk": "F12.conf.R2__s754312389_E1M0/00400__char.npz", "t_end": 1793833952.4, "wall_s": 9.986448594019748}
+{"kind": "chunk", "chunk": "F12.conf.R2__s754312389_E1M1/00400__char.npz", "t_end": 1793833953.2, "wall_s": 10.793766444025096}
+{"kind": "seg", "pid": 129409, "t0": 1793833952.8, "t1": 1793833961.8, "hwm_gb": 0.16, "vmsize_max_gb": 0.338, "dvcs": 1}
+{"kind": "seg", "pid": 129410, "t0": 1793833948.7, "t1": 1793833965.8, "hwm_gb": 0.154, "vmsize_max_gb": 0.333, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R2__s754829445_E0M0/00400__char.npz", "t_end": 1793833965.2, "wall_s": 16.986523163039237}
+{"kind": "chunk", "chunk": "F12.conf.R2__s754829445_E0M1/00400__char.npz", "t_end": 1793833960.9, "wall_s": 8.489052056975197}
+{"kind": "seg", "pid": 129409, "t0": 1793833961.8, "t1": 1793833976.9, "hwm_gb": 0.16, "vmsize_max_gb": 0.338, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R2__s754829445_E1M1/00400__char.npz", "t_end": 1793833976.7, "wall_s": 15.839470523002092}
+{"kind": "seg", "pid": 129410, "t0": 1793833965.8, "t1": 1793833982.9, "hwm_gb": 0.154, "vmsize_max_gb": 0.333, "dvcs": 1}
+{"kind": "seg", "pid": 129406, "t0": 1793833953.8, "t1": 1793833983.9, "hwm_gb": 0.178, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "seg", "pid": 129409, "t0": 1793833976.9, "t1": 1793833985.9, "hwm_gb": 0.16, "vmsize_max_gb": 0.338, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R2__s754829445_E1M0/00400__char.npz", "t_end": 1793833983.4, "wall_s": 30.188466535008047}
+{"kind": "chunk", "chunk": "F12.conf.R4__s754829445_E0M0/00400__char.npz", "t_end": 1793833982.2, "wall_s": 16.96799821598688}
+{"kind": "chunk", "chunk": "F12.conf.R4__s754829445_E0M1/00400__char.npz", "t_end": 1793833985.2, "wall_s": 8.503448515955824}
+{"kind": "seg", "pid": 129406, "t0": 1793833983.9, "t1": 1793834000.0, "hwm_gb": 0.178, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "seg", "pid": 129409, "t0": 1793833985.9, "t1": 1793834000.0, "hwm_gb": 0.16, "vmsize_max_gb": 0.338, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R4__s754829445_E1M1/00400__char.npz", "t_end": 1793833999.2, "wall_s": 15.820517120009754}
+{"kind": "chunk", "chunk": "F12.conf.R4__s755434585_E0M0/00400__char.npz", "t_end": 1793833999.7, "wall_s": 14.443828098010272}
+{"kind": "seg", "pid": 129406, "t0": 1793834000.0, "t1": 1793834007.0, "hwm_gb": 0.178, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R4__s755434585_E0M1/00400__char.npz", "t_end": 1793834006.2, "wall_s": 6.978159827995114}
+{"kind": "seg", "pid": 129410, "t0": 1793833982.9, "t1": 1793834013.1, "hwm_gb": 0.154, "vmsize_max_gb": 0.333, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R4__s754829445_E1M0/00400__char.npz", "t_end": 1793834012.4, "wall_s": 30.23696063301759}
+{"kind": "seg", "pid": 129409, "t0": 1793834000.0, "t1": 1793834027.1, "hwm_gb": 0.16, "vmsize_max_gb": 0.338, "dvcs": 1}
+{"kind": "seg", "pid": 129410, "t0": 1793834013.1, "t1": 1793834030.1, "hwm_gb": 0.154, "vmsize_max_gb": 0.333, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R4__s755434585_E1M0/00400__char.npz", "t_end": 1793834026.9, "wall_s": 27.26108926598681}
+{"kind": "chunk", "chunk": "F12.conf.R4__s757216464_E0M0/00400__char.npz", "t_end": 1793834029.4, "wall_s": 16.98261960403761}
+{"kind": "seg", "pid": 129409, "t0": 1793834027.1, "t1": 1793834034.2, "hwm_gb": 0.16, "vmsize_max_gb": 0.338, "dvcs": 1}
+{"kind": "seg", "pid": 129406, "t0": 1793834007.0, "t1": 1793834036.2, "hwm_gb": 0.178, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R4__s755434585_E1M1/00400__char.npz", "t_end": 1793834035.5, "wall_s": 29.256348709983286}
+{"kind": "chunk", "chunk": "F12.conf.R4__s757216464_E0M1/00400__char.npz", "t_end": 1793834033.4, "wall_s": 6.424855495977681}
+{"kind": "seg", "pid": 129406, "t0": 1793834036.2, "t1": 1793834044.2, "hwm_gb": 0.178, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R4__s757970808_E0M0/00400__char.npz", "t_end": 1793834043.6, "wall_s": 8.195072944043204}
+{"kind": "seg", "pid": 129406, "t0": 1793834044.2, "t1": 1793834051.3, "hwm_gb": 0.178, "vmsize_max_gb": 0.356, "dvcs": 2}
+{"kind": "chunk", "chunk": "F12.conf.R4__s757970808_E0M1/00400__char.npz", "t_end": 1793834050.3, "wall_s": 6.659041771024931}
+{"kind": "seg", "pid": 129410, "t0": 1793834030.1, "t1": 1793834056.3, "hwm_gb": 0.154, "vmsize_max_gb": 0.333, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R4__s757216464_E1M0/00400__char.npz", "t_end": 1793834056.3, "wall_s": 26.85157983598765}
+{"kind": "seg", "pid": 129409, "t0": 1793834034.2, "t1": 1793834069.3, "hwm_gb": 0.16, "vmsize_max_gb": 0.338, "dvcs": 1}
+{"kind": "seg", "pid": 129410, "t0": 1793834056.3, "t1": 1793834071.4, "hwm_gb": 0.154, "vmsize_max_gb": 0.333, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R4__s757216464_E1M1/00400__char.npz", "t_end": 1793834068.4, "wall_s": 35.031635174993426}
+{"kind": "chunk", "chunk": "F12.conf.R4__s757970808_E1M1/00400__char.npz", "t_end": 1793834070.6, "wall_s": 14.308119110995904}
+{"kind": "seg", "pid": 129406, "t0": 1793834051.3, "t1": 1793834072.4, "hwm_gb": 0.178, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R4__s757970808_E1M0/00400__char.npz", "t_end": 1793834071.9, "wall_s": 21.62462290300755}
+{"kind": "seg", "pid": 129409, "t0": 1793834069.3, "t1": 1793834084.4, "hwm_gb": 0.172, "vmsize_max_gb": 0.351, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s757970808_E0M0/00400__char.npz", "t_end": 1793834083.5, "wall_s": 15.069613855041098}
+{"kind": "seg", "pid": 129410, "t0": 1793834071.4, "t1": 1793834091.5, "hwm_gb": 0.154, "vmsize_max_gb": 0.333, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s757970808_E0M1/00400__char.npz", "t_end": 1793834091.0, "wall_s": 20.46321320696734}
+{"kind": "seg", "pid": 129410, "t0": 1793834091.5, "t1": 1793834115.6, "hwm_gb": 0.154, "vmsize_max_gb": 0.333, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s760693773_E0M0/00400__char.npz", "t_end": 1793834115.2, "wall_s": 24.183099566958845}
+{"kind": "seg", "pid": 129406, "t0": 1793834072.4, "t1": 1793834132.7, "hwm_gb": 0.178, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "seg", "pid": 129409, "t0": 1793834084.4, "t1": 1793834133.7, "hwm_gb": 0.176, "vmsize_max_gb": 0.354, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s757970808_E1M0/00400__char.npz", "t_end": 1793834132.7, "wall_s": 60.75116261799121}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s757970808_E1M1/00400__char.npz", "t_end": 1793834133.1, "wall_s": 49.608186641999055}
+{"kind": "seg", "pid": 129410, "t0": 1793834115.6, "t1": 1793834139.7, "hwm_gb": 0.154, "vmsize_max_gb": 0.333, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s760693773_E0M1/00400__char.npz", "t_end": 1793834139.6, "wall_s": 24.380822642997373}
+{"kind": "seg", "pid": 129410, "t0": 1793834139.7, "t1": 1793834160.9, "hwm_gb": 0.154, "vmsize_max_gb": 0.333, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s762120172_E0M0/00400__char.npz", "t_end": 1793834160.0, "wall_s": 20.376617286005057}
+{"kind": "seg", "pid": 129410, "t0": 1793834160.9, "t1": 1793834162.9, "hwm_gb": 0.179, "vmsize_max_gb": 0.345, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s762120172_E0M1/00400__char.npz", "t_end": 1793834162.1, "wall_s": 2.099013617960736}
+{"kind": "seg", "pid": 129409, "t0": 1793834133.7, "t1": 1793834178.0, "hwm_gb": 0.176, "vmsize_max_gb": 0.354, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s760693773_E1M1/00400__char.npz", "t_end": 1793834177.7, "wall_s": 44.62022286897991}
+{"kind": "seg", "pid": 129410, "t0": 1793834162.9, "t1": 1793834208.1, "hwm_gb": 0.195, "vmsize_max_gb": 0.362, "dvcs": 2}
+{"kind": "seg", "pid": 129409, "t0": 1793834178.0, "t1": 1793834229.2, "hwm_gb": 0.195, "vmsize_max_gb": 0.374, "dvcs": 1}
+{"kind": "seg", "pid": 129409, "t0": 1793834229.2, "t1": 1793834259.4, "hwm_gb": 0.195, "vmsize_max_gb": 0.372, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s762120172_E1M1/00400__char.npz", "t_end": 1793834259.1, "wall_s": 81.44397074199514}
+{"kind": "seg", "pid": 129406, "t0": 1793834132.7, "t1": 1793834271.5, "hwm_gb": 0.178, "vmsize_max_gb": 0.356, "dvcs": 2}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s760693773_E1M0/00400__char.npz", "t_end": 1793834270.5, "wall_s": 137.79314107104437}
+{"kind": "seg", "pid": 129409, "t0": 1793834259.4, "t1": 1793834274.5, "hwm_gb": 0.177, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s762602078_E0M0/00400__char.npz", "t_end": 1793834274.1, "wall_s": 15.002368265995756}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s762602078_E0M1/00400__char.npz", "t_end": 1793834281.0, "wall_s": 10.48970096296398}
+{"kind": "seg", "pid": 129409, "t0": 1793834274.5, "t1": 1793834304.7, "hwm_gb": 0.177, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s762602078_E1M0/00400__char.npz", "t_end": 1793834304.3, "wall_s": 30.157528733019717}
+{"kind": "seg", "pid": 129409, "t0": 1793834304.7, "t1": 1793834320.7, "hwm_gb": 0.177, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "seg", "pid": 129406, "t0": 1793834271.5, "t1": 1793834322.8, "hwm_gb": 0.178, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s762602078_E1M1/00400__char.npz", "t_end": 1793834322.0, "wall_s": 41.0724684339948}
+{"kind": "chunk", "chunk": "F12.conf.U1__s762602078_E0M0/00400__char.npz", "t_end": 1793834320.0, "wall_s": 15.689708518970292}
+{"kind": "seg", "pid": 129409, "t0": 1793834320.7, "t1": 1793834330.8, "hwm_gb": 0.177, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U1__s762602078_E0M1/00400__char.npz", "t_end": 1793834330.4, "wall_s": 10.425600846007}
+{"kind": "chunk", "chunk": "F12.conf.U1__s762602078_E1M0/00400__char.npz", "t_end": 1793834351.7, "wall_s": 29.67531002999749}
+{"kind": "chunk", "chunk": "F12.conf.U1__s791319847_E0M0/00400__char.npz", "t_end": 1793834359.4, "wall_s": 7.721753254998475}
+{"kind": "seg", "pid": 129410, "t0": 1793834208.1, "t1": 1793834371.0, "hwm_gb": 0.199, "vmsize_max_gb": 0.371, "dvcs": 1}
+{"kind": "seg", "pid": 129409, "t0": 1793834330.8, "t1": 1793834372.0, "hwm_gb": 0.177, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s762120172_E1M0/00400__char.npz", "t_end": 1793834370.7, "wall_s": 208.57150736398762}
+{"kind": "chunk", "chunk": "F12.conf.U1__s762602078_E1M1/00400__char.npz", "t_end": 1793834371.5, "wall_s": 41.11466333299177}
+{"kind": "seg", "pid": 129406, "t0": 1793834322.8, "t1": 1793834374.0, "hwm_gb": 0.178, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U1__s791319847_E0M1/00400__char.npz", "t_end": 1793834373.6, "wall_s": 14.187975679000374}
+{"kind": "chunk", "chunk": "F12.conf.U1__s797828357_E0M0/00400__char.npz", "t_end": 1793834393.8, "wall_s": 20.11929646797944}
+{"kind": "seg", "pid": 129406, "t0": 1793834374.0, "t1": 1793834426.3, "hwm_gb": 0.178, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U1__s797828357_E0M1/00400__char.npz", "t_end": 1793834425.5, "wall_s": 31.787533256981988}
+{"kind": "seg", "pid": 129410, "t0": 1793834371.0, "t1": 1793834434.4, "hwm_gb": 0.369, "vmsize_max_gb": 0.477, "dvcs": 1}
+{"kind": "seg", "pid": 129409, "t0": 1793834372.0, "t1": 1793834436.4, "hwm_gb": 0.177, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U1__s791319847_E1M0/00400__char.npz", "t_end": 1793834433.6, "wall_s": 62.99114688800182}
+{"kind": "chunk", "chunk": "F12.conf.U1__s791319847_E1M1/00400__char.npz", "t_end": 1793834436.3, "wall_s": 64.76804922998417}
+{"kind": "seg", "pid": 129409, "t0": 1793834436.4, "t1": 1793834442.4, "hwm_gb": 0.177, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U1__s798911424_E0M0/00400__char.npz", "t_end": 1793834442.3, "wall_s": 5.957390714960638}
+{"kind": "seg", "pid": 129409, "t0": 1793834442.4, "t1": 1793834453.5, "hwm_gb": 0.177, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U1__s798911424_E0M1/00400__char.npz", "t_end": 1793834452.8, "wall_s": 10.517531657009386}
+{"kind": "seg", "pid": 129406, "t0": 1793834426.3, "t1": 1793834514.8, "hwm_gb": 0.211, "vmsize_max_gb": 0.389, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U1__s797828357_E1M0/00400__char.npz", "t_end": 1793834514.4, "wall_s": 88.82516004197532}
+{"kind": "seg", "pid": 129409, "t0": 1793834453.5, "t1": 1793834534.9, "hwm_gb": 0.177, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U1__s798911424_E1M0/00400__char.npz", "t_end": 1793834534.2, "wall_s": 81.46562825003639}
+{"kind": "seg", "pid": 129409, "t0": 1793834534.9, "t1": 1793834545.0, "hwm_gb": 0.177, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.G__s798911424_E0M0/00425__char.npz", "t_end": 1793834544.5, "wall_s": 10.2246763210278}
+{"kind": "seg", "pid": 129409, "t0": 1793834545.0, "t1": 1793834555.0, "hwm_gb": 0.177, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.G__s798911424_E0M1/00425__char.npz", "t_end": 1793834554.8, "wall_s": 10.374168919981457}
+{"kind": "seg", "pid": 129406, "t0": 1793834514.8, "t1": 1793834588.2, "hwm_gb": 0.221, "vmsize_max_gb": 0.398, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U1__s798911424_E1M1/00400__char.npz", "t_end": 1793834588.1, "wall_s": 73.72467043501092}
+{"kind": "seg", "pid": 129410, "t0": 1793834434.4, "t1": 1793834621.4, "hwm_gb": 0.381, "vmsize_max_gb": 0.557, "dvcs": 1}
+{"kind": "seg", "pid": 129409, "t0": 1793834555.0, "t1": 1793834622.4, "hwm_gb": 0.177, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.G__s798911424_E1M0/00425__char.npz", "t_end": 1793834622.2, "wall_s": 67.37271005503135}
+{"kind": "chunk", "chunk": "F12.conf.U1__s797828357_E1M1/00400__char.npz", "t_end": 1793834620.5, "wall_s": 186.84458150400314}
+{"kind": "seg", "pid": 129409, "t0": 1793834622.4, "t1": 1793834630.5, "hwm_gb": 0.177, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "seg", "pid": 129410, "t0": 1793834621.4, "t1": 1793834630.5, "hwm_gb": 0.165, "vmsize_max_gb": 0.343, "dvcs": 2}
+{"kind": "chunk", "chunk": "F12.conf.R2__s732592105_E0M0/00425__char.npz", "t_end": 1793834629.9, "wall_s": 9.414597760012839}
+{"kind": "chunk", "chunk": "F12.conf.R2__s732592105_E0M1/00425__char.npz", "t_end": 1793834630.2, "wall_s": 7.956483753980137}
+{"kind": "seg", "pid": 129406, "t0": 1793834588.2, "t1": 1793834638.5, "hwm_gb": 0.261, "vmsize_max_gb": 0.407, "dvcs": 1}
+{"kind": "seg", "pid": 129409, "t0": 1793834630.5, "t1": 1793834648.6, "hwm_gb": 0.177, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R2__s732592105_E1M1/00425__char.npz", "t_end": 1793834648.3, "wall_s": 18.12735064601293}
+{"kind": "seg", "pid": 129406, "t0": 1793834638.5, "t1": 1793834655.6, "hwm_gb": 0.292, "vmsize_max_gb": 0.412, "dvcs": 1}
+{"kind": "seg", "pid": 129409, "t0": 1793834648.6, "t1": 1793834656.6, "hwm_gb": 0.177, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "seg", "pid": 129410, "t0": 1793834630.5, "t1": 1793834659.6, "hwm_gb": 0.165, "vmsize_max_gb": 0.343, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.G__s798911424_E1M1/00425__char.npz", "t_end": 1793834655.0, "wall_s": 66.92138978996081}
+{"kind": "chunk", "chunk": "F12.conf.R2__s732592105_E1M0/00425__char.npz", "t_end": 1793834659.6, "wall_s": 29.63883413601434}
+{"kind": "chunk", "chunk": "F12.conf.R2__s754312389_E0M0/00425__char.npz", "t_end": 1793834656.4, "wall_s": 8.052160808991175}
+{"kind": "seg", "pid": 129406, "t0": 1793834655.6, "t1": 1793834662.6, "hwm_gb": 0.156, "vmsize_max_gb": 0.335, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R2__s754312389_E0M1/00425__char.npz", "t_end": 1793834662.3, "wall_s": 7.26417112298077}
+{"kind": "seg", "pid": 129409, "t0": 1793834656.6, "t1": 1793834666.7, "hwm_gb": 0.177, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R2__s754312389_E1M0/00425__char.npz", "t_end": 1793834666.4, "wall_s": 10.012846651021391}
+{"kind": "seg", "pid": 129410, "t0": 1793834659.6, "t1": 1793834670.7, "hwm_gb": 0.165, "vmsize_max_gb": 0.343, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R2__s754312389_E1M1/00425__char.npz", "t_end": 1793834670.4, "wall_s": 10.824376425996888}
+{"kind": "seg", "pid": 129409, "t0": 1793834666.7, "t1": 1793834675.7, "hwm_gb": 0.177, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "seg", "pid": 129406, "t0": 1793834662.6, "t1": 1793834679.7, "hwm_gb": 0.156, "vmsize_max_gb": 0.335, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R2__s754829445_E0M0/00425__char.npz", "t_end": 1793834679.2, "wall_s": 16.937562733946834}
+{"kind": "chunk", "chunk": "F12.conf.R2__s754829445_E0M1/00425__char.npz", "t_end": 1793834674.9, "wall_s": 8.510199709970038}
+{"kind": "seg", "pid": 129409, "t0": 1793834675.7, "t1": 1793834690.8, "hwm_gb": 0.177, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R2__s754829445_E1M1/00425__char.npz", "t_end": 1793834690.7, "wall_s": 15.835893039009534}
+{"kind": "seg", "pid": 129406, "t0": 1793834679.7, "t1": 1793834696.8, "hwm_gb": 0.156, "vmsize_max_gb": 0.335, "dvcs": 1}
+{"kind": "seg", "pid": 129409, "t0": 1793834690.8, "t1": 1793834699.8, "hwm_gb": 0.177, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R4__s754829445_E0M0/00425__char.npz", "t_end": 1793834696.2, "wall_s": 16.95961392496247}
+{"kind": "chunk", "chunk": "F12.conf.R4__s754829445_E0M1/00425__char.npz", "t_end": 1793834699.2, "wall_s": 8.516168254020158}
+{"kind": "seg", "pid": 129410, "t0": 1793834670.7, "t1": 1793834700.8, "hwm_gb": 0.165, "vmsize_max_gb": 0.343, "dvcs": 2}
+{"kind": "chunk", "chunk": "F12.conf.R2__s754829445_E1M0/00425__char.npz", "t_end": 1793834700.6, "wall_s": 30.24775934300851}
+{"kind": "seg", "pid": 129409, "t0": 1793834699.8, "t1": 1793834715.9, "hwm_gb": 0.177, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "seg", "pid": 129410, "t0": 1793834700.8, "t1": 1793834715.9, "hwm_gb": 0.165, "vmsize_max_gb": 0.343, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R4__s754829445_E1M1/00425__char.npz", "t_end": 1793834715.1, "wall_s": 15.80746129003819}
+{"kind": "chunk", "chunk": "F12.conf.R4__s755434585_E0M0/00425__char.npz", "t_end": 1793834715.1, "wall_s": 14.44862717500655}
+{"kind": "seg", "pid": 129409, "t0": 1793834715.9, "t1": 1793834722.9, "hwm_gb": 0.177, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R4__s755434585_E0M1/00425__char.npz", "t_end": 1793834722.1, "wall_s": 6.999393843987491}
+{"kind": "seg", "pid": 129406, "t0": 1793834696.8, "t1": 1793834727.0, "hwm_gb": 0.156, "vmsize_max_gb": 0.335, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R4__s754829445_E1M0/00425__char.npz", "t_end": 1793834726.5, "wall_s": 30.28635824099183}
+{"kind": "seg", "pid": 129410, "t0": 1793834715.9, "t1": 1793834743.1, "hwm_gb": 0.165, "vmsize_max_gb": 0.343, "dvcs": 1}
+{"kind": "seg", "pid": 129406, "t0": 1793834727.0, "t1": 1793834744.1, "hwm_gb": 0.156, "vmsize_max_gb": 0.335, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R4__s755434585_E1M0/00425__char.npz", "t_end": 1793834742.3, "wall_s": 27.270571715023834}
+{"kind": "chunk", "chunk": "F12.conf.R4__s757216464_E0M0/00425__char.npz", "t_end": 1793834743.4, "wall_s": 16.960582188970875}
+{"kind": "seg", "pid": 129410, "t0": 1793834743.1, "t1": 1793834749.1, "hwm_gb": 0.165, "vmsize_max_gb": 0.343, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R4__s757216464_E0M1/00425__char.npz", "t_end": 1793834748.8, "wall_s": 6.443204144015908}
+{"kind": "seg", "pid": 129409, "t0": 1793834722.9, "t1": 1793834752.1, "hwm_gb": 0.177, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R4__s755434585_E1M1/00425__char.npz", "t_end": 1793834751.3, "wall_s": 29.28812680998817}
+{"kind": "seg", "pid": 129409, "t0": 1793834752.1, "t1": 1793834760.1, "hwm_gb": 0.177, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R4__s757970808_E0M0/00425__char.npz", "t_end": 1793834759.6, "wall_s": 8.21527804696234}
+{"kind": "seg", "pid": 129409, "t0": 1793834760.1, "t1": 1793834767.2, "hwm_gb": 0.177, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R4__s757970808_E0M1/00425__char.npz", "t_end": 1793834766.2, "wall_s": 6.6624459640006535}
+{"kind": "seg", "pid": 129406, "t0": 1793834744.1, "t1": 1793834771.2, "hwm_gb": 0.156, "vmsize_max_gb": 0.335, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R4__s757216464_E1M0/00425__char.npz", "t_end": 1793834770.2, "wall_s": 26.796374319994356}
+{"kind": "seg", "pid": 129410, "t0": 1793834749.1, "t1": 1793834784.3, "hwm_gb": 0.165, "vmsize_max_gb": 0.343, "dvcs": 1}
+{"kind": "seg", "pid": 129406, "t0": 1793834771.2, "t1": 1793834785.3, "hwm_gb": 0.156, "vmsize_max_gb": 0.335, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R4__s757216464_E1M1/00425__char.npz", "t_end": 1793834783.8, "wall_s": 35.01174742903095}
+{"kind": "chunk", "chunk": "F12.conf.R4__s757970808_E1M1/00425__char.npz", "t_end": 1793834784.5, "wall_s": 14.289786443987396}
+{"kind": "seg", "pid": 129409, "t0": 1793834767.2, "t1": 1793834788.3, "hwm_gb": 0.177, "vmsize_max_gb": 0.356, "dvcs": 2}
+{"kind": "chunk", "chunk": "F12.conf.R4__s757970808_E1M0/00425__char.npz", "t_end": 1793834788.0, "wall_s": 21.728601241949946}
+{"kind": "seg", "pid": 129410, "t0": 1793834784.3, "t1": 1793834799.4, "hwm_gb": 0.173, "vmsize_max_gb": 0.351, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s757970808_E0M0/00425__char.npz", "t_end": 1793834798.9, "wall_s": 15.118741077953018}
+{"kind": "seg", "pid": 129406, "t0": 1793834785.3, "t1": 1793834805.4, "hwm_gb": 0.156, "vmsize_max_gb": 0.335, "dvcs": 2}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s757970808_E0M1/00425__char.npz", "t_end": 1793834804.9, "wall_s": 20.345764822966885}
+{"kind": "seg", "pid": 129406, "t0": 1793834805.4, "t1": 1793834829.5, "hwm_gb": 0.156, "vmsize_max_gb": 0.335, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s760693773_E0M0/00425__char.npz", "t_end": 1793834829.2, "wall_s": 24.282574156997725}
+{"kind": "seg", "pid": 129409, "t0": 1793834788.3, "t1": 1793834849.6, "hwm_gb": 0.177, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "seg", "pid": 129410, "t0": 1793834799.4, "t1": 1793834849.6, "hwm_gb": 0.18, "vmsize_max_gb": 0.357, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s757970808_E1M0/00425__char.npz", "t_end": 1793834849.6, "wall_s": 61.613972427963745}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s757970808_E1M1/00425__char.npz", "t_end": 1793834849.4, "wall_s": 50.44169064896414}
+{"kind": "seg", "pid": 129406, "t0": 1793834829.5, "t1": 1793834853.7, "hwm_gb": 0.156, "vmsize_max_gb": 0.335, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s760693773_E0M1/00425__char.npz", "t_end": 1793834853.6, "wall_s": 24.422053797985427}
+{"kind": "seg", "pid": 129410, "t0": 1793834849.6, "t1": 1793834863.7, "hwm_gb": 0.175, "vmsize_max_gb": 0.35, "dvcs": 1}
+{"kind": "seg", "pid": 129406, "t0": 1793834853.7, "t1": 1793834874.8, "hwm_gb": 0.156, "vmsize_max_gb": 0.335, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s762120172_E0M0/00425__char.npz", "t_end": 1793834874.0, "wall_s": 20.417859127977863}
+{"kind": "seg", "pid": 129406, "t0": 1793834874.8, "t1": 1793834876.8, "hwm_gb": 0.181, "vmsize_max_gb": 0.36, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s762120172_E0M1/00425__char.npz", "t_end": 1793834876.1, "wall_s": 2.0753815560019575}
+{"kind": "seg", "pid": 129406, "t0": 1793834876.8, "t1": 1793834894.9, "hwm_gb": 0.195, "vmsize_max_gb": 0.373, "dvcs": 7}
+{"kind": "seg", "pid": 129409, "t0": 1793834849.6, "t1": 1793834894.9, "hwm_gb": 0.201, "vmsize_max_gb": 0.363, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s760693773_E1M1/00425__char.npz", "t_end": 1793834894.0, "wall_s": 44.3875084509491}
+{"kind": "seg", "pid": 129406, "t0": 1793834894.9, "t1": 1793834904.9, "hwm_gb": 0.191, "vmsize_max_gb": 0.37, "dvcs": 1}
+{"kind": "seg", "pid": 129409, "t0": 1793834894.9, "t1": 1793834936.1, "hwm_gb": 0.201, "vmsize_max_gb": 0.378, "dvcs": 1}
+{"kind": "seg", "pid": 129410, "t0": 1793834863.7, "t1": 1793834936.1, "hwm_gb": 0.174, "vmsize_max_gb": 0.351, "dvcs": 3}
+{"kind": "seg", "pid": 129409, "t0": 1793834936.1, "t1": 1793834976.3, "hwm_gb": 0.197, "vmsize_max_gb": 0.376, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s762120172_E1M1/00425__char.npz", "t_end": 1793834975.8, "wall_s": 81.86949926795205}
+{"kind": "seg", "pid": 129410, "t0": 1793834936.1, "t1": 1793834989.4, "hwm_gb": 0.174, "vmsize_max_gb": 0.348, "dvcs": 1}
+{"kind": "seg", "pid": 129409, "t0": 1793834976.3, "t1": 1793834991.4, "hwm_gb": 0.178, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s760693773_E1M0/00425__char.npz", "t_end": 1793834989.4, "wall_s": 140.00328334898222}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s762602078_E0M0/00425__char.npz", "t_end": 1793834991.1, "wall_s": 15.230630905018188}
+{"kind": "seg", "pid": 129410, "t0": 1793834989.4, "t1": 1793835000.5, "hwm_gb": 0.162, "vmsize_max_gb": 0.34, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s762602078_E0M1/00425__char.npz", "t_end": 1793834999.6, "wall_s": 10.26695582800312}
+{"kind": "seg", "pid": 129410, "t0": 1793835000.5, "t1": 1793835007.5, "hwm_gb": 0.162, "vmsize_max_gb": 0.34, "dvcs": 1}
+{"kind": "seg", "pid": 129410, "t0": 1793835007.5, "t1": 1793835017.6, "hwm_gb": 0.162, "vmsize_max_gb": 0.34, "dvcs": 1}
+{"kind": "seg", "pid": 129409, "t0": 1793834991.4, "t1": 1793835021.6, "hwm_gb": 0.178, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s762602078_E1M0/00425__char.npz", "t_end": 1793835021.5, "wall_s": 30.38668186601717}
+{"kind": "seg", "pid": 129409, "t0": 1793835021.6, "t1": 1793835027.6, "hwm_gb": 0.178, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "seg", "pid": 129409, "t0": 1793835027.6, "t1": 1793835036.7, "hwm_gb": 0.178, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U1__s762602078_E0M0/00425__char.npz", "t_end": 1793835036.7, "wall_s": 15.227301428967621}
+{"kind": "seg", "pid": 129410, "t0": 1793835017.6, "t1": 1793835040.7, "hwm_gb": 0.162, "vmsize_max_gb": 0.34, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s762602078_E1M1/00425__char.npz", "t_end": 1793835040.7, "wall_s": 41.050832792010624}
+{"kind": "seg", "pid": 129409, "t0": 1793835036.7, "t1": 1793835047.8, "hwm_gb": 0.178, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U1__s762602078_E0M1/00425__char.npz", "t_end": 1793835047.1, "wall_s": 10.385076884995215}
+{"kind": "seg", "pid": 129410, "t0": 1793835040.7, "t1": 1793835070.9, "hwm_gb": 0.162, "vmsize_max_gb": 0.34, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U1__s762602078_E1M0/00425__char.npz", "t_end": 1793835070.3, "wall_s": 29.589393400005065}
+{"kind": "seg", "pid": 129410, "t0": 1793835070.9, "t1": 1793835077.9, "hwm_gb": 0.162, "vmsize_max_gb": 0.34, "dvcs": 1}
+{"kind": "seg", "pid": 129406, "t0": 1793834904.9, "t1": 1793835080.9, "hwm_gb": 0.195, "vmsize_max_gb": 0.373, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s762120172_E1M0/00425__char.npz", "t_end": 1793835080.1, "wall_s": 204.04400472703855}
+{"kind": "chunk", "chunk": "F12.conf.U1__s791319847_E0M0/00425__char.npz", "t_end": 1793835077.9, "wall_s": 7.620367189054377}
+{"kind": "seg", "pid": 129409, "t0": 1793835047.8, "t1": 1793835088.0, "hwm_gb": 0.178, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "seg", "pid": 129410, "t0": 1793835077.9, "t1": 1793835092.0, "hwm_gb": 0.162, "vmsize_max_gb": 0.34, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U1__s762602078_E1M1/00425__char.npz", "t_end": 1793835087.9, "wall_s": 40.80795831902651}
+{"kind": "chunk", "chunk": "F12.conf.U1__s791319847_E0M1/00425__char.npz", "t_end": 1793835091.8, "wall_s": 13.939373950997833}
+{"kind": "seg", "pid": 129410, "t0": 1793835092.0, "t1": 1793835113.1, "hwm_gb": 0.162, "vmsize_max_gb": 0.34, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U1__s797828357_E0M0/00425__char.npz", "t_end": 1793835112.3, "wall_s": 20.445207836048212}
+{"kind": "seg", "pid": 129406, "t0": 1793835080.9, "t1": 1793835144.3, "hwm_gb": 0.195, "vmsize_max_gb": 0.373, "dvcs": 1}
+{"kind": "seg", "pid": 129410, "t0": 1793835113.1, "t1": 1793835145.3, "hwm_gb": 0.36, "vmsize_max_gb": 0.47, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U1__s791319847_E1M0/00425__char.npz", "t_end": 1793835143.8, "wall_s": 63.68539913702989}
+{"kind": "chunk", "chunk": "F12.conf.U1__s797828357_E0M1/00425__char.npz", "t_end": 1793835144.5, "wall_s": 32.20111427397933}
+{"kind": "seg", "pid": 129409, "t0": 1793835088.0, "t1": 1793835153.3, "hwm_gb": 0.178, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U1__s791319847_E1M1/00425__char.npz", "t_end": 1793835152.6, "wall_s": 64.69294241804164}
+{"kind": "seg", "pid": 129409, "t0": 1793835153.3, "t1": 1793835159.4, "hwm_gb": 0.178, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U1__s798911424_E0M0/00425__char.npz", "t_end": 1793835158.5, "wall_s": 5.9332188469707035}
+{"kind": "seg", "pid": 129409, "t0": 1793835159.4, "t1": 1793835169.4, "hwm_gb": 0.178, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U1__s798911424_E0M1/00425__char.npz", "t_end": 1793835169.2, "wall_s": 10.645480396982748}
+{"kind": "seg", "pid": 129406, "t0": 1793835144.3, "t1": 1793835233.8, "hwm_gb": 0.212, "vmsize_max_gb": 0.39, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U1__s797828357_E1M0/00425__char.npz", "t_end": 1793835232.9, "wall_s": 89.09305561694782}
+{"kind": "seg", "pid": 129409, "t0": 1793835169.4, "t1": 1793835250.9, "hwm_gb": 0.178, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "seg", "pid": 129410, "t0": 1793835145.3, "t1": 1793835252.9, "hwm_gb": 0.381, "vmsize_max_gb": 0.558, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U1__s798911424_E1M0/00425__char.npz", "t_end": 1793835250.0, "wall_s": 80.86595469299937}
+{"kind": "seg", "pid": 129409, "t0": 1793835250.9, "t1": 1793835261.0, "hwm_gb": 0.178, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.G__s798911424_E0M0/00450__char.npz", "t_end": 1793835260.1, "wall_s": 10.124743867025245}
+{"kind": "seg", "pid": 129409, "t0": 1793835261.0, "t1": 1793835271.0, "hwm_gb": 0.178, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.G__s798911424_E0M1/00450__char.npz", "t_end": 1793835270.3, "wall_s": 10.174245814967435}
+{"kind": "seg", "pid": 129406, "t0": 1793835233.8, "t1": 1793835307.2, "hwm_gb": 0.224, "vmsize_max_gb": 0.401, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U1__s798911424_E1M1/00425__char.npz", "t_end": 1793835306.9, "wall_s": 73.95906639297027}
+{"kind": "seg", "pid": 129406, "t0": 1793835307.2, "t1": 1793835314.3, "hwm_gb": 0.225, "vmsize_max_gb": 0.401, "dvcs": 1}
+{"kind": "seg", "pid": 129410, "t0": 1793835252.9, "t1": 1793835330.3, "hwm_gb": 0.38, "vmsize_max_gb": 0.556, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U1__s797828357_E1M1/00425__char.npz", "t_end": 1793835329.6, "wall_s": 185.15357432403835}
+{"kind": "seg", "pid": 129409, "t0": 1793835271.0, "t1": 1793835337.4, "hwm_gb": 0.178, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.G__s798911424_E1M0/00450__char.npz", "t_end": 1793835337.1, "wall_s": 66.72841141797835}
+{"kind": "seg", "pid": 129410, "t0": 1793835330.3, "t1": 1793835339.4, "hwm_gb": 0.164, "vmsize_max_gb": 0.342, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R2__s732592105_E0M0/00450__char.npz", "t_end": 1793835339.2, "wall_s": 9.529562061012257}
+{"kind": "seg", "pid": 129409, "t0": 1793835337.4, "t1": 1793835345.4, "hwm_gb": 0.178, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R2__s732592105_E0M1/00450__char.npz", "t_end": 1793835345.0, "wall_s": 7.899228647002019}
+{"kind": "seg", "pid": 129409, "t0": 1793835345.4, "t1": 1793835363.5, "hwm_gb": 0.178, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R2__s732592105_E1M1/00450__char.npz", "t_end": 1793835363.0, "wall_s": 18.019164096040186}
+{"kind": "seg", "pid": 129410, "t0": 1793835339.4, "t1": 1793835369.6, "hwm_gb": 0.164, "vmsize_max_gb": 0.342, "dvcs": 1}
+{"kind": "seg", "pid": 129409, "t0": 1793835363.5, "t1": 1793835371.6, "hwm_gb": 0.178, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "seg", "pid": 129406, "t0": 1793835314.3, "t1": 1793835373.6, "hwm_gb": 0.237, "vmsize_max_gb": 0.404, "dvcs": 2}
+{"kind": "chunk", "chunk": "F12.conf.G__s798911424_E1M1/00450__char.npz", "t_end": 1793835373.3, "wall_s": 66.44114556600107}
+{"kind": "chunk", "chunk": "F12.conf.R2__s732592105_E1M0/00450__char.npz", "t_end": 1793835368.7, "wall_s": 29.4956435940112}
+{"kind": "chunk", "chunk": "F12.conf.R2__s754312389_E0M0/00450__char.npz", "t_end": 1793835371.0, "wall_s": 8.003805258020293}
+{"kind": "seg", "pid": 129410, "t0": 1793835369.6, "t1": 1793835376.6, "hwm_gb": 0.164, "vmsize_max_gb": 0.342, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R2__s754312389_E0M1/00450__char.npz", "t_end": 1793835376.0, "wall_s": 7.31241317500826}
+{"kind": "seg", "pid": 129409, "t0": 1793835371.6, "t1": 1793835381.6, "hwm_gb": 0.178, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R2__s754312389_E1M0/00450__char.npz", "t_end": 1793835381.0, "wall_s": 10.041816227021627}
+{"kind": "seg", "pid": 129406, "t0": 1793835373.6, "t1": 1793835384.6, "hwm_gb": 0.16, "vmsize_max_gb": 0.338, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R2__s754312389_E1M1/00450__char.npz", "t_end": 1793835384.2, "wall_s": 10.871514683996793}
+{"kind": "seg", "pid": 129409, "t0": 1793835381.6, "t1": 1793835389.7, "hwm_gb": 0.178, "vmsize_max_gb": 0.356, "dvcs": 2}
+{"kind": "seg", "pid": 129410, "t0": 1793835376.6, "t1": 1793835393.7, "hwm_gb": 0.164, "vmsize_max_gb": 0.342, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R2__s754829445_E0M0/00450__char.npz", "t_end": 1793835392.9, "wall_s": 16.897665852040518}
+{"kind": "chunk", "chunk": "F12.conf.R2__s754829445_E0M1/00450__char.npz", "t_end": 1793835389.5, "wall_s": 8.501630797982216}
+{"kind": "seg", "pid": 129409, "t0": 1793835389.7, "t1": 1793835405.7, "hwm_gb": 0.178, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R2__s754829445_E1M1/00450__char.npz", "t_end": 1793835405.3, "wall_s": 15.79570345202228}
+{"kind": "seg", "pid": 129410, "t0": 1793835393.7, "t1": 1793835410.8, "hwm_gb": 0.164, "vmsize_max_gb": 0.342, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R4__s754829445_E0M0/00450__char.npz", "t_end": 1793835409.8, "wall_s": 16.91098448901903}
+{"kind": "seg", "pid": 129406, "t0": 1793835384.6, "t1": 1793835414.8, "hwm_gb": 0.16, "vmsize_max_gb": 0.338, "dvcs": 1}
+{"kind": "seg", "pid": 129409, "t0": 1793835405.7, "t1": 1793835414.8, "hwm_gb": 0.178, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R2__s754829445_E1M0/00450__char.npz", "t_end": 1793835414.5, "wall_s": 30.344850822002627}
+{"kind": "chunk", "chunk": "F12.conf.R4__s754829445_E0M1/00450__char.npz", "t_end": 1793835413.8, "wall_s": 8.499834738962818}
+{"kind": "seg", "pid": 129406, "t0": 1793835414.8, "t1": 1793835429.9, "hwm_gb": 0.16, "vmsize_max_gb": 0.338, "dvcs": 1}
+{"kind": "seg", "pid": 129409, "t0": 1793835414.8, "t1": 1793835429.9, "hwm_gb": 0.178, "vmsize_max_gb": 0.356, "dvcs": 2}
+{"kind": "chunk", "chunk": "F12.conf.R4__s754829445_E1M1/00450__char.npz", "t_end": 1793835429.6, "wall_s": 15.801154886023141}
+{"kind": "chunk", "chunk": "F12.conf.R4__s755434585_E0M0/00450__char.npz", "t_end": 1793835429.0, "wall_s": 14.498580223997124}
+{"kind": "seg", "pid": 129406, "t0": 1793835429.9, "t1": 1793835436.9, "hwm_gb": 0.16, "vmsize_max_gb": 0.338, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R4__s755434585_E0M1/00450__char.npz", "t_end": 1793835436.1, "wall_s": 7.037740877945907}
+{"kind": "seg", "pid": 129410, "t0": 1793835410.8, "t1": 1793835440.9, "hwm_gb": 0.164, "vmsize_max_gb": 0.342, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R4__s754829445_E1M0/00450__char.npz", "t_end": 1793835440.0, "wall_s": 30.161299569008406}
+{"kind": "seg", "pid": 129409, "t0": 1793835429.9, "t1": 1793835457.0, "hwm_gb": 0.178, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "seg", "pid": 129410, "t0": 1793835440.9, "t1": 1793835457.0, "hwm_gb": 0.164, "vmsize_max_gb": 0.342, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R4__s755434585_E1M0/00450__char.npz", "t_end": 1793835456.9, "wall_s": 27.23010676301783}
+{"kind": "chunk", "chunk": "F12.conf.R4__s757216464_E0M0/00450__char.npz", "t_end": 1793835456.9, "wall_s": 16.944405305024702}
+{"kind": "seg", "pid": 129409, "t0": 1793835457.0, "t1": 1793835464.0, "hwm_gb": 0.178, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R4__s757216464_E0M1/00450__char.npz", "t_end": 1793835463.3, "wall_s": 6.424157992005348}
+{"kind": "seg", "pid": 129406, "t0": 1793835436.9, "t1": 1793835466.0, "hwm_gb": 0.16, "vmsize_max_gb": 0.338, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R4__s755434585_E1M1/00450__char.npz", "t_end": 1793835465.5, "wall_s": 29.410653261002153}
+{"kind": "seg", "pid": 129406, "t0": 1793835466.0, "t1": 1793835474.1, "hwm_gb": 0.16, "vmsize_max_gb": 0.338, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R4__s757970808_E0M0/00450__char.npz", "t_end": 1793835473.8, "wall_s": 8.28946946299402}
+{"kind": "seg", "pid": 129406, "t0": 1793835474.1, "t1": 1793835481.1, "hwm_gb": 0.16, "vmsize_max_gb": 0.338, "dvcs": 1}
+{"kind": "seg", "pid": 129410, "t0": 1793835457.0, "t1": 1793835484.1, "hwm_gb": 0.164, "vmsize_max_gb": 0.342, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R4__s757216464_E1M0/00450__char.npz", "t_end": 1793835483.7, "wall_s": 26.768846615974326}
+{"kind": "chunk", "chunk": "F12.conf.R4__s757970808_E0M1/00450__char.npz", "t_end": 1793835480.5, "wall_s": 6.692843806988094}
+{"kind": "seg", "pid": 129410, "t0": 1793835484.1, "t1": 1793835498.2, "hwm_gb": 0.164, "vmsize_max_gb": 0.342, "dvcs": 1}
+{"kind": "seg", "pid": 129409, "t0": 1793835464.0, "t1": 1793835499.2, "hwm_gb": 0.178, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R4__s757216464_E1M1/00450__char.npz", "t_end": 1793835498.3, "wall_s": 35.041792111005634}
+{"kind": "chunk", "chunk": "F12.conf.R4__s757970808_E1M1/00450__char.npz", "t_end": 1793835497.9, "wall_s": 14.211209339962807}
+{"kind": "seg", "pid": 129406, "t0": 1793835481.1, "t1": 1793835503.2, "hwm_gb": 0.16, "vmsize_max_gb": 0.338, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R4__s757970808_E1M0/00450__char.npz", "t_end": 1793835502.2, "wall_s": 21.75275675096782}
+{"kind": "seg", "pid": 129410, "t0": 1793835498.2, "t1": 1793835513.3, "hwm_gb": 0.174, "vmsize_max_gb": 0.352, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s757970808_E0M0/00450__char.npz", "t_end": 1793835512.9, "wall_s": 14.966493988991715}
+{"kind": "seg", "pid": 129409, "t0": 1793835499.2, "t1": 1793835519.3, "hwm_gb": 0.178, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s757970808_E0M1/00450__char.npz", "t_end": 1793835518.7, "wall_s": 20.413266427000053}
+{"kind": "seg", "pid": 129410, "t0": 1793835513.3, "t1": 1793835529.4, "hwm_gb": 0.179, "vmsize_max_gb": 0.357, "dvcs": 3}
+{"kind": "seg", "pid": 129409, "t0": 1793835519.3, "t1": 1793835543.4, "hwm_gb": 0.178, "vmsize_max_gb": 0.356, "dvcs": 2}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s760693773_E0M0/00450__char.npz", "t_end": 1793835543.1, "wall_s": 24.34429974097293}
+{"kind": "seg", "pid": 129410, "t0": 1793835529.4, "t1": 1793835563.6, "hwm_gb": 0.177, "vmsize_max_gb": 0.354, "dvcs": 1}
+{"kind": "seg", "pid": 129406, "t0": 1793835503.2, "t1": 1793835564.6, "hwm_gb": 0.168, "vmsize_max_gb": 0.346, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s757970808_E1M0/00450__char.npz", "t_end": 1793835563.7, "wall_s": 61.432398644974455}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s757970808_E1M1/00450__char.npz", "t_end": 1793835563.1, "wall_s": 50.20631974400021}
+{"kind": "seg", "pid": 129409, "t0": 1793835543.4, "t1": 1793835568.6, "hwm_gb": 0.178, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s760693773_E0M1/00450__char.npz", "t_end": 1793835567.6, "wall_s": 24.518113642989192}
+{"kind": "seg", "pid": 129409, "t0": 1793835568.6, "t1": 1793835588.7, "hwm_gb": 0.178, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s762120172_E0M0/00450__char.npz", "t_end": 1793835588.4, "wall_s": 20.757910326996353}
+{"kind": "seg", "pid": 129409, "t0": 1793835588.7, "t1": 1793835590.7, "hwm_gb": 0.178, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "seg", "pid": 129410, "t0": 1793835563.6, "t1": 1793835590.7, "hwm_gb": 0.171, "vmsize_max_gb": 0.346, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s762120172_E0M1/00450__char.npz", "t_end": 1793835590.4, "wall_s": 2.071868744038511}
+{"kind": "seg", "pid": 129406, "t0": 1793835564.6, "t1": 1793835608.8, "hwm_gb": 0.173, "vmsize_max_gb": 0.351, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s760693773_E1M1/00450__char.npz", "t_end": 1793835608.1, "wall_s": 44.40660785097862}
+{"kind": "seg", "pid": 129410, "t0": 1793835590.7, "t1": 1793835631.9, "hwm_gb": 0.172, "vmsize_max_gb": 0.35, "dvcs": 1}
+{"kind": "seg", "pid": 129406, "t0": 1793835608.8, "t1": 1793835673.2, "hwm_gb": 0.199, "vmsize_max_gb": 0.378, "dvcs": 3}
+{"kind": "seg", "pid": 129406, "t0": 1793835673.2, "t1": 1793835690.3, "hwm_gb": 0.206, "vmsize_max_gb": 0.385, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s762120172_E1M1/00450__char.npz", "t_end": 1793835689.9, "wall_s": 81.77946224203333}
+{"kind": "seg", "pid": 129410, "t0": 1793835631.9, "t1": 1793835702.3, "hwm_gb": 0.174, "vmsize_max_gb": 0.349, "dvcs": 1}
+{"kind": "seg", "pid": 129406, "t0": 1793835690.3, "t1": 1793835705.3, "hwm_gb": 0.193, "vmsize_max_gb": 0.372, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s760693773_E1M0/00450__char.npz", "t_end": 1793835701.8, "wall_s": 138.69959298998583}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s762602078_E0M0/00450__char.npz", "t_end": 1793835705.1, "wall_s": 15.261093767010607}
+{"kind": "seg", "pid": 129410, "t0": 1793835702.3, "t1": 1793835712.4, "hwm_gb": 0.162, "vmsize_max_gb": 0.341, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s762602078_E0M1/00450__char.npz", "t_end": 1793835712.2, "wall_s": 10.474558533052914}
+{"kind": "seg", "pid": 129410, "t0": 1793835712.4, "t1": 1793835724.4, "hwm_gb": 0.162, "vmsize_max_gb": 0.341, "dvcs": 1}
+{"kind": "seg", "pid": 129409, "t0": 1793835590.7, "t1": 1793835734.5, "hwm_gb": 0.194, "vmsize_max_gb": 0.372, "dvcs": 3}
+{"kind": "seg", "pid": 129406, "t0": 1793835705.3, "t1": 1793835735.5, "hwm_gb": 0.193, "vmsize_max_gb": 0.372, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s762602078_E1M0/00450__char.npz", "t_end": 1793835735.0, "wall_s": 29.844086735043675}
+{"kind": "seg", "pid": 129409, "t0": 1793835734.5, "t1": 1793835744.6, "hwm_gb": 0.192, "vmsize_max_gb": 0.357, "dvcs": 2}
+{"kind": "seg", "pid": 129406, "t0": 1793835735.5, "t1": 1793835750.6, "hwm_gb": 0.193, "vmsize_max_gb": 0.372, "dvcs": 2}
+{"kind": "chunk", "chunk": "F12.conf.U1__s762602078_E0M0/00450__char.npz", "t_end": 1793835750.5, "wall_s": 15.524717007006984}
+{"kind": "seg", "pid": 129410, "t0": 1793835724.4, "t1": 1793835753.6, "hwm_gb": 0.162, "vmsize_max_gb": 0.341, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s762602078_E1M1/00450__char.npz", "t_end": 1793835753.0, "wall_s": 40.79918890300905}
+{"kind": "seg", "pid": 129406, "t0": 1793835750.6, "t1": 1793835761.7, "hwm_gb": 0.193, "vmsize_max_gb": 0.372, "dvcs": 1}
+{"kind": "seg", "pid": 129406, "t0": 1793835761.7, "t1": 1793835764.7, "hwm_gb": 0.193, "vmsize_max_gb": 0.372, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U1__s762602078_E0M1/00450__char.npz", "t_end": 1793835761.2, "wall_s": 10.673771016008686}
+{"kind": "seg", "pid": 129406, "t0": 1793835764.7, "t1": 1793835775.7, "hwm_gb": 0.193, "vmsize_max_gb": 0.372, "dvcs": 1}
+{"kind": "seg", "pid": 129410, "t0": 1793835753.6, "t1": 1793835783.8, "hwm_gb": 0.162, "vmsize_max_gb": 0.341, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U1__s762602078_E1M0/00450__char.npz", "t_end": 1793835782.8, "wall_s": 29.77674666600069}
+{"kind": "seg", "pid": 129410, "t0": 1793835783.8, "t1": 1793835790.8, "hwm_gb": 0.162, "vmsize_max_gb": 0.341, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U1__s791319847_E0M0/00450__char.npz", "t_end": 1793835790.4, "wall_s": 7.5715168110327795}
+{"kind": "seg", "pid": 129409, "t0": 1793835744.6, "t1": 1793835796.8, "hwm_gb": 0.193, "vmsize_max_gb": 0.361, "dvcs": 2}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s762120172_E1M0/00450__char.npz", "t_end": 1793835796.4, "wall_s": 205.98408666800242}
+{"kind": "seg", "pid": 129406, "t0": 1793835775.7, "t1": 1793835802.9, "hwm_gb": 0.193, "vmsize_max_gb": 0.372, "dvcs": 1}
+{"kind": "seg", "pid": 129410, "t0": 1793835790.8, "t1": 1793835804.9, "hwm_gb": 0.162, "vmsize_max_gb": 0.341, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U1__s762602078_E1M1/00450__char.npz", "t_end": 1793835802.1, "wall_s": 40.946907005039975}
+{"kind": "chunk", "chunk": "F12.conf.U1__s791319847_E0M1/00450__char.npz", "t_end": 1793835804.5, "wall_s": 14.139644215989392}
+{"kind": "seg", "pid": 129410, "t0": 1793835804.9, "t1": 1793835826.0, "hwm_gb": 0.162, "vmsize_max_gb": 0.341, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U1__s797828357_E0M0/00450__char.npz", "t_end": 1793835825.3, "wall_s": 20.790533098974265}
+{"kind": "seg", "pid": 129410, "t0": 1793835826.0, "t1": 1793835857.2, "hwm_gb": 0.162, "vmsize_max_gb": 0.341, "dvcs": 1}
+{"kind": "seg", "pid": 129409, "t0": 1793835796.8, "t1": 1793835860.2, "hwm_gb": 0.39, "vmsize_max_gb": 0.497, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U1__s791319847_E1M0/00450__char.npz", "t_end": 1793835859.4, "wall_s": 63.015556834987365}
+{"kind": "chunk", "chunk": "F12.conf.U1__s797828357_E0M1/00450__char.npz", "t_end": 1793835857.2, "wall_s": 31.81881160195917}
+{"kind": "seg", "pid": 129406, "t0": 1793835802.9, "t1": 1793835868.3, "hwm_gb": 0.193, "vmsize_max_gb": 0.372, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U1__s791319847_E1M1/00450__char.npz", "t_end": 1793835867.3, "wall_s": 65.18247602501651}
+{"kind": "seg", "pid": 129406, "t0": 1793835868.3, "t1": 1793835873.3, "hwm_gb": 0.193, "vmsize_max_gb": 0.372, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U1__s798911424_E0M0/00450__char.npz", "t_end": 1793835873.1, "wall_s": 5.820973287976813}
+{"kind": "seg", "pid": 129406, "t0": 1793835873.3, "t1": 1793835884.3, "hwm_gb": 0.193, "vmsize_max_gb": 0.372, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U1__s798911424_E0M1/00450__char.npz", "t_end": 1793835884.0, "wall_s": 10.829018003016245}
+{"kind": "seg", "pid": 129410, "t0": 1793835857.2, "t1": 1793835888.4, "hwm_gb": 0.181, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "seg", "pid": 129410, "t0": 1793835888.4, "t1": 1793835898.4, "hwm_gb": 0.178, "vmsize_max_gb": 0.35, "dvcs": 4}
+{"kind": "seg", "pid": 129410, "t0": 1793835898.4, "t1": 1793835948.7, "hwm_gb": 0.211, "vmsize_max_gb": 0.373, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U1__s797828357_E1M0/00450__char.npz", "t_end": 1793835948.5, "wall_s": 91.3496008630027}
+{"kind": "seg", "pid": 129406, "t0": 1793835884.3, "t1": 1793835967.8, "hwm_gb": 0.193, "vmsize_max_gb": 0.372, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U1__s798911424_E1M0/00450__char.npz", "t_end": 1793835967.0, "wall_s": 83.09019671101123}
+{"kind": "seg", "pid": 129406, "t0": 1793835967.8, "t1": 1793835977.9, "hwm_gb": 0.193, "vmsize_max_gb": 0.372, "dvcs": 1}
+{"kind": "seg", "pid": 129410, "t0": 1793835948.7, "t1": 1793835979.9, "hwm_gb": 0.241, "vmsize_max_gb": 0.394, "dvcs": 2}
+{"kind": "chunk", "chunk": "F12.conf.G__s798911424_E0M0/00475__char.npz", "t_end": 1793835977.6, "wall_s": 10.555610263952985}
+{"kind": "seg", "pid": 129406, "t0": 1793835977.9, "t1": 1793835988.9, "hwm_gb": 0.193, "vmsize_max_gb": 0.372, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.G__s798911424_E0M1/00475__char.npz", "t_end": 1793835988.1, "wall_s": 10.4744215279934}
+{"kind": "seg", "pid": 129410, "t0": 1793835979.9, "t1": 1793836024.1, "hwm_gb": 0.248, "vmsize_max_gb": 0.403, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U1__s798911424_E1M1/00450__char.npz", "t_end": 1793836023.3, "wall_s": 74.76108173903776}
+{"kind": "seg", "pid": 129409, "t0": 1793835860.2, "t1": 1793836046.2, "hwm_gb": 0.398, "vmsize_max_gb": 0.576, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U1__s797828357_E1M1/00450__char.npz", "t_end": 1793836045.9, "wall_s": 186.41507825499866}
+{"kind": "seg", "pid": 129406, "t0": 1793835988.9, "t1": 1793836056.3, "hwm_gb": 0.193, "vmsize_max_gb": 0.372, "dvcs": 1}
+{"kind": "seg", "pid": 129409, "t0": 1793836046.2, "t1": 1793836056.3, "hwm_gb": 0.177, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.G__s798911424_E1M0/00475__char.npz", "t_end": 1793836055.7, "wall_s": 67.58402994304197}
+{"kind": "chunk", "chunk": "F12.conf.R2__s732592105_E0M0/00475__char.npz", "t_end": 1793836055.5, "wall_s": 9.608676653006114}
+{"kind": "seg", "pid": 129409, "t0": 1793836056.3, "t1": 1793836064.3, "hwm_gb": 0.177, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R2__s732592105_E0M1/00475__char.npz", "t_end": 1793836063.4, "wall_s": 7.9277499910094775}
+{"kind": "seg", "pid": 129409, "t0": 1793836064.3, "t1": 1793836082.4, "hwm_gb": 0.177, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R2__s732592105_E1M1/00475__char.npz", "t_end": 1793836081.5, "wall_s": 18.104373381996993}
+{"kind": "seg", "pid": 129406, "t0": 1793836056.3, "t1": 1793836085.5, "hwm_gb": 0.193, "vmsize_max_gb": 0.372, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R2__s732592105_E1M0/00475__char.npz", "t_end": 1793836085.4, "wall_s": 29.72649187600473}
+{"kind": "seg", "pid": 129410, "t0": 1793836024.1, "t1": 1793836088.5, "hwm_gb": 0.258, "vmsize_max_gb": 0.401, "dvcs": 1}
+{"kind": "seg", "pid": 129409, "t0": 1793836082.4, "t1": 1793836090.5, "hwm_gb": 0.177, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.G__s798911424_E1M1/00475__char.npz", "t_end": 1793836087.5, "wall_s": 64.23230918397894}
+{"kind": "chunk", "chunk": "F12.conf.R2__s754312389_E0M0/00475__char.npz", "t_end": 1793836089.5, "wall_s": 7.999055896012578}
+{"kind": "seg", "pid": 129406, "t0": 1793836085.5, "t1": 1793836093.5, "hwm_gb": 0.193, "vmsize_max_gb": 0.372, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R2__s754312389_E0M1/00475__char.npz", "t_end": 1793836092.7, "wall_s": 7.305808837991208}
+{"kind": "seg", "pid": 129410, "t0": 1793836088.5, "t1": 1793836098.5, "hwm_gb": 0.16, "vmsize_max_gb": 0.338, "dvcs": 2}
+{"kind": "seg", "pid": 129409, "t0": 1793836090.5, "t1": 1793836100.6, "hwm_gb": 0.177, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R2__s754312389_E1M0/00475__char.npz", "t_end": 1793836097.5, "wall_s": 10.03323437902145}
+{"kind": "chunk", "chunk": "F12.conf.R2__s754312389_E1M1/00475__char.npz", "t_end": 1793836100.3, "wall_s": 10.836482090991922}
+{"kind": "seg", "pid": 129410, "t0": 1793836098.5, "t1": 1793836106.6, "hwm_gb": 0.16, "vmsize_max_gb": 0.338, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R2__s754829445_E0M1/00475__char.npz", "t_end": 1793836106.1, "wall_s": 8.517624892003369}
+{"kind": "seg", "pid": 129406, "t0": 1793836093.5, "t1": 1793836110.6, "hwm_gb": 0.193, "vmsize_max_gb": 0.372, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R2__s754829445_E0M0/00475__char.npz", "t_end": 1793836109.7, "wall_s": 16.959757517033722}
+{"kind": "seg", "pid": 129410, "t0": 1793836106.6, "t1": 1793836122.7, "hwm_gb": 0.16, "vmsize_max_gb": 0.338, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R2__s754829445_E1M1/00475__char.npz", "t_end": 1793836121.9, "wall_s": 15.845017834973987}
+{"kind": "seg", "pid": 129406, "t0": 1793836110.6, "t1": 1793836126.7, "hwm_gb": 0.193, "vmsize_max_gb": 0.372, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R4__s754829445_E0M0/00475__char.npz", "t_end": 1793836126.6, "wall_s": 16.969312366039958}
+{"kind": "seg", "pid": 129409, "t0": 1793836100.6, "t1": 1793836130.7, "hwm_gb": 0.177, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "seg", "pid": 129410, "t0": 1793836122.7, "t1": 1793836130.7, "hwm_gb": 0.16, "vmsize_max_gb": 0.338, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R2__s754829445_E1M0/00475__char.npz", "t_end": 1793836130.6, "wall_s": 30.22625710995635}
+{"kind": "chunk", "chunk": "F12.conf.R4__s754829445_E0M1/00475__char.npz", "t_end": 1793836130.4, "wall_s": 8.528686657024082}
+{"kind": "seg", "pid": 129409, "t0": 1793836130.7, "t1": 1793836145.8, "hwm_gb": 0.177, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "seg", "pid": 129410, "t0": 1793836130.7, "t1": 1793836146.8, "hwm_gb": 0.16, "vmsize_max_gb": 0.338, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R4__s754829445_E1M1/00475__char.npz", "t_end": 1793836146.3, "wall_s": 15.836095859995112}
+{"kind": "chunk", "chunk": "F12.conf.R4__s755434585_E0M0/00475__char.npz", "t_end": 1793836145.0, "wall_s": 14.45446749299299}
+{"kind": "seg", "pid": 129409, "t0": 1793836145.8, "t1": 1793836152.8, "hwm_gb": 0.177, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R4__s755434585_E0M1/00475__char.npz", "t_end": 1793836152.0, "wall_s": 6.999594616994727}
+{"kind": "seg", "pid": 129406, "t0": 1793836126.7, "t1": 1793836157.9, "hwm_gb": 0.193, "vmsize_max_gb": 0.372, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R4__s754829445_E1M0/00475__char.npz", "t_end": 1793836156.9, "wall_s": 30.264856789028272}
+{"kind": "seg", "pid": 129406, "t0": 1793836157.9, "t1": 1793836173.9, "hwm_gb": 0.193, "vmsize_max_gb": 0.372, "dvcs": 1}
+{"kind": "seg", "pid": 129410, "t0": 1793836146.8, "t1": 1793836173.9, "hwm_gb": 0.16, "vmsize_max_gb": 0.338, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R4__s755434585_E1M0/00475__char.npz", "t_end": 1793836173.6, "wall_s": 27.2934115609969}
+{"kind": "chunk", "chunk": "F12.conf.R4__s757216464_E0M0/00475__char.npz", "t_end": 1793836173.9, "wall_s": 16.992840582039207}
+{"kind": "seg", "pid": 129410, "t0": 1793836173.9, "t1": 1793836181.0, "hwm_gb": 0.16, "vmsize_max_gb": 0.338, "dvcs": 1}
+{"kind": "seg", "pid": 129409, "t0": 1793836152.8, "t1": 1793836182.0, "hwm_gb": 0.177, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R4__s755434585_E1M1/00475__char.npz", "t_end": 1793836181.4, "wall_s": 29.323436322971247}
+{"kind": "chunk", "chunk": "F12.conf.R4__s757216464_E0M1/00475__char.npz", "t_end": 1793836180.0, "wall_s": 6.449654582014773}
+{"kind": "seg", "pid": 129409, "t0": 1793836182.0, "t1": 1793836190.0, "hwm_gb": 0.177, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R4__s757970808_E0M0/00475__char.npz", "t_end": 1793836189.6, "wall_s": 8.22016889398219}
+{"kind": "seg", "pid": 129409, "t0": 1793836190.0, "t1": 1793836197.1, "hwm_gb": 0.177, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R4__s757970808_E0M1/00475__char.npz", "t_end": 1793836196.2, "wall_s": 6.663961426995229}
+{"kind": "seg", "pid": 129406, "t0": 1793836173.9, "t1": 1793836201.1, "hwm_gb": 0.193, "vmsize_max_gb": 0.372, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R4__s757216464_E1M0/00475__char.npz", "t_end": 1793836200.7, "wall_s": 26.83914110000478}
+{"kind": "seg", "pid": 129406, "t0": 1793836201.1, "t1": 1793836215.2, "hwm_gb": 0.193, "vmsize_max_gb": 0.372, "dvcs": 1}
+{"kind": "seg", "pid": 129410, "t0": 1793836181.0, "t1": 1793836215.2, "hwm_gb": 0.16, "vmsize_max_gb": 0.338, "dvcs": 1}
+{"kind": "seg", "pid": 129409, "t0": 1793836197.1, "t1": 1793836218.2, "hwm_gb": 0.177, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.R4__s757216464_E1M1/00475__char.npz", "t_end": 1793836215.1, "wall_s": 35.06676307099406}
+{"kind": "chunk", "chunk": "F12.conf.R4__s757970808_E1M0/00475__char.npz", "t_end": 1793836217.9, "wall_s": 21.698337172041647}
+{"kind": "chunk", "chunk": "F12.conf.R4__s757970808_E1M1/00475__char.npz", "t_end": 1793836215.0, "wall_s": 14.288678316981532}
+{"kind": "seg", "pid": 129406, "t0": 1793836215.2, "t1": 1793836230.2, "hwm_gb": 0.193, "vmsize_max_gb": 0.372, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s757970808_E0M0/00475__char.npz", "t_end": 1793836230.1, "wall_s": 15.05627959605772}
+{"kind": "seg", "pid": 129410, "t0": 1793836215.2, "t1": 1793836236.3, "hwm_gb": 0.16, "vmsize_max_gb": 0.338, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s757970808_E0M1/00475__char.npz", "t_end": 1793836235.4, "wall_s": 20.2946546979947}
+{"kind": "seg", "pid": 129410, "t0": 1793836236.3, "t1": 1793836260.4, "hwm_gb": 0.16, "vmsize_max_gb": 0.338, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s760693773_E0M0/00475__char.npz", "t_end": 1793836259.5, "wall_s": 24.152408291003667}
+{"kind": "seg", "pid": 129409, "t0": 1793836218.2, "t1": 1793836279.5, "hwm_gb": 0.177, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "seg", "pid": 129406, "t0": 1793836230.2, "t1": 1793836280.5, "hwm_gb": 0.193, "vmsize_max_gb": 0.372, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s757970808_E1M0/00475__char.npz", "t_end": 1793836279.3, "wall_s": 61.374428701994475}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s757970808_E1M1/00475__char.npz", "t_end": 1793836279.7, "wall_s": 49.578615095990244}
+{"kind": "seg", "pid": 129410, "t0": 1793836260.4, "t1": 1793836284.6, "hwm_gb": 0.16, "vmsize_max_gb": 0.338, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s760693773_E0M1/00475__char.npz", "t_end": 1793836284.2, "wall_s": 24.684761206037365}
+{"kind": "seg", "pid": 129410, "t0": 1793836284.6, "t1": 1793836305.7, "hwm_gb": 0.16, "vmsize_max_gb": 0.338, "dvcs": 1}
+{"kind": "seg", "pid": 129410, "t0": 1793836305.7, "t1": 1793836307.7, "hwm_gb": 0.177, "vmsize_max_gb": 0.355, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s762120172_E0M0/00475__char.npz", "t_end": 1793836305.1, "wall_s": 20.864405633008573}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s762120172_E0M1/00475__char.npz", "t_end": 1793836307.1, "wall_s": 2.0369358920142986}
+{"kind": "seg", "pid": 129410, "t0": 1793836307.7, "t1": 1793836317.7, "hwm_gb": 0.186, "vmsize_max_gb": 0.365, "dvcs": 1}
+{"kind": "seg", "pid": 129406, "t0": 1793836280.5, "t1": 1793836324.8, "hwm_gb": 0.193, "vmsize_max_gb": 0.372, "dvcs": 1}
+{"kind": "seg", "pid": 129410, "t0": 1793836317.7, "t1": 1793836327.8, "hwm_gb": 0.184, "vmsize_max_gb": 0.362, "dvcs": 3}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s760693773_E1M1/00475__char.npz", "t_end": 1793836324.1, "wall_s": 44.436712883005384}
+{"kind": "seg", "pid": 129410, "t0": 1793836327.8, "t1": 1793836400.2, "hwm_gb": 0.194, "vmsize_max_gb": 0.372, "dvcs": 1}
+{"kind": "seg", "pid": 129406, "t0": 1793836324.8, "t1": 1793836405.2, "hwm_gb": 0.199, "vmsize_max_gb": 0.375, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s762120172_E1M1/00475__char.npz", "t_end": 1793836405.0, "wall_s": 80.87932759401156}
+{"kind": "seg", "pid": 129409, "t0": 1793836279.5, "t1": 1793836418.3, "hwm_gb": 0.177, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s760693773_E1M0/00475__char.npz", "t_end": 1793836417.7, "wall_s": 138.38860661297804}
+{"kind": "seg", "pid": 129406, "t0": 1793836405.2, "t1": 1793836420.3, "hwm_gb": 0.194, "vmsize_max_gb": 0.372, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s762602078_E0M0/00475__char.npz", "t_end": 1793836419.8, "wall_s": 14.794580309011508}
+{"kind": "seg", "pid": 129409, "t0": 1793836418.3, "t1": 1793836428.4, "hwm_gb": 0.177, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s762602078_E0M1/00475__char.npz", "t_end": 1793836428.1, "wall_s": 10.353722637984902}
+{"kind": "seg", "pid": 129406, "t0": 1793836420.3, "t1": 1793836450.5, "hwm_gb": 0.194, "vmsize_max_gb": 0.372, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s762602078_E1M0/00475__char.npz", "t_end": 1793836450.1, "wall_s": 30.326056785997935}
+{"kind": "seg", "pid": 129406, "t0": 1793836450.5, "t1": 1793836465.6, "hwm_gb": 0.194, "vmsize_max_gb": 0.372, "dvcs": 1}
+{"kind": "seg", "pid": 129409, "t0": 1793836428.4, "t1": 1793836469.6, "hwm_gb": 0.177, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s762602078_E1M1/00475__char.npz", "t_end": 1793836469.5, "wall_s": 41.38705908902921}
+{"kind": "chunk", "chunk": "F12.conf.U1__s762602078_E0M0/00475__char.npz", "t_end": 1793836465.3, "wall_s": 15.20437094004592}
+{"kind": "seg", "pid": 129406, "t0": 1793836465.6, "t1": 1793836476.6, "hwm_gb": 0.194, "vmsize_max_gb": 0.372, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U1__s762602078_E0M1/00475__char.npz", "t_end": 1793836475.8, "wall_s": 10.50392773700878}
+{"kind": "seg", "pid": 129410, "t0": 1793836400.2, "t1": 1793836491.7, "hwm_gb": 0.197, "vmsize_max_gb": 0.376, "dvcs": 2}
+{"kind": "seg", "pid": 129409, "t0": 1793836469.6, "t1": 1793836499.8, "hwm_gb": 0.177, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U1__s762602078_E1M0/00475__char.npz", "t_end": 1793836499.6, "wall_s": 30.1522462409921}
+{"kind": "seg", "pid": 129409, "t0": 1793836499.8, "t1": 1793836507.8, "hwm_gb": 0.177, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U1__s791319847_E0M0/00475__char.npz", "t_end": 1793836507.5, "wall_s": 7.844161747954786}
+{"kind": "seg", "pid": 129410, "t0": 1793836491.7, "t1": 1793836513.8, "hwm_gb": 0.194, "vmsize_max_gb": 0.36, "dvcs": 2}
+{"kind": "chunk", "chunk": "F12.conf.U0.5__s762120172_E1M0/00475__char.npz", "t_end": 1793836513.1, "wall_s": 205.93182904302375}
+{"kind": "seg", "pid": 129406, "t0": 1793836476.6, "t1": 1793836516.9, "hwm_gb": 0.194, "vmsize_max_gb": 0.372, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U1__s762602078_E1M1/00475__char.npz", "t_end": 1793836516.4, "wall_s": 40.611250513000414}
+{"kind": "seg", "pid": 129409, "t0": 1793836507.8, "t1": 1793836521.9, "hwm_gb": 0.177, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U1__s791319847_E0M1/00475__char.npz", "t_end": 1793836521.6, "wall_s": 14.103161598963197}
+{"kind": "seg", "pid": 129409, "t0": 1793836521.9, "t1": 1793836542.0, "hwm_gb": 0.177, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U1__s797828357_E0M0/00475__char.npz", "t_end": 1793836541.7, "wall_s": 20.151249380025547}
+{"kind": "seg", "pid": 129409, "t0": 1793836542.0, "t1": 1793836574.2, "hwm_gb": 0.177, "vmsize_max_gb": 0.356, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U1__s797828357_E0M1/00475__char.npz", "t_end": 1793836574.1, "wall_s": 32.40441864001332}
+{"kind": "seg", "pid": 129410, "t0": 1793836513.8, "t1": 1793836577.2, "hwm_gb": 0.389, "vmsize_max_gb": 0.568, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U1__s791319847_E1M0/00475__char.npz", "t_end": 1793836576.5, "wall_s": 63.397895407048054}
+{"kind": "seg", "pid": 129406, "t0": 1793836516.9, "t1": 1793836582.2, "hwm_gb": 0.194, "vmsize_max_gb": 0.372, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U1__s791319847_E1M1/00475__char.npz", "t_end": 1793836581.3, "wall_s": 64.86349170096219}
+{"kind": "seg", "pid": 129406, "t0": 1793836582.2, "t1": 1793836587.3, "hwm_gb": 0.194, "vmsize_max_gb": 0.372, "dvcs": 2}
+{"kind": "chunk", "chunk": "F12.conf.U1__s798911424_E0M0/00475__char.npz", "t_end": 1793836587.1, "wall_s": 5.821189702022821}
+{"kind": "seg", "pid": 129406, "t0": 1793836587.3, "t1": 1793836598.3, "hwm_gb": 0.194, "vmsize_max_gb": 0.372, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U1__s798911424_E0M1/00475__char.npz", "t_end": 1793836597.6, "wall_s": 10.432420353987254}
+{"kind": "seg", "pid": 129409, "t0": 1793836574.2, "t1": 1793836663.7, "hwm_gb": 0.21, "vmsize_max_gb": 0.388, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U1__s797828357_E1M0/00475__char.npz", "t_end": 1793836663.3, "wall_s": 89.15295099501964}
+{"kind": "seg", "pid": 129406, "t0": 1793836598.3, "t1": 1793836680.8, "hwm_gb": 0.194, "vmsize_max_gb": 0.372, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U1__s798911424_E1M0/00475__char.npz", "t_end": 1793836679.8, "wall_s": 82.227607326}
+{"kind": "seg", "pid": 129409, "t0": 1793836663.7, "t1": 1793836717.0, "hwm_gb": 0.222, "vmsize_max_gb": 0.4, "dvcs": 1}
+{"kind": "seg", "pid": 129409, "t0": 1793836717.0, "t1": 1793836734.1, "hwm_gb": 0.22, "vmsize_max_gb": 0.398, "dvcs": 1}
+{"kind": "chunk", "chunk": "F12.conf.U1__s798911424_E1M1/00475__char.npz", "t_end": 1793836733.2, "wall_s": 69.88233264896553}
+{"kind": "chunk", "chunk": "F12.conf.U1__s797828357_E1M1/00475__char.npz", "t_end": 1793836754.6, "wall_s": 178.11301172105595}
