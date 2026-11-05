@@ -652,3 +652,34 @@ store, lists exactly its set.
 2. `runs/mech_dupcheck.py`.
 3. Confirmation that no chunk is missing in any block.
 4. A report to Will before the gate assembly and the double read with cmp.
+
+## Correction M10 (Will 2026-11-04, after M4 production; before any real read)
+The cost checkpoints count only the current launch. No statistic, seed, replicate or read changes, and no chunk is
+recomputed: production is complete, so M10 governs any future launch.
+
+**The change** (`reread/h1/mech/jobs.py`, `worker`, commit `060bb59`). The 25%, 50% and 75% checkpoints are fractions
+of the chunks left at launch, and count only chunks completed in this launch.
+
+**Reason.** Before M10 the fraction was (chunks done before the launch + this launch's) / the share. The M9 shares were
+74% (workstation) and 73% (char) done at launch. So each fired its 75% checkpoint after 48 and about 31 chunks, and
+nothing checked the remaining 880 and 320. The overall M9 ratios were 0.747 and 0.872, so nothing was missed.
+
+**Diff guard.** `git diff decf553 060bb59 -- <CODE_FILES>`:
+```
+-    cps = {b: sorted(q for q in CF.CHECKPOINTS if before[b] / max(share_n[b], 1) < q) for b in blocks}
++    cps = {b: list(CF.CHECKPOINTS) for b in blocks}   # M10: checkpoints are fractions of this launch's to-do
+-                frac = (before[b] + a[2]) / max(share_n[b], 1)
++                frac = a[2] / max(share_n[b] - before[b], 1)
+```
+- Exactly these two lines, in `jobs.py`. Hashed files are clean.
+- The live sha is `6fc7cd25a7bf05723622e4dc3a63ac5cd16627dd29286d0c123611a448ff8b43`, kept for every block alongside
+  M4, M5, M6, M7 and M9.
+- The manifest sha changes from `0205d14c…` to `64bb194e…`. The full verify under the M10 sha: 52,768 chunks, none
+  missing.
+- `tests/test_m10.py` resumes a 4-chunk remainder and requires checkpoints at 1, 2 and 3 chunks of the launch. It
+  passes on M10 and fails on the pre-M10 code. Mech tests: 48 passed.
+
+**Specarith's queue.** It does not share this logic. FN1-h2's checks are queue tasks placed after fixed parts of the
+current launch's to-do, so they cannot bunch up at the start. A related weakness is reported to Will, not changed
+here: its check ratio is cumulative over every completed segment, the earlier launch's included, so a relaunch's own
+overrun is diluted.
