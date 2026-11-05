@@ -14,9 +14,34 @@ The `notes` field of `.zenodo.json` carries items 1 and 2 verbatim.
    Institute's terms of use apply). No spike data and no literature PDFs are tracked. `inputs/sources/SOURCES.md` lists
    the sources read; the PDFs and their extracted text are git-ignored.
 
+**Will's rulings (2026-11-05).**
+- **A new version of the legacy ARS record**, published after the merger. The version notes (`.zenodo.json` `notes`,
+  first sentence) state that v1 results are provenance, not v2 passes.
+- **LICENSE kept** (9a86f64).
+- **SPDX identifier and creator match legacy ARS.**
+  - The legacy record: `agpl-3.0-or-later`, creator `combust`.
+  - The legacy repo: `CITATION.cff` `AGPL-3.0-or-later`, author `combust`; README "See `LICENSE`".
+  - Now `.zenodo.json` reads `agpl-3.0-or-later` / `combust`, `CITATION.cff` `AGPL-3.0-or-later` / `combust`, and
+    README "AGPL-3.0-or-later. See `LICENSE`. Author: combust."
+
+**The legacy record is linked through Zenodo's GitHub integration** (checked 2026-11-05 on the public API).
+- **The record.** Concept DOI 10.5281/zenodo.23074108, six versions (2026.09.30, .10.07, .10.09, .10.09.1, .10.11,
+  .10.12).
+- **The evidence.** Each version holds exactly one file, `ErnestG4/ARS-<tag>.zip`: the archive the integration makes
+  from a GitHub release of `ErnestG4/ARS`. The first version is also archived in Software Heritage.
+- **No later version exists,** so the 2026-10-29 hand-built bundle was never uploaded.
+- **So publishing a GitHub release on `ErnestG4/ARS` after the merger creates the ARSv2 version automatically.**
+  - It lands under the same concept DOI, and nothing is uploaded by hand.
+  - The integration reads `.zenodo.json` at the release's tag. The file must therefore be final on `main` before the
+    release is published.
+  - Any published release triggers a version, so no other release is made in the meantime.
+- **Not checkable from here:** whether the repository's toggle is still on in Will's Zenodo account (GitHub settings
+  in Zenodo). Will confirms it before the release.
+
+**Pre-push grep (2026-11-05).** The metadata files (`.zenodo.json`, `CITATION.cff`, this file, `README.md`,
+`LICENSE`) have 0 matches. The tracked-file result is in `runs/PREPUSH_GREP_2026-11-05.md`.
+
 **Open for Will.**
-- **New record or new version?** Is ARSv2 a new version under the legacy ARS concept DOI, or a separate record? The
-  legacy `.zenodo.json` (version 2026.10.12) stays on `legacy`.
-- **LICENSE file.** ARSv2 had no `LICENSE` file. One is added in its own commit: the AGPL-3.0 text from Kyklophoria,
-  byte-identical to the legacy ARS `LICENSE`. It can be dropped before the push if Will prefers.
+- **The title** reads "Spectrometer", as ARSv2's README does. The legacy record and repo say "ARS — Arithmetic
+  Resonance *Spectrograph*". A new version under the same concept shows the latest title, so the choice is Will's.
 - **Title and description:** Will's wording.

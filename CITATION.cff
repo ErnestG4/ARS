@@ -26,7 +26,9 @@ abstract: >
   power cell is structurally unreadable in every group. The seal is
   OpenTimestamps-stamped and Bitcoin-attested before the read; post-hoc
   observations are labelled and not interpreted (reread/H1_MECH_REPORT.md).
-  Code is AGPL-3.0-or-later.
+  This is ARSv2, a new version of the ARS record (concept DOI
+  10.5281/zenodo.23074108); results of the earlier ARS v1 versions are
+  provenance, not ARSv2 passes. Code is AGPL-3.0-or-later.
 authors:
   - name: combust
     email: combust@thespot.chat

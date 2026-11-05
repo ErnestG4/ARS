@@ -170,8 +170,11 @@ def main():
                 for f in r["F4"]["lock_readout"]["families"]]),
             note="F2's Hz is the rule's descriptive coverage (bin centre x in-presentation mean rate, warped by the "
                  "unfold), not a physical frequency estimate; F4's is fraction x f_base in physical time")
-    (OUT / "f2_f4_overlap.json").write_text(json.dumps(dict(label=LABEL, question="(b) F2 peak vs F4 family",
-                                                            units=ov), indent=1, default=float) + "\n")
+    (OUT / "f2_f4_overlap.json").write_text(json.dumps(dict(
+        label=LABEL, question="(b) F2 peak vs F4 family",
+        status="NOT COMPARABLE (Will 2026-11-05): F2 peaks are in unfolded coordinates (cycles per mean spacing); F4 "
+               "families are fractions of f_base in physical time. The values are kept for the record only.",
+        units=ov), indent=1, default=float) + "\n")
 
     # (c) the 8 oscillation units
     b, _ = D.load_banked()

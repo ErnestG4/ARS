@@ -132,6 +132,31 @@ alongside as context.
 | inter-presentation gaps | alternate as the start times do (durations are constant) | the same |
 | F3's named timing lines | all at integer multiples of f_base; none at an odd multiple of f_base/2 | the same |
 
+**Per block, the 11 units' sessions (Will 2026-11-05: "Does the stimulus presentation table have period-two
+structure … in the 11 F4 units' sessions and blocks?").**
+- Each value is the alternating component ÷ its null SD, except where stated. The null SD is about 0.07; a pure
+  period-two series would read about 14.
+- "Unordered" is the probability that two presentations share a condition if the order were random.
+- The amplitude is half the even-minus-odd difference of the start-to-start intervals.
+
+| session (F4 units) | DG block | n | conditions: same as next / next-but-one (unordered) | orientation | TF | blanks (n) | durations | frames ×60 Hz | start-to-start | onset alternation amplitude |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 754829445 (3) | 2 | 200 | 0.055 / 0.020 (0.028) | 0.0 | 1.8 | 1.9 (10) | 0.4 | 180 in all | 6.8 | 13 µs |
+| 754829445 (3) | 5 | 200 | 0.015 / 0.015 (0.027) | 1.1 | 1.1 | 1.0 (9) | 0.1 | 180 in all | 4.4 | 7 µs |
+| 754829445 (3) | 7 | 230 | 0.009 / 0.018 (0.027) | 0.8 | 0.1 | 0.3 (11) | 0.7 | 180 in all | 0.2 | 0 µs |
+| 757216464 (1) | 2 | 200 | 0.030 / 0.020 (0.030) | 1.1 | 0.8 | 0.6 (12) | 0.7 | 180 in all | 1.5 | 2 µs |
+| 757216464 (1) | 5 | 200 | 0.020 / 0.010 (0.029) | 0.7 | 0.7 | 0.0 (12) | 0.2 | 180 in all | 6.6 | 11 µs |
+| 757216464 (1) | 7 | 230 | 0.035 / 0.013 (0.027) | 0.6 | 1.2 | 0.0 (6) | 1.0 | 180 in all | 7.6 | 12 µs |
+| 760693773 (3) | 2 | 200 | 0.040 / 0.015 (0.029) | 2.1 | 0.0 | 0.3 (9) | 0.6 | 180 in all | 5.7 | 9 µs |
+| 760693773 (3) | 5 | 200 | 0.040 / 0.030 (0.027) | 0.4 | 0.1 | 0.7 (8) | 0.2 | 180 in all | 2.1 | 3 µs |
+| 760693773 (3) | 7 | 230 | 0.035 / 0.022 (0.029) | 1.2 | 0.6 | 0.3 (13) | 0.3 | 180 in all | 9.3 | 17 µs |
+| 762602078 (3) | 2 | 200 | 0.020 / 0.030 (0.029) | 1.0 | 0.5 | 2.3 (5) | 0.2 | 180 in all | 4.0 | 6 µs |
+| 762602078 (3) | 5 | 200 | 0.015 / 0.030 (0.029) | 1.1 | 0.4 | 0.0 (10) | 0.2 | 180 in all | 6.5 | 12 µs |
+| 762602078 (3) | 7 | 230 | 0.017 / 0.031 (0.030) | 0.2 | 0.7 | 0.8 (15) | 0.9 | 180 in all | 0.8 | 1 µs |
+| 791319847 (1) | 2 | 200 | 0.015 / 0.051 (0.026) | 1.4 | 0.3 | 0.0 (6) | 2.0 | 180 in all | 1.5 | 2 µs |
+| 791319847 (1) | 5 | 200 | 0.005 / 0.020 (0.029) | 0.5 | 1.0 | 0.3 (15) | 0.5 | 180 in all | 2.5 | 3 µs |
+| 791319847 (1) | 7 | 230 | 0.022 / 0.026 (0.027) | 2.0 | 1.6 | 0.3 (9) | 0.9 | 180 in all | 10.3 | 18 µs |
+
 What this finds:
 - **No period-two structure in conditions, orientation, TF, blanks, durations or frame counts.** All are within about
   2–3 null SDs of an unordered sequence.
@@ -141,15 +166,13 @@ What this finds:
   - Method note: for independent jitter on onset times, the interval series has r1 = −0.5 exactly.
 - Not interpreted.
 
-**(b) The two units in both lists (`posthoc/f2_f4_overlap.json`).**
-
-| unit | F2 argmax (cycles/mean spacing) | F2 descriptive Hz (bin centre × rate; unfold-warped) | F4 family | F4 frequency (× f_base = 0.3331 Hz) | odd multiple of f_base/2 | F2 Hz ÷ (f_base/2) |
-|---|---|---|---|---|---|---|
-| 754829445/951768340 | 0.725 | 4.80 (rate 6.62 Hz) | 11/2 | 1.832 Hz | 11 | 28.8 |
-| 757216464/951801318 | 1.175 | 6.89 (rate 5.86 Hz) | 5/2 | 0.833 Hz | 5 | 41.4 |
-
-- F2's Hz is the rule's descriptive coverage, not a physical frequency estimate. F4's is in physical time.
-- Not interpreted.
+**(b) The two units in both lists: not comparable (Will 2026-11-05).**
+- F2 peaks are in unfolded coordinates (cycles per mean spacing).
+- F4 families are in physical time (fractions of f_base).
+- There is no common axis. The rule's descriptive Hz (bin centre × rate) is warped by the unfold and is not a
+  physical frequency.
+- The units are 754829445/951768340 (F2 argmax 0.725; F4 family 11/2) and 757216464/951801318 (F2 1.175; F4 5/2).
+  The values are kept in `posthoc/f2_f4_overlap.json`, marked not comparable.
 
 ### III.3 The 8 "oscillation" units (descriptive; `posthoc/oscillation_units.json`)
 
@@ -189,7 +212,35 @@ Recorded before those arms are reused anywhere. Only synthetic trains were used 
     never refused.
 - **What the reported R fire rates rest on.** Refused replicates are counted, never substituted (`blocks.f4_rep`). The
   R2 and R4 F4 fire rates therefore rest on the replicates whose train ended inside the epoch.
-- **Before reuse.** A reused R arm must generate on the span and stop at t1 (or truncate there), and be re-sealed.
+- **Before reuse (Will 2026-11-05).** The generator is fixed first: it stops at the epoch end. Then the arm is
+  re-sealed. Only then may it be used again.
+- **Survivors are a biased null sample.** Refusal depends on the drawn train (it happens on overrun), so the
+  replicates that survive are those whose total span fell short of the epoch.
+
+**Reach: every use of `gen.span_gamma` in ARSv2's sealed reads, A0–A2 included (Will 2026-11-05).**
+
+| read | use | gated? | read path | refused |
+|---|---|---|---|---|
+| H1 A0, A0b, A1, A2 | none: `reread/h1` (outside `mech/`) has no `span_gamma` and no gamma generator in any read path | – | – | – |
+| H1 mech F4null, `F4.cal.gamma4` | D22 stationary family, calibration | **yes** (sets c*_g) | constant rate (`profile_const`), record = the train's own span | **0 / 48,000** |
+| H1 mech F4null, `F4.val.gamma4` | the same, validation | **yes** (the gate) | the same | **0 / 96,000** |
+| H1 mech F4conf, `F4.conf.R2` | confound R, shape 2 | no (§2: reported, not gated) | λ̂_LOO (`profile_loo`), grid = the epoch | 5,961 / 12,000 |
+| H1 mech F4conf, `F4.conf.R4` | confound R, shape 4 | no | the same | 6,040 / 12,000 |
+
+The same construction (a fixed count from t0 at a rate) is also in three sealed engine gates. None of them uses
+`span_gamma`.
+- **The gates.** `gates/g2_lock.py` (schedcal gamma4), `g2_lock_d21.py` and `g2_lock_d22.py` (gamma4).
+- **How they read.** Each reads at a constant rate with no external rate grid, so the record is the train's own span.
+  None can refuse on overrun. None catches EngineRefusal, so a refusal would have stopped the gate, not dropped a
+  replicate.
+- **The related per-segment generator.** `gen.renewal_segments`, used by the F1/F2 confound R, starts each segment at
+  0 and is read per segment. It refused 0 of 24,000 (R2) and 0 of 24,000 (R4).
+
+**So no gated arm in any sealed read had a refusal from this generator, and no read needs a disclosure.**
+- The refusals fall only in the F4 confound arms R2 and R4. Those are reported, not gated, and they feed only the
+  "not separated from R" label.
+- No F4 group carries that label, and F4 is INAPPLICABLE for every unit, so no label rests on them.
+- No verdict changes.
 
 ## Files
 - **Rule and corrections:** `reread/H1_MECH_RULE.md`.

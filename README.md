@@ -11,3 +11,7 @@ claims through it. The purpose is understanding, not publication.
 - `LEGACY.md` — the frozen legacy tree, the read-only worktree, and the commit it is pinned to.
 
 Nothing is pushed or published without Will.
+
+## License
+
+AGPL-3.0-or-later. See `LICENSE`. Author: combust.
