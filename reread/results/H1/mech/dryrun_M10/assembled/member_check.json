@@ -1,0 +1,76 @@
+{
+ "complete": true,
+ "members": {
+  "s754312389_u900000000": {
+   "F1": {
+    "exceed": 2,
+    "n": 20,
+    "outcome": "FAIL",
+    "passed": false,
+    "rate": 0.1,
+    "wilson99_hi": 0.37949407617596626
+   },
+   "F2": {
+    "exceed": 1,
+    "n": 20,
+    "outcome": "FAIL",
+    "passed": false,
+    "rate": 0.05,
+    "wilson99_hi": 0.318293175197997
+   },
+   "F4": {
+    "exceed": 1,
+    "n": 20,
+    "outcome": "FAIL",
+    "passed": false,
+    "rate": 0.05,
+    "wilson99_hi": 0.318293175197997
+   },
+   "group": "s754312389_E0",
+   "stratum": "s754312389_E0M0"
+  },
+  "s754312389_u900000002": {
+   "F1": {
+    "exceed": 0,
+    "n": 20,
+    "outcome": "FAIL",
+    "passed": false,
+    "rate": 0.0,
+    "wilson99_hi": 0.24910114516115206
+   },
+   "F2": {
+    "exceed": 0,
+    "n": 20,
+    "outcome": "FAIL",
+    "passed": false,
+    "rate": 0.0,
+    "wilson99_hi": 0.24910114516115206
+   },
+   "F4": {
+    "exceed": 0,
+    "n": 20,
+    "outcome": "FAIL",
+    "passed": false,
+    "rate": 0.0,
+    "wilson99_hi": 0.24910114516115206
+   },
+   "group": "s754312389_E1",
+   "stratum": "s754312389_E1M1"
+  }
+ },
+ "void_reason": "shared null not valid for its members",
+ "void_structures": {
+  "F1": [
+   "s754312389_E0M0",
+   "s754312389_E1M1"
+  ],
+  "F2": [
+   "s754312389_E0M0",
+   "s754312389_E1M1"
+  ],
+  "F4": [
+   "s754312389_E0",
+   "s754312389_E1"
+  ]
+ }
+}

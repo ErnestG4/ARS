@@ -82,6 +82,21 @@ def item_b():
     return ok, "; ".join(notes) + ("" if kinds >= {"seal", "pre-read"} else f"; stamps present: {sorted(kinds)}")
 
 
+PROVENANCE = ("code_sha256", "manifest_sha256", "code_commit", "mech_rule_commit")
+
+
+def _masked(p):
+    """A dry-run output with its provenance labels masked (they name the code and manifest that produced it)."""
+    b = p.read_bytes()
+    if p.suffix != ".json":
+        return b
+    def m(o):
+        if isinstance(o, dict):
+            return {k: ("<provenance>" if k in PROVENANCE else m(v)) for k, v in o.items()}
+        return [m(v) for v in o] if isinstance(o, list) else o
+    return json.dumps(m(json.loads(b)), sort_keys=True).encode()
+
+
 def item_c():
     D, S = M / "dryrun_M10", M / "dryrun"
     try:
@@ -89,18 +104,19 @@ def item_c():
         cmpd = json.loads((D / "read/compare.json").read_text())
     except FileNotFoundError:
         return False, "dryrun_M10 not complete"
-
-    def tree(base):
-        return {str(p.relative_to(base)): hashlib.sha256(p.read_bytes()).hexdigest()
-                for sub in ("assembled", "read/read1", "read/read2") for p in (base / sub).rglob("*") if p.is_file()}
-    a, b = tree(D), tree(S)
-    same = a == b
+    files = lambda base: sorted(str(p.relative_to(base)) for sub in ("assembled", "read/read1", "read/read2")  # noqa
+                                for p in (base / sub).rglob("*") if p.is_file())
+    fa, fb = files(D), files(S)
+    raw = [f for f in fa if f in fb and (D / f).read_bytes() != (S / f).read_bytes()]
+    content = [f for f in fa if f in fb and _masked(D / f) != _masked(S / f)]
     clockfree = not any(k in (D / "read" / f).read_text() for f in ("compare.json", "result.json")
                         for k in ("wall_s", "elapsed", "timestamp"))
-    ok = res.get("identical", None) is not False and same and clockfree and \
-        all(l.get("identical", True) for l in (cmpd if isinstance(cmpd, list) else cmpd.get("files", [])))
-    return ok, (f"dryrun_M10 double read identical by cmp; {len(a)} assembled/read files equal the sealed dry run's: "
-                f"{same}; timings only in sidecars: {clockfree}")
+    sidecars = all((D / "read" / f"read{i}.timing.json").exists() for i in (1, 2))
+    ok = (cmpd.get("identical") is True and res.get("outcome") == "READ" and fa == fb and not content
+          and clockfree and sidecars)
+    return ok, (f"dryrun_M10: {cmpd.get('cmp_line')}; {len(fa)} assembled/read files, same set as the sealed dry run "
+                f"{fa == fb}, content equal with provenance labels masked {not content} (byte-different only in "
+                f"{PROVENANCE}: {raw}); timings only in sidecars {clockfree and sidecars}")
 
 
 def item_d():
