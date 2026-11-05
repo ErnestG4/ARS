@@ -580,7 +580,13 @@ this run, which keeps (D′/p) = +1 and the mirrored construction, as briefed.
 - The smoke values are not part of the run and are not reported.
 - Lesson: a smoke test on a fresh statistic should print shapes and timings only.
 
-**Status:** committed; run queued tonight (spot load about 10 of 56 cores, 108 GB available).
+**Will (2026-11-04, verbatim):** "L18: design accepted. Add to the report: “4 cells at p = 0.0195 each; family-wise
+false-EXCEEDS rate up to about 8%.” The smoke-test lapse is contained: D′, β and the test direction were fixed in the
+brief, and k ≥ 8 is forced at n = 9."
+- **Family-wise rate (for the report):** 4 cells at p = 0.0195 each; family-wise false-EXCEEDS rate up to about 8%
+  (1 − (1 − 0.0195)⁴ = 0.076 for independent cells).
+
+**Status:** committed 4feebe59; design accepted by Will; running as pueue 2289 (started 21:14 PST 11-04).
 
 ## Status
 L1 and L2 have no theory-fixed prediction yet. The routes in progress: the R₂ phase (`ph2r2/`, pair correlation with

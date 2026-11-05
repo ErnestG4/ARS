@@ -1666,6 +1666,22 @@ rule checks every chunk against its own job's model. One sampled job per block, 
 - A projection that rests on one sampled instance is labelled as such and is not used by a stop rule.
 - Related: §9.F (dry-run the double read), the round-84 first-wave rule.
 
+**Per-launch cost ratio (process fix, Will, 2026-11-04).** "Compute the cost ratio per launch, not cumulatively across
+relaunches, so a relaunch's own overrun isn't diluted."
+- Each launch is checked on its own completed segments against the price, at every in-flight check and at the end.
+- The cumulative ratio may be printed for the record, but it is never the stop criterion.
+- Launch membership is read from the completion log's order and the declared launch sizes.
+- Code: `specarith/fn1/queue_cost_launch.py`.
+- **Hashed rule files are not edited.** The FN1-h2 cumulative rule `fn1h2_costs.py` is in that seal's stamp manifest,
+  so the fix is a new module. Its `guard` mode is the diff guard:
+  - the hashed file still matches its manifest hash;
+  - the new code parses the logs exactly as the sealed rule does;
+  - the sealed rule run on the committed logs prints the committed record byte for byte.
+- **The FN1-h2 build, per launch:**
+  - first wave 0.839×, bulk to the midpoint stop 0.921×, relaunch **1.060×**, against 0.990× cumulative;
+  - no launch exceeded 1.25×;
+  - red path: at a 50 s price the relaunch alone reads 1.298× (EXCEEDS), while the cumulative figure is 1.212×.
+
 **§9.G extension: limit-periodic and quasi-periodic statistics (bridge kit A3, Will, 2026-10-31).** Don't assume √N
 noise for a statistic built from a limit-periodic or quasi-periodic sequence. Calibrate the SE on the planted witness,
 and where possible derive the rate from the coefficient decay.

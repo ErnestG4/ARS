@@ -2689,3 +2689,11 @@ Lead L18, character-projection excess at β 0.45/0.40. Record it. Then a confirm
 Run it tonight if spot is free.
 Accepted as reported: the descriptive items (quadratic −0.280, matched N −0.553, K0 t = 1.71, Spearman 0.961 over 18), and the Chen-control reading as the C trend.
 Will does all pushes.
+
+### FN1-h2 §3(e) wording; slope SE; L18 design accepted; per-launch cost check; real-quadratic conductor (2026-11-04; Will, verbatim)
+Post-hoc §3(e): accepted with your checks. Replace my “about ⅓” text with: “The two h = 1 references differ in level and slope (0.0451 against 0.0561). Their R separation is 0.003 at the primary fields’ mean C and 0.015 at the h = 1 mean C, against (★)’s 0.024. (★)’s X-dependence matches neither the level nor the slope; (★) predicts the line at X*/2 to be about 3% steeper, and it is 20% flatter. The sealed verdict and attribution are unchanged.”
+
+Quantify the slope difference. Give its SE, allowing for the correlated field offsets: both references use the same nine fields.
+L18: design accepted. Add to the report: “4 cells at p = 0.0195 each; family-wise false-EXCEEDS rate up to about 8%.” The smoke-test lapse is contained: D′, β and the test direction were fixed in the brief, and k ≥ 8 is forced at n = 9. Report the four cells, the control, and the D′ = 5 anchor check when task 2289 finishes.
+Queue cost check (process fix): compute the cost ratio per launch, not cumulatively across relaunches, so a relaunch’s own overrun isn’t diluted. Apply the diff guard if hashed.
+Desk only, no compute, optional when idle: derive the analytic conductor of the angle characters for real quadratic fields, including how the regulator enters. State what it predicts for ℤ[√2]’s position in RQ1 relative to ℤ[i] and ℤ[ω].

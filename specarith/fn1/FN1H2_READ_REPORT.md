@@ -191,14 +191,54 @@ READ1.json and the pinned simulation only; no data read.
 - so the control correlations of §2 (+0.879, −0.598) are the C-trend of s_j seen through near-functions of C, and
   can't be separated from it on these nine fields.
 
-**(e) Will's post-hoc addition (2026-11-04, verbatim; labelled post hoc).**
+**(e) Will's post-hoc addition (2026-11-04, verbatim; labelled post hoc).** The "about ⅓" sentence was replaced by Will's second text the same day (verbatim, marked [replacement]); the checks on it follow the quotation.
 
-> s_X − s_N = +0.16, against +0.55 predicted by (★). Both references are h = 1 data, so the h = 1 relation moves about
-> ⅓ as much between X*/2 and X* as (★)'s log X term predicts. Consequences:
+> s_X − s_N = +0.16, against +0.55 predicted by (★). [replacement:] The two h = 1 references differ in level and
+> slope (0.0451 against 0.0561). Their R separation is 0.003 at the primary fields' mean C and 0.015 at the h = 1
+> mean C, against (★)'s 0.024. (★)'s X-dependence matches neither the level nor the slope; (★) predicts the line at
+> X*/2 to be about 3% steeper, and it is 20% flatter. The sealed verdict and attribution are unchanged. [end of
+> replacement] Consequences:
 > (★) gets the conductor ordering right but overstates the finite-size term.
 > With the measured shift, L-value under 'runs in N' would sit near −1.23, about 2.9 SE from the observed s.
 > The verdict's dependence on 'runs in X' is weaker than the seal's 24% figure implied.
 > The sealed attribution is unchanged.
+
+**Checks on the replacement text, for Will's ruling** (post hoc; `lead/fn1h2_read_posthoc_slope.py`, output
+`lead/FN1H2_READ_POSTHOC_SLOPE.json`, sha256 c9926cef…; arithmetic on READ1.json and desk (★) at K_P, β 0.55). Two of its
+numbers do not match what this check finds:
+- **"(★) predicts the line at X*/2 to be about 3% steeper."** Evaluated at K = 57,801 over the nine h = 1 C, (★)'s
+  slope goes from 0.0294 (log X*) to 0.0243 (log X_N): **17% flatter**, not steeper.
+  - At the smaller L, fewer frequencies k are below saturation (k_sat = e^{(L−C)/2}). That outweighs the 1/L factor
+    in the unsaturated terms.
+  - So in relative terms the measured −19.6% is near (★)'s −17.3%.
+  - In absolute terms (★)'s slope is about half the measured one (0.029 against 0.056), the known level misfit of (★)
+    on this statistic (RQ1-b); its predicted Δb is 0.0051 against the measured 0.0110.
+- **"against (★)'s 0.024".** At β 0.55, (★)'s separation R★(C; log X_N) − R★(C; log X*) is 0.0127 at the primary mean
+  C (4.30), 0.0195 at the h = 1 mean C (3.17), and 0.0190 averaged over the nine h = 1 fields.
+  - 0.023 is (★)'s β 0.45 value in the L18 prediction file.
+  - The measured 0.003 and 0.015 are 23% and 78% of (★) at the same positions.
+- So "matches neither the level nor the slope" holds for the level at the primary positions. It does not hold for the
+  relative slope change.
+
+**The slope difference and its SE (Will: "allowing for the correlated field offsets").**
+- Δb = b_X − b_N = 0.0561 − 0.0451 = **+0.0110** (b_N is 19.6% below b_X).
+- Because OLS is linear, Δb is exactly the slope of the per-field difference d = R_X − R_N on C. Offsets the two
+  references share cancel in d.
+  - Their line residuals correlate at +0.91.
+
+| SE of Δb | Value | Δb / SE |
+|---|---|---|
+| Paired (residuals of d about its line, 7 df) | **0.0048** | t = 2.27, two-sided p = 0.057 |
+| Leave-one-field-out jackknife | 0.0096 | 1.14 |
+| Naive (the two slopes treated as independent) | 0.0126 | 0.87 |
+
+- **It rests on −163.**
+  - Its d is +0.026, the only positive value; the other eight lie between −0.010 and −0.033.
+  - Leaving −163 out, Δb = 0.0011; the other eight leave-one-out values are 0.0103–0.0126.
+  - So the "20% flatter" line at X*/2 is −163's R moving the other way from the other eight fields, which is why the
+    jackknife SE is twice the paired one.
+  - −163 is also the field whose χ′ ΔR is negative at β 0.55 (§2), and the largest leave-one-out residual about the
+    X* line (seal §5).
 
 **Basis and checks** (post hoc; `lead/fn1h2_read_posthoc_sim.py`, output `lead/FN1H2_READ_POSTHOC_SIM.json`, sha256
 45c16ae9…; sealed simulation model and code `fn1h2_sim.simulate`, imported unchanged, new seeds 20261105 + i, 200,000
@@ -207,7 +247,7 @@ draws per row).
 - **The shift.** s_X = −0.3929 (against the X* line), s_N = −0.5526 (against the matched-N line), so
   s_X − s_N = **+0.160**.
   - **Against (★):** 0.29 of the linearised +0.55 (the seal's matched-N prediction), and 0.24 of the exact (★) value
-    +0.662 (§2 of the seal). "About ⅓" uses the linearised value.
+    +0.662 (§2 of the seal).
   - **It is not a pure shift.** The two lines have different slopes (b_X 0.0561, b_N 0.0451). At the common slope b_X,
     the primary offsets differ by +0.051 in s units. The other +0.108 comes from the slope change.
   - In R units the two h = 1 lines differ by +0.0029 at the primary nine's mean C (4.30) and by +0.0153 at the h = 1
@@ -263,4 +303,5 @@ draws per row).
 - `verify_fn1h2_read.py`: the record checker.
 - `lead/fn1h2_read_posthoc.py`, `lead/FN1H2_READ_POSTHOC.json`: §3, post hoc.
 - `lead/fn1h2_read_posthoc_sim.py`, `lead/FN1H2_READ_POSTHOC_SIM.json`: §3 (e), post hoc.
+- `lead/fn1h2_read_posthoc_slope.py`, `lead/FN1H2_READ_POSTHOC_SLOPE.json`: §3 (e) slope check, post hoc.
 - `timestamps/FN1H2_SEAL_STAMP_2026-11-04.txt.ots` (attested) and `_VERIFY.json`.
