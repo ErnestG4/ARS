@@ -736,6 +736,15 @@ twisted-family, cross-term, neither, a broken mirror identity, anchor mismatch, 
 - **Desk accepted; the lattice explanation for L18 is WITHDRAWN (Will, 2026-11-05, verbatim):** "With K = N^β, the
   cross term appears at K ≪ k* and is absent nearest k*." Task 2493 is read against the zero-correlation alternative.
   The lattice signatures stay in the analysis as committed.
+- **L18c result** (pueue 2493; 1.48 core-h, 0.99× price; report `fn1/FN1_L18C_REPORT.md`).
+  - **Validity:** anchors bit for bit; the Parseval reconstruction agrees in all 108 cells.
+  - **Readings as committed:** (a) ZERO-CORRELATION (ρ(e_diff, K/k*) −0.61; 84% of the K/k* < 0.05 cells above
+    2 SE); (b) MIXED (6 zero-correlation, 3 neither, 0 lattice); (c) NEITHER (the onset/cutoff detector was driven by
+    single noisy bins).
+  - **Where c(k) lives:** > 0 from the smallest k to about 0.03–0.1 k* (0.2–0.7 √N). Sign change at 0.06–0.18 k*
+    (median about 0.12 k*, about 0.75 k_sat; 0.26–1.36 √N). Negative lobe over about [0.1, 0.3)·k*. About 0 above
+    k*, except −67 and −163 (+0.007, +0.010 at [1, 3)·k*).
+  - The scale follows k* ∝ 1/(w√|D|), not √N. e_diff falls with K/k* and vanishes at β 0.55 at all three X.
 
 ## Status
 L1 and L2 have no theory-fixed prediction yet. The routes in progress: the R₂ phase (`ph2r2/`, pair correlation with
