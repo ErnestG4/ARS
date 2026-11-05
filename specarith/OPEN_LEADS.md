@@ -745,6 +745,14 @@ twisted-family, cross-term, neither, a broken mirror identity, anchor mismatch, 
     (median about 0.12 k*, about 0.75 k_sat; 0.26–1.36 √N). Negative lobe over about [0.1, 0.3)·k*. About 0 above
     k*, except −67 and −163 (+0.007, +0.010 at [1, 3)·k*).
   - The scale follows k* ∝ 1/(w√|D|), not √N. e_diff falls with K/k* and vanishes at β 0.55 at all three X.
+- **L18d desk** (`fn1/lead/FN1_L18D_BK_DESK.md`; derivation and predictions committed first, af0d3c85).
+  - The BK-type cross-correlation reduces to the Chebyshev diagonal: the Rankin–Selberg L_K(s, χ′∘N) has no pole,
+    and the off-diagonal HL local factor σ_{D′}(m) vanishes for every m.
+  - Predicted: about 2–4·10⁻⁵, negative, flat in β, no tie to ΔR★.
+  - Measured: +0.04–0.05, positive, β-dependent, and ρ = e_diff/ΔR★_N = 0.38–0.53 stable across D′ (the "1.4×").
+  - **Excluded at this order.** The open constraint is R^± − R_ref ≈ ΔR★_N(1 ± ρ), ρ ≈ 0.4 in the coarse windows and
+    → 0 past saturation; the failing assumption is HL independence of a prime's χ′ class from the angular pair
+    structure.
 
 ## Status
 L1 and L2 have no theory-fixed prediction yet. The routes in progress: the R₂ phase (`ph2r2/`, pair correlation with

@@ -69,3 +69,41 @@ This is a sketch at the level of the BK heuristic and the ratios conjecture, not
   L(s, χ′χ_D) near s = ½, of size about X^{−½}·log, and varies irregularly with D′ and D. **No proportionality to
   (★)'s ΔR★** (the twisted-family conductor term ½[R★(C + 2 log D′) − R★(C)]) is predicted: BK's diagonal does not
   know the twisted conductor.
+
+## 4. Comparison with the measured cross term (written after §1–§3 were committed, af0d3c85)
+
+**Measured** (L18b; e_diff = mean over the nine fields; ρ = e_diff/ΔR★_N):
+
+| D′, β | e_diff | ΔR★_N | ρ | ΔR⁺/ΔR★_N | ΔR⁻/ΔR★_N | BK prediction 2(n⁺ − n⁻)/N |
+|---|---|---|---|---|---|---|
+| 5, 0.45 | +0.045 | +0.085 | 0.53 | 1.44 | 0.38 | about −2·10⁻⁵ |
+| 5, 0.40 | +0.039 | +0.088 | 0.44 | 1.29 | 0.41 | about −2·10⁻⁵ |
+| 13, 0.45 | +0.043 | +0.109 | 0.40 | 1.41 | 0.61 | about −2·10⁻⁵ |
+| 13, 0.40 | +0.049 | +0.124 | 0.40 | 1.37 | 0.58 | about −2·10⁻⁵ |
+| 17, 0.45 | +0.043 | +0.113 | 0.38 | 1.44 | 0.68 | about −1·10⁻⁵ |
+| 17, 0.40 | +0.054 | +0.132 | 0.41 | 1.48 | 0.66 | about −1·10⁻⁵ |
+| 5 / 13 / 17, 0.55 | +0.001 / +0.003 / +0.001 | +0.044–0.048 | 0.01–0.06 | 0.88–1.01 | 0.83–0.97 | about −1 to −2·10⁻⁵ |
+
+**Prediction by prediction:**
+- **Magnitude:** predicted about 2–4·10⁻⁵; measured +0.039 to +0.054. About 10³ times too small.
+- **Sign:** predicted negative (n⁺ < n⁻ in 25 of 27 cases); measured positive in every cell.
+- **β:** predicted flat in K. Measured: present in the coarse windows and absent at β 0.55. L18c's c(k) is positive
+  below about 0.1 k* and changes sign into a negative lobe; the BK diagonal is the same at every k.
+- **D′:** predicted irregular Chebyshev constants, with no tie to the twisted conductor. Measured: the cross term is a
+  stable fraction of the twisted-family term, ρ = 0.38–0.53 (mean about 0.43) across D′ = 5, 13 and 17 while ΔR★_N
+  itself grows from 0.085 to 0.132. Will's "about 1.4×" is ΔR⁺/ΔR★_N = 1 + ρ (1.29–1.48).
+
+**Reading.** The BK-type lower-order cross-correlation, at the HL / ratios level derived here, does not account for
+the cross term: it fails on magnitude, sign, β and D′. It is recorded as excluded at this order, with the Chebyshev
+diagonal and prime squares (L18c desk (a)), which it contains.
+
+**What the data require instead (descriptive):**
+- **The constraint any mechanism must meet:** R^± − R_ref ≈ ΔR★_N·(1 ± ρ) + e_sum, with ρ ≈ 0.4 independent of D′
+  in the coarse windows, ρ → 0 past saturation, and e_sum ≈ 0.
+- **Equivalently:** Re⟨S_k S̄_k^χ′⟩ is positive at k ≲ 0.1 k*, and its window average is about 0.4 of the
+  twisted-minus-base rigidity difference that (★) assigns through the conductor C + 2 log D′.
+- **The HL assumption that fails** is the one that killed the off-diagonal term in §2 (ii): that a prime's residue
+  class mod D′ (through χ′(N𝔭)) is independent of the angular pair structure around it. The measured positive
+  correlation means the + half (primes splitting further in K(√D′)) carries more coarse-scale angular rigidity
+  structure than the − half, by an amount tied to the twisted conductor.
+- A derivation that does not assume that independence is not attempted here.
