@@ -586,7 +586,14 @@ brief, and k ≥ 8 is forced at n = 9."
 - **Family-wise rate (for the report):** 4 cells at p = 0.0195 each; family-wise false-EXCEEDS rate up to about 8%
   (1 − (1 − 0.0195)⁴ = 0.076 for independent cells).
 
-**Status:** committed 4feebe59; design accepted by Will; running as pueue 2289 (started 21:14 PST 11-04).
+**Status:** run done (pueue 2289, 21:14 → 22:03 PST 11-04; 0.80 core-h, 0.53× price). Report `fn1/FN1_L18_REPORT.md`.
+- **D′ = 5 anchor:** the sealed READ1 χ′ control is reproduced bit for bit in all nine fields.
+- **All four cells EXCEED (★) under X and N,** with k = 9 of 9 (p = 0.0020 each): D′ 13 and 17 at β 0.45 and 0.40.
+  Mean ΔR is about 1.4 × (★)_N.
+- **The cutoff-halving control matches (★)** (+0.023 / +0.024 against +0.023 / +0.021). The excess is in the
+  character projection.
+- **β 0.55:** no excess (k 5 and 6; mean ΔR equals (★)_N).
+- The mechanism is open; the next step is Will's call.
 
 ## Status
 L1 and L2 have no theory-fixed prediction yet. The routes in progress: the R₂ phase (`ph2r2/`, pair correlation with
