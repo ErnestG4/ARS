@@ -1,0 +1,84 @@
+ARSv2 H1 mechanistic report: pre-read timestamp manifest (OpenTimestamps; Will 2026-11-04).
+Only this file's sha256 is submitted; the receipt is this file + '.ots'. Pins the state the read will use:
+the commit after Corrections M5-M10, the production manifest, and the chunk store (replicates only).
+
+repo        ARSv2 (local, branch main)
+seal        tag h1-mech-seal object ae4a4fbcdebb343037ff73d41c5908ba3d3dd6e4
+HEAD        commit 34bac438662de290cfeee5c3a84d04335628b2bc
+            commit date 2026-11-04 17:38:36 -0800
+chunk store hash list CHUNK_STORE_SHA256_2026-11-04.txt: 105536 lines (sha256sum format, paths relative to chunks/)
+            sha256 2a71529b0599d7ec77c5612760617ed3125fb3523cd44e719e5fb4866bed3884
+files at HEAD:
+
+  reread/H1_MECH_RULE.md
+      sha256 61a7343eebc4f72db0d9de32268657f96f822e0e565f94a2362f6a2c29b842f5
+  reread/H1_MECH_PLAN.md
+      sha256 511748c412dca950cc4a3873349c01d45b741d485f488ebc07f69b5f3ebc5fbe
+  reread/results/H1/mech/MECH_JOBS.json
+      sha256 64bb194e47227395d32e42c38735613b0a1d6a04746d2546af1b7e1c88b48284
+  reread/h1/mech/BUILD_NOTES.md
+      sha256 9909d61ac81848d3816f7ad2e9796a3a72a15b0489d620580ec2e1abce0b7048
+  reread/h1/mech/__init__.py
+      sha256 a26f29818046bc75ddd513047732f5364810c63c83756ee7a4f7ce40bcf81dc6
+  reread/h1/mech/assemble.py
+      sha256 90d114d6a3ec5a1cdfa8479e64c157eedade991d9eae15518959729243bc22c2
+  reread/h1/mech/blocks.py
+      sha256 43c638b75e897ffbe2ebefe16070c340c79d1e6c491cb31e64aeca564d3ef66b
+  reread/h1/mech/config.py
+      sha256 2fb8de107d45e4e87aa80156c6b44dff468a3478bae654e7998e4c6b8eb6ef79
+  reread/h1/mech/doubleread.py
+      sha256 64bed979da53be391312ce950ccc788906936d797587284ae0396eb3cf5c9952
+  reread/h1/mech/dryrun.py
+      sha256 3a46f1be55ed0a74c266938233b676a1589818825213eeefdf89eda21289199f
+  reread/h1/mech/firstwave.py
+      sha256 bcead167eabe082a06e441b1e9eadaed8c351dcf2c84cb3594e500ca8a34e44b
+  reread/h1/mech/gaps.py
+      sha256 f7eaa770baa14cf6183aa628143dc50994e731163e5275442361a682065950f9
+  reread/h1/mech/gen.py
+      sha256 c3d9e23243b73341bb9cde9d9272f156a0e624bf38f98498365d5629e65384fa
+  reread/h1/mech/jobs.py
+      sha256 80a5e4b31950e883bbabaee46cae412c51c1ef284ebc4191639a83f25b2fbef8
+  reread/h1/mech/read.py
+      sha256 4568c649e8be380ee702c4bb89609bfb55ea12ff7259bd6756daf8bde6593e8b
+  reread/h1/mech/stats.py
+      sha256 108d02c644c4209303c8fdf18dbb5fe0fdde56720859a6495172cd91ce501482
+  reread/h1/mech/structures.py
+      sha256 c872a95a5eee658ffb6120597df9621792fd131903a6b71e54c9ea9d8cc689c3
+  reread/h1/mech/tables.py
+      sha256 6d0784d6c5f44dd69ae1d2d6d30cfcef1517f6193dec94a12cb9189872ea8ec1
+  reread/h1/mech/witness_m4.py
+      sha256 535f43c8bc828c6cbd58297cce3a3ed864dfb2f24cfecc1e2133eb081f926804
+  engine/__init__.py
+      sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  engine/contrast.py
+      sha256 6e380e8049db304757bf86f2bb75c14c80c8a9daa00af5f8901fa96d3526474e
+  engine/farey.py
+      sha256 6388fa4f01efc1db5e8d44da87ae40617279b2277dbb1b2e724e7e68a079fae6
+  engine/refs.py
+      sha256 c52392b4e5eba3a3a8c387632ce827939d30529149e76da41f56e13ce9320992
+  engine/rigidity.py
+      sha256 811c3ced11f5e1db3a3d7a76553b0faf9a3317295f46fba71cc08f198d9f07a2
+  engine/sf.py
+      sha256 5859771f5260f1e1de79192e46731892a92c36b197bc0d6f2a6b69907df7f21b
+  engine/unfold.py
+      sha256 cc6bbb7e8273684a5368d6d52f589ecd1cb670cb102d06ea52cf3a5c6f69a501
+  engine/verdict.py
+      sha256 baac5d7be81049e04df4b5d541a7aad55b6ba49e554ece61cee861047088bb2f
+  gates/common.py
+      sha256 5bf24fd66024446cb6bea69debc1b0588237039044d13a9ddb17454f697d027f
+  gates/negatives.py
+      sha256 8afd9b8ae8883241ee0c8d9ae5f3a39630d1adb8503c73b723a45f98dc61c137
+  gates/nmin.py
+      sha256 2d486ee7be38ed5465b3906f4a2d7c391cce56e59e53d98ad398bae0014a0f38
+  gates/power.py
+      sha256 afa3edbf66c9fe4a9f0a72652b1372bd9a039b88da4a84a2f9854b2e8d1d62c4
+  reread/h1/__init__.py
+      sha256 ecb29d4d65ca87be20e4211c9376275782d1f64037d11427116cdad996c17c54
+  reread/h1/arms.py
+      sha256 544a5e9b55eda28d30eb8247ef9191817bb4ade9f599e65c786de6223d711551
+  reread/h1/config.py
+      sha256 07ce9726fbabf490a7b84a3af7b29d55c3804d371e48ce8b3556796bbc341c27
+  reread/h1/data.py
+      sha256 7469ca47a30ea9d7248989aef14a6833fcabd12005b5848e00b6620cd73c9733
+  reread/h1/strata.py
+      sha256 f86abdf93fb70cc5681060c67862ffba976a961e5601dc5a32d40ae4cb1dff48
