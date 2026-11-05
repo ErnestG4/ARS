@@ -1,0 +1,51 @@
+{
+ "all_ok": true,
+ "anchor": {
+  "ok": true,
+  "reading": "VOID (plus-half anchor does not reproduce L18's thin R)"
+ },
+ "diff": {
+  "mirror": true,
+  "ok": true,
+  "reading": {
+   "D13_b0.4": "CROSS-TERM pattern (k+exc 9, k-exc 0, k-def 9, k diff>0 9 of 9)",
+   "D13_b0.45": "CROSS-TERM pattern (k+exc 9, k-exc 0, k-def 9, k diff>0 9 of 9)",
+   "D17_b0.4": "CROSS-TERM pattern (k+exc 9, k-exc 0, k-def 9, k diff>0 9 of 9)",
+   "D17_b0.45": "CROSS-TERM pattern (k+exc 9, k-exc 0, k-def 9, k diff>0 9 of 9)",
+   "D5_b0.4": "CROSS-TERM pattern (k+exc 9, k-exc 0, k-def 9, k diff>0 9 of 9)",
+   "D5_b0.45": "CROSS-TERM pattern (k+exc 9, k-exc 0, k-def 9, k diff>0 9 of 9)"
+  }
+ },
+ "mirror broken": {
+  "max_abs_z": 10.78146557755484,
+  "ok": true
+ },
+ "none": {
+  "mirror": true,
+  "ok": true,
+  "reading": {
+   "D13_b0.4": "NEITHER (k+exc 0, k-exc 0, k-def 0, k diff>0 0 of 9)",
+   "D13_b0.45": "NEITHER (k+exc 0, k-exc 0, k-def 0, k diff>0 0 of 9)",
+   "D17_b0.4": "NEITHER (k+exc 0, k-exc 0, k-def 0, k diff>0 0 of 9)",
+   "D17_b0.45": "NEITHER (k+exc 0, k-exc 0, k-def 0, k diff>0 0 of 9)",
+   "D5_b0.4": "NEITHER (k+exc 0, k-exc 0, k-def 0, k diff>0 0 of 9)",
+   "D5_b0.45": "NEITHER (k+exc 0, k-exc 0, k-def 0, k diff>0 0 of 9)"
+  }
+ },
+ "stopped": {
+  "ok": true,
+  "reading": "INCOMPLETE (STOPPED (cost)); no reading"
+ },
+ "sum": {
+  "mirror": true,
+  "ok": true,
+  "reading": {
+   "D13_b0.4": "TWISTED-FAMILY pattern (k+exc 9, k-exc 9, k-def 0, k diff>0 0 of 9)",
+   "D13_b0.45": "TWISTED-FAMILY pattern (k+exc 9, k-exc 9, k-def 0, k diff>0 0 of 9)",
+   "D17_b0.4": "TWISTED-FAMILY pattern (k+exc 9, k-exc 9, k-def 0, k diff>0 0 of 9)",
+   "D17_b0.45": "TWISTED-FAMILY pattern (k+exc 9, k-exc 9, k-def 0, k diff>0 0 of 9)",
+   "D5_b0.4": "TWISTED-FAMILY pattern (k+exc 9, k-exc 9, k-def 0, k diff>0 0 of 9)",
+   "D5_b0.45": "TWISTED-FAMILY pattern (k+exc 9, k-exc 9, k-def 0, k diff>0 0 of 9)"
+  }
+ }
+}

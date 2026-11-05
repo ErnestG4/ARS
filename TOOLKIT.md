@@ -1673,7 +1673,7 @@ relaunches, so a relaunch's own overrun isn't diluted."
 - Launch membership is read from the completion log's order and the declared launch sizes.
 - Code: `specarith/fn1/queue_cost_launch.py`.
 - **Hashed rule files are not edited.** The FN1-h2 cumulative rule `fn1h2_costs.py` is in that seal's stamp manifest,
-  so the fix is a new module. Its `guard` mode is the diff guard:
+  so the fix is a new module. Its `guard` mode is a **record guard** (it was first, wrongly, called the diff guard):
   - the hashed file still matches its manifest hash;
   - the new code parses the logs exactly as the sealed rule does;
   - the sealed rule run on the committed logs prints the committed record byte for byte.
@@ -1681,6 +1681,20 @@ relaunches, so a relaunch's own overrun isn't diluted."
   - first wave 0.839×, bulk to the midpoint stop 0.921×, relaunch **1.060×**, against 0.990× cumulative;
   - no launch exceeded 1.25×;
   - red path: at a 50 s price the relaunch alone reads 1.298× (EXCEEDS), while the cumulative figure is 1.212×.
+
+**Diff guard (Will, 2026-11-04, definition verbatim).** "Before a new code hash is accepted, show the diff from the
+pinned commit to the new commit across all hashed files. Confirm it is exactly the intended lines, with nothing
+uncommitted, and quote it in the correction record. Both old and new hashes stay accepted."
+- Tool: `specarith/diff_guard.py MANIFEST PINNED_REF [NEW_REF]`. It checks the pins against the pinned commit, prints
+  the full diff and the old → new sha256 of every changed hashed path, and fails on anything uncommitted. Confirming
+  that the diff is exactly the intended lines is the reader's step.
+- **Applied to the per-launch fix (correction record).** `diff_guard.py
+  specarith/fn1/timestamps/FN1H2_SEAL_STAMP_2026-11-04.txt fn1h2-seal HEAD`, at 7ec2e38f:
+  - 53 hashed paths; every blob at fn1h2-seal (8bd42211) matches the manifest;
+  - one hashed path changed: `specarith/ph2/PH2_DECISIONS_2026-10-07.md`, 2a3422b3… → 46d0fd17…. The change is
+    append-only (40 lines inserted, 0 removed): Will's three verbatim briefs of 2026-11-04 after the seal;
+  - no code file changed, so no new code hash is accepted; `fn1h2_costs.py` is still a149ff40…;
+  - nothing uncommitted in any hashed path; DIFF GUARD OK.
 
 **§9.G extension: limit-periodic and quasi-periodic statistics (bridge kit A3, Will, 2026-10-31).** Don't assume √N
 noise for a statistic built from a limit-periodic or quasi-periodic sequence. Calibrate the SE on the planted witness,

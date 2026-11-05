@@ -492,6 +492,24 @@ for the 8× size, and compare it with the SE model.
 **What would address it.** Whether it is curvature in C_F or a second variable is open. An out-of-sample test (fit on h = 1, predict h = 2)
 is proposed in `fn1/lead/FN1_L17_PREREQS.md` §(c), for Will's review. No design.
 
+**L16 candidate: where splitting starts (Will, 2026-11-04, verbatim; RECORDED ONLY).** "L16 candidate (recorded
+only): where splitting starts. No prime < 41 splits for −163 (x² + x + 41), none < 17 for −67, none < 11 for −43, none
+< 5 for −19. Define a covariate from field arithmetic alone (the first split prime, or Σ log p/p over small split
+primes). Any test on the 18 fields already read is post-hoc, so record it now and keep it for a fresh field set."
+- **Covariates, defined now from field arithmetic alone:**
+  - **p₁(D):** the smallest prime p with Kronecker (D/p) = +1;
+  - **S₁₀₀(D):** Σ log p / p over primes p < 100 with (D/p) = +1.
+  - Both are fixed before any use.
+- **Values for the nine h = 1 fields** (arithmetic only; no comparison with any R was made):
+
+| Field | −7 | −8 | −11 | ℤ[i] | −19 | ℤ[ω] | −43 | −67 | −163 |
+|---|---|---|---|---|---|---|---|---|---|
+| p₁ | 2 | 3 | 3 | 5 | 5 | 7 | 11 | 17 | 41 |
+| S₁₀₀ | 1.255 | 1.425 | 1.479 | 1.289 | 1.470 | 1.218 | 1.364 | 1.045 | 0.563 |
+
+- **Use:** any test on the nine h = 1 or 18 h = 2 fields already read is post hoc. The covariate is kept for a fresh
+  field set; no test is run on these fields.
+
 ## L17 — FN1: separating the conductor from the L-value with h = 2 fields (2026-11-03; RECORDED ONLY, not computed)
 
 **Will (verbatim, 2026-11-03).** "Separating the conductor from the L-value. At h = 1, C_F = log(1/L(1,χ)²) + 2 log π
@@ -593,7 +611,72 @@ brief, and k ≥ 8 is forced at n = 9."
 - **The cutoff-halving control matches (★)** (+0.023 / +0.024 against +0.023 / +0.021). The excess is in the
   character projection.
 - **β 0.55:** no excess (k 5 and 6; mean ΔR equals (★)_N).
-- The mechanism is open; the next step is Will's call.
+- The mechanism is open.
+- **Accepted (Will, 2026-11-04, verbatim record):** "Projecting by a ramified real character raises R at β 0.45 and
+  0.40 by about 1.4× (★)'s 'runs in N' value, constant across D′ = 5, 13 and 17. There's no excess at β 0.55, so the
+  sealed CONDUCTOR read is unaffected."
+- **Next (L18b, Will):** the complementary half (χ′(p) = −1) and unmirrored R, with the root-number covariate
+  committed first.
+
+### L18b — complementary half and unmirrored R (design committed before computing; Will, 2026-11-04)
+
+**Brief:** filed verbatim in `ph2/PH2_DECISIONS_2026-10-07.md` (2026-11-04, "L18 accepted; complementary-half and
+unmirrored run …").
+
+**Root-number covariate, committed before the run** (`fn1/lead/fn1_l18b_rootno.py` → `fn1/lead/FN1_L18B_ROOTNO.json`,
+sha256 c7d98fcd…; PARI 2.17.2 gchar).
+- Computed for L(s, λ_k ⊗ χ′∘N): the nine h = 1 fields × D′ ∈ {1, 5, 13, 17} × k = 1–40, 50, 100, 200, 400, 800.
+  - λ₁ was matched in each modulus-D′ group by its values at primes; χ′∘N by (N𝔭 / D′).
+  - Conductors |D|·D′², as expected.
+- **Every root number is +1**, and the central order is 0 at every k ≤ 8.
+- **Closed form, written after exploratory probes had already shown +1:** W = i^{−ℓ}·λ_k((√D)) = 1, and the twist
+  factor is 1 by reciprocity. So W = +1 for all k.
+- The sample covers 3.1% / 1.1% / 0.16% of the β 0.40 / 0.45 / 0.55 window weight. The rest rests on the closed form.
+- **Consequence:** the window-weighted fraction of k with W = −1 is 0 for every field, D′ and β. The root-number
+  version of the twisted-family candidate has no variation to correlate with. Even-order central zeros are not
+  excluded beyond k ≤ 8.
+- lfunrootres is numerical (about 11 s at k = 1000; out of stack near k = 10⁴), so PARI cannot cover whole windows.
+
+**"Unmirrored": my reading, quoted back to Will before the run.**
+- The archives store one angle per split p:
+  - for eight fields, the folded angle in (0, ½);
+  - for ℤ[ω], a representative fixed by the (u, v) convention.
+- The mirrored set {θ, 1 − θ} is the set of all split prime ideals (𝔭 at θ, 𝔭′ at −θ).
+- Taken literally, an unmirrored folded set leaves half the windows empty, which is degenerate.
+- **Operationalised:** one ideal per p, θ or 1 − θ by a seeded fair coin (one coin per p per field, shared by all of
+  that field's subsets).
+- **Exact consequence.** The mirrored windows pair up, j ↔ K − 1 − j (for odd K the middle window pairs with itself,
+  an O(1/K) term). Any choice between 𝔭 and 𝔭′ only redistributes points within a pair. Conditional on the data:
+  - E[R_unm] = ½·R_mir + ½;
+  - the binomial noise has SD 1/√K: 0.0042 / 0.0113 / 0.0186 at β 0.55 / 0.45 / 0.40.
+- **So the mirror candidate is excluded by construction.** The mirrored statistic is a function of the pair counts
+  alone, and it is applied identically to the reference, both halves and the prefix.
+- The run still computes unmirrored R, as asked, as a check of the identity: z = (R_unm − ½R_mir − ½)·√K,
+  "identity holds" iff max |z| ≤ 4.5 over the 189 values.
+- A failure would mean a code error or a misread archive, not a mirror mechanism.
+
+**The run** (`fn1/fn1_l18b_run.py`, launcher `run_fn1_l18b.sh`, queue `queue_fn1_l18b_pueue.sh`):
+- **Sets:** one pass per h = 1 field at X*. For D′ = 5, 13, 17: plus half (χ′ = +1) and minus half (χ′ = −1),
+  mirrored and coin-unmirrored, plus the full set coin-unmirrored. β 0.40, 0.45, 0.55.
+- **Anchor:** the plus halves must equal L18's thin R bit for bit, so the D′ = 5 case also equals the sealed READ1 χ′
+  control. Otherwise the run is VOID.
+- **Cost:** price 2.0 core-h, about 10 set-equivalents per field against L18's 5 at 64 s each, so about 1.6 core-h.
+  Stop above 2.5 (1.25×).
+
+**The analysis** (`fn1/lead/fn1_l18b_analyse.py`; selftest `FN1_L18B_ANALYSE_SELFTEST.json` passes every branch:
+twisted-family, cross-term, neither, a broken mirror identity, anchor mismatch, stopped).
+- **Quantities:** ΔR⁺ − ΔR⁻ (cross term; (★) predicts 0) and ΔR⁺ + ΔR⁻ (twisted family's own variance; (★) predicts
+  2ΔR★), reported separately, with e_sum and e_diff and the share of the excess in the sum.
+- **Will's signatures, verbatim:** "cross-term mechanisms (Chebyshev-type, prime squares, since χ′² = 1) put the excess
+  in the difference, with a deficit in the − half; twisted-family mechanisms (central zeros or root numbers) put it
+  in the sum, with both halves in excess; the mirror candidate shows as a difference between mirrored and unmirrored
+  R."
+- **Cell readings** (β 0.40 and 0.45; k ≥ 8 of 9):
+  - TWISTED-FAMILY iff both halves exceed (★) in ≥ 8 fields;
+  - CROSS-TERM iff ΔR⁺ > ΔR⁻ in ≥ 8 fields and the minus half is below (★) in ≥ 8;
+  - otherwise MIXED or NEITHER.
+  - β 0.55 is descriptive.
+- **Counts:** n⁺ − n⁻ per field and D′, descriptive (the Chebyshev-type candidate's own signature).
 
 ## Status
 L1 and L2 have no theory-fixed prediction yet. The routes in progress: the R₂ phase (`ph2r2/`, pair correlation with

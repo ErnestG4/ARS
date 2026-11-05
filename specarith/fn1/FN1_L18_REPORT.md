@@ -17,6 +17,11 @@
 
 **Family-wise rate (Will):** 4 cells at p = 0.0195 each; family-wise false-EXCEEDS rate up to about 8%.
 
+**Accepted (Will, 2026-11-04):** the four cells EXCEEDS (9/9, p = 0.0020 each), the D′ = 5 anchor bit for bit, and the
+prime-cutoff control matching (★). Record (verbatim): "Projecting by a ramified real character raises R at β 0.45
+and 0.40 by about 1.4× (★)'s 'runs in N' value, constant across D′ = 5, 13 and 17. There's no excess at β 0.55, so
+the sealed CONDUCTOR read is unaffected."
+
 ## 0. Validity
 
 | Check | Result |

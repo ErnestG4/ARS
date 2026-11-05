@@ -10,8 +10,8 @@ Launch membership comes from the order of logs/done.txt (one line per completed 
 the declared launch sizes, in launch order (the last launch may be in flight). Per-segment CPU = user + sys from
 logs/cpu_D*.log, exactly as fn1h2_costs.measured reads it.
 
-Diff guard (fn1h2_costs.py is hashed in the FN1-h2 seal stamp manifest, so it is NOT edited; this module replaces its
-cumulative rule for future launches):
+Record guard (fn1h2_costs.py is hashed in the FN1-h2 seal stamp manifest, so it is NOT edited; this module replaces
+its cumulative rule for future launches). Will's diff guard proper is specarith/diff_guard.py:
   1. fn1h2_costs.py's sha256 equals its entry in timestamps/FN1H2_SEAL_STAMP_2026-11-04.txt;
   2. this module's per-segment CPU equals fn1h2_costs.measured() exactly (same parse);
   3. the sealed rule (fn1h2_costs.main, price mode) run on these logs prints exactly the committed
