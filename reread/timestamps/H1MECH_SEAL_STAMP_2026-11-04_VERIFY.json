@@ -1,0 +1,70 @@
+{
+ "manifest": "reread/timestamps/H1MECH_SEAL_STAMP_2026-11-04.txt",
+ "manifest_sha256": "3661796c218785a97bf27359ac6758f7b536e9a4e8b82c9e17126e8173a2ebb2",
+ "receipt": "reread/timestamps/H1MECH_SEAL_STAMP_2026-11-04.txt.ots",
+ "receipt_sha256": "1d69307058c775d78581443b835468124dff0f3a4925480f354cdbd57c65fc57",
+ "manifest_check": "36 paths at h1-mech-seal: 36 match; mismatches []; tag object matches: True",
+ "attestations": [
+  {
+   "height": 974615,
+   "merkle_root": "717bde5fe55a8cfb6b80ff78d18129e8e8baad05b2ec8eca624e17938dd2f4be",
+   "explorers": {
+    "blockstream.info": {
+     "block_hash": "00000000000000000000ea11b5840eb737cfc610e99f8f23ba41900257e2f03b",
+     "merkle_root": "717bde5fe55a8cfb6b80ff78d18129e8e8baad05b2ec8eca624e17938dd2f4be",
+     "height": 974615,
+     "time_utc": "2026-11-05T03:00:14+00:00"
+    },
+    "mempool.space": {
+     "block_hash": "00000000000000000000ea11b5840eb737cfc610e99f8f23ba41900257e2f03b",
+     "merkle_root": "717bde5fe55a8cfb6b80ff78d18129e8e8baad05b2ec8eca624e17938dd2f4be",
+     "height": 974615,
+     "time_utc": "2026-11-05T03:00:14+00:00"
+    }
+   },
+   "verified": true,
+   "block_hash": "00000000000000000000ea11b5840eb737cfc610e99f8f23ba41900257e2f03b",
+   "time_utc": "2026-11-05T03:00:14+00:00"
+  },
+  {
+   "height": 974617,
+   "merkle_root": "9cad0a051dbd3c6aa47c4f6410416f7ad033bcb56855a7eda918c9d2720f56ce",
+   "explorers": {
+    "blockstream.info": {
+     "block_hash": "000000000000000000013dcff04de1e1567cbe0aa2c19abe5e38de81e036f51b",
+     "merkle_root": "9cad0a051dbd3c6aa47c4f6410416f7ad033bcb56855a7eda918c9d2720f56ce",
+     "height": 974617,
+     "time_utc": "2026-11-05T03:31:45+00:00"
+    },
+    "mempool.space": {
+     "block_hash": "000000000000000000013dcff04de1e1567cbe0aa2c19abe5e38de81e036f51b",
+     "merkle_root": "9cad0a051dbd3c6aa47c4f6410416f7ad033bcb56855a7eda918c9d2720f56ce",
+     "height": 974617,
+     "time_utc": "2026-11-05T03:31:45+00:00"
+    }
+   },
+   "verified": true,
+   "block_hash": "000000000000000000013dcff04de1e1567cbe0aa2c19abe5e38de81e036f51b",
+   "time_utc": "2026-11-05T03:31:45+00:00"
+  }
+ ],
+ "calendars_pending": [
+  "https://bob.btc.calendar.opentimestamps.org",
+  "https://finney.calendar.eternitywall.com",
+  "https://btc.calendar.catallaxy.com",
+  "https://alice.btc.calendar.opentimestamps.org"
+ ],
+ "earliest": {
+  "height": 974615,
+  "block_hash": "00000000000000000000ea11b5840eb737cfc610e99f8f23ba41900257e2f03b",
+  "time_utc": "2026-11-05T03:00:14+00:00"
+ },
+ "method": "ots info merkle roots vs block headers from two explorers (no local Bitcoin node for ots verify)",
+ "checked_at": "2026-11-04T20:17:49-08:00",
+ "checks": {
+  "receipt_commits_to_manifest": true,
+  "manifest_rederives_from_git": true,
+  "bitcoin_attested": true,
+  "all_attestations_verify": true
+ }
+}

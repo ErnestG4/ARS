@@ -33,3 +33,17 @@
 - **Disclosures:** A0, A0b, A1 and A2 in `REREAD_FINDINGS.md`, `OPEN_LEADS.md` item 3, and `ZENODO_RECORD_NOTES.md`.
   ARSv2 has no `.zenodo.json` yet. Standing OTS rule: `DECISIONS.md` 2026-11-04.
 - Gate assembly and the read have **not** started: they wait for (b) and for Will's ruling on the sentence.
+
+## 20:17 PST: both receipts Bitcoin-attested; checklist (b) passes
+
+- The watch saw both receipts attested at 20:17 (it upgraded every 20 min from 17:31).
+- `runs/h1mech_ots_verify.py --upgrade` on each stamp: all four checks true. Records are in `*_VERIFY.json`.
+  - Earliest attestation for both: block **974615**, hash
+    `00000000000000000000ea11b5840eb737cfc610e99f8f23ba41900257e2f03b`, 2026-11-05 03:00:14 UTC
+    (2026-11-04 19:00:14 PST). The merkle root `717bde5f…` matches on blockstream.info and mempool.space.
+  - A second attestation at block 974617 (03:31:45 UTC) also matches on both.
+  - The seal manifest re-derives at `h1-mech-seal` (36 of 36 paths); the pre-read manifest at `34bac43` (36 of 36).
+- `runs/preread_check.py`: (a) (b) (c) (d) all PASS, exit 0.
+- `ots upgrade` left `.bak` copies of the pending receipts; each was byte-identical to the committed version, so
+  they were removed.
+- Gate assembly and the read are still **not** started: they wait for Will's ruling on the read-report sentence.
