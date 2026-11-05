@@ -123,6 +123,11 @@ across-condition rate variance stays uninterpreted.
 longer recordings or a committed pooling design.
 
 ### H1 mechanistic report READ (2026-11-04): verdicts as sealed, then post-hoc observations
+**Accepted as sealed (Will 2026-11-05; `b821c77`). No verdict changes.** F4 stays INAPPLICABLE. No successor rule is
+read on these data; a successor is sealed for fresh data only. The full report, with Will's post-hoc follow-ups
+(the period-two metadata check, the F2/F4 overlap, the oscillation units, the R2/R4 refusals), is
+`reread/H1_MECH_REPORT.md`.
+
 Read under `reread/H1_MECH_RULE.md` with Corrections M1–M10 (code `060bb59`, code sha `6fc7cd25…`; rule text
 `62bea88`). Run 21:07–21:38 PST on the workstation via `runs/read_h1mech_2026-11-04.sh`, which calls the sealed
 launcher's `assemble` and `read`. Outputs: `reread/results/H1/mech/assembled/`, `read/`.

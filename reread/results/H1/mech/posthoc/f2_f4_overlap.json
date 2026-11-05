@@ -1,0 +1,88 @@
+{
+ "label": "POST-HOC, descriptive (Will 2026-11-05): not a verdict; not interpreted",
+ "question": "(b) F2 peak vs F4 family",
+ "units": {
+  "754829445/951768340": {
+   "F2": {
+    "argmax_bin": 7,
+    "argmax_centre_cycles_per_spacing": 0.725,
+    "P": 4.649732886174415,
+    "c_P": 3.826719709396833,
+    "in_presentation_rate_hz": 6.618273338162127,
+    "descriptive_hz": 4.798248170167542,
+    "coverage": {
+     "cycles_per_spacing": [
+      0.675,
+      1.6749999999999998
+     ],
+     "hz_descriptive": [
+      4.467334503259436,
+      11.085607841421561
+     ],
+     "note": "bin centre x in-presentation mean rate; warped by the unfold"
+    },
+    "descriptive_hz_over_f_base_over_2": 28.813571730193093
+   },
+   "F4": {
+    "f_base_hz": 0.33305472956270576,
+    "max_Ch": 1.608394587671595,
+    "families": [
+     {
+      "fundamental": "11/2",
+      "members": [
+       "11/2"
+      ],
+      "multiple_of_f_base_over_2": "11",
+      "odd_integer": true,
+      "fundamental_hz": 1.8318010125948816,
+      "member_hz": [
+       1.8318010125948816
+      ]
+     }
+    ]
+   },
+   "note": "F2's Hz is the rule's descriptive coverage (bin centre x in-presentation mean rate, warped by the unfold), not a physical frequency estimate; F4's is fraction x f_base in physical time"
+  },
+  "757216464/951801318": {
+   "F2": {
+    "argmax_bin": 19,
+    "argmax_centre_cycles_per_spacing": 1.1749999999999998,
+    "P": 6.333898007907342,
+    "c_P": 3.9362638369240357,
+    "in_presentation_rate_hz": 5.863347416759778,
+    "descriptive_hz": 6.889433214692738,
+    "coverage": {
+     "cycles_per_spacing": [
+      0.525,
+      1.6749999999999998
+     ],
+     "hz_descriptive": [
+      3.0782573937988835,
+      9.821106923072627
+     ],
+     "note": "bin centre x in-presentation mean rate; warped by the unfold"
+    },
+    "descriptive_hz_over_f_base_over_2": 41.37117847634959
+   },
+   "F4": {
+    "f_base_hz": 0.3330547240094298,
+    "max_Ch": 1.6000361958022788,
+    "families": [
+     {
+      "fundamental": "5/2",
+      "members": [
+       "5/2"
+      ],
+      "multiple_of_f_base_over_2": "5",
+      "odd_integer": true,
+      "fundamental_hz": 0.8326368100235746,
+      "member_hz": [
+       0.8326368100235746
+      ]
+     }
+    ]
+   },
+   "note": "F2's Hz is the rule's descriptive coverage (bin centre x in-presentation mean rate, warped by the unfold), not a physical frequency estimate; F4's is fraction x f_base in physical time"
+  }
+ }
+}

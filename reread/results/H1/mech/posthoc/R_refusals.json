@@ -1,0 +1,124 @@
+{
+ "what": "F4 confound arms R2/R4 (gamma renewal, dead time 0.1, whole train at the group span and rate, read through \u03bb\u0302_LOO): cause of EngineRefusal, reproduced on a sample. Synthetic trains only.",
+ "jobs": [
+  "F4.conf.R2__s732592105_E0",
+  "F4.conf.R2__s755434585_E0",
+  "F4.conf.R2__s760693773_E0",
+  "F4.conf.R2__s791319847_E0",
+  "F4.conf.R4__s732592105_E0",
+  "F4.conf.R4__s755434585_E0",
+  "F4.conf.R4__s760693773_E0",
+  "F4.conf.R4__s791319847_E0"
+ ],
+ "replicates_per_job": 12,
+ "n": 96,
+ "n_refused": 43,
+ "reproduction_matches_committed_aux": "96/96",
+ "by_innermost_frame": {
+  "engine/sf.py:180 structure_factor_rate": 43
+ },
+ "by_message": {
+  "rate grid does not cover the record": 43
+ },
+ "examples": [
+  {
+   "job_id": "F4.conf.R2__s732592105_E0",
+   "r": 7,
+   "refused": true,
+   "message": "rate grid does not cover the record",
+   "innermost": "engine/sf.py:180 structure_factor_rate",
+   "stack": [
+    "runs/h1mech_r_refusals_2026-11-05.py:34 one",
+    "reread/h1/mech/stats.py:287 profile_loo",
+    "engine/contrast.py:98 contrast_profile",
+    "engine/sf.py:180 structure_factor_rate"
+   ],
+   "n_events": 6912
+  },
+  {
+   "job_id": "F4.conf.R2__s732592105_E0",
+   "r": 10,
+   "refused": true,
+   "message": "rate grid does not cover the record",
+   "innermost": "engine/sf.py:180 structure_factor_rate",
+   "stack": [
+    "runs/h1mech_r_refusals_2026-11-05.py:34 one",
+    "reread/h1/mech/stats.py:287 profile_loo",
+    "engine/contrast.py:98 contrast_profile",
+    "engine/sf.py:180 structure_factor_rate"
+   ],
+   "n_events": 6912
+  },
+  {
+   "job_id": "F4.conf.R2__s755434585_E0",
+   "r": 0,
+   "refused": true,
+   "message": "rate grid does not cover the record",
+   "innermost": "engine/sf.py:180 structure_factor_rate",
+   "stack": [
+    "runs/h1mech_r_refusals_2026-11-05.py:34 one",
+    "reread/h1/mech/stats.py:287 profile_loo",
+    "engine/contrast.py:98 contrast_profile",
+    "engine/sf.py:180 structure_factor_rate"
+   ],
+   "n_events": 20907
+  },
+  {
+   "job_id": "F4.conf.R2__s755434585_E0",
+   "r": 1,
+   "refused": true,
+   "message": "rate grid does not cover the record",
+   "innermost": "engine/sf.py:180 structure_factor_rate",
+   "stack": [
+    "runs/h1mech_r_refusals_2026-11-05.py:34 one",
+    "reread/h1/mech/stats.py:287 profile_loo",
+    "engine/contrast.py:98 contrast_profile",
+    "engine/sf.py:180 structure_factor_rate"
+   ],
+   "n_events": 20907
+  },
+  {
+   "job_id": "F4.conf.R2__s755434585_E0",
+   "r": 2,
+   "refused": true,
+   "message": "rate grid does not cover the record",
+   "innermost": "engine/sf.py:180 structure_factor_rate",
+   "stack": [
+    "runs/h1mech_r_refusals_2026-11-05.py:34 one",
+    "reread/h1/mech/stats.py:287 profile_loo",
+    "engine/contrast.py:98 contrast_profile",
+    "engine/sf.py:180 structure_factor_rate"
+   ],
+   "n_events": 20907
+  },
+  {
+   "job_id": "F4.conf.R2__s755434585_E0",
+   "r": 6,
+   "refused": true,
+   "message": "rate grid does not cover the record",
+   "innermost": "engine/sf.py:180 structure_factor_rate",
+   "stack": [
+    "runs/h1mech_r_refusals_2026-11-05.py:34 one",
+    "reread/h1/mech/stats.py:287 profile_loo",
+    "engine/contrast.py:98 contrast_profile",
+    "engine/sf.py:180 structure_factor_rate"
+   ],
+   "n_events": 20907
+  }
+ ],
+ "all_replicates_of_sampled_jobs": {
+  "n": 4000,
+  "committed_refused_vs_train_end": {
+   "refused=False, ends_after_t1=False": 2023,
+   "refused=True, ends_after_t1=True": 1974,
+   "refused=False, ends_after_t1=True": 3
+  },
+  "train_end_minus_t1_s": {
+   "median": -0.23638656984212503,
+   "q05": -28.896556288584634,
+   "q95": 29.80307959291058
+  }
+ },
+ "cause": "gen.span_gamma draws a fixed count n = round(span_rate x span) of gamma(shape) intervals with dead time 0.1 from t0, so the train's last event lands at random about the epoch's end t1. When it falls after the lambda_LOO grid's end, engine/sf.py structure_factor_rate refuses 'rate grid does not cover the record'. About half the replicates by construction. Not a fit, a condition or a pool: the generator. The F4 null family gamma4 uses the same generator but is read at a constant rate (profile_const), which takes the record from the table, so it never refused.",
+ "before_reuse": "A reused R arm must generate on the span and stop at t1 (or truncate there), and be re-sealed; the refused half here is counted, never substituted (blocks.f4_rep), so the reported R2/R4 F4 fire rates rest on the replicates whose train ended inside the epoch."
+}

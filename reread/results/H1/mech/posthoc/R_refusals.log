@@ -1,0 +1,11 @@
+{
+ "n": 96,
+ "n_refused": 43,
+ "reproduction_matches_committed_aux": "96/96",
+ "by_innermost_frame": {
+  "engine/sf.py:180 structure_factor_rate": 43
+ },
+ "by_message": {
+  "rate grid does not cover the record": 43
+ }
+}

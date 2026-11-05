@@ -21,3 +21,15 @@ Each lead says what it is, why it is only a lead, and what would settle it.
    - *Why it stays open.* It cannot be settled after the fact. No verdict changes.
    - *Since 2026-11-04:* every ARSv2 seal is OpenTimestamps-stamped and Bitcoin-attested before its read (DECISIONS.md,
      2026-11-04). The H1 mechanistic seal (`h1-mech-seal`) is the first.
+4. **H1 mech: 11/221 units have the F4 statistic above c*_g, every family at an odd multiple of f_base/2** (post-hoc,
+   descriptive; Will 2026-11-05).
+   - F4 reads INAPPLICABLE as sealed (a dead 2/5 power cell), so this is a statistic in the record, not a finding.
+   - The metadata check (`reread/H1_MECH_REPORT.md` III.2) finds no period-two structure in conditions, blanks,
+     durations or frame counts.
+   - The onsets alternate at the microsecond level (≤ 18 µs). That alternation appears in sessions with and without
+     the 11 units.
+   - *Why it stays open.* No successor is read on these data. Any F4 successor is sealed for fresh data only (Will).
+5. **The F4 confound arms R2/R4 refuse about half their replicates by construction** (H1_MECH_REPORT.md III.4).
+   - `gen.span_gamma` draws a fixed count from t0, so the train overruns the epoch about half the time, and λ̂_LOO's
+     grid then refuses.
+   - *Before reuse:* generate on the span and stop at t1, then re-seal.
