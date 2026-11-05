@@ -1778,3 +1778,18 @@ separated". The code was correct; the rule was dead.
   - The first §9.J check (all arms two-way) failed for those three; it is recorded in
     `fn1/results/stage2/FN1_STAGE2_REACH_FAILED.json`.
 - Related: "every arm must be able to fire", "witness must be able to fail", §9.D (plant the effect).
+
+**Extension (Will, 2026-11-04; ARSv2 H1 mechanistic report, F4):** "Before sealing, check every power-grid cell for
+reachability on the real group metadata (group sizes, control counts). Synthetic stand-ins can't show structural
+unreachability."
+- **What caught it.** The F4 power grid planted fundamentals {1/2, 1/3, 2/5}. The real read found 2/5 "fewer than
+  M_MIN controls" in all 24 groups and all 221 units: it is never in the testable set, so the 2/5 cell was detected 0
+  of 200 times at every size. Under the any-cell UNPOWERED rule (M1 Q3), that one dead cell made all 24 groups
+  UNPOWERED and F4 INAPPLICABLE. The §9.F dry run, on synthetic stand-ins, could not show it. Without the 2/5 cell,
+  23 of 24 groups would have been powered.
+- **Consequence (Will).** F4 stays INAPPLICABLE. No successor rule is read on those data, because the F4 statistic
+  has been seen. A successor (the 2/5 cell removed, or M_MIN changed) is sealed for fresh data only.
+- **How to apply.** For every power-grid cell, compute from the real structure metadata alone (group sizes, the
+  testable set's control counts, no spike statistic) whether its planted target can enter the testable set. A cell
+  that cannot is removed or replaced before the seal, never discovered at the read.
+  (ARSv2 `reread/REREAD_FINDINGS.md`, H1 mechanistic READ, post-hoc 1.)
