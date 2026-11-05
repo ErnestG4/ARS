@@ -1,0 +1,177 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite as below."
+title: "ARSv2 — the Arithmetic Resonance Spectrometer rebuilt around the structure factor, with sealed re-reads of legacy claims"
+abstract: >
+  ARSv2 is the greenfield successor to the Arithmetic Resonance Spectrometer
+  (ARS). The legacy instrument's frequency axis collapsed to one point: every
+  Farey band read the same globally normalised spacing histogram. ARSv2
+  rebuilds the instrument around the object a phase-locking bank actually
+  reads, the structure factor S(f) sampled along the arithmetic (Farey) axis,
+  seals the engine (engine-v2-seal, ENGINE_V2_SPEC.md, calibration gates in
+  gates/), and re-reads the legacy claims through it. Every read is committed
+  as a rule before computation, gated by calibration with a simulated pass
+  probability of at least 0.95, and run twice as separate processes with a
+  byte-level cmp of every output.
+  H1 (Allen Brain Observatory Neuropixels, mouse V1, 12 sessions):
+  orientation selectivity and spacing shape. The legacy association
+  reproduces exactly (rho = +0.363, 939/939 units), is mostly data handling
+  (+0.083 once stitched spacings and stride decimation are removed), and does
+  not survive a PSTH unfold (-0.267; renormalised -0.089). The engine-level
+  arm A2 is UNPOWERED. Ledger: not supported (reread/REREAD_FINDINGS.md).
+  H1 mechanistic report (descriptive; 221 readable units): all null gates
+  pass; a broad low-frequency excess fires in 50/212 units but every positive
+  is not separated from the constructed unfold residue; peaks fire in 20/209
+  units, 8 with no confound flag (oscillation), an excess conditional on the
+  null calibration; family-level locking is INAPPLICABLE because one planted
+  power cell is structurally unreadable in every group. The seal is
+  OpenTimestamps-stamped and Bitcoin-attested before the read; post-hoc
+  observations are labelled and not interpreted (reread/H1_MECH_REPORT.md).
+  Code is AGPL-3.0-or-later.
+authors:
+  - name: combust
+    email: combust@thespot.chat
+version: "2026.11.05"
+date-released: 2026-11-05
+license: AGPL-3.0-or-later
+repository-code: "https://github.com/ErnestG4/ARS"
+keywords:
+  - structure factor
+  - point processes
+  - spike trains
+  - random matrix theory
+  - level statistics
+  - Farey sequence
+  - phase locking
+  - multitaper spectrum
+  - Allen Brain Observatory
+  - Neuropixels
+  - orientation selectivity
+  - pre-registration
+  - replication
+  - OpenTimestamps
+references:
+  # records checked against Crossref 2026-11-05 (Siegle 2021, Jarvis & Mitra 2001); the rest as read in
+  # inputs/sources/SOURCES.md
+  - type: article
+    authors:
+      - family-names: Siegle
+        given-names: Joshua H.
+      - name: "et al."
+    title: "Survey of spiking in the mouse visual system reveals functional hierarchy"
+    journal: "Nature"
+    volume: 592
+    issue: 7852
+    start: 86
+    end: 92
+    year: 2021
+    doi: "10.1038/s41586-020-03171-x"
+    notes: "The Allen Brain Observatory Visual Coding Neuropixels dataset read by H1."
+  - type: article
+    authors:
+      - family-names: Jarvis
+        given-names: M. R.
+      - family-names: Mitra
+        given-names: P. P.
+    title: "Sampling properties of the spectrum and coherency of sequences of action potentials"
+    journal: "Neural Computation"
+    volume: 13
+    issue: 4
+    start: 717
+    end: 749
+    year: 2001
+    doi: "10.1162/089976601300014312"
+  - type: article
+    authors:
+      - family-names: Riedel
+        given-names: K. S.
+      - family-names: Sidorenko
+        given-names: A.
+    title: "Minimum bias multiple taper spectral estimation"
+    journal: "IEEE Transactions on Signal Processing"
+    volume: 43
+    issue: 1
+    start: 188
+    end: 195
+    year: 1995
+    doi: "10.1109/78.365298"
+  - type: article
+    authors:
+      - family-names: Diaconis
+        given-names: P.
+      - family-names: Evans
+        given-names: S. N.
+    title: "Linear functionals of eigenvalues of random matrices"
+    journal: "Transactions of the American Mathematical Society"
+    volume: 353
+    start: 2615
+    end: 2633
+    year: 2001
+  - type: article
+    authors:
+      - family-names: Haake
+        given-names: F.
+      - family-names: Kuś
+        given-names: M.
+      - family-names: Sommers
+        given-names: H.-J.
+      - family-names: Schomerus
+        given-names: H.
+      - family-names: Życzkowski
+        given-names: K.
+    title: "Secular determinants of random unitary matrices"
+    journal: "Journal of Physics A"
+    volume: 29
+    start: 3641
+    year: 1996
+  - type: article
+    authors:
+      - family-names: Guhr
+        given-names: T.
+      - family-names: Müller-Groeling
+        given-names: A.
+      - family-names: Weidenmüller
+        given-names: H. A.
+    title: "Random-matrix theories in quantum physics: common concepts"
+    journal: "Physics Reports"
+    volume: 299
+    start: 189
+    end: 425
+    year: 1998
+  - type: article
+    authors:
+      - family-names: Baake
+        given-names: M.
+      - family-names: Grimm
+        given-names: U.
+    title: "Mathematical diffraction of aperiodic structures"
+    journal: "Chemical Society Reviews"
+    volume: 41
+    start: 6821
+    end: 6843
+    year: 2012
+  - type: article
+    authors:
+      - family-names: Grimm
+        given-names: U.
+      - family-names: Baake
+        given-names: M.
+    title: "Recent progress in mathematical diffraction"
+    journal: "Acta Physica Polonica A"
+    volume: 126
+    start: 474
+    end: 478
+    year: 2014
+  - type: article
+    authors:
+      - family-names: Baake
+        given-names: M.
+      - family-names: Birkner
+        given-names: M.
+      - family-names: Moody
+        given-names: R. V.
+    title: "Diffraction of stochastic point sets: explicitly computable examples"
+    journal: "Communications in Mathematical Physics"
+    volume: 293
+    start: 611
+    end: 660
+    year: 2010

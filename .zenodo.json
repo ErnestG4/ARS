@@ -1,0 +1,48 @@
+{
+  "title": "ARSv2 — the Arithmetic Resonance Spectrometer rebuilt around the structure factor, with sealed re-reads of legacy claims",
+  "upload_type": "software",
+  "version": "2026.11.05",
+  "creators": [
+    {
+      "name": "combust"
+    }
+  ],
+  "description": "<p>ARSv2 is the greenfield successor to the Arithmetic Resonance Spectrometer (ARS). The legacy instrument's frequency axis collapsed to one point: every Farey band read the same globally normalised spacing histogram. ARSv2 rebuilds the instrument around the object a phase-locking bank actually reads, the structure factor S(f) sampled along the arithmetic (Farey) axis, seals the engine (<code>engine-v2-seal</code>, <code>ENGINE_V2_SPEC.md</code>, calibration gates in <code>gates/</code>), and re-reads the legacy claims through it. Every read is committed as a rule before computation, gated by calibration with a simulated pass probability ≥ 0.95, and run twice as separate processes with a byte-level <code>cmp</code> of every output.</p><p><strong>H1 (Allen Brain Observatory Neuropixels, mouse V1, 12 sessions): orientation selectivity ↔ spacing shape.</strong> The legacy association reproduces exactly (ρ = +0.363, 939/939 units), is mostly data handling (+0.083 once stitched spacings and stride decimation are removed), and does not survive a PSTH unfold (−0.267; renormalised −0.089). The engine-level arm A2 is UNPOWERED (3 governing sessions). Ledger: <em>not supported</em>. <code>reread/REREAD_FINDINGS.md</code>.</p><p><strong>H1 mechanistic report (descriptive; 221 readable units).</strong> All null gates pass (48 strata, 24 groups); a member check voids F1 in 2 strata and F2 in 3. A broad low-frequency excess fires in 50/212 units, but every positive is not separated from the constructed unfold residue, so no unit reads as bursting. Peaks fire in 20/209 units; 8 carry no confound flag and read as oscillation, a population excess conditional on the null calibration. Family-level locking (F4) is INAPPLICABLE: one planted power cell (fundamental 2/5) is structurally unreadable in every group, which the rule's any-cell power precondition turns into UNPOWERED everywhere; no successor is read on these data. The seal is OpenTimestamps-stamped and Bitcoin-attested before the read. Post-hoc observations are labelled and not interpreted. <code>reread/H1_MECH_REPORT.md</code>.</p><p>Code: AGPL-3.0-or-later. Open leads that are not findings: <code>OPEN_LEADS.md</code>. Decisions: <code>DECISIONS.md</code>.</p>",
+  "license": "agpl-3.0-or-later",
+  "access_right": "open",
+  "keywords": [
+    "structure factor",
+    "point processes",
+    "spike trains",
+    "random matrix theory",
+    "level statistics",
+    "Farey sequence",
+    "phase locking",
+    "multitaper spectrum",
+    "Allen Brain Observatory",
+    "Neuropixels",
+    "orientation selectivity",
+    "pre-registration",
+    "replication",
+    "OpenTimestamps"
+  ],
+  "notes": "Timestamp disclosures (Will, 2026-11-04). H1 reads A0, A0b, A1 and A2: “Sealed in git before the read; not externally timestamped. ‘Seal before read’ for this read rests on local git history only.” No verdict changes. H1 mechanistic report: “Seal commit 1f948bc, git date 2026-10-31 14:59:04 −0700. The git date is not externally verified. Externally timestamped at block 974615 (2026-11-05 03:00 UTC), five days after the git date. The timestamp proves the seal’s content existed by that block, before the read. No gate statistic or verdict was computed or viewed on the production replicates or on real spikes between the seal and the read. After the seal, gate statistics and verdicts were computed only on synthetic inputs, by the M4 witness (eb8bca5) and the §9.F dry runs (c168750, dryrun_M10) that the rule requires. The chunk store holds replicates only.” The OpenTimestamps receipts and their verification records are in reread/timestamps/. Third-party material: inputs/stimulus/allen/ holds stimulus presentation tables exported from the Allen Brain Observatory Visual Coding Neuropixels dataset (Allen Institute terms of use apply); no spike data and no literature PDFs are included (inputs/sources/SOURCES.md lists the sources read).",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/ErnestG4/ARS",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ],
+  "references": [
+    "Siegle, J. H., Jia, X., Durand, S., et al. (2021). Survey of spiking in the mouse visual system reveals functional hierarchy. Nature 592, 86–92. doi:10.1038/s41586-020-03171-x",
+    "Jarvis, M. R., Mitra, P. P. (2001). Sampling properties of the spectrum and coherency of sequences of action potentials. Neural Computation 13(4), 717–749. doi:10.1162/089976601300014312",
+    "Riedel, K. S., Sidorenko, A. (1995). Minimum bias multiple taper spectral estimation. IEEE Trans. Signal Process. 43(1), 188–195. doi:10.1109/78.365298",
+    "Diaconis, P., Evans, S. N. (2001). Linear functionals of eigenvalues of random matrices. Trans. Amer. Math. Soc. 353, 2615–2633",
+    "Haake, F., Kuś, M., Sommers, H.-J., Schomerus, H., Życzkowski, K. (1996). Secular determinants of random unitary matrices. J. Phys. A 29, 3641",
+    "Guhr, T., Müller-Groeling, A., Weidenmüller, H. A. (1998). Random-matrix theories in quantum physics: common concepts. Phys. Rep. 299, 189–425",
+    "Baake, M., Grimm, U. (2012). Mathematical diffraction of aperiodic structures. Chem. Soc. Rev. 41, 6821–6843",
+    "Grimm, U., Baake, M. (2014). Recent progress in mathematical diffraction. Acta Phys. Polon. A 126, 474–478",
+    "Baake, M., Birkner, M., Moody, R. V. (2010). Diffraction of stochastic point sets: explicitly computable examples. Commun. Math. Phys. 293, 611–660"
+  ]
+}
