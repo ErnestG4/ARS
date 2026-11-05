@@ -1,0 +1,3753 @@
+{
+ "F1": {
+  "B": -9.539461558961603,
+  "S_binned": [
+   0.6547586600952255,
+   0.6730891595119906,
+   0.7012441738114711,
+   0.7421196905655453,
+   0.7662965225720978,
+   0.8063451110307744,
+   0.847113102439013,
+   0.8548236179668628,
+   0.8368346841806822,
+   0.8056645083646957,
+   0.7982983468946993,
+   0.8130651049285722,
+   0.8071358677103024,
+   0.8363781254130573,
+   0.8538885276323119,
+   0.8541163339490258,
+   0.8691149372795831,
+   0.8918036101310476,
+   0.9104687623696723,
+   0.9367524151824034,
+   0.9323387559274462,
+   0.9174625242275285,
+   0.9068086537568701,
+   0.8989289682455428,
+   0.8817648022043034,
+   0.8796541630460473,
+   0.8768571959981987,
+   0.8936432045511307,
+   0.8965151112794173,
+   0.9157736135451959,
+   0.907109011397727,
+   0.8789386302412356,
+   0.8642268700993199
+  ],
+  "c_B": 1.7040395166316724,
+  "fires": false,
+  "label": "not detected",
+  "low_band": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "n_pos": 0,
+  "size90_here": {
+   "all": 0.05
+  },
+  "text": "not detected; size\u2089\u2080 = 0.05 here",
+  "z": [
+   -12.719971371141707,
+   -11.701905449190466,
+   -10.415008101460778,
+   -8.543530601359393,
+   -7.676027765549737,
+   -6.180326065067538,
+   -4.910382927992315,
+   -4.638829625617353,
+   -5.137152479225898,
+   -6.199938668026537,
+   -6.542715128671957,
+   -6.029535787501716,
+   -6.272969388509731,
+   -5.216910717157371,
+   -4.437573821990251,
+   -4.471590876734863,
+   -4.047823730001775,
+   -3.2421786215441504,
+   -2.6364502879712943,
+   -1.8643433382056303,
+   -2.033612681109379,
+   -2.47099120779068,
+   -2.8047619560112804,
+   -3.1406648880808197,
+   -3.7080112516861625,
+   -3.6632193622389773,
+   -3.830091496703699,
+   -3.2997108050479005,
+   -3.188936236038239,
+   -2.5387659588553952,
+   -2.8756758081980975,
+   -3.8544841779853574,
+   -4.3731022944863565
+  ]
+ },
+ "F2": {
+  "P": 1.798876024033347,
+  "argmax_bin": 19,
+  "argmax_centre": 1.3250000000000002,
+  "c_P": 3.802815950632495,
+  "coverage": {
+   "cycles_per_spacing": [
+    0.675,
+    1.6749999999999998
+   ],
+   "hz_descriptive": [
+    4.726402606809353,
+    11.728480542823208
+   ],
+   "note": "bin centre x in-presentation mean rate; warped by the unfold"
+  },
+  "fires": false,
+  "j": 6,
+  "label": "not detected",
+  "size90_here": {
+   "0.8": 0.4,
+   "1.1": 0.4,
+   "1.4": 0.4
+  },
+  "testable_bins": [
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26
+  ],
+  "text": "not detected; size\u2089\u2080 = 0.4 here (0.8); size\u2089\u2080 = 0.4 here (1.1); size\u2089\u2080 = 0.4 here (1.4)"
+ },
+ "F3": {
+  "T": 3811.4898995509784,
+  "W": 0.0015741875639515258,
+  "above_2Hz": [
+   {
+    "f": 3.0,
+    "m": 3,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 4.0,
+    "m": 4,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 4.0,
+    "m": 2,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 2.0
+   },
+   {
+    "f": 4.0,
+    "m": 1,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 4.0
+   },
+   {
+    "f": 5.0,
+    "m": 5,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 6.0,
+    "m": 6,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 6.0,
+    "m": 3,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 2.0
+   },
+   {
+    "f": 7.0,
+    "m": 7,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 8.0,
+    "m": 8,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 8.0,
+    "m": 4,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 2.0
+   },
+   {
+    "f": 8.0,
+    "m": 2,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 4.0
+   },
+   {
+    "f": 8.0,
+    "m": 1,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 8.0
+   },
+   {
+    "f": 9.0,
+    "m": 9,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 10.0,
+    "m": 10,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 10.0,
+    "m": 5,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 2.0
+   },
+   {
+    "f": 11.0,
+    "m": 11,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 12.0,
+    "m": 12,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 12.0,
+    "m": 6,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 2.0
+   },
+   {
+    "f": 12.0,
+    "m": 3,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 4.0
+   },
+   {
+    "f": 13.0,
+    "m": 13,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 14.0,
+    "m": 14,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 14.0,
+    "m": 7,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 2.0
+   },
+   {
+    "f": 15.0,
+    "m": 15,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 15.0,
+    "m": 1,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 15.0
+   },
+   {
+    "f": 16.0,
+    "m": 16,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 16.0,
+    "m": 8,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 2.0
+   },
+   {
+    "f": 16.0,
+    "m": 4,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 4.0
+   },
+   {
+    "f": 16.0,
+    "m": 2,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 8.0
+   },
+   {
+    "f": 17.0,
+    "m": 17,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 18.0,
+    "m": 18,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 18.0,
+    "m": 9,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 2.0
+   },
+   {
+    "f": 19.0,
+    "m": 19,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 20.0,
+    "m": 20,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 20.0,
+    "m": 10,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 2.0
+   },
+   {
+    "f": 20.0,
+    "m": 5,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 4.0
+   },
+   {
+    "f": 21.0,
+    "m": 21,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 22.0,
+    "m": 22,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 22.0,
+    "m": 11,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 2.0
+   },
+   {
+    "f": 23.0,
+    "m": 23,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 24.0,
+    "m": 24,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 24.0,
+    "m": 12,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 2.0
+   },
+   {
+    "f": 24.0,
+    "m": 6,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 4.0
+   },
+   {
+    "f": 24.0,
+    "m": 3,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 8.0
+   },
+   {
+    "f": 25.0,
+    "m": 25,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 26.0,
+    "m": 26,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 26.0,
+    "m": 13,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 2.0
+   },
+   {
+    "f": 27.0,
+    "m": 27,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 28.0,
+    "m": 28,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 28.0,
+    "m": 14,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 2.0
+   },
+   {
+    "f": 28.0,
+    "m": 7,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 4.0
+   },
+   {
+    "f": 29.0,
+    "m": 29,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 30.0,
+    "m": 30,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 30.0,
+    "m": 15,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 2.0
+   },
+   {
+    "f": 30.0,
+    "m": 2,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 15.0
+   },
+   {
+    "f": 31.0,
+    "m": 31,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 32.0,
+    "m": 32,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 32.0,
+    "m": 16,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 2.0
+   },
+   {
+    "f": 32.0,
+    "m": 8,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 4.0
+   },
+   {
+    "f": 32.0,
+    "m": 4,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 8.0
+   },
+   {
+    "f": 33.0,
+    "m": 33,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 34.0,
+    "m": 34,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 34.0,
+    "m": 17,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 2.0
+   },
+   {
+    "f": 35.0,
+    "m": 35,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 36.0,
+    "m": 36,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 36.0,
+    "m": 18,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 2.0
+   },
+   {
+    "f": 36.0,
+    "m": 9,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 4.0
+   },
+   {
+    "f": 37.0,
+    "m": 37,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 38.0,
+    "m": 38,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 38.0,
+    "m": 19,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 2.0
+   },
+   {
+    "f": 39.0,
+    "m": 39,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 40.0,
+    "m": 40,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 40.0,
+    "m": 20,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 2.0
+   },
+   {
+    "f": 40.0,
+    "m": 10,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 4.0
+   },
+   {
+    "f": 40.0,
+    "m": 5,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 8.0
+   },
+   {
+    "f": 41.0,
+    "m": 41,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 42.0,
+    "m": 42,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 42.0,
+    "m": 21,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 2.0
+   },
+   {
+    "f": 43.0,
+    "m": 43,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 44.0,
+    "m": 44,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 44.0,
+    "m": 22,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 2.0
+   },
+   {
+    "f": 44.0,
+    "m": 11,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 4.0
+   },
+   {
+    "f": 45.0,
+    "m": 45,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 45.0,
+    "m": 3,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 15.0
+   },
+   {
+    "f": 46.0,
+    "m": 46,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 46.0,
+    "m": 23,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 2.0
+   },
+   {
+    "f": 47.0,
+    "m": 47,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 48.0,
+    "m": 48,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 48.0,
+    "m": 24,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 2.0
+   },
+   {
+    "f": 48.0,
+    "m": 12,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 4.0
+   },
+   {
+    "f": 48.0,
+    "m": 6,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 8.0
+   },
+   {
+    "f": 49.0,
+    "m": 49,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 50.0,
+    "m": 50,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 50.0,
+    "m": 25,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 2.0
+   },
+   {
+    "f": 51.0,
+    "m": 51,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 52.0,
+    "m": 52,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 52.0,
+    "m": 26,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 2.0
+   },
+   {
+    "f": 52.0,
+    "m": 13,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 4.0
+   },
+   {
+    "f": 53.0,
+    "m": 53,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 54.0,
+    "m": 54,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 54.0,
+    "m": 27,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 2.0
+   },
+   {
+    "f": 55.0,
+    "m": 55,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 56.0,
+    "m": 56,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 56.0,
+    "m": 28,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 2.0
+   },
+   {
+    "f": 56.0,
+    "m": 14,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 4.0
+   },
+   {
+    "f": 56.0,
+    "m": 7,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 8.0
+   },
+   {
+    "f": 57.0,
+    "m": 57,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 58.0,
+    "m": 58,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 58.0,
+    "m": 29,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 2.0
+   },
+   {
+    "f": 59.0,
+    "m": 59,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 60.0,
+    "m": 60,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 60.0,
+    "m": 30,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 2.0
+   },
+   {
+    "f": 60.0,
+    "m": 15,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 4.0
+   },
+   {
+    "f": 60.0,
+    "m": 4,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 15.0
+   },
+   {
+    "f": 61.0,
+    "m": 61,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 62.0,
+    "m": 62,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 62.0,
+    "m": 31,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 2.0
+   },
+   {
+    "f": 63.0,
+    "m": 63,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 64.0,
+    "m": 64,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 64.0,
+    "m": 32,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 2.0
+   },
+   {
+    "f": 64.0,
+    "m": 16,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 4.0
+   },
+   {
+    "f": 64.0,
+    "m": 8,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 8.0
+   },
+   {
+    "f": 65.0,
+    "m": 65,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 66.0,
+    "m": 66,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 66.0,
+    "m": 33,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 2.0
+   },
+   {
+    "f": 67.0,
+    "m": 67,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 68.0,
+    "m": 68,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 68.0,
+    "m": 34,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 2.0
+   },
+   {
+    "f": 68.0,
+    "m": 17,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 4.0
+   },
+   {
+    "f": 69.0,
+    "m": 69,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 70.0,
+    "m": 70,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 70.0,
+    "m": 35,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 2.0
+   },
+   {
+    "f": 71.0,
+    "m": 71,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 72.0,
+    "m": 72,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 72.0,
+    "m": 36,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 2.0
+   },
+   {
+    "f": 72.0,
+    "m": 18,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 4.0
+   },
+   {
+    "f": 72.0,
+    "m": 9,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 8.0
+   },
+   {
+    "f": 73.0,
+    "m": 73,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 74.0,
+    "m": 74,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 74.0,
+    "m": 37,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 2.0
+   },
+   {
+    "f": 75.0,
+    "m": 75,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 75.0,
+    "m": 5,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 15.0
+   },
+   {
+    "f": 76.0,
+    "m": 76,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 76.0,
+    "m": 38,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 2.0
+   },
+   {
+    "f": 76.0,
+    "m": 19,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 4.0
+   },
+   {
+    "f": 77.0,
+    "m": 77,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 78.0,
+    "m": 78,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 78.0,
+    "m": 39,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 2.0
+   },
+   {
+    "f": 79.0,
+    "m": 79,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 80.0,
+    "m": 80,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 80.0,
+    "m": 40,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 2.0
+   },
+   {
+    "f": 80.0,
+    "m": 20,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 4.0
+   },
+   {
+    "f": 80.0,
+    "m": 10,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 8.0
+   },
+   {
+    "f": 81.0,
+    "m": 81,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 82.0,
+    "m": 82,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 82.0,
+    "m": 41,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 2.0
+   },
+   {
+    "f": 83.0,
+    "m": 83,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 84.0,
+    "m": 84,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 84.0,
+    "m": 42,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 2.0
+   },
+   {
+    "f": 84.0,
+    "m": 21,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 4.0
+   },
+   {
+    "f": 85.0,
+    "m": 85,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 86.0,
+    "m": 86,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 86.0,
+    "m": 43,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 2.0
+   },
+   {
+    "f": 87.0,
+    "m": 87,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 88.0,
+    "m": 88,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 88.0,
+    "m": 44,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 2.0
+   },
+   {
+    "f": 88.0,
+    "m": 22,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 4.0
+   },
+   {
+    "f": 88.0,
+    "m": 11,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 8.0
+   },
+   {
+    "f": 89.0,
+    "m": 89,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 90.0,
+    "m": 90,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 90.0,
+    "m": 45,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 2.0
+   },
+   {
+    "f": 90.0,
+    "m": 6,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 15.0
+   },
+   {
+    "f": 91.0,
+    "m": 91,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 92.0,
+    "m": 92,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 92.0,
+    "m": 46,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 2.0
+   },
+   {
+    "f": 92.0,
+    "m": 23,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 4.0
+   },
+   {
+    "f": 93.0,
+    "m": 93,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 94.0,
+    "m": 94,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 94.0,
+    "m": 47,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 2.0
+   },
+   {
+    "f": 95.0,
+    "m": 95,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 96.0,
+    "m": 96,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 96.0,
+    "m": 48,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 2.0
+   },
+   {
+    "f": 96.0,
+    "m": 24,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 4.0
+   },
+   {
+    "f": 96.0,
+    "m": 12,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 8.0
+   },
+   {
+    "f": 97.0,
+    "m": 97,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 98.0,
+    "m": 98,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 98.0,
+    "m": 49,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 2.0
+   },
+   {
+    "f": 99.0,
+    "m": 99,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 100.0,
+    "m": 100,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 1.0
+   },
+   {
+    "f": 100.0,
+    "m": 50,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 2.0
+   },
+   {
+    "f": 100.0,
+    "m": 25,
+    "note": "outside the gated band; \u03bb\u0302_LOO cannot carry modulation above about half its grid rate (D21(a))",
+    "read": false,
+    "tf": 4.0
+   }
+  ],
+  "f_base": 0.3330549635655327,
+  "gap_caveat": "gaps modelled per Correction M4 (one rate per DG block's inter-presentation gaps, per spontaneous piece, per movie block; movie repeats read by leave-one-repeat-out PSTH); rate changes inside a piece, and movie-locked structure finer than the PSTH kernel, are not in the null",
+  "lines": [
+   {
+    "C": 1.8920638886299432,
+    "S": 60.397793360096294,
+    "declared_D17": false,
+    "f": 0.001573900394801188,
+    "n_controls": 13,
+    "status": "read"
+   },
+   {
+    "C": 4.351313516714085,
+    "S": 168.47045281650253,
+    "declared_D17": false,
+    "f": 0.3328799335004514,
+    "n_controls": 27,
+    "status": "read"
+   },
+   {
+    "C": 4.163387696114851,
+    "S": 146.54409154907992,
+    "declared_D17": true,
+    "f": 0.3330549635655327,
+    "n_controls": 28,
+    "status": "read"
+   },
+   {
+    "C": 3.4749844551916897,
+    "S": 32.341530548497744,
+    "declared_D17": true,
+    "f": 0.6661099271310654,
+    "n_controls": 28,
+    "status": "read"
+   },
+   {
+    "C": 3.122425458338064,
+    "S": 33.581030467213225,
+    "declared_D17": false,
+    "f": 0.6661533420996032,
+    "n_controls": 14,
+    "status": "read"
+   },
+   {
+    "C": 0.6387915163760305,
+    "S": 0.9160031193551577,
+    "declared_D17": false,
+    "f": 0.9966724250078528,
+    "n_controls": 25,
+    "status": "read"
+   },
+   {
+    "C": 2.785553111379415,
+    "S": 7.8383322310304635,
+    "declared_D17": false,
+    "f": 0.9990332756000546,
+    "n_controls": 27,
+    "status": "read"
+   },
+   {
+    "C": 2.8191494529617094,
+    "S": 10.16384728501748,
+    "declared_D17": true,
+    "f": 0.9991648906965982,
+    "n_controls": 28,
+    "status": "read"
+   },
+   {
+    "C": 2.321121850570686,
+    "S": 4.076252123752959,
+    "declared_D17": true,
+    "f": 1.0,
+    "n_controls": 13,
+    "status": "read"
+   },
+   {
+    "C": 1.842587588122191,
+    "S": 3.743361272647443,
+    "declared_D17": true,
+    "f": 1.3322198542621309,
+    "n_controls": 28,
+    "status": "read"
+   },
+   {
+    "C": 1.5215683047551147,
+    "S": 3.0823131819597718,
+    "declared_D17": false,
+    "f": 1.3323066841992064,
+    "n_controls": 14,
+    "status": "read"
+   },
+   {
+    "C": 1.013687797840889,
+    "S": 1.5839771333961319,
+    "declared_D17": false,
+    "f": 1.334667534791408,
+    "n_controls": 12,
+    "status": "read"
+   },
+   {
+    "C": 0.38839688214394985,
+    "S": 0.7411570205590252,
+    "declared_D17": false,
+    "f": 1.662825767107456,
+    "n_controls": 25,
+    "status": "read"
+   },
+   {
+    "C": 2.3299115231812757,
+    "S": 5.699952767723933,
+    "declared_D17": false,
+    "f": 1.6651866176996577,
+    "n_controls": 27,
+    "status": "read"
+   },
+   {
+    "C": 2.1595358381058043,
+    "S": 5.639057517313154,
+    "declared_D17": true,
+    "f": 1.6652748178276635,
+    "n_controls": 28,
+    "status": "read"
+   },
+   {
+    "C": 2.47117499943004,
+    "S": 4.522289440729329,
+    "declared_D17": true,
+    "f": 1.9983297813931964,
+    "n_controls": 14,
+    "status": "read"
+   },
+   {
+    "declared_D17": false,
+    "f": 1.9984600262988095,
+    "n_controls": 0,
+    "status": "fewer than M_MIN controls"
+   },
+   {
+    "declared_D17": true,
+    "f": 2.0,
+    "n_controls": 0,
+    "status": "fewer than M_MIN controls"
+   }
+  ],
+  "mode": "physical",
+  "rate": "lambda_LOO (arm ii)"
+ },
+ "F4": {
+  "argmax": "7/2",
+  "excluded_by_protocol_lines": 6,
+  "gap_caveat": "gaps modelled per Correction M4 (one rate per DG block's inter-presentation gaps, per spontaneous piece, per movie block; movie repeats read by leave-one-repeat-out PSTH); rate changes inside a piece, and movie-locked structure finer than the PSTH kernel, are not in the null",
+  "label": "INAPPLICABLE",
+  "lock_readout": {
+   "families": [],
+   "fundamental_status": "UNVALIDATED: report the family, not a named fundamental",
+   "locked": false,
+   "testable": [
+    "1/3",
+    "1/2",
+    "2/3",
+    "4/3",
+    "3/2",
+    "5/3",
+    "7/3",
+    "5/2",
+    "8/3",
+    "43/14",
+    "10/3",
+    "7/2",
+    "11/3",
+    "55/14",
+    "57/14",
+    "13/3",
+    "9/2",
+    "14/3",
+    "69/14",
+    "71/14",
+    "16/3",
+    "11/2",
+    "17/3",
+    "83/14"
+   ],
+   "threshold": 1.5812152907460792,
+   "unreadable": [
+    [
+     "1/14",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "1/13",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "1/12",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "1/11",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "1/10",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "1/9",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "1/8",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "1/7",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "2/13",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "1/6",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "2/11",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "1/5",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "3/14",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "2/9",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "3/13",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "1/4",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "3/11",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "2/7",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "3/10",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "4/13",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "5/14",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "4/11",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "3/8",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "5/13",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "2/5",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "5/12",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "3/7",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "4/9",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "5/11",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "6/13",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "7/13",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "6/11",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "5/9",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "4/7",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "7/12",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "3/5",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "8/13",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "5/8",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "7/11",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "9/14",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "9/13",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "7/10",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "5/7",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "8/11",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "3/4",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "10/13",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "7/9",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "11/14",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "4/5",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "9/11",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "5/6",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "11/13",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "6/7",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "7/8",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "8/9",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "9/10",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "10/11",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "11/12",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "12/13",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "13/14",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "1/1",
+     "all harmonics on protocol lines"
+    ],
+    [
+     "15/14",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "14/13",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "13/12",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "12/11",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "11/10",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "10/9",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "9/8",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "8/7",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "15/13",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "7/6",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "13/11",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "6/5",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "17/14",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "11/9",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "16/13",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "5/4",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "14/11",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "9/7",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "13/10",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "17/13",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "19/14",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "15/11",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "11/8",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "18/13",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "7/5",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "17/12",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "10/7",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "13/9",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "16/11",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "19/13",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "20/13",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "17/11",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "14/9",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "11/7",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "19/12",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "8/5",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "21/13",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "13/8",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "18/11",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "23/14",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "22/13",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "17/10",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "12/7",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "19/11",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "7/4",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "23/13",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "16/9",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "25/14",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "9/5",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "20/11",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "11/6",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "24/13",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "13/7",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "15/8",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "17/9",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "19/10",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "21/11",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "23/12",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "25/13",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "27/14",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "2/1",
+     "all harmonics on protocol lines"
+    ],
+    [
+     "29/14",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "27/13",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "25/12",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "23/11",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "21/10",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "19/9",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "17/8",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "15/7",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "28/13",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "13/6",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "24/11",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "11/5",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "31/14",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "20/9",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "29/13",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "9/4",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "25/11",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "16/7",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "23/10",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "30/13",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "33/14",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "26/11",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "19/8",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "31/13",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "12/5",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "29/12",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "17/7",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "22/9",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "27/11",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "32/13",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "33/13",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "28/11",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "23/9",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "18/7",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "31/12",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "13/5",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "34/13",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "21/8",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "29/11",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "37/14",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "35/13",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "27/10",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "19/7",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "30/11",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "11/4",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "36/13",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "25/9",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "39/14",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "14/5",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "31/11",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "17/6",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "37/13",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "20/7",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "23/8",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "26/9",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "29/10",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "32/11",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "35/12",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "38/13",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "41/14",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "3/1",
+     "all harmonics on protocol lines"
+    ],
+    [
+     "40/13",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "37/12",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "34/11",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "31/10",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "28/9",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "25/8",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "22/7",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "41/13",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "19/6",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "35/11",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "16/5",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "45/14",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "29/9",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "42/13",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "13/4",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "36/11",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "23/7",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "33/10",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "43/13",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "47/14",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "37/11",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "27/8",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "44/13",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "17/5",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "41/12",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "24/7",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "31/9",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "38/11",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "45/13",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "46/13",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "39/11",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "32/9",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "25/7",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "43/12",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "18/5",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "47/13",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "29/8",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "40/11",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "51/14",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "48/13",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "37/10",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "26/7",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "41/11",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "15/4",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "49/13",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "34/9",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "53/14",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "19/5",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "42/11",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "23/6",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "50/13",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "27/7",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "31/8",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "35/9",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "39/10",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "43/11",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "47/12",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "51/13",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "4/1",
+     "all harmonics on protocol lines"
+    ],
+    [
+     "53/13",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "49/12",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "45/11",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "41/10",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "37/9",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "33/8",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "29/7",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "54/13",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "25/6",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "46/11",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "21/5",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "59/14",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "38/9",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "55/13",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "17/4",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "47/11",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "30/7",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "43/10",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "56/13",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "61/14",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "48/11",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "35/8",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "57/13",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "22/5",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "53/12",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "31/7",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "40/9",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "49/11",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "58/13",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "59/13",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "50/11",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "41/9",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "32/7",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "55/12",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "23/5",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "60/13",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "37/8",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "51/11",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "65/14",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "61/13",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "47/10",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "33/7",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "52/11",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "19/4",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "62/13",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "43/9",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "67/14",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "24/5",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "53/11",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "29/6",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "63/13",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "34/7",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "39/8",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "44/9",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "49/10",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "54/11",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "59/12",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "64/13",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "5/1",
+     "all harmonics on protocol lines"
+    ],
+    [
+     "66/13",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "61/12",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "56/11",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "51/10",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "46/9",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "41/8",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "36/7",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "67/13",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "31/6",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "57/11",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "26/5",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "73/14",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "47/9",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "68/13",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "21/4",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "58/11",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "37/7",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "53/10",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "69/13",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "75/14",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "59/11",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "43/8",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "70/13",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "27/5",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "65/12",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "38/7",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "49/9",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "60/11",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "71/13",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "72/13",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "61/11",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "50/9",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "39/7",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "67/12",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "28/5",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "73/13",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "45/8",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "62/11",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "79/14",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "74/13",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "57/10",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "40/7",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "63/11",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "23/4",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "75/13",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "52/9",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "81/14",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "29/5",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "64/11",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "35/6",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "76/13",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "41/7",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "47/8",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "53/9",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "59/10",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "65/11",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "71/12",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "77/13",
+     "fewer than M_MIN controls"
+    ],
+    [
+     "6/1",
+     "all harmonics on protocol lines"
+    ]
+   ]
+  },
+  "max_Ch": 1.092122574678684,
+  "n_points": 384,
+  "n_testable": 24,
+  "reason": "witness: no structure powered at the largest planted size",
+  "rows": [
+   {
+    "C": [
+     -0.3386424813437724,
+     -0.6151084416058012,
+     0.01923772283595876
+    ],
+    "C_h": -0.31150440003787166,
+    "all_harmonics_positive": false,
+    "frac": "1/3"
+   },
+   {
+    "C": [
+     -0.6614654477860026,
+     -1.7342596691385546
+    ],
+    "C_h": -1.1978625584622786,
+    "all_harmonics_positive": false,
+    "frac": "1/2"
+   },
+   {
+    "C": [
+     -0.6151084416058012,
+     0.01923772283595876,
+     -0.019094844858421944
+    ],
+    "C_h": -0.20498852120942146,
+    "all_harmonics_positive": false,
+    "frac": "2/3"
+   },
+   {
+    "C": [
+     0.01923772283595876,
+     -0.019094844858421944,
+     -0.017122117854503127
+    ],
+    "C_h": -0.005659746625655437,
+    "all_harmonics_positive": false,
+    "frac": "4/3"
+   },
+   {
+    "C": [
+     -1.7342596691385546,
+     0.05647096408344732
+    ],
+    "C_h": -0.8388943525275536,
+    "all_harmonics_positive": false,
+    "frac": "3/2"
+   },
+   {
+    "C": [
+     0.08784177401469154,
+     0.8180449515169739
+    ],
+    "C_h": 0.4529433627658327,
+    "all_harmonics_positive": true,
+    "frac": "5/3"
+   },
+   {
+    "C": [
+     -0.4865866371987986,
+     -0.4970674865964989
+    ],
+    "C_h": -0.49182706189764874,
+    "all_harmonics_positive": false,
+    "frac": "7/3"
+   },
+   {
+    "C": [
+     -0.12059405559923064
+    ],
+    "C_h": -0.12059405559923064,
+    "all_harmonics_positive": false,
+    "frac": "5/2"
+   },
+   {
+    "C": [
+     -0.019094844858421944,
+     -0.017122117854503127
+    ],
+    "C_h": -0.018108481356462536,
+    "all_harmonics_positive": false,
+    "frac": "8/3"
+   },
+   {
+    "C": [
+     0.41718354763611293
+    ],
+    "C_h": 0.41718354763611293,
+    "all_harmonics_positive": true,
+    "frac": "43/14"
+   },
+   {
+    "C": [
+     0.8180449515169739
+    ],
+    "C_h": 0.8180449515169739,
+    "all_harmonics_positive": true,
+    "frac": "10/3"
+   },
+   {
+    "C": [
+     1.092122574678684
+    ],
+    "C_h": 1.092122574678684,
+    "all_harmonics_positive": true,
+    "frac": "7/2"
+   },
+   {
+    "C": [
+     -0.7301398391729457
+    ],
+    "C_h": -0.7301398391729457,
+    "all_harmonics_positive": false,
+    "frac": "11/3"
+   },
+   {
+    "C": [
+     0.8148238578170602
+    ],
+    "C_h": 0.8148238578170602,
+    "all_harmonics_positive": true,
+    "frac": "55/14"
+   },
+   {
+    "C": [
+     0.2495952997521579
+    ],
+    "C_h": 0.2495952997521579,
+    "all_harmonics_positive": true,
+    "frac": "57/14"
+   },
+   {
+    "C": [
+     0.9079324577872601
+    ],
+    "C_h": 0.9079324577872601,
+    "all_harmonics_positive": true,
+    "frac": "13/3"
+   },
+   {
+    "C": [
+     0.05647096408344732
+    ],
+    "C_h": 0.05647096408344732,
+    "all_harmonics_positive": true,
+    "frac": "9/2"
+   },
+   {
+    "C": [
+     -0.4970674865964989
+    ],
+    "C_h": -0.4970674865964989,
+    "all_harmonics_positive": false,
+    "frac": "14/3"
+   },
+   {
+    "C": [
+     -0.21606501732885441
+    ],
+    "C_h": -0.21606501732885441,
+    "all_harmonics_positive": false,
+    "frac": "69/14"
+   },
+   {
+    "C": [
+     -1.4480877708408217
+    ],
+    "C_h": -1.4480877708408217,
+    "all_harmonics_positive": false,
+    "frac": "71/14"
+   },
+   {
+    "C": [
+     -0.017122117854503127
+    ],
+    "C_h": -0.017122117854503127,
+    "all_harmonics_positive": false,
+    "frac": "16/3"
+   },
+   {
+    "C": [
+     -0.10968331239993417
+    ],
+    "C_h": -0.10968331239993417,
+    "all_harmonics_positive": false,
+    "frac": "11/2"
+   },
+   {
+    "C": [
+     -0.04442335066116743
+    ],
+    "C_h": -0.04442335066116743,
+    "all_harmonics_positive": false,
+    "frac": "17/3"
+   },
+   {
+    "C": [
+     0.31330965567323243
+    ],
+    "C_h": 0.31330965567323243,
+    "all_harmonics_positive": true,
+    "frac": "83/14"
+   }
+  ],
+  "untestable": 354
+ },
+ "F5": {
+  "K": 5,
+  "S": [
+   3.4933259621313364,
+   0.6055466439686523,
+   0.5710032049150279,
+   0.7467845882707047,
+   0.8799648380307621,
+   0.922412697963407,
+   0.8382467716172142,
+   0.8310673403881567,
+   0.880035838003208,
+   0.898632490876207,
+   0.8709765919823498,
+   0.8212876304658431,
+   0.8202436285444983,
+   0.8820455083649732,
+   0.9031142378196303,
+   0.9532009388461523,
+   0.9161695986729753,
+   0.8804215991291475,
+   0.826087299482061,
+   0.9078963933126806,
+   0.9106195621534884,
+   0.8996832868054038,
+   0.864423063049146,
+   0.9080777600466661,
+   0.9082678584215079,
+   0.9304715269156849,
+   0.9522616891836784,
+   0.963150455908558,
+   0.9840376831441596,
+   0.9562609050631765,
+   0.935802579419531,
+   0.8876963097308127,
+   0.8715800329254066,
+   0.884366279108557,
+   0.9019755059518051,
+   0.930121793449031,
+   0.94001261409855,
+   0.9044368625485402,
+   0.8875520512402383,
+   0.891800910271823,
+   0.9228494661935548,
+   0.9247217773812997,
+   0.8833383624213624,
+   0.9023287906842475,
+   0.9458660000646656,
+   0.962791539226793,
+   0.9912875473687016,
+   0.9528944776187337,
+   0.9228448555418471,
+   0.8865511675028652,
+   0.9465453351694011,
+   1.031963024968828,
+   1.0115052351260467,
+   1.0188051414217218,
+   0.9822272021804797,
+   1.0276578897663526,
+   1.007937565405411,
+   1.0098001916901727,
+   0.9258609069798177,
+   0.9886822833594701,
+   0.9581581404140791,
+   1.0208820141143036,
+   0.9801582034122928,
+   0.9861715836969605,
+   0.9926975876558319,
+   1.0467900739887612,
+   1.045353341906522,
+   0.9734249608482415,
+   0.9099884604085399,
+   0.944403596827602,
+   0.9793241057294109,
+   1.0322101554481553,
+   0.9613031690563948,
+   0.9334061636680252,
+   0.9460552758285985,
+   0.9694213688537898,
+   1.0095023145171744,
+   1.0368597158009134,
+   1.014219450765969,
+   0.9835534117198786,
+   0.9342062232414718,
+   0.9614591449077144,
+   1.0301827278671352,
+   1.0711010790230133,
+   1.0640958622375845,
+   1.0257255609589004,
+   1.0260271794149323,
+   0.962463771590743,
+   0.9631435232631177,
+   0.9352291358556553,
+   0.9613371446492749,
+   0.9735628191107317,
+   0.9725359652328519,
+   0.9841124819951199,
+   0.9962326828399718,
+   0.9682035853165784,
+   0.9328545455144361,
+   0.9455959820277391,
+   0.9937957037761247,
+   0.9897134478489733
+  ],
+  "conditions_refused": {},
+  "f": [
+   1.0,
+   2.0,
+   3.0,
+   4.0,
+   5.0,
+   6.0,
+   7.0,
+   8.0,
+   9.0,
+   10.0,
+   11.0,
+   12.0,
+   13.0,
+   14.0,
+   15.0,
+   16.0,
+   17.0,
+   18.0,
+   19.0,
+   20.0,
+   21.0,
+   22.0,
+   23.0,
+   24.0,
+   25.0,
+   26.0,
+   27.0,
+   28.0,
+   29.0,
+   30.0,
+   31.0,
+   32.0,
+   33.0,
+   34.0,
+   35.0,
+   36.0,
+   37.0,
+   38.0,
+   39.0,
+   40.0,
+   41.0,
+   42.0,
+   43.0,
+   44.0,
+   45.0,
+   46.0,
+   47.0,
+   48.0,
+   49.0,
+   50.0,
+   51.0,
+   52.0,
+   53.0,
+   54.0,
+   55.0,
+   56.0,
+   57.0,
+   58.0,
+   59.0,
+   60.0,
+   61.0,
+   62.0,
+   63.0,
+   64.0,
+   65.0,
+   66.0,
+   67.0,
+   68.0,
+   69.0,
+   70.0,
+   71.0,
+   72.0,
+   73.0,
+   74.0,
+   75.0,
+   76.0,
+   77.0,
+   78.0,
+   79.0,
+   80.0,
+   81.0,
+   82.0,
+   83.0,
+   84.0,
+   85.0,
+   86.0,
+   87.0,
+   88.0,
+   89.0,
+   90.0,
+   91.0,
+   92.0,
+   93.0,
+   94.0,
+   95.0,
+   96.0,
+   97.0,
+   98.0,
+   99.0,
+   100.0
+  ],
+  "label": "uncalibrated, not read for any verdict",
+  "marked_lines": [
+   1.0,
+   2.0,
+   2.0,
+   3.0,
+   4.0,
+   4.0,
+   4.0,
+   5.0,
+   6.0,
+   6.0,
+   7.0,
+   8.0,
+   8.0,
+   8.0,
+   8.0,
+   9.0,
+   10.0,
+   10.0,
+   11.0,
+   12.0,
+   12.0,
+   12.0,
+   13.0,
+   14.0,
+   14.0,
+   15.0,
+   15.0,
+   16.0,
+   16.0,
+   16.0,
+   16.0,
+   17.0,
+   18.0,
+   18.0,
+   19.0,
+   20.0,
+   20.0,
+   20.0,
+   21.0,
+   22.0,
+   22.0,
+   23.0,
+   24.0,
+   24.0,
+   24.0,
+   24.0,
+   25.0,
+   26.0,
+   26.0,
+   27.0,
+   28.0,
+   28.0,
+   28.0,
+   29.0,
+   30.0,
+   30.0,
+   30.0,
+   31.0,
+   32.0,
+   32.0,
+   32.0,
+   32.0,
+   33.0,
+   34.0,
+   34.0,
+   35.0,
+   36.0,
+   36.0,
+   36.0,
+   37.0,
+   38.0,
+   38.0,
+   39.0,
+   40.0,
+   40.0,
+   40.0,
+   40.0,
+   41.0,
+   42.0,
+   42.0,
+   43.0,
+   44.0,
+   44.0,
+   44.0,
+   45.0,
+   45.0,
+   46.0,
+   46.0,
+   47.0,
+   48.0,
+   48.0,
+   48.0,
+   48.0,
+   49.0,
+   50.0,
+   50.0,
+   51.0,
+   52.0,
+   52.0,
+   52.0,
+   53.0,
+   54.0,
+   54.0,
+   55.0,
+   56.0,
+   56.0,
+   56.0,
+   56.0,
+   57.0,
+   58.0,
+   58.0,
+   59.0,
+   60.0,
+   60.0,
+   60.0,
+   60.0,
+   61.0,
+   62.0,
+   62.0,
+   63.0,
+   64.0,
+   64.0,
+   64.0,
+   64.0,
+   65.0,
+   66.0,
+   66.0,
+   67.0,
+   68.0,
+   68.0,
+   68.0,
+   69.0,
+   70.0,
+   70.0,
+   71.0,
+   72.0,
+   72.0,
+   72.0,
+   72.0,
+   73.0,
+   74.0,
+   74.0,
+   75.0,
+   75.0,
+   76.0,
+   76.0,
+   76.0,
+   77.0,
+   78.0,
+   78.0,
+   79.0,
+   80.0,
+   80.0,
+   80.0,
+   80.0,
+   81.0,
+   82.0,
+   82.0,
+   83.0,
+   84.0,
+   84.0,
+   84.0,
+   85.0,
+   86.0,
+   86.0,
+   87.0,
+   88.0,
+   88.0,
+   88.0,
+   88.0,
+   89.0,
+   90.0,
+   90.0,
+   90.0,
+   91.0,
+   92.0,
+   92.0,
+   92.0,
+   93.0,
+   94.0,
+   94.0,
+   95.0,
+   96.0,
+   96.0,
+   96.0,
+   96.0,
+   97.0,
+   98.0,
+   98.0,
+   99.0,
+   100.0,
+   100.0,
+   100.0
+  ],
+  "n_segments": 145
+ },
+ "epoch": {
+  "lambda_empty_pool_presentations": 0,
+  "lambda_m4": {
+   "events_excised": 0,
+   "gap_model": 762120172,
+   "model": "m4",
+   "movie_empty_pool_repeats": 0,
+   "n_grid_outside_segments": 1,
+   "n_rate_units": 11
+  },
+  "n_events": 27527,
+  "t0": 1592.9489842142953,
+  "t1": 5405.134316792414,
+  "ties_dropped": 0
+ },
+ "group": "s762120172_E0",
+ "in_presentation_rate": 7.0020779360138565,
+ "load": {
+  "n_in_windows": 8830,
+  "n_spikes": 101955,
+  "ties_dropped": 0
+ },
+ "n_qualifying": 5771,
+ "session_id": 762120172,
+ "stratum": "s762120172_E0M1",
+ "table": {
+  "csv": "/home/combust/fmexplorer/ARSv2/inputs/stimulus/allen/session_762120172/drifting_gratings_presentations.csv",
+  "f_base": 0.3330549635655327,
+  "first_n": null,
+  "n": 630,
+  "session_id": 762120172,
+  "sha256": "5c31c0fbd16c9a8d50825f5684bb33a03e640accf5a76d6f594ba62a2544de63",
+  "t0": 1592.9489842142953,
+  "t1": 5405.134316792414
+ },
+ "unit_id": 951870091
+}

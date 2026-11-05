@@ -1,0 +1,966 @@
+{
+ "complete": true,
+ "groups": {
+  "s732592105_E0": {
+   "c_star": 1.6193431353062548,
+   "fundamental_status": "UNVALIDATED (D20)",
+   "medoid": 915960474,
+   "outcome": "PASS",
+   "q995": {
+    "gamma4": 1.3852690502591374,
+    "poisson": 1.4058591776781237,
+    "sched": 1.6193431353062548
+   },
+   "validation": {
+    "gamma4": {
+     "exceed": 1,
+     "n": 4000,
+     "outcome": "PASS",
+     "passed": true,
+     "rate": 0.00025,
+     "refused": 0,
+     "wilson99_hi": 0.002125759181377096
+    },
+    "poisson": {
+     "exceed": 1,
+     "n": 4000,
+     "outcome": "PASS",
+     "passed": true,
+     "rate": 0.00025,
+     "refused": 0,
+     "wilson99_hi": 0.002125759181377096
+    },
+    "sched": {
+     "exceed": 36,
+     "n": 4000,
+     "outcome": "PASS",
+     "passed": true,
+     "rate": 0.009,
+     "refused": 0,
+     "wilson99_hi": 0.013741221619576461
+    }
+   }
+  },
+  "s732592105_E1": {
+   "c_star": 1.4681232867426457,
+   "fundamental_status": "UNVALIDATED (D20)",
+   "medoid": 915960575,
+   "outcome": "PASS",
+   "q995": {
+    "gamma4": 1.3740394005919119,
+    "poisson": 1.4383516493335813,
+    "sched": 1.4681232867426457
+   },
+   "validation": {
+    "gamma4": {
+     "exceed": 10,
+     "n": 4000,
+     "outcome": "PASS",
+     "passed": true,
+     "rate": 0.0025,
+     "refused": 0,
+     "wilson99_hi": 0.005516589822513718
+    },
+    "poisson": {
+     "exceed": 12,
+     "n": 4000,
+     "outcome": "PASS",
+     "passed": true,
+     "rate": 0.003,
+     "refused": 0,
+     "wilson99_hi": 0.0061958164234505834
+    },
+    "sched": {
+     "exceed": 20,
+     "n": 4000,
+     "outcome": "PASS",
+     "passed": true,
+     "rate": 0.005,
+     "refused": 0,
+     "wilson99_hi": 0.008804684652830155
+    }
+   }
+  },
+  "s754312389_E0": {
+   "c_star": 1.4851743524634524,
+   "fundamental_status": "UNVALIDATED (D20)",
+   "medoid": 951796282,
+   "outcome": "PASS",
+   "q995": {
+    "gamma4": 1.3987311148701704,
+    "poisson": 1.4132880837932535,
+    "sched": 1.4851743524634524
+   },
+   "validation": {
+    "gamma4": {
+     "exceed": 14,
+     "n": 4000,
+     "outcome": "PASS",
+     "passed": true,
+     "rate": 0.0035,
+     "refused": 0,
+     "wilson99_hi": 0.006862149267212823
+    },
+    "poisson": {
+     "exceed": 5,
+     "n": 4000,
+     "outcome": "PASS",
+     "passed": true,
+     "rate": 0.00125,
+     "refused": 0,
+     "wilson99_hi": 0.003734045877986058
+    },
+    "sched": {
+     "exceed": 31,
+     "n": 4000,
+     "outcome": "PASS",
+     "passed": true,
+     "rate": 0.00775,
+     "refused": 0,
+     "wilson99_hi": 0.012225535246185526
+    }
+   }
+  },
+  "s754312389_E1": {
+   "c_star": 1.439074132135897,
+   "fundamental_status": "UNVALIDATED (D20)",
+   "medoid": 951795075,
+   "outcome": "PASS",
+   "q995": {
+    "gamma4": 1.385613660345307,
+    "poisson": 1.3785403001989682,
+    "sched": 1.439074132135897
+   },
+   "validation": {
+    "gamma4": {
+     "exceed": 15,
+     "n": 4000,
+     "outcome": "PASS",
+     "passed": true,
+     "rate": 0.00375,
+     "refused": 0,
+     "wilson99_hi": 0.00719125946083238
+    },
+    "poisson": {
+     "exceed": 13,
+     "n": 4000,
+     "outcome": "PASS",
+     "passed": true,
+     "rate": 0.00325,
+     "refused": 0,
+     "wilson99_hi": 0.0065304253920162566
+    },
+    "sched": {
+     "exceed": 14,
+     "n": 4000,
+     "outcome": "PASS",
+     "passed": true,
+     "rate": 0.0035,
+     "refused": 0,
+     "wilson99_hi": 0.006862149267212823
+    }
+   }
+  },
+  "s754829445_E0": {
+   "c_star": 1.5720510929072837,
+   "fundamental_status": "UNVALIDATED (D20)",
+   "medoid": 951765566,
+   "outcome": "PASS",
+   "q995": {
+    "gamma4": 1.414554370871701,
+    "poisson": 1.4184929170559275,
+    "sched": 1.5720510929072837
+   },
+   "validation": {
+    "gamma4": {
+     "exceed": 7,
+     "n": 4000,
+     "outcome": "PASS",
+     "passed": true,
+     "rate": 0.00175,
+     "refused": 0,
+     "wilson99_hi": 0.004465460011993878
+    },
+    "poisson": {
+     "exceed": 3,
+     "n": 4000,
+     "outcome": "PASS",
+     "passed": true,
+     "rate": 0.00075,
+     "refused": 0,
+     "wilson99_hi": 0.0029639922523318455
+    },
+    "sched": {
+     "exceed": 18,
+     "n": 4000,
+     "outcome": "PASS",
+     "passed": true,
+     "rate": 0.0045,
+     "refused": 0,
+     "wilson99_hi": 0.00816506484510427
+    }
+   }
+  },
+  "s754829445_E1": {
+   "c_star": 1.4311060665203987,
+   "fundamental_status": "UNVALIDATED (D20)",
+   "medoid": 951765661,
+   "outcome": "PASS",
+   "q995": {
+    "gamma4": 1.3831700326808658,
+    "poisson": 1.4223049843242197,
+    "sched": 1.4311060665203987
+   },
+   "validation": {
+    "gamma4": {
+     "exceed": 15,
+     "n": 4000,
+     "outcome": "PASS",
+     "passed": true,
+     "rate": 0.00375,
+     "refused": 0,
+     "wilson99_hi": 0.00719125946083238
+    },
+    "poisson": {
+     "exceed": 8,
+     "n": 4000,
+     "outcome": "PASS",
+     "passed": true,
+     "rate": 0.002,
+     "refused": 0,
+     "wilson99_hi": 0.004820983728378853
+    },
+    "sched": {
+     "exceed": 15,
+     "n": 4000,
+     "outcome": "PASS",
+     "passed": true,
+     "rate": 0.00375,
+     "refused": 0,
+     "wilson99_hi": 0.00719125946083238
+    }
+   }
+  },
+  "s755434585_E0": {
+   "c_star": 1.4379452691482668,
+   "fundamental_status": "UNVALIDATED (D20)",
+   "medoid": 951845524,
+   "outcome": "PASS",
+   "q995": {
+    "gamma4": 1.3692994495348025,
+    "poisson": 1.3774599524556144,
+    "sched": 1.4379452691482668
+   },
+   "validation": {
+    "gamma4": {
+     "exceed": 13,
+     "n": 4000,
+     "outcome": "PASS",
+     "passed": true,
+     "rate": 0.00325,
+     "refused": 0,
+     "wilson99_hi": 0.0065304253920162566
+    },
+    "poisson": {
+     "exceed": 14,
+     "n": 4000,
+     "outcome": "PASS",
+     "passed": true,
+     "rate": 0.0035,
+     "refused": 0,
+     "wilson99_hi": 0.006862149267212823
+    },
+    "sched": {
+     "exceed": 19,
+     "n": 4000,
+     "outcome": "PASS",
+     "passed": true,
+     "rate": 0.00475,
+     "refused": 0,
+     "wilson99_hi": 0.008485738277254061
+    }
+   }
+  },
+  "s755434585_E1": {
+   "c_star": 1.4527359683567815,
+   "fundamental_status": "UNVALIDATED (D20)",
+   "medoid": 951846243,
+   "outcome": "PASS",
+   "q995": {
+    "gamma4": 1.395143172371814,
+    "poisson": 1.4019856697653612,
+    "sched": 1.4527359683567815
+   },
+   "validation": {
+    "gamma4": {
+     "exceed": 13,
+     "n": 4000,
+     "outcome": "PASS",
+     "passed": true,
+     "rate": 0.00325,
+     "refused": 0,
+     "wilson99_hi": 0.0065304253920162566
+    },
+    "poisson": {
+     "exceed": 11,
+     "n": 4000,
+     "outcome": "PASS",
+     "passed": true,
+     "rate": 0.00275,
+     "refused": 0,
+     "wilson99_hi": 0.005858000269822618
+    },
+    "sched": {
+     "exceed": 12,
+     "n": 4000,
+     "outcome": "PASS",
+     "passed": true,
+     "rate": 0.003,
+     "refused": 0,
+     "wilson99_hi": 0.0061958164234505834
+    }
+   }
+  },
+  "s757216464_E0": {
+   "c_star": 1.497087565698407,
+   "fundamental_status": "UNVALIDATED (D20)",
+   "medoid": 951800909,
+   "outcome": "PASS",
+   "q995": {
+    "gamma4": 1.4242866725289172,
+    "poisson": 1.497087565698407,
+    "sched": 1.3906917910775087
+   },
+   "validation": {
+    "gamma4": {
+     "exceed": 5,
+     "n": 4000,
+     "outcome": "PASS",
+     "passed": true,
+     "rate": 0.00125,
+     "refused": 0,
+     "wilson99_hi": 0.003734045877986058
+    },
+    "poisson": {
+     "exceed": 9,
+     "n": 4000,
+     "outcome": "PASS",
+     "passed": true,
+     "rate": 0.00225,
+     "refused": 0,
+     "wilson99_hi": 0.00517111293924968
+    },
+    "sched": {
+     "exceed": 13,
+     "n": 4000,
+     "outcome": "PASS",
+     "passed": true,
+     "rate": 0.00325,
+     "refused": 0,
+     "wilson99_hi": 0.0065304253920162566
+    }
+   }
+  },
+  "s757216464_E1": {
+   "c_star": 1.545848654265867,
+   "fundamental_status": "UNVALIDATED (D20)",
+   "medoid": 951801559,
+   "outcome": "PASS",
+   "q995": {
+    "gamma4": 1.4028256990165366,
+    "poisson": 1.388043589474384,
+    "sched": 1.545848654265867
+   },
+   "validation": {
+    "gamma4": {
+     "exceed": 7,
+     "n": 4000,
+     "outcome": "PASS",
+     "passed": true,
+     "rate": 0.00175,
+     "refused": 0,
+     "wilson99_hi": 0.004465460011993878
+    },
+    "poisson": {
+     "exceed": 5,
+     "n": 4000,
+     "outcome": "PASS",
+     "passed": true,
+     "rate": 0.00125,
+     "refused": 0,
+     "wilson99_hi": 0.003734045877986058
+    },
+    "sched": {
+     "exceed": 7,
+     "n": 4000,
+     "outcome": "PASS",
+     "passed": true,
+     "rate": 0.00175,
+     "refused": 0,
+     "wilson99_hi": 0.004465460011993878
+    }
+   }
+  },
+  "s757970808_E0": {
+   "c_star": 1.4311597162665872,
+   "fundamental_status": "UNVALIDATED (D20)",
+   "medoid": 951836735,
+   "outcome": "PASS",
+   "q995": {
+    "gamma4": 1.3799700928117316,
+    "poisson": 1.3815613459183023,
+    "sched": 1.4311597162665872
+   },
+   "validation": {
+    "gamma4": {
+     "exceed": 13,
+     "n": 4000,
+     "outcome": "PASS",
+     "passed": true,
+     "rate": 0.00325,
+     "refused": 0,
+     "wilson99_hi": 0.0065304253920162566
+    },
+    "poisson": {
+     "exceed": 15,
+     "n": 4000,
+     "outcome": "PASS",
+     "passed": true,
+     "rate": 0.00375,
+     "refused": 0,
+     "wilson99_hi": 0.00719125946083238
+    },
+    "sched": {
+     "exceed": 30,
+     "n": 4000,
+     "outcome": "PASS",
+     "passed": true,
+     "rate": 0.0075,
+     "refused": 0,
+     "wilson99_hi": 0.011919925939671148
+    }
+   }
+  },
+  "s757970808_E1": {
+   "c_star": 1.431764931716432,
+   "fundamental_status": "UNVALIDATED (D20)",
+   "medoid": 951836864,
+   "outcome": "PASS",
+   "q995": {
+    "gamma4": 1.3910791991145344,
+    "poisson": 1.4197069148515693,
+    "sched": 1.431764931716432
+   },
+   "validation": {
+    "gamma4": {
+     "exceed": 15,
+     "n": 4000,
+     "outcome": "PASS",
+     "passed": true,
+     "rate": 0.00375,
+     "refused": 0,
+     "wilson99_hi": 0.00719125946083238
+    },
+    "poisson": {
+     "exceed": 13,
+     "n": 4000,
+     "outcome": "PASS",
+     "passed": true,
+     "rate": 0.00325,
+     "refused": 0,
+     "wilson99_hi": 0.0065304253920162566
+    },
+    "sched": {
+     "exceed": 24,
+     "n": 4000,
+     "outcome": "PASS",
+     "passed": true,
+     "rate": 0.006,
+     "refused": 0,
+     "wilson99_hi": 0.010065372290104048
+    }
+   }
+  },
+  "s760693773_E0": {
+   "c_star": 1.388137376419825,
+   "fundamental_status": "UNVALIDATED (D20)",
+   "medoid": 951789008,
+   "outcome": "PASS",
+   "q995": {
+    "gamma4": 1.372272927942686,
+    "poisson": 1.388137376419825,
+    "sched": 1.3779345453388727
+   },
+   "validation": {
+    "gamma4": {
+     "exceed": 25,
+     "n": 4000,
+     "outcome": "PASS",
+     "passed": true,
+     "rate": 0.00625,
+     "refused": 0,
+     "wilson99_hi": 0.010377218552341062
+    },
+    "poisson": {
+     "exceed": 22,
+     "n": 4000,
+     "outcome": "PASS",
+     "passed": true,
+     "rate": 0.0055,
+     "refused": 0,
+     "wilson99_hi": 0.009437854275798132
+    },
+    "sched": {
+     "exceed": 32,
+     "n": 4000,
+     "outcome": "PASS",
+     "passed": true,
+     "rate": 0.008,
+     "refused": 0,
+     "wilson99_hi": 0.012530272123675813
+    }
+   }
+  },
+  "s760693773_E1": {
+   "c_star": 1.5286976378972394,
+   "fundamental_status": "UNVALIDATED (D20)",
+   "medoid": 951789472,
+   "outcome": "PASS",
+   "q995": {
+    "gamma4": 1.5286976378972394,
+    "poisson": 1.3897141441885497,
+    "sched": 1.4764122579200036
+   },
+   "validation": {
+    "gamma4": {
+     "exceed": 8,
+     "n": 4000,
+     "outcome": "PASS",
+     "passed": true,
+     "rate": 0.002,
+     "refused": 0,
+     "wilson99_hi": 0.004820983728378853
+    },
+    "poisson": {
+     "exceed": 3,
+     "n": 4000,
+     "outcome": "PASS",
+     "passed": true,
+     "rate": 0.00075,
+     "refused": 0,
+     "wilson99_hi": 0.0029639922523318455
+    },
+    "sched": {
+     "exceed": 8,
+     "n": 4000,
+     "outcome": "PASS",
+     "passed": true,
+     "rate": 0.002,
+     "refused": 0,
+     "wilson99_hi": 0.004820983728378853
+    }
+   }
+  },
+  "s762120172_E0": {
+   "c_star": 1.5812152907460792,
+   "fundamental_status": "UNVALIDATED (D20)",
+   "medoid": 951870091,
+   "outcome": "PASS",
+   "q995": {
+    "gamma4": 1.3798216288405323,
+    "poisson": 1.3859740307736947,
+    "sched": 1.5812152907460792
+   },
+   "validation": {
+    "gamma4": {
+     "exceed": 6,
+     "n": 4000,
+     "outcome": "PASS",
+     "passed": true,
+     "rate": 0.0015,
+     "refused": 0,
+     "wilson99_hi": 0.004103577846693176
+    },
+    "poisson": {
+     "exceed": 3,
+     "n": 4000,
+     "outcome": "PASS",
+     "passed": true,
+     "rate": 0.00075,
+     "refused": 0,
+     "wilson99_hi": 0.0029639922523318455
+    },
+    "sched": {
+     "exceed": 14,
+     "n": 4000,
+     "outcome": "PASS",
+     "passed": true,
+     "rate": 0.0035,
+     "refused": 0,
+     "wilson99_hi": 0.006862149267212823
+    }
+   }
+  },
+  "s762120172_E1": {
+   "c_star": 1.4301652813823493,
+   "fundamental_status": "UNVALIDATED (D20)",
+   "medoid": 951870668,
+   "outcome": "PASS",
+   "q995": {
+    "gamma4": 1.4301652813823493,
+    "poisson": 1.4159837728420486,
+    "sched": 1.4162092846151269
+   },
+   "validation": {
+    "gamma4": {
+     "exceed": 21,
+     "n": 4000,
+     "outcome": "PASS",
+     "passed": true,
+     "rate": 0.00525,
+     "refused": 0,
+     "wilson99_hi": 0.009122021693643033
+    },
+    "poisson": {
+     "exceed": 25,
+     "n": 4000,
+     "outcome": "PASS",
+     "passed": true,
+     "rate": 0.00625,
+     "refused": 0,
+     "wilson99_hi": 0.010377218552341062
+    },
+    "sched": {
+     "exceed": 23,
+     "n": 4000,
+     "outcome": "PASS",
+     "passed": true,
+     "rate": 0.00575,
+     "refused": 0,
+     "wilson99_hi": 0.009752276311423981
+    }
+   }
+  },
+  "s762602078_E0": {
+   "c_star": 1.549389492622367,
+   "fundamental_status": "UNVALIDATED (D20)",
+   "medoid": 951844710,
+   "outcome": "PASS",
+   "q995": {
+    "gamma4": 1.3736888582639126,
+    "poisson": 1.4304276274963665,
+    "sched": 1.549389492622367
+   },
+   "validation": {
+    "gamma4": {
+     "exceed": 9,
+     "n": 4000,
+     "outcome": "PASS",
+     "passed": true,
+     "rate": 0.00225,
+     "refused": 0,
+     "wilson99_hi": 0.00517111293924968
+    },
+    "poisson": {
+     "exceed": 2,
+     "n": 4000,
+     "outcome": "PASS",
+     "passed": true,
+     "rate": 0.0005,
+     "refused": 0,
+     "wilson99_hi": 0.0025566619570710812
+    },
+    "sched": {
+     "exceed": 35,
+     "n": 4000,
+     "outcome": "PASS",
+     "passed": true,
+     "rate": 0.00875,
+     "refused": 0,
+     "wilson99_hi": 0.01343961764973859
+    }
+   }
+  },
+  "s762602078_E1": {
+   "c_star": 1.4609017843371594,
+   "fundamental_status": "UNVALIDATED (D20)",
+   "medoid": 951844456,
+   "outcome": "PASS",
+   "q995": {
+    "gamma4": 1.4220279775184552,
+    "poisson": 1.4609017843371594,
+    "sched": 1.4577351373193879
+   },
+   "validation": {
+    "gamma4": {
+     "exceed": 15,
+     "n": 4000,
+     "outcome": "PASS",
+     "passed": true,
+     "rate": 0.00375,
+     "refused": 0,
+     "wilson99_hi": 0.00719125946083238
+    },
+    "poisson": {
+     "exceed": 7,
+     "n": 4000,
+     "outcome": "PASS",
+     "passed": true,
+     "rate": 0.00175,
+     "refused": 0,
+     "wilson99_hi": 0.004465460011993878
+    },
+    "sched": {
+     "exceed": 26,
+     "n": 4000,
+     "outcome": "PASS",
+     "passed": true,
+     "rate": 0.0065,
+     "refused": 0,
+     "wilson99_hi": 0.010687884349886509
+    }
+   }
+  },
+  "s791319847_E0": {
+   "c_star": 1.4908803352319286,
+   "fundamental_status": "UNVALIDATED (D20)",
+   "medoid": 951061888,
+   "outcome": "PASS",
+   "q995": {
+    "gamma4": 1.3847877981874799,
+    "poisson": 1.4144172660747916,
+    "sched": 1.4908803352319286
+   },
+   "validation": {
+    "gamma4": {
+     "exceed": 3,
+     "n": 4000,
+     "outcome": "PASS",
+     "passed": true,
+     "rate": 0.00075,
+     "refused": 0,
+     "wilson99_hi": 0.0029639922523318455
+    },
+    "poisson": {
+     "exceed": 11,
+     "n": 4000,
+     "outcome": "PASS",
+     "passed": true,
+     "rate": 0.00275,
+     "refused": 0,
+     "wilson99_hi": 0.005858000269822618
+    },
+    "sched": {
+     "exceed": 11,
+     "n": 4000,
+     "outcome": "PASS",
+     "passed": true,
+     "rate": 0.00275,
+     "refused": 0,
+     "wilson99_hi": 0.005858000269822618
+    }
+   }
+  },
+  "s791319847_E1": {
+   "c_star": 1.546916629031301,
+   "fundamental_status": "UNVALIDATED (D20)",
+   "medoid": 951061918,
+   "outcome": "PASS",
+   "q995": {
+    "gamma4": 1.375848687825194,
+    "poisson": 1.3362168631132172,
+    "sched": 1.546916629031301
+   },
+   "validation": {
+    "gamma4": {
+     "exceed": 5,
+     "n": 4000,
+     "outcome": "PASS",
+     "passed": true,
+     "rate": 0.00125,
+     "refused": 0,
+     "wilson99_hi": 0.003734045877986058
+    },
+    "poisson": {
+     "exceed": 2,
+     "n": 4000,
+     "outcome": "PASS",
+     "passed": true,
+     "rate": 0.0005,
+     "refused": 0,
+     "wilson99_hi": 0.0025566619570710812
+    },
+    "sched": {
+     "exceed": 36,
+     "n": 4000,
+     "outcome": "PASS",
+     "passed": true,
+     "rate": 0.009,
+     "refused": 0,
+     "wilson99_hi": 0.013741221619576461
+    }
+   }
+  },
+  "s797828357_E0": {
+   "c_star": 1.4057360733317563,
+   "fundamental_status": "UNVALIDATED (D20)",
+   "medoid": 951091381,
+   "outcome": "PASS",
+   "q995": {
+    "gamma4": 1.4044977274945465,
+    "poisson": 1.3929229361721567,
+    "sched": 1.4057360733317563
+   },
+   "validation": {
+    "gamma4": {
+     "exceed": 24,
+     "n": 4000,
+     "outcome": "PASS",
+     "passed": true,
+     "rate": 0.006,
+     "refused": 0,
+     "wilson99_hi": 0.010065372290104048
+    },
+    "poisson": {
+     "exceed": 21,
+     "n": 4000,
+     "outcome": "PASS",
+     "passed": true,
+     "rate": 0.00525,
+     "refused": 0,
+     "wilson99_hi": 0.009122021693643033
+    },
+    "sched": {
+     "exceed": 19,
+     "n": 4000,
+     "outcome": "PASS",
+     "passed": true,
+     "rate": 0.00475,
+     "refused": 0,
+     "wilson99_hi": 0.008485738277254061
+    }
+   }
+  },
+  "s797828357_E1": {
+   "c_star": 1.480238327919215,
+   "fundamental_status": "UNVALIDATED (D20)",
+   "medoid": 951091825,
+   "outcome": "PASS",
+   "q995": {
+    "gamma4": 1.3889203576990021,
+    "poisson": 1.4085953041562351,
+    "sched": 1.480238327919215
+   },
+   "validation": {
+    "gamma4": {
+     "exceed": 10,
+     "n": 4000,
+     "outcome": "PASS",
+     "passed": true,
+     "rate": 0.0025,
+     "refused": 0,
+     "wilson99_hi": 0.005516589822513718
+    },
+    "poisson": {
+     "exceed": 8,
+     "n": 4000,
+     "outcome": "PASS",
+     "passed": true,
+     "rate": 0.002,
+     "refused": 0,
+     "wilson99_hi": 0.004820983728378853
+    },
+    "sched": {
+     "exceed": 19,
+     "n": 4000,
+     "outcome": "PASS",
+     "passed": true,
+     "rate": 0.00475,
+     "refused": 0,
+     "wilson99_hi": 0.008485738277254061
+    }
+   }
+  },
+  "s798911424_E0": {
+   "c_star": 1.4993889141702397,
+   "fundamental_status": "UNVALIDATED (D20)",
+   "medoid": 951103019,
+   "outcome": "PASS",
+   "q995": {
+    "gamma4": 1.3942041673555927,
+    "poisson": 1.4149354315455673,
+    "sched": 1.4993889141702397
+   },
+   "validation": {
+    "gamma4": {
+     "exceed": 7,
+     "n": 4000,
+     "outcome": "PASS",
+     "passed": true,
+     "rate": 0.00175,
+     "refused": 0,
+     "wilson99_hi": 0.004465460011993878
+    },
+    "poisson": {
+     "exceed": 6,
+     "n": 4000,
+     "outcome": "PASS",
+     "passed": true,
+     "rate": 0.0015,
+     "refused": 0,
+     "wilson99_hi": 0.004103577846693176
+    },
+    "sched": {
+     "exceed": 14,
+     "n": 4000,
+     "outcome": "PASS",
+     "passed": true,
+     "rate": 0.0035,
+     "refused": 0,
+     "wilson99_hi": 0.006862149267212823
+    }
+   }
+  },
+  "s798911424_E1": {
+   "c_star": 1.4635111973146362,
+   "fundamental_status": "UNVALIDATED (D20)",
+   "medoid": 951103361,
+   "outcome": "PASS",
+   "q995": {
+    "gamma4": 1.4024246152444877,
+    "poisson": 1.4216529015904462,
+    "sched": 1.4635111973146362
+   },
+   "validation": {
+    "gamma4": {
+     "exceed": 13,
+     "n": 4000,
+     "outcome": "PASS",
+     "passed": true,
+     "rate": 0.00325,
+     "refused": 0,
+     "wilson99_hi": 0.0065304253920162566
+    },
+    "poisson": {
+     "exceed": 17,
+     "n": 4000,
+     "outcome": "PASS",
+     "passed": true,
+     "rate": 0.00425,
+     "refused": 0,
+     "wilson99_hi": 0.007842531470239288
+    },
+    "sched": {
+     "exceed": 15,
+     "n": 4000,
+     "outcome": "PASS",
+     "passed": true,
+     "rate": 0.00375,
+     "refused": 0,
+     "wilson99_hi": 0.00719125946083238
+    }
+   }
+  }
+ },
+ "rule": "\u00a71 F4: D22 design, 3 families, 1 set, q99.5 of 2,000 each; 4,000 validation each"
+}

@@ -122,6 +122,115 @@ across-condition rate variance stays uninterpreted.
 **Power limit (Will 2026-10-30).** 717/939 units are below N_min (4,000 qualifying events). Future neural reads need
 longer recordings or a committed pooling design.
 
+### H1 mechanistic report READ (2026-11-04): verdicts as sealed, then post-hoc observations
+Read under `reread/H1_MECH_RULE.md` with Corrections M1–M10 (code `060bb59`, code sha `6fc7cd25…`; rule text
+`62bea88`). Run 21:07–21:38 PST on the workstation via `runs/read_h1mech_2026-11-04.sh`, which calls the sealed
+launcher's `assemble` and `read`. Outputs: `reread/results/H1/mech/assembled/`, `read/`.
+
+**Seal and timestamp (Will's wording, 2026-11-04).** “Seal commit 1f948bc, git date 2026-10-31 14:59:04 −0700. The git
+date is not externally verified. Externally timestamped at block 974615 (2026-11-05 03:00 UTC), five days after the git
+date. The timestamp proves the seal’s content existed by that block, before the read. No gate statistic or verdict was
+computed or viewed on the production replicates or on real spikes between the seal and the read. After the seal, gate
+statistics and verdicts were computed only on synthetic inputs, by the M4 witness (eb8bca5) and the §9.F dry runs
+(c168750, dryrun_M10) that the rule requires. The chunk store holds replicates only.”
+- The pre-read stamp (HEAD `34bac43`, the production manifest, M5–M10, the chunk-store hash list `2a71529b…`) is in
+  the same block. Both are verified on blockstream.info and mempool.space (`reread/timestamps/*_VERIFY.json`).
+- Pre-read checklist `runs/preread_check.py`: (a)–(d) all PASS before the run.
+- Every assembly and read output went to logs; nothing was viewed before the cmp passed.
+
+**The double read: `cmp: 222 files, 222 identical, 0 differ, 0 unpaired`** (outcome READ). Read 1 took 996 s and
+read 2 813 s; the timings are in sidecar files outside the compared trees.
+
+#### Verdicts as sealed
+**Gates (§1, §4).** Every one passed: 52,768 chunks, none missing.
+- F1 and F2 null gates: 48/48 strata PASS. The largest validation exceedance was 1.275%, with Wilson 99% upper 0.018.
+- F4 null gates: 24/24 groups PASS. The largest exceedance was 0.9%, with no refusals. The schedule-locked family sets
+  c*_g in 19 groups.
+
+**Member check (§2b).** 26 members. Six member × feature checks failed, so those structures read **VOID, "shared null not
+valid for its members"**:
+
+| feature | VOID structures | units VOID |
+|---|---|---|
+| F1 | s760693773_E0M0, s762120172_E1M0 | 9 |
+| F2 | s757216464_E1M1, s760693773_E0M0, s762120172_E1M0 | 12 |
+| F4 | s760693773_E0 (group) | (superseded by INAPPLICABLE) |
+
+The failing members were u951788819 (F1, F2, F4), u951871481 (F1, F2) and u951801559 (F2), at exceedance 1.45%–9.2%.
+Nothing is re-calibrated without Will.
+
+**Power (§3, M1 Q3).**
+- F1: 48/48 strata powered, with size₉₀ = ε 0.05 in all of them. APPLICABLE.
+- F2: 48/48 strata powered, with size₉₀ = d 0.4 in 142 cells and 0.2 in 2. APPLICABLE.
+- F4: 0/24 groups powered, and the witness does not fire. **F4 is INAPPLICABLE for the report: all 221 units.**
+
+**Confounds (§2).**
+- F1: every stratum carries "not separated from U". U1 fires in all 48 strata (rates 0.13–1.00), and U0.5 and G
+  fire in some.
+- F2: 26 of 48 strata carry a flag, mostly U1. The other 22 carry none.
+- F4: no group flagged.
+
+**Unit labels (221 A2-readable units; 717 below N_min and 1 VOID unit are listed, not read):**
+
+| feature | fires | not detected | VOID | INAPPLICABLE | sealed reading of the positives |
+|---|---|---|---|---|---|
+| F1, broad low-f excess | 50 | 162 | 9 | – | **all 50 "not separated from U"** (4 also from G): no unit reads "bursts" |
+| F2, peaks | 20 | 189 | 12 | – | **8 read "oscillation"** (no confound flagged); 12 not separated (10 from U1 only) |
+| F4, locking | – | – | – | 221 | none |
+
+- Non-firing units read "not detected; size₉₀ = x here".
+- Proportions with Wilson 95% intervals per stratum, session and OSI tercile are in `read/read1/summary.json`.
+  They are descriptive (§0), and no count clause decides anything.
+- By OSI tercile:
+  - F1 fires 22/69 (T1), 19/71 (T2) and 9/72 (T3).
+  - F2 fires 6/67, 3/70 and 11/72.
+- **F3** (protocol lines) and **F5** (run; "uncalibrated, not read for any verdict") are display only.
+
+The eight F2 "oscillation" units:
+
+| session | unit | stratum | P (c_P) | argmax bin centre (cycles/spacing) |
+|---|---|---|---|---|
+| 732592105 | 915960592 | E0M0 | 4.07 (3.83) | 1.575 |
+| 754829445 | 951768340 | E0M1 | 4.65 (3.83) | 0.725 |
+| 754829445 | 951768441 | E1M0 | 4.72 (4.02) | 0.775 |
+| 754829445 | 951768830 | E1M0 | 5.55 (4.02) | 1.075 |
+| 757216464 | 951801318 | E0M1 | 6.33 (3.94) | 1.175 |
+| 760693773 | 951789104 | E1M0 | 9.15 (3.86) | 0.925 |
+| 791319847 | 951062112 | E0M1 | 4.06 (3.88) | 1.125 |
+| 797828357 | 951091771 | E0M1 | 4.84 (3.84) | 1.225 |
+
+#### Post-hoc observations (not verdicts; nothing below changes a label)
+1. **The F4 power grid holds a cell that cannot be read.**
+   - The planted 2/5 fundamental is "fewer than M_MIN controls" in every group and every unit (2/5 is never in the
+     testable set). It is therefore detected at 0/200 at every size in all 24 groups.
+   - M1 Q3 makes a structure UNPOWERED if *any* cell at the largest size is under 90%. So this one cell makes F4
+     UNPOWERED everywhere, and the §3 witness fails.
+   - Without it: the 1/2 cell is detected at 1.00 in 24/24 groups, the 1/3 cell at ≥ 0.9 in 23/24 groups (range
+     0.67–1.00), and 23/24 groups clear both.
+   - This is a construction defect in the rule (a dead power arm), not evidence about the data. Whether a successor
+     rule drops or replaces the 2/5 cell is Will's call. Nothing is re-read.
+2. **The F4 statistic stays in the record (M1 Q9).**
+   - 11/221 units have max_Ch > c*_g: 5.0%, Wilson 95% [2.8, 8.7]%. The mean schedule-family validation exceedance is
+     0.51%.
+   - Every family found sits at an odd multiple of f_base/2 (3/2, 5/2, 7/2, 9/2, 11/2), that is, at a period of two
+     presentations.
+   - Three of the 11 are in the VOID group s760693773_E0.
+   - Uninterpreted. A candidate is presentation-to-presentation alternation that no F4 null contains. It is not
+     checked here.
+3. **Positives far above the nulls' nominal rate.**
+   - F1: 50/212 = 23.6% [18.4, 29.7]. F2: 20/209 = 9.6% [6.3, 14.3]. F2 with no confound: 8/209 = 3.8% [2.0, 7.4].
+   - The mean validation exceedance is about 0.5% for both.
+   - This is a comparison with the nulls' nominal rate, not a test (§0).
+4. **F1 is not separable from the unfold residue on these data.**
+   - U1 fires F1 in every stratum, and at 1.00 in some.
+   - So a broad low-f excess cannot be told from the stimulus-locked rate modulation that the unfold leaves behind.
+     This is A1's attribution (unfolding), seen again from the F1 side.
+5. **F1 by OSI tercile falls from 32% (T1) to 12.5% (T3).** The intervals barely overlap ([22, 44] vs [6.7, 22]).
+   Descriptive only.
+6. **Two units appear in both F2's eight and F4's eleven:** 754829445/951768340 and 757216464/951801318.
+7. **F4 confound arms R2 and R4 refused about half their replicates**: 5,961 and 6,040 of 12,000 (219–270 of 500
+   per group). They are reported, not gated, and no F4 group is flagged.
+
 ## Standing lesson for future rules (Will 2026-10-30; H1_RULE.md is not amended)
 Count clauses ("the sign agrees in ≥ k sessions", "≥ k units", and the like):
 1. **are proportional** to the units actually readable, never fixed counts;

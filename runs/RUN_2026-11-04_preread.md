@@ -47,3 +47,15 @@
 - `ots upgrade` left `.bak` copies of the pending receipts; each was byte-identical to the committed version, so
   they were removed.
 - Gate assembly and the read are still **not** started: they wait for Will's ruling on the read-report sentence.
+
+## 21:07–21:38 PST: the read (Will's "Go", 2026-11-04)
+
+- Will accepted the read-report sentence with one clause added; it is in `REREAD_FINDINGS.md` verbatim.
+- `runs/read_h1mech_2026-11-04.sh`: the sealed launcher's `assemble` (exit 0; sections all true; 0 chunks missing),
+  then `read` (doubleread exit 0). All output went to `reread/results/H1/mech/read_logs/`, and only the exit codes
+  were seen until `compare.json` was read.
+- **`cmp: 222 files, 222 identical, 0 differ, 0 unpaired`.** Outcome READ. Read 1 took 996 s, read 2 813 s.
+- "Through the queue": spot's queue cannot run this read, because the real spikes (the Allen cache) are on the
+  workstation only. So the read ran locally through the sealed launcher, read 1 then read 2. Will confirmed the
+  workstation is open.
+- Verdicts as sealed and the post-hoc observations: `reread/REREAD_FINDINGS.md`, "H1 mechanistic report READ".

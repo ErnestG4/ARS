@@ -1,0 +1,748 @@
+{
+ "complete": true,
+ "members": {
+  "s732592105_u915960371": {
+   "F1": {
+    "exceed": 24,
+    "n": 4000,
+    "outcome": "PASS",
+    "passed": true,
+    "rate": 0.006,
+    "wilson99_hi": 0.010065372290104048
+   },
+   "F2": {
+    "exceed": 19,
+    "n": 4000,
+    "outcome": "PASS",
+    "passed": true,
+    "rate": 0.00475,
+    "wilson99_hi": 0.008485738277254061
+   },
+   "F4": {
+    "exceed": 4,
+    "n": 4000,
+    "outcome": "PASS",
+    "passed": true,
+    "rate": 0.001,
+    "wilson99_hi": 0.003355064551619017
+   },
+   "group": "s732592105_E0",
+   "stratum": "s732592105_E0M1"
+  },
+  "s732592105_u915960474": {
+   "F1": {
+    "exceed": 25,
+    "n": 4000,
+    "outcome": "PASS",
+    "passed": true,
+    "rate": 0.00625,
+    "wilson99_hi": 0.010377218552341062
+   },
+   "F2": {
+    "exceed": 25,
+    "n": 4000,
+    "outcome": "PASS",
+    "passed": true,
+    "rate": 0.00625,
+    "wilson99_hi": 0.010377218552341062
+   },
+   "F4": {
+    "exceed": 33,
+    "n": 4000,
+    "outcome": "PASS",
+    "passed": true,
+    "rate": 0.00825,
+    "wilson99_hi": 0.012834174861660275
+   },
+   "group": "s732592105_E0",
+   "stratum": "s732592105_E0M1"
+  },
+  "s732592105_u915960732": {
+   "F1": {
+    "exceed": 16,
+    "n": 4000,
+    "outcome": "PASS",
+    "passed": true,
+    "rate": 0.004,
+    "wilson99_hi": 0.007517987215873887
+   },
+   "F2": {
+    "exceed": 11,
+    "n": 4000,
+    "outcome": "PASS",
+    "passed": true,
+    "rate": 0.00275,
+    "wilson99_hi": 0.005858000269822618
+   },
+   "F4": {
+    "exceed": 46,
+    "n": 4000,
+    "outcome": "PASS",
+    "passed": true,
+    "rate": 0.0115,
+    "wilson99_hi": 0.01672239129280129
+   },
+   "group": "s732592105_E1",
+   "stratum": "s732592105_E1M1"
+  },
+  "s754312389_u951795212": {
+   "F1": {
+    "exceed": 36,
+    "n": 4000,
+    "outcome": "PASS",
+    "passed": true,
+    "rate": 0.009,
+    "wilson99_hi": 0.013741221619576461
+   },
+   "F2": {
+    "exceed": 22,
+    "n": 4000,
+    "outcome": "PASS",
+    "passed": true,
+    "rate": 0.0055,
+    "wilson99_hi": 0.009437854275798132
+   },
+   "F4": {
+    "exceed": 18,
+    "n": 4000,
+    "outcome": "PASS",
+    "passed": true,
+    "rate": 0.0045,
+    "wilson99_hi": 0.00816506484510427
+   },
+   "group": "s754312389_E0",
+   "stratum": "s754312389_E0M0"
+  },
+  "s754312389_u951795753": {
+   "F1": {
+    "exceed": 54,
+    "n": 4000,
+    "outcome": "PASS",
+    "passed": true,
+    "rate": 0.0135,
+    "wilson99_hi": 0.019070318894149826
+   },
+   "F2": {
+    "exceed": 33,
+    "n": 4000,
+    "outcome": "PASS",
+    "passed": true,
+    "rate": 0.00825,
+    "wilson99_hi": 0.012834174861660275
+   },
+   "F4": {
+    "exceed": 16,
+    "n": 4000,
+    "outcome": "PASS",
+    "passed": true,
+    "rate": 0.004,
+    "wilson99_hi": 0.007517987215873887
+   },
+   "group": "s754312389_E0",
+   "stratum": "s754312389_E0M0"
+  },
+  "s754829445_u951765606": {
+   "F1": {
+    "exceed": 14,
+    "n": 4000,
+    "outcome": "PASS",
+    "passed": true,
+    "rate": 0.0035,
+    "wilson99_hi": 0.006862149267212823
+   },
+   "F2": {
+    "exceed": 9,
+    "n": 4000,
+    "outcome": "PASS",
+    "passed": true,
+    "rate": 0.00225,
+    "wilson99_hi": 0.00517111293924968
+   },
+   "F4": {
+    "exceed": 2,
+    "n": 4000,
+    "outcome": "PASS",
+    "passed": true,
+    "rate": 0.0005,
+    "wilson99_hi": 0.0025566619570710812
+   },
+   "group": "s754829445_E0",
+   "stratum": "s754829445_E0M1"
+  },
+  "s754829445_u951765611": {
+   "F1": {
+    "exceed": 25,
+    "n": 4000,
+    "outcome": "PASS",
+    "passed": true,
+    "rate": 0.00625,
+    "wilson99_hi": 0.010377218552341062
+   },
+   "F2": {
+    "exceed": 17,
+    "n": 4000,
+    "outcome": "PASS",
+    "passed": true,
+    "rate": 0.00425,
+    "wilson99_hi": 0.007842531470239288
+   },
+   "F4": {
+    "exceed": 26,
+    "n": 4000,
+    "outcome": "PASS",
+    "passed": true,
+    "rate": 0.0065,
+    "wilson99_hi": 0.010687884349886509
+   },
+   "group": "s754829445_E1",
+   "stratum": "s754829445_E1M0"
+  },
+  "s754829445_u951765661": {
+   "F1": {
+    "exceed": 22,
+    "n": 4000,
+    "outcome": "PASS",
+    "passed": true,
+    "rate": 0.0055,
+    "wilson99_hi": 0.009437854275798132
+   },
+   "F2": {
+    "exceed": 18,
+    "n": 4000,
+    "outcome": "PASS",
+    "passed": true,
+    "rate": 0.0045,
+    "wilson99_hi": 0.00816506484510427
+   },
+   "F4": {
+    "exceed": 23,
+    "n": 4000,
+    "outcome": "PASS",
+    "passed": true,
+    "rate": 0.00575,
+    "wilson99_hi": 0.009752276311423981
+   },
+   "group": "s754829445_E1",
+   "stratum": "s754829445_E1M0"
+  },
+  "s755434585_u951845524": {
+   "F1": {
+    "exceed": 34,
+    "n": 4000,
+    "outcome": "PASS",
+    "passed": true,
+    "rate": 0.0085,
+    "wilson99_hi": 0.013137279010787907
+   },
+   "F2": {
+    "exceed": 17,
+    "n": 4000,
+    "outcome": "PASS",
+    "passed": true,
+    "rate": 0.00425,
+    "wilson99_hi": 0.007842531470239288
+   },
+   "F4": {
+    "exceed": 14,
+    "n": 4000,
+    "outcome": "PASS",
+    "passed": true,
+    "rate": 0.0035,
+    "wilson99_hi": 0.006862149267212823
+   },
+   "group": "s755434585_E0",
+   "stratum": "s755434585_E0M1"
+  },
+  "s755434585_u951845707": {
+   "F1": {
+    "exceed": 11,
+    "n": 4000,
+    "outcome": "PASS",
+    "passed": true,
+    "rate": 0.00275,
+    "wilson99_hi": 0.005858000269822618
+   },
+   "F2": {
+    "exceed": 24,
+    "n": 4000,
+    "outcome": "PASS",
+    "passed": true,
+    "rate": 0.006,
+    "wilson99_hi": 0.010065372290104048
+   },
+   "F4": {
+    "exceed": 17,
+    "n": 4000,
+    "outcome": "PASS",
+    "passed": true,
+    "rate": 0.00425,
+    "wilson99_hi": 0.007842531470239288
+   },
+   "group": "s755434585_E1",
+   "stratum": "s755434585_E1M0"
+  },
+  "s757216464_u951801559": {
+   "F1": {
+    "exceed": 30,
+    "n": 4000,
+    "outcome": "PASS",
+    "passed": true,
+    "rate": 0.0075,
+    "wilson99_hi": 0.011919925939671148
+   },
+   "F2": {
+    "exceed": 58,
+    "n": 4000,
+    "outcome": "FAIL",
+    "passed": false,
+    "rate": 0.0145,
+    "wilson99_hi": 0.02023440641807699
+   },
+   "F4": {
+    "exceed": 2,
+    "n": 4000,
+    "outcome": "PASS",
+    "passed": true,
+    "rate": 0.0005,
+    "wilson99_hi": 0.0025566619570710812
+   },
+   "group": "s757216464_E1",
+   "stratum": "s757216464_E1M1"
+  },
+  "s757970808_u951836783": {
+   "F1": {
+    "exceed": 14,
+    "n": 4000,
+    "outcome": "PASS",
+    "passed": true,
+    "rate": 0.0035,
+    "wilson99_hi": 0.006862149267212823
+   },
+   "F2": {
+    "exceed": 8,
+    "n": 4000,
+    "outcome": "PASS",
+    "passed": true,
+    "rate": 0.002,
+    "wilson99_hi": 0.004820983728378853
+   },
+   "F4": {
+    "exceed": 17,
+    "n": 4000,
+    "outcome": "PASS",
+    "passed": true,
+    "rate": 0.00425,
+    "wilson99_hi": 0.007842531470239288
+   },
+   "group": "s757970808_E0",
+   "stratum": "s757970808_E0M1"
+  },
+  "s757970808_u951836838": {
+   "F1": {
+    "exceed": 17,
+    "n": 4000,
+    "outcome": "PASS",
+    "passed": true,
+    "rate": 0.00425,
+    "wilson99_hi": 0.007842531470239288
+   },
+   "F2": {
+    "exceed": 24,
+    "n": 4000,
+    "outcome": "PASS",
+    "passed": true,
+    "rate": 0.006,
+    "wilson99_hi": 0.010065372290104048
+   },
+   "F4": {
+    "exceed": 45,
+    "n": 4000,
+    "outcome": "PASS",
+    "passed": true,
+    "rate": 0.01125,
+    "wilson99_hi": 0.016426808245112626
+   },
+   "group": "s757970808_E1",
+   "stratum": "s757970808_E1M0"
+  },
+  "s760693773_u951788819": {
+   "F1": {
+    "exceed": 89,
+    "n": 4000,
+    "outcome": "FAIL",
+    "passed": false,
+    "rate": 0.02225,
+    "wilson99_hi": 0.02909511102429254
+   },
+   "F2": {
+    "exceed": 137,
+    "n": 4000,
+    "outcome": "FAIL",
+    "passed": false,
+    "rate": 0.03425,
+    "wilson99_hi": 0.04246223823135459
+   },
+   "F4": {
+    "exceed": 187,
+    "n": 4000,
+    "outcome": "FAIL",
+    "passed": false,
+    "rate": 0.04675,
+    "wilson99_hi": 0.05612374172005869
+   },
+   "group": "s760693773_E0",
+   "stratum": "s760693773_E0M0"
+  },
+  "s760693773_u951790359": {
+   "F1": {
+    "exceed": 30,
+    "n": 4000,
+    "outcome": "PASS",
+    "passed": true,
+    "rate": 0.0075,
+    "wilson99_hi": 0.011919925939671148
+   },
+   "F2": {
+    "exceed": 16,
+    "n": 4000,
+    "outcome": "PASS",
+    "passed": true,
+    "rate": 0.004,
+    "wilson99_hi": 0.007517987215873887
+   },
+   "F4": {
+    "exceed": 35,
+    "n": 4000,
+    "outcome": "PASS",
+    "passed": true,
+    "rate": 0.00875,
+    "wilson99_hi": 0.01343961764973859
+   },
+   "group": "s760693773_E0",
+   "stratum": "s760693773_E0M1"
+  },
+  "s762120172_u951870297": {
+   "F1": {
+    "exceed": 4,
+    "n": 4000,
+    "outcome": "PASS",
+    "passed": true,
+    "rate": 0.001,
+    "wilson99_hi": 0.003355064551619017
+   },
+   "F2": {
+    "exceed": 0,
+    "n": 4000,
+    "outcome": "PASS",
+    "passed": true,
+    "rate": 0.0,
+    "wilson99_hi": 0.0016559397252818957
+   },
+   "F4": {
+    "exceed": 1,
+    "n": 4000,
+    "outcome": "PASS",
+    "passed": true,
+    "rate": 0.00025,
+    "wilson99_hi": 0.002125759181377096
+   },
+   "group": "s762120172_E0",
+   "stratum": "s762120172_E0M1"
+  },
+  "s762120172_u951871481": {
+   "F1": {
+    "exceed": 228,
+    "n": 4000,
+    "outcome": "FAIL",
+    "passed": false,
+    "rate": 0.057,
+    "wilson99_hi": 0.0671964855932213
+   },
+   "F2": {
+    "exceed": 367,
+    "n": 4000,
+    "outcome": "FAIL",
+    "passed": false,
+    "rate": 0.09175,
+    "wilson99_hi": 0.10419250212306519
+   },
+   "F4": {
+    "exceed": 39,
+    "n": 4000,
+    "outcome": "PASS",
+    "passed": true,
+    "rate": 0.00975,
+    "wilson99_hi": 0.014641904534031082
+   },
+   "group": "s762120172_E1",
+   "stratum": "s762120172_E1M0"
+  },
+  "s762602078_u951844710": {
+   "F1": {
+    "exceed": 16,
+    "n": 4000,
+    "outcome": "PASS",
+    "passed": true,
+    "rate": 0.004,
+    "wilson99_hi": 0.007517987215873887
+   },
+   "F2": {
+    "exceed": 6,
+    "n": 4000,
+    "outcome": "PASS",
+    "passed": true,
+    "rate": 0.0015,
+    "wilson99_hi": 0.004103577846693176
+   },
+   "F4": {
+    "exceed": 32,
+    "n": 4000,
+    "outcome": "PASS",
+    "passed": true,
+    "rate": 0.008,
+    "wilson99_hi": 0.012530272123675813
+   },
+   "group": "s762602078_E0",
+   "stratum": "s762602078_E0M1"
+  },
+  "s762602078_u951844737": {
+   "F1": {
+    "exceed": 20,
+    "n": 4000,
+    "outcome": "PASS",
+    "passed": true,
+    "rate": 0.005,
+    "wilson99_hi": 0.008804684652830155
+   },
+   "F2": {
+    "exceed": 41,
+    "n": 4000,
+    "outcome": "PASS",
+    "passed": true,
+    "rate": 0.01025,
+    "wilson99_hi": 0.015239168366349646
+   },
+   "F4": {
+    "exceed": 15,
+    "n": 4000,
+    "outcome": "PASS",
+    "passed": true,
+    "rate": 0.00375,
+    "wilson99_hi": 0.00719125946083238
+   },
+   "group": "s762602078_E0",
+   "stratum": "s762602078_E0M0"
+  },
+  "s791319847_u951062088": {
+   "F1": {
+    "exceed": 21,
+    "n": 4000,
+    "outcome": "PASS",
+    "passed": true,
+    "rate": 0.00525,
+    "wilson99_hi": 0.009122021693643033
+   },
+   "F2": {
+    "exceed": 17,
+    "n": 4000,
+    "outcome": "PASS",
+    "passed": true,
+    "rate": 0.00425,
+    "wilson99_hi": 0.007842531470239288
+   },
+   "F4": {
+    "exceed": 21,
+    "n": 4000,
+    "outcome": "PASS",
+    "passed": true,
+    "rate": 0.00525,
+    "wilson99_hi": 0.009122021693643033
+   },
+   "group": "s791319847_E0",
+   "stratum": "s791319847_E0M0"
+  },
+  "s791319847_u951062112": {
+   "F1": {
+    "exceed": 45,
+    "n": 4000,
+    "outcome": "PASS",
+    "passed": true,
+    "rate": 0.01125,
+    "wilson99_hi": 0.016426808245112626
+   },
+   "F2": {
+    "exceed": 12,
+    "n": 4000,
+    "outcome": "PASS",
+    "passed": true,
+    "rate": 0.003,
+    "wilson99_hi": 0.0061958164234505834
+   },
+   "F4": {
+    "exceed": 10,
+    "n": 4000,
+    "outcome": "PASS",
+    "passed": true,
+    "rate": 0.0025,
+    "wilson99_hi": 0.005516589822513718
+   },
+   "group": "s791319847_E0",
+   "stratum": "s791319847_E0M1"
+  },
+  "s797828357_u951091707": {
+   "F1": {
+    "exceed": 0,
+    "n": 4000,
+    "outcome": "PASS",
+    "passed": true,
+    "rate": 0.0,
+    "wilson99_hi": 0.0016559397252818957
+   },
+   "F2": {
+    "exceed": 0,
+    "n": 4000,
+    "outcome": "PASS",
+    "passed": true,
+    "rate": 0.0,
+    "wilson99_hi": 0.0016559397252818957
+   },
+   "F4": {
+    "exceed": 21,
+    "n": 4000,
+    "outcome": "PASS",
+    "passed": true,
+    "rate": 0.00525,
+    "wilson99_hi": 0.009122021693643033
+   },
+   "group": "s797828357_E1",
+   "stratum": "s797828357_E1M0"
+  },
+  "s797828357_u951091825": {
+   "F1": {
+    "exceed": 20,
+    "n": 4000,
+    "outcome": "PASS",
+    "passed": true,
+    "rate": 0.005,
+    "wilson99_hi": 0.008804684652830155
+   },
+   "F2": {
+    "exceed": 15,
+    "n": 4000,
+    "outcome": "PASS",
+    "passed": true,
+    "rate": 0.00375,
+    "wilson99_hi": 0.00719125946083238
+   },
+   "F4": {
+    "exceed": 10,
+    "n": 4000,
+    "outcome": "PASS",
+    "passed": true,
+    "rate": 0.0025,
+    "wilson99_hi": 0.005516589822513718
+   },
+   "group": "s797828357_E1",
+   "stratum": "s797828357_E1M0"
+  },
+  "s797828357_u951092425": {
+   "F1": {
+    "exceed": 7,
+    "n": 4000,
+    "outcome": "PASS",
+    "passed": true,
+    "rate": 0.00175,
+    "wilson99_hi": 0.004465460011993878
+   },
+   "F2": {
+    "exceed": 6,
+    "n": 4000,
+    "outcome": "PASS",
+    "passed": true,
+    "rate": 0.0015,
+    "wilson99_hi": 0.004103577846693176
+   },
+   "F4": {
+    "exceed": 32,
+    "n": 4000,
+    "outcome": "PASS",
+    "passed": true,
+    "rate": 0.008,
+    "wilson99_hi": 0.012530272123675813
+   },
+   "group": "s797828357_E0",
+   "stratum": "s797828357_E0M0"
+  },
+  "s798911424_u951102686": {
+   "F1": {
+    "exceed": 15,
+    "n": 4000,
+    "outcome": "PASS",
+    "passed": true,
+    "rate": 0.00375,
+    "wilson99_hi": 0.00719125946083238
+   },
+   "F2": {
+    "exceed": 13,
+    "n": 4000,
+    "outcome": "PASS",
+    "passed": true,
+    "rate": 0.00325,
+    "wilson99_hi": 0.0065304253920162566
+   },
+   "F4": {
+    "exceed": 16,
+    "n": 4000,
+    "outcome": "PASS",
+    "passed": true,
+    "rate": 0.004,
+    "wilson99_hi": 0.007517987215873887
+   },
+   "group": "s798911424_E1",
+   "stratum": "s798911424_E1M1"
+  },
+  "s798911424_u951104192": {
+   "F1": {
+    "exceed": 4,
+    "n": 4000,
+    "outcome": "PASS",
+    "passed": true,
+    "rate": 0.001,
+    "wilson99_hi": 0.003355064551619017
+   },
+   "F2": {
+    "exceed": 8,
+    "n": 4000,
+    "outcome": "PASS",
+    "passed": true,
+    "rate": 0.002,
+    "wilson99_hi": 0.004820983728378853
+   },
+   "F4": {
+    "exceed": 19,
+    "n": 4000,
+    "outcome": "PASS",
+    "passed": true,
+    "rate": 0.00475,
+    "wilson99_hi": 0.008485738277254061
+   },
+   "group": "s798911424_E1",
+   "stratum": "s798911424_E1M0"
+  }
+ },
+ "void_reason": "shared null not valid for its members",
+ "void_structures": {
+  "F1": [
+   "s760693773_E0M0",
+   "s762120172_E1M0"
+  ],
+  "F2": [
+   "s757216464_E1M1",
+   "s760693773_E0M0",
+   "s762120172_E1M0"
+  ],
+  "F4": [
+   "s760693773_E0"
+  ]
+ }
+}
