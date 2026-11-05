@@ -367,7 +367,7 @@ def worker(man, machine, workers, chunks=DEFAULT_CHUNKS, blocks=None, job_range=
     blk = lambda t: man["jobs"][t[0]]["block"]  # noqa: E731
     share_n = {b: sum(blk(t) == b for t in mine) for b in blocks}
     before = {b: share_n[b] - sum(blk(t) == b for t in todo) for b in blocks}
-    cps = {b: sorted(q for q in CF.CHECKPOINTS if before[b] / max(share_n[b], 1) < q) for b in blocks}
+    cps = {b: list(CF.CHECKPOINTS) for b in blocks}   # M10: checkpoints are fractions of this launch's to-do
     fw = firstwave_models(chunks, machine)
     acc = {b: [0.0, 0.0, 0] for b in blocks}
     stops = {}
@@ -407,7 +407,7 @@ def worker(man, machine, workers, chunks=DEFAULT_CHUNKS, blocks=None, job_range=
                 a[2] += 1
                 ratio = a[0] / a[1]
                 hit = "first wave" if a[2] == workers else None
-                frac = (before[b] + a[2]) / max(share_n[b], 1)
+                frac = a[2] / max(share_n[b] - before[b], 1)
                 while cps[b] and frac >= cps[b][0]:
                     hit = f"{int(cps[b].pop(0) * 100)}% complete"
                 if hit:
