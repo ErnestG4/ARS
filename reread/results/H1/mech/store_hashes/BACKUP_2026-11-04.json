@@ -1,0 +1,12 @@
+{
+ "ruling": "Will 2026-11-04, pre-read checklist (d)",
+ "store": "reread/results/H1/mech/chunks (52,768 chunks + 52,768 timing sidecars = 105,536 files, 938 MB)",
+ "hash_list": "CHUNK_STORE_SHA256_2026-11-04.txt",
+ "hash_list_format": "sha256sum, paths relative to chunks/, sorted (LC_ALL=C) by path",
+ "hash_list_sha256": "2a71529b0599d7ec77c5612760617ed3125fb3523cd44e719e5fb4866bed3884",
+ "hashed_at": "2026-11-04T17:34-08:00, after the M9 finish checks (no launcher running since 16:18)",
+ "destination": "spot:/mnt/data/backups/arsv2_h1mech_chunks_2026-11-04/ (chunks/ + the hash list)",
+ "copied": "rsync -a, 2026-11-04 ~17:36, 22 s",
+ "spot_sha256sum_c": "OK",
+ "spot_check": "cd chunks && sha256sum --quiet -c ../CHUNK_STORE_SHA256_2026-11-04.txt: exit 0; 105,536 files; the list's sha256 on spot 2a71529b... (identical)"
+}

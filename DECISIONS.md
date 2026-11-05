@@ -847,3 +847,23 @@ Filed verbatim:
 - Compute runs on the workstation and char only. Spot is not used, so GEO1's spot job is untouched.
 - The rule is `reread/H1_MECH_RULE.md`: the plan (37d6973) with these choices filed. One addition is flagged in it, a
   member check of the shared nulls, made before any compute.
+
+## 2026-11-04: seal timestamps and the pre-read checklist (Will)
+> Going forward: the standing OTS rule applies to every ARSv2 seal, and the pre-read checklist checks for a receipt.
+
+> Disclosure for the earlier H1 reads (A0, A0b, A1, A2): add to each report and to OPEN_LEADS, and carry it into the
+> Zenodo record: “Sealed in git before the read; not externally timestamped. ‘Seal before read’ for this read rests on
+> local git history only.” No verdict changes.
+
+**Operational reading:**
+- Every ARSv2 seal gets a tag, and a stamp manifest (the tag object, its commit and every pinned file's sha256) under
+  `reread/timestamps/` or the arm's own `timestamps/`. It is stamped with OpenTimestamps at seal time, and the `.ots`
+  receipt is committed.
+- No read of sealed data until the receipt is upgraded and its Bitcoin attestation is verified on two explorers
+  (blockstream.info and mempool.space). The verify record, with the block height, is committed first. Calendar
+  submission alone is not enough.
+- The pre-read checklist (`runs/preread_check.py` for H1 mech) refuses without a receipt and a passing verify
+  record. It also checks the read code against the seal, the §9.F dry run and the store backup.
+- The read report states the seal commit and its git date, and the block height and date of the external timestamp.
+- Earlier H1 reads (A0, A0b, A1, A2) carry the disclosure above: `reread/REREAD_FINDINGS.md`, `OPEN_LEADS.md` item 3,
+  `ZENODO_RECORD_NOTES.md`.

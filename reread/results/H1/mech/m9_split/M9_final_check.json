@@ -1,25 +1,100 @@
 {
  "correction": "M9",
  "checked_at": "2026-11-04T16:22-0800",
- "finished": {"char": "2026-11-04T15:59:14-08:00 (44-59/60, 351 chunks, exit 0)",
-              "workstation": "2026-11-04T16:18:03-08:00 (0-43/60, 928 chunks, exit 0)"},
- "final_pull": {"char": "16:19:45 rsync exit 0", "spot": "16:19:46 rsync exit 0", "tmp_files": 0},
+ "finished": {
+  "char": "2026-11-04T15:59:14-08:00 (44-59/60, 351 chunks, exit 0)",
+  "workstation": "2026-11-04T16:18:03-08:00 (0-43/60, 928 chunks, exit 0)"
+ },
+ "final_pull": {
+  "char": "16:19:45 rsync exit 0",
+  "spot": "16:19:46 rsync exit 0",
+  "tmp_files": 0
+ },
  "sync_loop_stopped": "pid 2630778, after the run",
  "manifest_sha256_8": "0205d14c",
  "live_code_sha256_8": "027543d4",
- "verify": {"chunks": 52768, "disagreements": 0, "duplicate_keys": 0, "seconds": 29},
- "dupcheck": {"duplicate_keys": 0, "identical": 0, "mismatched": 0},
- "missing_by_block": {"F12null": 0, "F12member": 0, "F12conf": 0, "F12power": 0,
-                      "F4null": 0, "F4member": 0, "F4conf": 0, "F4power": 0},
+ "verify": {
+  "chunks": 52768,
+  "disagreements": 0,
+  "duplicate_keys": 0,
+  "seconds": 29
+ },
+ "dupcheck": {
+  "duplicate_keys": 0,
+  "identical": 0,
+  "mismatched": 0
+ },
+ "missing_by_block": {
+  "F12null": 0,
+  "F12member": 0,
+  "F12conf": 0,
+  "F12power": 0,
+  "F4null": 0,
+  "F4member": 0,
+  "F4conf": 0,
+  "F4power": 0
+ },
  "replicates_total": 1319200,
- "chunks_by_machine": {"workstation": 28788, "char": 10703, "spot": 13277},
- "F12conf_by_code_sha": {"027543d4 (M9)": 1279, "2f11bdce (M7; incl. the 2 M9 witness chunks)": 2310,
-                         "9bae28c6 (M4)": 1210, "ee7ac40e (pre-M4 first wave)": 1},
- "split_check": {"workstation_list_present_as_workstation": "928/928", "char_list_present_as_char": "351/351", "overlap": 0},
- "cost_M9": {"workstation": {"s_per_rep": 1.334, "model": 1.785, "ratio": 0.747, "core_h": 8.6},
-             "char": {"s_per_rep": 1.395, "model": 1.599, "ratio": 0.872, "core_h": 3.4},
-             "checkpoints_note": "checkpoint fractions count the share's chunks done before this run (jobs.worker `before`); the shares were 74% (workstation) and 73% (char) done at launch, so the 75% checkpoint fired after 48 and ~31 chunks of the run and no later checkpoint existed"},
+ "chunks_by_machine": {
+  "workstation": 28788,
+  "char": 10703,
+  "spot": 13277
+ },
+ "F12conf_by_code_sha": {
+  "027543d4 (M9)": 1279,
+  "2f11bdce (M7; incl. the 2 M9 witness chunks)": 2310,
+  "9bae28c6 (M4)": 1210,
+  "ee7ac40e (pre-M4 first wave)": 1
+ },
+ "split_check": {
+  "workstation_list_present_as_workstation": "928/928",
+  "char_list_present_as_char": "351/351",
+  "overlap": 0
+ },
+ "cost_M9": {
+  "workstation": {
+   "s_per_rep": 1.334,
+   "model": 1.785,
+   "ratio": 0.747,
+   "core_h": 8.6
+  },
+  "char": {
+   "s_per_rep": 1.395,
+   "model": 1.599,
+   "ratio": 0.872,
+   "core_h": 3.4
+  },
+  "checkpoints_note": "checkpoint fractions count the share's chunks done before this run (jobs.worker `before`); the shares were 74% (workstation) and 73% (char) done at launch, so the 75% checkpoint fired after 48 and ~31 chunks of the run and no later checkpoint existed"
+ },
  "stop_records": [],
- "leak_watch": {"workstation": "927/928 assigned, 6 workers, median peak RSS 0.62-0.63 GB, slopes -0.1 to +0.4 MB/chunk, max VmSize 1.27 GB: no leak",
-                "char": "335/351 assigned, 3 workers, median peak RSS 0.16-0.18 GB, slopes +0.1 to +0.2 MB/chunk, max VmSize 0.58 GB: no leak"}
+ "leak_watch": {
+  "workstation": "927/928 assigned, 6 workers, median peak RSS 0.62-0.63 GB, slopes -0.1 to +0.4 MB/chunk, max VmSize 1.27 GB: no leak",
+  "char": "335/351 assigned, 3 workers, median peak RSS 0.16-0.18 GB, slopes +0.1 to +0.2 MB/chunk, max VmSize 0.58 GB: no leak"
+ },
+ "witness_m9": {
+  "rechecked_at": "2026-11-04 (Will's request after 8c9ec03); whole-file cmp rerun on the workstation",
+  "accepted_under_code_sha256": "2f11bdcef1888158561d206734622ef3beddf978197e47bbb4ec7a4a516682cf",
+  "accepted_under": "Correction M7 code (eb250a2), in kept_code_sha256 for F12conf; the M9 diff (config.MACHINE_FACTOR char only) postdates the witness and touches only the cost check",
+  "chunks": [
+   {
+    "job": "F12.conf.G__s732592105_E0M0",
+    "r0": 375,
+    "kept": "chunks/F12.conf.G__s732592105_E0M0/00375__workstation.npz",
+    "kept_sha256": "4c39ab15c60b8be187cfe328770b902afb51dda1459e43c0171095d8f9ac299c",
+    "cmp_kept_vs_char_run_with_workstation_labels": "identical (cmp exit 0; diag/witness_m9/char_wslabels/..., same sha256)",
+    "char_run_with_own_labels": "diag/witness_m9/char_own/... sha256 4ee2bce5ad57d43063bb74a7966f03f85bfe288188bea017e0810cc94df9bc5a: rows.npy and aux.npy identical, meta differs only in machine and environment (W_m9_cross.json)",
+    "code_sha256_all_three_copies": "2f11bdcef1888158561d206734622ef3beddf978197e47bbb4ec7a4a516682cf"
+   },
+   {
+    "job": "F12.conf.R2__s732592105_E0M0",
+    "r0": 375,
+    "kept": "chunks/F12.conf.R2__s732592105_E0M0/00375__workstation.npz",
+    "kept_sha256": "bab0b4fcdb5a3a2cca1b30feff13b863adfbbbcd128296812108450aab7d5cf1",
+    "cmp_kept_vs_char_run_with_workstation_labels": "identical (cmp exit 0; diag/witness_m9/char_wslabels/..., same sha256)",
+    "char_run_with_own_labels": "diag/witness_m9/char_own/... sha256 d183fe29233250d113a0db9fbcb672b4f9e8246d49700d811b18c63090bcf194: rows.npy and aux.npy identical, meta differs only in machine and environment (W_m9_cross.json)",
+    "code_sha256_all_three_copies": "2f11bdcef1888158561d206734622ef3beddf978197e47bbb4ec7a4a516682cf"
+   }
+  ],
+  "caveat": "byte identity of the whole file across machines holds with equal labels (char run under the workstation's machine and environment labels); with each machine's own labels the files differ in those two meta fields only"
+ }
 }

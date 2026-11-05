@@ -8,6 +8,10 @@
 - Pinned environment: python 3.12.3, numpy 2.4.4, scipy 1.17.1, on the workstation.
 - **The double read is bit-identical** across 953 output files (`reread/results/H1/result.json`).
 - A2 was **not run**: its calibration cost, about 3,150 CPU-h, waits for Will (Amendment 2).
+- **Timestamp disclosure (Will 2026-11-04), A0:** “Sealed in git before the read; not externally timestamped. ‘Seal before read’ for this read rests on local git history only.”
+- **Timestamp disclosure (Will 2026-11-04), A0b:** “Sealed in git before the read; not externally timestamped. ‘Seal before read’ for this read rests on local git history only.”
+- **Timestamp disclosure (Will 2026-11-04), A1:** “Sealed in git before the read; not externally timestamped. ‘Seal before read’ for this read rests on local git history only.”
+- No verdict changes.
 
 | arm | change from the previous arm | meta-fixed ρ(stat, OSI \| rate) | bootstrap 95% CI | sessions ρ > 0 | holds |
 |---|---|---|---|---|---|
@@ -63,6 +67,8 @@ harness fix is at 7b72b83.
 **Label (Will):** A2 = UNPOWERED: 3 governing sessions; CI width ≈ 0.53; on the same 3 sessions A1 cannot be told
 from 0 either. The committed result files keep holds = false; the label sits above them. **H1 stays "not supported",
 resting on A1; A2 adds no evidence either way** (ledger reason updated, `ledger/reread_import.py`).
+
+**Timestamp disclosure (Will 2026-11-04), A2:** “Sealed in git before the read; not externally timestamped. ‘Seal before read’ for this read rests on local git history only.” No verdict changes.
 
 Read under H1_RULE.md with Amendments 1–4 (rule commit 72a53b4; code 14e534c). The calibrations are the shared
 session × stratum design: 26 subset units passed the radius check; 5 strata failed the verdict-level check, and

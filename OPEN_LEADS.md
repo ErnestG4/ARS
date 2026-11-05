@@ -16,3 +16,8 @@ Each lead says what it is, why it is only a lead, and what would settle it.
      Hz-mixing PLL (`archaeology/TASK0_LINEAGE.md`). The two paths therefore saw different zero sets per band.
    - *Settle by:* after the v2 gates pass, re-running E0 against an E1 window corrected by 2π, on the same
      zeros.
+3. **The H1 reads A0, A0b, A1 and A2 have no external timestamp** (disclosure, Will 2026-11-04; not a lead).
+   - Each was Sealed in git before the read; not externally timestamped. ‘Seal before read’ for this read rests on local git history only.
+   - *Why it stays open.* It cannot be settled after the fact. No verdict changes.
+   - *Since 2026-11-04:* every ARSv2 seal is OpenTimestamps-stamped and Bitcoin-attested before its read (DECISIONS.md,
+     2026-11-04). The H1 mechanistic seal (`h1-mech-seal`) is the first.
