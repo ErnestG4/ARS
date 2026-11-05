@@ -16,7 +16,10 @@ before any read.
 **Double-read cmp:** **byte-identical** (cmp 0). READ1.json = READ2.json, sha256
 4ab297584208ea5084718c9f99e25421aaece688d526a621b3029360e033fa71, on spot and again here.
 
-**Status:** for Will's review. Nothing below §1 changes the verdict.
+**Status:** **CONDUCTOR accepted as sealed** (Will, 2026-11-04, filed verbatim in `ph2/PH2_DECISIONS_2026-10-07.md`).
+Accepted as reported: the descriptive items (quadratic −0.280, matched N −0.553, K0 t = 1.71, Spearman 0.961 over
+18), and the Chen-control reading as the C trend. Will's post-hoc addition is §3 (e). The β 0.45 / 0.40 excess is lead
+L18 (`OPEN_LEADS.md`). Nothing below §1 changes the verdict.
 
 ## 0. Protocol
 
@@ -170,8 +173,8 @@ READ1.json and the pinned simulation only; no data read.
 - So at β 0.45 and 0.40, projecting by a character raises R by more than (★) gives under either "runs in X" or "runs
   in N". (★)'s order does not contain this. Its mechanism is not known here.
 - §2 states that the principal projection leaves E[R] unchanged at the order kept. The sealed attribution for CONDUCTOR
-  is scoped to that order and to β 0.55. At β 0.55 the h = 2 offset is −0.022 in R. This is offered as a lead, for
-  Will.
+  is scoped to that order and to β 0.55. At β 0.55 the h = 2 offset is −0.022 in R. Recorded as **lead L18**
+  (Will, 2026-11-04), with a confirmatory descriptive run on fresh characters (`OPEN_LEADS.md`).
 
 **(c) The χ′ control at β 0.55 does not separate X from N cleanly.**
 - Mean measured ΔR is +0.038, between (★)'s X (+0.031) and N (+0.044).
@@ -188,6 +191,65 @@ READ1.json and the pinned simulation only; no data read.
 - so the control correlations of §2 (+0.879, −0.598) are the C-trend of s_j seen through near-functions of C, and
   can't be separated from it on these nine fields.
 
+**(e) Will's post-hoc addition (2026-11-04, verbatim; labelled post hoc).**
+
+> s_X − s_N = +0.16, against +0.55 predicted by (★). Both references are h = 1 data, so the h = 1 relation moves about
+> ⅓ as much between X*/2 and X* as (★)'s log X term predicts. Consequences:
+> (★) gets the conductor ordering right but overstates the finite-size term.
+> With the measured shift, L-value under 'runs in N' would sit near −1.23, about 2.9 SE from the observed s.
+> The verdict's dependence on 'runs in X' is weaker than the seal's 24% figure implied.
+> The sealed attribution is unchanged.
+
+**Basis and checks** (post hoc; `lead/fn1h2_read_posthoc_sim.py`, output `lead/FN1H2_READ_POSTHOC_SIM.json`, sha256
+45c16ae9…; sealed simulation model and code `fn1h2_sim.simulate`, imported unchanged, new seeds 20261105 + i, 200,000
+draws per row).
+
+- **The shift.** s_X = −0.3929 (against the X* line), s_N = −0.5526 (against the matched-N line), so
+  s_X − s_N = **+0.160**.
+  - **Against (★):** 0.29 of the linearised +0.55 (the seal's matched-N prediction), and 0.24 of the exact (★) value
+    +0.662 (§2 of the seal). "About ⅓" uses the linearised value.
+  - **It is not a pure shift.** The two lines have different slopes (b_X 0.0561, b_N 0.0451). At the common slope b_X,
+    the primary offsets differ by +0.051 in s units. The other +0.108 comes from the slope change.
+  - In R units the two h = 1 lines differ by +0.0029 at the primary nine's mean C (4.30) and by +0.0153 at the h = 1
+    fields' mean C (3.17), i.e. 0.27 in b_X units there. So how far the h = 1 relation moves depends on where along C
+    it is measured. All of these are below (★)'s 0.55–0.66.
+- **"About 2.9 SE".** The distance from the observed s to −1.226 (= −log 4 + 0.160) is 0.834. 2.9 SE implies
+  SE = 0.287, which is close to the conductor scenarios' SD (0.30–0.32 at runs in X, straight line). The L-value / runs
+  in N scenario at the measured shift has its own robust SD 0.231, which puts the observed s **3.6 SD** away under a
+  straight-line truth (5.9 under the curved truth; table below).
+- **The 24% figure.** At the measured shift, a true L-value under "runs in N" reads CONDUCTOR **0.003** under the
+  straight-line truth (L-VALUE 0.955, INCONCLUSIVE 0.042), against 0.238 at the sealed shift.
+
+**The scenario means and SDs behind "1.5 SD" and "3.8–6.3 SD".**
+- The §3 (a) figures used the **sealed (★) shift** (s_true +0.662 / −0.731 for runs in N): the four pinned
+  curved-truth rows at σ_μ 0.0213 (FN1H2_SIM.json), with the median ŝ and robust SD as sealed.
+- The rows below rerun each scenario with the sealed model to add the mean and plain SD, and add the **measured
+  shift** (s_true +0.160 / −1.226).
+- Distances are (s_obs − median) / robust SD, with s_obs = −0.393.
+- The rerun medians and SDs match the pinned rows to within simulation error (e.g. curved conductor −0.0365 / 0.238
+  against pinned −0.0356 / 0.237).
+
+| Truth | Runs in | Shift | s_true | Median ŝ | Robust SD | Mean ŝ | SD | P(CONDUCTOR) | s_obs in SDs |
+|---|---|---|---|---|---|---|---|---|---|
+| straight line | X | — | conductor 0 | −0.001 | 0.299 | +0.034 | 0.321 | 0.987 | −1.3 |
+| straight line | X | — | L-value −1.386 | −1.386 | 0.234 | −1.394 | 0.245 | 0.0004 | +4.2 |
+| curved | X | — | conductor 0 | −0.037 | 0.238 | −0.015 | 0.248 | 0.995 | **−1.5** |
+| curved | X | — | L-value −1.386 | −1.631 | 0.199 | −1.641 | 0.205 | 0 | **+6.2** |
+| straight line | N | sealed | conductor +0.662 | +0.662 | 0.379 | +0.715 | 0.413 | 1.000 | −2.8 |
+| straight line | N | sealed | L-value −0.731 | −0.732 | 0.240 | −0.720 | 0.251 | 0.238 | +1.4 |
+| curved | N | sealed | conductor +0.662 | +1.382 | 0.387 | +1.430 | 0.412 | 1.000 | **−4.6** |
+| curved | N | sealed | L-value −0.731 | −1.109 | 0.186 | −1.109 | 0.191 | 0.003 | **+3.8** |
+| straight line | N | **measured** | conductor +0.160 | +0.159 | 0.316 | +0.198 | 0.341 | 0.998 | −1.8 |
+| straight line | N | **measured** | L-value −1.226 | −1.227 | 0.231 | −1.230 | 0.240 | 0.003 | +3.6 |
+| curved | N | **measured** | conductor +0.160 | +0.268 | 0.265 | +0.296 | 0.279 | 1.000 | −2.5 |
+| curved | N | **measured** | L-value −1.226 | −1.542 | 0.194 | −1.549 | 0.200 | 0.000 | +5.9 |
+
+- The bold rows are the ones behind §3 (a)'s "1.5 SD" and "3.8–6.3 SD" (curved truth, sealed shift).
+- The measured shift was obtained from straight-line fits to h = 1 data. So the straight-line rows at the measured shift
+  are the ones built the same way as δ. The curved rows add the references' curvature on top.
+- At the measured shift, the observed s is 1.8 SD (straight line) or 2.5 SD (curved) from conductor / runs in N, and
+  3.6 or 5.9 SD from L-value / runs in N. Conductor / runs in X stays nearest under either truth (1.3 or 1.5 SD).
+
 ## 4. Cost
 
 | Item | Model | Measured |
@@ -200,4 +262,5 @@ READ1.json and the pinned simulation only; no data read.
   (empty), ids.txt (pueue 2224 / 2225 / 2226).
 - `verify_fn1h2_read.py`: the record checker.
 - `lead/fn1h2_read_posthoc.py`, `lead/FN1H2_READ_POSTHOC.json`: §3, post hoc.
+- `lead/fn1h2_read_posthoc_sim.py`, `lead/FN1H2_READ_POSTHOC_SIM.json`: §3 (e), post hoc.
 - `timestamps/FN1H2_SEAL_STAMP_2026-11-04.txt.ots` (attested) and `_VERIFY.json`.

@@ -2671,3 +2671,21 @@ the control constants (e4e7bf3e);
 the simulation outputs that set D23;
 the code hashes.
 Then: header to SEALED with the date, in the stamped commit, then tag, timestamp, Bitcoin attestation verified on two explorers, the sequential double read through the queue, cmp, and only then the verdicts.
+
+### FN1-h2 read accepted; post-hoc addition; lead L18 and its confirmatory run (2026-11-04; Will, verbatim)
+FN1-h2: CONDUCTOR accepted as sealed.
+
+Labelled post-hoc addition to the report: “s_X − s_N = +0.16, against +0.55 predicted by (★). Both references are h = 1 data, so the h = 1 relation moves about ⅓ as much between X*/2 and X* as (★)’s log X term predicts. Consequences:
+(★) gets the conductor ordering right but overstates the finite-size term.
+With the measured shift, L-value under ‘runs in N’ would sit near −1.23, about 2.9 SE from the observed s.
+The verdict’s dependence on ‘runs in X’ is weaker than the seal’s 24% figure implied.
+The sealed attribution is unchanged.” Also give the scenario means and SDs behind “1.5 SD” and “3.8–6.3 SD”, stating whether they use the sealed (★) shift or the measured one.
+Lead L18, character-projection excess at β 0.45/0.40. Record it. Then a confirmatory descriptive run on h = 1, fresh characters only, all committed before computing:
+(a) D′ = 13 and D′ = 17 (both ≡ 1 mod 4, coprime to every h = 1 discriminant).
+(b) The prediction: at β 0.45 and 0.40, ΔR exceeds (★)’s prediction under both X and N. Use a one-sided sign test over the 9 fields per D′ and β; report magnitudes descriptively.
+(c) The control: matched halving by prime cutoff at the same N.
+(d) Candidate mechanisms listed before the run: lower-order cross terms between the twisted families, Chebyshev-type bias, small-prime Euler factors, and an interaction with the mirror symmetrisation. Note −15 (K2, s_j = +0.83) under L18 too.
+(e) Cost first.
+Run it tonight if spot is free.
+Accepted as reported: the descriptive items (quadratic −0.280, matched N −0.553, K0 t = 1.71, Spearman 0.961 over 18), and the Chen-control reading as the C trend.
+Will does all pushes.

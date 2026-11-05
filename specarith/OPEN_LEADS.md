@@ -509,6 +509,79 @@ and rederive the C_F term for h > 1."
 (a) the 18 fields; (b) the C_F term for h > 1 and both hypotheses' predictions; (c) the L16 out-of-sample proposal. No
 data computed and no design.
 
+## L18 — character-projection excess at β 0.45 / 0.40 (FN1-h2 read, 2026-11-04; seen data, then a confirmatory descriptive run)
+
+**Will (verbatim, 2026-11-04).** "Lead L18, character-projection excess at β 0.45/0.40. Record it. Then a confirmatory
+descriptive run on h = 1, fresh characters only, all committed before computing: (a) D′ = 13 and D′ = 17 (both ≡ 1 mod
+4, coprime to every h = 1 discriminant). (b) The prediction: at β 0.45 and 0.40, ΔR exceeds (★)'s prediction under
+both X and N. Use a one-sided sign test over the 9 fields per D′ and β; report magnitudes descriptively. (c) The
+control: matched halving by prime cutoff at the same N. (d) Candidate mechanisms listed before the run: lower-order
+cross terms between the twisted families, Chebyshev-type bias, small-prime Euler factors, and an interaction with the
+mirror symmetrisation. Note −15 (K2, s_j = +0.83) under L18 too. (e) Cost first. Run it tonight if spot is free."
+
+**What was seen** (`fn1/FN1H2_READ_REPORT.md` §3 (b); seen data, descriptive):
+- **Character halving:** the χ′ control (D′ = 5) raised R by mean ΔR +0.122 (β 0.45) and +0.114 (β 0.40), against
+  (★)'s +0.062 / +0.066 ("runs in X") and +0.085 / +0.088 ("runs in N"). 8 of 9 fields are above both at each β.
+- **The h = 2 principal sets** (also a character projection) sit +0.070 / +0.077 above the h = 1 line.
+- **Cutoff halving:** the matched-N prefixes raised mean R by +0.023 / +0.024, against (★)'s prefix prediction +0.023 /
+  +0.021, which agrees.
+- **At β 0.55** none of this stands out: the χ′ mean ΔR is +0.038, between (★)'s X and N, and the h = 2 offset is
+  −0.022.
+
+**Confirmatory run, committed before computing** (this entry plus the files named):
+- **(a) Characters:** D′ = 13 and 17, both ≡ 1 mod 4 and coprime to every h = 1 discriminant (asserted in code). Keep p
+  with (D′/p) = +1, i.e. p mod D′ a nonzero square. Nine h = 1 sets, all split primes p ≤ X* = 2·10¹⁰ (the archives and
+  manifests pinned in `fn1h2_pins.json`), K_P as sealed, mirrored and normalised as in the read.
+- **(b) Predictions and test:** `lead/fn1_l18_pred.py` → `lead/FN1_L18_PRED.json` (sha256 b3f6957c…). It is the
+  sealed D5 construction with D′ in place of 5, and it reproduces the committed D5 values exactly.
+  - Mean (★) ΔR over the nine (X / N): D′ 13: +0.091 / +0.109 (β 0.45), +0.102 / +0.124 (β 0.40). D′ 17: +0.096 /
+    +0.113, +0.111 / +0.132. These are larger than for D′ = 5, because the twisted conductor is larger.
+  - Test (`lead/fn1_l18_analyse.py`): per D′ and β, k = fields with ΔR above both predictions; one-sided exact sign
+    test; "EXCEEDS (★) under X and N" iff k ≥ 8 (p = 0.0195), else "NOT SHOWN" (k = 7 gives p = 0.0898).
+  - There are four cells and no combined reading (Will's call). Under the null, the chance that at least one cell
+    reads EXCEEDS is ≤ 0.076.
+  - Selftest on synthetic inputs (k = 9 / 0 / 8 / 7, anchor mismatch, stopped run): every branch comes out as
+    constructed (`lead/FN1_L18_ANALYSE_SELFTEST.json`).
+- **Power, disclosed:** P(k ≥ 8) = 0.20 / 0.44 / 0.60 / 0.74 / 0.93 at a per-field rate of 0.70 / 0.80 / 0.85 / 0.889
+  / 0.95. D′ = 5's seen rate was 8/9 = 0.889. So a cell can read NOT SHOWN about one time in four even if the effect
+  is as strong as at D′ = 5.
+- **(c) Control:** for each D′ and field, the first n rows in prime order, with n = the thinned count. Reported
+  beside (★) at log X_N and at the prefix's own largest norm. Also reported: the character excess ΔR_thin − ΔR_prefix
+  beside (★)'s excess, with its count above both (descriptive, no reading).
+- **Anchor:** the run also builds the D′ = 5 thinned sets in the same pass. Their R must equal the sealed READ1 χ′
+  control bit for bit in every field; otherwise the run is VOID.
+- **(e) Cost:** price 1.5 core-h. The sealed read's χ′ + matched-N step took 1,198–1,888 CPU-s for nine × two sets;
+  here it is nine × five sets with one load each. Stop rule: after each field, projected CPU above 1.25 × price
+  (1.9 core-h) stops the run (STOPPED, no reading). The run goes through pueue `specarith-scored` (pq-scored, 40 GB).
+  `fn1/fn1_l18_run.py`.
+
+**(d) Candidate mechanisms, listed before the run** (Will's list). The signatures are notes only; none is computed in
+this run, which keeps (D′/p) = +1 and the mirrored construction, as briefed.
+1. **Lower-order cross terms between the twisted families** (ξ̃_k and ξ̃_kχ′). (★) keeps the Rudnick–Waxman leading
+   form plus the conductor constant for each family. A lower-order cross term would appear under any character
+   projection and not under cutoff halving. Signature: an excess over the prefix control at every D′.
+2. **Chebyshev-type bias:** at finite X the primes are not split evenly between (D′/p) = +1 and −1. Signature: the
+   complementary half (D′/p) = −1 would show a different excess.
+3. **Small-prime Euler factors:** the projection changes which of the smallest primes are present. Signature: the
+   excess would shrink if both sets dropped p below a fixed bound, and would vary with which small primes D′ excludes
+   (2 is kept for D′ = 17 and dropped for D′ = 13 and 5).
+4. **An interaction with the mirror symmetrisation** (θ and 1 − θ). Signature: R computed without the mirror.
+- **−15 (K2) under L18:** −15 is the smallest-C h = 2 field (C 2.71). Its s_j is +0.83 at β 0.55, one of three large positive
+  values (with −403 +0.81 and −427 +0.90) against a primary mean of −0.39. At β 0.45 / 0.40 its s_j (+6.08 / +7.82) is in line with the other h = 2 fields'
+  common offset. Noted, not tested (this run is h = 1 only).
+
+**Process disclosure (before the commit).**
+- A smoke test of `fn1_l18_run.field_pass` ran on spot at a cutoff of 2·10⁸: −7 and ℤ[i], the first two segments,
+  about 1.3% of each field's rows. It was meant to check that the code runs (3–4 s per field). It printed R for the
+  thinned and prefix sets, including D′ = 13 and 17, before this design was committed.
+- Those values were not compared with the predictions.
+- The predictions, analysis rule, run script and this entry were all written before the smoke test and are unchanged
+  by it.
+- The smoke values are not part of the run and are not reported.
+- Lesson: a smoke test on a fresh statistic should print shapes and timings only.
+
+**Status:** committed; run queued tonight (spot load about 10 of 56 cores, 108 GB available).
+
 ## Status
 L1 and L2 have no theory-fixed prediction yet. The routes in progress: the R₂ phase (`ph2r2/`, pair correlation with
 the arithmetic lower-order terms, fresh heights) and the Conrey–Snaith next-order spacing project
