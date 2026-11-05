@@ -1,0 +1,1576 @@
+{
+ "anchor": "plus halves equal L18's thin R (and so READ1's chi' control at D' = 5) in all nine fields",
+ "cells": {
+  "D13_b0.4": {
+   "e_diff": 0.0491934531726593,
+   "e_sum": -0.003395940319691121,
+   "fields": {
+    "-11": {
+     "dR_minus": 0.05249943459011608,
+     "dR_plus": 0.14407932554423264,
+     "diff": 0.09157989095411656,
+     "diff_pos": true,
+     "minus_def": true,
+     "minus_exc": false,
+     "plus_exc": true,
+     "pred_N": 0.12679171375764242,
+     "pred_X": 0.10454719661094614,
+     "sum": 0.19657876013434872,
+     "sum_exc": false
+    },
+    "-163": {
+     "dR_minus": 0.1418776692920386,
+     "dR_plus": 0.2501253029167435,
+     "diff": 0.10824763362470491,
+     "diff_pos": true,
+     "minus_def": false,
+     "minus_exc": true,
+     "plus_exc": true,
+     "pred_N": 0.11126129294263931,
+     "pred_X": 0.09318132138729629,
+     "sum": 0.3920029722087821,
+     "sum_exc": true
+    },
+    "-19": {
+     "dR_minus": 0.06028774214822008,
+     "dR_plus": 0.14560883325684315,
+     "diff": 0.08532109110862307,
+     "diff_pos": true,
+     "minus_def": true,
+     "minus_exc": false,
+     "plus_exc": true,
+     "pred_N": 0.12603184344285112,
+     "pred_X": 0.10351695996957688,
+     "sum": 0.20589657540506323,
+     "sum_exc": false
+    },
+    "-43": {
+     "dR_minus": 0.05303555915684044,
+     "dR_plus": 0.16210186680076288,
+     "diff": 0.10906630764392244,
+     "diff_pos": true,
+     "minus_def": true,
+     "minus_exc": false,
+     "plus_exc": true,
+     "pred_N": 0.12296221554510511,
+     "pred_X": 0.10151146139624911,
+     "sum": 0.21513742595760332,
+     "sum_exc": false
+    },
+    "-67": {
+     "dR_minus": 0.09387717387646455,
+     "dR_plus": 0.17704121868521416,
+     "diff": 0.08316404480874962,
+     "diff_pos": true,
+     "minus_def": true,
+     "minus_exc": false,
+     "plus_exc": true,
+     "pred_N": 0.11997866601906548,
+     "pred_X": 0.09961216991145916,
+     "sum": 0.2709183925616787,
+     "sum_exc": true
+    },
+    "-7": {
+     "dR_minus": 0.06741528130169816,
+     "dR_plus": 0.144139204167394,
+     "diff": 0.07672392286569585,
+     "diff_pos": true,
+     "minus_def": true,
+     "minus_exc": false,
+     "plus_exc": true,
+     "pred_N": 0.12713840030069024,
+     "pred_X": 0.10533204860513212,
+     "sum": 0.21155448546909217,
+     "sum_exc": false
+    },
+    "-8": {
+     "dR_minus": 0.04372440051139459,
+     "dR_plus": 0.1601787037762855,
+     "diff": 0.11645430326489092,
+     "diff_pos": true,
+     "minus_def": true,
+     "minus_exc": false,
+     "plus_exc": true,
+     "pred_N": 0.12704181263697223,
+     "pred_X": 0.1051198620276339,
+     "sum": 0.2039031042876801,
+     "sum_exc": false
+    },
+    "zi": {
+     "dR_minus": 0.08283734310927549,
+     "dR_plus": 0.1581924705257568,
+     "diff": 0.07535512741648132,
+     "diff_pos": true,
+     "minus_def": true,
+     "minus_exc": false,
+     "plus_exc": true,
+     "pred_N": 0.12634637913375624,
+     "pred_X": 0.10384101779060317,
+     "sum": 0.2410298136350323,
+     "sum_exc": false
+    },
+    "zw": {
+     "dR_minus": 0.04376127949979303,
+     "dR_plus": 0.18333111492047582,
+     "diff": 0.1395698354206828,
+     "diff_pos": true,
+     "minus_def": true,
+     "minus_exc": false,
+     "plus_exc": true,
+     "pred_N": 0.1250681011382725,
+     "pred_X": 0.10280131652785596,
+     "sum": 0.22709239442026885,
+     "sum_exc": false
+    }
+   },
+   "k": {
+    "diff_pos": {
+     "k": 9,
+     "p": 0.001953125
+    },
+    "minus_def": {
+     "k": 8,
+     "p": 0.01953125
+    },
+    "minus_exc": {
+     "k": 1,
+     "p": 0.998046875
+    },
+    "plus_exc": {
+     "k": 9,
+     "p": 0.001953125
+    },
+    "sum_exc": {
+     "k": 2,
+     "p": 0.98046875
+    }
+   },
+   "mean_dR_minus": 0.07103509816509344,
+   "mean_dR_plus": 0.16942200451041206,
+   "mean_diff": 0.0983869063453186,
+   "mean_pred_N": 0.12362449165744385,
+   "mean_pred_X": 0.10216259491408364,
+   "mean_sum": 0.24045710267550546,
+   "reading": "CROSS-TERM pattern (k+exc 9, k-exc 1, k-def 8, k diff>0 9 of 9)",
+   "share_sum": -0.07415119529730153
+  },
+  "D13_b0.45": {
+   "e_diff": 0.04335255814948411,
+   "e_sum": 0.0010134568116233755,
+   "fields": {
+    "-11": {
+     "dR_minus": 0.04693684783795837,
+     "dR_plus": 0.12572791027760355,
+     "diff": 0.07879106243964518,
+     "diff_pos": true,
+     "minus_def": true,
+     "minus_exc": false,
+     "plus_exc": true,
+     "pred_N": 0.11846304768371096,
+     "pred_X": 0.09858623039784098,
+     "sum": 0.17266475811556192,
+     "sum_exc": false
+    },
+    "-163": {
+     "dR_minus": 0.11722716448578674,
+     "dR_plus": 0.1625547042353902,
+     "diff": 0.04532753974960346,
+     "diff_pos": true,
+     "minus_def": false,
+     "minus_exc": true,
+     "plus_exc": true,
+     "pred_N": 0.08242310775322359,
+     "pred_X": 0.06797513936940258,
+     "sum": 0.27978186872117694,
+     "sum_exc": true
+    },
+    "-19": {
+     "dR_minus": 0.06804992396820009,
+     "dR_plus": 0.12786590320818902,
+     "diff": 0.05981597923998894,
+     "diff_pos": true,
+     "minus_def": true,
+     "minus_exc": false,
+     "plus_exc": true,
+     "pred_N": 0.11305201443448831,
+     "pred_X": 0.09459481465560315,
+     "sum": 0.1959158271763891,
+     "sum_exc": false
+    },
+    "-43": {
+     "dR_minus": 0.05666515076353884,
+     "dR_plus": 0.18656723597422764,
+     "diff": 0.1299020852106888,
+     "diff_pos": true,
+     "minus_def": true,
+     "minus_exc": false,
+     "plus_exc": true,
+     "pred_N": 0.10283304927875969,
+     "pred_X": 0.08620454567755531,
+     "sum": 0.24323238673776648,
+     "sum_exc": true
+    },
+    "-67": {
+     "dR_minus": 0.0766654058423436,
+     "dR_plus": 0.17000797289774994,
+     "diff": 0.09334256705540633,
+     "diff_pos": true,
+     "minus_def": true,
+     "minus_exc": false,
+     "plus_exc": true,
+     "pred_N": 0.0965179071147999,
+     "pred_X": 0.08064818164800192,
+     "sum": 0.24667337874009354,
+     "sum_exc": true
+    },
+    "-7": {
+     "dR_minus": 0.06278805301618207,
+     "dR_plus": 0.148265703555713,
+     "diff": 0.08547765053953094,
+     "diff_pos": true,
+     "minus_def": true,
+     "minus_exc": false,
+     "plus_exc": true,
+     "pred_N": 0.12190643209687357,
+     "pred_X": 0.10086615276156274,
+     "sum": 0.21105375657189507,
+     "sum_exc": false
+    },
+    "-8": {
+     "dR_minus": 0.045122349591015576,
+     "dR_plus": 0.14398531309308316,
+     "diff": 0.09886296350206758,
+     "diff_pos": true,
+     "minus_def": true,
+     "minus_exc": false,
+     "plus_exc": true,
+     "pred_N": 0.12099270433346743,
+     "pred_X": 0.10028364447018778,
+     "sum": 0.18910766268409873,
+     "sum_exc": false
+    },
+    "zi": {
+     "dR_minus": 0.07615375567720095,
+     "dR_plus": 0.14211618176164365,
+     "diff": 0.0659624260844427,
+     "diff_pos": true,
+     "minus_def": true,
+     "minus_exc": false,
+     "plus_exc": true,
+     "pred_N": 0.11488543499304837,
+     "pred_X": 0.09599635198210721,
+     "sum": 0.2182699374388446,
+     "sum_exc": false
+    },
+    "zw": {
+     "dR_minus": 0.04934955096689697,
+     "dR_plus": 0.1722133238362371,
+     "diff": 0.12286377286934014,
+     "diff_pos": true,
+     "minus_def": true,
+     "minus_exc": false,
+     "plus_exc": true,
+     "pred_N": 0.10893641650149799,
+     "pred_X": 0.09131369300547554,
+     "sum": 0.22156287480313408,
+     "sum_exc": true
+    }
+   },
+   "k": {
+    "diff_pos": {
+     "k": 9,
+     "p": 0.001953125
+    },
+    "minus_def": {
+     "k": 8,
+     "p": 0.01953125
+    },
+    "minus_exc": {
+     "k": 1,
+     "p": 0.998046875
+    },
+    "plus_exc": {
+     "k": 9,
+     "p": 0.001953125
+    },
+    "sum_exc": {
+     "k": 4,
+     "p": 0.74609375
+    }
+   },
+   "mean_dR_minus": 0.06655091134990258,
+   "mean_dR_plus": 0.1532560276488708,
+   "mean_diff": 0.08670511629896822,
+   "mean_pred_N": 0.10889001268776331,
+   "mean_pred_X": 0.0907187504408597,
+   "mean_sum": 0.21980693899877338,
+   "reading": "CROSS-TERM pattern (k+exc 9, k-exc 1, k-def 8, k diff>0 9 of 9)",
+   "share_sum": 0.022843088623393393
+  },
+  "D13_b0.55": {
+   "e_diff": 0.002658248407645774,
+   "e_sum": -0.0021696027245199367,
+   "fields": {
+    "-11": {
+     "dR_minus": 0.049537588388293585,
+     "dR_plus": 0.059061209398639236,
+     "diff": 0.009523621010345651,
+     "diff_pos": true,
+     "minus_def": false,
+     "minus_exc": false,
+     "plus_exc": false,
+     "pred_N": 0.060688944008179035,
+     "pred_X": 0.04769531364139368,
+     "sum": 0.10859879778693282,
+     "sum_exc": false
+    },
+    "-163": {
+     "dR_minus": -0.006584794225142687,
+     "dR_plus": -0.05284967361609527,
+     "diff": -0.046264879390952585,
+     "diff_pos": false,
+     "minus_def": true,
+     "minus_exc": false,
+     "plus_exc": false,
+     "pred_N": 0.019476473469425715,
+     "pred_X": 0.014701191441180095,
+     "sum": -0.05943446784123796,
+     "sum_exc": false
+    },
+    "-19": {
+     "dR_minus": 0.06165307767114081,
+     "dR_plus": 0.07045899864303606,
+     "diff": 0.008805920971895254,
+     "diff_pos": true,
+     "minus_def": false,
+     "minus_exc": true,
+     "plus_exc": true,
+     "pred_N": 0.05039988711644994,
+     "pred_X": 0.0389674815474248,
+     "sum": 0.13211207631417687,
+     "sum_exc": true
+    },
+    "-43": {
+     "dR_minus": 0.03797488102809554,
+     "dR_plus": 0.05943609193011279,
+     "diff": 0.021461210902017247,
+     "diff_pos": true,
+     "minus_def": false,
+     "minus_exc": true,
+     "plus_exc": true,
+     "pred_N": 0.036144578063752486,
+     "pred_X": 0.027539661267856674,
+     "sum": 0.09741097295820833,
+     "sum_exc": true
+    },
+    "-67": {
+     "dR_minus": 0.03362281212808704,
+     "dR_plus": 0.021600020308963797,
+     "diff": -0.012022791819123246,
+     "diff_pos": false,
+     "minus_def": false,
+     "minus_exc": true,
+     "plus_exc": false,
+     "pred_N": 0.029629557523005223,
+     "pred_X": 0.0224746458149776,
+     "sum": 0.05522283243705084,
+     "sum_exc": false
+    },
+    "-7": {
+     "dR_minus": 0.05233106829054468,
+     "dR_plus": 0.06814728001077786,
+     "diff": 0.015816211720233175,
+     "diff_pos": true,
+     "minus_def": true,
+     "minus_exc": false,
+     "plus_exc": false,
+     "pred_N": 0.06881549866241199,
+     "pred_X": 0.05503504398893677,
+     "sum": 0.12047834830132254,
+     "sum_exc": false
+    },
+    "-8": {
+     "dR_minus": 0.054893204528720485,
+     "dR_plus": 0.07281501476464003,
+     "diff": 0.017921810235919544,
+     "diff_pos": true,
+     "minus_def": false,
+     "minus_exc": false,
+     "plus_exc": true,
+     "pred_N": 0.06648317329441933,
+     "pred_X": 0.05288188181960529,
+     "sum": 0.12770821929336051,
+     "sum_exc": false
+    },
+    "zi": {
+     "dR_minus": 0.05323809677428837,
+     "dR_plus": 0.06368902003550825,
+     "diff": 0.01045092326121988,
+     "diff_pos": true,
+     "minus_def": false,
+     "minus_exc": false,
+     "plus_exc": true,
+     "pred_N": 0.05363271116407786,
+     "pred_X": 0.04165423663173651,
+     "sum": 0.11692711680979662,
+     "sum_exc": true
+    },
+    "zw": {
+     "dR_minus": 0.049128464056679144,
+     "dR_plus": 0.07128490850274816,
+     "diff": 0.022156444446069012,
+     "diff_pos": true,
+     "minus_def": false,
+     "minus_exc": true,
+     "plus_exc": true,
+     "pred_N": 0.04397423552847679,
+     "pred_X": 0.033743921347588746,
+     "sum": 0.1204133725594273,
+     "sum_exc": true
+    }
+   },
+   "k": {
+    "diff_pos": {
+     "k": 7,
+     "p": 0.08984375
+    },
+    "minus_def": {
+     "k": 2,
+     "p": 0.98046875
+    },
+    "minus_exc": {
+     "k": 4,
+     "p": 0.74609375
+    },
+    "plus_exc": {
+     "k": 5,
+     "p": 0.5
+    },
+    "sum_exc": {
+     "k": 4,
+     "p": 0.74609375
+    }
+   },
+   "mean_dR_minus": 0.042866044293411884,
+   "mean_dR_plus": 0.04818254110870343,
+   "mean_diff": 0.005316496815291548,
+   "mean_pred_N": 0.047693895425577594,
+   "mean_pred_X": 0.037188153055633354,
+   "mean_sum": 0.09104858540211531,
+   "reading": "descriptive (beta 0.55)",
+   "share_sum": -4.440032521398976
+  },
+  "D17_b0.4": {
+   "e_diff": 0.05415299276187038,
+   "e_sum": 0.009790270391264538,
+   "fields": {
+    "-11": {
+     "dR_minus": 0.07128197047565366,
+     "dR_plus": 0.16109831029160815,
+     "diff": 0.0898163398159545,
+     "diff_pos": true,
+     "minus_def": true,
+     "minus_exc": false,
+     "plus_exc": true,
+     "pred_N": 0.13695549815437758,
+     "pred_X": 0.11475257891584467,
+     "sum": 0.2323802807672618,
+     "sum_exc": false
+    },
+    "-163": {
+     "dR_minus": 0.19227855387709847,
+     "dR_plus": 0.2542053880188091,
+     "diff": 0.06192683414171063,
+     "diff_pos": true,
+     "minus_def": false,
+     "minus_exc": true,
+     "plus_exc": true,
+     "pred_N": 0.1152866581804266,
+     "pred_X": 0.0985878263533222,
+     "sum": 0.44648394189590757,
+     "sum_exc": true
+    },
+    "-19": {
+     "dR_minus": 0.06082332071409502,
+     "dR_plus": 0.18731550607952252,
+     "diff": 0.1264921853654275,
+     "diff_pos": true,
+     "minus_def": true,
+     "minus_exc": false,
+     "plus_exc": true,
+     "pred_N": 0.1352408681274111,
+     "pred_X": 0.11354210072034321,
+     "sum": 0.24813882679361754,
+     "sum_exc": false
+    },
+    "-43": {
+     "dR_minus": 0.05896830038583167,
+     "dR_plus": 0.17916851012567792,
+     "diff": 0.12020020973984624,
+     "diff_pos": true,
+     "minus_def": true,
+     "minus_exc": false,
+     "plus_exc": true,
+     "pred_N": 0.13008828837445408,
+     "pred_X": 0.11023726319979232,
+     "sum": 0.2381368105115096,
+     "sum_exc": false
+    },
+    "-67": {
+     "dR_minus": 0.09794350042292488,
+     "dR_plus": 0.2495749935138385,
+     "diff": 0.15163149309091362,
+     "diff_pos": true,
+     "minus_def": true,
+     "minus_exc": false,
+     "plus_exc": true,
+     "pred_N": 0.12595487959339402,
+     "pred_X": 0.1072502242626735,
+     "sum": 0.3475184939367634,
+     "sum_exc": true
+    },
+    "-7": {
+     "dR_minus": 0.09797326361241854,
+     "dR_plus": 0.1884311727790533,
+     "diff": 0.09045790916663476,
+     "diff_pos": true,
+     "minus_def": true,
+     "minus_exc": false,
+     "plus_exc": true,
+     "pred_N": 0.1376243096254448,
+     "pred_X": 0.1156225349360025,
+     "sum": 0.28640443639147184,
+     "sum_exc": true
+    },
+    "-8": {
+     "dR_minus": 0.06543076426994077,
+     "dR_plus": 0.18689556865299506,
+     "diff": 0.12146480438305429,
+     "diff_pos": true,
+     "minus_def": true,
+     "minus_exc": false,
+     "plus_exc": true,
+     "pred_N": 0.13747430224077706,
+     "pred_X": 0.1153653193434776,
+     "sum": 0.2523263329229358,
+     "sum_exc": false
+    },
+    "zi": {
+     "dR_minus": 0.05513178183551415,
+     "dR_plus": 0.18057844366417508,
+     "diff": 0.12544666182866093,
+     "diff_pos": true,
+     "minus_def": true,
+     "minus_exc": false,
+     "plus_exc": true,
+     "pred_N": 0.1359153257007909,
+     "pred_X": 0.11396965419468497,
+     "sum": 0.23571022549968923,
+     "sum_exc": false
+    },
+    "zw": {
+     "dR_minus": 0.08887065822916618,
+     "dR_plus": 0.17618809041063055,
+     "diff": 0.08731743218146437,
+     "diff_pos": true,
+     "minus_def": true,
+     "minus_exc": false,
+     "plus_exc": true,
+     "pred_N": 0.13342648516101963,
+     "pred_X": 0.11242394030775005,
+     "sum": 0.2650587486397967,
+     "sum_exc": false
+    }
+   },
+   "k": {
+    "diff_pos": {
+     "k": 9,
+     "p": 0.001953125
+    },
+    "minus_def": {
+     "k": 8,
+     "p": 0.01953125
+    },
+    "minus_exc": {
+     "k": 1,
+     "p": 0.998046875
+    },
+    "plus_exc": {
+     "k": 9,
+     "p": 0.001953125
+    },
+    "sum_exc": {
+     "k": 3,
+     "p": 0.91015625
+    }
+   },
+   "mean_dR_minus": 0.08763356820251593,
+   "mean_dR_plus": 0.19593955372625668,
+   "mean_diff": 0.10830598552374077,
+   "mean_pred_N": 0.13199629057312176,
+   "mean_pred_X": 0.11130571580376565,
+   "mean_sum": 0.2835731219287726,
+   "reading": "CROSS-TERM pattern (k+exc 9, k-exc 1, k-def 8, k diff>0 9 of 9)",
+   "share_sum": 0.15310870775891197
+  },
+  "D17_b0.45": {
+   "e_diff": 0.04323331850340514,
+   "e_sum": 0.006766591080997711,
+   "fields": {
+    "-11": {
+     "dR_minus": 0.07283218924532808,
+     "dR_plus": 0.1344902113652745,
+     "diff": 0.06165802211994642,
+     "diff_pos": true,
+     "minus_def": true,
+     "minus_exc": false,
+     "plus_exc": true,
+     "pred_N": 0.12398730719974538,
+     "pred_X": 0.10574447716166613,
+     "sum": 0.2073224006106026,
+     "sum_exc": false
+    },
+    "-163": {
+     "dR_minus": 0.14769908027834944,
+     "dR_plus": 0.13401024458994504,
+     "diff": -0.0136888356884044,
+     "diff_pos": false,
+     "minus_def": false,
+     "minus_exc": true,
+     "plus_exc": true,
+     "pred_N": 0.08395507097028321,
+     "pred_X": 0.07009950891980021,
+     "sum": 0.2817093248682945,
+     "sum_exc": true
+    },
+    "-19": {
+     "dR_minus": 0.060213852554437786,
+     "dR_plus": 0.17515001265668817,
+     "diff": 0.11493616010225038,
+     "diff_pos": true,
+     "minus_def": true,
+     "minus_exc": false,
+     "plus_exc": true,
+     "pred_N": 0.11738104759044876,
+     "pred_X": 0.10037299015300694,
+     "sum": 0.23536386521112596,
+     "sum_exc": true
+    },
+    "-43": {
+     "dR_minus": 0.037861505270750495,
+     "dR_plus": 0.17457299920172953,
+     "diff": 0.13671149393097903,
+     "diff_pos": true,
+     "minus_def": true,
+     "minus_exc": false,
+     "plus_exc": true,
+     "pred_N": 0.10577707452131535,
+     "pred_X": 0.09022871815934708,
+     "sum": 0.21243450447248002,
+     "sum_exc": true
+    },
+    "-67": {
+     "dR_minus": 0.08148059068130697,
+     "dR_plus": 0.19214126083157113,
+     "diff": 0.11066067015026415,
+     "diff_pos": true,
+     "minus_def": true,
+     "minus_exc": false,
+     "plus_exc": true,
+     "pred_N": 0.09889166563360086,
+     "pred_X": 0.08391542087839265,
+     "sum": 0.2736218515128781,
+     "sum_exc": true
+    },
+    "-7": {
+     "dR_minus": 0.08169506352461064,
+     "dR_plus": 0.17759599655364444,
+     "diff": 0.0959009330290338,
+     "diff_pos": true,
+     "minus_def": true,
+     "minus_exc": false,
+     "plus_exc": true,
+     "pred_N": 0.1285644785197636,
+     "pred_X": 0.10917443945071736,
+     "sum": 0.2592910600782551,
+     "sum_exc": true
+    },
+    "-8": {
+     "dR_minus": 0.08060770080391255,
+     "dR_plus": 0.15681686203271794,
+     "diff": 0.07620916122880539,
+     "diff_pos": true,
+     "minus_def": true,
+     "minus_exc": false,
+     "plus_exc": true,
+     "pred_N": 0.12730489612981488,
+     "pred_X": 0.10826041819802767,
+     "sum": 0.2374245628366305,
+     "sum_exc": false
+    },
+    "zi": {
+     "dR_minus": 0.05653690442657111,
+     "dR_plus": 0.15370192897805057,
+     "diff": 0.09716502455147946,
+     "diff_pos": true,
+     "minus_def": true,
+     "minus_exc": false,
+     "plus_exc": true,
+     "pred_N": 0.11956701610067122,
+     "pred_X": 0.10219661976023009,
+     "sum": 0.21023883340462168,
+     "sum_exc": false
+    },
+    "zw": {
+     "dR_minus": 0.07091325836281681,
+     "dR_plus": 0.169560361999755,
+     "diff": 0.09864710363693818,
+     "diff_pos": true,
+     "minus_def": true,
+     "minus_exc": false,
+     "plus_exc": true,
+     "pred_N": 0.11261213528410752,
+     "pred_X": 0.096281651112607,
+     "sum": 0.2404736203625718,
+     "sum_exc": true
+    }
+   },
+   "k": {
+    "diff_pos": {
+     "k": 8,
+     "p": 0.01953125
+    },
+    "minus_def": {
+     "k": 8,
+     "p": 0.01953125
+    },
+    "minus_exc": {
+     "k": 1,
+     "p": 0.998046875
+    },
+    "plus_exc": {
+     "k": 9,
+     "p": 0.001953125
+    },
+    "sum_exc": {
+     "k": 6,
+     "p": 0.25390625
+    }
+   },
+   "mean_dR_minus": 0.07664890501645377,
+   "mean_dR_plus": 0.16311554202326406,
+   "mean_diff": 0.08646663700681027,
+   "mean_pred_N": 0.1131156324388612,
+   "mean_pred_X": 0.09625269375486613,
+   "mean_sum": 0.23976444703971783,
+   "reading": "CROSS-TERM pattern (k+exc 9, k-exc 1, k-def 8, k diff>0 8 of 9)",
+   "share_sum": 0.13533206634254608
+  },
+  "D17_b0.55": {
+   "e_diff": 0.0006216857598004401,
+   "e_sum": -0.0010353027753991148,
+   "fields": {
+    "-11": {
+     "dR_minus": 0.061026295741472,
+     "dR_plus": 0.07037432762991036,
+     "diff": 0.009348031888438357,
+     "diff_pos": true,
+     "minus_def": false,
+     "minus_exc": false,
+     "plus_exc": true,
+     "pred_N": 0.06149560832168066,
+     "pred_X": 0.04881787133908433,
+     "sum": 0.13140062337138236,
+     "sum_exc": true
+    },
+    "-163": {
+     "dR_minus": -0.012282149791370434,
+     "dR_plus": -0.044676572181183816,
+     "diff": -0.03239442238981338,
+     "diff_pos": false,
+     "minus_def": true,
+     "minus_exc": false,
+     "plus_exc": false,
+     "pred_N": 0.019686139411321024,
+     "pred_X": 0.014993414989294185,
+     "sum": -0.05695872197255425,
+     "sum_exc": false
+    },
+    "-19": {
+     "dR_minus": 0.068989813663898,
+     "dR_plus": 0.0662564051502299,
+     "diff": -0.0027334085136681008,
+     "diff_pos": false,
+     "minus_def": false,
+     "minus_exc": true,
+     "plus_exc": true,
+     "pred_N": 0.051013964202310635,
+     "pred_X": 0.039822567435017886,
+     "sum": 0.1352462188141279,
+     "sum_exc": true
+    },
+    "-43": {
+     "dR_minus": 0.04328648820641634,
+     "dR_plus": 0.056604938510486646,
+     "diff": 0.013318450304070306,
+     "diff_pos": true,
+     "minus_def": false,
+     "minus_exc": true,
+     "plus_exc": true,
+     "pred_N": 0.036552879792152604,
+     "pred_X": 0.028108501295457167,
+     "sum": 0.09989142671690299,
+     "sum_exc": true
+    },
+    "-67": {
+     "dR_minus": 0.024137480100808184,
+     "dR_plus": 0.025023848118327474,
+     "diff": 0.0008863680175192901,
+     "diff_pos": true,
+     "minus_def": false,
+     "minus_exc": false,
+     "plus_exc": false,
+     "pred_N": 0.029956655955135414,
+     "pred_X": 0.022930430714824812,
+     "sum": 0.04916132821913566,
+     "sum_exc": false
+    },
+    "-7": {
+     "dR_minus": 0.06315225614159825,
+     "dR_plus": 0.06201057007234334,
+     "diff": -0.0011416860692549102,
+     "diff_pos": false,
+     "minus_def": false,
+     "minus_exc": false,
+     "plus_exc": false,
+     "pred_N": 0.06982598438554477,
+     "pred_X": 0.05644007546486185,
+     "sum": 0.1251628262139416,
+     "sum_exc": false
+    },
+    "-8": {
+     "dR_minus": 0.07099423778416247,
+     "dR_plus": 0.06793080060653234,
+     "diff": -0.003063437177630135,
+     "diff_pos": false,
+     "minus_def": false,
+     "minus_exc": true,
+     "plus_exc": true,
+     "pred_N": 0.06742863150650935,
+     "pred_X": 0.05419686866546347,
+     "sum": 0.1389250383906948,
+     "sum_exc": true
+    },
+    "zi": {
+     "dR_minus": 0.05186241502583144,
+     "dR_plus": 0.062117333143909215,
+     "diff": 0.010254918118077772,
+     "diff_pos": true,
+     "minus_def": false,
+     "minus_exc": false,
+     "plus_exc": true,
+     "pred_N": 0.054301807045759154,
+     "pred_X": 0.04258578292976023,
+     "sum": 0.11397974816974066,
+     "sum_exc": true
+    },
+    "zw": {
+     "dR_minus": 0.04867138942432303,
+     "dR_plus": 0.06538691892299175,
+     "diff": 0.016715529498668724,
+     "diff_pos": true,
+     "minus_def": false,
+     "minus_exc": true,
+     "plus_exc": true,
+     "pred_N": 0.04448945249352165,
+     "pred_X": 0.03446153648221817,
+     "sum": 0.11405830834731479,
+     "sum_exc": true
+    }
+   },
+   "k": {
+    "diff_pos": {
+     "k": 5,
+     "p": 0.5
+    },
+    "minus_def": {
+     "k": 1,
+     "p": 0.998046875
+    },
+    "minus_exc": {
+     "k": 4,
+     "p": 0.74609375
+    },
+    "plus_exc": {
+     "k": 6,
+     "p": 0.25390625
+    },
+    "sum_exc": {
+     "k": 6,
+     "p": 0.25390625
+    }
+   },
+   "mean_dR_minus": 0.04664869181079326,
+   "mean_dR_plus": 0.047892063330394134,
+   "mean_diff": 0.0012433715196008802,
+   "mean_pred_N": 0.04830568034599281,
+   "mean_pred_X": 0.038039672146220234,
+   "mean_sum": 0.09454075514118739,
+   "reading": "descriptive (beta 0.55)",
+   "share_sum": 2.503046867887202
+  },
+  "D5_b0.4": {
+   "e_diff": 0.03889603126482313,
+   "e_sum": -0.013050093687499972,
+   "fields": {
+    "-11": {
+     "dR_minus": 0.009124007324325834,
+     "dR_plus": 0.11599284023086298,
+     "diff": 0.10686883290653715,
+     "diff_pos": true,
+     "minus_def": true,
+     "minus_exc": false,
+     "plus_exc": true,
+     "pred_N": 0.08860170218203622,
+     "pred_X": 0.06666328085585194,
+     "sum": 0.12511684755518881,
+     "sum_exc": false
+    },
+    "-163": {
+     "dR_minus": 0.07586392757665095,
+     "dR_plus": 0.18095466071585575,
+     "diff": 0.1050907331392048,
+     "diff_pos": true,
+     "minus_def": false,
+     "minus_exc": false,
+     "plus_exc": true,
+     "pred_N": 0.08679333626107344,
+     "pred_X": 0.06346482870642522,
+     "sum": 0.2568185882925067,
+     "sum_exc": true
+    },
+    "-19": {
+     "dR_minus": 0.0096212362536372,
+     "dR_plus": 0.09344318583487377,
+     "diff": 0.08382194958123657,
+     "diff_pos": true,
+     "minus_def": true,
+     "minus_exc": false,
+     "plus_exc": true,
+     "pred_N": 0.08873648595810857,
+     "pred_X": 0.0662966828792586,
+     "sum": 0.10306442208851097,
+     "sum_exc": false
+    },
+    "-43": {
+     "dR_minus": 0.05040783500364732,
+     "dR_plus": 0.10696653563015124,
+     "diff": 0.05655870062650392,
+     "diff_pos": true,
+     "minus_def": true,
+     "minus_exc": false,
+     "plus_exc": true,
+     "pred_N": 0.08839033672990348,
+     "pred_X": 0.06555294902117981,
+     "sum": 0.15737437063379855,
+     "sum_exc": false
+    },
+    "-67": {
+     "dR_minus": 0.04593514720506331,
+     "dR_plus": 0.11852726658415091,
+     "diff": 0.0725921193790876,
+     "diff_pos": true,
+     "minus_def": true,
+     "minus_exc": false,
+     "plus_exc": true,
+     "pred_N": 0.08810867762927443,
+     "pred_X": 0.06491318425233628,
+     "sum": 0.16446241378921422,
+     "sum_exc": false
+    },
+    "-7": {
+     "dR_minus": 0.0305655424684802,
+     "dR_plus": 0.11863416788690517,
+     "diff": 0.08806862541842497,
+     "diff_pos": true,
+     "minus_def": true,
+     "minus_exc": false,
+     "plus_exc": true,
+     "pred_N": 0.08842510132084391,
+     "pred_X": 0.06690336414176379,
+     "sum": 0.14919971035538537,
+     "sum_exc": false
+    },
+    "-8": {
+     "dR_minus": 0.03528595165057191,
+     "dR_plus": 0.08887822638351206,
+     "diff": 0.05359227473294015,
+     "diff_pos": true,
+     "minus_def": true,
+     "minus_exc": false,
+     "plus_exc": true,
+     "pred_N": 0.08849007731402447,
+     "pred_X": 0.06684008502119487,
+     "sum": 0.12416417803408397,
+     "sum_exc": false
+    },
+    "zi": {
+     "dR_minus": 0.018354066076820108,
+     "dR_plus": 0.08755175365897783,
+     "diff": 0.06919768758215772,
+     "diff_pos": true,
+     "minus_def": true,
+     "minus_exc": false,
+     "plus_exc": false,
+     "pred_N": 0.08871374060905246,
+     "pred_X": 0.06643193010291071,
+     "sum": 0.10590581973579793,
+     "sum_exc": false
+    },
+    "zw": {
+     "dR_minus": 0.05224874673431312,
+     "dR_plus": 0.11658638613503658,
+     "diff": 0.06433763940072346,
+     "diff_pos": true,
+     "minus_def": true,
+     "minus_exc": false,
+     "plus_exc": true,
+     "pred_N": 0.08866212686010089,
+     "pred_X": 0.0660009057586124,
+     "sum": 0.1688351328693497,
+     "sum_exc": false
+    }
+   },
+   "k": {
+    "diff_pos": {
+     "k": 9,
+     "p": 0.001953125
+    },
+    "minus_def": {
+     "k": 8,
+     "p": 0.01953125
+    },
+    "minus_exc": {
+     "k": 0,
+     "p": 1.0
+    },
+    "plus_exc": {
+     "k": 8,
+     "p": 0.01953125
+    },
+    "sum_exc": {
+     "k": 1,
+     "p": 0.998046875
+    }
+   },
+   "mean_dR_minus": 0.036378495588167775,
+   "mean_dR_plus": 0.11417055811781404,
+   "mean_diff": 0.07779206252964627,
+   "mean_pred_N": 0.08832462054049088,
+   "mean_pred_X": 0.06589635674883706,
+   "mean_sum": 0.15054905370598182,
+   "reading": "CROSS-TERM pattern (k+exc 8, k-exc 0, k-def 8, k diff>0 9 of 9)",
+   "share_sum": -0.5049185640280246
+  },
+  "D5_b0.45": {
+   "e_diff": 0.04490365191915709,
+   "e_sum": -0.007647534342311066,
+   "fields": {
+    "-11": {
+     "dR_minus": 0.0034607608297078096,
+     "dR_plus": 0.13406962721704452,
+     "diff": 0.1306088663873367,
+     "diff_pos": true,
+     "minus_def": true,
+     "minus_exc": false,
+     "plus_exc": true,
+     "pred_N": 0.08798044735617816,
+     "pred_X": 0.06462083676476282,
+     "sum": 0.13753038804675233,
+     "sum_exc": false
+    },
+    "-163": {
+     "dR_minus": 0.07561145637252009,
+     "dR_plus": 0.21584924719738985,
+     "diff": 0.14023779082486976,
+     "diff_pos": true,
+     "minus_def": false,
+     "minus_exc": true,
+     "plus_exc": true,
+     "pred_N": 0.07217083124801915,
+     "pred_X": 0.054001821091462565,
+     "sum": 0.29146070356990994,
+     "sum_exc": true
+    },
+    "-19": {
+     "dR_minus": 0.00617079044944846,
+     "dR_plus": 0.10435695663280553,
+     "diff": 0.09818616618335707,
+     "diff_pos": true,
+     "minus_def": true,
+     "minus_exc": false,
+     "plus_exc": true,
+     "pred_N": 0.08719448438781563,
+     "pred_X": 0.06374177251578905,
+     "sum": 0.11052774708225399,
+     "sum_exc": false
+    },
+    "-43": {
+     "dR_minus": 0.03465055750502677,
+     "dR_plus": 0.10182600643301942,
+     "diff": 0.06717544892799265,
+     "diff_pos": true,
+     "minus_def": true,
+     "minus_exc": false,
+     "plus_exc": true,
+     "pred_N": 0.08398355508120992,
+     "pred_X": 0.06191873209930454,
+     "sum": 0.1364765639380462,
+     "sum_exc": false
+    },
+    "-67": {
+     "dR_minus": 0.054931659817727296,
+     "dR_plus": 0.1363279856455618,
+     "diff": 0.08139632582783451,
+     "diff_pos": true,
+     "minus_def": true,
+     "minus_exc": false,
+     "plus_exc": true,
+     "pred_N": 0.08099489639479795,
+     "pred_X": 0.06011640475803537,
+     "sum": 0.1912596454632891,
+     "sum_exc": true
+    },
+    "-7": {
+     "dR_minus": 0.023808833027828658,
+     "dR_plus": 0.11609392083238479,
+     "diff": 0.09228508780455613,
+     "diff_pos": true,
+     "minus_def": true,
+     "minus_exc": false,
+     "plus_exc": true,
+     "pred_N": 0.088295600032819,
+     "pred_X": 0.0653350582713832,
+     "sum": 0.13990275386021345,
+     "sum_exc": false
+    },
+    "-8": {
+     "dR_minus": 0.03794237893637864,
+     "dR_plus": 0.08405968428651966,
+     "diff": 0.046117305350141025,
+     "diff_pos": true,
+     "minus_def": true,
+     "minus_exc": false,
+     "plus_exc": false,
+     "pred_N": 0.0882121155640212,
+     "pred_X": 0.06513663538633852,
+     "sum": 0.1220020632228983,
+     "sum_exc": false
+    },
+    "zi": {
+     "dR_minus": 0.022188582552667202,
+     "dR_plus": 0.0960976039657877,
+     "diff": 0.0739090214131205,
+     "diff_pos": true,
+     "minus_def": true,
+     "minus_exc": false,
+     "plus_exc": true,
+     "pred_N": 0.08752010928584164,
+     "pred_X": 0.06401453467979934,
+     "sum": 0.1182861865184549,
+     "sum_exc": false
+    },
+    "zw": {
+     "dR_minus": 0.030804979434149837,
+     "dR_plus": 0.109154701259769,
+     "diff": 0.07834972182561917,
+     "diff_pos": true,
+     "minus_def": true,
+     "minus_exc": false,
+     "plus_exc": true,
+     "pred_N": 0.0861786359279656,
+     "pred_X": 0.06311295460447652,
+     "sum": 0.13995968069391884,
+     "sum_exc": false
+    }
+   },
+   "k": {
+    "diff_pos": {
+     "k": 9,
+     "p": 0.001953125
+    },
+    "minus_def": {
+     "k": 8,
+     "p": 0.01953125
+    },
+    "minus_exc": {
+     "k": 1,
+     "p": 0.998046875
+    },
+    "plus_exc": {
+     "k": 8,
+     "p": 0.01953125
+    },
+    "sum_exc": {
+     "k": 2,
+     "p": 0.98046875
+    }
+   },
+   "mean_dR_minus": 0.03217444432505053,
+   "mean_dR_plus": 0.12198174816336468,
+   "mean_diff": 0.08980730383831417,
+   "mean_pred_N": 0.08472563058651869,
+   "mean_pred_X": 0.062444305574594655,
+   "mean_sum": 0.15415619248841525,
+   "reading": "CROSS-TERM pattern (k+exc 8, k-exc 1, k-def 8, k diff>0 9 of 9)",
+   "share_sum": -0.20526922394790448
+  },
+  "D5_b0.55": {
+   "e_diff": 0.0010133203956521927,
+   "e_sum": -0.006276059632136156,
+   "fields": {
+    "-11": {
+     "dR_minus": 0.03335206494322818,
+     "dR_plus": 0.07798201324608367,
+     "diff": 0.04462994830285549,
+     "diff_pos": true,
+     "minus_def": true,
+     "minus_exc": false,
+     "plus_exc": true,
+     "pred_N": 0.05522788198970918,
+     "pred_X": 0.040132514970847355,
+     "sum": 0.11133407818931185,
+     "sum_exc": true
+    },
+    "-163": {
+     "dR_minus": 0.019083358152729435,
+     "dR_plus": -0.07370440159507452,
+     "diff": -0.09278775974780396,
+     "diff_pos": false,
+     "minus_def": false,
+     "minus_exc": true,
+     "plus_exc": false,
+     "pred_N": 0.01805053050213623,
+     "pred_X": 0.012714700842392346,
+     "sum": -0.054621043442345085,
+     "sum_exc": false
+    },
+    "-19": {
+     "dR_minus": 0.03503519882050776,
+     "dR_plus": 0.08153021900344026,
+     "diff": 0.0464950201829325,
+     "diff_pos": true,
+     "minus_def": false,
+     "minus_exc": false,
+     "plus_exc": true,
+     "pred_N": 0.04623451170609494,
+     "pred_X": 0.033183817885904854,
+     "sum": 0.11656541782394803,
+     "sum_exc": true
+    },
+    "-43": {
+     "dR_minus": 0.040687426041421615,
+     "dR_plus": 0.03308672489943276,
+     "diff": -0.007600701141988853,
+     "diff_pos": false,
+     "minus_def": false,
+     "minus_exc": true,
+     "plus_exc": false,
+     "pred_N": 0.033370710198905695,
+     "pred_X": 0.0236802229215195,
+     "sum": 0.07377415094085438,
+     "sum_exc": true
+    },
+    "-67": {
+     "dR_minus": 0.03318516626504853,
+     "dR_plus": 0.0046853646847319075,
+     "diff": -0.02849980158031662,
+     "diff_pos": false,
+     "minus_def": false,
+     "minus_exc": true,
+     "plus_exc": false,
+     "pred_N": 0.027406302199908694,
+     "pred_X": 0.01937946572542748,
+     "sum": 0.037870530949780434,
+     "sum_exc": false
+    },
+    "-7": {
+     "dR_minus": 0.0369343261874957,
+     "dR_plus": 0.05381531146145624,
+     "diff": 0.016880985273960536,
+     "diff_pos": true,
+     "minus_def": true,
+     "minus_exc": false,
+     "plus_exc": false,
+     "pred_N": 0.061992428078148754,
+     "pred_X": 0.04561943861702211,
+     "sum": 0.09074963764895194,
+     "sum_exc": false
+    },
+    "-8": {
+     "dR_minus": 0.041360566436102864,
+     "dR_plus": 0.05330368789248663,
+     "diff": 0.011943121456383765,
+     "diff_pos": true,
+     "minus_def": true,
+     "minus_exc": false,
+     "plus_exc": false,
+     "pred_N": 0.06009346771759749,
+     "pred_X": 0.04405360533907732,
+     "sum": 0.09466425432858949,
+     "sum_exc": false
+    },
+    "zi": {
+     "dR_minus": 0.04429194761121236,
+     "dR_plus": 0.06223293298974397,
+     "diff": 0.017940985378531615,
+     "diff_pos": true,
+     "minus_def": false,
+     "minus_exc": false,
+     "plus_exc": true,
+     "pred_N": 0.04909643307600542,
+     "pred_X": 0.03535986144726577,
+     "sum": 0.10652488060095633,
+     "sum_exc": true
+    },
+    "zw": {
+     "dR_minus": 0.04241439978464778,
+     "dR_plus": 0.05165236878183277,
+     "diff": 0.009237968997184987,
+     "diff_pos": true,
+     "minus_def": false,
+     "minus_exc": true,
+     "plus_exc": true,
+     "pred_N": 0.04047660902398298,
+     "pred_X": 0.028882175243296504,
+     "sum": 0.09406676856648055,
+     "sum_exc": true
+    }
+   },
+   "k": {
+    "diff_pos": {
+     "k": 6,
+     "p": 0.25390625
+    },
+    "minus_def": {
+     "k": 3,
+     "p": 0.91015625
+    },
+    "minus_exc": {
+     "k": 4,
+     "p": 0.74609375
+    },
+    "plus_exc": {
+     "k": 4,
+     "p": 0.74609375
+    },
+    "sum_exc": {
+     "k": 5,
+     "p": 0.5
+    }
+   },
+   "mean_dR_minus": 0.03626049491582158,
+   "mean_dR_plus": 0.03828713570712597,
+   "mean_diff": 0.0020266407913043854,
+   "mean_pred_N": 0.04354987494360993,
+   "mean_pred_X": 0.031445089221417026,
+   "mean_sum": 0.07454763062294754,
+   "reading": "descriptive (beta 0.55)",
+   "share_sum": 1.1925461912738038
+  }
+ },
+ "counts": {
+  "13": {
+   "-11": {
+    "n_minus": 220554214,
+    "n_plus": 220544527,
+    "z": -0.46123408144507994
+   },
+   "-163": {
+    "n_minus": 220552718,
+    "n_plus": 220548105,
+    "z": -0.21964156048131034
+   },
+   "-19": {
+    "n_minus": 220554207,
+    "n_plus": 220552705,
+    "z": -0.07151514131128346
+   },
+   "-43": {
+    "n_minus": 220553506,
+    "n_plus": 220540814,
+    "z": -0.6043163309875773
+   },
+   "-67": {
+    "n_minus": 220549864,
+    "n_plus": 220545867,
+    "z": -0.1903126781923118
+   },
+   "-7": {
+    "n_minus": 220553141,
+    "n_plus": 220548009,
+    "z": -0.24435293097294053
+   },
+   "-8": {
+    "n_minus": 220556822,
+    "n_plus": 220545205,
+    "z": -0.5531264959486
+   },
+   "zi": {
+    "n_minus": 220556115,
+    "n_plus": 220545774,
+    "z": -0.49237169573427414
+   },
+   "zw": {
+    "n_minus": 220552952,
+    "n_plus": 220545709,
+    "z": -0.3448661871427621
+   }
+  },
+  "17": {
+   "-11": {
+    "n_minus": 220557195,
+    "n_plus": 220541546,
+    "z": -0.7451070651939771
+   },
+   "-163": {
+    "n_minus": 220548251,
+    "n_plus": 220552572,
+    "z": 0.2057383877822983
+   },
+   "-19": {
+    "n_minus": 220559319,
+    "n_plus": 220547592,
+    "z": -0.5583608942130827
+   },
+   "-43": {
+    "n_minus": 220545591,
+    "n_plus": 220548729,
+    "z": 0.14941259428293552
+   },
+   "-67": {
+    "n_minus": 220551434,
+    "n_plus": 220544296,
+    "z": -0.33986787552578984
+   },
+   "-7": {
+    "n_minus": 220556306,
+    "n_plus": 220544844,
+    "z": -0.5457469397528926
+   },
+   "-8": {
+    "n_minus": 220557073,
+    "n_plus": 220544953,
+    "z": -0.5770761072993079
+   },
+   "zi": {
+    "n_minus": 220554167,
+    "n_plus": 220547722,
+    "z": -0.30686931428366665
+   },
+   "zw": {
+    "n_minus": 220551177,
+    "n_plus": 220547485,
+    "z": -0.1757898607604323
+   }
+  },
+  "5": {
+   "-11": {
+    "n_minus": 220554372,
+    "n_plus": 220544368,
+    "z": -0.476327630433252
+   },
+   "-163": {
+    "n_minus": 220550857,
+    "n_plus": 220549966,
+    "z": -0.04242372217404022
+   },
+   "-19": {
+    "n_minus": 220556493,
+    "n_plus": 220550418,
+    "z": -0.28925065509887243
+   },
+   "-43": {
+    "n_minus": 220552468,
+    "n_plus": 220541853,
+    "z": -0.5054221435677319
+   },
+   "-67": {
+    "n_minus": 220551540,
+    "n_plus": 220544191,
+    "z": -0.3499144038116836
+   },
+   "-7": {
+    "n_minus": 220557690,
+    "n_plus": 220543460,
+    "z": -0.6775413499113296
+   },
+   "-8": {
+    "n_minus": 220556374,
+    "n_plus": 220545653,
+    "z": -0.5104647639721908
+   },
+   "zi": {
+    "n_minus": 220555481,
+    "n_plus": 220546408,
+    "z": -0.43199771737714626
+   },
+   "zw": {
+    "n_minus": 220553805,
+    "n_plus": 220544857,
+    "z": -0.4260475823630412
+   }
+  }
+ },
+ "inputs": {
+  "pred1317": "b3f6957cc4b2ea6e74c25ed87bfdc466127834e3cdf5081d141331582ff987e5",
+  "pred5": "7cf50f1903861faba23fc87f641721b0e0a994a32b074fc68972cf8ab6570cda",
+  "rootno": "c7d98fcd777b7900c08c12a2335ed6323f3bcc28796617fc32219cc138a67979",
+  "run_sha256": "4a14b7bb44f232de077ba4cb11168ebe7e11552455a0cdcf7254c0a683c6188c"
+ },
+ "mirror": {
+  "at": [
+   "-7",
+   "plus5",
+   "0.45"
+  ],
+  "identity_holds": true,
+  "max_abs_z": 2.220986114240286,
+  "mean_z": -0.07619607766081948,
+  "n": 189,
+  "rms_z": 0.754909415849925
+ },
+ "reading": {
+  "D13_b0.4": "CROSS-TERM pattern (k+exc 9, k-exc 1, k-def 8, k diff>0 9 of 9)",
+  "D13_b0.45": "CROSS-TERM pattern (k+exc 9, k-exc 1, k-def 8, k diff>0 9 of 9)",
+  "D17_b0.4": "CROSS-TERM pattern (k+exc 9, k-exc 1, k-def 8, k diff>0 9 of 9)",
+  "D17_b0.45": "CROSS-TERM pattern (k+exc 9, k-exc 1, k-def 8, k diff>0 8 of 9)",
+  "D5_b0.4": "CROSS-TERM pattern (k+exc 8, k-exc 0, k-def 8, k diff>0 9 of 9)",
+  "D5_b0.45": "CROSS-TERM pattern (k+exc 8, k-exc 1, k-def 8, k diff>0 9 of 9)"
+ },
+ "rootno": {
+  "all_plus1_on_sample": true,
+  "note": "root number +1 throughout: the root-number version of the twisted-family candidate has no variation to correlate with",
+  "window_covariate": {
+   "0.4": {
+    "K": 2906,
+    "sample_weight_share": 0.030826331317420894,
+    "weighted_fraction_eps_minus1_on_sample": 0.0,
+    "weighted_fraction_eps_minus1_under_closed_form": 0.0
+   },
+   "0.45": {
+    "K": 7873,
+    "sample_weight_share": 0.011444450532501116,
+    "weighted_fraction_eps_minus1_on_sample": 0.0,
+    "weighted_fraction_eps_minus1_under_closed_form": 0.0
+   },
+   "0.55": {
+    "K": 57801,
+    "sample_weight_share": 0.0015602252980063073,
+    "weighted_fraction_eps_minus1_on_sample": 0.0,
+    "weighted_fraction_eps_minus1_under_closed_form": 0.0
+   }
+  }
+ },
+ "run_status": "DONE"
+}

@@ -678,6 +678,18 @@ twisted-family, cross-term, neither, a broken mirror identity, anchor mismatch, 
   - β 0.55 is descriptive.
 - **Counts:** n⁺ − n⁻ per field and D′, descriptive (the Chebyshev-type candidate's own signature).
 
+**L18b result (pueue 2366, 00:07 → 01:22 PST 11-05; 1.24 core-h, 0.62× price; report `fn1/FN1_L18B_REPORT.md`).**
+- **Validity:** the plus-half anchor holds (L18 bit for bit), and the mirror identity holds (max |z| 2.22 over 189).
+- **All six cells (D′ 5 / 13 / 17 × β 0.45 / 0.40) read CROSS-TERM pattern:**
+  - the excess is in ΔR⁺ − ΔR⁻ (e_diff +0.039 to +0.054);
+  - the minus half is below (★) in 8 of 9 fields in every cell;
+  - the sum stays on (★) (e_sum −0.013 to +0.010; sum/2 between (★)'s X and N).
+- **β 0.55:** no cross term.
+- **Counts:** n⁺ − n⁻ < 0 in 25 of 27 cases, but |z| ≤ 0.75.
+- **Post hoc, labelled:** −163 (and −67), the latest-splitting fields, carry a sum excess. That touches the L16
+  candidate and is not tested, by Will's rule.
+- Which cross-term mechanism (Chebyshev-type or prime squares) is open; Will's call.
+
 ## Status
 L1 and L2 have no theory-fixed prediction yet. The routes in progress: the R₂ phase (`ph2r2/`, pair correlation with
 the arithmetic lower-order terms, fresh heights) and the Conrey–Snaith next-order spacing project
