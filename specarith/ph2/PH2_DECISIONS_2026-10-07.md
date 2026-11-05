@@ -2697,3 +2697,17 @@ Quantify the slope difference. Give its SE, allowing for the correlated field of
 L18: design accepted. Add to the report: “4 cells at p = 0.0195 each; family-wise false-EXCEEDS rate up to about 8%.” The smoke-test lapse is contained: D′, β and the test direction were fixed in the brief, and k ≥ 8 is forced at n = 9. Report the four cells, the control, and the D′ = 5 anchor check when task 2289 finishes.
 Queue cost check (process fix): compute the cost ratio per launch, not cumulatively across relaunches, so a relaunch’s own overrun isn’t diluted. Apply the diff guard if hashed.
 Desk only, no compute, optional when idle: derive the analytic conductor of the angle characters for real quadratic fields, including how the regulator enters. State what it predicts for ℤ[√2]’s position in RQ1 relative to ℤ[i] and ℤ[ω].
+
+### L18 accepted; complementary-half and unmirrored run; root-number covariate; L16 split-start candidate; diff guard defined (2026-11-04; Will, verbatim)
+L18: accepted. Four cells EXCEEDS (9/9, p = 0.0020 each), the D′ = 5 anchor bit for bit, and the prime-cutoff control matching (★). Record: “Projecting by a ramified real character raises R at β 0.45 and 0.40 by about 1.4× (★)’s ‘runs in N’ value, constant across D′ = 5, 13 and 17. There’s no excess at β 0.55, so the sealed CONDUCTOR read is unaffected.”
+
+Next run (descriptive, committed before computing, cost first; can run tonight): for D′ = 5, 13 and 17 at β 0.40, 0.45 and 0.55, compute R for the complementary half (χ′(p) = −1) and an unmirrored R for both halves.
+Report ΔR⁺ − ΔR⁻ (the cross term) and ΔR⁺ + ΔR⁻ (the twisted family’s own variance) separately.
+Committed signatures:
+cross-term mechanisms (Chebyshev-type, prime squares, since χ′² = 1) put the excess in the difference, with a deficit in the − half;
+twisted-family mechanisms (central zeros or root numbers) put it in the sum, with both halves in excess;
+the mirror candidate shows as a difference between mirrored and unmirrored R.
+Before the run, no data: use PARI to compute the root numbers (or central vanishing order) of L(s, λ_k ⊗ χ′∘N) for each h = 1 field, D′ and k in each β's window. Commit them as the central-zero candidate’s covariate.
+L16 candidate (recorded only): where splitting starts. No prime < 41 splits for −163 (x² + x + 41), none < 17 for −67, none < 11 for −43, none < 5 for −19. Define a covariate from field arithmetic alone (the first split prime, or Σ log p/p over small split primes). Any test on the 18 fields already read is post-hoc, so record it now and keep it for a fresh field set.
+Diff guard, defined: before a new code hash is accepted, show the diff from the pinned commit to the new commit across all hashed files. Confirm it is exactly the intended lines, with nothing uncommitted, and quote it in the correction record. Both old and new hashes stay accepted. If your reading differs, quote it back.
+§3(e): apply my previous ruling (the two h = 1 references differ in level and slope, plus the SE of the slope difference) if you haven’t already.
