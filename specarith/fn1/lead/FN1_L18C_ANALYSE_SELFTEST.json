@@ -1,0 +1,30 @@
+{
+ "all_ok": true,
+ "anchor": {
+  "ok": true
+ },
+ "lattice": {
+  "ok": true,
+  "reading": {
+   "a": "LATTICE",
+   "b": "LATTICE",
+   "c": "LATTICE",
+   "reconstruction_ok": true
+  }
+ },
+ "reconstruction broken": {
+  "ok": true
+ },
+ "stopped": {
+  "ok": true
+ },
+ "zero": {
+  "ok": true,
+  "reading": {
+   "a": "ZERO-CORRELATION",
+   "b": "ZERO-CORRELATION",
+   "c": "ZERO-CORRELATION",
+   "reconstruction_ok": true
+  }
+ }
+}

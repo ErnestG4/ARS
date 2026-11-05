@@ -509,6 +509,11 @@ primes). Any test on the 18 fields already read is post-hoc, so record it now an
 
 - **Use:** any test on the nine h = 1 or 18 h = 2 fields already read is post hoc. The covariate is kept for a fresh
   field set; no test is run on these fields.
+- **L18b, recorded here (Will, 2026-11-05):** the sum excess that −163 and −67 carry at β 0.40 / 0.45 stays recorded
+  under this candidate, kept for a fresh field set.
+- **−163 against k*(D):** −163 has the smallest k* of the nine (69,599). Its β 0.55 cell (K/k* = 0.83) is the only
+  L18 cell near the lattice scale, and it is where −163's β 0.55 anomalies sit (negative χ′ ΔR for every D′; R_X > R_N
+  against the other eight). Post hoc, not tested.
 
 ## L17 — FN1: separating the conductor from the L-value with h = 2 fields (2026-11-03; RECORDED ONLY, not computed)
 
@@ -689,6 +694,40 @@ twisted-family, cross-term, neither, a broken mirror identity, anchor mismatch, 
 - **Post hoc, labelled:** −163 (and −67), the latest-splitting fields, carry a sum excess. That touches the L16
   candidate and is not tested, by Will's rule.
 - Which cross-term mechanism (Chebyshev-type or prime squares) is open; Will's call.
+- **Accepted (Will, 2026-11-05):** six cells CROSS-TERM; the sum in near-agreement with (★) (slightly above N in two
+  cells, +0.007 and +0.010); root numbers and the mirror candidate excluded.
+
+### L18c — magnitudes, the lattice scale, and a lattice-scale test (Will, 2026-11-05)
+
+**Desk** (`fn1/lead/FN1_L18C_DESK.md`, numbers `fn1/lead/FN1_L18C_DESK.json`):
+- **Magnitudes:** the Chebyshev diagonal |Σχ′|/N ≤ 1.8·10⁻⁵ and prime squares π(√X)/N = 1.5·10⁻⁵, both about 3,000×
+  below the measured 0.04–0.05. **Both recorded as too small.**
+- **Lattice scale:** k*(X, D) = 4π√X/(w√|D|), set by line spacing √|D|/2, units w and arc 2π√X/(wK); the mirror
+  leaves it unchanged. It agrees with RW's x^{−1/2} sector remark for ℤ[i] (K = (π/2)√x), and k* = 2π·k_sat.
+- **K = round(N₁^β), not N^(1−β);** N/K = N^(1−β).
+- **K/k* in the L18 / L18b cells:** 0.009–0.042 (β 0.40), 0.023–0.113 (0.45) and 0.17–0.83 (0.55). So the cross
+  term is seen only at K ≪ k*, where the lattice reading predicts none (a desk reading of seen data). It follows RW's
+  K = N^½ crossover instead.
+- **RW's stated range:** Conjecture 1.2 for 1 ≪ K ≪ N^{1−o(1)}, crossover at K = N^{1/2} (verbatim). All our K are
+  inside it.
+
+**RQ1 / RQ1-c, recorded only (no relabelling):** K/√X, K/N^½ and K/k* tabulated for every verdict cell.
+- Only the RQ1-c P3 grid at β ≥ 0.55 (ℤ[√2] by analogy, and ℤ[i] at aK) and P4's ℤ[√2] at 10¹⁰–10¹² reach the
+  lattice scale (K/k* 0.93–1.05 for P4; up to 12 on the P3 grid).
+- The P3 window [0.51, 0.54] lies below it (0.40–0.82), and B2 and P1 are ≤ 0.13.
+
+**Test, committed before computing** (`fn1/fn1_l18c_run.py`, `fn1/lead/fn1_l18c_analyse.py` with selftest, launcher
+`run_fn1_l18c.sh`):
+- **Sets:** D′ = 5; X prefixes 2·10⁹, 6.3·10⁹, 2·10¹⁰ × β 0.40 / 0.45 / 0.50 / 0.55, with K(X, β) = round((N₁·n(X)/n(X*))^β)
+  (equal to K_P at X*). At each: R for the full set and both halves (e_diff).
+- **Harmonics:** c(k) = S_k S_k^χ′/N to k = 4·10⁶ by histogram FFT, binned in k/k* and in absolute k, with the
+  Parseval reconstruction of e_diff as a pipeline check.
+- **Anchors at X*:** the references (D2 (b)) and L18b's halves, bit for bit.
+- **Signatures:**
+  - Will's lattice signatures, verbatim in the analysis;
+  - the zero-correlation alternative, stated before computing: c > 0 below k_sat = k*/2π and ≈ 0 above k*;
+    e_diff decreasing in K/k*; a cutoff (not an onset) following k*(D).
+- **Cost:** price 1.5 core-h, about 1.05 expected; stop at 1.9.
 
 ## Status
 L1 and L2 have no theory-fixed prediction yet. The routes in progress: the R₂ phase (`ph2r2/`, pair correlation with

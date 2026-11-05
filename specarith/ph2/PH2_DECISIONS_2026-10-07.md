@@ -2711,3 +2711,18 @@ Before the run, no data: use PARI to compute the root numbers (or central vanish
 L16 candidate (recorded only): where splitting starts. No prime < 41 splits for −163 (x² + x + 41), none < 17 for −67, none < 11 for −43, none < 5 for −19. Define a covariate from field arithmetic alone (the first split prime, or Σ log p/p over small split primes). Any test on the 18 fields already read is post-hoc, so record it now and keep it for a fresh field set.
 Diff guard, defined: before a new code hash is accepted, show the diff from the pinned commit to the new commit across all hashed files. Confirm it is exactly the intended lines, with nothing uncommitted, and quote it in the correction record. Both old and new hashes stay accepted. If your reading differs, quote it back.
 §3(e): apply my previous ruling (the two h = 1 references differ in level and slope, plus the SE of the slope difference) if you haven’t already.
+
+### L18b accepted; desk magnitudes and lattice scale; lattice-scale test; RQ1 K/√X table; −163 vs k* (2026-11-05; Will, verbatim)
+L18b: accepted. Six cells CROSS-TERM. The sum agrees with (★), slightly above the N value in two cells (+0.007, +0.010); report it as near-agreement. Root numbers and the mirror candidate are excluded.
+Desk first, no data:
+(a) Magnitude estimates for the two named cross-term candidates. Chebyshev diagonal: Σχ′(p)/N from your counts. Prime squares: E|Σ_{p≤√X} λ_{2k}(𝔭)|²/N for k ≠ 0, expected about π(√X)/N, roughly 10⁻⁵. If both are far below the measured 0.04–0.05, record both as too small.
+(b) Derive the lattice angular scale k*(X, D) at which sectors resolve individual lattice lines, including the covolume √|D|/2, the units w and the mirror.
+(c) Confirm K = N^(1−β) and tabulate K/k* for every L18/L18b cell.
+(d) Check Rudnick–Waxman's stated range of validity in K relative to √X.
+Lattice-scale test (descriptive, signatures committed before computing, cost first):
+(a) Scaling collapse: D′ = 5, X prefixes 2·10⁹, 6.3·10⁹ and 2·10¹⁰ × β 0.40, 0.45, 0.50 and 0.55. Lattice prediction: the cross term (e_diff) collapses onto one curve against K/k*, and is about 0 for K ≪ k*.
+(b) Harmonic-resolved cross term: c(k) = Re mean(S_k S̄_k^χ′)/N in bins of k/k*. Lattice prediction: it rises around k ~ k* and is about 0 well below.
+(c) Onset order across fields follows k*(D).
+Before computing, state what a zero-correlation (lower-order L-function) cross term would predict for (a)–(c) instead.
+RQ1, recorded only: tabulate K/√X (and K/k* once derived) for every RQ1 and RQ1-c verdict cell. Note any cell at or beyond the lattice scale. No relabelling.
+L16 / −163: the excess −163 and −67 carry in the sum stays recorded under the split-start candidate, kept for a fresh field set. Also note −163 against k*(D).

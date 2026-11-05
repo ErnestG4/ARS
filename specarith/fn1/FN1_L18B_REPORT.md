@@ -1,5 +1,9 @@
 # L18b report: the character-projection excess is a cross term
 
+**Accepted (Will, 2026-11-05):** six cells CROSS-TERM. The sum is in near-agreement with (★): slightly above the N
+value in two cells (e_sum +0.007 at D′ 17, β 0.45; +0.010 at D′ 17, β 0.40). Root numbers and the mirror candidate
+are excluded.
+
 **Lead:** L18 / L18b (`OPEN_LEADS.md`). Brief (Will, 2026-11-04) filed verbatim in `ph2/PH2_DECISIONS_2026-10-07.md`.
 Descriptive lead run, not a sealed test.
 
@@ -43,7 +47,8 @@ e_sum + e_diff, and the minus half's is e_sum − e_diff.
 - **All six cells read CROSS-TERM.** The minus half is below both (★) values in 8 of 9 fields in every cell, while the
   plus half is above both in 8–9.
 - The excess lives in the difference: e_diff is +0.039 to +0.054, about the size of the L18 excess.
-- **The sum stays on (★).** e_sum is −0.013 to +0.010. sum/2 lies between (★)'s X and N values in every cell (above X
+- **The sum is in near-agreement with (★).** e_sum is −0.013 to +0.010 (above the N value in two cells: +0.007,
+  +0.010). sum/2 lies between (★)'s X and N values in every cell (above X
   by +0.009 to +0.031, within ±0.013 of N).
 - So the twisted family's own variance agrees with (★), conductor C + 2 log D′ included. The excess at β 0.45 / 0.40
   is the cross term between λ_k and λ_k ⊗ χ′∘N.
