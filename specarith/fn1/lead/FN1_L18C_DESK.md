@@ -1,5 +1,8 @@
 # L18c desk: cross-term magnitudes, the lattice scale k*, K, and Rudnick–Waxman's range
 
+**Accepted (Will, 2026-11-05).** The lattice explanation for L18 is withdrawn: with K = N^β, the cross term appears
+at K ≪ k* and is absent nearest k*. β 0.40 / 0.45 are the coarser windows (fewer sectors), β 0.55 the finer.
+
 **Brief:** Will, 2026-11-05, filed verbatim in `ph2/PH2_DECISIONS_2026-10-07.md`. Desk only.
 - No angle data was read.
 - The numbers come from `lead/fn1_l18c_desk.py` → `lead/FN1_L18C_DESK.json` (sha256 99a74753…).

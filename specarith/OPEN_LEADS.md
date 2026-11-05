@@ -390,6 +390,11 @@ matched-N slices below 10¹¹ give second differences R₁ − 2R₂ + R₃ that
   cell.
 - **OPEN ITEM, β 0.60:** recorded only, no action. Two candidate causes (Will): the SE model breaking down at large
   blocks, and deterministic oscillation between ranges that second differences don't cancel.
+  - **Leading candidate since 2026-11-05 (Will; recorded only, no test): lattice-scale resolution**, replacing those
+    two. β 0.60 is the finest window (most sectors), not a large block.
+  - For ℤ[i] and ℤ[ω], β 0.60 is the only β whose slices reach K/k* ≈ 1 (slice 0 → 8: 1.43 → 0.33 and 1.86 → 0.42).
+  - Caveat: ℤ[√2] by analogy already reaches 0.93–1.33 at β 0.55, where its slices were consistent.
+  - Table in `rq1/L13_REPORT.md`.
 - **§9.G method calibration (done 2026-11-03; 88ec5207; `rq1/L13_REPORT.md`, last section; 160 replicates per case).**
   Estimate ÷ true SE:
   - **A** inflates under smooth angular modulation (ii) at all four cells (1.15–1.69), failing the declared band at 2.
@@ -409,7 +414,7 @@ matched-N slices below 10¹¹ give second differences R₁ − 2R₂ + R₃ that
   - B2: flip factor 1.42 against a slice upper bound of 2.31.
   - P1: 1.12 against 2.31.
   - P4: the ℤ[ω] > ℤ[i] inequality at 10¹⁰ (1.40) and 10¹¹ (1.86), against 2.33.
-- **Still open:** β 0.60 (two candidate causes, recorded); the rest of A's excess; angle–residue coupling in the real
+- **Still open:** β 0.60 (leading candidate: lattice-scale resolution, recorded 2026-11-05; untested); the rest of A's excess; angle–residue coupling in the real
   data.
 
 ## L14 — the four-point factorisation assumption in GEO1's A2 (2026-10-31; recorded only)
@@ -728,6 +733,9 @@ twisted-family, cross-term, neither, a broken mirror identity, anchor mismatch, 
   - the zero-correlation alternative, stated before computing: c > 0 below k_sat = k*/2π and ≈ 0 above k*;
     e_diff decreasing in K/k*; a cutoff (not an onset) following k*(D).
 - **Cost:** price 1.5 core-h, about 1.05 expected; stop at 1.9.
+- **Desk accepted; the lattice explanation for L18 is WITHDRAWN (Will, 2026-11-05, verbatim):** "With K = N^β, the
+  cross term appears at K ≪ k* and is absent nearest k*." Task 2493 is read against the zero-correlation alternative.
+  The lattice signatures stay in the analysis as committed.
 
 ## Status
 L1 and L2 have no theory-fixed prediction yet. The routes in progress: the R₂ phase (`ph2r2/`, pair correlation with

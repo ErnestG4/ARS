@@ -2726,3 +2726,11 @@ Lattice-scale test (descriptive, signatures committed before computing, cost fir
 Before computing, state what a zero-correlation (lower-order L-function) cross term would predict for (a)–(c) instead.
 RQ1, recorded only: tabulate K/√X (and K/k* once derived) for every RQ1 and RQ1-c verdict cell. Note any cell at or beyond the lattice scale. No relabelling.
 L16 / −163: the excess −163 and −67 carry in the sum stays recorded under the split-start candidate, kept for a fresh field set. Also note −163 against k*(D).
+
+### L18c desk accepted; lattice explanation withdrawn; wording fix; read 2493 against zero-correlation; cross-correlation desk; L13 β 0.60 candidate (2026-11-05; Will, verbatim)
+Desk items: accepted (b0676f0e). The lattice explanation for L18 is withdrawn. With K = N^β, the cross term appears at K ≪ k* and is absent nearest k*.
+Correct the wording everywhere it appears in L18, L18b and §3(e): β 0.40/0.45 are the coarser windows (fewer sectors), not "smaller blocks".
+Task 2493: let it finish. Read the scaling and c(k) against the zero-correlation alternative. Report where c(k) is non-zero in units of √N and of k*.
+Desk, after the test: derive the lower-order cross-correlation term between L(s, f_k) and L(s, f_k ⊗ χ′) (Bogomolny–Keating-type arithmetic factor). State its predicted dependence on D′ and β before comparing with the measured roughly 1.4× ratio, constant across D′ = 5, 13 and 17.
+L13 β 0.60, recorded as a candidate: tabulate K/k* for every L13 slice cell at β 0.60 for all three fields (ℤ[√2] by analogy, flagged). If they sit at about 1, record "lattice-scale resolution" as the leading candidate for the β 0.60 noise excess, replacing "SE breakdown at large blocks" and "range-to-range oscillation". No test yet.
+RQ1 table recorded as you have it, with no relabelling. Will does all pushes.

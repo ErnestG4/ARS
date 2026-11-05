@@ -4,6 +4,9 @@
 value in two cells (e_sum +0.007 at D′ 17, β 0.45; +0.010 at D′ 17, β 0.40). Root numbers and the mirror candidate
 are excluded.
 
+**Window convention (Will, 2026-11-05):** K = round(N₁^β), so β 0.40 / 0.45 are the coarser windows (fewer
+sectors: K = 2,906 / 7,873, about N^0.6 and N^0.55 points per window) and β 0.55 the finer (K = 57,801).
+
 **Lead:** L18 / L18b (`OPEN_LEADS.md`). Brief (Will, 2026-11-04) filed verbatim in `ph2/PH2_DECISIONS_2026-10-07.md`.
 Descriptive lead run, not a sealed test.
 

@@ -15,6 +15,9 @@
 - Analysis `results/l18/FN1_L18_ANALYSIS.json` (121a08bf…).
 - Record checker: `verify_fn1_l18.py`.
 
+**Window convention (Will, 2026-11-05):** K = round(N₁^β), so β 0.40 / 0.45 are the coarser windows (fewer
+sectors: K = 2,906 / 7,873, about N^0.6 and N^0.55 points per window) and β 0.55 the finer (K = 57,801).
+
 **Family-wise rate (Will):** 4 cells at p = 0.0195 each; family-wise false-EXCEEDS rate up to about 8%.
 
 **Accepted (Will, 2026-11-04):** the four cells EXCEEDS (9/9, p = 0.0020 each), the D′ = 5 anchor bit for bit, and the

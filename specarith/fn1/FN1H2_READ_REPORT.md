@@ -157,6 +157,9 @@ READ1.json and the pinned simulation only; no data read.
 
 **(b) β 0.45 and 0.40: the half-size sets sit above (★).**
 
+*Window convention (Will, 2026-11-05):* K = round(N₁^β), so β 0.40 / 0.45 are the coarser windows (fewer
+sectors: K = 2,906 / 7,873, about N^0.6 and N^0.55 points per window) and β 0.55 the finer (K = 57,801).
+
 | β | Primary nine minus the h = 1 line (R) | Minus the matched-N line (R) | Mean R: h = 1 full / matched N / h = 2 primary |
 |---|---|---|---|
 | 0.55 | −0.022 | −0.025 | 0.803 / 0.818 / 0.845 |
@@ -190,6 +193,8 @@ READ1.json and the pinned simulation only; no data read.
   slowly than the h = 1 line;
 - so the control correlations of §2 (+0.879, −0.598) are the C-trend of s_j seen through near-functions of C, and
   can't be separated from it on these nine fields.
+
+*Window convention as in §3 (b): β 0.40 / 0.45 coarser windows, β 0.55 finer.*
 
 **(e) Will's post-hoc addition (2026-11-04, verbatim; labelled post hoc).** The "about ⅓" sentence was replaced by Will's second text the same day (verbatim, marked [replacement]); the checks on it follow the quotation.
 

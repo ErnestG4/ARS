@@ -151,6 +151,27 @@ two candidate causes, as Will states them:
 
 No action beyond recording it.
 
+**Leading candidate since 2026-11-05 (Will; recorded only, no test): lattice-scale resolution.** It replaces "the
+SE model breaking down at large blocks" and "deterministic oscillation between ranges", which stay on record as the
+earlier candidates. β 0.60 is the finest window (the most sectors, K = 156,616), not a large block.
+- K/k* for every slice cell (`rq1_l13_kstar.py` → `results/l13/L13_KSTAR.json`, sha256 7eeb6b68…).
+  - k* = 4π√X/(w√|D|) (`fn1/lead/FN1_L18C_DESK.md`); ℤ[√2] by analogy only.
+  - Values at each slice's median norm. The slice boundaries are from li⁻¹, calibrated to X_1 = 10¹⁰, about 0.1%.
+
+| β | K | ℤ[i]: slice 0 → 8 | ℤ[ω]: slice 0 → 8 | ℤ[√2] (analogy): slice 0 → 8 |
+|---|---|---|---|---|
+| 0.40 | 2,906 | 0.027 → 0.006 | 0.035 → 0.008 | 0.067 → 0.015 |
+| 0.45 | 7,873 | 0.072 → 0.016 | 0.094 → 0.021 | 0.182 → 0.041 |
+| 0.55 | 57,801 | 0.529 → 0.120 | 0.688 → 0.156 | 1.334 → 0.303 |
+| **0.60** | **156,616** | **1.434 → 0.326** | **1.863 → 0.423** | **3.614 → 0.821** |
+
+- **For ℤ[i] and ℤ[ω], β 0.60 is the only β whose slices reach K/k* ≈ 1.** The early slices are at or above it
+  (1.4 / 1.9 at slice 0; 1.0 / 1.3 at slice 0's outer norm). The late slices are at about a third.
+- **Why this could look like noise:** the slices straddle the lattice scale, so a resolution effect would differ from
+  slice to slice and inflate the second-difference estimate.
+- **Caveat:** ℤ[√2] by analogy already reaches 0.93–1.33 at β 0.55 (slices 0–1), where its slices agreed with the SE
+  model. Either the analogy k* is not the right scale for the real field, or the candidate does not fit ℤ[√2].
+
 ## §9.G method calibration: A, B and slices on planted witnesses (Will, 2026-11-03; descriptive)
 
 Method, cost and failure rule committed before running (88ec5207, `rq1_l13_calib.py`). Run on spot in specarith-filler
