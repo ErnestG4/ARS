@@ -72,17 +72,18 @@ This is a sketch at the level of the BK heuristic and the ratios conjecture, not
 
 ## 4. Comparison with the measured cross term (written after §1–§3 were committed, af0d3c85)
 
-**Measured** (L18b; e_diff = mean over the nine fields; ρ = e_diff/ΔR★_N):
+**Measured** (L18b; e_diff = mean over the nine fields; ρ = e_diff/ΔR★_N). The BK column is the field mean of
+2(n⁺ − n⁻)/N from the L18b counts (per field −3.6·10⁻⁵ to +1.0·10⁻⁵; the same at every β):
 
 | D′, β | e_diff | ΔR★_N | ρ | ΔR⁺/ΔR★_N | ΔR⁻/ΔR★_N | BK prediction 2(n⁺ − n⁻)/N |
 |---|---|---|---|---|---|---|
-| 5, 0.45 | +0.045 | +0.085 | 0.53 | 1.44 | 0.38 | about −2·10⁻⁵ |
-| 5, 0.40 | +0.039 | +0.088 | 0.44 | 1.29 | 0.41 | about −2·10⁻⁵ |
-| 13, 0.45 | +0.043 | +0.109 | 0.40 | 1.41 | 0.61 | about −2·10⁻⁵ |
-| 13, 0.40 | +0.049 | +0.124 | 0.40 | 1.37 | 0.58 | about −2·10⁻⁵ |
-| 17, 0.45 | +0.043 | +0.113 | 0.38 | 1.44 | 0.68 | about −1·10⁻⁵ |
-| 17, 0.40 | +0.054 | +0.132 | 0.41 | 1.48 | 0.66 | about −1·10⁻⁵ |
-| 5 / 13 / 17, 0.55 | +0.001 / +0.003 / +0.001 | +0.044–0.048 | 0.01–0.06 | 0.88–1.01 | 0.83–0.97 | about −1 to −2·10⁻⁵ |
+| 5, 0.45 | +0.045 | +0.085 | 0.53 | 1.44 | 0.38 | −2.0·10⁻⁵ |
+| 5, 0.40 | +0.039 | +0.088 | 0.44 | 1.29 | 0.41 | −2.0·10⁻⁵ |
+| 13, 0.45 | +0.043 | +0.109 | 0.40 | 1.41 | 0.61 | −1.7·10⁻⁵ |
+| 13, 0.40 | +0.049 | +0.124 | 0.40 | 1.37 | 0.58 | −1.7·10⁻⁵ |
+| 17, 0.45 | +0.043 | +0.113 | 0.38 | 1.44 | 0.68 | −1.5·10⁻⁵ |
+| 17, 0.40 | +0.054 | +0.132 | 0.41 | 1.48 | 0.66 | −1.5·10⁻⁵ |
+| 5 / 13 / 17, 0.55 | +0.001 / +0.003 / +0.001 | +0.044–0.048 | 0.01–0.06 | 0.88–1.01 | 0.83–0.97 | −2.0 / −1.7 / −1.5·10⁻⁵ |
 
 **Prediction by prediction:**
 - **Magnitude:** predicted about 2–4·10⁻⁵; measured +0.039 to +0.054. About 10³ times too small.
