@@ -575,7 +575,8 @@ runs and rulings follow below in order.
 - **Status:** the measured cross term is inconsistent with the derivation's independence assumption at this order;
   the source isn't identified.
 - **Does not affect:** the sealed FN1-h2 CONDUCTOR read, which is at β 0.55, where ρ → 0.
-- **Next:** L18e (D′ discriminator: does the crossing stay at about 0.12 k* or move about ∝ 1/D′?).
+- **L18e (D′ discriminator):** UNDETERMINED as committed. Post hoc, the end of the positive part moves from about
+  0.1 k* (D′ 5) to about 0.032 k* (13, 17), roughly ∝ 1/D′.
 
 **Will (verbatim, 2026-11-04).** "Lead L18, character-projection excess at β 0.45/0.40. Record it. Then a confirmatory
 descriptive run on h = 1, fresh characters only, all committed before computing: (a) D′ = 13 and D′ = 17 (both ≡ 1 mod
@@ -815,6 +816,14 @@ twisted-family, cross-term, neither, a broken mirror identity, anchor mismatch, 
 - **Reading,** on the median over fields of x_c(D′)/x_c(5): UNTWISTED iff it is in [0.67, 1.5]; BETWEEN-CONDUCTORS
   iff it is in [0.256, 0.577] (13) or [0.196, 0.441] (17); else NEITHER.
 - **Cost:** price 0.5 core-h, about 0.3 expected; stop at 0.63.
+- **Result** (pueue 2704; 0.51 core-h; report `fn1/FN1_L18E_REPORT.md`):
+  - **Anchor:** D′ = 5 equals L18c bit for bit.
+  - **Readings as committed: UNDETERMINED** for D′ = 13 and 17. The crossing estimator found too few fields (3 and
+    4 of 9): the strong negative bin present for D′ = 5 at [0.1, 0.178)·k* is weak and spread for the larger D′.
+  - **Post hoc (labelled):** pooled over fields, the positive region ends at about 0.1 k* (D′ 5) and about 0.032 k*
+    (13 and 17). The ratio 0.32 is near between-conductors (0.29–0.38) and far from untwisted (1). The negative lobe
+    is placed inconsistently.
+  - A re-test keyed on the end of the positive region, with finer bins over 0.01–0.1 k*, is Will's call.
 
 ## Status
 L1 and L2 have no theory-fixed prediction yet. The routes in progress: the R₂ phase (`ph2r2/`, pair correlation with
