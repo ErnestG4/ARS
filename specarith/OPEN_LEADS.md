@@ -395,6 +395,14 @@ matched-N slices below 10¹¹ give second differences R₁ − 2R₂ + R₃ that
   - For ℤ[i] and ℤ[ω], β 0.60 is the only β whose slices reach K/k* ≈ 1 (slice 0 → 8: 1.43 → 0.33 and 1.86 → 0.42).
   - Caveat: ℤ[√2] by analogy already reaches 0.93–1.33 at β 0.55, where its slices were consistent.
   - Table in `rq1/L13_REPORT.md`.
+  - **β-grid test, committed before computing (Will, 2026-11-05):** ℤ[i] slices at β 0.55 / 0.5625 / 0.575 / 0.5875 /
+    0.60 (`rq1/rq1_l13_betagrid.py`; anchor: β 0.55 and 0.60 slice R equal L13_SLICES bit for bit).
+    - K/k* at slice 0's median norm: 0.53 / 0.68 / 0.87 / 1.12 / 1.43.
+    - LATTICE-SWITCH iff the readings go consistent → above at a β whose slice-0 K/k* is in [0.7, 1.5], monotone;
+      NOT-LATTICE if "above" first appears below 0.7 or the readings are not monotone.
+    - Low power disclosed: nine slices, so "above" needs empirical/model ≳ 1.5–2.
+    - Counter-evidence recorded (Will): ℤ[√2]'s β 0.55 slices are consistent at analogy K/k* 0.93–1.33.
+    - Price 0.35 core-h; runs after L18e.
 - **§9.G method calibration (done 2026-11-03; 88ec5207; `rq1/L13_REPORT.md`, last section; 160 replicates per case).**
   Estimate ÷ true SE:
   - **A** inflates under smooth angular modulation (ii) at all four cells (1.15–1.69), failing the declared band at 2.
@@ -538,6 +546,36 @@ and rederive the C_F term for h > 1."
 data computed and no design.
 
 ## L18 — character-projection excess at β 0.45 / 0.40 (FN1-h2 read, 2026-11-04; seen data, then a confirmatory descriptive run)
+
+**Characterised open lead (summary, 2026-11-05; Will's brief: "write it up as a characterised open lead").** Details,
+runs and rulings follow below in order.
+- **Phenomenon.**
+  - Projecting the h = 1 angle sets by a real character χ′ = (D′/·) (D′ = 5, 13, 17) splits them into halves whose
+    R differ.
+  - Relative to the full-set reference, **the halves shift by ΔR★_N·(1 ± ρ)**. ΔR★_N is (★)'s "runs in N" value for
+    a χ′-thinned set, ½[R★(C) + R★(C + 2 log D′)] − R★(C).
+  - **ρ ≈ 0.4 in the coarse windows** (β 0.40 / 0.45; ρ = 0.38–0.53, stable across D′) and **ρ → 0 past saturation**
+    (β 0.55: 0.01–0.06).
+  - The sum of the halves agrees with (★) (near-agreement, e_sum −0.013 to +0.010). The excess is the cross term
+    ΔR⁺ − ΔR⁻.
+- **Where it lives in frequency.**
+  - c(k) = S_k S_k^χ′/N is positive up to about 0.03–0.1 k*, changes sign at about 0.12 k* (0.75 k_sat), has a
+    compensating negative lobe over [0.1, 0.3)·k*, and is about 0 above k*.
+  - **The crossing is tied to k* = 4π√X/(w√|D|)** (stable in k* units across nine fields and three X; it spreads 5×
+    in √N units).
+  - The lobe is forced by R⁺ − R⁻ → 0 past saturation (sum rule, recorded). **The open item is only the positive
+    low-k part.**
+- **Three named mechanisms excluded:**
+  1. **Chebyshev-type diagonal:** |Σχ′|/N ≤ 1.8·10⁻⁵, 3,000× too small.
+  2. **Prime squares:** π(√X)/N = 1.5·10⁻⁵, 3,000× too small.
+  3. **Bogomolny–Keating cross-correlation at this order:** it reduces to the Chebyshev diagonal; wrong magnitude,
+     sign, β and D′ dependence.
+  - Also excluded: root numbers (W = +1 throughout) and the mirror (an exact identity, checked).
+  - Withdrawn: the lattice explanation (the cross term is at K ≪ k*).
+- **Status:** the measured cross term is inconsistent with the derivation's independence assumption at this order;
+  the source isn't identified.
+- **Does not affect:** the sealed FN1-h2 CONDUCTOR read, which is at β 0.55, where ρ → 0.
+- **Next:** L18e (D′ discriminator: does the crossing stay at about 0.12 k* or move about ∝ 1/D′?).
 
 **Will (verbatim, 2026-11-04).** "Lead L18, character-projection excess at β 0.45/0.40. Record it. Then a confirmatory
 descriptive run on h = 1, fresh characters only, all committed before computing: (a) D′ = 13 and D′ = 17 (both ≡ 1 mod
