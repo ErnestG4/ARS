@@ -1,0 +1,30 @@
+{
+ "all_ok": true,
+ "anchor": {
+  "ok": true
+ },
+ "between": {
+  "ok": true,
+  "reading": {
+   "13": "BETWEEN-CONDUCTORS",
+   "17": "BETWEEN-CONDUCTORS"
+  }
+ },
+ "stopped": {
+  "ok": true
+ },
+ "undetermined": {
+  "ok": true,
+  "reading": {
+   "13": "UNDETERMINED (fewer than 7 fields with both crossings)",
+   "17": "UNTWISTED"
+  }
+ },
+ "untwisted": {
+  "ok": true,
+  "reading": {
+   "13": "UNTWISTED",
+   "17": "UNTWISTED"
+  }
+ }
+}

@@ -2734,3 +2734,14 @@ Task 2493: let it finish. Read the scaling and c(k) against the zero-correlation
 Desk, after the test: derive the lower-order cross-correlation term between L(s, f_k) and L(s, f_k ⊗ χ′) (Bogomolny–Keating-type arithmetic factor). State its predicted dependence on D′ and β before comparing with the measured roughly 1.4× ratio, constant across D′ = 5, 13 and 17.
 L13 β 0.60, recorded as a candidate: tabulate K/k* for every L13 slice cell at β 0.60 for all three fields (ℤ[√2] by analogy, flagged). If they sit at about 1, record "lattice-scale resolution" as the leading candidate for the β 0.60 noise excess, replacing "SE breakdown at large blocks" and "range-to-range oscillation". No test yet.
 RQ1 table recorded as you have it, with no relabelling. Will does all pushes.
+
+### L18c accepted; wording; sum-rule check; D′ discriminator; L13 β grid; L18 write-up (2026-11-05; Will, verbatim)
+L18c: accepted. (a) ZERO-CORRELATION shape, (b) MIXED, (c) failed as designed, with the c(k) profile as the usable result. The Bogomolny–Keating cross term is excluded at this order.
+Wording: replace "Hardy–Littlewood independence fails" with "inconsistent with the derivation's independence assumption at this order; the source isn't identified."
+Sum-rule check (from existing c(k), no new compute): compute Σ_k c(k) over all k with flat weights, per field and X. If it's about 0 within SE, record the negative lobe as forced by R⁺ − R⁻ → 0 past saturation. The open item is then only the positive low-k part.
+D′ discriminator (descriptive, signatures committed before computing, cost first; can run now): harmonic-resolved c(k) for D′ = 13 and 17 on the existing L18/L18b sets at X*.
+Untwisted-structure prediction: the crossing stays at about 0.12 k* for every D′.
+Between-conductors prediction: the crossing moves down about ∝ 1/D′.
+Use coarser bins than L18c(c) so single bins don't decide the crossing.
+L13 β 0.60 (descriptive, after 3): ℤ[i] slices on a β grid of 0.55, 0.5625, 0.575, 0.5875 and 0.60. Lattice prediction: the excess switches on as K/k* crosses about 1. Record ℤ[√2]'s consistent β 0.55 slices at K/k* ≈ 1 as the counter-evidence.
+OPEN_LEADS L18: write it up as a characterised open lead, using the constraints in the format CC wrote (halves shift by ΔR★_N(1 ± ρ), with ρ ≈ 0.4 in the coarse windows and → 0 past saturation; crossing tied to k*; three named mechanisms excluded).

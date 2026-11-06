@@ -751,8 +751,32 @@ twisted-family, cross-term, neither, a broken mirror identity, anchor mismatch, 
   - Predicted: about 2–4·10⁻⁵, negative, flat in β, no tie to ΔR★.
   - Measured: +0.04–0.05, positive, β-dependent, and ρ = e_diff/ΔR★_N = 0.38–0.53 stable across D′ (the "1.4×").
   - **Excluded at this order.** The open constraint is R^± − R_ref ≈ ΔR★_N(1 ± ρ), ρ ≈ 0.4 in the coarse windows and
-    → 0 past saturation; the failing assumption is HL independence of a prime's χ′ class from the angular pair
-    structure.
+    → 0 past saturation. The measured cross term is inconsistent with the derivation's independence assumption at
+    this order; the source isn't identified.
+- **L18c accepted (Will, 2026-11-05):** (a) ZERO-CORRELATION shape, (b) MIXED, (c) failed as designed, with the c(k)
+  profile as the usable result. The BK cross term is excluded at this order.
+- **Sum-rule check** (`fn1/lead/fn1_l18c_sumrule.py` → `fn1/results/l18c/FN1_L18C_SUMRULE.json`; from the existing
+  binned c(k), no new compute):
+  - Σ_k c(k), flat weights over k = 1 … 4·10⁶, is within 2 SE of 0 in 26 of 27 field × X cells (max |z| 2.15).
+  - **Power caveat:** the flat sum's SE (about 1,800, from 4·10⁶ terms of per-k noise about 0.9) exceeds the
+    positive low-k part it would have to cancel (+200 to +960, at most 0.53 SE). So the flat sum cannot by itself
+    tell compensation from no compensation.
+  - The sharp form is the window-weighted one: e_diff at β 0.55 (K/k* 0.17–0.83) is +0.001 ± 0.004, against +0.04
+    in the coarse windows. The low-k part is cancelled to about 10% by K ≈ k*.
+  - **Recorded (Will's rule):** the negative lobe is forced by R⁺ − R⁻ → 0 past saturation. The open item is only
+    the positive low-k part.
+
+### L18e — D′ discriminator (design committed before computing; Will, 2026-11-05)
+- **What:** harmonic-resolved c(k) for D′ = 5, 13, 17 on the h = 1 sets at X* (`fn1/fn1_l18e_run.py`; analysis
+  `fn1/lead/fn1_l18e_analyse.py`; selftest passes every branch).
+- **Anchor:** D′ = 5 must reproduce L18c's k/k* bins bit for bit.
+- **Predictions (Will, verbatim):** "Untwisted-structure prediction: the crossing stays at about 0.12 k* for every
+  D′. Between-conductors prediction: the crossing moves down about ∝ 1/D′."
+- **Estimator:** quarter-decade k/k* bins, coarser than L18c (c). The crossing is the lower edge of the first bin at
+  x ≥ 0.01 with z ≤ −3, after a bin with z ≥ +3.
+- **Reading,** on the median over fields of x_c(D′)/x_c(5): UNTWISTED iff it is in [0.67, 1.5]; BETWEEN-CONDUCTORS
+  iff it is in [0.256, 0.577] (13) or [0.196, 0.441] (17); else NEITHER.
+- **Cost:** price 0.5 core-h, about 0.3 expected; stop at 0.63.
 
 ## Status
 L1 and L2 have no theory-fixed prediction yet. The routes in progress: the R₂ phase (`ph2r2/`, pair correlation with

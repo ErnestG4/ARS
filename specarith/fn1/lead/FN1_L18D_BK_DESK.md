@@ -103,8 +103,9 @@ diagonal and prime squares (L18c desk (a)), which it contains.
   in the coarse windows, ρ → 0 past saturation, and e_sum ≈ 0.
 - **Equivalently:** Re⟨S_k S̄_k^χ′⟩ is positive at k ≲ 0.1 k*, and its window average is about 0.4 of the
   twisted-minus-base rigidity difference that (★) assigns through the conductor C + 2 log D′.
-- **The HL assumption that fails** is the one that killed the off-diagonal term in §2 (ii): that a prime's residue
-  class mod D′ (through χ′(N𝔭)) is independent of the angular pair structure around it. The measured positive
-  correlation means the + half (primes splitting further in K(√D′)) carries more coarse-scale angular rigidity
-  structure than the − half, by an amount tied to the twisted conductor.
-- A derivation that does not assume that independence is not attempted here.
+- **The measured cross term is inconsistent with the derivation's independence assumption at this order; the source
+  isn't identified** (wording: Will, 2026-11-05). The assumption is the one used in §2 (ii): that a prime's residue
+  class mod D′ (through χ′(N𝔭)) is independent of the angular pair structure around it.
+- Descriptively, the + half (primes splitting further in K(√D′)) carries more coarse-scale angular rigidity structure
+  than the − half, by an amount tied to the twisted conductor.
+- A derivation without that assumption is not attempted here.
