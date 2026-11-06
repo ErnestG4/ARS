@@ -882,6 +882,10 @@ twisted-family, cross-term, neither, a broken mirror identity, anchor mismatch, 
   - P(correct) is 0.92–0.999 with a negative lobe present, and 0.87–0.94 without one;
   - misreading as the other signature: up to 3% (a between-conductors truth with no lobe).
 - **Cost:** price 0.55 core-h (L18e measured 0.51 for the same work); stop at 0.69.
+- **Result (pueue 2802): STOPPED by its cost rule after one field** (−7: 335 CPU-s, projected 0.84 core-h > 0.69).
+  No reading. The stopped record is unopened on spot (sha256 05d47895…), so D′ = 29 / 41 remain unviewed. The price
+  was mine and was low (−7 took +50% over L18e; the cause is not identified). Relaunching at a new price is Will's
+  call. `fn1/FN1_L18F_REPORT.md`.
 
 ## Status
 L1 and L2 have no theory-fixed prediction yet. The routes in progress: the R₂ phase (`ph2r2/`, pair correlation with
