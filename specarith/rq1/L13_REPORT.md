@@ -172,6 +172,44 @@ earlier candidates. β 0.60 is the finest window (the most sectors, K = 156,616)
 - **Caveat:** ℤ[√2] by analogy already reaches 0.93–1.33 at β 0.55 (slices 0–1), where its slices agreed with the SE
   model. Either the analogy k* is not the right scale for the real field, or the candidate does not fit ℤ[√2].
 
+### β-grid test (Will, 2026-11-05; descriptive; committed before computing, 671f2316; launcher committed before the run)
+
+- **Run:** `rq1_l13_betagrid.py` on ℤ[i]. The nine L13 slices at β 0.55 / 0.5625 / 0.575 / 0.5875 / 0.60, with
+  rq1_l13_slices' functions unchanged.
+- **Record and cost:** `results/l13_grid/L13_BETAGRID.json`, sha256
+  90cbb18e382e9793941fcce0775b81a342bed5a15f39eebdeebce73e6c792787; pueue task 2718, rc 0, 882 CPU-s (0.25 core-h,
+  0.83× its model).
+- **Anchor:** the β 0.55 and 0.60 slice R equal L13_SLICES bit for bit. Checker: `verify_rq1_l13_betagrid.py`.
+
+| β | K | K/k* at slice 0 (median norm) | over slices 0–8 | empirical / model | model / empirical [90%] | Reading |
+|---|---|---|---|---|---|---|
+| 0.55 | 57,801 | 0.53 | 0.12–0.53 | 1.05 | 0.95 [0.43, 1.47] | consistent |
+| 0.5625 | 74,158 | 0.68 | 0.15–0.68 | 1.12 | 0.90 [0.41, 1.39] | consistent |
+| 0.575 | 95,145 | 0.87 | 0.20–0.87 | 2.06 | 0.49 [0.22, 0.75] | above |
+| 0.5875 | 122,070 | 1.12 | 0.25–1.12 | 1.67 | 0.60 [0.27, 0.93] | above |
+| 0.60 | 156,616 | 1.43 | 0.33–1.43 | 2.04 | 0.49 [0.22, 0.76] | above |
+
+**Reading as committed:** **LATTICE-SWITCH**.
+- The readings go consistent → above at β_on = 0.575, monotone, with K/k* = 0.87 at slice 0 (inside [0.7, 1.5]).
+- The step is sharp: empirical/model goes from about 1.1 to about 2.0 between K/k* 0.68 and 0.87, not a gradual rise.
+
+**Cautions (stated with the design or recorded now):**
+- Nine slices give wide intervals.
+- Neighbouring β share the same slices, so the five readings are not independent.
+- The switch is located only to between β 0.5625 and 0.575.
+
+**Descriptive, post hoc:**
+- At β ≥ 0.575 the second difference over slices 0–2 carries 74–78% of Σd², so the excess sits in the early slices,
+  where K/k* is largest.
+- The most displaced is slice 1. At β 0.575, R₁ = 0.8425 lies about +0.03 above the line through its neighbours,
+  against a drift of about −0.006 per slice. Slice 0, the most resolved, is displaced less.
+- That localisation fits an effect confined to the slices nearest the lattice scale, but it is not exactly the
+  slice-0-first pattern a simple resolution threshold would give.
+
+**Counter-evidence (Will):** ℤ[√2]'s β 0.55 slices read "consistent" (model/empirical 1.94) at analogy K/k* 0.93–1.33
+(slices 0–1). Either the analogy k* is the wrong scale for the real field, or the candidate does not cover ℤ[√2].
+**No relabelling** of RQ1, RQ1-c or L13.
+
 ## §9.G method calibration: A, B and slices on planted witnesses (Will, 2026-11-03; descriptive)
 
 Method, cost and failure rule committed before running (88ec5207, `rq1_l13_calib.py`). Run on spot in specarith-filler

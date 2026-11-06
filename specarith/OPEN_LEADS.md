@@ -403,6 +403,14 @@ matched-N slices below 10¹¹ give second differences R₁ − 2R₂ + R₃ that
     - Low power disclosed: nine slices, so "above" needs empirical/model ≳ 1.5–2.
     - Counter-evidence recorded (Will): ℤ[√2]'s β 0.55 slices are consistent at analogy K/k* 0.93–1.33.
     - Price 0.35 core-h; runs after L18e.
+    - **Result (pueue 2718; 0.25 core-h): LATTICE-SWITCH as committed.**
+      - Readings consistent / consistent / above / above / above; empirical/model 1.05 / 1.12 / 2.06 / 1.67 / 2.04.
+      - The switch is at β 0.575, where K/k* at slice 0 is 0.87, monotone.
+      - Post hoc: slices 0–2 carry 74–78% of Σd² at β ≥ 0.575 (early slices, largest K/k*); slice 1 is the most
+        displaced.
+      - Cautions: nine slices; correlated neighbouring β.
+      - Counter-evidence: ℤ[√2] consistent at β 0.55, analogy K/k* 0.93–1.33.
+      - `rq1/L13_REPORT.md`.
 - **§9.G method calibration (done 2026-11-03; 88ec5207; `rq1/L13_REPORT.md`, last section; 160 replicates per case).**
   Estimate ÷ true SE:
   - **A** inflates under smooth angular modulation (ii) at all four cells (1.15–1.69), failing the declared band at 2.
