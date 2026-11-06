@@ -28,6 +28,8 @@ Each lead says what it is, why it is only a lead, and what would settle it.
      durations or frame counts.
    - The onsets alternate at the microsecond level (≤ 18 µs). That alternation appears in sessions with and without
      the 11 units.
+   - Recorded (Will 2026-11-05): “stimulus tables ruled out; unit-level alternation (e.g. adaptation) remains,
+     untested, fresh data only.”
    - *Why it stays open.* No successor is read on these data. Any F4 successor is sealed for fresh data only (Will).
 5. **The F4 confound arms R2/R4 refuse about half their replicates by construction** (H1_MECH_REPORT.md III.4).
    - `gen.span_gamma` draws a fixed count from t0, so the train overruns the epoch about half the time, and λ̂_LOO's

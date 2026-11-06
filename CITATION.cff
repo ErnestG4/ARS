@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite as below."
-title: "ARSv2 — the Arithmetic Resonance Spectrometer rebuilt around the structure factor, with sealed re-reads of legacy claims"
+title: "ARS — Arithmetic Resonance Spectrograph"
 abstract: >
-  ARSv2 is the greenfield successor to the Arithmetic Resonance Spectrometer
+  ARSv2 is the greenfield successor to the Arithmetic Resonance Spectrograph
   (ARS). The legacy instrument's frequency axis collapsed to one point: every
   Farey band read the same globally normalised spacing histogram. ARSv2
   rebuilds the instrument around the object a phase-locking bank actually

@@ -867,3 +867,18 @@ Filed verbatim:
 - The read report states the seal commit and its git date, and the block height and date of the external timestamp.
 - Earlier H1 reads (A0, A0b, A1, A2) carry the disclosure above: `reread/REREAD_FINDINGS.md`, `OPEN_LEADS.md` item 3,
   `ZENODO_RECORD_NOTES.md`.
+
+## 2026-11-05: Zenodo version, title, licence headers (Will)
+- **Zenodo.** ARSv2 goes in as a new version of the legacy ARS record (concept 10.5281/zenodo.23074108), published
+  after the merger.
+  - The record is linked through the Zenodo GitHub integration. Exactly one GitHub release is made, after the merger,
+    with `.zenodo.json` final on `main`. Will checks the integration toggle first.
+  - The version notes state that v1 results are provenance, not v2 passes.
+- **Title** (the legacy record's, exactly): “ARS — Arithmetic Resonance Spectrograph”. Licence `AGPL-3.0-or-later`
+  (Zenodo `agpl-3.0-or-later`), creator `combust`, in `.zenodo.json`, `CITATION.cff` and the README. LICENSE kept
+  (9a86f64).
+- **SPDX headers.** Never on sealed or hashed files (a header changes the hash). Add
+  `SPDX-License-Identifier: AGPL-3.0-or-later` to new files and to non-hashed files from now on.
+- **Product names.** Word-level mentions in non-sealed, non-record files are reworded ("what the monitor watches";
+  a generic trailer regex). Path and tmux strings stay in logs, records and sealed files. The merger session may
+  rewrite non-sealed, non-record files only.

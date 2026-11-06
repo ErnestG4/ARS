@@ -1,6 +1,6 @@
-# ARSv2
+# ARS — Arithmetic Resonance Spectrograph
 
-Greenfield successor to the Arithmetic Resonance Spectrometer (ARS).
+ARSv2: the greenfield successor to the original ARS line.
 
 The legacy instrument's frequency axis collapsed to one point: every Farey band read the same globally
 normalised spacing histogram. ARSv2 rebuilds the instrument around the object a phase-locking bank actually

@@ -1,5 +1,6 @@
 #!/bin/bash
-# H1 mech M4: event stream for Claude's Monitor (runs/MECH_MONITOR_M4.md §3). Read-only. One stdout line per event:
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# H1 mech M4: event stream for the monitor (runs/MECH_MONITOR_M4.md §3). Read-only. One stdout line per event:
 # a STOP record, an exit/stop/error line in a blocks or first-wave log, a sync failure, a launcher gone, a stall
 # (no new workstation chunk for 30 min while its launcher runs), char unreachable for 15 min. State lives in $S so
 # a re-armed watch reports only new events.

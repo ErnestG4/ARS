@@ -162,9 +162,16 @@ What this finds:
   2–3 null SDs of an unordered sequence.
 - **The start times alternate at the microsecond level.** The start-to-start intervals take two values, 3.0025 and
   3.0026 s. Their alternating component is up to 10 null SDs, with an amplitude of at most 18 µs.
-  - It appears in sessions with and without F4 units, in similar proportions.
+  - **Confirmed in the sessions with no F4 units (Will 2026-11-05).** Every one of the 12 sessions has the same two
+    interval values, 3.0025 and 3.0026 s.
+    - Without F4 units: 10 of 21 blocks are above 3 null SDs, the largest 10.3 SDs (17 µs, 755434585 block 7).
+    - With F4 units: 9 of 15 blocks, the largest 10.3 SDs (18 µs, 791319847 block 7).
+    - Two blocks of 732592105 each hold one 3.0192 s interval (181 frames). That inflates their amplitude figure
+      (87 and 148 µs), though they alternate at only 1.0 SD.
   - Method note: for independent jitter on onset times, the interval series has r1 = −0.5 exactly.
 - Not interpreted.
+- **Recorded (Will 2026-11-05):** “stimulus tables ruled out; unit-level alternation (e.g. adaptation) remains,
+  untested, fresh data only.”
 
 **(b) The two units in both lists: not comparable (Will 2026-11-05).**
 - F2 peaks are in unfolded coordinates (cycles per mean spacing).

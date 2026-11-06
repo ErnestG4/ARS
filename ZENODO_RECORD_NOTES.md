@@ -15,6 +15,10 @@ The `notes` field of `.zenodo.json` carries items 1 and 2 verbatim.
    the sources read; the PDFs and their extracted text are git-ignored.
 
 **Will's rulings (2026-11-05).**
+- **Title:** the legacy record's, exactly: “ARS — Arithmetic Resonance Spectrograph” (em dash U+2014, as served by the Zenodo API for 23322177). It is
+  used in `.zenodo.json`, `CITATION.cff` and the README.
+- **Release:** exactly one GitHub release, after the merger, with `.zenodo.json` final on `main`. Will checks the
+  Zenodo integration toggle first.
 - **A new version of the legacy ARS record**, published after the merger. The version notes (`.zenodo.json` `notes`,
   first sentence) state that v1 results are provenance, not v2 passes.
 - **LICENSE kept** (9a86f64).
@@ -42,6 +46,4 @@ The `notes` field of `.zenodo.json` carries items 1 and 2 verbatim.
 `LICENSE`) have 0 matches. The tracked-file result is in `runs/PREPUSH_GREP_2026-11-05.md`.
 
 **Open for Will.**
-- **The title** reads "Spectrometer", as ARSv2's README does. The legacy record and repo say "ARS — Arithmetic
-  Resonance *Spectrograph*". A new version under the same concept shows the latest title, so the choice is Will's.
 - **Title and description:** Will's wording.

@@ -1,7 +1,7 @@
 # H1 mech M4 production: monitoring plan
 
 Written 2026-11-01, before launch. The run follows H1_MECH_RULE "Correction M4"; this file says how it is watched,
-what stops it, and what Claude does about each event. Nothing here changes a hashed file.
+what stops it, and what the monitor does about each event. Nothing here changes a hashed file.
 
 ## 1. Shape of the run
 - **Work:** about 870 workstation-equivalent CPU-h: F4 828 (first-wave projection) plus about 41 for the remaining
@@ -22,7 +22,7 @@ what stops it, and what Claude does about each event. Nothing here changes a has
 ## 2. Guards in the code (no one has to watch for these)
 - **Cost stop.** Each worker compares measured time with its own job's model at the first chunk per worker of every
   run and at 25%, 50% and 75% of its share of each block. Above 1.25x it writes `chunks/STOP_<machine>_<block>.json`,
-  cancels that block's pending chunks and exits 5. A STOP is never removed by Claude: removing one is Will's decision.
+  cancels that block's pending chunks and exits 5. A STOP is never removed by the monitor: removing one is Will's decision.
 - **Graceful drain.** `touch chunks/DRAIN_<machine>`: in-flight chunks finish (at most one per worker), the worker
   exits 7 and the launcher stops. Delete the file and rerun the same command to resume.
 - **Crash or reboot.** Chunks are written atomically, so a kill loses only in-flight work. Verified chunks are skipped
@@ -30,7 +30,7 @@ what stops it, and what Claude does about each event. Nothing here changes a has
 - **Integrity.** Every chunk is verified against the manifest and the code sha (or the kept pre-M4 F1/F2 sha) when a
   worker starts and when status runs. A chunk that fails verification is not counted and gets recomputed.
 
-## 3. What Claude watches
+## 3. What the monitor watches
 Liveness is read from processes and chunk counts, never from the last line of a log.
 
 | check | how | healthy |
@@ -46,7 +46,7 @@ Liveness is read from processes and chunk counts, never from the last line of a 
 | memory | `free -g` on each machine | no swapping |
 
 **Cadence.**
-- A background Monitor wakes Claude on events: a STOP file appearing, an `exit=` line in any blocks log, a sync failure,
+- A background watch raises an event on: a STOP file appearing, an `exit=` line in any blocks log, a sync failure,
   or chunk count unchanged for 30 min on a machine that should be running.
 - A check-in every 2 h runs the full table above and appends one line per machine to the run log.
 - Will gets a push notification on any STOP, on any machine lost for more than 1 h, and on completion. Otherwise a short

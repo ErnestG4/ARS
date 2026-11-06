@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Task 0b step 1 — list every legacy commit whose message reports a defect.
 
 SELECTION RULE (committed before this script is first run; it decides which commits the sweep examines):
@@ -6,10 +7,10 @@ SELECTION RULE (committed before this script is first run; it decides which comm
    local heads, origin remotes, refs/original, refs/pre-migration, refs/archive, worktree HEADs). The
    repo carries rewritten copies of the same commit (the 2026-06-03 scrub and the 2026-09-21 email
    normalisation), so commits are DEDUPED by (author date, ISO strict) + (message with trailer lines
-   removed: `Co-Authored-By:`, `Claude-Session:` and the Claude Code "Generated with" line). AMENDED 2026-10-16 before any
+   removed: any `Co-Authored-By:` trailer, any `<tool>-Session:` trailer and any "Generated with [tool]" line). AMENDED 2026-10-16 before any
    sweep result existed: the first run keyed on the full message and left 2,876 rows against 1,849
    (date, subject) groups; the duplicates differed only by trailers the rewrite stripped (Co-Authored-By in
-   1,023 groups, Claude-Session in 335 more). With both stripped: 1,852 deduped commits.
+   1,023 groups, the session trailer in 335 more). With both stripped: 1,852 deduped commits.
    Each deduped
    row keeps one canonical hash, preferring in order: reachable from refs/remotes/origin/*, then
    refs/heads/*, then anything else. All other hashes are kept as aliases.
@@ -44,7 +45,9 @@ KEYWORDS = re.compile(
 )
 
 
-TRAILER = re.compile(r"^(Co-Authored-By:.*|Claude-Session:.*|.*Generated with \[Claude Code\].*)$\n?", re.IGNORECASE | re.MULTILINE)
+# Generic since 2026-11-05 (Will): no product name. On all 4,973 legacy commit messages it strips exactly what the
+# 2026-10-16 pattern stripped (1,889 messages; 0 differ), so every dedupe key and the banked step-1 output are unchanged.
+TRAILER = re.compile(r"^(Co-Authored-By:.*|[A-Za-z][\w-]*-Session:.*|.*Generated with \[[^\]]+\].*)$\n?", re.IGNORECASE | re.MULTILINE)
 
 
 def git(*args):
