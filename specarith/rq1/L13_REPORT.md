@@ -243,6 +243,54 @@ k*_ℝ = log(1 + √2)·√(X/2) ≈ 0.623√X.
 - **Readings:** LATTICE / SAME-BETA if the readings are monotone and β_on is in the matching set; else NEITHER.
 - **Power, disclosed:** a 2× excess in σ reads "above" with probability 0.66 at a single β (0.78 at 2.3×).
 - **Cost:** price 0.40 core-h (model 0.38).
+- **Record and cost:** `results/l13_grid_zw/L13_BETAGRID_ZW.json`, sha256
+  e8a8f95b0ceeefbff6fb29d349812308e1aca97660e8f584328dbcdd1910315f; pueue task 2801, rc 0, 863 CPU-s (0.24 core-h,
+  0.63× its model).
+- **Anchor:** β 0.55 slice R equal L13_SLICES_ZW bit for bit. Checker: `verify_rq1_l13_betagrid_zw.py`.
+
+| β | K | K/k*_ω at slice 0 | over slices 0–8 | empirical / model | model / empirical [90%] | Reading |
+|---|---|---|---|---|---|---|
+| 0.5375 | 45,051 | 0.54 | 0.12–0.54 | 0.79 | 1.27 [0.57, 1.97] | consistent |
+| 0.54375 | 51,029 | 0.61 | 0.14–0.61 | 1.13 | 0.89 [0.40, 1.37] | consistent |
+| 0.55 | 57,801 | 0.69 | 0.16–0.69 | 1.03 | 0.97 [0.44, 1.50] | consistent |
+| 0.55625 | 65,470 | 0.78 | 0.18–0.78 | 1.02 | 0.98 [0.44, 1.52] | consistent |
+| 0.5625 | 74,158 | 0.88 | 0.20–0.88 | 0.73 | 1.37 [0.62, 2.12] | consistent |
+| 0.56875 | 83,998 | 1.00 | 0.23–1.00 | 0.89 | 1.13 [0.51, 1.74] | consistent |
+| 0.575 | 95,145 | 1.13 | 0.26–1.13 | 1.22 | 0.82 [0.37, 1.27] | consistent |
+
+**Reading as committed:** **NEITHER** (NONE: no β reads "above" up to 0.575).
+- Neither prediction holds.
+  - **Lattice** predicted the switch at β 0.55625 or 0.5625. At the deciding point, β 0.5625 (K/k*_ω 0.88), ℤ[ω]
+    reads consistent at 0.73× the model.
+  - **The alternative** predicted β 0.56875 or 0.575, as ℤ[i]. At β 0.575, where ℤ[i] read 2.06× (above), ℤ[ω] reads
+    1.22× (consistent).
+- **Not a power failure.** The point estimates are 0.73–1.22, about the model, at every β. They are not borderline
+  readings of a 2× excess: the excess is absent at these sizes, not missed.
+
+**The two fields against K/k* at slice 0 (the collapse the lattice prediction implied):**
+
+| K/k* | 0.53–0.54 | 0.61 | 0.68–0.69 | 0.78 | 0.87–0.88 | 1.00 | 1.12–1.13 | 1.43 | 1.86 |
+|---|---|---|---|---|---|---|---|---|---|
+| ℤ[i] emp/model | 1.05 | — | 1.12 | — | **2.06** | — | **1.67** | **2.04** | — |
+| ℤ[ω] emp/model | 0.79 | 1.13 | 1.03 | 1.02 | 0.73 | 0.89 | 1.22 | — | **2.29** (β 0.60, L13_SLICES_ZW) |
+
+- At matched K/k*: 0.87 vs 0.88 gives 2.06 vs 0.73, and 1.12 vs 1.13 gives 1.67 vs 1.22. **The fields do not collapse
+  on K/k*.**
+- **Post hoc (labelled):**
+  - ℤ[ω]'s switch lies between β 0.575 (consistent) and 0.60 (above in L13_SLICES_ZW), i.e. K/k*_ω between 1.13 and
+    1.86;
+  - that is later in β than ℤ[i]'s, the opposite of the lattice's 0.013-lower prediction;
+  - in K alone, ℤ[ω] at K 95,145 is consistent where ℤ[i] at the same K is above.
+
+**Consequence for the leading candidate (recorded; no relabelling).**
+- The lattice-scale candidate's derived prediction failed in its first test outside ℤ[i].
+- Together with ℤ[√2]'s counter-evidence (consistent at derived K/k* 1.33), two of three fields contradict "the excess
+  switches on at K/k* ≈ 0.7–0.9".
+- ℤ[i]'s switch at 0.87 stands as a measured fact about ℤ[i].
+- Recorded: the β 0.60 excess's source is not identified; lattice-scale resolution is not supported as the common
+  cause.
+- Cautions: nine slices, and readings that share slices. The ℤ[i] step could itself be a fluctuation in shared slices.
+  That is a possibility, not tested.
 
 ## §9.G method calibration: A, B and slices on planted witnesses (Will, 2026-11-03; descriptive)
 

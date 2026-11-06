@@ -427,6 +427,16 @@ matched-N slices below 10¹¹ give second differences R₁ − 2R₂ + R₃ that
     - Readings LATTICE / SAME-BETA / NEITHER, all requiring monotone readings.
     - Power: a 2× excess reads "above" with probability 0.66 at a single β.
     - Price 0.40 core-h.
+    - **Result (pueue 2801; 0.24 core-h): NEITHER as committed.** No β reads "above" through 0.575; empirical/model
+      0.79 / 1.13 / 1.03 / 1.02 / 0.73 / 0.89 / 1.22, all consistent.
+      - Both predictions fail. At matched K/k*, ℤ[i] vs ℤ[ω]: 0.87 / 0.88 gives 2.06 vs 0.73, and 1.12 / 1.13 gives
+        1.67 vs 1.22. The fields do not collapse.
+      - Post hoc: ℤ[ω]'s switch lies between β 0.575 and 0.60, later than ℤ[i], the opposite of the lattice
+        direction.
+      - Consequence, recorded: with ℤ[√2]'s derived counter-evidence, two of three fields contradict a K/k* switch.
+        Lattice-scale resolution is not supported as the common cause of the β 0.60 excess, and its source is not
+        identified. ℤ[i]'s step at K/k* 0.87 stands as a ℤ[i] measurement.
+      - `rq1/L13_REPORT.md`.
 - **§9.G method calibration (done 2026-11-03; 88ec5207; `rq1/L13_REPORT.md`, last section; 160 replicates per case).**
   Estimate ÷ true SE:
   - **A** inflates under smooth angular modulation (ii) at all four cells (1.15–1.69), failing the declared band at 2.
@@ -446,7 +456,7 @@ matched-N slices below 10¹¹ give second differences R₁ − 2R₂ + R₃ that
   - B2: flip factor 1.42 against a slice upper bound of 2.31.
   - P1: 1.12 against 2.31.
   - P4: the ℤ[ω] > ℤ[i] inequality at 10¹⁰ (1.40) and 10¹¹ (1.86), against 2.33.
-- **Still open:** β 0.60 (leading candidate: lattice-scale resolution, recorded 2026-11-05; untested); the rest of A's excess; angle–residue coupling in the real
+- **Still open:** β 0.60 (lattice-scale resolution was the leading candidate from 2026-11-05; the ℤ[ω] grid and the derived ℤ[√2] scale do not support it as the common cause, so the source is unidentified); the rest of A's excess; angle–residue coupling in the real
   data.
 
 ## L14 — the four-point factorisation assumption in GEO1's A2 (2026-10-31; recorded only)

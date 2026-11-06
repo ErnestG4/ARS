@@ -1,0 +1,200 @@
+{
+ "K_over_kstar_at_on": null,
+ "beta_on": null,
+ "collapse_table": [
+  {
+   "K_over_kstar_slice0": 0.5358527313918721,
+   "beta": 0.5375,
+   "classification": "consistent",
+   "emp_over_model": 0.7885370033006583,
+   "field": "zw"
+  },
+  {
+   "K_over_kstar_slice0": 0.6069572047278825,
+   "beta": 0.54375,
+   "classification": "consistent",
+   "emp_over_model": 1.1289035391967779,
+   "field": "zw"
+  },
+  {
+   "K_over_kstar_slice0": 0.6875057984768728,
+   "beta": 0.55,
+   "classification": "consistent",
+   "emp_over_model": 1.03309690819582,
+   "field": "zw"
+  },
+  {
+   "K_over_kstar_slice0": 0.7787236315337254,
+   "beta": 0.55625,
+   "classification": "consistent",
+   "emp_over_model": 1.0200636360897062,
+   "field": "zw"
+  },
+  {
+   "K_over_kstar_slice0": 0.8820618155991753,
+   "beta": 0.5625,
+   "classification": "consistent",
+   "emp_over_model": 0.7298522892795563,
+   "field": "zw"
+  },
+  {
+   "K_over_kstar_slice0": 0.9991023003141876,
+   "beta": 0.56875,
+   "classification": "consistent",
+   "emp_over_model": 0.8883118739133417,
+   "field": "zw"
+  },
+  {
+   "K_over_kstar_slice0": 1.1316887112001879,
+   "beta": 0.575,
+   "classification": "consistent",
+   "emp_over_model": 1.216946870590655,
+   "field": "zw"
+  },
+  {
+   "K_over_kstar_slice0": 0.5292422104267348,
+   "beta": 0.55,
+   "classification": "consistent",
+   "emp_over_model": 1.0546343052894949,
+   "field": "zi"
+  },
+  {
+   "K_over_kstar_slice0": 0.6790115022374318,
+   "beta": 0.5625,
+   "classification": "consistent",
+   "emp_over_model": 1.1153003837577815,
+   "field": "zi"
+  },
+  {
+   "K_over_kstar_slice0": 0.8711743760670522,
+   "beta": 0.575,
+   "classification": "above",
+   "emp_over_model": 2.0558380644264775,
+   "field": "zi"
+  },
+  {
+   "K_over_kstar_slice0": 1.117707247742972,
+   "beta": 0.5875,
+   "classification": "above",
+   "emp_over_model": 1.671651481094115,
+   "field": "zi"
+  },
+  {
+   "K_over_kstar_slice0": 1.4340201385476634,
+   "beta": 0.6,
+   "classification": "above",
+   "emp_over_model": 2.0414371036655843,
+   "field": "zi"
+  }
+ ],
+ "monotone": null,
+ "reading": "NEITHER (NONE: no beta above up to 0.575)",
+ "rows": [
+  {
+   "K": 45051,
+   "K_over_kstar_range": [
+    0.1217300588166423,
+    0.5358527313918721
+   ],
+   "K_over_kstar_slice0": 0.5358527313918721,
+   "beta": 0.5375,
+   "classification": "consistent",
+   "emp_over_model": 0.7885370033006583,
+   "model_over_emp_ci90": [
+    0.5744660995333034,
+    1.965336209953456
+   ]
+  },
+  {
+   "K": 51029,
+   "K_over_kstar_range": [
+    0.1378829142828004,
+    0.6069572047278825
+   ],
+   "K_over_kstar_slice0": 0.6069572047278825,
+   "beta": 0.54375,
+   "classification": "consistent",
+   "emp_over_model": 1.1289035391967779,
+   "model_over_emp_ci90": [
+    0.4012634923140665,
+    1.3727836539316915
+   ]
+  },
+  {
+   "K": 57801,
+   "K_over_kstar_range": [
+    0.15618119752415577,
+    0.6875057984768728
+   ],
+   "K_over_kstar_slice0": 0.6875057984768728,
+   "beta": 0.55,
+   "classification": "consistent",
+   "emp_over_model": 1.03309690819582,
+   "model_over_emp_ci90": [
+    0.43847559026664557,
+    1.5000919208841765
+   ]
+  },
+  {
+   "K": 65470,
+   "K_over_kstar_range": [
+    0.17690321970046327,
+    0.7787236315337254
+   ],
+   "K_over_kstar_slice0": 0.7787236315337254,
+   "beta": 0.55625,
+   "classification": "consistent",
+   "emp_over_model": 1.0200636360897062,
+   "model_over_emp_ci90": [
+    0.44407795807748235,
+    1.519258476280675
+   ]
+  },
+  {
+   "K": 74158,
+   "K_over_kstar_range": [
+    0.20037863092327718,
+    0.8820618155991753
+   ],
+   "K_over_kstar_slice0": 0.8820618155991753,
+   "beta": 0.5625,
+   "classification": "consistent",
+   "emp_over_model": 0.7298522892795563,
+   "model_over_emp_ci90": [
+    0.6206567866916702,
+    2.1233616010230425
+   ]
+  },
+  {
+   "K": 83998,
+   "K_over_kstar_range": [
+    0.22696680385519344,
+    0.9991023003141876
+   ],
+   "K_over_kstar_slice0": 0.9991023003141876,
+   "beta": 0.56875,
+   "classification": "consistent",
+   "emp_over_model": 0.8883118739133417,
+   "model_over_emp_ci90": [
+    0.5099422735713645,
+    1.7445903527640507
+   ]
+  },
+  {
+   "K": 95145,
+   "K_over_kstar_range": [
+    0.2570865562608917,
+    1.1316887112001879
+   ],
+   "K_over_kstar_slice0": 1.1316887112001879,
+   "beta": 0.575,
+   "classification": "consistent",
+   "emp_over_model": 1.216946870590655,
+   "model_over_emp_ci90": [
+    0.37223299354387385,
+    1.2734658865779345
+   ]
+  }
+ ],
+ "status": "DONE"
+}
