@@ -210,6 +210,40 @@ earlier candidates. β 0.60 is the finest window (the most sectors, K = 156,616)
 (slices 0–1). Either the analogy k* is the wrong scale for the real field, or the candidate does not cover ℤ[√2].
 **No relabelling** of RQ1, RQ1-c or L13.
 
+**Accepted (Will, 2026-11-05 evening).** LATTICE-SWITCH for ℤ[i], recorded as the leading candidate for the β 0.60
+excess. Its limits:
+- one field;
+- nine slices;
+- readings that share slices;
+- slice 1 more displaced than slice 0;
+- ℤ[√2]'s counter-evidence.
+
+**ℤ[√2] scale, derived (desk; `L13_REALQ_KSTAR_DESK.md`).** In θ = log|α/α′|/(2 log ε), the widest radial
+lattice-line family (lines parallel to 1, dual vector √2/4 ∈ 𝔡⁻¹) reaches the outer norm at
+k*_ℝ = log(1 + √2)·√(X/2) ≈ 0.623√X.
+- That equals the analogy value, so every ℤ[√2] K/k* above stands unchanged and is now derived.
+- Restated for β 0.55: slice 0 is at 1.33 at the median norm (0.93 at the outer norm), slice 1 at 0.75 (0.65). So
+  "0.93–1.33" was slice 0's range.
+- The counter-evidence stands on a derived scale.
+- A lattice-point check (not primes) puts the ℤ[√2] spectral peak at 0.9–1.0 k* at X 10⁶ and 4·10⁶, as for ℤ[i]. But
+  it has no sharp drop above k*, where ℤ[i] falls by 6–18×.
+
+### ℤ[ω] β grid (Will, 2026-11-05 evening; descriptive; committed before computing)
+
+- **Run:** `rq1_l13_betagrid_zw.py`, rq1_l13_betagrid's method with rq1_l13_slices_zw's loader, all imported
+  unchanged.
+- **Grid:** ℤ[ω] slices at β 0.5375–0.575 in steps of 0.00625 (K 45,051 → 95,145).
+- **Anchor:** β 0.55 equals L13_SLICES_ZW bit for bit.
+- **K/k*_ω at slice 0:** 0.536 / 0.607 / 0.688 / 0.779 / 0.882 / 0.999 / 1.132, with k*_ω = 1.209√X.
+- **Predicted switch β (stated before running):**
+  - **lattice:** β_on ∈ {0.55625, 0.5625}, where K/k*_ω first exceeds ℤ[i]'s switch interval (0.68, 0.87]. That is
+    0.013 lower in β than ℤ[i] (β 0.55 is already known consistent);
+  - **alternative (K or β alone):** β_on ∈ {0.56875, 0.575}, as ℤ[i].
+  - β 0.5625 decides: lattice predicts "above" there (K/k* 0.88), the alternative "consistent".
+- **Readings:** LATTICE / SAME-BETA if the readings are monotone and β_on is in the matching set; else NEITHER.
+- **Power, disclosed:** a 2× excess in σ reads "above" with probability 0.66 at a single β (0.78 at 2.3×).
+- **Cost:** price 0.40 core-h (model 0.38).
+
 ## §9.G method calibration: A, B and slices on planted witnesses (Will, 2026-11-03; descriptive)
 
 Method, cost and failure rule committed before running (88ec5207, `rq1_l13_calib.py`). Run on spot in specarith-filler

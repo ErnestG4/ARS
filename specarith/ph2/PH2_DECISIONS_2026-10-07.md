@@ -2745,3 +2745,15 @@ Between-conductors prediction: the crossing moves down about ∝ 1/D′.
 Use coarser bins than L18c(c) so single bins don't decide the crossing.
 L13 β 0.60 (descriptive, after 3): ℤ[i] slices on a β grid of 0.55, 0.5625, 0.575, 0.5875 and 0.60. Lattice prediction: the excess switches on as K/k* crosses about 1. Record ℤ[√2]'s consistent β 0.55 slices at K/k* ≈ 1 as the counter-evidence.
 OPEN_LEADS L18: write it up as a characterised open lead, using the constraints in the format CC wrote (halves shift by ΔR★_N(1 ± ρ), with ρ ≈ 0.4 in the coarse windows and → 0 past saturation; crossing tied to k*; three named mechanisms excluded).
+
+### L13 β grid accepted; ℤ[ω] β grid; ℤ[√2] lattice scale; L18e reported as committed, re-key on fresh characters (2026-11-05 evening; Will, verbatim)
+L13 β grid: accepted (3b429e7d). LATTICE-SWITCH for ℤ[i]. Record it as the leading candidate (one field, nine slices, readings sharing slices), with the slice-1 > slice-0 note and ℤ[√2]’s counter-evidence.
+
+ℤ[ω] β grid (signatures committed before computing, cost first; run tonight): β 0.5375–0.575 in 0.00625 steps, same slice method.
+Lattice prediction: the switch falls at K/k* in [0.7, 1.5] with ℤ[ω]’s derived k* (about 1.21√X). That puts it about 0.013 lower in β than ℤ[i]’s, so the two fields collapse when plotted against K/k*.
+Alternative (anything tied to K or β alone): the same switch β as ℤ[i].
+State the predicted switch β for each before running.
+ℤ[√2] (desk only): derive the lattice-resolution scale for a real quadratic field in its log|α/α′| coordinate. Then restate its K/k* for the β 0.55 cells.
+Report items 2 and 3 of my last ruling (the sum-rule check and the D′ discriminator).
+If the D′ = 13/17 c(k) have not been computed or viewed: re-keying to where the positive part of c(k) ends is approved. Commit before computing, and say why (the crossing partly reflects the sum-rule lobe).
+If they have been viewed: report them as committed. Any re-keyed test runs on fresh characters only, D′ = 29 and 41 (both ≡ 1 mod 4, coprime to all h = 1 discriminants), committed first.

@@ -1,0 +1,78 @@
+{
+ "all_ok": true,
+ "anchor": {
+  "ok": true
+ },
+ "between": {
+  "ok": true,
+  "reading": {
+   "29": "BETWEEN-CONDUCTORS",
+   "41": "BETWEEN-CONDUCTORS"
+  },
+  "x_end": {
+   "29": 0.01778279410038923,
+   "41": 0.01333521432163324,
+   "5": 0.1
+  }
+ },
+ "no_positive_part": {
+  "ok": true,
+  "reading": {
+   "29": "UNDETERMINED (no defined end of the positive part)",
+   "41": "UNDETERMINED (no defined end of the positive part)"
+  }
+ },
+ "power": {
+  "between A=0.03 B=0.0": {
+   "29": 0.928,
+   "41": 0.8705
+  },
+  "between A=0.03 B=0.03": {
+   "29": 0.9795,
+   "41": 0.9165
+  },
+  "between A=0.05 B=0.0": {
+   "29": 0.9315,
+   "41": 0.94
+  },
+  "between A=0.05 B=0.05": {
+   "29": 0.999,
+   "41": 0.998
+  },
+  "untwisted A=0.03 B=0.0": {
+   "29": 0.921,
+   "41": 0.9255
+  },
+  "untwisted A=0.03 B=0.03": {
+   "29": 0.987,
+   "41": 0.9855
+  },
+  "untwisted A=0.05 B=0.0": {
+   "29": 0.935,
+   "41": 0.933
+  },
+  "untwisted A=0.05 B=0.05": {
+   "29": 0.9985,
+   "41": 0.999
+  }
+ },
+ "single_dip": {
+  "ok": true,
+  "x_end": 0.1
+ },
+ "stopped": {
+  "ok": true
+ },
+ "untwisted": {
+  "ok": true,
+  "reading": {
+   "29": "UNTWISTED",
+   "41": "UNTWISTED"
+  },
+  "x_end": {
+   "29": 0.1,
+   "41": 0.1,
+   "5": 0.1
+  }
+ }
+}

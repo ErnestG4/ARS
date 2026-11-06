@@ -411,6 +411,22 @@ matched-N slices below 10¹¹ give second differences R₁ − 2R₂ + R₃ that
       - Cautions: nine slices; correlated neighbouring β.
       - Counter-evidence: ℤ[√2] consistent at β 0.55, analogy K/k* 0.93–1.33.
       - `rq1/L13_REPORT.md`.
+    - **Accepted (Will, 2026-11-05 evening): the leading candidate for the β 0.60 excess is lattice-scale
+      resolution (ℤ[i] LATTICE-SWITCH).** Its limits are recorded with it:
+      - one field, nine slices, and the readings share slices;
+      - slice 1 is more displaced than slice 0, though slice 0 is the most resolved;
+      - ℤ[√2]'s β 0.55 slices are consistent at K/k* 1.33 (slice 0, median norm). That K/k* is now derived, not by
+        analogy (`rq1/L13_REALQ_KSTAR_DESK.md`): k*_ℝ = log(1 + √2)·√(X/2), equal to the analogy value.
+  - **ℤ[ω] β grid, committed before computing (Will, 2026-11-05 evening):** `rq1/rq1_l13_betagrid_zw.py`.
+    - ℤ[ω] slices at β 0.5375–0.575 in steps of 0.00625; anchor: β 0.55 equals L13_SLICES_ZW bit for bit.
+    - K/k*_ω at slice 0: 0.54 / 0.61 / 0.69 / 0.78 / 0.88 / 1.00 / 1.13.
+    - **Predicted switch β, stated before running:**
+      - lattice: β_on ∈ {0.55625, 0.5625} (K/k*_ω first above ℤ[i]'s switch interval (0.68, 0.87]; about 0.013 below
+        ℤ[i]'s 0.575);
+      - alternative (tied to K or β alone): β_on ∈ {0.56875, 0.575}, ℤ[i]'s.
+    - Readings LATTICE / SAME-BETA / NEITHER, all requiring monotone readings.
+    - Power: a 2× excess reads "above" with probability 0.66 at a single β.
+    - Price 0.40 core-h.
 - **§9.G method calibration (done 2026-11-03; 88ec5207; `rq1/L13_REPORT.md`, last section; 160 replicates per case).**
   Estimate ÷ true SE:
   - **A** inflates under smooth angular modulation (ii) at all four cells (1.15–1.69), failing the declared band at 2.
@@ -584,7 +600,8 @@ runs and rulings follow below in order.
   the source isn't identified.
 - **Does not affect:** the sealed FN1-h2 CONDUCTOR read, which is at β 0.55, where ρ → 0.
 - **L18e (D′ discriminator):** UNDETERMINED as committed. Post hoc, the end of the positive part moves from about
-  0.1 k* (D′ 5) to about 0.032 k* (13, 17), roughly ∝ 1/D′.
+  0.1 k* (D′ 5) to about 0.032 k* (13, 17), roughly ∝ 1/D′. These stand as committed (Will). The re-keyed test runs
+  on fresh characters D′ = 29 and 41 (L18f).
 
 **Will (verbatim, 2026-11-04).** "Lead L18, character-projection excess at β 0.45/0.40. Record it. Then a confirmatory
 descriptive run on h = 1, fresh characters only, all committed before computing: (a) D′ = 13 and D′ = 17 (both ≡ 1 mod
@@ -832,6 +849,29 @@ twisted-family, cross-term, neither, a broken mirror identity, anchor mismatch, 
     (13 and 17). The ratio 0.32 is near between-conductors (0.29–0.38) and far from untwisted (1). The negative lobe
     is placed inconsistently.
   - A re-test keyed on the end of the positive region, with finer bins over 0.01–0.1 k*, is Will's call.
+  - **Ruling (Will, 2026-11-05 evening):** the D′ = 13 / 17 c(k) have been viewed, so they stand as committed
+    (UNDETERMINED). Any re-keyed test runs on fresh characters only (D′ = 29, 41), committed first: L18f.
+
+### L18f — the D′ test re-keyed to the end of the positive part, fresh characters D′ = 29, 41 (committed before computing; Will, 2026-11-05 evening)
+- **What:** c(k) for D′ = 5 (the reference, already viewed), 29 and 41 on the h = 1 sets at X*, binned in eighth-decade
+  k/k* bins (`fn1/fn1_l18f_run.py`; analysis `fn1/lead/fn1_l18f_analyse.py`).
+- **Anchor:** D′ = 5 must reproduce L18e's quarter-decade bins bit for bit.
+- **Why re-keyed:** L18e keyed on the first strong negative bin, but the sum rule records that lobe as forced
+  (Σ_k c ≈ 0 once R⁺ − R⁻ → 0), so its place partly reflects the bookkeeping. The open item is the positive part, so
+  L18f reads where that part ends.
+- **Estimator,** pooled over the nine fields in k* units:
+  - the run starts at the first bin with z ≥ +3;
+  - it ends at the first bin with z ≤ −2, or at the first of two consecutive bins with z < +1;
+  - x_end is that bin's lower edge.
+- **Readings,** on r = x_end(D′)/x_end(5):
+  - UNTWISTED iff r ∈ [0.5, 2];
+  - BETWEEN-CONDUCTORS iff r ∈ [0.086, 0.345] (29) or [0.061, 0.244] (41);
+  - else NEITHER; UNDETERMINED if an end is undefined.
+- **Predictions:** untwisted, an end at about 0.1 k*; between conductors, about 0.017 k* (29) and 0.012 k* (41).
+- **Power (synthetic, committed):**
+  - P(correct) is 0.92–0.999 with a negative lobe present, and 0.87–0.94 without one;
+  - misreading as the other signature: up to 3% (a between-conductors truth with no lobe).
+- **Cost:** price 0.55 core-h (L18e measured 0.51 for the same work); stop at 0.69.
 
 ## Status
 L1 and L2 have no theory-fixed prediction yet. The routes in progress: the R₂ phase (`ph2r2/`, pair correlation with
