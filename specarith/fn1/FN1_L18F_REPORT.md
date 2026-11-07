@@ -26,3 +26,16 @@ path: status tampered to rc 0 is rejected).
 - At the observed rate, a full run is about 0.84 core-h.
 - A relaunch at a new price would recompute −7 identically (the same deterministic pass) and needs no change to the
   committed code.
+
+## Spot's load at both runs (Will, 2026-11-06: "note spot's load at both runs as a possible cause")
+
+- **No load history exists.** Spot has no sysstat, so the load during L18e (2026-11-05 17:47–18:18) and the stopped
+  L18f (2026-11-06 00:01–00:07) was not recorded.
+- **What exists:**
+  - the load average right after the stop (00:08): 14.6 / 15.6 / 16.6 (1 / 5 / 15 min) on 56 cores;
+  - pueue concurrency from `pueue status`: 18 other tasks overlapped L18e (groups de10, filler, scored, viz-units),
+    and 10 overlapped the stopped L18f.
+- **Reading:** load is recorded as a possible cause of the +50%. Task counts are not a load measure (tasks differ in
+  threads and memory traffic), and L18e had more overlapping tasks yet ran faster, so this evidence does not support
+  load as the cause. The cause stays unidentified.
+- The relaunch samples /proc/loadavg every 60 s (`l18f_r2/load.txt`).

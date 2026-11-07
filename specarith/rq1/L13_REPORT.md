@@ -292,6 +292,17 @@ k*_ℝ = log(1 + √2)·√(X/2) ≈ 0.623√X.
 - Cautions: nine slices, and readings that share slices. The ℤ[i] step could itself be a fluctuation in shared slices.
   That is a possibility, not tested.
 
+## L13 β 0.60: PARKED (Will, 2026-11-06, verbatim)
+
+“The excess is real in all three fields at β 0.60. Lattice-scale resolution is not supported as the common cause (ℤ[ω]
+NEITHER, ℤ[√2] against). Switch locations are not resolved with nine slices. Source unidentified. ℤ[i]’s step stands as
+a ℤ[i] measurement only.” No post-hoc lattice variants.
+- **Verdict cells.** No RQ1 or RQ1-c verdict cell that uses the SE model sits above β 0.55 (table "Which β" above). One
+  qualification, quoted back: RQ1-c P3's fine grid reaches β 0.65, but its verdict is the first crossing (0.538), a
+  location with no SE. β 0.60 does not decide it.
+- **Side facts:** the ℤ[√2] k* derivation (`L13_REALQ_KSTAR_DESK.md`) and the lattice-point spectral check
+  (`results/l13/L13_REALK_CHECK.json`).
+
 ## §9.G method calibration: A, B and slices on planted witnesses (Will, 2026-11-03; descriptive)
 
 Method, cost and failure rule committed before running (88ec5207, `rq1_l13_calib.py`). Run on spot in specarith-filler

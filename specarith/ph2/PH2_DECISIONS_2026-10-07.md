@@ -2757,3 +2757,14 @@ State the predicted switch β for each before running.
 Report items 2 and 3 of my last ruling (the sum-rule check and the D′ discriminator).
 If the D′ = 13/17 c(k) have not been computed or viewed: re-keying to where the positive part of c(k) ends is approved. Commit before computing, and say why (the crossing partly reflects the sum-rule lobe).
 If they have been viewed: report them as committed. Any re-keyed test runs on fresh characters only, D′ = 29 and 41 (both ≡ 1 mod 4, coprime to all h = 1 discriminants), committed first.
+
+### L13 β 0.60 parked; sum-rule wording; L18e as committed; L18f relaunch approved (2026-11-06; Will, verbatim)
+Accepted (20098f57, 7ea6da2b, 32dc19fd).
+
+L13 β 0.60: park. Record: “The excess is real in all three fields at β 0.60. Lattice-scale resolution is not supported as the common cause (ℤ[ω] NEITHER, ℤ[√2] against). Switch locations are not resolved with nine slices. Source unidentified. ℤ[i]’s step stands as a ℤ[i] measurement only.” No post-hoc lattice variants. Note that no RQ1 or RQ1-c verdict cell sits above β 0.55. The ℤ[√2] k* derivation and the lattice-point spectral check are recorded as side facts.
+Sum-rule wording: “The negative lobe is attributed to R⁺ − R⁻ → 0 past saturation, by argument. The data check is underpowered (SE ≈ 1,800 against a positive part of +200 to +960) and neither confirms nor refutes it.” L18f’s re-keying rationale stands on the argument.
+L18e: UNDETERMINED for both D′ = 13 and 17, as committed. The pooled endpoints (0.1 k* for D′ = 5, 0.032 k* for 13 and 17) stay post-hoc.
+L18f relaunch approved at the measured ~0.84 core-h, stopping at more than 1.25× (~1.05 core-h), per-launch ratio, no code change.
+Before opening anything: cmp the relaunch’s −7 output against the stopped record (sha256 05d47895), neither viewed. They must be byte-identical, or report.
+Note spot’s load at both runs as a possible cause of the 50% slowdown.
+Will does all pushes.

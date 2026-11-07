@@ -456,7 +456,15 @@ matched-N slices below 10¹¹ give second differences R₁ − 2R₂ + R₃ that
   - B2: flip factor 1.42 against a slice upper bound of 2.31.
   - P1: 1.12 against 2.31.
   - P4: the ℤ[ω] > ℤ[i] inequality at 10¹⁰ (1.40) and 10¹¹ (1.86), against 2.33.
-- **Still open:** β 0.60 (lattice-scale resolution was the leading candidate from 2026-11-05; the ℤ[ω] grid and the derived ℤ[√2] scale do not support it as the common cause, so the source is unidentified); the rest of A's excess; angle–residue coupling in the real
+- **β 0.60: PARKED (Will, 2026-11-06), recorded verbatim:** “The excess is real in all three fields at β 0.60.
+  Lattice-scale resolution is not supported as the common cause (ℤ[ω] NEITHER, ℤ[√2] against). Switch locations are
+  not resolved with nine slices. Source unidentified. ℤ[i]’s step stands as a ℤ[i] measurement only.” No post-hoc
+  lattice variants.
+  - No RQ1 or RQ1-c verdict cell that uses the SE model sits above β 0.55. RQ1-c P3's fine grid reaches β 0.65, but
+    its verdict is the first crossing (0.538), location only, with no SE (`rq1/L13_REPORT.md`, "Which β").
+  - Side facts: the ℤ[√2] k* derivation (log(1 + √2)·√(X/2), `rq1/L13_REALQ_KSTAR_DESK.md`) and the lattice-point
+    spectral check (`rq1/results/l13/L13_REALK_CHECK.json`).
+- **Still open (parked items aside):** the rest of A's excess; angle–residue coupling in the real
   data.
 
 ## L14 — the four-point factorisation assumption in GEO1's A2 (2026-10-31; recorded only)
@@ -597,8 +605,9 @@ runs and rulings follow below in order.
     compensating negative lobe over [0.1, 0.3)·k*, and is about 0 above k*.
   - **The crossing is tied to k* = 4π√X/(w√|D|)** (stable in k* units across nine fields and three X; it spreads 5×
     in √N units).
-  - The lobe is forced by R⁺ − R⁻ → 0 past saturation (sum rule, recorded). **The open item is only the positive
-    low-k part.**
+  - Sum rule (Will's wording, 2026-11-06): The negative lobe is attributed to R⁺ − R⁻ → 0 past saturation, by
+    argument. The data check is underpowered (SE ≈ 1,800 against a positive part of +200 to +960) and neither confirms
+    nor refutes it. **The open item is the positive low-k part.**
 - **Three named mechanisms excluded:**
   1. **Chebyshev-type diagonal:** |Σχ′|/N ≤ 1.8·10⁻⁵, 3,000× too small.
   2. **Prime squares:** π(√X)/N = 1.5·10⁻⁵, 3,000× too small.
@@ -837,8 +846,9 @@ twisted-family, cross-term, neither, a broken mirror identity, anchor mismatch, 
     tell compensation from no compensation.
   - The sharp form is the window-weighted one: e_diff at β 0.55 (K/k* 0.17–0.83) is +0.001 ± 0.004, against +0.04
     in the coarse windows. The low-k part is cancelled to about 10% by K ≈ k*.
-  - **Recorded (Will's rule):** the negative lobe is forced by R⁺ − R⁻ → 0 past saturation. The open item is only
-    the positive low-k part.
+  - **Recorded (Will's wording, 2026-11-06; replaces "forced"):** The negative lobe is attributed to R⁺ − R⁻ → 0
+    past saturation, by argument. The data check is underpowered (SE ≈ 1,800 against a positive part of +200 to
+    +960) and neither confirms nor refutes it. The open item is the positive low-k part.
 
 ### L18e — D′ discriminator (design committed before computing; Will, 2026-11-05)
 - **What:** harmonic-resolved c(k) for D′ = 5, 13, 17 on the h = 1 sets at X* (`fn1/fn1_l18e_run.py`; analysis
@@ -866,8 +876,10 @@ twisted-family, cross-term, neither, a broken mirror identity, anchor mismatch, 
 - **What:** c(k) for D′ = 5 (the reference, already viewed), 29 and 41 on the h = 1 sets at X*, binned in eighth-decade
   k/k* bins (`fn1/fn1_l18f_run.py`; analysis `fn1/lead/fn1_l18f_analyse.py`).
 - **Anchor:** D′ = 5 must reproduce L18e's quarter-decade bins bit for bit.
-- **Why re-keyed:** L18e keyed on the first strong negative bin, but the sum rule records that lobe as forced
-  (Σ_k c ≈ 0 once R⁺ − R⁻ → 0), so its place partly reflects the bookkeeping. The open item is the positive part, so
+- **Why re-keyed:** L18e keyed on the first strong negative bin, but that lobe is attributed, by argument, to
+  R⁺ − R⁻ → 0 past saturation (Σ_k c ≈ 0), so its place partly reflects the bookkeeping. The rationale stands on the
+  argument; the data check neither confirms nor refutes it (Will, 2026-11-06). The code docstrings (hash-pinned) still
+  say "forced"; this wording supersedes them. The open item is the positive part, so
   L18f reads where that part ends.
 - **Estimator,** pooled over the nine fields in k* units:
   - the run starts at the first bin with z ≥ +3;
@@ -886,6 +898,14 @@ twisted-family, cross-term, neither, a broken mirror identity, anchor mismatch, 
   No reading. The stopped record is unopened on spot (sha256 05d47895…), so D′ = 29 / 41 remain unviewed. The price
   was mine and was low (−7 took +50% over L18e; the cause is not identified). Relaunching at a new price is Will's
   call. `fn1/FN1_L18F_REPORT.md`.
+- **Relaunch approved (Will, 2026-11-06)** at the measured ~0.84 core-h, stop above 1.25× (~1.05), per-launch ratio, no
+  code change. `fn1_l18f_run.py` runs byte-identical (3153e8b9). Its module constant PRICE_CORE_H is set to 0.84 by
+  the launcher (`run_fn1_l18f_r2.sh`), which is the only way to move the stop without editing the hashed file.
+  - Before anything is opened, `cmp_l18f_minus7.py` (python -I, prints no values) compares the relaunch's −7 with the
+    stopped record. File-level cmp must differ by construction (status, price, field count). The check is that the
+    −7 field object, serialized canonically, is byte-identical. Otherwise: report.
+  - Load: no load history exists on spot (no sysstat). The relaunch samples /proc/loadavg every 60 s. For the
+    earlier runs, see `fn1/FN1_L18F_REPORT.md`.
 
 ## Status
 L1 and L2 have no theory-fixed prediction yet. The routes in progress: the R₂ phase (`ph2r2/`, pair correlation with
