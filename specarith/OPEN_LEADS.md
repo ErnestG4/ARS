@@ -621,6 +621,8 @@ runs and rulings follow below in order.
 - **L18e (D′ discriminator):** UNDETERMINED as committed. Post hoc, the end of the positive part moves from about
   0.1 k* (D′ 5) to about 0.032 k* (13, 17), roughly ∝ 1/D′. These stand as committed (Will). The re-keyed test runs
   on fresh characters D′ = 29 and 41 (L18f).
+- **L18f (fresh D′ 29, 41; re-keyed to the end of the positive part):** BETWEEN-CONDUCTORS for both, as committed.
+  The positive low-k part ends at about 0.1 k* × 5/D′ (0.018 and 0.013 k*), with a size independent of D′.
 
 **Will (verbatim, 2026-11-04).** "Lead L18, character-projection excess at β 0.45/0.40. Record it. Then a confirmatory
 descriptive run on h = 1, fresh characters only, all committed before computing: (a) D′ = 13 and D′ = 17 (both ≡ 1 mod
@@ -906,6 +908,19 @@ twisted-family, cross-term, neither, a broken mirror identity, anchor mismatch, 
     −7 field object, serialized canonically, is byte-identical. Otherwise: report.
   - Load: no load history exists on spot (no sysstat). The relaunch samples /proc/loadavg every 60 s. For the
     earlier runs, see `fn1/FN1_L18F_REPORT.md`.
+- **Relaunch result (pueue 3150; 0.71 core-h, 0.85× the 0.84 price): BETWEEN-CONDUCTORS for D′ = 29 and for
+  D′ = 41, as committed.**
+  - Checked before opening: −7 byte-identical to the stopped launch; the files differ only in status, price and field
+    count.
+  - The positive part of pooled c(k) ends at 0.018 k* (29) and 0.013 k* (41), against 0.10 k* for D′ 5. Ratios
+    0.178 / 0.133, against between-conductors 0.172 / 0.122 and untwisted 1.
+  - The positive part's size is the same across D′ (pooled mean c 0.030–0.035); its extent falls about ∝ 1/D′.
+  - 29 and 41 are one bin apart (the quantisation), so they are not separated from each other.
+  - Post hoc: the reading holds at run thresholds +1.5 and +2 (both ends at 0.01 k*).
+  - The negative lobe is weak and irregular for the fresh characters, as in L18e.
+  - The slowdown recurred (+45% per field, including −7 at a near-idle start). Binning and chi() are measured
+    negligible; the cause is not identified.
+  - `fn1/FN1_L18F_REPORT.md`; checker `verify_fn1_l18f.py` (red path: reading tampered, rejected).
 
 ## Status
 L1 and L2 have no theory-fixed prediction yet. The routes in progress: the R₂ phase (`ph2r2/`, pair correlation with

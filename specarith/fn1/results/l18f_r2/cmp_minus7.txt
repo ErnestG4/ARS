@@ -1,0 +1,9 @@
+stopped record sha256 05d47895f678fe78949fc246f11c96d5d1b1aa7aee377c6b25781be28f3f0c24
+relaunch record sha256 9e88b25e2d18cccdd337dcbaf4a04bec5a7d9957c58b7431a56926117fcbc87d
+file-level cmp: DIFFER
+top-level keys differing: ['fields', 'price_core_h', 'status']
+fields present: stopped ['-7'] | relaunch count 9
+-7 stopped  : len 23288 sha256 4c54274ef698e9e971f82d4c884885fa7111f24dc3f27ed087892b2537cea5cb
+-7 relaunch : len 23288 sha256 4c54274ef698e9e971f82d4c884885fa7111f24dc3f27ed087892b2537cea5cb
+-7 field object: BYTE-IDENTICAL
+exit 0
