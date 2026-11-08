@@ -77,3 +77,24 @@ to settle.
     seed for results, and lists the eight manifest points above as open with field names left to Will.
   - It names this session as writer of the fixed file, landing as its own commit when Will schedules it.
 - Nothing in this session changes. The fixed `words.py` still waits on Will's scheduling.
+
+## Addendum (2026-11-08): pll-fabric's caller audit and proposed acceptance pins
+
+- **Reported by pll-fabric** (its `results/exploratory/words-bug-audit/`, not read here): no number cited in its
+  FINDINGS or Part B docs changes under B1–B5. B2 gave wrong `balanced: true` on 4 stored, uncited entries; B1 gave
+  trailing-1 last terms in some stored, unquoted `line_cf` prefixes; B3–B5 cannot bite on its inputs.
+- **Proposed pins, recomputed here** (prefix agreement at intercept 0, density convention, exact simplest-fraction
+  bound; all five reproduce):
+
+  | Target (density) | Rational | Side | L |
+  |---|---|---|---|
+  | 1/φ² | 1134903170/2971215073 (F₄₅/F₄₇) | above | 2,971,215,072 |
+  | 1/φ² | 701408733/1836311903 (F₄₄/F₄₆) | below | 4,807,526,975 |
+  | 1 − 1/√2 | 543339720/1855077841 | below | 6,333,631,923 |
+  | √2 − 1 | 543339720/1311738121 | below | 4,478,554,082 (WORDS_REVIEW's 4.48·10⁹) |
+  | ∛2 − 1 | 636453391/2448641198 | below | 5,967,806,872 |
+
+- **Convention note.** pll-fabric's "silver" is density 1 − 1/√2, i.e. line slope √2 − 1. WORDS_REVIEW's silver row is
+  density √2 − 1. Different targets, both correct. Any pin must carry `slope_convention` (C4).
+- Candidates for the fixed file's acceptance tests, not added to WORDS_FIXES.md: that file is the specification under
+  Will's ruling, and adding pins is Will's call.
