@@ -64,3 +64,16 @@ to settle.
 - The fabric copy and the ars-bridge copy are identical today. Keeping them identical until fabric imports
   `ars_bridge.words` is right.
 - That import should wait for the fixed file, not take the seed.
+
+## Addendum (2026-11-07, later): ars-bridge `init` at 939b612
+
+- **Reported by the pll-fabric session, not received from Will by this session:** Will decided on 2026-11-07 to keep
+  the history and document the seed rather than re-initialise, and 939b612 was pushed at Will's direction. Recorded
+  here as the peer's report; Will's confirmation is pending in this session.
+- **Checked read-only** (fetch into the spot clone; nothing pushed or edited):
+  - 939b612 touches only `README.md` (a known-issue line) and a new `docs/HISTORY.md`.
+  - `ars_bridge/words.py` at 939b612 is still the seed, sha256 77e7e601….
+  - `docs/HISTORY.md` describes B1–B5 consistently with `WORDS_FIXES.md`, lists C1–C4 and S, says not to use the
+    seed for results, and lists the eight manifest points above as open with field names left to Will.
+  - It names this session as writer of the fixed file, landing as its own commit when Will schedules it.
+- Nothing in this session changes. The fixed `words.py` still waits on Will's scheduling.
