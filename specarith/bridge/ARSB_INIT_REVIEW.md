@@ -98,3 +98,24 @@ to settle.
   density √2 − 1. Different targets, both correct. Any pin must carry `slope_convention` (C4).
 - Candidates for the fixed file's acceptance tests, not added to WORDS_FIXES.md: that file is the specification under
   Will's ruling, and adding pins is Will's call.
+
+## Addendum (2026-11-08, later): pins need the mechanical word stated
+
+- **Pasted by Will from a third check (own code, exact search):** the four pll-fabric pins reproduce. It adds that a pin
+  must also state the lower (⌊⌋) or upper (⌈⌉) mechanical word and the intercept, and that length counts letters from
+  index 0 (n* − 1). Its script (`/tmp/claude-0/…/agree.py`) is not on this machine and was not read.
+- **Confirmed here** (exact simplest-fraction bound, brute-checked against the mechanical words directly on small
+  Fibonacci rationals):
+
+  | Target (density), intercept 0 | Rational | Lower word L | Upper word L |
+  |---|---|---|---|
+  | 1/φ² | F₄₅/F₄₇ (above) | 2,971,215,072 = F₄₇ − 1 | 7,778,742,048 = F₄₉ − 1 |
+  | 1/φ² | F₄₄/F₄₆ (below) | 4,807,526,975 = F₄₈ − 1 | 1,836,311,902 = F₄₆ − 1 |
+  | 1 − 1/√2 | 543339720/1855077841 (below) | 6,333,631,923 | 1,855,077,840 = q − 1 |
+  | ∛2 − 1 | 636453391/2448641198 (below) | 5,967,806,872 | 2,448,641,197 = q − 1 |
+
+- Under the upper word the sides swap: a rational counts itself (L = q − 1) when it is below the target. The golden
+  ranking reverses, so WORDS_REVIEW finding 5's "longer from below" holds for the lower word only. This is C1's
+  missing upper-word variant, with numbers.
+- **Pin form:** "1/φ², density, lower mechanical word, intercept 0: F₄₅/F₄₇ agrees for 2,971,215,072 letters (n* − 1)."
+  Candidates only; adding them to WORDS_FIXES.md is Will's call.
