@@ -1,0 +1,203 @@
+{
+ "spikes_gratings/data_monkey1_gratings.mat": {
+  "sha256": "fe9c67ff071e51ff7eb397e8b37ea6c7b45a161c6acad488c257bdc7bbba6f53",
+  "bytes": 11489242,
+  "variable": "data",
+  "struct_dims": [
+   1,
+   1
+  ],
+  "fields": [
+   "EVENTS",
+   "CHANNELS",
+   "MAP",
+   "SNR"
+  ],
+  "first_field": "EVENTS",
+  "first_field_class": 1,
+  "first_field_dims": [
+   106,
+   12,
+   200
+  ],
+  "decompressed_bytes_used": 148
+ },
+ "spikes_gratings/data_monkey2_gratings.mat": {
+  "sha256": "a4ab606a28846fc1f8330020d8893c46a4c71f831e42e28c8625b863b4642176",
+  "bytes": 6068426,
+  "variable": "data",
+  "struct_dims": [
+   1,
+   1
+  ],
+  "fields": [
+   "EVENTS",
+   "CHANNELS",
+   "MAP",
+   "SNR"
+  ],
+  "first_field": "EVENTS",
+  "first_field_class": 1,
+  "first_field_dims": [
+   88,
+   12,
+   200
+  ],
+  "decompressed_bytes_used": 148
+ },
+ "spikes_gratings/data_monkey3_gratings.mat": {
+  "sha256": "41a1d6aaccdf2a9b4ce61894e85354ae2897efbc2450cdd4f3b70dc6f4ba2f7f",
+  "bytes": 14697081,
+  "variable": "data",
+  "struct_dims": [
+   1,
+   1
+  ],
+  "fields": [
+   "EVENTS",
+   "CHANNELS",
+   "MAP",
+   "SNR"
+  ],
+  "first_field": "EVENTS",
+  "first_field_class": 1,
+  "first_field_dims": [
+   112,
+   12,
+   200
+  ],
+  "decompressed_bytes_used": 148
+ },
+ "spikes_spontaneous/spiketimesmonkey1spont.mat": {
+  "sha256": "b5d0c878e804a21d1532097909cc801ee8730a38a1867b098f423d1d3c60fa81",
+  "bytes": 4004722,
+  "variable": "data",
+  "struct_dims": [
+   1,
+   1
+  ],
+  "fields": [
+   "EVENTS",
+   "CHANNELS",
+   "MAP",
+   "SNR"
+  ],
+  "first_field": "EVENTS",
+  "first_field_class": 1,
+  "first_field_dims": [
+   1,
+   87
+  ],
+  "decompressed_bytes_used": 144
+ },
+ "spikes_spontaneous/spiketimesmonkey2spont.mat": {
+  "sha256": "4af36029cf4b826bf255e4b34f427163db9a94904b9f3b5bcfc5f347789be374",
+  "bytes": 907691,
+  "variable": "data",
+  "struct_dims": [
+   1,
+   1
+  ],
+  "fields": [
+   "EVENTS",
+   "CHANNELS",
+   "MAP",
+   "SNR"
+  ],
+  "first_field": "EVENTS",
+  "first_field_class": 1,
+  "first_field_dims": [
+   1,
+   80
+  ],
+  "decompressed_bytes_used": 144
+ },
+ "spikes_spontaneous/spiketimesmonkey3spont.mat": {
+  "sha256": "8dd04f11f3e66e338a548b0c81a677ca91d4eb2b07ec10260333e932c0c6fed4",
+  "bytes": 5872690,
+  "variable": "data",
+  "struct_dims": [
+   1,
+   1
+  ],
+  "fields": [
+   "EVENTS",
+   "CHANNELS",
+   "MAP",
+   "SNR"
+  ],
+  "first_field": "EVENTS",
+  "first_field_class": 1,
+  "first_field_dims": [
+   1,
+   118
+  ],
+  "decompressed_bytes_used": 144
+ },
+ "spikes_spontaneous/spiketimesmonkey4spont.mat": {
+  "sha256": "691be582ebc16b031cb0afc4b7efd6fb1151a916500e63efbeb912cce57eb288",
+  "bytes": 8306090,
+  "variable": "data",
+  "struct_dims": [
+   1,
+   1
+  ],
+  "fields": [
+   "EVENTS",
+   "CHANNELS",
+   "MAP",
+   "SNR"
+  ],
+  "first_field": "EVENTS",
+  "first_field_class": 1,
+  "first_field_dims": [
+   1,
+   95
+  ],
+  "decompressed_bytes_used": 144
+ },
+ "spikes_spontaneous/spiketimesmonkey5spont.mat": {
+  "sha256": "917a3ce097b3eaa17baa72fb0baa66a71348ae2ec3e43f9b9a8b6a8a5e4e3acd",
+  "bytes": 5983432,
+  "variable": "data",
+  "struct_dims": [
+   1,
+   1
+  ],
+  "fields": [
+   "EVENTS",
+   "CHANNELS",
+   "MAP",
+   "SNR"
+  ],
+  "first_field": "EVENTS",
+  "first_field_class": 1,
+  "first_field_dims": [
+   1,
+   127
+  ],
+  "decompressed_bytes_used": 144
+ },
+ "spikes_spontaneous/spiketimesmonkey6spont.mat": {
+  "sha256": "4176d1edd0d531cdab3d03c0b3b3c1fdf28e4bb85ba49bfa39cffa4b7aa8a267",
+  "bytes": 2498821,
+  "variable": "data",
+  "struct_dims": [
+   1,
+   1
+  ],
+  "fields": [
+   "EVENTS",
+   "CHANNELS",
+   "MAP",
+   "SNR"
+  ],
+  "first_field": "EVENTS",
+  "first_field_class": 1,
+  "first_field_dims": [
+   1,
+   135
+  ],
+  "decompressed_bytes_used": 144
+ }
+}
