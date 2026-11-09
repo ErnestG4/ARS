@@ -16,6 +16,14 @@ VERDICTS = [
          evidence="reread/results/H1/result.json", decided_in="Will 2026-10-29, 2026-10-30 (DECISIONS.md); reread/REREAD_FINDINGS.md"),
 ]
 
+# Process flags on a claim (Will's rulings): a flag table row pointing at the committed evidence; no status change.
+PROCESS_FLAGS = [
+    dict(claim="H1", flag="process_miss_brief_C", grade="SESSION", evidence="reread/H1C_MAPPING_2026-11-09.md",
+         effect=("none on any verdict: brief C (a 2026-11-09 planning session) was drafted without reading the Allen "
+                 "re-read (A0-A2, the mechanistic report) or the 2026-10-20 pvc-11 ruling. Caught at mapping (6810ed9), "
+                 "before any registration or compute (Will 2026-11-09: record it as a process miss).")),
+]
+
 
 def apply(con, root):
     cur = con.cursor()
@@ -26,4 +34,11 @@ def apply(con, root):
             raise ValueError(f"reread evidence missing: {v['evidence']}")
         cur.execute("UPDATE claim SET status = ?, status_reason = ?, status_grade = ?, decided_in = ? WHERE id = ?",
                     (v["status"], v["reason"], v["grade"], v["decided_in"], v["claim"]))
-    return len(VERDICTS)
+    for f in PROCESS_FLAGS:
+        if not cur.execute("SELECT 1 FROM claim WHERE id = ?", (f["claim"],)).fetchone():
+            raise ValueError(f"process flag for unknown claim {f['claim']}")
+        if not (Path(root) / f["evidence"]).exists():
+            raise ValueError(f"process-flag evidence missing: {f['evidence']}")
+        cur.execute("INSERT INTO flag (claim_id, flag, evidence, grade, effect) VALUES (?, ?, ?, ?, ?)",
+                    (f["claim"], f["flag"], f["evidence"], f["grade"], f["effect"]))
+    return len(VERDICTS) + len(PROCESS_FLAGS)
