@@ -144,3 +144,49 @@ in O(N) time with exact arithmetic. It gives:
   p/q period q, Sturmian complexity n + 1 and balanced, and a random word failing both.
 
 **Licence:** AGPL-3.0-or-later (SPDX header kept).
+
+## Agreement-length pins (added 2026-11-08)
+
+**Will (2026-11-08, relayed by the pll-fabric session):** the agreement-length pins go into WORDS_FIXES as acceptance
+tests, each with its slope convention stated: the golden F44/F46 vs F45/F47 case, the silver row in both conventions,
+and the cubic.
+
+Every pin is at intercept 0, counted in letters from index 0 (L = n* − 1). The rational is given in the pin's own
+convention; its density is in brackets where they differ.
+
+| Target | Convention | Rational | Side | Lower word L | Upper word L | Factor L |
+|---|---|---|---|---|---|---|
+| 1/φ² | density | F₄₅/F₄₇ = 1134903170/2971215073 | above | 2,971,215,072 | 7,778,742,048 | 7,778,742,048 |
+| 1/φ² | density | F₄₄/F₄₆ = 701408733/1836311903 | below | 4,807,526,975 | 1,836,311,902 | 4,807,526,975 |
+| silver: √2 − 1 | line | 543339720/1311738121 (density 543339720/1855077841) | below | 6,333,631,923 | 1,855,077,840 | 6,333,631,923 |
+| 1 − 1/√2 (the same word) | density | 543339720/1855077841 | below | 6,333,631,923 | 1,855,077,840 | 6,333,631,923 |
+| √2 − 1 (a different word) | density | 543339720/1311738121 | below | 4,478,554,082 | 1,311,738,120 | 4,478,554,082 |
+| ∛2 − 1 | density | 636453391/2448641198 | below | 5,967,806,872 | 2,448,641,197 | 5,967,806,872 |
+
+- The same fraction 543339720/1311738121 gives different words, and different L, depending on the convention.
+- The lower-word values were reproduced by three implementations: the specarith desk check, pll-fabric's audit, and a
+  third check pasted by Will. The upper-word and factor values are from this session only.
+- **Acceptance.**
+  - `prefix_agreement` (lower and upper) and `factor_agreement` return these values.
+  - The defining floors differ at n* = L + 1 and agree at L.
+  - `longest_agreement_rational(1/φ², 2³² − 1)` returns F₄₄/F₄₆ for lower words, and F₄₅/F₄₇ for upper words and
+    for factor agreement.
+
+## Corrections found while implementing (2026-11-08)
+
+Two statements above are false as written. The fixed file states the true version, and its tests check that.
+
+- **B1, "the last term is a lower bound".** False. In 900 random windows (300 each of golden, silver and ∛2 − 1),
+  after folding:
+  - golden: the last term exceeded the true term in every window, since every golden term is 1;
+  - ∛2 − 1: it was below the true term in 100 windows, above it in 187, and equal in the rest.
+  - The contract is now: every term but the last is exact, and the last is not exact and not a bound.
+  - The all-but-last part holds in 9000/9000 windows.
+- **B1, `complete`.** A window of an irrational word can hold two periods of a rational word: 85 to 133 of 300
+  windows did. `complete` then gives that rational's CF, which is consistent with the window, but the source need not
+  be rational. This is documented.
+- **C3, "its endpoints are the neighbouring Farey fractions of the window length".** False. The density interval's
+  endpoints are Farey fractions of order ≤ N (denominators ≤ N), but in 168 of 300 random windows they are not Farey
+  neighbours (determinant ≠ 1). Smallest example: "01" has density interval [0, 1], and 1/2 lies between.
+  - The tests check containment of the true slope and denominators ≤ N.
+  - The interval is cross-checked against `is_mechanical` at every rational density with denominator ≤ 2N.
