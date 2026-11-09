@@ -178,3 +178,46 @@ the band count is doubled before the gate.
   - The printed closed form tends to 2p^{−Σ} − 1, which is the limit the run checked.
 - The pass rule and the computation (`s3_internal.py e1`) are as committed. The statement about convergence is replaced
   by this limit.
+
+## Amendment 1 (2026-11-09, before any power-stage or S3-E2 computation): cost
+
+**The cost estimate was wrong.**
+- The committed estimate assumed about 2 ms per ρ₄ evaluation. A timing-only smoke test (no values printed) measured
+  **1.1 s per point** at p ≤ 10⁵ (200 points in 225 s), and 48 s per cs4ref node at p ≤ 10⁴.
+- As committed, the power stage would cost about 640 core-h rather than 1.2, and the S3-E2 grid about 8 core-h.
+- Neither has been run. They are changed as follows. The logic of the gate and the pass rules are unchanged.
+
+**Δρ₄ is computed directly** (`deltalib.py`).
+- In `cs4fast.FastZeta.J13p` the S13 piece has zero phase. So Δρ₄ = −2·Σ S13(singleton; triple)/ℓ⁴ over the eight
+  (1,3) and (3,1) index terms.
+- It agrees with the full printed-minus-corrected difference to 6e-13 relative (3 points, ℓ = 9, p ≤ 10⁴), at about
+  2 ms per point. It is used at p ≤ 10⁵.
+
+**Power gate.**
+- E_p − E_c = Σ N_band ∫Δρ₄ is exact (deltalib).
+- For the SE only, E_c is replaced by the sine-kernel ρ₄ (`route_a_zeta.sine_rho`) as a proxy. This is a design-time
+  approximation.
+- Bands: 8 equal-count bands of t ∈ [10⁴, 1 132 490.66], from the smooth count N(t) = (t/2π)·log(t/2πe) + 7/8. Model
+  at each band's zero-weighted t. No zero is read.
+- **R-coinc** cells:
+  - offsets u, v ∈ [0.4, 3.0] in boxes of side 0.2: 13 boxes, 91 cells with i < j and 13 diagonal cells (u < v, by
+    halving the symmetric square);
+  - y = x₂ − x₁ ∈ (0, δ], δ ∈ {0.05, 0.1, 0.2, 0.3};
+  - 6³ Gauss–Legendre nodes per cell.
+  - Candidates: R⁻(δ) (cells with ΔE < 0 in every band) and R⁺(δ) (> 0 in every band). That makes 8 candidates.
+- **R-match** as committed (W = 4, cells of side 0.1, 8 nodes per cell, the weight sign(ΣΔE)).
+- **κ** from CUE_500, 4000 Haar matrices, seeded (2·10⁶ points, matching the data size): κ = var/mean of each
+  candidate's count over matrices. This replaces CUE_2000 × 1000 at the same total size.
+- If the best separation is ≥ 3, the corrected E_c is computed exactly for that statistic only, by the full model at
+  p ≤ 10⁴ with the truncation check below, together with its control and witness. The data are read after that.
+
+**S3-E2.** Corrected ρ₄ by the full model at p ≤ 10⁴. Printed = corrected + Δρ₄ (deltalib, same p). The floor is the
+larger of:
+- the evaluator error (fast vs cs4ref at the 10 smallest-|ρ| nodes per ℓ, as committed);
+- the truncation change (corrected at p ≤ 10⁵ vs p ≤ 10⁴, at 50 seeded grid nodes per ℓ).
+
+**Cost now.**
+- S3-E2: 2527 points × 5 ℓ × 0.12 s ≈ 25 min, plus 50 references × 48 s ≈ 40 min, plus truncation 250 × 1.1 s ≈ 5 min:
+  about 1.2 core-h, on spot.
+- Power gate: Δ on about 0.8M nodes × 2 ms ≈ 0.45 core-h; sine proxy negligible; CUE 4000 × 0.15 s ≈ 10 min.
+- Stop rule as committed: 1.5× each estimate.
