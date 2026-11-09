@@ -16,7 +16,8 @@ E2 (J₁₃'s prime-sum sign). Positivity: a 4-point density must be ≥ 0 (CS08
 ℓ ∈ {12, 16, 20, 30} and the corrected minimum ≥ −floor at ℓ ∈ {16, 20, 30}.
 
   python s3_internal.py e1 OUT.json
-  python s3_internal.py e2 OUT.json [NREF]
+  python s3_internal.py e2one ELL PART.json        (one ℓ; Amendment 1)
+  python s3_internal.py e2merge OUT.json PART…      (the pass rule)
 """
 import json
 import math
@@ -30,6 +31,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "cs4"))
 sys.path.insert(0, os.path.join(HERE, "..", "ph2"))
 sys.path.insert(0, os.path.join(HERE, "..", "ph2r2"))
+sys.path.insert(0, HERE)
 
 
 def primes_above(lo, count):
@@ -112,49 +114,56 @@ def grid():
     return np.array(pts)
 
 
-def run_e2(out, nref=10):
+def run_e2_one(ell, out, nref=10, ntrunc=50):
+    """One ℓ (Amendment 1): corrected ρ₄ by the full model at p ≤ 10⁴; printed = corrected + Δρ₄ (deltalib, same p);
+    floor = max(evaluator error vs cs4ref at the nref smallest-|ρ| nodes, truncation change p ≤ 10⁵ vs 10⁴ at ntrunc
+    seeded nodes)."""
     import mpmath as mp
     import cs4fast as F
     import cs4ref as RF
     import route_a_zeta as RZ
-
-    class S13Printed(F.FastZeta):
-        def S13(self, *a):
-            return -F.FastZeta.S13(self, *a)
-
+    import deltalib as D
     G = grid()
     ds = [G[:, k].copy() for k in range(4)]
-    res, t0 = [], time.time()
-    for ell in ELLS:
-        t = 2 * math.pi * math.exp(ell)
-        Zc, Zp = F.FastZeta(t, 100_000), S13Printed(t, 100_000)
-        rc, rp = RZ.rho(Zc, ds).real, RZ.rho(Zp, ds).real
-        # evaluator floor: fast vs 50-digit reference, both p ≤ 10⁴, at the nref nodes with the smallest |rho corrected|
-        idx = np.argsort(np.abs(rc))[:nref]
-        Zf, ref = F.FastZeta(t, 10_000), RF.ZetaRef(mp.mpf(t), pmax=10_000)
-        L = float(Zf.ell)
-        errs = []
-        for i in idx:
-            xs = [2 * math.pi * float(G[i, k]) / L for k in range(4)]
-            fast = RZ.rho(Zf, [np.array([G[i, k]]) for k in range(4)])[0].real
-            refv = float(mp.re(ref.R([mp.mpf(x) for x in xs]))) / L ** 4
-            errs.append(abs(fast - refv))
-        floor = max(errs)
-        r = dict(ell=ell, floor=floor, printed_min=float(rp.min()), corrected_min=float(rc.min()),
-                 printed_argmin=G[int(np.argmin(rp))].tolist(), corrected_argmin=G[int(np.argmin(rc))].tolist(),
-                 printed_neg_frac=float(np.mean(rp < -10 * floor)), corrected_neg_frac=float(np.mean(rc < -floor)),
-                 n=len(G), seconds=round(time.time() - t0, 1))
-        res.append(r)
-        print(json.dumps(r), flush=True)
+    t0 = time.time()
+    t = 2 * math.pi * math.exp(ell)
+    Z = F.FastZeta(t, 10_000)
+    rc = RZ.rho(Z, ds).real
+    rp = rc + D.delta_rho4(Z, ds).real
+    idx = np.argsort(np.abs(rc))[:nref]
+    ref = RF.ZetaRef(mp.mpf(t), pmax=10_000)
+    L = float(Z.ell)
+    ev = []
+    for i in idx:
+        refv = float(mp.re(ref.R([mp.mpf(2 * math.pi * float(G[i, k]) / L) for k in range(4)]))) / L ** 4
+        ev.append(abs(rc[i] - refv))
+    sel = np.random.default_rng(int(ell * 10)).choice(len(G), ntrunc, replace=False)
+    Z5 = F.FastZeta(t, 100_000)
+    r5 = RZ.rho(Z5, [G[sel, k].copy() for k in range(4)]).real
+    tr = np.abs(r5 - rc[sel])
+    floor = float(max(max(ev), tr.max()))
+    r = dict(ell=ell, floor=floor, eval_err=float(max(ev)), trunc=float(tr.max()), printed_min=float(rp.min()),
+             corrected_min=float(rc.min()), printed_argmin=G[int(np.argmin(rp))].tolist(),
+             corrected_argmin=G[int(np.argmin(rc))].tolist(), printed_neg_frac=float(np.mean(rp < -10 * floor)),
+             corrected_neg_frac=float(np.mean(rc < -floor)), n=len(G), seconds=round(time.time() - t0, 1))
+    json.dump(r, open(out, "w"), indent=1)
+    return 0
+
+
+def merge_e2(out, parts):
+    res = sorted((json.load(open(f)) for f in parts), key=lambda r: r["ell"])
+    assert [r["ell"] for r in res] == ELLS
     hold = (all(r["printed_min"] < -10 * r["floor"] for r in res if r["ell"] in (12.0, 16.0, 20.0, 30.0))
             and all(r["corrected_min"] >= -r["floor"] for r in res if r["ell"] in (16.0, 20.0, 30.0)))
     json.dump(dict(support="S3-E2", holds=hold, rows=res, grid=dict(ys=YS, a="0.2:2.0:0.1", b="a+0.1:3.0:0.1")),
               open(out, "w"), indent=1)
-    print("S3-E2 holds" if hold else "S3-E2 does not hold")
+    print("S3-E2 merged:", len(res), "rows")
     return 0
 
 
 if __name__ == "__main__":
     if sys.argv[1] == "e1":
         sys.exit(run_e1(sys.argv[2]))
-    sys.exit(run_e2(sys.argv[2], *(int(v) for v in sys.argv[3:4])))
+    if sys.argv[1] == "e2one":
+        sys.exit(run_e2_one(float(sys.argv[2]), sys.argv[3]))
+    sys.exit(merge_e2(sys.argv[2], sys.argv[3:]))

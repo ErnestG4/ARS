@@ -221,3 +221,7 @@ larger of:
   about 1.2 core-h, on spot.
 - Power gate: Δ on about 0.8M nodes × 2 ms ≈ 0.45 core-h; sine proxy negligible; CUE 4000 × 0.15 s ≈ 10 min.
 - Stop rule as committed: 1.5× each estimate.
+- **Count correction to Amendment 1** (before the run). 13 boxes give 91 R-coinc cells in all: 78 with i < j and 13
+  diagonal. Amendment 1 wrote "91 cells with i < j and 13 diagonal"; the code uses 91 in all.
+- The CUE timing is 1.1 s per CUE_500 matrix on spot, single-threaded, so 4000 matrices on 8 processes take about
+  10 min.
