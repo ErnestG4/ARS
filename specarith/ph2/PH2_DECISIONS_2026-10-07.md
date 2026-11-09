@@ -2768,3 +2768,72 @@ L18f relaunch approved at the measured ~0.84 core-h, stopping at more than 1.25�
 Before opening anything: cmp the relaunch’s −7 output against the stopped record (sha256 05d47895), neither viewed. They must be byte-identical, or report.
 Note spot’s load at both runs as a possible cause of the 50% slowdown.
 Will does all pushes.
+
+## CC brief B: Conrey–Snaith errata packet (2026-11-09; Will, verbatim)
+
+# CC brief B: Conrey–Snaith errata packet
+
+For: the specarith session. Drafted 2026-11-09 in chat, without a repo read.
+The chat record says two errata were found in CS08 during the specarith arc
+(recorded there as the A* local-factor sign and the J13 prime-sum sign). Use
+the repo's record of them, not this sentence.
+
+## Goal
+A packet that the paper's authors could check in under an hour, and that
+would survive them saying "that is a convention, not an error." Nothing is
+sent by this session. Will decides whether and when to send.
+
+## Step 1: pin down exactly what is claimed
+For each erratum:
+1. Identify every version of the paper: each arXiv version and the journal
+   version. Record equation numbers in each. Check whether the sign differs
+   between versions.
+2. Quote the smallest fragment needed to locate the term, with page and
+   equation number. State the printed form and the proposed form.
+3. Search for an existing correction: later arXiv versions, a published
+   erratum, and later papers by the same authors or others that restate the
+   formula. If a later source already has the corrected sign, the packet
+   becomes "already corrected in X", which is still worth recording.
+4. Rule out convention. List every definition the sign depends on (the
+   definition of the local factor, the orientation of contours, the sign
+   convention for the logarithmic derivative, how the prime sum is indexed).
+   Show that under the paper's own stated conventions the printed sign is
+   inconsistent with another equation in the same paper. If that cannot be
+   shown, the claim is downgraded to "sign differs from our derivation under
+   convention C" and labelled so.
+
+## Step 2: three independent supports per erratum
+1. **Blind re-derivation.** A fresh-context agent is given the paper's
+   recipe and definitions, and is not told which sign is in question or what
+   the repo believes. It derives the term. Record its result before comparison.
+2. **Numerical discrimination.** Evaluate printed and proposed forms against
+   zero data in a regime where they differ by more than the noise. Report
+   the size of the difference in standard errors, the data used, and the
+   regime. Include a regime where the two forms agree, as a control.
+3. **Internal consistency.** A limit, symmetry or special case inside the
+   paper that only one of the two signs satisfies.
+
+A support that fails is reported as failed. If fewer than two of three hold
+for an erratum, mark it NOT ESTABLISHED and leave it out of the note.
+
+## Step 3: witness that must fail
+Plant a deliberately wrong sign somewhere the paper is known to be right.
+The numerical check must flag it. If it does not, the check has no power and
+support 2 is void.
+
+## Step 4: deliverables
+- `ERRATA_CS08.md`: one page. Per erratum: location in each version, printed
+  form, proposed form, the three supports with one line each, status label.
+- One script, no dependencies beyond the repo's environment, that reproduces
+  support 2 in about a minute on a laptop, with pinned input hashes.
+- A draft note to the authors, 150 words or fewer: what was being computed,
+  the two locations, the proposed signs, a link to the script, and a direct
+  question ("is this a known correction or a convention we have misread?").
+  No claims beyond the two signs.
+- A list of where in the repo each sign is used, so that a reply from the
+  authors can be propagated in one pass.
+
+## Status labels
+Every statement in the packet carries a label from the map doc. A sign that
+rests only on the repo's own derivation is Derived, unchecked until the
+blind re-derivation and one other support agree.
