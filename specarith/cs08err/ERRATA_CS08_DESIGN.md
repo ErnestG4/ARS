@@ -167,3 +167,14 @@ the band count is doubled before the gate.
   - At about 2 ms per evaluation, ≈ 1.2 core-h. Run on spot through pueue (specarith-scored), 20 workers.
 - CUE surrogates: a few core-minutes. Data pass: minutes.
 - Stop rule: a run stops if its CPU exceeds 1.5× its estimate. That launch is reported and not resumed without Will.
+
+## Correction (2026-11-09, after the S3-E1 run; wording only, the computation is unchanged)
+- S3 for E1 above says the paper requires 𝒜 to be an absolutely convergent Euler product. **It does not say so.** The
+  v1 source contains no "converg".
+- The argument is restated on a limit inside the paper. By eqs. (Azeta) and (Aptheta), the local factor is
+  Z_p(B⁻, A⁻; A, B)·∫₀¹ 𝒜_{p,θ} dθ.
+  - Every factor of it, z_p(1 + x + y)^{±1} and z_{p,±θ}(½ + x)^{±1}, tends to 1 as p → ∞, uniformly in θ, for
+    small shifts. So the paper's own definition tends to 1.
+  - The printed closed form tends to 2p^{−Σ} − 1, which is the limit the run checked.
+- The pass rule and the computation (`s3_internal.py e1`) are as committed. The statement about convergence is replaced
+  by this limit.
