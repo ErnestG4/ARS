@@ -1,0 +1,71 @@
+{
+ "label": "POST-HOC (Will 2026-11-09): rate-only surrogates on the 12 read sessions; not a verdict",
+ "draws": 100,
+ "n_units": 939,
+ "seconds": 14303,
+ "surrogate": "inhomogeneous Poisson at the unit's own per-condition PSTH (k_p = 20 kernel rule), within presentations; read by arms.arm_a0b / arm_a1 exactly as the real read",
+ "seeds": [
+  20261109,
+  3582065400,
+  "session",
+  "unit",
+  "draw"
+ ],
+ "A0b": {
+  "real_meta_rho": 0.0827166649960732,
+  "real_ci95": [
+   0.021633571533934234,
+   0.14641304935940386
+  ],
+  "surrogate_mean": 0.508757695002448,
+  "surrogate_sd": 0.013675372359106718,
+  "surrogate_q025_q975": [
+   0.4838755788553021,
+   0.5341208764312613
+  ],
+  "surrogate_min_max": [
+   0.4731323025369535,
+   0.5478804565527435
+  ],
+  "fraction_of_draws_at_or_below_real": 0.0,
+  "surrogate_sessions_positive_median": 12.0
+ },
+ "A1": {
+  "real_meta_rho": -0.2668673919624836,
+  "real_ci95": [
+   -0.3235480016385046,
+   -0.19530458589529068
+  ],
+  "surrogate_mean": -0.34098021611174417,
+  "surrogate_sd": 0.004705928669359235,
+  "surrogate_q025_q975": [
+   -0.349592746693503,
+   -0.3322799727551239
+  ],
+  "surrogate_min_max": [
+   -0.3532658154065197,
+   -0.329636844464477
+  ],
+  "fraction_of_draws_at_or_below_real": 1.0,
+  "surrogate_sessions_positive_median": 0.0
+ },
+ "A1r": {
+  "real_meta_rho": -0.08906807078007609,
+  "real_ci95": [
+   -0.14938163295610865,
+   -0.02049697592663574
+  ],
+  "surrogate_mean": -0.12151413853555493,
+  "surrogate_sd": 0.018348927489626094,
+  "surrogate_q025_q975": [
+   -0.1578656245431592,
+   -0.08999526254572353
+  ],
+  "surrogate_min_max": [
+   -0.1724907768105601,
+   -0.07801548835024885
+  ],
+  "fraction_of_draws_at_or_below_real": 0.98,
+  "surrogate_sessions_positive_median": 2.0
+ }
+}

@@ -236,6 +236,36 @@ The eight F2 "oscillation" units:
 7. **F4 confound arms R2 and R4 refused about half their replicates**: 5,961 and 6,040 of 12,000 (219–270 of 500
    per group). They are reported, not gated, and no F4 group is flagged.
 
+### H1 POST-HOC (2026-11-09, Will): rate-only surrogates under the per-condition unfold, on the 12 read sessions
+**POST-HOC. Not a verdict; no label changes.** Will asked whether this had already been run. It had not:
+- `characterise_a1_scale` used synthetic trains, not per-cell surrogates, and computed no OSI correlation.
+- The mech report's confound U is per medoid, read through F1/F2/F4, again with no OSI correlation.
+
+It was run now with `runs/h1_allen_rate_surrogates_2026-11-09.py`; outputs are in
+`reread/results/H1/posthoc_rate_surrogates/`.
+- **Surrogate.** Per unit and per draw, an inhomogeneous Poisson train at the unit's own per-condition PSTH (the k_p = 20
+  kernel rule), within presentations. Spike history and trial-to-trial gain are removed; tuning and stimulus-locked
+  modulation are kept.
+- **Read.** Each draw is read exactly as the real data were (`arms.arm_a0b` / `arm_a1`, then `stats.per_session` +
+  `meta_fixed`).
+- **Scale.** 939 units, 100 draws, 4.0 h.
+
+| arm | real meta ρ (bootstrap 95%) | rate-only surrogate: mean (sd over draws) | surrogate 2.5–97.5% | draws ≤ real | sessions > 0 (surrogate median) |
+|---|---|---|---|---|---|
+| A0b (raw within-presentation) | +0.083 [+0.02, +0.15] | +0.509 (0.014) | [+0.484, +0.534] | 0.00 | 12 |
+| **A1 (PSTH-LOO unfold)** | **−0.267 [−0.32, −0.20]** | **−0.341 (0.005)** | **[−0.350, −0.332]** | **1.00** | **0** |
+| A1r (renormalised) | −0.089 [−0.15, −0.02] | −0.122 (0.018) | [−0.158, −0.090] | 0.98 | 2 |
+
+Observed, not interpreted:
+1. **A1.** A rate-only process gives A1's negative sign in every draw, and every session ≤ 0 (median), at a larger
+   magnitude than the real data (−0.341 against −0.267). The real value lies above all 100 surrogate draws.
+2. **The surrogate spread is draw noise on the same 939 units only.** It does not include unit sampling.
+   - The real value's unit-bootstrap interval [−0.32, −0.20] excludes the surrogate mean, but only just.
+   - The paired difference (real − surrogate, bootstrapped over units) was not computed, so no test is claimed.
+3. **A0b.** Raw within-presentation spacings of the rate-only process correlate with OSI at +0.51 in all 12 sessions.
+   The real data give +0.08. This is brief C's stated confound mechanism (rate modulation alone produces a
+   spacing–selectivity correlation), seen on these units' own PSTHs.
+
 ## Standing lesson for future rules (Will 2026-10-30; H1_RULE.md is not amended)
 Count clauses ("the sign agrees in ≥ k sessions", "≥ k units", and the like):
 1. **are proportional** to the units actually readable, never fixed counts;
