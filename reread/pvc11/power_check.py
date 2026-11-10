@@ -53,10 +53,12 @@ SURROGATES (brief C), per cell, S_DRAWS draws each
   ISIs, 0, 3 ms) (generated at lambda / (1 - lambda d), then spikes within d of the previous one removed). Read under
   U-cond (SURVIVES's "exceeds the S-psth-refr surrogate distribution").
 
-CALIBRATION (shared, as a stratum): groups by kappa bin (5 bins on [0, 4]) for tuned pools, one group for untuned
-pools; per group, a representative Poisson cell at the bin centre gives the segment counts; f_lo = 5 / median span;
-R_CAL Poisson and GUE template replicates on those counts -> (m_b, s_b) and v_GUE. A cell whose own floor 5 / median
-span exceeds the group f_lo is VOID for that read (A2's rule).
+CALIBRATION (A2's shared calibration, strata.py S6), one per unfolding (U-cond, U-global), shared by every cell of
+every pool: a floors pass computes each read's qualifying events and floor 5 / median span (no statistic); f_lo = the
+MAX of the floors over all N_min-qualified reads of that unfolding (real and surrogate, all pools), so no read is
+VOID. Template counts = the U-cond segment counts of one untuned Poisson cell at R0; R_CAL Poisson and GUE replicates
+on those counts at each f_lo -> (m_b, s_b), v_GUE; j = f2_offset(that cell's median span). With one calibration per
+unfolding, d_GUE, B and P are each one fixed function of the cell's binned S.
 
 DESIGN OF THE HELD-OUT READ (Will 2026-11-09): split by recording; the calibration recording chosen by a no-spike rule:
 THE RECORDING WITH THE FEWEST UNITS (monkey 2, 88 units) is the calibration half, so the held-out half (monkeys 1 and
@@ -84,10 +86,26 @@ favoured (P(SURVIVES) in each direction, P(EXPLAINED), 1 - the larger shuffled f
 Modes:
   --verify-unfold            closed-form unfold vs engine.unfold.psth_unfold on 3 synthetic cells
   --readability              qualifying events and readable fraction vs rate (no statistic)
-  --calibrate OUT            the shared calibrations
-  --pool NAME OUT [W] [LO:HI] cells of one pool (per-cell json lines)
+  --floors NAME OUT [W] [LO:HI]  floors pass of one pool (qualifying events and floor per read; no statistic)
+  --calibrate DIR [W]        the two shared calibrations from DIR/floors_*.jsonl -> DIR/calibration.json
+  --pool NAME OUT [W] [LO:HI]  statistics pass of one pool (per-cell json lines; DIR/calibration.json)
   --evaluate DIR             outcome rates from the pools
-  --pilot                    smoke test (seed base PILOT_BASE, 4 cells per pool), never read for the decision
+  --pilot DIR [N]            smoke test (seed base PILOT_BASE, N = 4 cells per pool, R_CAL = 4), never read for the
+                             decision; prints read states and timings only
+
+PILOT FIXES (2026-11-09, before any decision run; the first pilot, bb8a465, ran to its evaluate step and crashed).
+The pilot is synthetic on its own seed base and is never read for the decision; one pilot record's values were
+printed while debugging (disclosed here). Fixed:
+  1. Calibration: the first version took f_lo from ONE representative cell per kappa group and VOIDed any read whose
+     own floor lay above it. That is a knife edge: about half the reads voided by chance, and every tuned U-global
+     read voided (U-global spans are 1.28 s x mean rate for every trial, the U-cond spans of a tuned cell's readable
+     trials are longer). The kappa groups were also an oracle on the true tuning, which tracks OSI. Replaced by A2's
+     S6 rule with one shared calibration per unfolding (above), which needs the floors pass.
+  2. Speed: the surrogate PSTH summed every pooled event at every grid point (O(n^2): ~40 min per tuned cell). It and
+     the closed-form unfold now sum only the events within 8 bandwidths (omitted terms < 1e-14 relative).
+  3. Partial correlation: the precision-matrix form failed (SVD did not converge) on a constant column, and is not
+     the partial correlation when the covariates are collinear (mean rate and count are, by construction: every cell
+     has 2,400 trials of 1.28 s). Now residual regression on [1, Z] by minimum-norm least squares; constant -> nan.
 """
 import json
 import sys
@@ -124,7 +142,6 @@ REFR_Q, REFR_CAP = 0.005, 0.003
 POOL_N = 500
 S_DRAWS = 6
 R_CAL = 100
-KAPPA_BINS = np.linspace(0.0, KAPPA_MAX, 6)
 N_DATASETS = 1000
 N_SUR_REPS = 100
 ALPHA = 0.05
@@ -213,17 +230,31 @@ def covariates(trials, labels):
 
 
 # ---------------------------------------------------------------------------------------------------- unfolds
+def _win_sum(q, p_sorted, bw, fn, chunk=2048):
+    """sum over the p within 8 bw of each q of fn((q - p) / bw) (vectorised; p sorted). Also returns the count of p
+    below q - 8 bw."""
+    W = 8.0 * bw
+    lo = np.searchsorted(p_sorted, q - W)
+    hi = np.searchsorted(p_sorted, q + W)
+    out = np.zeros(q.size)
+    for a in range(0, q.size, chunk):
+        width = int((hi[a:a + chunk] - lo[a:a + chunk]).max())
+        if width:
+            idx = lo[a:a + chunk, None] + np.arange(width)[None, :]
+            v = fn((q[a:a + chunk, None] - p_sorted[np.minimum(idx, p_sorted.size - 1)]) / bw)
+            out[a:a + chunk] = np.where(idx < hi[a:a + chunk, None], v, 0.0).sum(axis=1)
+    return out, lo
+
+
 def _cdf_sum(e, p_sorted, bw):
     """sum over p of [Phi((e - p)/bw) - Phi(-p/bw)], truncated at 8 bw (each omitted term < 1e-15)."""
     W = 8.0 * bw
-    lo = np.searchsorted(p_sorted, e - W)
-    hi = np.searchsorted(p_sorted, e + W)
-    out = lo.astype(float)
-    for j in range(e.size):
-        if hi[j] > lo[j]:
-            out[j] += ndtr((e[j] - p_sorted[lo[j]:hi[j]]) / bw).sum() - 0.0
+    s, lo = _win_sum(e, p_sorted, bw, ndtr)
     near0 = p_sorted[p_sorted < W]
-    return out - ndtr(-near0 / bw).sum() if near0.size else out
+    return lo + s - (ndtr(-near0 / bw).sum() if near0.size else 0.0)
+
+
+_PHI = lambda z: np.exp(-0.5 * z * z)  # noqa: E731
 
 
 def unfold_cond(trials, labels, n_seg_min=N_SEG_MIN, k_p=K_P):
@@ -268,10 +299,7 @@ def psth(trials, k_p=K_P):
         return np.array([0.0, dur]), np.zeros(2)
     bw = k_p * dur / pool.size
     grid = np.linspace(0.0, dur, int(np.ceil(dur / bw * 20)) + 1)
-    lam = np.zeros(grid.size)
-    for a in range(0, pool.size, 512):
-        z = (grid[:, None] - pool[None, a:a + 512]) / bw
-        lam += np.exp(-0.5 * z * z).sum(axis=1)
+    lam = _win_sum(grid, pool, bw, _PHI)[0]                     # truncated at 8 bw (omitted terms < 1e-14)
     return grid, lam / (np.sqrt(2 * np.pi) * bw * len(trials))
 
 
@@ -280,12 +308,20 @@ def refractory(trials):
     return float(np.clip(np.quantile(isi, REFR_Q), 0.0, REFR_CAP)) if isi.size else 0.0
 
 
-def surrogate(trials, labels, g, dead=0.0):
+def cond_psth(trials, labels):
+    """{condition: (grid, lambda)}: the real trials' per-condition PSTH, computed once per cell and shared by all its
+    surrogate draws (it depends on the real trials only)."""
+    labs = np.asarray(labels)
+    return {lab: psth([trials[i] for i in np.nonzero(labs == lab)[0]]) for lab in sorted(set(labels))}
+
+
+def surrogate(trials, labels, g, dead=0.0, rates=None):
     out = [None] * len(trials)
     labs = np.asarray(labels)
+    rates = rates or cond_psth(trials, labels)
     for lab in sorted(set(labels)):
         idx = np.nonzero(labs == lab)[0]
-        grid, lam = psth([trials[i] for i in idx])
+        grid, lam = rates[lab]
         lam_gen = lam / np.clip(1.0 - lam * dead, 0.05, None) if dead > 0 else lam
         lmax = float(lam_gen.max())
         for i in idx:
@@ -308,16 +344,20 @@ def surrogate(trials, labels, g, dead=0.0):
 
 
 # ------------------------------------------------------------------------------------------------ statistics
+def floor_of(segs):
+    return float(5.0 / np.median([x[-1] - x[0] for x in segs])) if segs else float("nan")
+
+
 def read_stats(segs, cal):
-    """(d_GUE, B, P) on the group's bins, or nan (VOID / UNDERPOWERED)."""
+    """(d_GUE, B, P) on the unfolding's shared bins, or nan (UNDERPOWERED; VOID if the read's own floor lies above the
+    shared f_lo, which the S6 rule excludes for every read of the floors pass)."""
     from engine import verdict
     import nmin
     from reread.h1.mech import stats as ST
     nq = int(sum(x.size for x in segs))
     if nq < N_MIN or not segs:
         return dict(d_GUE=np.nan, B=np.nan, P=np.nan, n_q=nq, n_segments=len(segs), state="UNDERPOWERED")
-    own_floor = float(5.0 / np.median([x[-1] - x[0] for x in segs]))
-    if own_floor > cal["f_lo"]:
+    if floor_of(segs) > cal["f_lo"]:
         return dict(d_GUE=np.nan, B=np.nan, P=np.nan, n_q=nq, n_segments=len(segs), state="VOID")
     bins, Sb = nmin.seg_binned(segs, cal["f_lo"])
     d = verdict.distances_d16(bins, Sb, {"GUE": dict(v=np.asarray(cal["v_GUE"]))})["GUE"]
@@ -328,48 +368,88 @@ def read_stats(segs, cal):
                 state="READ")
 
 
+# ------------------------------------------------------------------------------------------- the reads of a cell
+READS = ("Ucond", "Uglobal") + tuple(f"S_psth_Uglobal:{d}" for d in range(S_DRAWS)) + \
+    tuple(f"S_refr_Ucond:{d}" for d in range(S_DRAWS))
+
+
+def unfolding_of(read):
+    return "Uglobal" if read.split(":")[0].endswith("Uglobal") else "Ucond"
+
+
+def cell_reads(pool, idx, base):
+    """(record, {read: segments}) for one cell: its two real reads and 2 x S_DRAWS surrogate reads. Deterministic in
+    (pool, idx, base), so the floors pass and the statistics pass see the same segments."""
+    spec, trials, labels = make_cell(pool, idx, base)
+    osi = spec["label"] if not POOLS[pool]["tuned"] else measured_osi(trials, labels)
+    rec = dict(pool=pool, cell=idx, osi=osi, **spec, cov=covariates(trials, labels))
+    segs = {"Ucond": unfold_cond(trials, labels)[0], "Uglobal": unfold_global(trials)}
+    dead = refractory(trials)
+    rec["refractory_s"] = dead
+    rates = cond_psth(trials, labels)
+    for d in range(S_DRAWS):
+        segs[f"S_psth_Uglobal:{d}"] = unfold_global(surrogate(trials, labels, rng(base, pool, "spsth", idx, d),
+                                                              rates=rates))
+        s2 = surrogate(trials, labels, rng(base, pool, "srefr", idx, d), dead=dead, rates=rates)
+        segs[f"S_refr_Ucond:{d}"] = unfold_cond(s2, labels)[0]
+    return rec, segs
+
+
+def floor_task(args):
+    pool, idx, base = args
+    from gates import common as C
+    C.cap_memory(4.0)
+    _, segs = cell_reads(pool, idx, base)
+    return dict(pool=pool, cell=idx, reads={r: [int(sum(x.size for x in segs[r])), floor_of(segs[r])] for r in READS})
+
+
 # ----------------------------------------------------------------------------------------------- calibration
-def calibration_group(pool, kappa):
-    if not POOLS[pool]["tuned"]:
-        return "untuned"
-    b = int(np.clip(np.searchsorted(KAPPA_BINS, kappa, side="right") - 1, 0, len(KAPPA_BINS) - 2))
-    return f"kappa{b}"
-
-
-def calibrate_one(args):
-    name, kappa, base = args
-    import nmin
-    from engine import verdict
-    from reread.h1 import perseg
-    from reread.h1.mech import stats as ST
-    g = rng(base, "cal", name)
-    gc = tuning(kappa, 0.0) if name != "untuned" else np.ones(N_DIR)
-    trials = [(renewal_trial(R0 * gc[c], 1.0, g), DUR) for c in range(N_DIR) for _ in range(N_TRIALS)]
+def calibrate(directory, base=BASE, workers=6, r_cal=None):
+    """One shared calibration per unfolding (A2's shared calibration; strata.py S6): f_lo = the MAX over every
+    N_min-qualified read of every pool's floors file (real and surrogate reads of that unfolding) of 5 / median span.
+    Template counts: the U-cond segment counts of one untuned Poisson cell at R0 (the 'calibration cell'); R_CAL
+    Poisson and GUE replicates on those counts at each f_lo -> (m_b, s_b), v_GUE; j = f2_offset(median span)."""
+    r_cal = r_cal or R_CAL
+    fl = {"Ucond": [], "Uglobal": []}
+    for f in sorted(Path(directory).glob("floors_*.jsonl")):
+        for line in f.read_text().splitlines():
+            if line.strip():
+                for r, (nq, flo) in json.loads(line)["reads"].items():
+                    if nq >= N_MIN:
+                        fl[unfolding_of(r)].append(flo)
+    g = rng(base, "cal", "cell")
+    trials = [(renewal_trial(R0, 1.0, g), DUR) for _ in range(N_DIR) for _ in range(N_TRIALS)]
     labels = [f"dir{c}" for c in range(N_DIR) for _ in range(N_TRIALS)]
-    segs, _ = unfold_cond(trials, labels)
-    counts = [x.size for x in segs]
-    f_lo = float(5.0 / np.median([x[-1] - x[0] for x in segs]))
-    bins = verdict.band_bins_d16(f_lo)
-    rows = {"Poisson": [], "GUE": []}
-    for kind in rows:
-        for r in range(R_CAL):
-            gr = rng(base, "cal", name, kind, r)
-            tpl = perseg.seg_template_perseg(kind, counts, gr)
-            rows[kind].append(nmin.seg_binned(tpl, f_lo)[1])
-    L = np.log(np.asarray(rows["Poisson"]))
-    vg = verdict.calibrate_d16(rows["GUE"], bins, "GUE")["v"]
-    return name, dict(kappa=kappa, f_lo=f_lo, n_bins=len(bins), median_count=float(np.median(counts)),
-                      n_segments=len(counts), m=L.mean(axis=0).tolist(), s=L.std(axis=0, ddof=1).tolist(),
-                      v_GUE=np.asarray(vg).tolist(), j=int(ST.f2_offset(np.median(counts))), r_cal=R_CAL)
-
-
-def calibrate(out, base=BASE, workers=6):
-    groups = [("untuned", 0.0, base)] + [(f"kappa{b}", float((KAPPA_BINS[b] + KAPPA_BINS[b + 1]) / 2), base)
-                                         for b in range(len(KAPPA_BINS) - 1)]
+    segs = {"Ucond": unfold_cond(trials, labels)[0], "Uglobal": unfold_global(trials)}
+    counts = [x.size for x in segs["Ucond"]]
+    keys = [(u, kind, r) for u in fl for kind in ("Poisson", "GUE") for r in range(r_cal)]
     with ProcessPoolExecutor(workers) as ex:
-        cal = dict(ex.map(calibrate_one, groups))
-    Path(out).write_text(json.dumps(cal, indent=1) + "\n")
+        rows = dict(zip(keys, ex.map(_cal_row, [(u, float(np.max(fl[u])), counts, kind, r, base)
+                                                for u, kind, r in keys], chunksize=4)))
+    from engine import verdict
+    from reread.h1.mech import stats as ST
+    cal = {}
+    for u in fl:
+        f_lo = float(np.max(fl[u]))
+        P = np.log(np.asarray([rows[(u, "Poisson", r)] for r in range(r_cal)]))
+        G = [rows[(u, "GUE", r)] for r in range(r_cal)]
+        bins = verdict.band_bins_d16(f_lo)
+        span = float(np.median([x[-1] - x[0] for x in segs[u]]))
+        cal[u] = dict(f_lo=f_lo, n_reads_qualified=len(fl[u]), floor_median=float(np.median(fl[u])),
+                      n_bins=len(bins), median_count=float(np.median(counts)), n_segments=len(counts),
+                      median_span=span, m=P.mean(axis=0).tolist(), s=P.std(axis=0, ddof=1).tolist(),
+                      v_GUE=np.asarray(verdict.calibrate_d16(G, bins, "GUE")["v"]).tolist(),
+                      j=int(ST.f2_offset(span)), r_cal=r_cal)
+    (Path(directory) / "calibration.json").write_text(json.dumps(cal, indent=1) + "\n")
     return cal
+
+
+def _cal_row(args):
+    u, f_lo, counts, kind, r, base = args
+    import nmin
+    from reread.h1 import perseg
+    tpl = perseg.seg_template_perseg(kind, counts, rng(base, "cal", u, kind, r))
+    return nmin.seg_binned(tpl, f_lo)[1]
 
 
 # --------------------------------------------------------------------------------------------------- one cell
@@ -377,47 +457,52 @@ def cell_task(args):
     pool, idx, cal, base = args
     from gates import common as C
     C.cap_memory(4.0)
-    spec, trials, labels = make_cell(pool, idx, base)
-    grp = cal[calibration_group(pool, spec["kappa"])]
-    osi = spec["label"] if not POOLS[pool]["tuned"] else measured_osi(trials, labels)
-    rec = dict(pool=pool, cell=idx, osi=osi, group=calibration_group(pool, spec["kappa"]), **spec,
-               cov=covariates(trials, labels))
-    rec["Ucond"] = read_stats(unfold_cond(trials, labels)[0], grp)
-    rec["Uglobal"] = read_stats(unfold_global(trials), grp)
-    dead = refractory(trials)
-    rec["refractory_s"] = dead
-    rec["S_psth_Uglobal"], rec["S_refr_Ucond"] = [], []
-    for d in range(S_DRAWS):
-        s1 = surrogate(trials, labels, rng(base, pool, "spsth", idx, d))
-        rec["S_psth_Uglobal"].append(read_stats(unfold_global(s1), grp))
-        s2 = surrogate(trials, labels, rng(base, pool, "srefr", idx, d), dead=dead)
-        rec["S_refr_Ucond"].append(read_stats(unfold_cond(s2, labels)[0], grp))
+    rec, segs = cell_reads(pool, idx, base)
+    rec["Ucond"] = read_stats(segs["Ucond"], cal["Ucond"])
+    rec["Uglobal"] = read_stats(segs["Uglobal"], cal["Uglobal"])
+    rec["S_psth_Uglobal"] = [read_stats(segs[f"S_psth_Uglobal:{d}"], cal["Uglobal"]) for d in range(S_DRAWS)]
+    rec["S_refr_Ucond"] = [read_stats(segs[f"S_refr_Ucond:{d}"], cal["Ucond"]) for d in range(S_DRAWS)]
     return rec
 
 
-def run_pool(pool, out, cal, workers, lo, hi, base=BASE):
+def run_tasks(fn, jobs, out, workers):
     done = set()
     p = Path(out)
     if p.exists():
         done = {json.loads(l)["cell"] for l in p.read_text().splitlines() if l.strip()}
-    jobs = [(pool, i, cal, base) for i in range(lo, hi) if i not in done]
+    jobs = [j for j in jobs if j[1] not in done]
     with ProcessPoolExecutor(workers) as ex, open(p, "a") as fh:
-        for rec in ex.map(cell_task, jobs, chunksize=1):
+        for rec in ex.map(fn, jobs, chunksize=1):
             fh.write(json.dumps(rec, default=float) + "\n")
             fh.flush()
 
 
+def run_floors(pool, out, workers, lo, hi, base=BASE):
+    run_tasks(floor_task, [(pool, i, base) for i in range(lo, hi)], out, workers)
+
+
+def run_pool(pool, out, cal, workers, lo, hi, base=BASE):
+    run_tasks(cell_task, [(pool, i, cal, base) for i in range(lo, hi)], out, workers)
+
+
 # --------------------------------------------------------------------------------------------------- evaluate
 def _partial(x, y, Zr):
-    """Spearman partial rho(x, y | Z) with Z already ranked; rows with a nan dropped. (rho, n)."""
+    """Spearman partial rho(x, y | Z) with Z already ranked; rows with a nan dropped. Residuals of the ranks of x and y
+    on [1, Z] by least squares (minimum-norm, so collinear covariates, e.g. mean rate and count, are allowed); a
+    constant x or y, or a zero residual, gives nan. (rho, n)."""
     from scipy.stats import rankdata
     ok = np.isfinite(x) & np.isfinite(y) & np.all(np.isfinite(Zr), axis=1)
     n = int(ok.sum())
     if n < 10:
         return np.nan, n
-    M = np.column_stack([rankdata(x[ok]), rankdata(y[ok]), Zr[ok]])
-    Pm = np.linalg.pinv(np.corrcoef(M, rowvar=False))
-    return float(-Pm[0, 1] / np.sqrt(Pm[0, 0] * Pm[1, 1])), n
+    X = np.column_stack([np.ones(n), Zr[ok]])
+    rx, ry = rankdata(x[ok]), rankdata(y[ok])
+    ex = rx - X @ np.linalg.lstsq(X, rx, rcond=None)[0]
+    ey = ry - X @ np.linalg.lstsq(X, ry, rcond=None)[0]
+    den = np.sqrt((ex @ ex) * (ey @ ey))
+    if not den > 1e-9 * n ** 2:
+        return np.nan, n
+    return float(ex @ ey / den), n
 
 
 def _meta(rr, nn, k):
@@ -444,62 +529,69 @@ def _arrays(recs):
 COVSETS = {"BRIEF": ("mean_rate", "rate_var", "fano", "count"), "RATE": ("mean_rate", "count")}
 
 
-def evaluate(directory, out=None, n_datasets=N_DATASETS, n_sur=N_SUR_REPS, base=BASE):
+def _eval_key(args):
+    """Outcome rates for one pool (or its shuffled-OSI version). Its own seed words, so the result does not depend on
+    the order or the worker it runs in."""
     from scipy.stats import norm, rankdata
+    key, A, shuffled, n_datasets, n_sur, base = args
     z1, z2 = norm.ppf(1 - ALPHA), norm.ppf(1 - ALPHA / 2)
+    N = A["osi"].size
+    g = rng(base, "eval", key)
+    acc = {cs: {s: dict(up=0, down=0, explained=0, rc=[], rg=[], sc=[], sg=[]) for s in STATS} for cs in COVSETS}
+    for ds in range(n_datasets):
+        pick = {m: g.integers(0, N, MONKEYS[m]) for m in HELD}
+        osi = {m: A["osi"][pick[m]] for m in HELD}
+        if shuffled:
+            osi = {m: g.permutation(osi[m]) for m in HELD}
+        dsel = {m: g.integers(0, S_DRAWS, (n_sur, MONKEYS[m])) for m in HELD}
+        for cs, cov in COVSETS.items():
+            Zr = {m: np.column_stack([rankdata(A["cov"][v][pick[m]]) for v in cov]) for m in HELD}
+            for si, st in enumerate(STATS):
+                def meta_of(vals):
+                    rr, nn, sg = [], [], []
+                    for m in HELD:
+                        r_, n_ = _partial(vals[m], osi[m], Zr[m])
+                        rr.append(r_); nn.append(n_); sg.append(np.sign(r_))
+                    rho, zs = _meta(rr, nn, len(cov))
+                    return rho, zs, sg
+                rc, zc_, sgc = meta_of({m: A["Ucond"][pick[m], si] for m in HELD})
+                rg, zg_, _ = meta_of({m: A["Uglobal"][pick[m], si] for m in HELD})
+                sur_c = np.array([meta_of({m: A["S_refr_Ucond"][pick[m], dsel[m][s], si] for m in HELD})[0]
+                                  for s in range(n_sur)])
+                sur_g = np.array([meta_of({m: A["S_psth_Uglobal"][pick[m], dsel[m][s], si] for m in HELD})[0]
+                                  for s in range(n_sur)])
+                hi_c, lo_c = np.nanquantile(sur_c, 0.95), np.nanquantile(sur_c, 0.05)
+                lo_g, hi_g = np.nanquantile(sur_g, 0.025), np.nanquantile(sur_g, 0.975)
+                a = acc[cs][st]
+                fin = np.isfinite(rc)
+                a["up"] += bool(fin and zc_ > z1 and rc > hi_c and all(x > 0 for x in sgc))
+                a["down"] += bool(fin and zc_ < -z1 and rc < lo_c and all(x < 0 for x in sgc))
+                a["explained"] += bool(np.isfinite(rg) and abs(zg_) > z2 and lo_g <= rg <= hi_g
+                                       and fin and lo_c <= rc <= hi_c)
+                a["rc"].append(rc); a["rg"].append(rg)
+                a["sc"].append(float(np.nanmedian(sur_c))); a["sg"].append(float(np.nanmedian(sur_g)))
+    res = {cs: {st: dict(P_SURVIVES_up=a["up"] / n_datasets, P_SURVIVES_down=a["down"] / n_datasets,
+                              P_EXPLAINED=a["explained"] / n_datasets,
+                              rho_Ucond_median=float(np.nanmedian(a["rc"])),
+                              rho_Uglobal_median=float(np.nanmedian(a["rg"])),
+                              sur_refr_Ucond_median=float(np.nanmedian(a["sc"])),
+                              sur_psth_Uglobal_median=float(np.nanmedian(a["sg"])))
+                     for st, a in acc[cs].items()} for cs in COVSETS}
+    res["n_pool_cells"] = int(N)
+    res["readable_fraction_Ucond"] = float(np.mean(np.isfinite(A["Ucond"][:, 0])))
+    return key, res
+
+
+def evaluate(directory, out=None, n_datasets=N_DATASETS, n_sur=N_SUR_REPS, base=BASE, workers=10):
     pools = {}
     for f in sorted(Path(directory).glob("pool_*.jsonl")):
         recs = [json.loads(l) for l in f.read_text().splitlines() if l.strip()]
         pools[recs[0]["pool"]] = _arrays(recs)
     shuffle_keys = ("W-rate", f"W-struct-CLUSTER-{REGISTERED_DELTA:g}", f"W-struct-REGULAR-{REGISTERED_DELTA:g}")
-    res = {}
-    for pname, A in pools.items():
-        N = A["osi"].size
-        for shuffled in ((False, True) if pname in shuffle_keys else (False,)):
-            key = pname + (" [shuffled OSI]" if shuffled else "")
-            g = rng(base, "eval", key)
-            acc = {cs: {s: dict(up=0, down=0, explained=0, rc=[], rg=[], sc=[], sg=[]) for s in STATS} for cs in COVSETS}
-            for ds in range(n_datasets):
-                pick = {m: g.integers(0, N, MONKEYS[m]) for m in HELD}
-                osi = {m: A["osi"][pick[m]] for m in HELD}
-                if shuffled:
-                    osi = {m: g.permutation(osi[m]) for m in HELD}
-                dsel = {m: g.integers(0, S_DRAWS, (n_sur, MONKEYS[m])) for m in HELD}
-                for cs, cov in COVSETS.items():
-                    Zr = {m: np.column_stack([rankdata(A["cov"][v][pick[m]]) for v in cov]) for m in HELD}
-                    for si, st in enumerate(STATS):
-                        def meta_of(vals):
-                            rr, nn, sg = [], [], []
-                            for m in HELD:
-                                r_, n_ = _partial(vals[m], osi[m], Zr[m])
-                                rr.append(r_); nn.append(n_); sg.append(np.sign(r_))
-                            rho, zs = _meta(rr, nn, len(cov))
-                            return rho, zs, sg
-                        rc, zc_, sgc = meta_of({m: A["Ucond"][pick[m], si] for m in HELD})
-                        rg, zg_, _ = meta_of({m: A["Uglobal"][pick[m], si] for m in HELD})
-                        sur_c = np.array([meta_of({m: A["S_refr_Ucond"][pick[m], dsel[m][s], si] for m in HELD})[0]
-                                          for s in range(n_sur)])
-                        sur_g = np.array([meta_of({m: A["S_psth_Uglobal"][pick[m], dsel[m][s], si] for m in HELD})[0]
-                                          for s in range(n_sur)])
-                        hi_c, lo_c = np.nanquantile(sur_c, 0.95), np.nanquantile(sur_c, 0.05)
-                        lo_g, hi_g = np.nanquantile(sur_g, 0.025), np.nanquantile(sur_g, 0.975)
-                        a = acc[cs][st]
-                        fin = np.isfinite(rc)
-                        a["up"] += bool(fin and zc_ > z1 and rc > hi_c and all(x > 0 for x in sgc))
-                        a["down"] += bool(fin and zc_ < -z1 and rc < lo_c and all(x < 0 for x in sgc))
-                        a["explained"] += bool(np.isfinite(rg) and abs(zg_) > z2 and lo_g <= rg <= hi_g
-                                               and fin and lo_c <= rc <= hi_c)
-                        a["rc"].append(rc); a["rg"].append(rg)
-                        a["sc"].append(float(np.nanmedian(sur_c))); a["sg"].append(float(np.nanmedian(sur_g)))
-            res[key] = {cs: {st: dict(P_SURVIVES_up=a["up"] / n_datasets, P_SURVIVES_down=a["down"] / n_datasets,
-                                      P_EXPLAINED=a["explained"] / n_datasets,
-                                      rho_Ucond_median=float(np.nanmedian(a["rc"])),
-                                      rho_Uglobal_median=float(np.nanmedian(a["rg"])),
-                                      sur_refr_Ucond_median=float(np.nanmedian(a["sc"])),
-                                      sur_psth_Uglobal_median=float(np.nanmedian(a["sg"])))
-                             for st, a in acc[cs].items()} for cs in COVSETS}
-            res[key]["n_pool_cells"] = int(N)
-            res[key]["readable_fraction_Ucond"] = float(np.mean(np.isfinite(A["Ucond"][:, 0])))
+    jobs = [(pname + (" [shuffled OSI]" if sh else ""), A, sh, n_datasets, n_sur, base)
+            for pname, A in pools.items() for sh in ((False, True) if pname in shuffle_keys else (False,))]
+    with ProcessPoolExecutor(workers) as ex:
+        res = dict(ex.map(_eval_key, jobs))
     out_d = dict(n_datasets=n_datasets, n_sur=n_sur, held_out=list(HELD), calibration_recording=CALIBRATION_MONKEY,
                  res=res, verdict=registered_verdict(res))
     if out:
@@ -586,29 +678,49 @@ def main():
         print(json.dumps(verify_unfold(), indent=1))
     elif a[0] == "--readability":
         print(json.dumps(readability(), indent=1))
-    elif a[0] == "--calibrate":
-        print(json.dumps({k: {kk: v[kk] for kk in ("f_lo", "n_bins", "median_count", "n_segments", "j")}
-                          for k, v in calibrate(a[1], workers=int(a[2]) if len(a) > 2 else 6).items()}, indent=1))
-    elif a[0] == "--pool":
-        pool, out = a[1], a[2]
+    elif a[0] in ("--floors", "--pool"):
+        pool, out = a[1], Path(a[2])
         workers = int(a[3]) if len(a) > 3 else 6
         lo, hi = (map(int, a[4].split(":")) if len(a) > 4 else (0, POOL_N))
-        cal = json.loads((Path(out).parent / "calibration.json").read_text())
         t0 = time.time()
-        run_pool(pool, out, cal, workers, lo, hi)
-        print(json.dumps(dict(pool=pool, seconds=round(time.time() - t0))))
+        if a[0] == "--floors":
+            run_floors(pool, out, workers, lo, hi)
+        else:
+            run_pool(pool, out, json.loads((out.parent / "calibration.json").read_text()), workers, lo, hi)
+        print(json.dumps(dict(mode=a[0], pool=pool, seconds=round(time.time() - t0))))
+    elif a[0] == "--calibrate":
+        cal = calibrate(a[1], workers=int(a[2]) if len(a) > 2 else 6)
+        print(json.dumps({u: {k: v[k] for k in ("f_lo", "n_reads_qualified", "floor_median", "n_bins", "median_count",
+                                                "median_span", "j")} for u, v in cal.items()}, indent=1))
     elif a[0] == "--evaluate":
         r = evaluate(a[1], out=Path(a[1]) / "evaluation.json")
         print(json.dumps(r["verdict"], indent=1))
     elif a[0] == "--pilot":
         d = Path(a[1])
         d.mkdir(parents=True, exist_ok=True)
-        global R_CAL
-        R_CAL = 4
-        cal = calibrate(d / "calibration.json", base=PILOT_BASE, workers=6)
+        n = int(a[2]) if len(a) > 2 else 4
+        t0 = time.time()
         for pool in POOLS:
-            run_pool(pool, d / f"pool_{pool}.jsonl", cal, 4, 0, 4, base=PILOT_BASE)
-        print(json.dumps(evaluate(d, n_datasets=3, n_sur=5, base=PILOT_BASE)["verdict"], indent=1))
+            run_floors(pool, d / f"floors_{pool}.jsonl", 4, 0, n, base=PILOT_BASE)
+        t1 = time.time()
+        cal = calibrate(d, base=PILOT_BASE, workers=6, r_cal=4)
+        t2 = time.time()
+        for pool in POOLS:
+            run_pool(pool, d / f"pool_{pool}.jsonl", cal, 4, 0, n, base=PILOT_BASE)
+        t3 = time.time()
+        evaluate(d, out=d / "evaluation.json", n_datasets=3, n_sur=5, base=PILOT_BASE)
+        # smoke test: states and timings only, no statistic values printed
+        states = {}
+        for f in sorted(d.glob("pool_*.jsonl")):
+            recs = [json.loads(l) for l in f.read_text().splitlines() if l.strip()]
+            c = {}
+            for r in recs:
+                for x in [r["Ucond"], r["Uglobal"]] + r["S_psth_Uglobal"] + r["S_refr_Ucond"]:
+                    c[x["state"]] = c.get(x["state"], 0) + 1
+            states[f.stem] = c
+        print(json.dumps(dict(states=states, seconds=dict(floors=round(t1 - t0), calibrate=round(t2 - t1),
+                                                          pools=round(t3 - t2), evaluate=round(time.time() - t3))),
+                         indent=1))
     else:
         sys.exit(__doc__)
 
