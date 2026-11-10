@@ -4,14 +4,14 @@
 #   pueue add -g arsv2-filler -l arsv2:pvc11-power-<mode> -w ~/tmp/claude/ARSv2 -- \
 #     pq-fill --no-viz arsv2-batch arsv2-pvc11-<mode> 32 bash runs/remote/spot_pvc11_power.sh <mode> [WORKERS] [POOL]
 # modes, in order: floors [W] [POOL] | calibrate | pools [W] [POOL] | evaluate; pilot = all four on 4 cells per pool.
-# Results under reread/results/pvc11_power/. 2026-11-09: pinned to the tie-merge version (pilot fixes 422cc57).
+# Results under reread/results/pvc11_power/. 2026-11-09: pinned to the 1-us resolution version (pilot fixes 422cc57).
 MODE=${1:?mode}; W=${2:-24}; ONLY=${3:-}
 cd "$HOME/tmp/claude/ARSv2" || exit 1
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0 PYTHONDONTWRITEBYTECODE=1
 PY=$HOME/tmp/claude/venv_arsv2/bin/python
 D=reread/results/pvc11_power
 mkdir -p $D/run
-want=f0d54f9014394bcc1eea9bbab682dc77cdf7fb9762e579c2604c1e06e83f7dc1
+want=fac519d1002d0705e4933cf2421c4c906ec30fb56e3abb82364b8ebfc0e72a5a
 got=$(sha256sum reread/pvc11/power_check.py | cut -d' ' -f1)
 [ "$got" = "$want" ] || { echo "power_check.py sha $got is not the committed $want: refusing" >&2; exit 3; }
 POOLS="W-rate W-struct-CLUSTER-1 W-struct-REGULAR-1 W-struct-CLUSTER-0.5 W-struct-REGULAR-0.5 W-real-CLUSTER-1 W-real-REGULAR-1"

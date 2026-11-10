@@ -107,9 +107,10 @@ printed while debugging (disclosed here). Fixed:
      the partial correlation when the covariates are collinear (mean rate and count are, by construction: every cell
      has 2,400 trials of 1.28 s). Now residual regression on [1, Z] by minimum-norm least squares; constant -> nan.
   4. (first full run, 2026-11-09, pools stage) Ties: a W-struct-CLUSTER-1 cell (gamma k = 1/2) produced two equal
-     float spike times and the engine refused it ("1 tied events"). The generator now merges exact float ties
-     (renewal_trial). Tie-free cells are bit-identical, so the floors pass is rerun and the calibration compared; the
-     W-rate pool, finished before the refusal, is kept only if its floors and the calibration are unchanged.
+     float spike times and the engine refused it ("1 tied events"). Every generated train (cells and surrogates) now
+     has a declared time resolution of 1 us (resolve()). The whole run (floors, calibration, pools) is redone; the
+     first run's files are kept aside, unread.
+     An engine refusal of a read is now recorded as state REFUSED and counted (read_states in the evaluation).
 """
 import json
 import sys
@@ -191,9 +192,18 @@ def renewal_trial(rate_scale, k, g):
     while u[-1] < U_end:
         u = np.concatenate([u, u[-1] + np.cumsum(g.gamma(k, 1.0 / k, n))])
     u = u[(u >= 0) & (u < U_end)]
-    # exact float ties (gamma k = 1/2 gives intervals below double resolution at rate ~1e-7 per interval) are merged:
-    # the engine refuses tied events (sf._check_events). A tie-free trial is unchanged (np.unique of a sorted array).
-    return np.unique(np.interp(u, rate_scale * _HCUM, _TG))
+    return resolve(np.interp(u, rate_scale * _HCUM, _TG))
+
+
+T_RES = 1e-6
+
+
+def resolve(t):
+    """Time resolution T_RES = 1 us (declared; far below any recording's sampling interval): a spike within T_RES of
+    the preceding spike is dropped. Without it gamma k = 1/2 trains give float ties, which the engine refuses, and
+    near-ties that the unfold's ~1e-12 summation error can reorder."""
+    t = np.asarray(t, float)
+    return t[np.concatenate([[True], np.diff(t) >= T_RES])] if t.size > 1 else t
 
 
 def make_cell(pool, idx, base):
@@ -345,7 +355,7 @@ def surrogate(trials, labels, g, dead=0.0, rates=None):
                         keep.append(s)
                         last = s
                 t = np.asarray(keep)
-            out[i] = (t, dur)
+            out[i] = (resolve(t), dur)
     return out
 
 
@@ -365,7 +375,11 @@ def read_stats(segs, cal):
         return dict(d_GUE=np.nan, B=np.nan, P=np.nan, n_q=nq, n_segments=len(segs), state="UNDERPOWERED")
     if floor_of(segs) > cal["f_lo"]:
         return dict(d_GUE=np.nan, B=np.nan, P=np.nan, n_q=nq, n_segments=len(segs), state="VOID")
-    bins, Sb = nmin.seg_binned(segs, cal["f_lo"])
+    from engine.sf import EngineRefusal
+    try:
+        bins, Sb = nmin.seg_binned(segs, cal["f_lo"])
+    except EngineRefusal as e:                  # recorded and counted in the evaluation, never silently dropped
+        return dict(d_GUE=np.nan, B=np.nan, P=np.nan, n_q=nq, n_segments=len(segs), state="REFUSED", why=str(e))
     d = verdict.distances_d16(bins, Sb, {"GUE": dict(v=np.asarray(cal["v_GUE"]))})["GUE"]
     z = (np.log(Sb) - np.asarray(cal["m"])) / np.asarray(cal["s"])
     B = float(ST.f1_stat(z[None, :])[0][0])
@@ -528,6 +542,11 @@ def _arrays(recs):
         A[f] = np.array([[r[f][s] for s in STATS] for r in recs], float)
     for f in ("S_refr_Ucond", "S_psth_Uglobal"):
         A[f] = np.array([[[d[s] for s in STATS] for d in r[f]] for r in recs], float)
+    st = {}
+    for r in recs:
+        for x in [r["Ucond"], r["Uglobal"]] + r["S_psth_Uglobal"] + r["S_refr_Ucond"]:
+            st[x["state"]] = st.get(x["state"], 0) + 1
+    A["states"] = st
     A["cov"] = {v: np.array([r["cov"][v] for r in recs], float) for v in ("mean_rate", "rate_var", "fano", "count")}
     return A
 
@@ -585,6 +604,7 @@ def _eval_key(args):
                      for st, a in acc[cs].items()} for cs in COVSETS}
     res["n_pool_cells"] = int(N)
     res["readable_fraction_Ucond"] = float(np.mean(np.isfinite(A["Ucond"][:, 0])))
+    res["read_states"] = A["states"]
     return key, res
 
 
