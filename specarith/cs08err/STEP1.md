@@ -77,7 +77,7 @@ either sign.
 **Ruling out convention.**
 - **E1.** *Shown* (results/s3_e1.json). Under all 32 relabelings of the shifts (16 sign patterns, with and without
   swapping A and B), at three points:
-  - the printed factor stays ≥ 0.84 away from 1 (median, p > 10⁹), and tends to 2p^{−Σ} − 1;
+  - the printed factor stays ≥ 0.83 away from 1 (median, p > 10⁹; minimum over the 96 cases 0.8399, written "≥ 0.84" until 2026-11-09), and tends to 2p^{−Σ} − 1;
   - the paper's own definition (eqs. Azeta, Aptheta) tends to 1.
   - So no relabeling of the paper's conventions makes the printed bracket consistent with its definition.
   - The remaining conventions (z_p, e(θ)) are stated explicitly in the paper.

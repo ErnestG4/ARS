@@ -1,0 +1,24 @@
+{
+ "ell": 16.0,
+ "floor": 5.979640892465706e-11,
+ "eval_err": 5.979640892465706e-11,
+ "trunc": NaN,
+ "printed_min": NaN,
+ "corrected_min": NaN,
+ "printed_argmin": [
+  0.0,
+  0.2,
+  0.2,
+  0.3
+ ],
+ "corrected_argmin": [
+  0.0,
+  0.2,
+  0.2,
+  0.3
+ ],
+ "printed_neg_frac": 0.18994855559952512,
+ "corrected_neg_frac": 0.0,
+ "n": 2527,
+ "seconds": 2575.0
+}

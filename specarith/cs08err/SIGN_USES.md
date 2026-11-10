@@ -50,12 +50,14 @@ every **defining site** below. Then rerun the checks listed, and re-read each de
 - `cs4/check_ratios_j.py` 111–127 (monkey-patches `FastZeta.S13` to the printed sign);
 - `cs08err/scoping_probe.py`;
 - `cs08err/s3_internal.py` (`S13Printed`).
+- `cs08err/deltalib.py` (`delta_rho4` = printed − corrected = −2·ΣS13/ℓ⁴; it assumes the corrected sign is +, and is used by `s2_power.py` and `s3_internal.py e2one`).
 
 **Checks to rerun:**
 - `cs4/check_ratios_j.py` (J₁₃ against the definition, and the coincidence probe);
 - `cs4/check_s13_stage2.py`;
 - `cs4/compare_fix4.py`;
-- `cs08err/s3_internal.py e2`.
+- `cs08err/s3_internal.py e2one` (stage-1 run defective; see ERRATA_CS08_DESIGN.md "Stage 1 outcome");
+- `cs08err/check_errata_packet.py` (and `--red`).
 
 **Dependent results:**
 - Stage 2's sealed prediction. It was computed with the printed sign, then recomputed with the corrected one:

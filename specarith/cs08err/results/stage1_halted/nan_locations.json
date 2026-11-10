@@ -1,0 +1,13 @@
+{
+ "what": "Non-finite points of the S3-E2 grid (s3_internal.grid), recomputed locally after the stage-1 run (diagnostic, locations only; no values printed)",
+ "ell": 12.0,
+ "pmax": 10000,
+ "n": 2527,
+ "nonfinite": 28,
+ "nonfinite_in_corrected_rho": 28,
+ "nonfinite_in_delta_rho4": 0,
+ "nonfinite_y_a_pairs": [[0.2, 0.2]],
+ "all_y_eq_a": true,
+ "n_y_eq_a": 28,
+ "note": "Only ell = 12 was checked; the set depends only on the grid geometry (coincident nodes x2 = x3)."
+}

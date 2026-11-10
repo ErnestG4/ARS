@@ -1,0 +1,30 @@
+/home/combust/tmp/claude/specarith/cs08err/../cs4/zeta_em.py:51: RuntimeWarning: divide by zero encountered in divide
+  g0 = M * Ms / (s - 1)
+/home/combust/tmp/claude/specarith/cs08err/../cs4/zeta_em.py:51: RuntimeWarning: invalid value encountered in divide
+  g0 = M * Ms / (s - 1)
+/home/combust/tmp/claude/specarith/cs08err/../cs4/zeta_em.py:52: RuntimeWarning: divide by zero encountered in divide
+  g1 = g0 * (-lM - 1 / (s - 1))
+/home/combust/tmp/claude/specarith/cs08err/../cs4/zeta_em.py:52: RuntimeWarning: invalid value encountered in divide
+  g1 = g0 * (-lM - 1 / (s - 1))
+/home/combust/tmp/claude/specarith/cs08err/../cs4/zeta_em.py:53: RuntimeWarning: divide by zero encountered in divide
+  g2 = g0 * ((lM + 1 / (s - 1)) ** 2 + 1 / (s - 1) ** 2)
+/home/combust/tmp/claude/specarith/cs08err/../cs4/zeta_em.py:53: RuntimeWarning: invalid value encountered in divide
+  g2 = g0 * ((lM + 1 / (s - 1)) ** 2 + 1 / (s - 1) ** 2)
+/home/combust/tmp/claude/specarith/cs08err/../cs4/zeta_em.py:92: RuntimeWarning: invalid value encountered in divide
+  out1[sel] = z1 / z0
+/home/combust/tmp/claude/specarith/cs08err/../cs4/zeta_em.py:93: RuntimeWarning: invalid value encountered in divide
+  out2[sel] = z2 / z0 - (z1 / z0) ** 2
+/home/combust/tmp/claude/specarith/cs08err/../cs4/cs4fast.py:169: RuntimeWarning: invalid value encountered in multiply
+  return self.A(x) * z0p * z0m
+/home/combust/tmp/claude/specarith/cs08err/../cs4/cs4fast.py:131: RuntimeWarning: divide by zero encountered in divide
+  zp = lambda x: 1 / (1 - P(-x))
+/home/combust/tmp/claude/specarith/cs08err/../cs4/cs4fast.py:131: RuntimeWarning: invalid value encountered in divide
+  zp = lambda x: 1 / (1 - P(-x))
+/home/combust/tmp/claude/specarith/cs08err/../cs4/cs4fast.py:136: RuntimeWarning: invalid value encountered in divide
+  T1 = zp(1 - a1 - b1) * zp(1 - a2 - b1) * zp(b2 - b1) / (zp(1) * zp(-a1 - b1) * zp(-a2 - b1) * zp(1 + b2 - b1))
+/home/combust/tmp/claude/specarith/cs08err/../cs4/cs4fast.py:201: RuntimeWarning: invalid value encountered in divide
+  out.append((a1.c + a2.c + b1.c + b2.c, self.Astar(A1, A2, B1, B2) * num / den))
+/home/combust/tmp/claude/specarith/cs08err/../cs4/cs4fast.py:137: RuntimeWarning: invalid value encountered in multiply
+  T2 = zp(1 - a1 - b2) * zp(1 - a2 - b2) * zp(b1 - b2) / (zp(1) * zp(-a1 - b2) * zp(-a2 - b2) * zp(1 + b1 - b2))
+/home/combust/tmp/claude/specarith/cs08err/../cs4/cs4fast.py:137: RuntimeWarning: invalid value encountered in divide
+  T2 = zp(1 - a1 - b2) * zp(1 - a2 - b2) * zp(b1 - b2) / (zp(1) * zp(-a1 - b2) * zp(-a2 - b2) * zp(1 + b1 - b2))

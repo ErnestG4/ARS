@@ -1,0 +1,56 @@
+# Two signs in Conrey–Snaith (2008), §5: errata packet
+
+J. B. Conrey, N. C. Snaith, "Correlations of eigenvalues and Riemann zeros", CNTP 2(3) (2008) 477–536,
+doi:10.4310/CNTP.2008.v2.n3.a1; arXiv:0803.2795 (v1 is the only version). Prepared 2026-11-09. Nothing has been sent.
+The labels are provisional (ERRATA_CS08_DESIGN.md, "Status labels"): no map doc was found. Details are in STEP1.md,
+LIT_SEARCH.md and results/.
+
+## E1. The bracket in A*: ESTABLISHED (2/3); already corrected in a preprint
+
+- **Where.** arXiv v1 eqs. (206) p. 42 and (211) p. 43; journal eqs. (5.40) p. 532 and (5.45) p. 533. The same sign
+  appears in both versions and in both copies. *Located (checked).*
+- **Printed:** A* = Π_p [Z_p-ratio]·p^{−a₁−a₂−b₁−b₂}·(1 **+** T₁ **+** T₂). **Proposed:** (1 **−** T₁ **−** T₂), with
+  T₁, T₂ (STEP1.md §2) and the prefactor unchanged.
+- **Not a convention.** The printed form is inconsistent with the paper's own definition, eqs. (Azeta) and
+  (Aptheta), under all 32 relabelings of the shifts (16 sign patterns, with and without swapping A and B).
+- **S1, blind re-derivation: holds.**
+  - A fresh agent was given only the paper's general-theory section and was not told which sign was in question.
+    Its closed form was recorded (blind/e1/REPORT.md) before the comparison.
+  - It equals the proposed factor to 3.8e-15 relative at all 18 (point, p) values, and differs from the printed
+    factor by ≥ 36% (results/s1_e1_compare.json).
+- **S2, zero data: degenerate, not counted.** The printed product has no finite value: log|Π_{p≤P}| = 26.6, 97.6,
+  1095.9 and 7059.1 at P = 10², 10³, 10⁴ and 10⁵. The proposed product is 1.384 at every P.
+- **S3, internal consistency: holds.**
+  - By the definition, each local factor tends to 1. With the printed bracket it tends to 2p^{−Σ} − 1 instead, at
+    3 points under the 32 relabelings (n = 96).
+  - Printed: median distance from 1 ≥ 0.83 at p > 10⁹. Proposed: within 6.5e-14 of the definition
+    (results/s3_e1.json).
+- **Already corrected in:** L. Monteiro de Carvalho, "Two sign corrections in the explicit four-point correlation
+  formula of Conrey and Snaith", Zenodo 10.5281/zenodo.23653491 (25 Oct 2026; not peer-reviewed). Its correction
+  (C1) is this one. No erratum by the authors or the journal was found (Crossref, zbMATH, MR Lookup).
+  *Search (negative).*
+
+## E2. The prime-sum sign in J*({a},{b₁,b₂,b₃}): NOT ESTABLISHED (Supported 1/3); left out of the note
+
+- **Where.** arXiv v1 eq. (202) p. 41; journal eq. (5.36) p. 531. **Printed:** −Σ_p z_p(1+a+b₁)z_p(1+a+b₂)
+  z_p(1+a+b₃) log⁴p / p^{3+3a+b₁+b₂+b₃}. **Proposed:** +Σ_p, with the rest unchanged. *Located (checked).*
+- **Not a convention.** The printed form is inconsistent with the paper's definition (Theorem Jzeta) under its own
+  conventions. J₁₃ misses it by exactly −2× this term, while J₁₁, J₁₂ and J₂₂ match it to 3.5e-16 (STEP1.md §4).
+- **S1, blind re-derivation: holds.** The blind J equals the proposed form to 1.3e-12 relative and differs from the
+  printed one by 1.8–5.2%. Its single prime sum is +Σ_p (results/s1_e2_compare.json).
+- **S2, zero data: not evaluated.**
+  - The power-model stage was stopped by the committed stop rule. It used about 15 core-h against an estimate of
+    0.45.
+  - The gate was not computed, no zero was read, and the planted-sign witness was not run.
+- **S3, positivity: run defective; not evaluated.**
+  - 28 coincident grid points gave NaN.
+  - Read after the fact: at ℓ = 30 no finite point meets the committed printed clause.
+  - See ERRATA_CS08_DESIGN.md, "Stage 1 outcome".
+- The same preprint states this correction too, as its (C2).
+
+## Deliverables
+
+- **Note to the authors:** AUTHOR_NOTE.md (E1 only). Whether and when to send it is Will's decision.
+- **Support-2 script:** not produced. S2 for E1 is degenerate, and S2 for E2 was not run.
+- **Where each sign is used in this repo:** SIGN_USES.md.
+- **Checker:** check_errata_packet.py.

@@ -225,3 +225,47 @@ larger of:
   diagonal. Amendment 1 wrote "91 cells with i < j and 13 diagonal"; the code uses 91 in all.
 - The CUE timing is 1.1 s per CUE_500 matrix on spot, single-threaded, so 4000 matrices on 8 processes take about
   10 min.
+
+## Stage 1 outcome (2026-11-09): halted by the stop rule; S3-E2 run defective
+
+Pueue 4702 ran on spot from 14:41 to 17:33 PST. The record is in `results/stage1_halted/`.
+
+**Power model: stopped by the stop rule; not resumed without Will.**
+- At 17:33 the model stage had used about 15 core-h (4 workers at 2 h 51 m of CPU, 4 at 1 h 0 m). The estimate was
+  0.45 core-h, so the rule's limit was 0.7.
+- The rule was not enforced at 0.7 core-h. The completion watcher read status.txt only, never CPU; that is this
+  session's lapse. The run was killed (`pueue kill 4702`, our task only) when the overrun was seen.
+- **Cause of the overrun.**
+  - Amendment 1's 2 ms per Δρ₄ point was timed at p ≤ 10⁴, and the gate uses p ≤ 10⁵.
+  - A timing-only check (2000 points, local, no values printed) gives 3.2 ms per point at p ≤ 10⁴ and 31 ms at 10⁵.
+  - The node count is 1.26M (R-coinc 4 δ × 8 bands × 91 × 216, plus R-match 8 × 9880 × 8), not 0.8M.
+  - That gives about 11 core-h locally, and more on the loaded spot VM.
+- No model.json, CUE or gate output exists. **S2-E2 is not evaluated**: the gate was not computed, no zero was read,
+  and the witness was not run.
+- A full rerun is about 15 core-h at p ≤ 10⁵, or about 1 core-h at p ≤ 10⁴. The second would need an amendment and a
+  check that truncating at 10⁴ does not move the separations. This is Will's call.
+
+**S3-E2: completed, but defective; the committed rule is not evaluated.**
+- All five ℓ finished. Each took about 2600 s, about 3.6 core-h in all against 1.2 estimated. This is also over the
+  stop rule, though it finished before the overrun was seen.
+- **Defect 1, coincident nodes.**
+  - The grid (0, y, a, b) includes y = a = 0.2, which puts two nodes at the same place. ζ(s) is then evaluated at
+    s = 1 (zeta_em.py divide warnings), giving NaN.
+  - `np.min` returns NaN, so printed_min and corrected_min are NaN at every ℓ. The NaN is in the corrected ρ₄; Δρ₄ is
+    finite at those points.
+  - The local check at ℓ = 12 (`nan_locations.json`) finds the non-finite points to be exactly the y = a points. The
+    set depends only on the grid, but only ℓ = 12 was checked.
+- **Defect 2, the floor.** At ℓ = 16 and 20 the truncation sample hit a NaN point. Python's `max(x, nan)` returns x, so
+  the floor silently omitted the truncation term there.
+- **Read after the fact, not counted.** These numbers were seen when the JSONs were opened.
+  - Printed ρ₄ < −10·floor on a fraction 0.07, 0.14, 0.19, 0.19 and 0.00 of the grid at ℓ = 8, 12, 16, 20 and 30.
+  - Corrected ρ₄ < −floor on 0.075 at ℓ = 8, and 0 at the other ℓ.
+  - At ℓ = 30 no finite point meets the committed printed clause (printed min < −10·floor). A rerun that only removes
+    the coincident points would therefore very probably fail the rule as committed, at ℓ = 30.
+  - Changing the ℓ set or the factor 10 now would be post hoc, since these fractions have been seen.
+- S3-E2 is recorded as **not evaluated (run defective)**. It is not FAILED, because the rule could not be applied as
+  committed. It is not a support.
+
+**Consequence for the packet.**
+- E2 has 1 of 3 supports (S1). By the brief it is **NOT ESTABLISHED** and is left out of the note.
+- E1 is unaffected (S1 and S3 hold; S2 is degenerate).
