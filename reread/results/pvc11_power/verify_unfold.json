@@ -1,0 +1,35 @@
+{
+ "what": "power_check.py --verify-unfold: closed-form LOO PSTH unfold vs engine.unfold.psth_unfold, 3 synthetic cells (seed BASE + 7)",
+ "code": "reread/pvc11/power_check.py at bb8a465 (pre-window version; the windowed _cdf_sum of 422cc57 equals it to 9e-13, checked)",
+ "wall": "332 min (the engine's LOO on 200-trial conditions)",
+ "units": "max/median |dx| in unfolded units (mean spacings)",
+ "result": [
+  {
+   "pool": "W-rate",
+   "n_segments": [
+    1154,
+    1154
+   ],
+   "max_abs_dx": 4.1115889072074197e-05,
+   "median_abs_dx": 3.0129657396571474e-05
+  },
+  {
+   "pool": "W-struct-CLUSTER-1",
+   "n_segments": [
+    2054,
+    2054
+   ],
+   "max_abs_dx": 5.4151440929572914e-05,
+   "median_abs_dx": 3.0902068072435895e-05
+  },
+  {
+   "pool": "W-real-REGULAR-1",
+   "n_segments": [
+    1197,
+    1197
+   ],
+   "max_abs_dx": 4.707140945470201e-05,
+   "median_abs_dx": 3.106300342103907e-05
+  }
+ ]
+}
