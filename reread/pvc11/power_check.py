@@ -106,6 +106,10 @@ printed while debugging (disclosed here). Fixed:
   3. Partial correlation: the precision-matrix form failed (SVD did not converge) on a constant column, and is not
      the partial correlation when the covariates are collinear (mean rate and count are, by construction: every cell
      has 2,400 trials of 1.28 s). Now residual regression on [1, Z] by minimum-norm least squares; constant -> nan.
+  4. (first full run, 2026-11-09, pools stage) Ties: a W-struct-CLUSTER-1 cell (gamma k = 1/2) produced two equal
+     float spike times and the engine refused it ("1 tied events"). The generator now merges exact float ties
+     (renewal_trial). Tie-free cells are bit-identical, so the floors pass is rerun and the calibration compared; the
+     W-rate pool, finished before the refusal, is kept only if its floors and the calibration are unchanged.
 """
 import json
 import sys
@@ -187,7 +191,9 @@ def renewal_trial(rate_scale, k, g):
     while u[-1] < U_end:
         u = np.concatenate([u, u[-1] + np.cumsum(g.gamma(k, 1.0 / k, n))])
     u = u[(u >= 0) & (u < U_end)]
-    return np.interp(u, rate_scale * _HCUM, _TG)
+    # exact float ties (gamma k = 1/2 gives intervals below double resolution at rate ~1e-7 per interval) are merged:
+    # the engine refuses tied events (sf._check_events). A tie-free trial is unchanged (np.unique of a sorted array).
+    return np.unique(np.interp(u, rate_scale * _HCUM, _TG))
 
 
 def make_cell(pool, idx, base):
