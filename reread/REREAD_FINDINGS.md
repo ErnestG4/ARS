@@ -236,6 +236,19 @@ The eight F2 "oscillation" units:
 7. **F4 confound arms R2 and R4 refused about half their replicates**: 5,961 and 6,040 of 12,000 (219–270 of 500
    per group). They are reported, not gated, and no F4 group is flagged.
 
+### H1 CLOSED (Will 2026-11-11)
+**H1: not supported; the per-condition sign is reproduced by rate-only surrogates (post-hoc).**
+- **Caveat, kept beside it.** The surrogate is not validated as a rate-only null (caveat 4 below). No fresh-session
+  download.
+- **Legacy values:** withdrawn as evidence (band-invariant engine).
+- **pvc-11:** unread under v2 (power check stopped: criterion defect, `reread/pvc11/POWER_CHECK_RESULT.md`).
+- **Reopen conditions, all three required:**
+  - (a) a rate-only surrogate validated on planted rate-only cells under the same unfold, within a stated tolerance;
+  - (b) a criterion with no covariate collinear with tuning, where "explained by rate" is decided by surrogate
+    equivalence;
+  - (c) false-positive ceilings set from a simulated null.
+- Zoo item for (a): `gates/ZOO_ITEM_RATE_SURROGATE_COST.md`, cost estimate only.
+
 ### H1 POST-HOC (2026-11-09, Will): rate-only surrogates under the per-condition unfold, on the 12 read sessions
 **POST-HOC. Not a verdict; no label changes.** Will asked whether this had already been run. It had not:
 - `characterise_a1_scale` used synthetic trains, not per-cell surrogates, and computed no OSI correlation.

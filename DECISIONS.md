@@ -893,3 +893,24 @@ Filed verbatim:
   - The shuffled ceiling was set at the rule's nominal rate.
   - d_GUE detects the planted structure at power 1.000 in both directions.
   - Any successor is a new registration and Will's call.
+
+## 2026-11-11: H1 closed; pvc-11 "stopped: criterion defect"; reopen conditions (Will)
+- **pvc-11.** The stop stands, with no re-scoring. Recorded as **"stopped: criterion defect"**:
+  1. EXPLAINED BY RATE is unreachable under the brief's covariates (rate variance across conditions is collinear with
+     tuning, Spearman +1.000);
+  2. the shuffled false-positive ceiling sat at the rule's nominal rate.
+
+  Recorded separately: **d_GUE's sensitivity to the planted structure was 1.000 with no wrong signs.** The 10-20
+  ruling is unchanged.
+- **Allen.** H1 is closed as **"not supported; the per-condition sign is reproduced by rate-only surrogates
+  (post-hoc)"**, with the surrogate-bias caveat kept beside it. No fresh-session download.
+- **Reopen conditions for H1, all three required:**
+  - (a) a rate-only surrogate validated on planted rate-only cells under the same unfold, within a stated tolerance;
+  - (b) a criterion with no covariate collinear with tuning, where "explained by rate" is decided by surrogate
+    equivalence;
+  - (c) false-positive ceilings set from a simulated null.
+- **Zoo item, cost estimate first:** a known-answer test that the rate-only surrogate of a synthetic rate-only cell
+  reproduces that cell's statistic, with a witness that must fail. The estimate is
+  `gates/ZOO_ITEM_RATE_SURROGATE_COST.md` (about 130 worker-h, about 3.5 h on spot). Not built.
+- **Ledger row (legacy H1 claim):** legacy values withdrawn as evidence (band-invariant engine); Allen not supported;
+  pvc-11 unread under v2. Flags `pvc11_stopped_criterion_defect` and `rate_surrogate_unvalidated`.

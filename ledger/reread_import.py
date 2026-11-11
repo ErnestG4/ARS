@@ -8,12 +8,23 @@ from pathlib import Path
 
 VERDICTS = [
     dict(claim="H1", status="not supported", grade="TEST",
-         reason=("legacy rho = +0.363 reproduces exactly (A0, 939/939); mostly data handling (A0b +0.083 without "
-                 "stitched spacings or stride); does not survive the PSTH unfold (A1 -0.267, A1r -0.089). Sign under the "
-                 "unfold not interpreted: the unfold does not track the 15 Hz modulation. The verdict rests on A1. A2 (engine d_GUE) "
-                 "is UNPOWERED: 3 governing sessions, CI width about 0.53, and on the same 3 sessions A1 cannot be told from "
-                 "0 either; A2 adds no evidence either way (Will 2026-10-30)."),
-         evidence="reread/results/H1/result.json", decided_in="Will 2026-10-29, 2026-10-30 (DECISIONS.md); reread/REREAD_FINDINGS.md"),
+         reason=("LEGACY VALUES: withdrawn as evidence (band-invariant engine). "
+                 "ALLEN: not supported; the per-condition sign is reproduced by rate-only surrogates (post-hoc). "
+                 "Caveat beside it: that surrogate is not validated as a rate-only null (it failed a rate-only "
+                 "known-answer check in the pvc-11 synthetic power check), so the gap from the real value is not read as "
+                 "structure. Basis: legacy rho = +0.363 reproduces exactly (A0, 939/939); mostly data handling (A0b "
+                 "+0.083 without stitched spacings or stride); does not survive the PSTH unfold (A1 -0.267, 0/12 "
+                 "sessions > 0; A1r -0.089); rate-only surrogates under the same unfold give A1 -0.341 (post-hoc, "
+                 "58d2cf3). A2 (engine d_GUE) is UNPOWERED and adds no evidence. "
+                 "PVC-11: unread under v2. The 2026-10-20 ruling is unchanged; the brief-C power check stopped: "
+                 "criterion defect (371f708). "
+                 "REOPEN only if all three hold: (a) a rate-only surrogate validated on planted rate-only cells under the "
+                 "same unfold, within a stated tolerance; (b) a criterion with no covariate collinear with tuning, where "
+                 "'explained by rate' is decided by surrogate equivalence; (c) false-positive ceilings set from a "
+                 "simulated null (Will 2026-11-11)."),
+         evidence="reread/results/H1/result.json",
+         decided_in=("Will 2026-10-29, 2026-10-30, 2026-11-11 (DECISIONS.md); reread/REREAD_FINDINGS.md; "
+                     "reread/pvc11/POWER_CHECK_RESULT.md")),
 ]
 
 # Process flags on a claim (Will's rulings): a flag table row pointing at the committed evidence; no status change.
@@ -22,6 +33,16 @@ PROCESS_FLAGS = [
          effect=("none on any verdict: brief C (a 2026-11-09 planning session) was drafted without reading the Allen "
                  "re-read (A0-A2, the mechanistic report) or the 2026-10-20 pvc-11 ruling. Caught at mapping (6810ed9), "
                  "before any registration or compute (Will 2026-11-09: record it as a process miss).")),
+    dict(claim="H1", flag="pvc11_stopped_criterion_defect", grade="TEST", evidence="reread/pvc11/POWER_CHECK_RESULT.md",
+         effect=("none on any verdict; pvc-11 stays unread under v2. The brief-C synthetic power check stopped: criterion "
+                 "defect. (1) EXPLAINED BY RATE unreachable under the brief's covariates: rate variance across conditions "
+                 "is collinear with tuning (Spearman with OSI +1.000). (2) The shuffled false-positive ceiling (0.05) sat "
+                 "at the rule's nominal rate (sum of two one-sided 0.05 tests). Recorded separately: d_GUE's sensitivity "
+                 "to the planted structure was 1.000 with no wrong signs. No re-scoring (Will 2026-11-11).")),
+    dict(claim="H1", flag="rate_surrogate_unvalidated", grade="TEST", evidence="reread/pvc11/POWER_CHECK_RESULT.md",
+         effect=("bounds the Allen post-hoc surrogate comparison: on synthetic rate-only Poisson cells the k_p = 20 PSTH "
+                 "surrogate did not reproduce the cells' own statistic under the within-trial unfold (d_GUE, RATE "
+                 "covariates: -0.07 real vs +0.14 surrogate). Reopen condition (a) (Will 2026-11-11).")),
 ]
 
 

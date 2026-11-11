@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
 # pvc-11 synthetic power check (brief C): result
 
+**STATUS (Will 2026-11-11): stopped: criterion defect.** The stop stands and nothing is re-scored. The 10-20 ruling
+is unchanged.
+- **Defect 1.** EXPLAINED BY RATE is unreachable under the brief's covariate set, because rate variance across
+  conditions is collinear with tuning (Spearman with OSI +1.000).
+- **Defect 2.** The shuffled false-positive ceiling (0.05) sat at the rule's nominal rate: it was put on the sum of
+  two one-sided 0.05 tests.
+
+**Recorded separately: d_GUE's sensitivity to the planted structure was 1.000 with no wrong signs.** That holds in
+W-struct CLUSTER and REGULAR, at δ = 0.5 and δ = 1, under both covariate sets.
+
 Will (2026-11-09): "build a synthetic power check from trial structure and readme metadata only. No spike reads.
 Plant both witnesses from brief C; report power for d_GUE, B and P under within-trial unfolding. If none reaches the
 registered power, the 10-20 ruling stands and pvc-11 work stops there."
