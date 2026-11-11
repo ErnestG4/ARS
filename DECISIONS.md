@@ -882,3 +882,14 @@ Filed verbatim:
 - **Product names.** Word-level mentions in non-sealed, non-record files are reworded ("what the monitor watches";
   a generic trailer regex). Path and tmux strings stay in logs, records and sealed files. The merger session may
   rewrite non-sealed, non-record files only.
+
+## 2026-11-11: pvc-11 power check: no statistic reaches registered power; the 10-20 ruling stands (Will's 11-09 rule)
+- **Will's conditional ruling (2026-11-09):** "If none reaches the registered power, the 10-20 ruling stands and
+  pvc-11 work stops there."
+- **Outcome** (`reread/pvc11/POWER_CHECK_RESULT.md`; criterion `bb8a465`, run `b11558c`): none of d_GUE, P or B
+  reaches it. pvc-11 work stops: no hash pins, no loader, no Stage 1.
+- **For Will's review (no action taken).** The failed clauses are construction defects:
+  - EXPLAINED is unreachable under the brief's covariates (rate variance ≡ OSI, Spearman +1.000).
+  - The shuffled ceiling was set at the rule's nominal rate.
+  - d_GUE detects the planted structure at power 1.000 in both directions.
+  - Any successor is a new registration and Will's call.

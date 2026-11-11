@@ -265,6 +265,11 @@ Observed, not interpreted:
 3. **A0b.** Raw within-presentation spacings of the rate-only process correlate with OSI at +0.51 in all 12 sessions.
    The real data give +0.08. This is brief C's stated confound mechanism (rate modulation alone produces a
    spacing–selectivity correlation), seen on these units' own PSTHs.
+4. **Caveat (2026-11-11), from the pvc-11 synthetic power check** (`reread/pvc11/POWER_CHECK_RESULT.md`).
+   - On true rate-only Poisson cells, the same k_p = 20 PSTH surrogate did not reproduce the real cells' correlation
+     under the within-trial unfold: d_GUE, RATE covariates, real −0.07 against surrogate +0.14.
+   - So this surrogate is not validated as a rate-only null, and the A1 gap above (−0.267 against −0.341) is not read
+     as structure.
 
 ## Standing lesson for future rules (Will 2026-10-30; H1_RULE.md is not amended)
 Count clauses ("the sign agrees in ≥ k sessions", "≥ k units", and the like):
