@@ -1,0 +1,1 @@
+l18bench_load rc 0

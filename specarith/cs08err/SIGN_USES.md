@@ -23,7 +23,8 @@ every **defining site** below. Then rerun the checks listed, and re-read each de
 **Checks to rerun:**
 - `cs4/check_zeta.py` Z3 (results/check_zeta.json; line 91 holds both forms: its red path);
 - `cs4/check_ratios_j.py` (J₂₂ against the definition);
-- `cs08err/s3_internal.py e1`.
+- `cs08err/s3_internal.py e1`;
+- `cs08err/cs08_e1_check.py` (standalone; encodes both brackets and the definition; attached to the author note).
 
 **Dependent results.** Every ζ ρ₄ in the repo: the Stage 2 prediction (tag `ph2s-stage2-prediction`, `gs_zeta*`,
 `results/gs_zeta_fix4/`), route (a), L3's C(r), the follow-ups. The corrected form was used from the start (CS08_ERRATUM
