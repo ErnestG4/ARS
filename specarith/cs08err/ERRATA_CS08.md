@@ -29,6 +29,10 @@ LIT_SEARCH.md and results/.
   formula of Conrey and Snaith", Zenodo 10.5281/zenodo.23653491 (25 Oct 2026; not peer-reviewed). Its correction
   (C1) is this one. No erratum by the authors or the journal was found (Crossref, zbMATH, MR Lookup).
   *Search (negative).*
+  - **Primary opened** 2026-11-14 (PDF sha256 4f1a9d5a…, 7 pp.). On E1 it derives the bracket by residues (Prop. 1).
+    It shows the printed Euler product diverges (Rem. 1), and that the printed bracket breaks the reduction
+    A*(−b₁,a₂,b₁,b₂) = A(a₂+b₂) used in the proof of Lemma 4, leaving a double pole that Theorem 9 excludes (Rem. 2).
+    These are its claims; they are not counted as supports here.
 
 ## E2. The prime-sum sign in J*({a},{b₁,b₂,b₃}): NOT ESTABLISHED (Supported 1/3); left out of the note
 
@@ -39,18 +43,20 @@ LIT_SEARCH.md and results/.
 - **S1, blind re-derivation: holds.** The blind J equals the proposed form to 1.3e-12 relative and differs from the
   printed one by 1.8–5.2%. Its single prime sum is +Σ_p (results/s1_e2_compare.json).
 - **S2, zero data: not evaluated.**
-  - The power-model stage was stopped by the committed stop rule. It used about 15 core-h against an estimate of
-    0.45.
+  - The first power-model run was stopped by the committed stop rule (about 15 core-h against 0.45).
+  - The rerun Will approved on 2026-11-14 is prepared but not launched: on spot it costs about 44 core-h, not 15.
   - The gate was not computed, no zero was read, and the planted-sign witness was not run.
-- **S3, positivity: run defective; not evaluated.**
-  - 28 coincident grid points gave NaN.
-  - Read after the fact: at ℓ = 30 no finite point meets the committed printed clause.
-  - See ERRATA_CS08_DESIGN.md, "Stage 1 outcome".
-- The same preprint states this correction too, as its (C2).
+- **S3, positivity: FAILED** (Will, 2026-11-14: no patch; failed unless the check itself is shown to be wrong).
+  - The rule requires the printed minimum to be below −10·floor at every ℓ ∈ {12, 16, 20, 30}. At ℓ = 30 (floor
+    1.85e-6) no finite grid point is below −1.85e-5 (results/s3_e2.json).
+  - Known defects: 28 coincident grid points gave NaN; at ℓ = 16 and 20 the floor omits a NaN truncation term.
+    Neither touches the ℓ = 30 failure on the finite points, so the check is not shown to be wrong.
+- The same preprint states this correction too, as its (C2), by a cumulant computation (Prop. 2). Its Remark 3 says the
+  same computation gives the printed signs of Q in (192) and of −B₄ in (205).
 
 ## Deliverables
 
 - **Note to the authors:** AUTHOR_NOTE.md (E1 only). Whether and when to send it is Will's decision.
-- **Support-2 script:** not produced. S2 for E1 is degenerate, and S2 for E2 was not run.
+- **Support-2 script:** not produced. S2 for E1 is degenerate, and S2 for E2 has not run.
 - **Where each sign is used in this repo:** SIGN_USES.md.
 - **Checker:** check_errata_packet.py.

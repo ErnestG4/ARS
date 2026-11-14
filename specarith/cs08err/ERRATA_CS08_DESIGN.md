@@ -282,3 +282,12 @@ Pueue 4702 ran on spot from 14:41 to 17:33 PST. The record is in `results/stage1
   - At 1.26M nodes that is about 43 core-h for the model, plus about 1.2 core-h for CUE.
   - So "the 15 core-h version" is about 44 core-h on spot. It is not launched; the limit is Will's to set.
   - A pinned re-time on a quiet spot runs after the L18 benchmark (fn1/run_l18_bench.sh), in the same window.
+
+## S3-E2 ruled FAILED (Will 2026-11-14)
+- Will: "no patch. Send its definition and the ℓ = 30 failure. Report it as failed unless the check itself is shown to
+  be wrong." Recorded in `results/s3_e2.json` by `s3e2_record.py`, from the stage-1 files with nothing recomputed.
+- The failing clause: printed min < −10·floor at ℓ = 30. The floor there is 1.85e-6 (the truncation term; the
+  evaluator error is 2.3e-10). No finite point of 2499 is below −1.85e-5.
+- Not shown wrong: the two known defects (NaN at the 28 coincident points; the floor at ℓ = 16 and 20) do not touch the
+  ℓ = 30 clause on the finite points.
+- E2 now has S1 holding and S3 failed; S2 is pending. It can reach 2/3 only if S2 holds.

@@ -1,0 +1,28 @@
+{
+ "support": "S3-E2",
+ "holds": false,
+ "verdict": "FAILED",
+ "ruling": "Will 2026-11-14: no patch; report as failed unless the check itself is shown to be wrong",
+ "rule": "holds iff printed min < -10*floor at every ell in {12,16,20,30} and corrected min >= -floor at ell in {16,20,30}; floor = max(evaluator error vs cs4ref at the 10 smallest-|rho| nodes, truncation change p<=1e5 vs 1e4 at 50 seeded nodes)",
+ "failing_clause": "printed min < -10*floor at ell = 30",
+ "ell30": {
+  "floor": 1.8467000495250852e-06,
+  "eval_err": 2.3407281211507995e-10,
+  "trunc": 1.8467000495250852e-06,
+  "threshold": -1.846700049525085e-05,
+  "n_grid": 2527,
+  "n_finite": 2499,
+  "n_nonfinite": 28,
+  "printed_frac_below_threshold": 0.0,
+  "clause_met_on_finite_points": false
+ },
+ "known_defects": [
+  "28 coincident grid points (y = a = 0.2) are NaN in the corrected rho4 (located at ell = 12)",
+  "at ell = 16 and 20 the floor omits a NaN truncation term (max(x, nan) = x)"
+ ],
+ "why_not_shown_wrong": "neither defect touches the ell = 30 clause on the finite points: the ell = 30 floor includes its truncation term, and the failure holds on all finite points; a coincident point could reverse it only if its limit were below -10*floor, which is not shown",
+ "source": {
+  "stage1": "results/stage1_halted/s3_e2_*.json",
+  "nan": "results/stage1_halted/nan_locations.json"
+ }
+}

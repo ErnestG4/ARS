@@ -88,3 +88,13 @@ The preprint does not cite them. Whether it is related to this repo, and how, is
 ## Process incident (reported to Will)
 The agent sent the user's email address as the `email=` parameter of five Unpaywall API calls, against the standing
 instruction not to send it to unrelated services. It said so in its report. Nothing else was sent.
+
+## Primary opened (2026-11-14)
+The cached PDF (sha256 4f1a9d5a…, 7 pp.) was re-extracted in isolation and read in full. It bears on both signs:
+- **E1 (its C1).** Prop. 1 derives the θ-integral by residues as p^{−σ}(1 − Y₁ − Y₂). Remark 1 shows that the printed
+  Euler product diverges, with each factor tending to 2p^{−σ} − 1. Remark 2 shows that with the printed bracket the
+  reduction A*(−b₁,a₂,b₁,b₂) = A(a₂+b₂) used in Lemma 4's proof fails, leaving a double pole that Theorem 9 excludes.
+- **E2 (its C2).** Prop. 2 derives the S = T = ∅ cumulant as +Σ log⁴p Π 1/(p^{1+a+b_j} − 1). Remark 3 says the same
+  computation reproduces the printed signs of Q in (192) and of −B₄ in (205).
+- Its tests (A–I, three-prime model) were not run here. Its acknowledgements say AI agents assisted with the
+  computations and drafting.

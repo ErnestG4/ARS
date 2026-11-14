@@ -105,6 +105,16 @@ def check(d):
     need("%d coincident grid points gave NaN" % nl["nonfinite"] in d["page"] and nl["all_y_eq_a"]
          and nl["nonfinite"] == nl["n_y_eq_a"], "NaN-location statement not supported by nan_locations.json")
 
+    # S3-E2 as ruled (Will 2026-11-14): FAILED, with the ell = 30 numbers taken from the record.
+    r = d["s3e2"]
+    if r and r.get("verdict") == "FAILED":
+        e = r["ell30"]
+        need("S3, positivity: FAILED" in d["page"], "page does not report S3-E2 as FAILED")
+        need(not e["clause_met_on_finite_points"] and e["printed_frac_below_threshold"] == 0.0
+             and d["st1"]["30.0"]["printed_neg_frac"] == 0.0, "S3-E2 FAILED record disagrees with stage 1 at ℓ = 30")
+        need("1.85e-6" in d["page"], "page omits the ℓ = 30 floor")
+        need(abs(e["floor"] - 1.85e-6) < 5e-9 and "−1.85e-5" in d["page"], "ℓ = 30 threshold on the page not supported")
+
     # The note.
     body = note_body(d["note"])
     words = len(body.split())
@@ -114,6 +124,8 @@ def check(d):
     if "NOT" in l2:
         hits = [w for w in E2_WORDS if w in body]
         need(not hits, "note mentions E2 (%s) while E2 is %s" % (", ".join(hits), l2))
+    if "Monteiro" in body:
+        need("Primary opened" in d["page"], "note names the preprint but the page does not record its primary as opened")
     if "NOT" in l1:
         need("(5.40)" not in body, "note mentions E1 while E1 is %s" % l1)
     else:
@@ -147,6 +159,11 @@ def red(d0):
     case("note over 150 words", lambda d: d.__setitem__(
         "note", d["note"].replace("A one-page summary", "word " * 40 + "A one-page summary")))
     case("note without the question", lambda d: d.__setitem__("note", d["note"].replace(QUESTION, "Thank you.")))
+    case("S3-E2 reported not evaluated", lambda d: d.__setitem__(
+        "page", d["page"].replace("S3, positivity: FAILED", "S3, positivity: not evaluated")))
+    case("S3-E2 record vs stage 1", lambda d: d["s3e2"]["ell30"].__setitem__("printed_frac_below_threshold", 0.02))
+    case("preprint named, primary unopened", lambda d: d.__setitem__(
+        "page", d["page"].replace("Primary opened", "Primary not opened")))
     case("page claims sent", lambda d: d.__setitem__("page", d["page"].replace("Nothing has been sent", "Sent")))
     missed = [n for n, b in cases if not b]
     for n, b in cases:

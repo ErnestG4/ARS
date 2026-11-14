@@ -283,6 +283,7 @@ generalized folds q = m·r²) against primes, by N; or a statement from those wh
 Kontorovich, M. Magee). No further compute at Will's instruction (2026-10-28).
 
 ## L10 — the crossover location drifts upward with X (RQ1-c, 2026-10-29)
+**Parked (Will, 2026-11-14).**
 
 **What is seen.** The first β where R_ℤ[√2](K) − R_ℤ[i](aK) turns positive (a = 2.5204) was 0.525 ± 0.009 (10¹⁰),
 0.529 ± 0.005 (10¹¹) and 0.538 ± 0.006 (10¹²) (`rq1/RQ1C_READ_REPORT.md`, P3, PASS-under-ruling). It rose at every
@@ -296,6 +297,7 @@ the drift continues, the next decade could leave the window. No formula fixes th
 (Will). Recorded only, unless spot is committed for about a week.
 
 ## L11 — the field difference may decay as a power of X (RQ1-c P2, 2026-10-29; one cell)
+**Parked (Will, 2026-11-14).**
 
 **What is seen.** At β = 0.60, D(10¹²) = 0.0181 ± 0.0015 falls below the consistency windows of both logarithmic laws
 (1/log X: [0.0228, 0.0337]; 1/log² X: [0.0203, 0.0304]) and inside only the X^{−δ} window ([0.0124, 0.0353]); at β 0.40,
