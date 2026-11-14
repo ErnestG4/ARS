@@ -320,6 +320,10 @@ VERIFIED at leading order, through a torsion-free finite-index subgroup.
 **What would address it.** Will's call: a Step 0 refresh, a pricing note (class numbers over ℤ[i] in place of ℤ), then
 gates on the GEO1 Step 1 pattern.
 
+**Related arc (2026-11-14, pointer only).** fk2d (`~/fmexplorer/fk2d`, a standalone repository) works on the cusp side of
+the same group: the Ford spheres of PSL(2, ℤ[i]) as candidate lock regions of a 2D Frenkel–Kontorova sheet. It reads no
+specarith data.
+
 ## L13 — does RQ1's sector-variance SE model overstate noise on the arithmetic angle sets? (2026-10-31; recorded only)
 
 **What is seen elsewhere.** On GEO1's Peter seal, the block-jackknife SE overstated the error on the arithmetic sequence
