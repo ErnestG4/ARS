@@ -2837,3 +2837,15 @@ support 2 is void.
 Every statement in the packet carries a label from the map doc. A sign that
 rests only on the repo's own derivation is Derived, unchecked until the
 blind re-derivation and one other support agree.
+
+## Open items: pre-push tag check, errata E2, preprint, map doc, ARSv2, L18f, slowdown (2026-11-14; Will, verbatim)
+
+Before the push: does the tag h1-mech-seal seal the rule with the untestable F4 cell? Report before Will pushes.
+Errata E2 zero-data check: run the 15 core-h version, unamended, with the CPU watcher.
+Errata E2 positivity check: no patch. Send its definition and the ℓ = 30 failure. Report it as failed unless the check itself is shown to be wrong.
+Report, per erratum, how many of the three supports hold. Fewer than two: NOT ESTABLISHED, left out of the note.
+Monteiro de Carvalho preprint: name it in the note only if the primary has been opened and it bears on a sign. Say which sign and what it shows.
+Map doc: draft the label changes as a list. Don’t edit the doc.
+ARSv2: zoo surrogate validity test (with the refractory variant) comes before any pvc-11 successor. A2 agree_min: leave as coded, record as inert.
+L18f: send the write-up. L10/L11: parked.
+Slowdown: run one pinned single-thread L18 benchmark while the PLL queue is quiet, and check for multithreaded maths libraries.

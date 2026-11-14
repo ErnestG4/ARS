@@ -269,3 +269,16 @@ Pueue 4702 ran on spot from 14:41 to 17:33 PST. The record is in `results/stage1
 **Consequence for the packet.**
 - E2 has 1 of 3 supports (S1). By the brief it is **NOT ESTABLISHED** and is left out of the note.
 - E1 is unaffected (S1 and S3 hold; S2 is degenerate).
+
+## S2-E2 rerun (Will 2026-11-14): prepared, not launched; the measured cost exceeds the approved one
+
+- **Will:** "run the 15 core-h version, unamended, with the CPU watcher." The computation is the committed one,
+  unchanged (`s2_power.py`, the same hashes). S3-E2 is not rerun.
+- **New launcher** `run_cs08err_s2_spot.sh LIMIT_CORE_H` (model → cue → gate only) and `queue_cs08err_s2_pueue.sh`.
+- **`cpu_watch.py`** executes the stop rule: Σ(utime + stime + cutime + cstime) over the launcher's live tree every
+  30 s; above the limit it writes STOPPED to status.txt and kills that tree only. `--selftest` is its red path.
+- **Cost, measured on spot before launching** (timing only): Δρ₄ at p ≤ 10⁵ costs 123 ms of CPU per point (1000
+  points, spot load ≈ 10 with the PLL viz sweeper running), against 31 ms on the workstation.
+  - At 1.26M nodes that is about 43 core-h for the model, plus about 1.2 core-h for CUE.
+  - So "the 15 core-h version" is about 44 core-h on spot. It is not launched; the limit is Will's to set.
+  - A pinned re-time on a quiet spot runs after the L18 benchmark (fn1/run_l18_bench.sh), in the same window.
