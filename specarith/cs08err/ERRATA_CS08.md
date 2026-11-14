@@ -18,6 +18,8 @@ LIT_SEARCH.md and results/.
     Its closed form was recorded (blind/e1/REPORT.md) before the comparison.
   - It equals the proposed factor to 3.8e-15 relative at all 18 (point, p) values, and differs from the printed
     factor by ≥ 36% (results/s1_e1_compare.json).
+  - Isolation, audited from its transcript (results/blind_isolation_audit.json): 11 tool calls (Bash, Write), no web
+    call, no path outside its own directory, no mention of the preprint or any URL. It ran 2026-11-09 22:29–22:35 UTC.
 - **S2, zero data: degenerate, not counted.** The printed product has no finite value: log|Π_{p≤P}| = 26.6, 97.6,
   1095.9 and 7059.1 at P = 10², 10³, 10⁴ and 10⁵. The proposed product is 1.384 at every P.
 - **S3, internal consistency: holds.**
@@ -44,19 +46,26 @@ LIT_SEARCH.md and results/.
   printed one by 1.8–5.2%. Its single prime sum is +Σ_p (results/s1_e2_compare.json).
 - **S2, zero data: not evaluated.**
   - The first power-model run was stopped by the committed stop rule (about 15 core-h against 0.45).
-  - The rerun Will approved on 2026-11-14 is prepared but not launched: on spot it costs about 44 core-h, not 15.
-  - The gate was not computed, no zero was read, and the planted-sign witness was not run.
+  - The rerun is prepared at the measured cost (about 44 core-h on spot); Will launches it with limit 66 core-h.
+  - The planted-sign witness is **not in that run**. By the committed design it comes after the gate: only if the gate
+    opens, in stage 2, with its method committed before any zero is read. If the gate fails, S2 is FAILED
+    (underpowered) and the witness is not run.
 - **S3, positivity: FAILED** (Will, 2026-11-14: no patch; failed unless the check itself is shown to be wrong).
   - The rule requires the printed minimum to be below −10·floor at every ℓ ∈ {12, 16, 20, 30}. At ℓ = 30 (floor
     1.85e-6) no finite grid point is below −1.85e-5 (results/s3_e2.json).
   - Known defects: 28 coincident grid points gave NaN; at ℓ = 16 and 20 the floor omits a NaN truncation term.
     Neither touches the ℓ = 30 failure on the finite points, so the check is not shown to be wrong.
+  - **Failed to discriminate, not evidence against the plus sign.** At ℓ = 30 the corrected (plus-sign) form is
+    ≥ −floor at every finite point. The failure is that the printed form did not go below −10·floor.
 - The same preprint states this correction too, as its (C2), by a cumulant computation (Prop. 2). Its Remark 3 says the
   same computation gives the printed signs of Q in (192) and of −B₄ in (205).
 
 ## Deliverables
 
 - **Note to the authors:** AUTHOR_NOTE.md (E1 only). Whether and when to send it is Will's decision.
+- **E1 check script:** `cs08_e1_check.py` (Python + numpy, under a second), attached to the note. It evaluates the
+  θ-integral of eq. (Aptheta) by quadrature: the corrected bracket matches to 4.5e-15 and the printed one misses by
+  ≥ 5.5% (results/e1_check.json).
 - **Support-2 script:** not produced. S2 for E1 is degenerate, and S2 for E2 has not run.
 - **Where each sign is used in this repo:** SIGN_USES.md.
 - **Checker:** check_errata_packet.py.

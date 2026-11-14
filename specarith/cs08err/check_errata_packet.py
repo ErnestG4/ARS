@@ -39,6 +39,8 @@ def load():
         s3e2=_opt(R / "s3_e2.json"),
         st1={e: json.load(open(R / "stage1_halted" / ("s3_e2_%s.json" % e))) for e in ELLS},
         nanloc=json.load(open(R / "stage1_halted" / "nan_locations.json")),
+        e1check=json.load(open(R / "e1_check.json")),
+        iso=json.load(open(R / "blind_isolation_audit.json")),
         page=(HERE / "ERRATA_CS08.md").read_text(),
         note=(HERE / "AUTHOR_NOTE.md").read_text(),
     )
@@ -115,6 +117,17 @@ def check(d):
         need("1.85e-6" in d["page"], "page omits the ℓ = 30 floor")
         need(abs(e["floor"] - 1.85e-6) < 5e-9 and "−1.85e-5" in d["page"], "ℓ = 30 threshold on the page not supported")
 
+    # The E1 check script and the blind agents' isolation.
+    ec, iso = d["e1check"], d["iso"]
+    need(ec["holds"] and ec["max_rel_corrected"] <= 4.55e-15 and ec["min_rel_printed"] >= 0.055,
+         "e1_check.json does not support the page (4.5e-15, ≥ 5.5%)")
+    need("4.5e-15" in d["page"] and "≥ 5.5%" in d["page"], "page omits the E1 check numbers")
+    need(iso["isolated"] and iso["e1"]["web_calls"] == 0 and not iso["e1"]["paths_outside_own_dir"]
+         and iso["e1"]["preprint_or_url_mentions"] == 0, "E1 blind agent isolation not supported by the audit")
+    need("no mention of the preprint" in d["page"], "page omits the isolation statement")
+    need("not evidence against the plus sign" in d["page"] and d["st1"]["30.0"]["corrected_neg_frac"] == 0.0,
+         "ℓ = 30 discrimination statement not supported (corrected form below −floor somewhere)")
+
     # The note.
     body = note_body(d["note"])
     words = len(body.split())
@@ -126,6 +139,12 @@ def check(d):
         need(not hits, "note mentions E2 (%s) while E2 is %s" % (", ".join(hits), l2))
     if "Monteiro" in body:
         need("Primary opened" in d["page"], "note names the preprint but the page does not record its primary as opened")
+        need("confirm" in body, "note names the preprint but is not framed as confirming it")
+    if "5·10⁻¹⁵" in body:
+        need(d["e1check"]["max_rel_corrected"] <= 5e-15, "note's 5·10⁻¹⁵ not supported by e1_check.json")
+    if "without the preprint" in body:
+        need(d["iso"]["isolated"], "note says the re-derivation was made without the preprint; the audit does not show it")
+    need("cs08_e1_check.py" in d["note"] and "script" in body, "note does not carry the E1 check script")
     if "NOT" in l1:
         need("(5.40)" not in body, "note mentions E1 while E1 is %s" % l1)
     else:
@@ -140,6 +159,10 @@ def red(d0):
     def case(name, fn):
         d = copy.deepcopy(d0)
         fn(d)
+        if d == d0:   # an inert mutation (its anchor text is gone) would pass silently: count it as missed
+            cases.append((name, []))
+            print("red %-34s INERT (the planted defect changed nothing)" % name)
+            return
         cases.append((name, check(d)[0]))
 
     case("S3-E1 does not hold", lambda d: d["s3e1"]["summary"].__setitem__("holds_all", False))
@@ -154,16 +177,20 @@ def red(d0):
     case("E2 heading upgraded", lambda d: d.__setitem__(
         "page", d["page"].replace("NOT ESTABLISHED (Supported 1/3)", "ESTABLISHED (2/3)")))
     case("note mentions E2", lambda d: d.__setitem__(
-        "note", d["note"].replace("A one-page summary", "The sign of the prime sum in (5.36) is also reversed. A "
-                                  "one-page summary")))
+        "note", d["note"].replace("The attached script", "The sign of the prime sum in (5.36) is also reversed. "
+                                  "The attached script")))
     case("note over 150 words", lambda d: d.__setitem__(
-        "note", d["note"].replace("A one-page summary", "word " * 40 + "A one-page summary")))
+        "note", d["note"].replace("The attached script", "word " * 40 + "The attached script")))
     case("note without the question", lambda d: d.__setitem__("note", d["note"].replace(QUESTION, "Thank you.")))
     case("S3-E2 reported not evaluated", lambda d: d.__setitem__(
         "page", d["page"].replace("S3, positivity: FAILED", "S3, positivity: not evaluated")))
     case("S3-E2 record vs stage 1", lambda d: d["s3e2"]["ell30"].__setitem__("printed_frac_below_threshold", 0.02))
     case("preprint named, primary unopened", lambda d: d.__setitem__(
         "page", d["page"].replace("Primary opened", "Primary not opened")))
+    case("E1 check fails", lambda d: d["e1check"].__setitem__("holds", False))
+    case("E1 blind agent made a web call", lambda d: d["iso"]["e1"].__setitem__("web_calls", 1))
+    case("corrected negative at ℓ = 30", lambda d: d["st1"]["30.0"].__setitem__("corrected_neg_frac", 0.01))
+    case("note not framed as confirming", lambda d: d.__setitem__("note", d["note"].replace("We confirm", "We note")))
     case("page claims sent", lambda d: d.__setitem__("page", d["page"].replace("Nothing has been sent", "Sent")))
     missed = [n for n, b in cases if not b]
     for n, b in cases:

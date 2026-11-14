@@ -2849,3 +2849,18 @@ Map doc: draft the label changes as a list. Don’t edit the doc.
 ARSv2: zoo surrogate validity test (with the refractory variant) comes before any pvc-11 successor. A2 agree_min: leave as coded, record as inert.
 L18f: send the write-up. L10/L11: parked.
 Slowdown: run one pinned single-thread L18 benchmark while the PLL queue is quiet, and check for multithreaded maths libraries.
+
+## Tag push, E2 launch and witness, positivity reading, E1 isolation, note framing, labels, benchmark (2026-11-14 later; Will, verbatim)
+
+Tag: push as is. Note the stale “Local tag; not pushed” message in the decisions log; don’t re-tag.
+E2 zero-data: Will launches with limit 66. Confirm the planted-wrong-sign witness is in the run.
+E2 positivity: recorded as failed. State whether it failed to discriminate at ℓ = 30 or gave evidence against the plus sign.
+E1: confirm the blind re-derivation agent never saw the preprint.
+E1 note: reframe as confirming the preprint’s correction, with the script. Sending stays Will’s call.
+Labels come from “One Torus, Many Shadows”, not the Atlas. Keep MAP_LABEL_CHANGES.md as a list; don’t edit either doc.
+L18f write-up: not received. Give Will the file path.
+Benchmark: run one pass now under load, recording load, and keep the quiet-spot pass queued.
+
+**Note (tag h1-mech-seal, ARSv2).** The tag's annotation reads "... Tag created 2026-11-04 for the OpenTimestamps
+stamp (Will, pre-read checklist (b)); the commit predates the tag. Local tag; not pushed." After Will's push the last
+sentence is stale. Per Will, the tag is pushed as is and not re-created; this note is the record of the stale wording.
