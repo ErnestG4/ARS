@@ -35,7 +35,8 @@ to. Items 1 and 2 need Will's choice.
    - S1-E1, S1-E2 (blind re-derivations) → "Derived, re-derived";
    - S3-E1 (definition limit, rule committed before the run) → "Measured, registered";
    - S3-E2 (positivity, FAILED at ℓ = 30) → "Measured, registered" (FAIL);
-   - S2-E2 (zero data), once run → "Measured, registered";
+   - S2-E2 (zero data; gate FAILED, underpowered, 1.42 SE < 3; no data read) → "Measured, registered" (FAIL,
+     underpowered); the gate's numbers are model and CUE only;
    - S2-E1 (the divergent product, scoping numbers) → "Measured".
 9. **Read after the fact:** the S3-E2 fractions at ℓ = 8–20 → "Observed, unregistered".
 10. **The preprint's own claims** (Remarks 1–3, tests A–I) → "Derived, unchecked" (its derivations; ✓ primary). Only

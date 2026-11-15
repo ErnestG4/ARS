@@ -298,3 +298,12 @@ Pueue 4702 ran on spot from 14:41 to 17:33 PST. The record is in `results/stage1
   is the R-match chunks (2 jobs × 79k nodes), about 1.8 h wall, if spot stays quiet.
 - Under load the cost can be up to 5× higher (about 44 core-h at load ≈ 10). Will's limit of 66 core-h covers that.
   The committed stop rule at the quiet estimate would be 1.5 × 9.6 ≈ 14 core-h. Which limit applies is Will's call.
+
+## S2-E2 rerun outcome (pueue 6248, 2026-11-14 23:17 → 2026-11-15 01:11 PST): gate FAILED (underpowered)
+- Launched at Will's limit of 66 core-h, on a spot Will had cleared. All stages rc 0. It used 10.2 core-h (user 471 min
+  + system 143 min) in 6787 s wall: 1.06× the quiet estimate of 9.6. cpu_watch.py counted all 11 processes throughout.
+- Gate: the best of the nine committed statistics is R-coinc⁺(δ = 0.05) with separation 1.42 (|ΔE| 31.6 against SE
+  22.2, κ 1.70). The others are 0.32–1.02. The threshold is 3.
+- As committed: **S2 for E2 is FAILED (underpowered)**. The zeros were not read, and the witness is not run.
+- E2 ends with S1 holding and S2 and S3 failed: 1 of 3, NOT ESTABLISHED, left out of the note.
+- Note: system time was 23% of the CPU here too (see fn1/L18_BENCH_NOTES.md).

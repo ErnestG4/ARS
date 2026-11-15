@@ -107,6 +107,17 @@ def check(d):
     need("%d coincident grid points gave NaN" % nl["nonfinite"] in d["page"] and nl["all_y_eq_a"]
          and nl["nonfinite"] == nl["n_y_eq_a"], "NaN-location statement not supported by nan_locations.json")
 
+    # S2-E2 from the rerun's gate (pueue 6248).
+    g = d["s2e2"]
+    if g and g.get("verdict") == "FAILED (underpowered)":
+        need("S2, zero data: FAILED (underpowered)" in d["page"], "page does not report S2-E2 as FAILED (underpowered)")
+        need(g["best_separation"] < 3.0 and not g["zeros_read"] and not g["witness_run"],
+             "S2-E2 record inconsistent with an underpowered gate")
+        need("1.42 SE" in d["page"] and abs(g["best_separation"] - 1.42) < 0.005, "page's 1.42 SE not supported")
+        others = sorted(v for k, v in g["separations"].items() if k != g["best"])
+        need("0.32–1.02 SE" in d["page"] and round(others[0], 2) == 0.32 and round(others[-1], 2) == 1.02,
+             "page's 0.32–1.02 SE range not supported")
+
     # S3-E2 as ruled (Will 2026-11-14): FAILED, with the ell = 30 numbers taken from the record.
     r = d["s3e2"]
     if r and r.get("verdict") == "FAILED":
@@ -191,6 +202,10 @@ def red(d0):
     case("E1 blind agent made a web call", lambda d: d["iso"]["e1"].__setitem__("web_calls", 1))
     case("corrected negative at ℓ = 30", lambda d: d["st1"]["30.0"].__setitem__("corrected_neg_frac", 0.01))
     case("note not framed as confirming", lambda d: d.__setitem__("note", d["note"].replace("We confirm", "We note")))
+    case("S2-E2 gate reached 3", lambda d: d["s2e2"].__setitem__("best_separation", 3.2))
+    case("S2-E2 zeros read", lambda d: d["s2e2"].__setitem__("zeros_read", True))
+    case("S2-E2 reported as not evaluated", lambda d: d.__setitem__(
+        "page", d["page"].replace("S2, zero data: FAILED (underpowered)", "S2, zero data: not evaluated")))
     case("page claims sent", lambda d: d.__setitem__("page", d["page"].replace("Nothing has been sent", "Sent")))
     missed = [n for n, b in cases if not b]
     for n, b in cases:

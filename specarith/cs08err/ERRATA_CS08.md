@@ -44,12 +44,13 @@ LIT_SEARCH.md and results/.
   conventions. J₁₃ misses it by exactly −2× this term, while J₁₁, J₁₂ and J₂₂ match it to 3.5e-16 (STEP1.md §4).
 - **S1, blind re-derivation: holds.** The blind J equals the proposed form to 1.3e-12 relative and differs from the
   printed one by 1.8–5.2%. Its single prime sum is +Σ_p (results/s1_e2_compare.json).
-- **S2, zero data: not evaluated.**
-  - The first power-model run was stopped by the committed stop rule (about 15 core-h against 0.45).
-  - The rerun is prepared at the measured cost (about 44 core-h on spot); Will launches it with limit 66 core-h.
-  - The planted-sign witness is **not in that run**. By the committed design it comes after the gate: only if the gate
-    opens, in stage 2, with its method committed before any zero is read. If the gate fails, S2 is FAILED
-    (underpowered) and the witness is not run.
+- **S2, zero data: FAILED (underpowered)**, by the committed gate. No zero was read.
+  - Rerun on 2026-11-14 (pueue 6248, limit 66 core-h): 10.2 core-h, 1.9 h wall, all stages rc 0. The first run
+    (2026-11-09) had been stopped by the stop rule.
+  - The best statistic, R-coinc⁺ at δ = 0.05, separates printed from corrected by 1.42 SE; the gate needs 3. The other
+    eight are at 0.32–1.02 SE (results/s2_e2.json, from results/s2run/gate.json).
+  - So the data cannot tell the two signs apart at this size. The planted-sign witness is not run, because the check
+    is already declared to have no power.
 - **S3, positivity: FAILED** (Will, 2026-11-14: no patch; failed unless the check itself is shown to be wrong).
   - The rule requires the printed minimum to be below −10·floor at every ℓ ∈ {12, 16, 20, 30}. At ℓ = 30 (floor
     1.85e-6) no finite grid point is below −1.85e-5 (results/s3_e2.json).
@@ -66,6 +67,7 @@ LIT_SEARCH.md and results/.
 - **E1 check script:** `cs08_e1_check.py` (Python + numpy, under a second), attached to the note. It evaluates the
   θ-integral of eq. (Aptheta) by quadrature: the corrected bracket matches to 4.5e-15 and the printed one misses by
   ≥ 5.5% (results/e1_check.json).
-- **Support-2 script:** not produced. S2 for E1 is degenerate, and S2 for E2 has not run.
+- **Support-2 script:** not produced. S2 for E1 is degenerate, and S2 for E2 failed its power gate, so no data
+  were read.
 - **Where each sign is used in this repo:** SIGN_USES.md.
 - **Checker:** check_errata_packet.py.

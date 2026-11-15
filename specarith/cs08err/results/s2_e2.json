@@ -1,0 +1,27 @@
+{
+ "support": "S2-E2",
+ "holds": false,
+ "verdict": "FAILED (underpowered)",
+ "rule": "data opened only for the single statistic with the largest separation, and only if it is >= 3",
+ "best": "coinc_pos_0.05",
+ "best_separation": 1.4205931020039975,
+ "threshold": 3.0,
+ "separations": {
+  "coinc_neg_0.05": 0.4383177955997882,
+  "coinc_pos_0.05": 1.4205931020039975,
+  "coinc_neg_0.1": 0.3895043704589669,
+  "coinc_pos_0.1": 1.0225466505434995,
+  "coinc_neg_0.2": 0.3202440454236901,
+  "coinc_pos_0.2": 0.7524548703545841,
+  "coinc_neg_0.3": 0.35025826011395006,
+  "coinc_pos_0.3": 0.6400444737709337,
+  "match": 0.48946553929265463
+ },
+ "zeros_read": false,
+ "witness_run": false,
+ "run": {
+  "pueue": 6248,
+  "limit_core_h": 66,
+  "source": "results/s2run/"
+ }
+}

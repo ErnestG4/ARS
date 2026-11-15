@@ -1,0 +1,2 @@
+s2run start limit 66 core-h
+s2run rc model 0 cue 0 gate 0
