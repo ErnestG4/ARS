@@ -291,3 +291,10 @@ Pueue 4702 ran on spot from 14:41 to 17:33 PST. The record is in `results/stage1
 - Not shown wrong: the two known defects (NaN at the 28 coincident points; the floor at ℓ = 16 and 20) do not touch the
   ℓ = 30 clause on the finite points.
 - E2 now has S1 holding and S3 failed; S2 is pending. It can reach 2/3 only if S2 holds.
+
+## S2-E2 cost re-measured on a quiet spot (2026-11-14 21:2x PST; fn1/results/l18bench/delta_retime.txt)
+- Δρ₄ at p ≤ 10⁵ costs 24.7 ms CPU per point on a quiet spot (pinned, 1000 points), against 123 ms under load ≈ 10.
+- At 1.26M nodes that is about 8.6 core-h for the model, plus about 1 core-h for CUE. With 8 workers the critical path
+  is the R-match chunks (2 jobs × 79k nodes), about 1.8 h wall, if spot stays quiet.
+- Under load the cost can be up to 5× higher (about 44 core-h at load ≈ 10). Will's limit of 66 core-h covers that.
+  The committed stop rule at the quiet estimate would be 1.5 × 9.6 ≈ 14 core-h. Which limit applies is Will's call.

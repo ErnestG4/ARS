@@ -1,0 +1,1 @@
+delta_rho4 pmax 1e5, 1000 pts, pinned: wall 25.0 ms/pt, cpu 24.7 ms/pt

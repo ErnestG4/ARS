@@ -1,0 +1,31 @@
+{
+ "what": "L18 pinned single-thread benchmark: L18e field_pass for -7 (timing and process facts only)",
+ "field": "-7",
+ "wall_s": 563.8,
+ "user_s": 221.2,
+ "sys_s": 300.6,
+ "cpu_s": 521.9,
+ "peak_threads_incl_sampler": 2,
+ "read_bytes": 3540500480,
+ "maxrss_gb": 19.88,
+ "mapped_maths_libs": [
+  "/home/combust/miniforge3/envs/ph6c/lib/libopenblasp-r0.3.34.so"
+ ],
+ "affinity": [
+  55
+ ],
+ "thread_env": {
+  "OMP_NUM_THREADS": "1",
+  "OPENBLAS_NUM_THREADS": "1",
+  "MKL_NUM_THREADS": "1",
+  "NUMEXPR_NUM_THREADS": "1",
+  "GOTO_NUM_THREADS": "1"
+ },
+ "anchor_equals_l18c": true,
+ "reference": {
+  "l18e_cpu_s": 224,
+  "l18e_wall_s": 225.3,
+  "l18f_r2_cpu_s": 350,
+  "l18f_r2_wall_s": 358.2
+ }
+}
