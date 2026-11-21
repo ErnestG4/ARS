@@ -21,6 +21,9 @@ condition (a).
 - **Pass.** Per cell, the cell's statistic lies inside its own surrogate distribution at the nominal rate. At the
   population level, the cell-minus-surrogate difference is within the stated tolerance, both per cell and as a
   correlation with OSI. The tolerance and the D23 pass probability are simulated before commit.
+- **Refractory variant (Will 2026-11-14).** The S-psth-refr surrogate is tested the same way, on rate-only cells with
+  a planted dead time. This doubles the main row below (about +35 worker-h, about +0.9 h on spot). The test comes
+  before any pvc-11 successor.
 - **Witnesses that must fail** (one is enough; both proposed):
   - planted-structure cells (gamma k = 1/2, as W-struct-CLUSTER-1), whose rate-only surrogate must NOT reproduce
     the statistic;

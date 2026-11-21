@@ -914,3 +914,11 @@ Filed verbatim:
   `gates/ZOO_ITEM_RATE_SURROGATE_COST.md` (about 130 worker-h, about 3.5 h on spot). Not built.
 - **Ledger row (legacy H1 claim):** legacy values withdrawn as evidence (band-invariant engine); Allen not supported;
   pvc-11 unread under v2. Flags `pvc11_stopped_criterion_defect` and `rate_surrogate_unvalidated`.
+
+## 2026-11-14: two ARSv2 rulings (Will, verbatim; filed in the specarith session's PH2_DECISIONS, forwarded here 2026-11-21)
+> ARSv2: zoo surrogate validity test (with the refractory variant) comes before any pvc-11 successor. A2 agree_min: leave as coded, record as inert.
+
+- **Zoo item** (`gates/ZOO_ITEM_RATE_SURROGATE_COST.md`): its scope now includes the S-psth-refr variant. It is a
+  precondition for any pvc-11 successor, as well as H1 reopen condition (a).
+- **A2 `agree_min`:** left as coded and recorded as inert. As an absolute count (≥ 9 sessions) it had pass
+  probability 0 at A2's 3 governing sessions (REREAD_FINDINGS, "Standing lesson"). No amendment is made.
