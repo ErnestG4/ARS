@@ -47,3 +47,20 @@ Measured: about 12 worker-seconds per d_GUE/B/P read, generation and unfold incl
 - Building it would take one session: a generator, a gate script on the `gates/` pattern and a red-path witness.
 - Halving the draws (to 10) cuts the cost about in half, at the price of a coarser per-cell surrogate quantile.
 - No real data is needed.
+
+## Measured on the workstation, 2026-11-21 (Intel Core Ultra 7 270K Plus, 16 cores; fk2d running beside it)
+Benchmark: the same `power_check.py` pieces on synthetic W-rate cells, nice 19, one thread per worker. No statistic
+values were kept.
+
+| route | 1 worker | 14 workers (wall per read) | scaling |
+|---|---|---|---|
+| pvc-11-like d_GUE/B/P read (generate, unfold, surrogate, read) | 3.0 worker-s | 0.31 s | 9.7× |
+| Allen-like A1 KS read | 0.9 worker-s | 0.19 s | 4.8× |
+
+- **The workstation is about 4× faster per worker than spot** (3.0 against about 12 worker-s per pvc-like read).
+- **The full item at 14 workers:**
+  - 41,500 pvc-like reads (main, refractory variant, two witnesses) ≈ 3.5 h;
+  - the S6 floors pass ≈ +0.95 h;
+  - the Allen route (21,000 reads) ≈ 1.1 h;
+  - the null/D23 simulation: minutes.
+- **Total ≈ 5.5–6 h wall here**, against about 4.5 h on spot at 40 workers. Halving the draws to 10 gives about 3 h.
