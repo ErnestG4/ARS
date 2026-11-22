@@ -1,0 +1,22 @@
+{
+ "what": "P(PASS | exact) of the zoo criterion at the declared size (power-check W-rate pool as the exchangeable stand-in for the pvc route; the allen route is checked in-gate by EXACT)",
+ "n_cells": 1000,
+ "M": 10,
+ "TAU_L": 0.15,
+ "TAU_RHO": 0.12,
+ "B": 500,
+ "result": {
+  "d_GUE": {
+   "P_PASS_exact": 0.99,
+   "reps": 200
+  },
+  "B": {
+   "P_PASS_exact": 1.0,
+   "reps": 200
+  },
+  "P": {
+   "P_PASS_exact": 1.0,
+   "reps": 200
+  }
+ }
+}
