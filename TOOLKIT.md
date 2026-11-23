@@ -1637,6 +1637,18 @@ sign. Resolve it before sealing, or carry it into the seal as a stated limitatio
   is realistic. An SE that is too large wastes power, and a PASS then certifies less than the data show.
 - Related: §9.D (plant the effect), §9.E (converged estimates), and the "green board must be informative" rule.
 
+**§9.G addition: simulate from the true process (Will, 2026-11-23).** "Pre-commit power and exactness simulations
+must use independent draws from the true process, not surrogate draws. Surrogates of one unit share its fitted
+parameters and understate the variance."
+- **The case** (ARSv2 zoo rate-surrogate test, `gates/results/zoo_rate_surrogate/RESULT.md`).
+  - The precommit P(PASS | exact) used a cell's surrogate draws as the exchangeable stand-in and predicted 0.99.
+  - The in-gate exactness arm used independent oracle draws of the known process and measured 0.69–0.72, so two
+    verdicts read UNDERPOWERED.
+- **How to apply.**
+  - Take the stand-in from independent draws of the known process (for a synthetic, more draws of the generator; for
+    real data, a generator fitted to the population, not to the unit).
+  - Keep an in-gate exactness arm as the backstop.
+
 ### §9.H — WHEN JOB COSTS VARY, THE FIRST WAVE TIMES THE CHEAPEST, MEDIAN AND MOST EXPENSIVE CASES (ARSv2 H1 mechanistic report, 2026-10-31)
 
 **Rule (standing, Will).** A first-wave cost measurement whose jobs differ in cost must time, for each kind of job, its
