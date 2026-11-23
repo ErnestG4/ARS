@@ -1,0 +1,2 @@
+{"what": "zoo rerun b (Will 2026-11-23, pvc item (b)): sizes from SIZING.json (choice N3000_M10); fresh seed base; rule unchanged",
+ "BASE": 20261124, "M": 10, "POOL_N": {"RATE": 3000, "STRUCT": 500}, "ORDER": [["pvc", "RATE"], ["pvc", "STRUCT"]]}

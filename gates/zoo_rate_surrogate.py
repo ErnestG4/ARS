@@ -93,6 +93,15 @@ ROUTES = {
     "allen": dict(n_dir=8, tfs=(1.0, 2.0, 4.0, 8.0, 15.0), n_trials=15, dur=2.0, stats=("KS_A1", "KS_A1r")),
 }
 ORDER = [("allen", "RATE"), ("pvc", "RATE"), ("allen", "REFR"), ("pvc", "REFR"), ("allen", "STRUCT"), ("pvc", "STRUCT")]
+# Sizes only (the rule is unchanged): a rerun sets them from a committed size file, ZOO_SIZE=<path>
+# {"BASE": int, "M": int, "POOL_N": {pool: N}, "ORDER": [[route, pool], ...]}. Without it, the first run's sizes above.
+import os  # noqa: E402
+if os.environ.get("ZOO_SIZE"):
+    _SZ = json.loads(Path(os.environ["ZOO_SIZE"]).read_text())
+    BASE, M = int(_SZ["BASE"]), int(_SZ["M"])
+    N_O = 2 * M + 1
+    POOL_N = {**POOL_N, **{k: int(v) for k, v in _SZ["POOL_N"].items()}}
+    ORDER = [tuple(x) for x in _SZ["ORDER"]]
 NG = 4096
 
 
@@ -296,8 +305,8 @@ def criterion(X, Y, osi, g, B=B_BOOT):
     X = np.asarray(X, float)
     Y = np.asarray(Y, float)
     single = Y.ndim == 1
-    okx = np.isfinite(X).sum(1) >= 8
-    oky = np.isfinite(Y) if single else np.isfinite(Y).sum(1) >= 8
+    okx = np.isfinite(X).sum(1) >= int(np.ceil(0.8 * X.shape[1]))           # 8 of 10 at M = 10
+    oky = np.isfinite(Y) if single else np.isfinite(Y).sum(1) >= int(np.ceil(0.8 * Y.shape[1]))
     ok = okx & oky & np.isfinite(osi)
     n_all, n = len(ok), int(ok.sum())
     rec = dict(cells=n_all, cells_counted=n)
@@ -377,12 +386,12 @@ def evaluate(directory):
                 if p not in arr:
                     continue
                 A = arr[p]
-                comp[f"VALID-{'psth' if p == 'RATE' else 'refr'}"] = criterion(A["S"][:, :, si], A["O"][:, 1:11, si],
+                comp[f"VALID-{'psth' if p == 'RATE' else 'refr'}"] = criterion(A["S"][:, :, si], A["O"][:, 1:M + 1, si],
                                                                               A["osi"], g)
                 eqs = []
                 for _ in range(N_SPLITS):
                     perm = g.permutation(np.arange(1, N_O))
-                    eqs.append(criterion(A["O"][:, perm[:10], si], A["O"][:, perm[10:20], si], A["osi"], g,
+                    eqs.append(criterion(A["O"][:, perm[:M], si], A["O"][:, perm[M:2 * M], si], A["osi"], g,
                                          B=B_SPLIT_BOOT)["equivalent"])
                 comp[f"EXACT-{p}"] = dict(fraction_equivalent=float(np.mean([e is True for e in eqs])),
                                           splits=N_SPLITS)
@@ -392,7 +401,7 @@ def evaluate(directory):
                 comp[f"PIT-{p}"] = dict(mean=float(np.nanmean(pit)), sd=float(np.nanstd(pit)))
             if "RATE" in arr and arr["RATE"]["W"] is not None:
                 A = arr["RATE"]
-                comp["WITNESS-wrong"] = criterion(A["W"][:, :, si], A["O"][:, 1:11, si], A["osi"], g)
+                comp["WITNESS-wrong"] = criterion(A["W"][:, :, si], A["O"][:, 1:M + 1, si], A["osi"], g)
             if "STRUCT" in arr:
                 A = arr["STRUCT"]
                 comp["WITNESS-struct"] = criterion(A["S"][:, :, si], A["O"][:, 0, si], A["osi"], g)
