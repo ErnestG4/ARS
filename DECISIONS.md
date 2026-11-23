@@ -931,3 +931,27 @@ Filed verbatim:
 - Every witness failed, so every cell could fire.
 - **Process miss:** the precommit null used surrogate draws as the exchangeable stand-in, which understated the null
   spread. The in-gate EXACT arm caught it.
+
+## 2026-11-23: zoo test accepted; H1 record; pvc route (a)–(d); TOOLKIT (Will)
+- **Zoo test:** accepted (a1f8c65).
+- **H1 stays closed.** Recorded verbatim:
+  > "The rate-only surrogate is biased on A1's statistic (KS −3.3 within-cell SD, OSI correlation 0.11 more negative),
+  > larger than the post-hoc real-versus-surrogate gap of 0.074. So the post-hoc comparison is uninformative. Reopen
+  > condition (a) is not met. Descriptive: rate-only synthetic cells give Spearman(OSI, KS_A1) = −0.41 from the true
+  > process. A1's negative sign is therefore no evidence of structure. It isn't directly comparable to the real
+  > per-session partial −0.267."
+
+  The other reopen conditions are unchanged. No new surrogate is built for H1 unless a separate question needs one.
+- **pvc route:**
+  - (a) P is validated and usable for both surrogates.
+  - (b) d_GUE and B under S-psth are UNDERPOWERED. Rerun the zoo with enough exact draws and cells for the exactness
+    check to reach its bar, sized from a power simulation on independent exact draws. The simulation and the sizing
+    are committed before the run; the rule is unchanged.
+  - (c) The refractory variant is NOT VALIDATED and not usable. The dead-time estimator is tested on zoo cells with a
+    known dead time and its bias reported: method committed first, descriptive.
+  - (d) The pvc-11 inputs that depend on (b) or (c) wait; anything resting on P alone may proceed. See
+    `reread/pvc11/ZOO_DEPENDENCIES.md`.
+- **TOOLKIT §9.G addition** (specarith `ce244d72`): "Pre-commit power and exactness simulations must use independent
+  draws from the true process, not surrogate draws. Surrogates of one unit share its fitted parameters and understate
+  the variance."
+- Will does all pushes.

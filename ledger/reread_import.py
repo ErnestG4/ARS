@@ -21,9 +21,10 @@ VERDICTS = [
                  "REOPEN only if all three hold: (a) a rate-only surrogate validated on planted rate-only cells under the "
                  "same unfold, within a stated tolerance; (b) a criterion with no covariate collinear with tuning, where "
                  "'explained by rate' is decided by surrogate equivalence; (c) false-positive ceilings set from a "
-                 "simulated null (Will 2026-11-11)."),
+                 "simulated null (Will 2026-11-11). "
+                 "ZOO TEST (Will 2026-11-23, accepted a1f8c65): The rate-only surrogate is biased on A1's statistic (KS −3.3 within-cell SD, OSI correlation 0.11 more negative), larger than the post-hoc real-versus-surrogate gap of 0.074. So the post-hoc comparison is uninformative. Reopen condition (a) is not met. Descriptive: rate-only synthetic cells give Spearman(OSI, KS_A1) = −0.41 from the true process. A1's negative sign is therefore no evidence of structure. It isn't directly comparable to the real per-session partial −0.267."),
          evidence="reread/results/H1/result.json",
-         decided_in=("Will 2026-10-29, 2026-10-30, 2026-11-11 (DECISIONS.md); reread/REREAD_FINDINGS.md; "
+         decided_in=("Will 2026-10-29, 2026-10-30, 2026-11-11, 2026-11-23 (DECISIONS.md); reread/REREAD_FINDINGS.md; "
                      "reread/pvc11/POWER_CHECK_RESULT.md")),
 ]
 
@@ -43,6 +44,12 @@ PROCESS_FLAGS = [
          effect=("bounds the Allen post-hoc surrogate comparison: on synthetic rate-only Poisson cells the k_p = 20 PSTH "
                  "surrogate did not reproduce the cells' own statistic under the within-trial unfold (d_GUE, RATE "
                  "covariates: -0.07 real vs +0.14 surrogate). Reopen condition (a) (Will 2026-11-11).")),
+    dict(claim="H1", flag="rate_surrogate_not_validated_A1", grade="TEST",
+         evidence="gates/results/zoo_rate_surrogate/RESULT.md",
+         effect=("zoo known-answer test (a1f8c65, accepted 2026-11-23): S-psth and S-psth-refr NOT VALIDATED on A1's KS "
+                 "(shift -3.3 within-cell sd, OSI coupling 0.11 more negative), larger than the post-hoc gap of 0.074, so "
+                 "the post-hoc comparison is uninformative and reopen condition (a) is not met. No new surrogate is built "
+                 "for H1 unless a separate question needs one (Will 2026-11-23).")),
 ]
 
 

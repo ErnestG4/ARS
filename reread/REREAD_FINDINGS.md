@@ -253,6 +253,13 @@ The eight F2 "oscillation" units:
     coupling by −0.11. Its refractory variant fails as well. Both witnesses failed, and the test was powered
     (EXACT 1.00).
   - Descriptive: the true rate-only process itself gives Spearman(OSI, KS_A1) = −0.41.
+- **Recorded (Will 2026-11-23; zoo test accepted).** "The rate-only surrogate is biased on A1's statistic (KS −3.3
+  within-cell SD, OSI correlation 0.11 more negative), larger than the post-hoc real-versus-surrogate gap of 0.074.
+  So the post-hoc comparison is uninformative. Reopen condition (a) is not met. Descriptive: rate-only synthetic
+  cells give Spearman(OSI, KS_A1) = −0.41 from the true process. A1's negative sign is therefore no evidence of
+  structure. It isn't directly comparable to the real per-session partial −0.267."
+  - H1 stays closed; the other reopen conditions are unchanged.
+  - No new surrogate is built for H1 unless a separate question needs one.
 
 ### H1 POST-HOC (2026-11-09, Will): rate-only surrogates under the per-condition unfold, on the 12 read sessions
 **POST-HOC. Not a verdict; no label changes.** Will asked whether this had already been run. It had not:
