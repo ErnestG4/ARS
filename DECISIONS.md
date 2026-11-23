@@ -922,3 +922,12 @@ Filed verbatim:
   precondition for any pvc-11 successor, as well as H1 reopen condition (a).
 - **A2 `agree_min`:** left as coded and recorded as inert. As an absolute count (≥ 9 sessions) it had pass
   probability 0 at A2's 3 governing sessions (REREAD_FINDINGS, "Standing lesson"). No amendment is made.
+
+## 2026-11-22: zoo rate-surrogate test, result (for Will; no ruling taken)
+`gates/results/zoo_rate_surrogate/RESULT.md` (gate `b833976`).
+- **Allen / A1:** S-psth and S-psth-refr are NOT VALIDATED, so H1 reopen condition (a) is not met.
+- **pvc:** S-psth is VALIDATED for P and UNDERPOWERED for d_GUE and B (EXACT 0.72 and 0.69); S-psth-refr is VALIDATED
+  for P and NOT VALIDATED for d_GUE and B.
+- Every witness failed, so every cell could fire.
+- **Process miss:** the precommit null used surrogate draws as the exchangeable stand-in, which understated the null
+  spread. The in-gate EXACT arm caught it.

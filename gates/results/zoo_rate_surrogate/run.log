@@ -1,0 +1,42 @@
+start 2026-11-21T16:45:06-08:00 workers=4 pid=101592
+pool allen:RATE 2026-11-21T16:45:06-08:00
+{"route": "allen", "pool": "RATE", "remaining": 0, "stopped": false, "seconds": 16034}
+pool pvc:RATE 2026-11-21T21:12:21-08:00
+{"route": "pvc", "pool": "RATE", "remaining": 0, "stopped": false, "seconds": 32784}
+pool allen:REFR 2026-11-22T06:18:44-08:00
+{"route": "allen", "pool": "REFR", "remaining": 0, "stopped": false, "seconds": 12709}
+pool pvc:REFR 2026-11-22T09:50:34-08:00
+{"route": "pvc", "pool": "REFR", "remaining": 494, "stopped": true, "seconds": 13634}
+STOP file present: stopping before allen:STRUCT 2026-11-22T13:37:48-08:00
+--- relaunch after reboot 2026-11-22T18:12:41-08:00
+start 2026-11-22T18:12:41-08:00 workers=4 pid=2622
+pool allen:RATE 2026-11-22T18:12:41-08:00
+{"route": "allen", "pool": "RATE", "remaining": 0, "stopped": false, "seconds": 30}
+pool pvc:RATE 2026-11-22T18:13:11-08:00
+{"route": "pvc", "pool": "RATE", "remaining": 0, "stopped": false, "seconds": 36}
+pool allen:REFR 2026-11-22T18:13:47-08:00
+{"route": "allen", "pool": "REFR", "remaining": 0, "stopped": false, "seconds": 19}
+pool pvc:REFR 2026-11-22T18:14:06-08:00
+{"route": "pvc", "pool": "REFR", "remaining": 0, "stopped": false, "seconds": 12631}
+pool allen:STRUCT 2026-11-22T21:44:38-08:00
+{"route": "allen", "pool": "STRUCT", "remaining": 0, "stopped": false, "seconds": 581}
+pool pvc:STRUCT 2026-11-22T21:54:19-08:00
+{"route": "pvc", "pool": "STRUCT", "remaining": 0, "stopped": false, "seconds": 6246}
+evaluate 2026-11-22T23:38:25-08:00
+{
+ "pvc": {
+  "S-psth / log_d_GUE": "UNDERPOWERED",
+  "S-psth-refr / log_d_GUE": "NOT VALIDATED",
+  "S-psth / B": "UNDERPOWERED",
+  "S-psth-refr / B": "NOT VALIDATED",
+  "S-psth / P": "VALIDATED",
+  "S-psth-refr / P": "VALIDATED"
+ },
+ "allen": {
+  "S-psth / KS_A1": "NOT VALIDATED",
+  "S-psth-refr / KS_A1": "NOT VALIDATED",
+  "S-psth / KS_A1r": "NOT VALIDATED",
+  "S-psth-refr / KS_A1r": "NOT VALIDATED"
+ }
+}
+done 2026-11-22T23:42:05-08:00 exit=0

@@ -247,7 +247,12 @@ The eight F2 "oscillation" units:
   - (b) a criterion with no covariate collinear with tuning, where "explained by rate" is decided by surrogate
     equivalence;
   - (c) false-positive ceilings set from a simulated null.
-- Zoo item for (a): `gates/ZOO_ITEM_RATE_SURROGATE_COST.md`, cost estimate only.
+- Zoo item for (a): `gates/ZOO_ITEM_RATE_SURROGATE_COST.md`. **Run 2026-11-22: condition (a) is NOT met on the
+  Allen route** (`gates/results/zoo_rate_surrogate/RESULT.md`).
+  - On known rate-only cells, the post-hoc's own surrogate shifts A1's KS by about −3.3 within-cell sd and its OSI
+    coupling by −0.11. Its refractory variant fails as well. Both witnesses failed, and the test was powered
+    (EXACT 1.00).
+  - Descriptive: the true rate-only process itself gives Spearman(OSI, KS_A1) = −0.41.
 
 ### H1 POST-HOC (2026-11-09, Will): rate-only surrogates under the per-condition unfold, on the 12 read sessions
 **POST-HOC. Not a verdict; no label changes.** Will asked whether this had already been run. It had not:
