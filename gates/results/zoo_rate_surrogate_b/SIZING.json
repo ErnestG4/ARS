@@ -1,0 +1,135 @@
+{
+ "what": "Sizing for the zoo rerun of pvc S-psth on d_GUE and B (Will 2026-11-23, pvc item (b)). Committed before the rerun.",
+ "requirement": "P(EXACT arm passes) >= 0.95 for log d_GUE and B",
+ "validation": {
+  "measured": {
+   "log_d_GUE": 0.72,
+   "B": 0.69
+  },
+  "simulated": {
+   "log_d_GUE": 0.6990000000000001,
+   "B": 0.6980000000000001
+  },
+  "within_0_08": {
+   "log_d_GUE": true,
+   "B": true
+  }
+ },
+ "configs": {
+  "N1000_M10": {
+   "log_d_GUE": {
+    "mean_fraction": 0.6990000000000001,
+    "P_arm_passes": 0.0,
+    "datasets": 40
+   },
+   "B": {
+    "mean_fraction": 0.6980000000000001,
+    "P_arm_passes": 0.0,
+    "datasets": 40
+   }
+  },
+  "N2000_M10": {
+   "log_d_GUE": {
+    "mean_fraction": 0.9734999999999999,
+    "P_arm_passes": 0.85,
+    "datasets": 40
+   },
+   "B": {
+    "mean_fraction": 0.967,
+    "P_arm_passes": 0.8,
+    "datasets": 40
+   }
+  },
+  "N3000_M10": {
+   "log_d_GUE": {
+    "mean_fraction": 0.9984999999999999,
+    "P_arm_passes": 1.0,
+    "datasets": 40
+   },
+   "B": {
+    "mean_fraction": 0.99725,
+    "P_arm_passes": 1.0,
+    "datasets": 40
+   }
+  },
+  "N4000_M10": {
+   "log_d_GUE": {
+    "mean_fraction": 1.0,
+    "P_arm_passes": 1.0,
+    "datasets": 40
+   },
+   "B": {
+    "mean_fraction": 1.0,
+    "P_arm_passes": 1.0,
+    "datasets": 40
+   }
+  },
+  "N2000_M15": {
+   "log_d_GUE": {
+    "mean_fraction": 0.97575,
+    "P_arm_passes": 0.875,
+    "datasets": 40
+   },
+   "B": {
+    "mean_fraction": 0.9705,
+    "P_arm_passes": 0.85,
+    "datasets": 40
+   }
+  },
+  "N3000_M15": {
+   "log_d_GUE": {
+    "mean_fraction": 0.99725,
+    "P_arm_passes": 1.0,
+    "datasets": 40
+   },
+   "B": {
+    "mean_fraction": 0.9942500000000001,
+    "P_arm_passes": 1.0,
+    "datasets": 40
+   }
+  },
+  "N1500_M20": {
+   "log_d_GUE": {
+    "mean_fraction": 0.9167500000000001,
+    "P_arm_passes": 0.275,
+    "datasets": 40
+   },
+   "B": {
+    "mean_fraction": 0.89975,
+    "P_arm_passes": 0.15,
+    "datasets": 40
+   }
+  },
+  "N2000_M20": {
+   "log_d_GUE": {
+    "mean_fraction": 0.9715,
+    "P_arm_passes": 0.775,
+    "datasets": 40
+   },
+   "B": {
+    "mean_fraction": 0.95525,
+    "P_arm_passes": 0.725,
+    "datasets": 40
+   }
+  }
+ },
+ "reads": {
+  "N1000_M10": 46500,
+  "N2000_M10": 87500,
+  "N3000_M10": 128500,
+  "N4000_M10": 169500,
+  "N2000_M15": 130000,
+  "N3000_M15": 191000,
+  "N1500_M20": 132000,
+  "N2000_M20": 172500
+ },
+ "passing": [
+  "N3000_M10",
+  "N4000_M10",
+  "N3000_M15"
+ ],
+ "choice": "N3000_M10",
+ "R_datasets": 40,
+ "K_splits": 100,
+ "B_sim": 300
+}
