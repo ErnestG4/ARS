@@ -955,3 +955,11 @@ Filed verbatim:
   draws from the true process, not surrogate draws. Surrogates of one unit share its fitted parameters and understate
   the variance."
 - Will does all pushes.
+
+## 2026-11-24: zoo rerun b result (for Will; no ruling taken)
+`gates/results/zoo_rate_surrogate_b/RESULT.md`.
+- **Result:** pvc S-psth is **VALIDATED for log d_GUE, B and P** at N = 3000, M = 10 (sizes from SIZING.json, committed
+  before the run; rule unchanged; fresh seeds).
+- **Checks:** EXACT is 1.00 on all three, and both witnesses fail.
+- **What waits on you:** whether this releases the (b)-dependent pvc-11 inputs (`reread/pvc11/ZOO_DEPENDENCIES.md`).
+  S-psth-refr, the U-global reads and the Allen route are unchanged.

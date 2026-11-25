@@ -1,0 +1,23 @@
+start 2026-11-23T12:17:27-08:00 workers=4 pid=109321
+pool pvc:RATE 2026-11-23T12:17:27-08:00
+{"route": "pvc", "pool": "RATE", "remaining": 0, "stopped": false, "seconds": 95289}
+pool pvc:STRUCT 2026-11-24T14:45:36-08:00
+{"route": "pvc", "pool": "STRUCT", "remaining": 0, "stopped": false, "seconds": 4735}
+evaluate 2026-11-24T16:04:32-08:00
+{
+ "pvc": {
+  "S-psth / log_d_GUE": "VALIDATED",
+  "S-psth-refr / log_d_GUE": "NOT RUN",
+  "S-psth / B": "VALIDATED",
+  "S-psth-refr / B": "NOT RUN",
+  "S-psth / P": "VALIDATED",
+  "S-psth-refr / P": "NOT RUN"
+ },
+ "allen": {
+  "S-psth / KS_A1": "NOT RUN",
+  "S-psth-refr / KS_A1": "NOT RUN",
+  "S-psth / KS_A1r": "NOT RUN",
+  "S-psth-refr / KS_A1r": "NOT RUN"
+ }
+}
+done 2026-11-24T16:06:42-08:00 exit=0

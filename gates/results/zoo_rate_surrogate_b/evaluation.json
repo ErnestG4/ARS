@@ -1,0 +1,231 @@
+{
+ "TAU_L": 0.15,
+ "TAU_RHO": 0.12,
+ "M": 10,
+ "N_O": 21,
+ "routes": {
+  "pvc": {
+   "n_cells": {
+    "RATE": 3000,
+    "REFR": 0,
+    "STRUCT": 500
+   },
+   "states": {
+    "RATE": {
+     "READ": 122940,
+     "VOID": 60
+    },
+    "REFR": {},
+    "STRUCT": {
+     "READ": 5500
+    }
+   },
+   "comparisons": {
+    "log_d_GUE": {
+     "VALID-psth": {
+      "cells": 3000,
+      "cells_counted": 3000,
+      "state": "COMPUTED",
+      "equivalent": true,
+      "L": -0.0034817682519565855,
+      "L_ci90": [
+       -0.01774615517270048,
+       0.010945993331835456
+      ],
+      "drho": -0.00862996318110702,
+      "drho_ci90": [
+       -0.05168788579592016,
+       0.03493095960142717
+      ]
+     },
+     "EXACT-RATE": {
+      "fraction_equivalent": 1.0,
+      "splits": 100
+     },
+     "PIT-RATE": {
+      "mean": 0.49466666666666664,
+      "sd": 0.3141344368967599
+     },
+     "WITNESS-wrong": {
+      "cells": 3000,
+      "cells_counted": 3000,
+      "state": "COMPUTED",
+      "equivalent": false,
+      "L": -29.11283571065906,
+      "L_ci90": [
+       -29.30569255545598,
+       -28.92765340837277
+      ],
+      "drho": -1.023098551899839,
+      "drho_ci90": [
+       -1.0536333619597904,
+       -0.991284202441952
+      ]
+     },
+     "WITNESS-struct": {
+      "cells": 500,
+      "cells_counted": 500,
+      "state": "COMPUTED",
+      "equivalent": false,
+      "L": -42.445672159415835,
+      "L_ci90": [
+       -43.845999491840935,
+       -41.03966122483011
+      ],
+      "drho": -1.0050579722318889,
+      "drho_ci90": [
+       -1.0817563479093804,
+       -0.9310101953013082
+      ]
+     }
+    },
+    "B": {
+     "VALID-psth": {
+      "cells": 3000,
+      "cells_counted": 3000,
+      "state": "COMPUTED",
+      "equivalent": true,
+      "L": -0.0019583514599394373,
+      "L_ci90": [
+       -0.015290259551295655,
+       0.012558464341271459
+      ],
+      "drho": 0.01042017938001993,
+      "drho_ci90": [
+       -0.030844267586385313,
+       0.05306308734711074
+      ]
+     },
+     "EXACT-RATE": {
+      "fraction_equivalent": 1.0,
+      "splits": 100
+     },
+     "PIT-RATE": {
+      "mean": 0.495075,
+      "sd": 0.3107256971690189
+     },
+     "WITNESS-wrong": {
+      "cells": 3000,
+      "cells_counted": 3000,
+      "state": "COMPUTED",
+      "equivalent": false,
+      "L": -47.325549965585225,
+      "L_ci90": [
+       -47.645967486270344,
+       -47.00196637247287
+      ],
+      "drho": -1.0084913591657065,
+      "drho_ci90": [
+       -1.039341978372011,
+       -0.9770276020645996
+      ]
+     },
+     "WITNESS-struct": {
+      "cells": 500,
+      "cells_counted": 500,
+      "state": "COMPUTED",
+      "equivalent": false,
+      "L": -63.073540838384986,
+      "L_ci90": [
+       -65.33820395032096,
+       -60.829109464397405
+      ],
+      "drho": -1.0589176436705747,
+      "drho_ci90": [
+       -1.132744909947789,
+       -0.9853237495508219
+      ]
+     }
+    },
+    "P": {
+     "VALID-psth": {
+      "cells": 3000,
+      "cells_counted": 3000,
+      "state": "COMPUTED",
+      "equivalent": true,
+      "L": -0.005307144499665389,
+      "L_ci90": [
+       -0.019298524523567125,
+       0.008764941077069153
+      ],
+      "drho": -0.017487555720839487,
+      "drho_ci90": [
+       -0.041474462055754564,
+       0.005259901207832484
+      ]
+     },
+     "EXACT-RATE": {
+      "fraction_equivalent": 1.0,
+      "splits": 100
+     },
+     "PIT-RATE": {
+      "mean": 0.5115620370370371,
+      "sd": 0.3183908306602522
+     },
+     "WITNESS-wrong": {
+      "cells": 3000,
+      "cells_counted": 3000,
+      "state": "COMPUTED",
+      "equivalent": false,
+      "L": -2.5287824377836876,
+      "L_ci90": [
+       -2.584561103790471,
+       -2.4710678001750024
+      ],
+      "drho": -1.460257972473108,
+      "drho_ci90": [
+       -1.4880521012658983,
+       -1.4315346275378142
+      ]
+     },
+     "WITNESS-struct": {
+      "cells": 500,
+      "cells_counted": 500,
+      "state": "COMPUTED",
+      "equivalent": false,
+      "L": 1.8866973592583538,
+      "L_ci90": [
+       1.7495248642005001,
+       2.0226438982037704
+      ],
+      "drho": 0.06386559946239784,
+      "drho_ci90": [
+       -0.044324677295375904,
+       0.17012899208088722
+      ]
+     }
+    }
+   },
+   "verdict": {
+    "S-psth / log_d_GUE": "VALIDATED",
+    "S-psth-refr / log_d_GUE": "NOT RUN",
+    "S-psth / B": "VALIDATED",
+    "S-psth-refr / B": "NOT RUN",
+    "S-psth / P": "VALIDATED",
+    "S-psth-refr / P": "NOT RUN"
+   }
+  },
+  "allen": {
+   "n_cells": {
+    "RATE": 0,
+    "REFR": 0,
+    "STRUCT": 0
+   },
+   "states": {
+    "RATE": {},
+    "REFR": {},
+    "STRUCT": {}
+   },
+   "comparisons": {
+    "KS_A1": {},
+    "KS_A1r": {}
+   },
+   "verdict": {
+    "S-psth / KS_A1": "NOT RUN",
+    "S-psth-refr / KS_A1": "NOT RUN",
+    "S-psth / KS_A1r": "NOT RUN",
+    "S-psth-refr / KS_A1r": "NOT RUN"
+   }
+  }
+ }
+}

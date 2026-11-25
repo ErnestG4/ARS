@@ -14,7 +14,7 @@ shared S6 calibration of the power check.
 |---|---|---|
 | P under U-cond, against S-psth | — (validated) | **may proceed** |
 | P under U-cond, against S-psth-refr | — (validated for P, per (a)) | **may proceed** |
-| d_GUE and B under U-cond, against S-psth | **(b)** | waits for the rerun |
+| d_GUE and B under U-cond, against S-psth | **(b)** | **(b) done 2026-11-24: VALIDATED at N = 3000** (`gates/results/zoo_rate_surrogate_b/RESULT.md`); release is Will's call |
 | d_GUE and B under U-cond, against S-psth-refr | **(c)** (estimator bias), then revalidation if the estimator changes | waits |
 | the refractory-period estimate itself (`power_check.refractory`; the S-psth-refr dead time; any covariate built on it) | **(c)** | waits |
 | brief C's SURVIVES clause ("exceeds the S-psth-refr surrogate") on d_GUE or B | **(c)** | waits |
