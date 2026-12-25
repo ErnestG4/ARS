@@ -963,3 +963,9 @@ Filed verbatim:
 - **Checks:** EXACT is 1.00 on all three, and both witnesses fail.
 - **What waits on you:** whether this releases the (b)-dependent pvc-11 inputs (`reread/pvc11/ZOO_DEPENDENCIES.md`).
   S-psth-refr, the U-global reads and the Allen route are unchanged.
+
+## 2026-12-01 rulings (Will; delivered 2026-12-24 via the merger brief)
+- **U-global zoo validation comes before any pvc-11 successor rule.** The zoo tested U-cond only
+  (`reread/pvc11/ZOO_DEPENDENCIES.md`, "Not covered by the zoo").
+- **A2's `agree_min` = 9 stays as coded, inert.** This reconfirms the 2026-11-14 ruling.
+- **The pvc-11 release stays pending.** It is answered after the merger, on the new main.

@@ -23,6 +23,7 @@ shared S6 calibration of the power check.
 **Not covered by the zoo (neither (b) nor (c)), so not "resting on P alone" either.**
 - **The U-global reads.** That is brief C's EXPLAINED BY RATE arm: S-psth read under U-global against the cell's
   U-global read. The zoo did not test U-global for any statistic, so these are untested, P included.
+  **Will 2026-12-01: U-global zoo validation comes before any pvc-11 successor rule.**
 - **Independent of the zoo.** The two standing conditions on any successor criterion are separate from these results:
   - reopen condition (b): no covariate collinear with tuning, with "explained by rate" decided by surrogate
     equivalence;
